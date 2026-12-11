@@ -1198,7 +1198,13 @@
       "game_ui_rules": "ابنِ خنفساء: 6 الجسم، 5 الرأس، 4 جناحان، 3 ست أرجل، 2 قرنان، 1 عينان. يلزم الجسم أولًا والرأس قبل العينين والقرنين. أول خنفساء كاملة تفوز.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "ابنِ خنفساء: 6 الجسم، 5 الرأس، 4 جناحان، 3 ست أرجل، 2 قرنان، 1 عينان. يلزم الجسم أولًا والرأس قبل العينين والقرنين. أول خنفساء كاملة تفوز.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Be first to build a whole beetle. The body must come before any of its other parts.": "كن أول من يبني خنفساء كاملة. يجب أن يأتي الجسم قبل أي من أجزائه الأخرى.",
+        "A two would make an antenna, but there is no body or head to attach it to yet.": "A اثنين من شأنه أن يجعل هوائي، ولكن ليس هناك هيئة أو رئيس لإرفاقه حتى الآن.",
+        "A four would make a wing. The other player still needs a six for the body first.": "أربعة سيصنعون جناحاً واللاعب الآخر يحتاج إلى ستة للجسم أولاً",
+        "A one usually adds an eye. Without a head, it does nothing this turn.": "عادة ما يضيف المرء عينه بدون رأس لا يفعل شيئاً بهذا المنعطف",
+        "A second four still cannot add a wing to an empty beetle.": "لا يزال لا يمكن لأربعة أخرى إضافة جناح إلى خنفساء فارغة.",
+        "At last a six builds the body. Future wings and legs can now be attached.": "أخيراً ستة يبني الجسم. أجنحة المستقبل والساقين يمكن الآن أن تعلق."
       },
       "client_strings": {
         "bank": "احتفظ وأنهِ الدور",
@@ -1242,7 +1248,13 @@
       "game_ui_rules": "Baue einen Käfer: 6 Körper, 5 Kopf, 4 Flügel (zwei), 3 Beine (sechs), 2 Fühler (zwei), 1 Augen (zwei). Zuerst Körper, vor Augen und Fühlern der Kopf. Der erste vollständige Käfer gewinnt.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "Baue einen Käfer: 6 Körper, 5 Kopf, 4 Flügel (zwei), 3 Beine (sechs), 2 Fühler (zwei), 1 Augen (zwei). Zuerst Körper, vor Augen und Fühlern der Kopf. Der erste vollständige Käfer gewinnt.",
-        "How to play": "Spielanleitung"
+        "How to play": "Spielanleitung",
+        "Be first to build a whole beetle. The body must come before any of its other parts.": "Baue zuerst einen ganzen Käfer, der muss vor einem seiner anderen Teile kommen.",
+        "A two would make an antenna, but there is no body or head to attach it to yet.": "Eine Zwei würde eine Antenne machen, aber es gibt keinen Körper oder Kopf, an dem man sie noch befestigen kann.",
+        "A four would make a wing. The other player still needs a six for the body first.": "Ein vierer würde einen Flügel machen. Der andere Spieler braucht noch eine sechs für den Körper zuerst.",
+        "A one usually adds an eye. Without a head, it does nothing this turn.": "Eins fügt normalerweise ein Auge hinzu. Ohne Kopf tut es nichts, was sich umdreht.",
+        "A second four still cannot add a wing to an empty beetle.": "Eine zweite vier kann noch keinen Flügel zu einem leeren Käfer hinzufügen.",
+        "At last a six builds the body. Future wings and legs can now be attached.": "Endlich baut eine sechs den Körper. Zukünftige Flügel und Beine können nun befestigt werden."
       },
       "client_strings": {
         "bank": "Behalten und Zug beenden",
@@ -1286,7 +1298,13 @@
       "game_ui_rules": "Construye un escarabajo: 6 cuerpo, 5 cabeza, 4 alas (dos), 3 patas (seis), 2 antenas (dos), 1 ojos (dos). Necesitas cuerpo antes de cualquier parte y cabeza antes de ojos o antenas. Gana el primero completo.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "Construye un escarabajo: 6 cuerpo, 5 cabeza, 4 alas (dos), 3 patas (seis), 2 antenas (dos), 1 ojos (dos). Necesitas cuerpo antes de cualquier parte y cabeza antes de ojos o antenas. Gana el primero completo.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Be first to build a whole beetle. The body must come before any of its other parts.": "Ser el primero en construir un escarabajo entero. El cuerpo debe venir antes de cualquiera de sus otras partes.",
+        "A two would make an antenna, but there is no body or head to attach it to yet.": "Un dos haría una antena, pero no hay cuerpo ni cabeza a la que sujetar todavía.",
+        "A four would make a wing. The other player still needs a six for the body first.": "Un cuatro haría un ala. El otro jugador todavía necesita un seis para el cuerpo primero.",
+        "A one usually adds an eye. Without a head, it does nothing this turn.": "Uno suele agregar un ojo. Sin cabeza, no hace nada este giro.",
+        "A second four still cannot add a wing to an empty beetle.": "Un segundo cuatro todavía no puede añadir un ala a un escarabajo vacío.",
+        "At last a six builds the body. Future wings and legs can now be attached.": "Por fin un seis construye el cuerpo. Las futuras alas y piernas ahora se pueden unir."
       },
       "client_strings": {
         "bank": "Guardar y terminar turno",
@@ -1330,7 +1348,13 @@
       "game_ui_rules": "Construisez un scarabée : 6 corps, 5 tête, 4 ailes (deux), 3 pattes (six), 2 antennes (deux), 1 yeux (deux). Corps obligatoire avant le reste, tête avant yeux ou antennes. Le premier complet gagne.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "Construisez un scarabée : 6 corps, 5 tête, 4 ailes (deux), 3 pattes (six), 2 antennes (deux), 1 yeux (deux). Corps obligatoire avant le reste, tête avant yeux ou antennes. Le premier complet gagne.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Be first to build a whole beetle. The body must come before any of its other parts.": "Soyez les premiers à construire un scarabée entier. Le corps doit venir avant n'importe quelle autre partie.",
+        "A two would make an antenna, but there is no body or head to attach it to yet.": "Deux feraient une antenne, mais il n'y a pas encore de corps ou de tête pour la fixer.",
+        "A four would make a wing. The other player still needs a six for the body first.": "Un quatre ferait une aile. L'autre joueur a encore besoin d'un six pour le corps d'abord.",
+        "A one usually adds an eye. Without a head, it does nothing this turn.": "Un œil s'ajoute habituellement. Sans tête, il ne fait rien de ce tour.",
+        "A second four still cannot add a wing to an empty beetle.": "Un deuxième quatre ne peut pas encore ajouter une aile à un coléoptère vide.",
+        "At last a six builds the body. Future wings and legs can now be attached.": "Enfin, un six construit le corps. Les ailes et les jambes futures peuvent maintenant être attachées."
       },
       "client_strings": {
         "bank": "Garder et terminer le tour",
@@ -1374,7 +1398,13 @@
       "game_ui_rules": "हर बारी पासा फेंकें: 6 शरीर, 5 सिर, 4 दो पंख, 3 छह पैर, 2 दो एंटीना, 1 दो आँखें। पहले शरीर चाहिए; आँखों और एंटीना से पहले सिर चाहिए। पूरा भृंग बनाने वाला जीतता है।",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "हर बारी पासा फेंकें: 6 शरीर, 5 सिर, 4 दो पंख, 3 छह पैर, 2 दो एंटीना, 1 दो आँखें। पहले शरीर चाहिए; आँखों और एंटीना से पहले सिर चाहिए। पूरा भृंग बनाने वाला जीतता है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Be first to build a whole beetle. The body must come before any of its other parts.": "किसी भी अन्य हिस्से के सामने शरीर आना ज़रूरी है ।",
+        "A two would make an antenna, but there is no body or head to attach it to yet.": "एक दो तो एक बारी से एक बना है, लेकिन कोई शरीर या सिर नहीं है इसे संलग्न करने के लिए.",
+        "A four would make a wing. The other player still needs a six for the body first.": "दूसरे खिलाड़ी को पहले छः की ज़रूरत होती है ।",
+        "A one usually adds an eye. Without a head, it does nothing this turn.": "एक व्यक्‍ति अकसर आँख को दबाता है ।",
+        "A second four still cannot add a wing to an empty beetle.": "एक दूसरा चार अभी भी एक पंख को खाली छेद में नहीं जोड़ सकता ।",
+        "At last a six builds the body. Future wings and legs can now be attached.": "अब हमारे शरीर के पंख और पैर जुड़े जा सकते हैं ।"
       },
       "client_strings": {
         "bank": "रखें और बारी समाप्त करें",
@@ -1418,7 +1448,13 @@
       "game_ui_rules": "Monte um besouro: 6 corpo, 5 cabeça, 4 asas (duas), 3 pernas (seis), 2 antenas (duas), 1 olhos (dois). O corpo vem antes de tudo e a cabeça antes de olhos ou antenas. O primeiro completo vence.",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "Monte um besouro: 6 corpo, 5 cabeça, 4 asas (duas), 3 pernas (seis), 2 antenas (duas), 1 olhos (dois). O corpo vem antes de tudo e a cabeça antes de olhos ou antenas. O primeiro completo vence.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Be first to build a whole beetle. The body must come before any of its other parts.": "Seja primeiro para construir um besouro inteiro. O corpo deve vir antes de qualquer outra parte.",
+        "A two would make an antenna, but there is no body or head to attach it to yet.": "Um dois faria uma antena, mas não há corpo ou cabeça para a apegar ainda.",
+        "A four would make a wing. The other player still needs a six for the body first.": "Um quatro faria uma asa. O outro jogador ainda precisa de um seis para o corpo primeiro.",
+        "A one usually adds an eye. Without a head, it does nothing this turn.": "Um normalmente adiciona um olho. Sem uma cabeça, não faz nada desta vez.",
+        "A second four still cannot add a wing to an empty beetle.": "Um segundo quatro ainda não pode adicionar uma asa a um besouro vazio.",
+        "At last a six builds the body. Future wings and legs can now be attached.": "Finalmente, seis construíram o corpo. As asas e pernas do futuro podem agora ser anexadas."
       },
       "client_strings": {
         "bank": "Guardar e encerrar turno",
@@ -1462,7 +1498,13 @@
       "game_ui_rules": "每回合掷一颗骰子组装甲虫：6身体、5头、4两片翅、3六条腿、2两根触角、1两只眼。必须先有身体；眼和触角还需先有头。最先完整组装者获胜。",
       "tutorial_strings": {
         "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.": "每回合掷一颗骰子组装甲虫：6身体、5头、4两片翅、3六条腿、2两根触角、1两只眼。必须先有身体；眼和触角还需先有头。最先完整组装者获胜。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Be first to build a whole beetle. The body must come before any of its other parts.": "身体必须先于其他任何部位",
+        "A two would make an antenna, but there is no body or head to attach it to yet.": "二号天线会形成天线 但还没有人可以附着在天线上",
+        "A four would make a wing. The other player still needs a six for the body first.": "另一玩家需要六分才能先得到身体",
+        "A one usually adds an eye. Without a head, it does nothing this turn.": "通常一个会增加眼睛,没有头,它不会起作用",
+        "A second four still cannot add a wing to an empty beetle.": "第二四仍然不能给空甲虫增加翅膀。",
+        "At last a six builds the body. Future wings and legs can now be attached.": "最终,六人造了尸体 未来翅膀和腿可以连接"
       },
       "client_strings": {
         "bank": "保留并结束回合",
@@ -1500,5 +1542,42 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-beetle"
+  "game_addition_request_id_and_secret": "unpublished-example-beetle",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be first to build a whole beetle. The body must come before any of its other parts."
+      },
+      {
+        "text": "A two would make an antenna, but there is no body or head to attach it to yet.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "A four would make a wing. The other player still needs a six for the body first.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "A one usually adds an eye. Without a head, it does nothing this turn.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "A second four still cannot add a wing to an empty beetle.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "At last a six builds the body. Future wings and legs can now be attached.",
+        "move": {
+          "a": "roll"
+        }
+      }
+    ]
+  }
 }

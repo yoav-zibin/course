@@ -2903,7 +2903,12 @@
         "How to play": "Cómo jugar",
         "Two tigers start on the middle column of a 5x5 alquerque board, facing twenty goats stacked in four piles of five. The goat player moves first, sliding the top goat of a pile — or any single goat — to an empty neighbouring point.": "Dos tigres comienzan en la columna central de un tablero de alquerque de 5x5, frente a veinte cabras apiladas en cuatro pilas de cinco. El jugador de las cabras mueve primero, deslizando la cabra superior de una pila — o cualquier cabra sola — a un punto vecino vacío.",
         "A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat. Capturing is never forced, and only one capture is allowed per turn.": "Un tigre avanza a un punto vecino vacío, o captura saltando sobre una cabra o una pila vecina hasta el punto vacío justo detrás, llevándose solo la cabra superior. Capturar nunca es obligatorio, y solo se permite una captura por turno.",
-        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "Las cabras ganan rodeando a ambos tigres para que no puedan moverse. Los tigres ganan cuando no quedan cabras o las cabras no pueden moverse. Si pasan 250 jugadas sin ganador, la partida es un empate."
+        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "Las cabras ganan rodeando a ambos tigres para que no puedan moverse. Los tigres ganan cuando no quedan cabras o las cabras no pueden moverse. Si pasan 250 jugadas sin ganador, la partida es un empate.",
+        "The goats win by trapping both tigers; the tigers win by capturing the herd.": "Las cabras ganan atrapando a ambos tigres; los tigres ganan capturando el rebaño.",
+        "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "Jugador 1 · 5 cabras en b3 → Mover a c3. Los demás se quedan atrás, así que uno comienza a extender una barrera sin abandonar el punto original.",
+        "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "Jugador 2 · Tigre en c2 → Mover a b2. El tigre se pone de lado para mantener una ruta abierta. Un tigre necesita una cabra junto a ella y un punto de aterrizaje vacío más allá para hacer una captura.",
+        "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "Jugador 1 · Cabra en c3 → Mover a b4. Las cabras ganan rodeando a ambos tigres para que no puedan moverse.",
+        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "Jugador 2 · Tigre en c4 → Capturar saltando a a4. Un tigre avanza a un punto vecino vacío, o captura saltando sobre una cabra o una pila vecina hasta el punto vacío justo detrás, llevándose solo la cabra superior."
       },
       "client_strings": {
         "goat_on_point": "Cabra en {point}",
@@ -2953,7 +2958,12 @@
         "How to play": "Comment jouer",
         "Two tigers start on the middle column of a 5x5 alquerque board, facing twenty goats stacked in four piles of five. The goat player moves first, sliding the top goat of a pile — or any single goat — to an empty neighbouring point.": "Deux tigres commencent sur la colonne centrale d'un plateau d'alquerque 5x5, face à vingt chèvres empilées en quatre piles de cinq. Le joueur des chèvres joue en premier, en faisant glisser la chèvre du dessus d'une pile — ou n'importe quelle chèvre seule — vers un point voisin vide.",
         "A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat. Capturing is never forced, and only one capture is allowed per turn.": "Un tigre avance vers un point voisin vide, ou capture en sautant par-dessus une chèvre ou une pile voisine jusqu'au point vide juste derrière, en ne prenant que la chèvre du dessus. La capture n'est jamais obligatoire, et une seule capture est autorisée par tour.",
-        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "Les chèvres gagnent en entourant les deux tigres pour qu'ils ne puissent plus bouger. Les tigres gagnent quand il ne reste plus de chèvres ou que les chèvres ne peuvent plus bouger. Si 250 coups passent sans vainqueur, la partie est nulle."
+        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "Les chèvres gagnent en entourant les deux tigres pour qu'ils ne puissent plus bouger. Les tigres gagnent quand il ne reste plus de chèvres ou que les chèvres ne peuvent plus bouger. Si 250 coups passent sans vainqueur, la partie est nulle.",
+        "The goats win by trapping both tigers; the tigers win by capturing the herd.": "Les chèvres gagnent en piégeant les deux tigres ; les tigres gagnent en capturant le troupeau.",
+        "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "Joueur 1 · 5 chèvres sur b3 → Aller à c3. Déplacez seulement la chèvre supérieure de la pile. Les autres restent derrière, donc un mouvement commence à étendre une barrière sans abandonner le point d'origine.",
+        "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "Joueur 2 · Tigre sur c2 → Aller à b2. Le tigre marche de côté pour garder un itinéraire ouvert. Un tigre a besoin d'une chèvre à côté et d'un point d'atterrissage vide au-delà pour faire une capture.",
+        "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "Joueur 1 · Chèvre sur c3 → Aller à b4. Les chèvres gagnent en entourant les deux tigres pour qu'ils ne puissent plus bouger.",
+        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "Joueur 2 · Tigre sur c4 → Capturer en sautant vers a4. Un tigre avance vers un point voisin vide, ou capture en sautant par-dessus une chèvre ou une pile voisine jusqu'au point vide juste derrière, en ne prenant que la chèvre du dessus."
       },
       "client_strings": {
         "goat_on_point": "Chèvre sur {point}",
@@ -3003,7 +3013,12 @@
         "How to play": "So wird gespielt",
         "Two tigers start on the middle column of a 5x5 alquerque board, facing twenty goats stacked in four piles of five. The goat player moves first, sliding the top goat of a pile — or any single goat — to an empty neighbouring point.": "Zwei Tiger beginnen auf der mittleren Spalte eines 5x5-Alquerque-Bretts gegenüber zwanzig Ziegen, die in vier Stapeln zu je fünf gestapelt sind. Der Ziegenspieler zieht zuerst und schiebt die oberste Ziege eines Stapels — oder eine beliebige einzelne Ziege — auf einen leeren Nachbarpunkt.",
         "A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat. Capturing is never forced, and only one capture is allowed per turn.": "Ein Tiger schreitet auf einen leeren Nachbarpunkt oder fängt, indem er über eine benachbarte Ziege oder einen benachbarten Stapel auf den leeren Punkt direkt dahinter springt und nur die oberste Ziege nimmt. Fangen ist nie Pflicht, und pro Zug ist nur ein Fang erlaubt.",
-        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "Die Ziegen gewinnen, indem sie beide Tiger so umzingeln, dass sie sich nicht bewegen können. Die Tiger gewinnen, wenn keine Ziegen mehr übrig sind oder die Ziegen nicht ziehen können. Vergehen 250 Züge ohne Sieger, endet das Spiel unentschieden."
+        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "Die Ziegen gewinnen, indem sie beide Tiger so umzingeln, dass sie sich nicht bewegen können. Die Tiger gewinnen, wenn keine Ziegen mehr übrig sind oder die Ziegen nicht ziehen können. Vergehen 250 Züge ohne Sieger, endet das Spiel unentschieden.",
+        "The goats win by trapping both tigers; the tigers win by capturing the herd.": "Die Ziegen gewinnen, indem sie beide Tiger einschließen; die Tiger gewinnen, indem sie die Herde fangen.",
+        "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "Spieler 1 · 5 Ziegen auf b3 → Nach c3 ziehen. Bewegen Sie nur die obere Ziege vom Stapel. Die anderen bleiben zurück, so dass eine Bewegung beginnt, eine Barriere zu verbreiten, ohne den ursprünglichen Punkt aufzugeben.",
+        "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "Spieler 2 · Tiger auf c2 → Nach b2 ziehen. Der Tiger tritt seitlich, um eine Route offen zu halten. Ein Tiger braucht eine Ziege daneben und einen leeren Landepunkt darüber hinaus, um eine Fangaktion zu machen.",
+        "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "Spieler 1 · Ziege auf c3 → Nach b4 ziehen. Die Ziegen gewinnen, indem sie beide Tiger so umzingeln, dass sie sich nicht bewegen können.",
+        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "Spieler 2 · Tiger auf c4 → Mit Sprung nach a4 fangen. Ein Tiger schreitet auf einen leeren Nachbarpunkt oder fängt, indem er über eine benachbarte Ziege oder einen benachbarten Stapel auf den leeren Punkt direkt dahinter springt und nur die oberste Ziege nimmt."
       },
       "client_strings": {
         "goat_on_point": "Ziege auf {point}",
@@ -3053,7 +3068,12 @@
         "How to play": "Como jogar",
         "Two tigers start on the middle column of a 5x5 alquerque board, facing twenty goats stacked in four piles of five. The goat player moves first, sliding the top goat of a pile — or any single goat — to an empty neighbouring point.": "Dois tigres começam na coluna central de um tabuleiro de alquerque 5x5, diante de vinte cabras empilhadas em quatro pilhas de cinco. O jogador das cabras joga primeiro, deslizando a cabra do topo de uma pilha — ou qualquer cabra sozinha — para um ponto vizinho vazio.",
         "A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat. Capturing is never forced, and only one capture is allowed per turn.": "Um tigre avança para um ponto vizinho vazio, ou captura saltando sobre uma cabra ou pilha vizinha até o ponto vazio logo além, levando apenas a cabra do topo. Capturar nunca é obrigatório, e só é permitida uma captura por turno.",
-        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "As cabras vencem cercando os dois tigres para que não possam se mover. Os tigres vencem quando não restam cabras ou as cabras não podem se mover. Se passarem 250 jogadas sem vencedor, o jogo é um empate."
+        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "As cabras vencem cercando os dois tigres para que não possam se mover. Os tigres vencem quando não restam cabras ou as cabras não podem se mover. Se passarem 250 jogadas sem vencedor, o jogo é um empate.",
+        "The goats win by trapping both tigers; the tigers win by capturing the herd.": "As cabras vencem prendendo os dois tigres; os tigres vencem capturando o rebanho.",
+        "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "Jogador 1 · 5 cabras em b3 → Mover para c3. Mova apenas a cabra superior fora da pilha. Os outros ficam para trás, então um movimento começa a espalhar uma barreira sem abandonar o ponto original.",
+        "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "Jogador 2 · Tigre em c2 → Mover para b2. O tigre passa de lado para manter uma rota aberta. Um tigre precisa de uma cabra ao lado dele e um ponto de aterragem vazio além para fazer uma captura.",
+        "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "Jogador 1 · Cabra em c3 → Mover para b4. As cabras vencem cercando os dois tigres para que não possam se mover.",
+        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "Jogador 2 · Tigre em c4 → Capturar saltando para a4. Um tigre avança para um ponto vizinho vazio, ou captura saltando sobre uma cabra ou pilha vizinha até o ponto vazio logo além, levando apenas a cabra do topo."
       },
       "client_strings": {
         "goat_on_point": "Cabra em {point}",
@@ -3103,7 +3123,12 @@
         "How to play": "玩法",
         "Two tigers start on the middle column of a 5x5 alquerque board, facing twenty goats stacked in four piles of five. The goat player moves first, sliding the top goat of a pile — or any single goat — to an empty neighbouring point.": "两只老虎位于 5x5 阿尔奎克棋盘的中间列，对面是二十只山羊，堆成四堆、每堆五只。山羊方先行，将一堆最上面的山羊——或任意一只单独的山羊——滑到相邻的空点。",
         "A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat. Capturing is never forced, and only one capture is allowed per turn.": "老虎可以走到相邻的空点，或者跳过相邻的山羊或羊堆、落到正后方的空点进行捕获，只取最上面的一只山羊。捕获从来不是强制的，每回合只允许捕获一次。",
-        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "山羊通过围困两只老虎、使它们无法移动而获胜。当没有山羊剩余或山羊无法移动时，老虎获胜。如果 250 手之后仍无胜者，则为平局。"
+        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "山羊通过围困两只老虎、使它们无法移动而获胜。当没有山羊剩余或山羊无法移动时，老虎获胜。如果 250 手之后仍无胜者，则为平局。",
+        "The goats win by trapping both tigers; the tigers win by capturing the herd.": "山羊通过困住两只老虎获胜；老虎通过捕获羊群获胜。",
+        "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "玩家 1 · b3 上的 5 只山羊 → 移动到 c3. 仅把山羊顶部移到堆积处,其他人留在后面,所以,一个动作开始扩张屏障,而不放弃原来的点。",
+        "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "玩家 2 · c2 上的老虎 → 移动到 b2. 老虎走过侧路,让路线畅通。老虎需要旁边的山羊和空降落点才能捕捉。",
+        "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "玩家 1 · c3 上的山羊 → 移动到 b4. 山羊通过围困两只老虎、使它们无法移动而获胜。",
+        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "玩家 2 · c4 上的老虎 → 跳到 a4 捕获山羊. 老虎可以走到相邻的空点，或者跳过相邻的山羊或羊堆、落到正后方的空点进行捕获，只取最上面的一只山羊。"
       },
       "client_strings": {
         "goat_on_point": "{point} 上的山羊",
@@ -3153,7 +3178,12 @@
         "How to play": "कैसे खेलें",
         "Two tigers start on the middle column of a 5x5 alquerque board, facing twenty goats stacked in four piles of five. The goat player moves first, sliding the top goat of a pile — or any single goat — to an empty neighbouring point.": "दो बाघ 5x5 अल्कुएर्क बोर्ड के मध्य स्तंभ पर शुरू होते हैं, उनके सामने बीस बकरियाँ पाँच-पाँच के चार ढेरों में रखी होती हैं। बकरी वाला खिलाड़ी पहले चलता है, किसी ढेर की सबसे ऊपर वाली बकरी — या कोई भी अकेली बकरी — को पास के खाली बिंदु पर खिसकाकर।",
         "A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat. Capturing is never forced, and only one capture is allowed per turn.": "बाघ पास के खाली बिंदु पर चलता है, या पास की बकरी या ढेर के ऊपर से छलांग लगाकर ठीक पीछे के खाली बिंदु पर उतरकर पकड़ता है, केवल सबसे ऊपर वाली बकरी को लेकर। पकड़ना कभी अनिवार्य नहीं होता, और प्रति बारी केवल एक पकड़ की अनुमति है।",
-        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "बकरियाँ दोनों बाघों को घेरकर जीतती हैं ताकि वे हिल न सकें। बाघ तब जीतते हैं जब कोई बकरी न बचे या बकरियाँ चल न सकें। यदि 250 चालों के बाद कोई विजेता न हो, तो खेल ड्रॉ होता है।"
+        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "बकरियाँ दोनों बाघों को घेरकर जीतती हैं ताकि वे हिल न सकें। बाघ तब जीतते हैं जब कोई बकरी न बचे या बकरियाँ चल न सकें। यदि 250 चालों के बाद कोई विजेता न हो, तो खेल ड्रॉ होता है।",
+        "The goats win by trapping both tigers; the tigers win by capturing the herd.": "बकरियाँ दोनों बाघों को फँसाकर जीतती हैं; बाघ झुंड को पकड़कर जीतते हैं।",
+        "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "खिलाड़ी 1 · b3 पर 5 बकरियाँ → c3 पर जाएँ. एक और तरीका है, एक - दूसरे को छोड़कर एक दीवार बनाना ।",
+        "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "खिलाड़ी 2 · c2 पर बाघ → b2 पर जाएँ. शेर को रास्ते से बाहर निकलने के लिए रास्ते से बाहर निकलने की ज़रूरत होती है ।",
+        "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "खिलाड़ी 1 · c3 पर बकरी → b4 पर जाएँ. बकरियाँ दोनों बाघों को घेरकर जीतती हैं ताकि वे हिल न सकें।",
+        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "खिलाड़ी 2 · c4 पर बाघ → a4 तक कूदकर पकड़ें. बाघ पास के खाली बिंदु पर चलता है, या पास की बकरी या ढेर के ऊपर से छलांग लगाकर ठीक पीछे के खाली बिंदु पर उतरकर पकड़ता है, केवल सबसे ऊपर वाली बकरी को लेकर।"
       },
       "client_strings": {
         "goat_on_point": "{point} पर बकरी",
@@ -3203,7 +3233,12 @@
         "How to play": "طريقة اللعب",
         "Two tigers start on the middle column of a 5x5 alquerque board, facing twenty goats stacked in four piles of five. The goat player moves first, sliding the top goat of a pile — or any single goat — to an empty neighbouring point.": "يبدأ نمران على العمود الأوسط من لوحة ألكويرك 5x5، في مواجهة عشرين ماعزًا مكدسة في أربع أكوام من خمسة. يتحرك لاعب الماعز أولًا، فيزلق الماعز العلوي من كومة — أو أي ماعز منفرد — إلى نقطة مجاورة فارغة.",
         "A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat. Capturing is never forced, and only one capture is allowed per turn.": "يخطو النمر إلى نقطة مجاورة فارغة، أو يأسر بالقفز فوق ماعز مجاور أو كومة مجاورة إلى النقطة الفارغة خلفها مباشرة، آخذًا الماعز العلوي فقط. الأسر ليس إجباريًا أبدًا، ولا يُسمح إلا بأسر واحد في كل دور.",
-        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "يفوز الماعز بمحاصرة النمرين معًا بحيث لا يستطيعان التحرك. يفوز النمران عندما لا يبقى ماعز أو عندما لا يستطيع الماعز التحرك. إذا مرت 250 حركة دون فائز، تنتهي اللعبة بالتعادل."
+        "The goats win by surrounding both tigers so they cannot move. The tigers win when no goats remain or the goats cannot move. If 250 moves pass with no winner, the game is a draw.": "يفوز الماعز بمحاصرة النمرين معًا بحيث لا يستطيعان التحرك. يفوز النمران عندما لا يبقى ماعز أو عندما لا يستطيع الماعز التحرك. إذا مرت 250 حركة دون فائز، تنتهي اللعبة بالتعادل.",
+        "The goats win by trapping both tigers; the tigers win by capturing the herd.": "يفوز الماعز بمحاصرة النمرين معًا؛ ويفوز النمران بأسر القطيع.",
+        "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.": "اللاعب 1 · 5 ماعز على b3 → الانتقال إلى c3. تحرك فقط الماعز العلوي من كومة. يبقى الآخرون وراءهم ، لذلك تبدأ خطوة واحدة في نشر حاجز دون التخلي عن النقطة الأصلية.",
+        "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.": "اللاعب 2 · نمر على c2 → الانتقال إلى b2. النمر يخطو جانبياً لإبقاء الطريق مفتوحاً. يحتاج النمر إلى عنزة بجواره ونقطة هبوط فارغة وراءه لالتقاطه.",
+        "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.": "اللاعب 1 · ماعز على c3 → الانتقال إلى b4. يفوز الماعز بمحاصرة النمرين معًا بحيث لا يستطيعان التحرك.",
+        "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.": "اللاعب 2 · نمر على c4 → الأسر بالقفز إلى a4. يخطو النمر إلى نقطة مجاورة فارغة، أو يأسر بالقفز فوق ماعز مجاور أو كومة مجاورة إلى النقطة الفارغة خلفها مباشرة، آخذًا الماعز العلوي فقط."
       },
       "client_strings": {
         "goat_on_point": "ماعز على {point}",
@@ -3372,5 +3407,40 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-bagh_bandi"
+  "game_addition_request_id_and_secret": "unpublished-example-bagh_bandi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The goats win by trapping both tigers; the tigers win by capturing the herd."
+      },
+      {
+        "text": "Player 1 · 5 goats on b3 → Move to c3. Move only the top goat off the pile. The others stay behind, so one move starts spreading a barrier without abandoning the original point.",
+        "move": {
+          "from": 11,
+          "to": 12
+        }
+      },
+      {
+        "text": "Player 2 · Tiger on c2 → Move to b2. The tiger steps sideways to keep a route open. A tiger needs a goat next to it and an empty landing point beyond to make a capture.",
+        "move": {
+          "from": 17,
+          "to": 16
+        }
+      },
+      {
+        "text": "Player 1 · Goat on c3 → Move to b4. The goats win by surrounding both tigers so they cannot move.",
+        "move": {
+          "from": 12,
+          "to": 6
+        }
+      },
+      {
+        "text": "Player 2 · Tiger on c4 → Capture by jumping to a4. A tiger steps to an empty neighbouring point, or captures by leaping over a neighbouring goat or pile to the empty point just beyond, taking only the top goat.",
+        "move": {
+          "from": 7,
+          "to": 5
+        }
+      }
+    ]
+  }
 }

@@ -162,7 +162,12 @@
       "short_description": "الداما الفريزية، من هولندا، هي لعبة الداما الوحيدة التي يأسر فيها الجنود إلى الأمام والجانب أيضًا. يتقدم لاعبان بقطعهما على الخانات الداكنة في لوحة 10 في 10، ويأسران بالقفز، حتى لا يبقى لدى طرف قطع أو حركات.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير.",
+        "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.": "القبض على أو شل الجيش المعارض. في المسودات الفريزية يمكن أن يلتقط القبض أيضا تشغيل على طول الرتب والملفات.",
+        "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "اللاعب 1 · حدد القطعة على b4 → انتقل إلى c5\nتقدم المدقق الأول قطريا في الفضاء.",
+        "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "اللاعب 2 · حدد القطعة على c7 → انتقل إلى d6\nيتحرك الخصم أقرب، مما يجعل الخطوط بين القطع تستحق الفحص.",
+        "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "اللاعب 1 · حدد القطعة على f4 → انتقل إلى g5\nتقدم مدقق آخر من تشكيل البداية. يمكن أن يعطي الخط الفضفاضة الخصم سلسلة من القفزات.",
+        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "اللاعب 2 · حدد القطعة على d6 → انتقل إلى b4 → انتقل إلى f4 → انتقل إلى h6\nالقفز ثلاث مرات في دورة واحدة. نفس المدقق يجب أن تستمر على طول تسلسل التقاط القانوني."
       }
     },
     "de": {
@@ -194,7 +199,12 @@
       "short_description": "Die friesische Dame aus den Niederlanden ist das einzige Damespiel, in dem Männer auch geradeaus und seitwärts schlagen. Zwei Spieler führen ihre Steine über die dunklen Felder eines 10-mal-10-Bretts und schlagen durch Springen, bis eine Seite keine Steine oder Züge mehr hat.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe.",
+        "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.": "Erfassen oder immobilisieren Sie die gegnerische Armee. In Friesischen Draughts fängt kann auch entlang Reihen und Akten laufen.",
+        "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "Spieler 1 · Figur auf b4 auswählen → Nach c5 ziehen\nDen ersten Checker diagonal in den Weltraum vorrücken.",
+        "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "Spieler 2 · Figur auf c7 auswählen → Nach d6 ziehen\nDer Gegner bewegt sich näher, so dass die Linien zwischen den Stücken wert zu untersuchen.",
+        "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "Spieler 1 · Figur auf f4 auswählen → Nach g5 ziehen\nVorrücken Sie einen weiteren Checker aus der Startformation. Eine lose Linie kann dem Gegner eine Sprungkette geben.",
+        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "Spieler 2 · Figur auf d6 auswählen → Nach b4 ziehen → Nach f4 ziehen → Nach h6 ziehen\nSpringt dreimal in einer Runde. Der gleiche Checker muss entlang der legalen Abfangsequenz weiterfahren."
       }
     },
     "es": {
@@ -226,7 +236,12 @@
       "short_description": "Las damas frisias, de los Países Bajos, son el único juego de damas donde los peones también capturan en recto y de lado. Dos jugadores avanzan sus piezas por las casillas oscuras de un tablero de 10 por 10, capturando con saltos, hasta que un bando se queda sin piezas o sin movimientos.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila.",
+        "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.": "Capturar o inmovilizar al ejército contrario. En las corrientes de corriente de Frisia las capturas también pueden correr a lo largo de filas y archivos.",
+        "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "Jugador 1 · Seleccionar pieza en b4 → Mover a c5\nAvance la primera ficha diagonalmente al espacio.",
+        "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "Jugador 2 · Seleccionar pieza en c7 → Mover a d6\nEl oponente se acerca, haciendo que las líneas entre piezas merezcan ser examinadas.",
+        "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "Jugador 1 · Seleccionar pieza en f4 → Mover a g5\nAvance otra ficha desde la formación inicial. Una línea suelta puede dar al oponente una cadena de saltos.",
+        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "Jugador 2 · Seleccionar pieza en d6 → Mover a b4 → Mover a f4 → Mover a h6\nSaltar tres veces en un turno. El mismo chequeo debe continuar a lo largo de la secuencia de captura legal."
       }
     },
     "fr": {
@@ -258,7 +273,12 @@
       "short_description": "Les dames frisonnes, des Pays-Bas, sont le seul jeu de dames où les pions capturent aussi tout droit et de côté. Deux joueurs font avancer leurs pièces sur les cases sombres d'un plateau de 10 sur 10, capturant par sauts, jusqu'à ce qu'un camp n'ait plus ni pièces ni coups.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée.",
+        "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.": "Capturer ou immobiliser l'armée adverse. Dans les tirages d'eau frisonnes, les captures peuvent aussi se dérouler dans les rangs et les fichiers.",
+        "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "Joueur 1 · Choisir la pièce en b4 → Déplacer en c5\nAvancez le premier vérificateur en diagonale dans l'espace.",
+        "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "Joueur 2 · Choisir la pièce en c7 → Déplacer en d6\nL'adversaire se rapproche, faisant les lignes entre les pièces mérite d'être examiné.",
+        "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "Joueur 1 · Choisir la pièce en f4 → Déplacer en g5\nAvancez un autre vérificateur de la formation de départ. Une ligne lâche peut donner à l'adversaire une chaîne de sauts.",
+        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "Joueur 2 · Choisir la pièce en d6 → Déplacer en b4 → Déplacer en f4 → Déplacer en h6\nSautez trois fois à un tour. Le même vérificateur doit continuer le long de la séquence de capture légale."
       }
     },
     "hi": {
@@ -290,7 +310,12 @@
       "short_description": "फ़्रीज़ियन ड्राफ्ट्स, नीदरलैंड से, एकमात्र ऐसा खेल है जहाँ मोहरे सीधे और बगल में भी मार सकते हैं। दो खिलाड़ी 10 गुणा 10 बोर्ड के गहरे घरों पर अपने मोहरे आगे बढ़ाते हैं और छलांग लगाकर मारते हैं, जब तक एक दल के पास न मोहरे बचें न चाल।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।",
+        "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.": "विरोधी सेना को पकड़ना या रोकना। फ्रीज़ियन ड्राइव्स में, रैंकों और फ़ाइलों के साथ भी पकड़ ले सकते हैं।",
+        "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "खिलाड़ी 1 · b4 की गोटी चुनें → c5 पर चलें\nपहले चेकर को अंतरिक्ष में डायगॉनिक रूप से आगे बढ़ाएं।",
+        "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "खिलाड़ी 2 · c7 की गोटी चुनें → d6 पर चलें\nविरोधी निकटता से आगे बढ़ता है, टुकड़ों के बीच की रेखाओं को देखने लायक बनाता है।",
+        "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "खिलाड़ी 1 · f4 की गोटी चुनें → g5 पर चलें\nप्रारंभिक प्रशिक्षण से एक और चेकर आगे बढ़ें। एक खाली लाइन प्रतिद्वंद्वी को कूदने की एक श्रृंखला दे सकती है।",
+        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "खिलाड़ी 2 · d6 की गोटी चुनें → b4 पर चलें → f4 पर चलें → h6 पर चलें\nएक मोड़ में तीन बार जूते। एक ही चेकर को कानूनी पकड़ के अनुक्रम के दौरान जारी रहना चाहिए।"
       }
     },
     "pt": {
@@ -322,7 +347,12 @@
       "short_description": "A dama frísia, dos Países Baixos, é o único jogo de damas em que os peões também capturam em frente e de lado. Dois jogadores avançam as suas peças pelas casas escuras de um tabuleiro de 10 por 10, capturando com saltos, até um lado ficar sem peças ou sem jogadas.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila.",
+        "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.": "Capture ou imobilize o exército oposto. Em tiras de ar frisas capturas também pode correr ao longo de fileiras e arquivos.",
+        "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "Jogador 1 · Selecionar peça em b4 → Mover para c5\nAvance o primeiro verificador diagonalmente para o espaço.",
+        "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "Jogador 2 · Selecionar peça em c7 → Mover para d6\nO oponente aproxima-se, fazendo as linhas entre peças que valem a pena examinar.",
+        "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "Jogador 1 · Selecionar peça em f4 → Mover para g5\nAvance outro verificador da formação inicial. Uma linha solta pode dar ao oponente uma cadeia de saltos.",
+        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "Jogador 2 · Selecionar peça em d6 → Mover para b4 → Mover para f4 → Mover para h6\nSalta três vezes de uma vez. O mesmo verificador deve continuar ao longo da sequência de captura legal."
       }
     },
     "zh": {
@@ -354,7 +384,12 @@
       "short_description": "弗里斯兰跳棋来自荷兰,是唯一允许普通棋子沿直线和横向吃子的跳棋。 两名玩家在 10 乘 10 棋盘的深色格上推进棋子,通过跳跃吃子,直到一方无子可走或无路可走。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。",
+        "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.": "夺取或使对立军队失去活动能力。在弗里斯兰河沿岸,捕捉的渔获物 也可以沿着军衔和档案进行",
+        "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.": "玩家 1 · 选择 b4 上的棋子 → 移到 c5\n将第一个对角检查器推进太空",
+        "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.": "玩家 2 · 选择 c7 上的棋子 → 移到 d6\n对手走近了一步 使两片之间的线线值得检查",
+        "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.": "玩家 1 · 选择 f4 上的棋子 → 移到 g5\n启动队形后再前排一个复选器。 松动的线可以给对手带来一连串跳跃。",
+        "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.": "玩家 2 · 选择 d6 上的棋子 → 移到 b4 → 移到 f4 → 移到 h6\n一次跳三次同一核对器必须沿着合法捕捉顺序继续。"
       }
     }
   },
@@ -4214,5 +4249,51 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture or immobilize the opposing army. In Frisian draughts captures can also run along ranks and files.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select piece on b4 → Move to c5\nAdvance the first checker diagonally into space.",
+        "move": {
+          "path": [
+            61,
+            52
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on c7 → Move to d6\nThe opponent moves closer, making the lines between pieces worth examining.",
+        "move": {
+          "path": [
+            32,
+            43
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on f4 → Move to g5\nAdvance another checker from the starting formation. A loose line can give the opponent a chain of jumps.",
+        "move": {
+          "path": [
+            65,
+            56
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on d6 → Move to b4 → Move to f4 → Move to h6\nJump three times in one turn. The same checker must continue along the legal capture sequence.",
+        "move": {
+          "path": [
+            43,
+            61,
+            65,
+            47
+          ]
+        }
+      }
+    ]
   }
 }

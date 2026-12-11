@@ -993,7 +993,12 @@
         "Hook monkeys into a chain and bank them before one drops; the first player to bank 10 monkeys wins.": "علّق القرود في سلسلة واحتفظ بها قبل أن يسقط أحدها؛ يفوز أول من يحتفظ بـ 10 قرود.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Hook monkeys into a chain. The first player to bank ten monkeys wins.": "القردة الخطاف في سلسلة. أول لاعب لبنك عشرة قرود يفوز.",
+        "Roll a four to hook the first monkey. It is still hanging in the chain and could be lost.": "لفة أربعة لربط القرد الأول. لا يزال معلقا في السلسلة ويمكن أن تضيع.",
+        "Try for another before banking. A five adds a second monkey; a one or two would have dropped both.": "حاولي مرة أخرى قبل أن تقومي بالبنوك. يضيف خمسة قردًا آخر ؛ واحد أو اثنين كانا سيسقطان كلاهما.",
+        "Bank the two monkeys. They are now safe and the turn passes to the other player.": "إصرف القردين، إنهما بأمان الآن والدوران يمر للاعب الآخر",
+        "The next player rolls a six and starts a new chain. They face the same choice between banking and risking another roll.": "اللاعب التالي لفات ستة ويبدأ سلسلة جديدة. يواجهون نفس الاختيار بين المصرفية والمخاطرة لفة أخرى."
       },
       "client_strings": {
         "bank": "احتفظ",
@@ -1029,7 +1034,12 @@
         "Hook monkeys into a chain and bank them before one drops; the first player to bank 10 monkeys wins.": "Hänge Affen zu einer Kette zusammen und sichere sie, bevor einer fällt; wer zuerst 10 Affen gesichert hat, gewinnt.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Hook monkeys into a chain. The first player to bank ten monkeys wins.": "Der erste Spieler, der zehn Affen bankiert, gewinnt.",
+        "Roll a four to hook the first monkey. It is still hanging in the chain and could be lost.": "Rollen Sie eine vier, um den ersten Affen zu haken. Es hängt immer noch in der Kette und könnte verloren gehen.",
+        "Try for another before banking. A five adds a second monkey; a one or two would have dropped both.": "Versuchen Sie, einen anderen vor dem Bankgeschäft. Eine fünf fügt einen zweiten Affen; ein oder zwei wäre beide fallen gelassen.",
+        "Bank the two monkeys. They are now safe and the turn passes to the other player.": "Bank die beiden Affen. Sie sind jetzt sicher und die Kurve geht an den anderen Spieler.",
+        "The next player rolls a six and starts a new chain. They face the same choice between banking and risking another roll.": "Der nächste Spieler rollt eine sechs und startet eine neue Kette. Sie stehen vor der gleichen Wahl zwischen Banking und Risiko einer weiteren Rolle."
       },
       "client_strings": {
         "bank": "Sichern",
@@ -1065,7 +1075,12 @@
         "Hook monkeys into a chain and bank them before one drops; the first player to bank 10 monkeys wins.": "Engancha monos en una cadena y guárdalos antes de que se caiga uno; gana el primero que guarde 10 monos.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Hook monkeys into a chain. The first player to bank ten monkeys wins.": "El primer jugador que atrape diez monos gana.",
+        "Roll a four to hook the first monkey. It is still hanging in the chain and could be lost.": "Rodar un cuatro para enganchar al primer mono. Todavía está colgando en la cadena y podría perderse.",
+        "Try for another before banking. A five adds a second monkey; a one or two would have dropped both.": "Intenta otro antes de la banca. Un cinco añade un segundo mono; uno o dos habría caído ambos.",
+        "Bank the two monkeys. They are now safe and the turn passes to the other player.": "Ahora están a salvo y el turno pasa al otro jugador.",
+        "The next player rolls a six and starts a new chain. They face the same choice between banking and risking another roll.": "El siguiente jugador lanza un seis y comienza una nueva cadena. Se enfrentan a la misma elección entre la banca y el riesgo de otro rollo."
       },
       "client_strings": {
         "bank": "Guardar",
@@ -1101,7 +1116,12 @@
         "Hook monkeys into a chain and bank them before one drops; the first player to bank 10 monkeys wins.": "Accrochez des singes en chaîne et mettez-les à l'abri avant qu'un tombe ; le premier à en garder 10 gagne.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Hook monkeys into a chain. The first player to bank ten monkeys wins.": "Le premier joueur à avoir dix singes gagne.",
+        "Roll a four to hook the first monkey. It is still hanging in the chain and could be lost.": "Roulez un quatre pour accrocher le premier singe. Il est toujours accroché dans la chaîne et pourrait être perdu.",
+        "Try for another before banking. A five adds a second monkey; a one or two would have dropped both.": "Un cinq ajoute un deuxième singe; un ou deux auraient lâché les deux.",
+        "Bank the two monkeys. They are now safe and the turn passes to the other player.": "Débarque les deux singes, ils sont maintenant en sécurité et le tour passe à l'autre joueur.",
+        "The next player rolls a six and starts a new chain. They face the same choice between banking and risking another roll.": "Le prochain joueur roule un six et commence une nouvelle chaîne. Ils font face au même choix entre la banque et le risque d'un autre rouleau."
       },
       "client_strings": {
         "bank": "Encaisser",
@@ -1137,7 +1157,12 @@
         "Hook monkeys into a chain and bank them before one drops; the first player to bank 10 monkeys wins.": "बंदरों की कड़ी बनाएँ और किसी के गिरने से पहले उन्हें जमा करें; 10 बंदर जमा करने वाला पहला खिलाड़ी जीतता है।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Hook monkeys into a chain. The first player to bank ten monkeys wins.": "चार बंदरों को एक जंजीर में ले लिया. पहला खिलाड़ी दस बंदरों को जीतता है.",
+        "Roll a four to hook the first monkey. It is still hanging in the chain and could be lost.": "पहले बंदर हुक करने के लिए चार रोल. यह अभी भी श्रृंखला में लटका है और खो सकता है.",
+        "Try for another before banking. A five adds a second monkey; a one or two would have dropped both.": "बैंक से पहले दूसरे के लिए कोशिश करो. एक पांच अन्य बंदर को एक दूसरे से जोड़ दो; एक या दो को छोड़ दिया होता.",
+        "Bank the two monkeys. They are now safe and the turn passes to the other player.": "दो बंदरों को बैंक. वे अब सुरक्षित हैं और दूसरे खिलाड़ी में जाने की बारी है.",
+        "The next player rolls a six and starts a new chain. They face the same choice between banking and risking another roll.": "अगले खिलाड़ी 6 बार एक नया चैन (g01 6 / 8)"
       },
       "client_strings": {
         "bank": "जमा करें",
@@ -1173,7 +1198,12 @@
         "Hook monkeys into a chain and bank them before one drops; the first player to bank 10 monkeys wins.": "Prenda macacos numa corrente e guarde-os antes que um caia; ganha o primeiro a guardar 10 macacos.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Hook monkeys into a chain. The first player to bank ten monkeys wins.": "Ganhe macacos numa corrente, o primeiro jogador a ganhar dez macacos.",
+        "Roll a four to hook the first monkey. It is still hanging in the chain and could be lost.": "Role um quatro para a gancho do primeiro macaco. Ainda está pendurado na corrente e pode ser perdido.",
+        "Try for another before banking. A five adds a second monkey; a one or two would have dropped both.": "Tenta outro antes de fazer o banco. Um cinco adiciona um segundo macaco; um ou dois teriam deixado cair ambos.",
+        "Bank the two monkeys. They are now safe and the turn passes to the other player.": "Banco os dois macacos. Eles estão agora seguros e a volta passa para o outro jogador.",
+        "The next player rolls a six and starts a new chain. They face the same choice between banking and risking another roll.": "O próximo jogador roda um seis e começa uma nova cadeia. Eles enfrentam a mesma escolha entre o banco e arriscar outro rolo."
       },
       "client_strings": {
         "bank": "Guardar",
@@ -1209,7 +1239,12 @@
         "Hook monkeys into a chain and bank them before one drops; the first player to bank 10 monkeys wins.": "把猴子一只只勾成链并在掉落前存起来；最先存满10只猴子的玩家获胜。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Hook monkeys into a chain. The first player to bank ten monkeys wins.": "将猴子钩成链条 银行10只猴子的第一个玩家赢",
+        "Roll a four to hook the first monkey. It is still hanging in the chain and could be lost.": "滚四号,第一只猴子被勾上 仍然挂在链子上,可能迷路",
+        "Try for another before banking. A five adds a second monkey; a one or two would have dropped both.": "在银行业前尝试再试一次。 五国会再加一只猴子;一两只就会同时掉下来。",
+        "Bank the two monkeys. They are now safe and the turn passes to the other player.": "银行两只猴子,现在安全了 转弯到另一个玩家",
+        "The next player rolls a six and starts a new chain. They face the same choice between banking and risking another roll.": "下一个玩家滚动一个 6 键并启动一个新的链。 他们面对相同的选择, 选择银行和冒险再滚动 。"
       },
       "client_strings": {
         "bank": "存入",
@@ -1237,5 +1272,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-barrel_of_monkeys"
+  "game_addition_request_id_and_secret": "unpublished-example-barrel_of_monkeys",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Hook monkeys into a chain. The first player to bank ten monkeys wins."
+      },
+      {
+        "text": "Roll a four to hook the first monkey. It is still hanging in the chain and could be lost.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Try for another before banking. A five adds a second monkey; a one or two would have dropped both.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Bank the two monkeys. They are now safe and the turn passes to the other player.",
+        "move": {
+          "a": "bank"
+        }
+      },
+      {
+        "text": "The next player rolls a six and starts a new chain. They face the same choice between banking and risking another roll.",
+        "move": {
+          "a": "roll"
+        }
+      }
+    ],
+    "vary_seed": true
+  }
 }

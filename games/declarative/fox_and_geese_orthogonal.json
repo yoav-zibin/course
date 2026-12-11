@@ -1850,7 +1850,11 @@
       "game_logic_rules": "Las 13 ocas empiezan. Una oca avanza un punto (hacia abajo en el tablero) o se mueve de lado. El zorro se mueve un punto en horizontal o vertical, o captura una oca adyacente al saltar al punto libre justo detrás. Puede encadenar capturas o parar tras cualquier salto. Las ocas ganan si acorralan al zorro. El zorro gana cuando quedan cuatro ocas o las ocas no pueden mover. En otro caso, 60 jugadas consecutivas sin captura son tablas.",
       "game_ui_rules": "Las ocas empiezan. Toca una oca resaltada y luego un punto marcado. En el turno del zorro, elige un destino marcado. Una × indica un salto que captura una oca. Tras saltar, elige otro destino o termina la secuencia.",
       "tutorial_strings": {
-        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "El zorro se mueve o salta por líneas rectas. Puede encadenar saltos o acabar el turno. Las ocas avanzan o se mueven de lado y ganan si atrapan al zorro. El zorro gana cuando quedan cuatro ocas. Sesenta jugadas sin captura son tablas."
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "El zorro se mueve o salta por líneas rectas. Puede encadenar saltos o acabar el turno. Las ocas avanzan o se mueven de lado y ganan si atrapan al zorro. El zorro gana cuando quedan cuatro ocas. Sesenta jugadas sin captura son tablas.",
+        "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "Los gansos tratan de atrapar al zorro, el zorro atrapa a los gansos saltando y gana cuando sólo quedan cuatro.",
+        "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "Avance un ganso hacia el territorio del zorro. Un rebaño compacto hace que sea más difícil para el zorro para conseguir detrás de la línea.",
+        "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "El zorro cambia de plazas para preservar una ruta de escape y buscar un ganso con espacio abierto más allá de ella.",
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Trae otro ganso hacia adelante. El rebaño necesita quitar plazas de aterrizaje, así como acercarse al zorro."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1896,7 +1900,11 @@
       "game_logic_rules": "Les 13 oies commencent. Une oie avance d’un point vers le bas du plateau ou sur le côté. Le renard se déplace d’un point horizontalement ou verticalement. Il capture une oie voisine en sautant sur le point libre juste derrière elle. Il peut enchaîner les captures ou s’arrêter après chaque saut. Les oies gagnent si elles piègent le renard. Le renard gagne s’il reste quatre oies ou si les oies ne peuvent plus bouger. Sinon, 60 coups de suite sans capture donnent une partie nulle.",
       "game_ui_rules": "Les oies commencent. Touchez une oie en surbrillance puis un point marqué. Au tour du renard, choisissez un point d’arrivée marqué. Un × indique un saut qui capture une oie. Après le saut, choisissez un autre point ou terminez la série.",
       "tutorial_strings": {
-        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "Le renard se déplace ou saute en ligne droite. Il peut continuer ses sauts ou passer. Les oies avancent ou vont de côté et gagnent si elles piègent le renard. Le renard gagne quand il reste quatre oies. Soixante coups sans prise donnent une nulle."
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "Le renard se déplace ou saute en ligne droite. Il peut continuer ses sauts ou passer. Les oies avancent ou vont de côté et gagnent si elles piègent le renard. Le renard gagne quand il reste quatre oies. Soixante coups sans prise donnent une nulle.",
+        "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "Les oies tentent de piéger le renard. Le renard capture les oies en sautant et gagne quand il ne reste que quatre.",
+        "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "Avancez une oie vers le territoire du renard. Un troupeau compact rend plus difficile pour le renard de se retrouver derrière la ligne.",
+        "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "Le renard change de carré pour préserver une voie d'évasion et chercher une oie avec un espace ouvert au-delà.",
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Le troupeau doit enlever les places de débarquement et s'approcher du renard."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1942,7 +1950,11 @@
       "game_logic_rules": "Die 13 Gänse beginnen. Eine Gans zieht einen Punkt nach vorne (auf dem Brett nach unten) oder zur Seite. Der Fuchs zieht einen Punkt waagerecht oder senkrecht oder schlägt eine benachbarte Gans, indem er auf den freien Punkt direkt dahinter springt. Er kann weitere Gänse schlagen oder nach jedem Sprung aufhören. Die Gänse gewinnen, wenn sie den Fuchs einschließen. Der Fuchs gewinnt, wenn vier Gänse übrig sind oder keine Gans ziehen kann. Sonst endet die Partie nach 60 Zügen in Folge ohne Schlagen unentschieden.",
       "game_ui_rules": "Die Gänse beginnen. Tippe zuerst auf eine markierte Gans, dann auf ein markiertes Feld. Wähle im Zug des Fuchses ein markiertes Zielfeld. Ein × kennzeichnet einen Sprung, der eine Gans schlägt. Springe danach weiter oder beende die Sprungfolge.",
       "tutorial_strings": {
-        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "Der Fuchs zieht oder springt gerade. Weitere Sprünge sind freiwillig. Die Gänse ziehen vorwärts oder seitwärts und gewinnen, wenn sie den Fuchs einschließen. Bei vier Gänsen gewinnt der Fuchs. Sechzig Züge ohne Schlag führen zum Remis."
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "Der Fuchs zieht oder springt gerade. Weitere Sprünge sind freiwillig. Die Gänse ziehen vorwärts oder seitwärts und gewinnen, wenn sie den Fuchs einschließen. Bei vier Gänsen gewinnt der Fuchs. Sechzig Züge ohne Schlag führen zum Remis.",
+        "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "Die Gänse versuchen, den Fuchs zu fangen. Der Fuchs fängt Gänse durch Springen und gewinnt, wenn nur noch vier übrig sind.",
+        "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "Eine Gans in Richtung des Fuchsgebiets. Eine kompakte Herde macht es schwieriger für den Fuchs, hinter die Linie zu kommen.",
+        "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "Der Fuchs wechselt Quadrate, um eine Fluchtroute zu erhalten und nach einer Gans mit offenem Raum darüber zu suchen.",
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Bringt eine andere Gans nach vorne, die Herde muss Landungsplätze wegnehmen und sich dem Fuchs nähern."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1988,7 +2000,11 @@
       "game_logic_rules": "Os 13 gansos começam. Um ganso anda um ponto para a frente (para baixo no tabuleiro) ou para o lado. A raposa anda um ponto na horizontal ou na vertical, ou salta por cima de um ganso adjacente até ao ponto livre logo atrás para o capturar. Pode encadear capturas ou parar após qualquer salto. Os gansos ganham se cercarem a raposa. A raposa ganha quando restam quatro gansos ou os gansos já não podem jogar. Caso contrário, 60 jogadas seguidas sem captura dão empate.",
       "game_ui_rules": "Os gansos começam. Toque num ganso destacado e depois num ponto marcado. Na vez da raposa, escolha um destino marcado. Um × indica um salto que captura um ganso. Depois de saltar, escolha outro destino ou encerre a sequência.",
       "tutorial_strings": {
-        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "A raposa move ou salta em linha reta. Pode continuar a saltar ou terminar a vez. Os gansos avançam ou andam de lado e vencem se prenderem a raposa. A raposa vence quando restarem quatro gansos. Sessenta jogadas sem captura dão empate."
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "A raposa move ou salta em linha reta. Pode continuar a saltar ou terminar a vez. Os gansos avançam ou andam de lado e vencem se prenderem a raposa. A raposa vence quando restarem quatro gansos. Sessenta jogadas sem captura dão empate.",
+        "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "Os gansos tentam prender a raposa. A raposa apanha gansos saltando e ganha quando apenas quatro permanecem.",
+        "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "Avancem um ganso em direção ao território da raposa, um rebanho compacto torna mais difícil para a raposa ficar atrás da linha.",
+        "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "A raposa muda de quadrados para preservar uma rota de fuga e procurar um ganso com espaço aberto além dela.",
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "Traga outro ganso para a frente. O rebanho precisa tirar praças de pouso, bem como aproximar-se da raposa."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2034,7 +2050,11 @@
       "game_logic_rules": "13 只鹅先走。鹅每次向前（朝棋盘下方）或横向走一格。狐狸每次横向或纵向走一格，也可跳过相邻的鹅，落在它正后方的空点上并吃掉它。狐狸可以连跳，也可以跳一次后结束回合。鹅困住狐狸即获胜。只剩四只鹅或鹅无棋可走时，狐狸获胜。其他情况下，连续 60 步未吃子则为和棋。",
       "game_ui_rules": "鹅先走。点击高亮的鹅，再点击一个标记点。轮到狐狸时，选择标记的落点。× 表示跳跃可吃掉一只鹅。跳跃后，可以选择另一落点继续跳，或结束连跳。",
       "tutorial_strings": {
-        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "狐狸沿直线移动或跳吃。狐狸可以继续跳吃，也可以结束回合。鹅向前或横向移动，困住狐狸获胜。只剩四只鹅时狐狸获胜。连续六十步未吃子则和棋。"
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "狐狸沿直线移动或跳吃。狐狸可以继续跳吃，也可以结束回合。鹅向前或横向移动，困住狐狸获胜。只剩四只鹅时狐狸获胜。连续六十步未吃子则和棋。",
+        "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "狐狸跳着捉到鹅 并且只要剩下四个就赢了",
+        "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "一只小羊群让狐狸更难躲到后面",
+        "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "狐狸改变方形 以保留一条逃生路线 寻找一只有开放空间的鹅",
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "羊群需要把方块移开 接近狐狸"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2080,7 +2100,11 @@
       "game_logic_rules": "13 हंस पहले चलते हैं। हंस एक स्थान आगे (पट पर नीचे) या बगल में चलता है। लोमड़ी एक स्थान आड़ा या सीधा चलती है, या बगल के हंस के ऊपर से ठीक पीछे के खाली स्थान पर कूदकर उसे पकड़ती है। लोमड़ी अगली छलाँग लगा सकती है या किसी भी छलाँग के बाद रुक सकती है। लोमड़ी को घेरने पर हंस जीतते हैं। चार हंस बचने पर या हंसों की कोई चाल न होने पर लोमड़ी जीतती है। अन्यथा लगातार 60 चालों में कोई हंस न पकड़े जाने पर खेल बराबर होता है।",
       "game_ui_rules": "पहले हंस चलते हैं। किसी चिह्नित हंस पर टैप करें, फिर चिह्नित स्थान चुनें। लोमड़ी की बारी में चिह्नित स्थान चुनें। × वाली छलाँग में एक हंस पकड़ा जाता है। फिर अगला स्थान चुनें या छलाँगों का क्रम समाप्त करें।",
       "tutorial_strings": {
-        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "लोमड़ी सीधी रेखा में चलती या कूदती है। वह कूद जारी रख सकती है या बारी खत्म कर सकती है। हंस आगे या बगल चलते हैं और लोमड़ी को फँसाकर जीतते हैं। चार हंस बचने पर लोमड़ी जीतती है। साठ चालों तक कोई पकड़ न होने पर ड्रॉ होता है।"
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "लोमड़ी सीधी रेखा में चलती या कूदती है। वह कूद जारी रख सकती है या बारी खत्म कर सकती है। हंस आगे या बगल चलते हैं और लोमड़ी को फँसाकर जीतते हैं। चार हंस बचने पर लोमड़ी जीतती है। साठ चालों तक कोई पकड़ न होने पर ड्रॉ होता है।",
+        "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "गॉरी जब सिर्फ चार साल के होते हैं तो इन्हें निगलकर ले लेती है ।",
+        "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "पहले से ही कचरा के क्षेत्र की ओर एक जाल। एक पक्का झुण्ड रेखा के पीछे जाने के लिए मुश्किल बना देता है।",
+        "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "पथ को सुरक्षित रखने के लिए पथ को हटाएँ और इसके पार के खुले अंतरिक्ष से एक चक्र की तलाश करें.",
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "झुंड को सीढ़ी से और उस पर से होकर उस पर से पत्थर निकालना पड़ता है ।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2126,7 +2150,11 @@
       "game_logic_rules": "يبدأ الإوز الثلاثة عشر. تتحرك الإوزة نقطة واحدة إلى الأمام (أسفل اللوحة) أو جانبًا. يتحرك الثعلب نقطة واحدة أفقيًا أو رأسيًا، أو يقفز فوق إوزة مجاورة إلى النقطة الفارغة خلفها مباشرةً لأسرها. يمكنه متابعة الأسر أو التوقف بعد أي قفزة. يفوز الإوز إذا حاصر الثعلب. يفوز الثعلب عند بقاء أربع إوزات أو عجز الإوز عن الحركة. وفي غير ذلك تنتهي المباراة بالتعادل بعد 60 نقلة متتالية بلا أسر.",
       "game_ui_rules": "يبدأ الإوز. اضغط على إوزة مميزة ثم على نقطة محددة. في دور الثعلب اختر نقطة وصول محددة. تشير × إلى قفزة تأسر إوزة. بعد القفز اختر نقطة وصول أخرى أو أنهِ سلسلة القفزات.",
       "tutorial_strings": {
-        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "يتحرك الثعلب أو يقفز على خطوط مستقيمة. يمكنه مواصلة القفز أو إنهاء دوره. يمشي الإوز إلى الأمام أو الجانب ويفوز بحصار الثعلب. يفوز الثعلب عند بقاء أربع إوزات. ستون حركة دون أسر تعني التعادل."
+        "The fox moves or jumps along straight lines. It may continue jumping or end its turn. The geese move forward or sideways and win if they trap the fox. The fox wins when four geese remain. Sixty moves without a capture draw.": "يتحرك الثعلب أو يقفز على خطوط مستقيمة. يمكنه مواصلة القفز أو إنهاء دوره. يمشي الإوز إلى الأمام أو الجانب ويفوز بحصار الثعلب. يفوز الثعلب عند بقاء أربع إوزات. ستون حركة دون أسر تعني التعادل.",
+        "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain.": "يحاول الأوز فخ الثعلب. الثعلب يمسك الأوز عن طريق القفز ويفوز عندما تبقى أربعة فقط.",
+        "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.": "تقدم أوزة نحو أراضي الثعلب. قطيع صغير يجعل من الصعب على الثعلب الحصول على وراء الخط.",
+        "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.": "يغير الثعلب المربعات للحفاظ على طريق الهروب والبحث عن أوزة مع مساحة مفتوحة وراءها.",
+        "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.": "أحضر أوزة أخرى للأمام. يحتاج القطيع إلى أخذ مربعات الهبوط وكذلك الاقتراب من الثعلب."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2166,5 +2194,33 @@
         "waiting_platform": "في انتظار المنصة…"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The geese try to trap the fox. The fox catches geese by jumping and wins when only four remain."
+      },
+      {
+        "text": "Advance a goose toward the fox's territory. A compact flock makes it harder for the fox to get behind the line.",
+        "move": {
+          "from": 6,
+          "to": 13
+        }
+      },
+      {
+        "text": "The fox changes squares to preserve an escape route and look for a goose with open space beyond it.",
+        "move": {
+          "from": 16,
+          "to": 23
+        }
+      },
+      {
+        "text": "Bring another goose forward. The flock needs to take away landing squares as well as approach the fox.",
+        "move": {
+          "from": 7,
+          "to": 14
+        }
+      }
+    ]
   }
 }

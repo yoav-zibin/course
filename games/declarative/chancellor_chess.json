@@ -2378,7 +2378,11 @@
       "game_logic_rules": "العب الشطرنج على رقعة تسعة في تسعة. يجمع المستشار حركة القلعة والحصان. يتحرك الملك مربعين عند التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل.",
       "game_ui_rules": "يبدأ الأبيض. اضغط على قطعة عليها علامة ثم على مربع مميز، أو اسحب القطعة إليه. يشير C إلى المستشار الذي يتحرك كالرخ أو يقفز كالحصان. عند وصول بيدق إلى الصف الأخير اختر قطعة ترقيته.",
       "tutorial_strings": {
-        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "العب الشطرنج على رقعة تسعة في تسعة. يجمع المستشار حركة القلعة والحصان. يتحرك الملك مربعين عند التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل."
+        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "العب الشطرنج على رقعة تسعة في تسعة. يجمع المستشار حركة القلعة والحصان. يتحرك الملك مربعين عند التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل.",
+        "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "كش ملك الخصم. المستشار يجمع بين حركة الفارس والرخ.",
+        "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "اللاعب 1 · مستشار لدى الأبيض على f1 → انتقل إلى e3\nاقفز المستشار فوق خط البيدق إلى e3. لا حاجة إلى مسار واضح لهذه الخطوة على شكل فارس.",
+        "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "اللاعب 2 · بيدق لدى الأسود على a8 → انتقل إلى a6\nالأسود يتقدم في مربعين البيدق ، مدعيا الفضاء على الجناح.",
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "اللاعب 1 · مستشار لدى الأبيض على e3 → انتقل إلى e4\nانزلق المستشار مباشرة إلى الملف الإلكتروني مثل الغراب. يمكن لقطعة واحدة استخدام أنماط الحركة على المنعطفات المختلفة."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -2413,7 +2417,11 @@
       "game_logic_rules": "Schach auf 9 mal 9. Der Kanzler vereint Turm und Springer. Der König zieht bei der Rochade zwei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis.",
       "game_ui_rules": "Weiß beginnt. Tippe auf eine markierte Figur und danach auf ein hervorgehobenes Feld oder ziehe die Figur dorthin. C steht für den Kanzler, der wie ein Turm zieht oder wie ein Springer springt. Erreicht ein Bauer die letzte Reihe, wählst du seine Umwandlung.",
       "tutorial_strings": {
-        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Schach auf 9 mal 9. Der Kanzler vereint Turm und Springer. Der König zieht bei der Rochade zwei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis."
+        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Schach auf 9 mal 9. Der Kanzler vereint Turm und Springer. Der König zieht bei der Rochade zwei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis.",
+        "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "Schachmat der gegnerische König. Der Kanzler kombiniert die Bewegung eines Ritters und eines Hahns.",
+        "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "Spieler 1 · Weiß · Kanzler auf f1 → Nach e3 ziehen\nÜber die Pfandlinie springen Sie den Kanzler zu e3. Für diesen ritterförmigen Zug ist kein klarer Weg erforderlich.",
+        "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "Spieler 2 · Schwarz · Bauer auf a8 → Nach a6 ziehen\nSchwarz rückt die a-pawn zwei Quadrate, die Platz auf der Flanke.",
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Spieler 1 · Weiß · Kanzler auf e3 → Nach e4 ziehen\nSchieben Sie den Kanzler wie ein Hahn die E-Datei gerade nach oben. Ein einzelnes Stück kann beide Bewegungsmuster auf verschiedenen Drehungen verwenden."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -2448,7 +2456,11 @@
       "game_logic_rules": "Ajedrez en 9 por 9. El canciller combina torre y caballo. El rey mueve dos casillas en el enroque. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas.",
       "game_ui_rules": "Empiezan las blancas. Toca una pieza marcada y luego una casilla resaltada, o arrastra la pieza. La C identifica al canciller, que se mueve como una torre o salta como un caballo. Elige la promoción al llegar con un peón a la última fila.",
       "tutorial_strings": {
-        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Ajedrez en 9 por 9. El canciller combina torre y caballo. El rey mueve dos casillas en el enroque. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas."
+        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Ajedrez en 9 por 9. El canciller combina torre y caballo. El rey mueve dos casillas en el enroque. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas.",
+        "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "Jaque mate el rey contrario. El canciller combina el movimiento de un caballero y una torre.",
+        "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "Jugador 1 · canciller de Blancas en f1 → Mover a e3\nSalta el canciller sobre la línea de peón a e3. No se necesita un camino claro para este movimiento en forma de caballero.",
+        "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "Jugador 2 · peón de Negras en a8 → Mover a a6\nBlack avanza dos cuadras, reclamando espacio en el flanco.",
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Jugador 1 · canciller de Blancas en e3 → Mover a e4\nDeslice el canciller hacia arriba del archivo electrónico como una torre. Una sola pieza puede utilizar ambos patrones de movimiento en diferentes giros."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2483,7 +2495,11 @@
       "game_logic_rules": "Échecs sur 9 par 9. Le chancelier combine tour et cavalier. Le roi avance de deux cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle.",
       "game_ui_rules": "Les blancs commencent. Touchez une pièce marquée puis une case en surbrillance, ou faites glisser la pièce. Le C désigne le chancelier, qui se déplace comme une tour ou saute comme un cavalier. Choisissez la promotion lorsqu’un pion atteint la dernière rangée.",
       "tutorial_strings": {
-        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Échecs sur 9 par 9. Le chancelier combine tour et cavalier. Le roi avance de deux cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle."
+        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Échecs sur 9 par 9. Le chancelier combine tour et cavalier. Le roi avance de deux cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle.",
+        "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "Vérifiez le roi adverse. Le chancelier combine le mouvement d'un chevalier et d'un rook.",
+        "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "Joueur 1 · chancelier des Blancs en f1 → Déplacer en e3\nSautez le chancelier sur la ligne de pion à e3. Aucun chemin clair n'est nécessaire pour ce mouvement en forme de chevalier.",
+        "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "Joueur 2 · pion des Noirs en a8 → Déplacer en a6\nLe noir avance le pion a deux carrés, revendiquant de l'espace sur le flanc.",
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Joueur 1 · chancelier des Blancs en e3 → Déplacer en e4\nFaites glisser le chancelier droit vers le haut du fichier électronique comme un rook. Une seule pièce peut utiliser les deux motifs de mouvement sur différents tours."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2518,7 +2534,11 @@
       "game_logic_rules": "9 गुणा 9 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा चलता है। कैसलिंग में राजा दो घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी।",
       "game_ui_rules": "सफ़ेद पहले चलता है। निशान वाली गोटी पर टैप करें, फिर चमकते खाने पर टैप करें या गोटी वहाँ खींचें। C चांसलर है, जो हाथी की तरह सीधा चलता है या घोड़े की तरह छलाँग लगाता है। प्यादा आखिरी पंक्ति तक पहुँचे तो उसकी पदोन्नति चुनें।",
       "tutorial_strings": {
-        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "9 गुणा 9 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा चलता है। कैसलिंग में राजा दो घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी।"
+        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "9 गुणा 9 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा चलता है। कैसलिंग में राजा दो घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी।",
+        "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "विपरीत राजा की जांच करें। कैंसर एक नायक और एक रॉक के आंदोलन को जोड़ता है।",
+        "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "खिलाड़ी 1 · f1 पर सफ़ेद पक्ष का चांसलर → e3 पर चलें\nचैनल को ई 3 पर पवन लाइन से ऊपर ले जाओ। इस चट्टान-आकार के आंदोलन के लिए कोई स्पष्ट मार्ग आवश्यक नहीं है।",
+        "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "खिलाड़ी 2 · a8 पर काला पक्ष का प्यादा → a6 पर चलें\nकाले दो वर्गों को आगे बढ़ाता है, जो फ्लैंड पर स्थान की मांग करता है।",
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "खिलाड़ी 1 · e3 पर सफ़ेद पक्ष का चांसलर → e4 पर चलें\nचैनल को सीधे ई-फ़ाइल को एक पत्थर की तरह खींचें। एक टुकड़ा विभिन्न मोड़ों पर दोनों आंदोलन पैटर्न का उपयोग कर सकता है।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2553,7 +2573,11 @@
       "game_logic_rules": "Xadrez em 9 por 9. O chanceler combina torre e cavalo. O rei move duas casas no roque. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam.",
       "game_ui_rules": "As brancas começam. Toque numa peça marcada e depois numa casa destacada, ou arraste a peça. C indica o chanceler, que se move como uma torre ou salta como um cavalo. Escolha a promoção quando um peão chegar à última fileira.",
       "tutorial_strings": {
-        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Xadrez em 9 por 9. O chanceler combina torre e cavalo. O rei move duas casas no roque. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam."
+        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Xadrez em 9 por 9. O chanceler combina torre e cavalo. O rei move duas casas no roque. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam.",
+        "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "Checkmate o rei oposto. O chanceler combina o movimento de um cavaleiro e uma torre.",
+        "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "Jogador 1 · chanceler das Brancas em f1 → Mover para e3\nSalte o chanceler sobre a linha de penhora para e3. Não é necessário caminho claro para este movimento em forma de cavaleiro.",
+        "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "Jogador 2 · peão das Pretas em a8 → Mover para a6\nPreto avança os dois quadrados do a-pawn, reivindicando espaço no flanco.",
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "Jogador 1 · chanceler das Brancas em e3 → Mover para e4\nDeslize o chanceler para cima do arquivo eletrônico como uma torre. Uma única peça pode usar ambos os padrões de movimento em diferentes voltas."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2588,7 +2612,11 @@
       "game_logic_rules": "在 9×9 棋盘上下棋。大臣可像车或马走。王车易位时王向任一侧移动两格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。",
       "game_ui_rules": "白方先走。点选带标记的棋子，再点高亮格，也可以直接拖动棋子。C 代表宰相，可像车一样直行或像马一样跳跃。兵到达对方底线时，请选择升变棋子。",
       "tutorial_strings": {
-        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "在 9×9 棋盘上下棋。大臣可像车或马走。王车易位时王向任一侧移动两格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。"
+        "Play chess on a 9 by 9 board. The chancellor combines rook and knight. The king moves two squares in either direction when castling. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "在 9×9 棋盘上下棋。大臣可像车或马走。王车易位时王向任一侧移动两格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。",
+        "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.": "将对立的国王交还议长把骑士和骑士的动作 结合起来",
+        "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.": "玩家 1 · 白方宰相位于f1 → 移到 e3\n跳过当铺的议长跳到 e3 。 不需要明确的路径来进行这个骑士形的动作 。",
+        "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.": "玩家 2 · 黑方兵位于a8 → 移到 a6\n黑色推进了两片角的一只大awn 并占据了侧翼的空间",
+        "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.": "玩家 1 · 白方宰相位于e3 → 移到 e4\n将议长像车一样直接从电子文件上滑动。 一块可以使用两种运动模式, 在不同方向上 。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2618,5 +2646,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-chancellor_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-chancellor_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king. The chancellor combines the movement of a knight and a rook.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · White chancellor on f1 → Move to e3\nJump the chancellor over the pawn line to e3. No clear path is needed for this knight-shaped move.",
+        "move": {
+          "from": 77,
+          "to": 58,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 2 · Black pawn on a8 → Move to a6\nBlack advances the a-pawn two squares, claiming space on the flank.",
+        "move": {
+          "from": 9,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 1 · White chancellor on e3 → Move to e4\nSlide the chancellor straight up the e-file like a rook. A single piece can use both movement patterns on different turns.",
+        "move": {
+          "from": 58,
+          "to": 49,
+          "promote": 0
+        }
+      }
+    ]
+  }
 }

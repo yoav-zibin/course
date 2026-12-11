@@ -238,7 +238,11 @@
       "game_logic_rules": "La posición inicial, los turnos y las otras piezas siguen las reglas del ajedrez. El peón Berolina avanza una casilla en diagonal hacia una casilla libre. Desde la fila inicial puede avanzar dos por la misma diagonal si ambas están libres. Captura una casilla de frente. Si un avance doble cruza la casilla frente a un peón enemigo, este puede ocupar esa casilla de frente en la jugada siguiente y retirar el peón que avanzó dos. Al llegar a la última fila promociona a dama, torre, alfil o caballo. El enroque requiere que el rey y la torre no se hayan movido, el camino esté libre y ninguna casilla del trayecto del rey esté atacada. El jaque mate gana. Hay tablas por ahogado, triple repetición, cincuenta jugadas por lado sin avance de peón ni captura, o material insuficiente. Cualquiera puede abandonar.",
       "game_ui_rules": "Selecciona una pieza marcada y luego toca un destino o arrastra la pieza seleccionada. El ámbar indica la última jugada y el rojo indica un rey en jaque. El tablero se orienta hacia ti. Elige una pieza al promocionar.",
       "tutorial_strings": {
-        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "Los peones avanzan en diagonal y capturan de frente. Desde la fila inicial pueden avanzar dos casillas libres por la misma diagonal. Da jaque mate para ganar."
+        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "Los peones avanzan en diagonal y capturan de frente. Desde la fila inicial pueden avanzar dos casillas libres por la misma diagonal. Da jaque mate para ganar.",
+        "Read the new pawn lines and checkmate the opposing king.": "Variante de ajedrez de 1926. Los peones avanzan en diagonal y capturan de frente. Da jaque mate al rey contrario.",
+        "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "Jugador 1 · Seleccionar peón Blancas en h2 → Mover a f4. Este peón puede mover dos cuadrados diagonalmente en su primer movimiento. Limpia el archivo h para la torre detrás de él.",
+        "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "Jugador 2 · Seleccionar peón Negras en g7 → Mover a f6. El peón contrario también avanza diagonalmente. A diferencia de un peón de ajedrez ordinario, amenaza la plaza directamente delante de ella.",
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Seleccionar torre Blancas en h1 → Capturar en h7. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
       },
       "client_strings": {
         "white": "Blancas",
@@ -288,7 +292,11 @@
       "game_logic_rules": "La position initiale, les tours et les autres pièces suivent les échecs. Un pion Berolina avance d’une case en diagonale vers une case vide. De sa rangée initiale il peut avancer de deux cases sur la même diagonale si elles sont libres. Il prend d’une case tout droit. Si un double pas traverse la case juste devant un pion ennemi, ce pion peut avancer sur cette case au prochain tour et prendre le pion qui a avancé de deux cases. À la dernière rangée il se promeut en dame, tour, fou ou cavalier. Le roque est permis si ni le roi ni la tour n’ont bougé, si le chemin est libre et si le roi ne part pas, ne traverse pas et n’arrive pas sur une case attaquée. Le mat gagne. Pat, triple répétition, cinquante coups par camp sans déplacement de pion ni capture et matériel insuffisant font nulle. Chaque camp peut abandonner.",
       "game_ui_rules": "Sélectionnez une pièce marquée puis touchez une destination ou faites glisser cette pièce. L’ambre indique le dernier coup et le rouge un roi en échec. Le plateau vous fait face. Choisissez la pièce lors d’une promotion.",
       "tutorial_strings": {
-        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "Les pions avancent en diagonale et prennent tout droit. De leur rangée initiale ils peuvent avancer de deux cases libres sur la même diagonale. Faites mat pour gagner."
+        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "Les pions avancent en diagonale et prennent tout droit. De leur rangée initiale ils peuvent avancer de deux cases libres sur la même diagonale. Faites mat pour gagner.",
+        "Read the new pawn lines and checkmate the opposing king.": "Faites mat au roi adverse.",
+        "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "Joueur 1 · Choisir pion Blancs en h2 → Aller en f4. Ce pion peut déplacer deux carrés en diagonale sur son premier mouvement. Il efface le fichier h pour le rook derrière lui.",
+        "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "Joueur 2 · Choisir pion Noirs en g7 → Aller en f6. Le pion adverse avance aussi en diagonale. Contrairement à un pion d'échecs ordinaire, il menace la place directement devant lui.",
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Choisir tour Blancs en h1 → Prendre en h7. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
       },
       "client_strings": {
         "white": "Blancs",
@@ -338,7 +346,11 @@
       "game_logic_rules": "Grundstellung, Zugfolge und andere Figuren entsprechen Schach. Der Berolinabauer zieht ein Feld diagonal vorwärts auf ein freies Feld. Von seiner Ausgangsreihe darf er auf derselben Diagonale zwei freie Felder vorziehen. Er schlägt ein Feld gerade vorwärts. Überspringt er bei einem Doppelschritt das Feld direkt vor einem gegnerischen Bauern, darf dieser im nächsten Zug dorthin vorziehen und den vorgerückten Bauern entfernen. Auf der letzten Reihe wird er zur Dame, zum Turm, Läufer oder Springer. Rochade ist erlaubt, wenn König und Turm ungezogen sind, der Weg frei ist und der König weder von einem angegriffenen Feld startet noch eines betritt oder überquert. Matt gewinnt. Patt, dreifache Wiederholung, fünfzig Züge je Seite ohne Bauernzug oder Schlagzug sowie unzureichendes Material führen zum Remis. Jede Seite kann aufgeben.",
       "game_ui_rules": "Wähle eine markierte Figur. Tippe auf ein Zielfeld oder ziehe die gewählte Figur dorthin. Bernstein markiert den letzten Zug, Rot einen König im Schach. Das Brett ist deiner Seite zugewandt. Wähle die Umwandlungsfigur, wenn sie angeboten wird.",
       "tutorial_strings": {
-        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "Bauern ziehen diagonal und schlagen gerade. Von der Ausgangsreihe dürfen sie diagonal zwei freie Felder ziehen. Matt gewinnt."
+        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "Bauern ziehen diagonal und schlagen gerade. Von der Ausgangsreihe dürfen sie diagonal zwei freie Felder ziehen. Matt gewinnt.",
+        "Read the new pawn lines and checkmate the opposing king.": "Setze den gegnerischen König matt.",
+        "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "Spieler 1 · Weiß: Bauer auf h2 wählen → Nach f4 ziehen. Dieser Bauer kann zwei Quadrate diagonal bewegen, wenn er zuerst bewegt wird. Er löscht die h-Datei für den hinter ihm liegenden Hahn.",
+        "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "Spieler 2 · Schwarz: Bauer auf g7 wählen → Nach f6 ziehen. Der gegnerische Bauer geht auch diagonal vor. Anders als ein gewöhnlicher Schachfigurenspieler bedroht er das Quadrat direkt vor ihm.",
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Weiß: Turm auf h1 wählen → Auf h7 schlagen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
       },
       "client_strings": {
         "white": "Weiß",
@@ -388,7 +400,11 @@
       "game_logic_rules": "A posição inicial, os turnos e as outras peças seguem o xadrez. Um peão Berolina avança uma casa livre na diagonal. Da fileira inicial pode avançar duas casas na mesma diagonal se ambas estiverem livres. Captura uma casa diretamente à frente. Se um passo duplo atravessar a casa à frente de um peão adversário, ele pode avançar diretamente para aquela casa no turno seguinte e remover o peão que avançou duas casas. Na última fileira, o peão vira dama, torre, bispo ou cavalo. O roque exige que rei e torre não tenham se movido, o caminho esteja livre e o rei não comece, passe ou termine em uma casa atacada. Xeque-mate vence. Afogamento, tripla repetição, cinquenta lances por lado sem avanço de peão ou captura e material insuficiente dão empate. Qualquer lado pode abandonar.",
       "game_ui_rules": "Escolha uma peça marcada e toque numa casa de destino ou arraste a peça. O âmbar indica o último lance, e o vermelho indica o rei em xeque. O tabuleiro está virado para o seu lado. Escolha a peça ao promover.",
       "tutorial_strings": {
-        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "Os peões avançam na diagonal e capturam em frente. Da fileira inicial podem avançar duas casas livres na mesma diagonal. Dê xeque-mate para vencer."
+        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "Os peões avançam na diagonal e capturam em frente. Da fileira inicial podem avançar duas casas livres na mesma diagonal. Dê xeque-mate para vencer.",
+        "Read the new pawn lines and checkmate the opposing king.": "Dê xeque-mate no rei adversário.",
+        "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "Jogador 1 · Escolher peão Brancas em h2 → Mover para f4. Este peão pode mover dois quadrados em diagonal no seu primeiro movimento. Ele limpa o arquivo h para a torre atrás dele.",
+        "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "Jogador 2 · Escolher peão Pretas em g7 → Mover para f6. O peão oposto também avança diagonalmente. Ao contrário de um peão de xadrez comum, ameaça o quadrado diretamente em frente a ele.",
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Escolher torre Brancas em h1 → Capturar em h7. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
       },
       "client_strings": {
         "white": "Brancas",
@@ -438,7 +454,11 @@
       "game_logic_rules": "开局站位、轮流走棋和其他棋子遵循国际象棋规则。柏林兵向前斜走一格空位；从起始行可沿同一斜线走两格，两格都须为空。兵直向前一格吃子。若斜走两格经过敌兵正前方，敌兵可在紧接的一回合直走到经过格，并吃掉刚走两格的兵。到达底线的兵必须升变为后、车、象或马。王车易位时王和车必须从未移动，两者之间无棋子，且王的起点、经过格和终点都未受攻击。将死获胜。逼和、三次重复局面、双方各五十步没有动兵或吃子、以及子力不足判和。双方都可以认输。",
       "game_ui_rules": "先选有标记的棋子，再点目标格或拖动所选棋子。琥珀色标出上一步，红色标出被将军的王。棋盘朝向你的一方。升变时选择新棋子。",
       "tutorial_strings": {
-        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "兵斜向前走、直向前吃，从起始行可沿同一斜线走两格空位。将死对方获胜。"
+        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "兵斜向前走、直向前吃，从起始行可沿同一斜线走两格空位。将死对方获胜。",
+        "Read the new pawn lines and checkmate the opposing king.": "利用全新的兵线将死对方国王。",
+        "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "玩家 1 · 选择 h2 的白方兵 → 走到 f4. 此当子可以移动两个对角, 第一次移动时可以清除后面的 Rook 文件的 h 文件 。",
+        "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "玩家 2 · 选择 g7 的黑方兵 → 走到 f6. 相对的当子也从对角进取。 与普通的象棋当子不同, 它直接威胁到正方形正前方。",
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · 选择 h1 的白方车 → 吃到 h7. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
       },
       "client_strings": {
         "white": "白方",
@@ -488,7 +508,11 @@
       "game_logic_rules": "शुरुआती स्थिति, बारी और अन्य मोहरे शतरंज जैसे हैं। बेरोलीना प्यादा तिरछे आगे की एक खाली खाने में चलता है। शुरुआती पंक्ति से उसी तिरछी दिशा में दो खाली खाने चल सकता है। वह सीधे आगे एक खाने में पकड़ता है। यदि दो-खाना चाल शत्रु प्यादे के ठीक सामने से गुज़रे, तो वह शत्रु अगली चाल में उस खाने पर सीधे चलकर दोगुना चला प्यादा पकड़ सकता है। आखिरी पंक्ति तक पहुँचा प्यादा रानी, हाथी, ऊँट या घोड़ा बनता है। कैसलिंग तभी करें जब राजा और हाथी पहले न चले हों, रास्ता खाली हो और राजा न किसी हमलावर खाने में हो, न उससे गुज़रे, न उस पर पहुँचे। मात जीत है। गतिरोध, तीसरी पुनरावृत्ति, प्यादे की चाल या पकड़ के बिना हर पक्ष की पचास चालें और अपर्याप्त मोहरे बराबरी हैं। कोई भी पक्ष हार मान सकता है।",
       "game_ui_rules": "चिह्नित मोहरा चुनें, फिर गंतव्य खाने पर टैप करें या चुने मोहरे को खींचें। अंबर पिछली चाल और लाल शाह वाला राजा दिखाता है। बोर्ड आपकी तरफ़ है। पदोन्नति पर नया मोहरा चुनें।",
       "tutorial_strings": {
-        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "प्यादे तिरछे चलते और सीधे पकड़ते हैं। शुरुआती पंक्ति से उसी तिरछी दिशा में दो खाली खाने चल सकते हैं। मात देकर जीतें।"
+        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "प्यादे तिरछे चलते और सीधे पकड़ते हैं। शुरुआती पंक्ति से उसी तिरछी दिशा में दो खाली खाने चल सकते हैं। मात देकर जीतें।",
+        "Read the new pawn lines and checkmate the opposing king.": "विरोधी राजा को मात दें।",
+        "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "खिलाड़ी 1 · h2 पर सफ़ेद प्यादा चुनें → f4 तक चलें. यह पैदल दो वर्ग को दूसरी चाल पर ले जा सकता है. यह हाथी के पीछे उसके लिए h-file को स्पष्ट करता है.",
+        "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "खिलाड़ी 2 · g7 पर काला प्यादा चुनें → f6 तक चलें. विरोधी पैदल भी तेज़ी से प्रगति करता है ।",
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · h1 पर सफ़ेद हाथी चुनें → h7 पर पकड़ें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
       },
       "client_strings": {
         "white": "सफ़ेद",
@@ -538,7 +562,11 @@
       "game_logic_rules": "الوضع الابتدائي وتعاقب الأدوار وسائر القطع كما في الشطرنج. يتحرك بيدق بيرولينا خانة فارغة مائلة إلى الأمام. ويستطيع من صف البداية التحرك خانتين فارغتين على القطر نفسه. يأسر خانة واحدة إلى الأمام مباشرة. إذا مرّ التحرك المزدوج عبر الخانة أمام بيدق خصم مباشرة، جاز لذلك البيدق التقدم إلى تلك الخانة في النقلة التالية وأسر البيدق المتقدم. عند الصف الأخير يترقى البيدق إلى وزير أو رخ أو فيل أو حصان. يجوز التبييت إذا لم يتحرك الملك والرخ، وكانت الخانات بينهما خالية ولم يبدأ الملك من خانة مهددة أو يعبرها أو يصل إليها. يفوز كش مات. الخنق والتكرار ثلاث مرات ومرور خمسين نقلة لكل طرف دون تحريك بيدق أو أسر ونقص قطع الإماتة تؤدي إلى التعادل. يمكن لأي طرف الاستسلام.",
       "game_ui_rules": "اختر قطعة مميزة ثم اضغط خانة هدف أو اسحب القطعة المختارة. الكهرماني يبيّن النقلة السابقة والأحمر الملك المهدد. الرقعة تواجه لونك. اختر القطعة عند الترقية.",
       "tutorial_strings": {
-        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "تتحرك البيادق مائلة وتأسر إلى الأمام مباشرة. ويمكنها من صف البداية التقدم خانتين فارغتين على القطر نفسه. يفوز كش مات."
+        "Pawns walk diagonally, capture straight ahead, and may take an unobstructed diagonal double step from their starting rank. Checkmate to win.": "تتحرك البيادق مائلة وتأسر إلى الأمام مباشرة. ويمكنها من صف البداية التقدم خانتين فارغتين على القطر نفسه. يفوز كش مات.",
+        "Read the new pawn lines and checkmate the opposing king.": "حقق كش مات لملك الخصم.",
+        "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.": "اللاعب 1 · اختر بيدق الأبيض في h2 → انتقل إلى f4. هذا البيدق يمكن أن يحرك مربعين قطريا في أول تحرك له. فإنه يمسح ملف h للرخ وراء ذلك.",
+        "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.": "اللاعب 2 · اختر بيدق الأسود في g7 → انتقل إلى f6. البيدق المتعارض يتقدم أيضا قطريا. على عكس بيدق الشطرنج العادي ، فإنه يهدد المربع الموجود أمامه مباشرة.",
+        "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · اختر رخ الأبيض في h1 → أسر في h7. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
       },
       "client_strings": {
         "white": "الأبيض",
@@ -2778,6 +2806,40 @@
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\"><rect width=\"640\" height=\"360\" fill=\"#203638\"/><path d=\"M35 60 95 120 35 180M605 60l-60 60 60 60\" fill=\"none\" stroke=\"#b6a575\" stroke-width=\"3\"/><g transform=\"translate(160 20)\"><rect x=\"0\" y=\"0\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"40\" y=\"0\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"80\" y=\"0\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"120\" y=\"0\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"160\" y=\"0\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"200\" y=\"0\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"240\" y=\"0\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"280\" y=\"0\" width=\"40\" height=\"40\" fill=\"#788f86\"/><g transform=\"translate(283 2) scale(0.5)\"><g stroke=\"#d3d9c8\" stroke-width=\"2.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"#254746\"><path d=\"M34 8v15m-7-8h14\" fill=\"none\" stroke-width=\"3\"/><path d=\"M19 36q-9-12 5-13 6 0 10 6 5-6 10-6 14 1 5 13l-5 13H24Z\"/><path d=\"M25 43h18\" stroke=\"#8baa9e\"/><path d=\"M21 49h26l4 8H17l4-8Z\"/><rect x=\"15\" y=\"57\" width=\"38\" height=\"5\" rx=\"2.5\"/></g></g><rect x=\"0\" y=\"40\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"40\" y=\"40\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"80\" y=\"40\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"120\" y=\"40\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"160\" y=\"40\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"200\" y=\"40\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"240\" y=\"40\" width=\"40\" height=\"40\" fill=\"#c6ae5e\"/><g transform=\"translate(243 42) scale(0.5)\"><g stroke=\"#263b39\" stroke-width=\"2.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"#fff2d6\"><path d=\"M16 20 25 29l9-14 9 14 9-9-4 26H20Z\"/><circle cx=\"15\" cy=\"18\" r=\"3\"/><circle cx=\"34\" cy=\"12\" r=\"3\"/><circle cx=\"53\" cy=\"18\" r=\"3\"/><path d=\"M23 42h22\" stroke=\"#95775b\"/><path d=\"M21 49h26l4 8H17l4-8Z\"/><rect x=\"15\" y=\"57\" width=\"38\" height=\"5\" rx=\"2.5\"/></g></g><rect x=\"280\" y=\"40\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"0\" y=\"80\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"40\" y=\"80\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"80\" y=\"80\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"120\" y=\"80\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"160\" y=\"80\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"200\" y=\"80\" width=\"40\" height=\"40\" fill=\"#788f86\"/><g transform=\"translate(203 82) scale(0.5)\"><g stroke=\"#263b39\" stroke-width=\"2.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"#fff2d6\"><path d=\"M34 8v15m-7-8h14\" fill=\"none\" stroke-width=\"3\"/><path d=\"M19 36q-9-12 5-13 6 0 10 6 5-6 10-6 14 1 5 13l-5 13H24Z\"/><path d=\"M25 43h18\" stroke=\"#95775b\"/><path d=\"M21 49h26l4 8H17l4-8Z\"/><rect x=\"15\" y=\"57\" width=\"38\" height=\"5\" rx=\"2.5\"/></g></g><rect x=\"240\" y=\"80\" width=\"40\" height=\"40\" fill=\"#c6ae5e\"/><rect x=\"280\" y=\"80\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"0\" y=\"120\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"40\" y=\"120\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"80\" y=\"120\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"120\" y=\"120\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"160\" y=\"120\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"200\" y=\"120\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"240\" y=\"120\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"280\" y=\"120\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"0\" y=\"160\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"40\" y=\"160\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"80\" y=\"160\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"120\" y=\"160\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"160\" y=\"160\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"200\" y=\"160\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"240\" y=\"160\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"280\" y=\"160\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"0\" y=\"200\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"40\" y=\"200\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"80\" y=\"200\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"120\" y=\"200\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"160\" y=\"200\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"200\" y=\"200\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"240\" y=\"200\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"280\" y=\"200\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"0\" y=\"240\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"40\" y=\"240\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"80\" y=\"240\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"120\" y=\"240\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"160\" y=\"240\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"200\" y=\"240\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"240\" y=\"240\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"280\" y=\"240\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"0\" y=\"280\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"40\" y=\"280\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"80\" y=\"280\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"120\" y=\"280\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"160\" y=\"280\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"200\" y=\"280\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/><rect x=\"240\" y=\"280\" width=\"40\" height=\"40\" fill=\"#788f86\"/><rect x=\"280\" y=\"280\" width=\"40\" height=\"40\" fill=\"#e6d8ba\"/></g><rect x=\"159\" y=\"19\" width=\"322\" height=\"322\" fill=\"none\" stroke=\"#d9c89c\" stroke-width=\"2\"/></svg>"
           }
         ]
+      }
+    ]
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Read the new pawn lines and checkmate the opposing king."
+      },
+      {
+        "text": "Player 1 · Select White pawn on h2 → Move to f4. This pawn can move two squares diagonally on its first move. It clears the h-file for the rook behind it.",
+        "move": {
+          "fr": 6,
+          "fc": 7,
+          "tr": 4,
+          "tc": 5
+        }
+      },
+      {
+        "text": "Player 2 · Select Black pawn on g7 → Move to f6. The opposing pawn also advances diagonally. Unlike an ordinary chess pawn, it threatens the square directly in front of it.",
+        "move": {
+          "fr": 1,
+          "fc": 6,
+          "tr": 2,
+          "tc": 5
+        }
+      },
+      {
+        "text": "Player 1 · Select White rook on h1 → Capture on h7. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
+        "move": {
+          "fr": 7,
+          "fc": 7,
+          "tr": 1,
+          "tc": 7
+        }
       }
     ]
   }

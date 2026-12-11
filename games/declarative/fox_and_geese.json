@@ -2659,7 +2659,10 @@
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "إذا مرت 60 نقلة دون فائز، يفوز الثعلب إذا أسر خمس إوزات على الأقل، وإلا فاز الإوز.",
         "The fox steps one point along a line, or jumps over a goose to the empty point beyond to capture it.": "يتقدم الثعلب نقطة واحدة على طول الخط، أو يقفز فوق إوزة إلى النقطة الفارغة خلفها مباشرة لأسرها.",
         "The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move.": "يفوز الثعلب بأسر تسع إوزات. ويفوز الإوز بمحاصرة الثعلب بحيث لا يستطيع التحرك.",
-        "The geese move first. A goose steps one point along a line and cannot jump.": "الإوز يتحرك أولًا. يتقدم الإوز نقطة واحدة على طول الخط ولا يمكنه القفز."
+        "The geese move first. A goose steps one point along a line and cannot jump.": "الإوز يتحرك أولًا. يتقدم الإوز نقطة واحدة على طول الخط ولا يمكنه القفز.",
+        "Player 2 · Row 3, column 2: goose → Move to b4. The goose advances to reduce the fox’s room. A line of geese is stronger if a fox cannot land behind a gap.": "اللاعب 2 · الصف 3، العمود 2: إوزة → انتقل إلى b4. تتقدم الأوزة لتقليل غرفة الثعلب. يكون خط الإوز أقوى إذا لم يتمكن الثعلب من الهبوط خلف فجوة.",
+        "Player 1 · Row 4, column 4: fox → Move to c4. The fox moves toward open space. It needs a legal landing beyond a goose to jump over and capture it.": "اللاعب 1 · الصف 4، العمود 4: ثعلب → انتقل إلى c4. الثعلب يتحرك نحو الفضاء المفتوح. يحتاج إلى هبوط قانوني وراء أوزة للقفز فوقها والقبض عليها.",
+        "Player 2 · Row 3, column 1: goose → Move to a4. The geese win by trapping the fox so it cannot move.": "اللاعب 2 · الصف 3، العمود 1: إوزة → انتقل إلى a4. ويفوز الإوز بمحاصرة الثعلب بحيث لا يستطيع التحرك."
       },
       "client_strings": {
         "cell_fox": "الصف {row}، العمود {column}: ثعلب",
@@ -2700,7 +2703,10 @@
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "Wenn 60 Züge ohne Sieger vergehen, gewinnt der Fuchs, wenn er mindestens fünf Gänse geschlagen hat, sonst gewinnen die Gänse.",
         "The fox steps one point along a line, or jumps over a goose to the empty point beyond to capture it.": "Der Fuchs geht einen Punkt entlang einer Linie oder springt über eine Gans auf den leeren Punkt dahinter, um sie zu schlagen.",
         "The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move.": "Der Fuchs gewinnt, wenn er neun Gänse schlägt. Die Gänse gewinnen, wenn sie den Fuchs so einkreisen, dass er sich nicht mehr bewegen kann.",
-        "The geese move first. A goose steps one point along a line and cannot jump.": "Die Gänse ziehen zuerst. Eine Gans geht einen Punkt entlang einer Linie und kann nicht springen."
+        "The geese move first. A goose steps one point along a line and cannot jump.": "Die Gänse ziehen zuerst. Eine Gans geht einen Punkt entlang einer Linie und kann nicht springen.",
+        "Player 2 · Row 3, column 2: goose → Move to b4. The goose advances to reduce the fox’s room. A line of geese is stronger if a fox cannot land behind a gap.": "Spieler 2 · Zeile 3, Spalte 2: Gans → Nach b4 ziehen. Die Gans geht voran, um den Raum des Fuchses zu reduzieren. Eine Linie Gänse ist stärker, wenn ein Fuchs nicht hinter einer Lücke landen kann.",
+        "Player 1 · Row 4, column 4: fox → Move to c4. The fox moves toward open space. It needs a legal landing beyond a goose to jump over and capture it.": "Spieler 1 · Zeile 4, Spalte 4: Fuchs → Nach c4 ziehen. Der Fuchs bewegt sich in Richtung des offenen Raumes. Er braucht eine legale Landung jenseits einer Gans, um über sie zu springen und sie zu fangen.",
+        "Player 2 · Row 3, column 1: goose → Move to a4. The geese win by trapping the fox so it cannot move.": "Spieler 2 · Zeile 3, Spalte 1: Gans → Nach a4 ziehen. Die Gänse gewinnen, wenn sie den Fuchs so einkreisen, dass er sich nicht mehr bewegen kann."
       },
       "client_strings": {
         "cell_fox": "Zeile {row}, Spalte {column}: Fuchs",
@@ -2741,7 +2747,10 @@
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "Si pasan 60 jugadas sin ganador, el zorro gana si ha capturado al menos cinco gansos; si no, ganan los gansos.",
         "The fox steps one point along a line, or jumps over a goose to the empty point beyond to capture it.": "El zorro avanza un punto por una línea, o salta sobre un ganso hasta el punto vacío de detrás para capturarlo.",
         "The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move.": "El zorro gana capturando nueve gansos. Los gansos ganan atrapando al zorro para que no pueda moverse.",
-        "The geese move first. A goose steps one point along a line and cannot jump.": "Los gansos mueven primero. Un ganso avanza un punto por una línea y no puede saltar."
+        "The geese move first. A goose steps one point along a line and cannot jump.": "Los gansos mueven primero. Un ganso avanza un punto por una línea y no puede saltar.",
+        "Player 2 · Row 3, column 2: goose → Move to b4. The goose advances to reduce the fox’s room. A line of geese is stronger if a fox cannot land behind a gap.": "Jugador 2 · Fila 3, columna 2: ganso → Mover a b4. El ganso avanza para reducir la habitación del zorro. Una línea de gansos es más fuerte si un zorro no puede aterrizar detrás de una brecha.",
+        "Player 1 · Row 4, column 4: fox → Move to c4. The fox moves toward open space. It needs a legal landing beyond a goose to jump over and capture it.": "Jugador 1 · Fila 4, columna 4: zorro → Mover a c4. El zorro se mueve hacia el espacio abierto. Necesita un aterrizaje legal más allá de un ganso para saltar y capturarlo.",
+        "Player 2 · Row 3, column 1: goose → Move to a4. The geese win by trapping the fox so it cannot move.": "Jugador 2 · Fila 3, columna 1: ganso → Mover a a4. Los gansos ganan atrapando al zorro para que no pueda moverse."
       },
       "client_strings": {
         "cell_fox": "Fila {row}, columna {column}: zorro",
@@ -2782,7 +2791,10 @@
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "Si 60 coups passent sans vainqueur, le renard gagne s'il a capturé au moins cinq oies, sinon les oies gagnent.",
         "The fox steps one point along a line, or jumps over a goose to the empty point beyond to capture it.": "Le renard avance d'un point le long d'une ligne, ou saute par-dessus une oie jusqu'au point vide situé derrière pour la capturer.",
         "The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move.": "Le renard gagne en capturant neuf oies. Les oies gagnent en piégeant le renard pour qu'il ne puisse plus bouger.",
-        "The geese move first. A goose steps one point along a line and cannot jump.": "Les oies jouent en premier. Une oie avance d'un point le long d'une ligne et ne peut pas sauter."
+        "The geese move first. A goose steps one point along a line and cannot jump.": "Les oies jouent en premier. Une oie avance d'un point le long d'une ligne et ne peut pas sauter.",
+        "Player 2 · Row 3, column 2: goose → Move to b4. The goose advances to reduce the fox’s room. A line of geese is stronger if a fox cannot land behind a gap.": "Joueur 2 · Ligne 3, colonne 2 : oie → Déplacer en b4. La poule avance pour réduire la salle des renards. Une lignée d'oies est plus forte si un renard ne peut pas atterrir derrière un trou.",
+        "Player 1 · Row 4, column 4: fox → Move to c4. The fox moves toward open space. It needs a legal landing beyond a goose to jump over and capture it.": "Joueur 1 · Ligne 4, colonne 4 : renard → Déplacer en c4. Le renard se dirige vers l'espace ouvert. Il a besoin d'un atterrissage légal au-delà d'une oie pour sauter et le capturer.",
+        "Player 2 · Row 3, column 1: goose → Move to a4. The geese win by trapping the fox so it cannot move.": "Joueur 2 · Ligne 3, colonne 1 : oie → Déplacer en a4. Les oies gagnent en piégeant le renard pour qu'il ne puisse plus bouger."
       },
       "client_strings": {
         "cell_fox": "Ligne {row}, colonne {column} : renard",
@@ -2823,7 +2835,10 @@
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "यदि 60 चालों में कोई विजेता नहीं बनता, तो लोमड़ी तब जीतती है जब उसने कम से कम पाँच हंस पकड़े हों, वरना हंस जीतते हैं।",
         "The fox steps one point along a line, or jumps over a goose to the empty point beyond to capture it.": "लोमड़ी एक रेखा के साथ एक बिंदु आगे बढ़ती है, या किसी हंस के ऊपर से कूदकर उसके पीछे के खाली बिंदु पर जाकर उसे पकड़ लेती है।",
         "The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move.": "लोमड़ी नौ हंस पकड़कर जीतती है। हंस लोमड़ी को इस तरह फँसाकर जीतते हैं कि वह हिल न सके।",
-        "The geese move first. A goose steps one point along a line and cannot jump.": "हंस पहले चलते हैं। एक हंस एक रेखा के साथ एक बिंदु आगे बढ़ता है और कूद नहीं सकता।"
+        "The geese move first. A goose steps one point along a line and cannot jump.": "हंस पहले चलते हैं। एक हंस एक रेखा के साथ एक बिंदु आगे बढ़ता है और कूद नहीं सकता।",
+        "Player 2 · Row 3, column 2: goose → Move to b4. The goose advances to reduce the fox’s room. A line of geese is stronger if a fox cannot land behind a gap.": "खिलाड़ी 2 · पंक्ति 3, स्तंभ 2: हंस → b4 पर चलें. अगर एक जगह पर एक जगह का कोई फैला हुआ इलाका नहीं हो तो यह बहुत मज़बूत है ।",
+        "Player 1 · Row 4, column 4: fox → Move to c4. The fox moves toward open space. It needs a legal landing beyond a goose to jump over and capture it.": "खिलाड़ी 1 · पंक्ति 4, स्तंभ 4: लोमड़ी → c4 पर चलें. यह एक ऐसा जहाज़ है जिसे किसी जगह से बाहर उतरने के लिए किसी जगह से जाना पड़ता है ।",
+        "Player 2 · Row 3, column 1: goose → Move to a4. The geese win by trapping the fox so it cannot move.": "खिलाड़ी 2 · पंक्ति 3, स्तंभ 1: हंस → a4 पर चलें. हंस लोमड़ी को इस तरह फँसाकर जीतते हैं कि वह हिल न सके।"
       },
       "client_strings": {
         "cell_fox": "पंक्ति {row}, स्तंभ {column}: लोमड़ी",
@@ -2864,7 +2879,10 @@
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "Se 60 jogadas passarem sem vencedor, a raposa vence se capturou pelo menos cinco gansos; caso contrário, os gansos vencem.",
         "The fox steps one point along a line, or jumps over a goose to the empty point beyond to capture it.": "A raposa avança um ponto ao longo de uma linha, ou pula sobre um ganso até o ponto vazio logo atrás para capturá-lo.",
         "The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move.": "A raposa vence capturando nove gansos. Os gansos vencem prendendo a raposa para que ela não possa se mover.",
-        "The geese move first. A goose steps one point along a line and cannot jump.": "Os gansos jogam primeiro. Um ganso avança um ponto ao longo de uma linha e não pode pular."
+        "The geese move first. A goose steps one point along a line and cannot jump.": "Os gansos jogam primeiro. Um ganso avança um ponto ao longo de uma linha e não pode pular.",
+        "Player 2 · Row 3, column 2: goose → Move to b4. The goose advances to reduce the fox’s room. A line of geese is stronger if a fox cannot land behind a gap.": "Jogador 2 · Linha 3, coluna 2: ganso → Mover para b4. O ganso avança para reduzir a sala de raposa. Uma linha de gansos é mais forte se uma raposa não pode pousar atrás de um vazio.",
+        "Player 1 · Row 4, column 4: fox → Move to c4. The fox moves toward open space. It needs a legal landing beyond a goose to jump over and capture it.": "Jogador 1 · Linha 4, coluna 4: raposa → Mover para c4. A raposa se move para o espaço aberto, precisa de uma aterragem legal para além de um ganso para saltar e capturá-lo.",
+        "Player 2 · Row 3, column 1: goose → Move to a4. The geese win by trapping the fox so it cannot move.": "Jogador 2 · Linha 3, coluna 1: ganso → Mover para a4. Os gansos vencem prendendo a raposa para que ela não possa se mover."
       },
       "client_strings": {
         "cell_fox": "Linha {row}, coluna {column}: raposa",
@@ -2905,7 +2923,10 @@
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "如果 60 步后仍无胜负，狐狸俘获至少五只鹅则获胜，否则鹅获胜。",
         "The fox steps one point along a line, or jumps over a goose to the empty point beyond to capture it.": "狐狸沿线前进一步，或跳过一只鹅落到其后方的空点上将其俘获。",
         "The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move.": "狐狸俘获九只鹅即获胜。鹅困住狐狸使其无法移动即获胜。",
-        "The geese move first. A goose steps one point along a line and cannot jump.": "鹅先走。一只鹅沿线前进一步，不能跳跃。"
+        "The geese move first. A goose steps one point along a line and cannot jump.": "鹅先走。一只鹅沿线前进一步，不能跳跃。",
+        "Player 2 · Row 3, column 2: goose → Move to b4. The goose advances to reduce the fox’s room. A line of geese is stronger if a fox cannot land behind a gap.": "玩家 2 · 第 3 行，第 2 列：鹅 → 移到 b4. 一只鹅在缩小狐狸房间方面大有作为。 如果狐狸不能在空隙后降落,那么鹅的队伍就更强大了。",
+        "Player 1 · Row 4, column 4: fox → Move to c4. The fox moves toward open space. It needs a legal landing beyond a goose to jump over and capture it.": "玩家 1 · 第 4 行，第 4 列：狐狸 → 移到 c4. 狐狸向开放空间移动,需要合法着陆 跳过鹅,然后捕捉它",
+        "Player 2 · Row 3, column 1: goose → Move to a4. The geese win by trapping the fox so it cannot move.": "玩家 2 · 第 3 行，第 1 列：鹅 → 移到 a4. 鹅困住狐狸使其无法移动即获胜。"
       },
       "client_strings": {
         "cell_fox": "第 {row} 行，第 {column} 列：狐狸",
@@ -3076,5 +3097,33 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-fox_and_geese"
+  "game_addition_request_id_and_secret": "unpublished-example-fox_and_geese",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move."
+      },
+      {
+        "text": "Player 2 · Row 3, column 2: goose → Move to b4. The goose advances to reduce the fox’s room. A line of geese is stronger if a fox cannot land behind a gap.",
+        "move": {
+          "from": 7,
+          "to": 14
+        }
+      },
+      {
+        "text": "Player 1 · Row 4, column 4: fox → Move to c4. The fox moves toward open space. It needs a legal landing beyond a goose to jump over and capture it.",
+        "move": {
+          "from": 16,
+          "to": 15
+        }
+      },
+      {
+        "text": "Player 2 · Row 3, column 1: goose → Move to a4. The geese win by trapping the fox so it cannot move.",
+        "move": {
+          "from": 6,
+          "to": 13
+        }
+      }
+    ]
+  }
 }

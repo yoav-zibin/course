@@ -2502,7 +2502,11 @@
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. شريكك يجلس قبالتك وتُجمع نقاطكما. تُظهر الطاولة صاحب الدور والفائز بالأكلة السابقة. يرمز ◆ إلى الحكم الدائم، ويرمز ★ إلى الأحمق. إذا بدأت الأكلة بالأحمق، تحدد الورقة التالية الفئة المطلوبة.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "احرس الـXXI والـI والمهرج: فكل منها يساوي ملكًا.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Nineteen tricks are played; the side with more points wins.": "تُلعب تسع عشرة أكلة؛ والجانب صاحب النقاط الأكثر يفوز.",
+        "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "اللاعب 2 · العب A♥. قيادة الآس للتنافس على خدعة تحتوي على بطاقات قيمة. يجلس شريكك مقابل ويشارك النتيجة.",
+        "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "اللاعب 3 · العب C♥. اتبع القلوب مع الفارس. حفظ ينسخ لحالة حيث لا يمكنك اتباع الدعوى بقيادة.",
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "اللاعب 4 · العب K♥. النقاط: الملوك 5، الملكات 4، الفرسان 3، الأولاد 2، الحكمان XXI وI والمهرج 5 لكل منها، وكل ما عداها 1/2 (تُحسب النقاط مضاعفة)."
       },
       "client_strings": {
         "title": "تاروتشي",
@@ -2537,7 +2541,11 @@
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Dein Partner sitzt dir gegenüber und ihr sammelt gemeinsam Punkte. Auf dem Tisch siehst du, wer am Zug ist und wer den letzten Stich gewonnen hat. ◆ kennzeichnet einen festen Trumpf, ★ den Narren. Wird der Narr ausgespielt, bestimmt die nächste Karte die Farbe.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "Hüte die XXI, die I und den Narren: Jeder ist einen König wert.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Nineteen tricks are played; the side with more points wins.": "Neunzehn Stiche werden gespielt; die Seite mit mehr Punkten gewinnt.",
+        "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "Spieler 2 · A♥ spielen. Führen Sie ein Ass, um für einen Trick mit wertvollen Karten konkurrieren. Ihr Partner sitzt gegenüber und teilt das Ergebnis.",
+        "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "Spieler 3 · C♥ spielen. Folgen Sie Herzen mit dem Cavalier. Speichern Sie Trumpfe für eine Situation, in der Sie nicht dem vorgeführten Anzug folgen können.",
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Spieler 4 · K♥ spielen. Punkte: Könige 5, Damen 4, Reiter 3, Buben 2, Trümpfe XXI und I und der Narr je 5, alles andere 1/2 (die Punkte werden doppelt gezählt)."
       },
       "client_strings": {
         "title": "Tarocchi",
@@ -2572,7 +2580,11 @@
       "game_ui_rules": "Toca una carta resaltada para jugarla. Tu pareja se sienta enfrente y ambos sumáis al mismo marcador. La mesa indica de quién es el turno y quién ganó la baza anterior. ◆ indica un triunfo permanente y ★ indica el Loco. Si el Loco abre la baza, la siguiente carta fija el palo.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "Guarda el XXI, el I y el Loco: cada uno vale un rey.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Nineteen tricks are played; the side with more points wins.": "Se juegan diecinueve bazas; el bando con más puntos gana.",
+        "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "Jugador 2 · Jugar A♥. Lidera un as para competir por un truco que contiene cartas valiosas. Tu pareja se sienta frente y comparte el resultado.",
+        "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "Jugador 3 · Jugar C♥. Sigue los corazones con el caballero. Guarda triunfos para una situación en la que no puedas seguir el traje de plomo.",
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Jugador 4 · Jugar K♥. Puntos: reyes 5, reinas 4, caballos 3, jotas 2, triunfos XXI y I y el Loco 5 cada uno, todo lo demás 1/2 (los puntos se cuentan doblados)."
       },
       "client_strings": {
         "title": "Tarocchi",
@@ -2607,7 +2619,11 @@
       "game_ui_rules": "Touchez une carte surlignée pour la jouer. Votre partenaire vous fait face et vous marquez ensemble. La table indique à qui est le tour et qui a remporté le pli précédent. ◆ désigne un atout permanent et ★ désigne l’Excuse. Si l’Excuse est jouée en premier, la carte suivante fixe la couleur demandée.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "Gardez le XXI, le I et l'Excuse : chacun vaut un roi.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Nineteen tricks are played; the side with more points wins.": "Dix-neuf levées sont jouées ; le camp avec le plus de points gagne.",
+        "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "Joueur 2 · Jouer A♥. Dirigez un as pour participer à un tour contenant des cartes précieuses. Votre partenaire est en face et partage le résultat.",
+        "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "Joueur 3 · Jouer C♥. Suivez les cœurs avec le cavalier. Sauvez les atouts pour une situation où vous ne pouvez pas suivre le costume led.",
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Joueur 4 · Jouer K♥. Points : rois 5, dames 4, cavaliers 3, valets 2, atouts XXI et I et l'Excuse 5 chacun, tout le reste 1/2 (les scores sont comptés doublés)."
       },
       "client_strings": {
         "title": "Tarocchi",
@@ -2642,7 +2658,11 @@
       "game_ui_rules": "चमकते पत्ते पर टैप करके उसे खेलें। आपका साथी आपके सामने बैठता है और आप दोनों के अंक जुड़ते हैं। मेज़ पर दिखता है कि किसकी बारी है और पिछली चाल किसने जीती। ◆ हमेशा तुरुप है और ★ विदूषक है। अगर चाल विदूषक से शुरू हो, तो अगला पत्ता सूट तय करता है।",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "XXI, I और मूर्ख की रक्षा करें: हर एक राजा के बराबर है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Nineteen tricks are played; the side with more points wins.": "उन्नीस चालें खेली जाती हैं; अधिक अंकों वाला दल जीतता है।",
+        "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "खिलाड़ी 2 · A♥ खेलें. एक ऐसे चाल के लिए एक इक्का ले जाएँ जिसमें मूल्यवान कार्ड हैं ।",
+        "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "खिलाड़ी 3 · C♥ खेलें. एक ऐसे स्थिति के लिए जहाँ आप नेतृत्व सूट का पालन नहीं कर सकते, अनियंत्रित स्थिति के लिए अनियंत्रित के साथ के दिल का पालन करें.",
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "खिलाड़ी 4 · K♥ खेलें. अंक: राजा 5, रानी 4, घुड़सवार 3, गुलाम 2, तुरुप XXI और I और मूर्ख प्रत्येक 5, बाकी सब 1/2 (अंक दोगुने गिने जाते हैं)।"
       },
       "client_strings": {
         "title": "तारोक्की",
@@ -2677,7 +2697,11 @@
       "game_ui_rules": "Toque numa carta destacada para jogá-la. Seu parceiro fica à sua frente e os dois somam pontos juntos. A mesa mostra de quem é a vez e quem ganhou a vaza anterior. ◆ indica um trunfo permanente e ★ indica o Louco. Se o Louco abrir a vaza, a carta seguinte define o naipe.",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "Guarde o XXI, o I e o Louco: cada um vale um rei.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Nineteen tricks are played; the side with more points wins.": "Jogam-se dezanove vazas; o lado com mais pontos vence.",
+        "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "Jogador 2 · Jogar A♥. Leve um ás para competir por um truque contendo cartões valiosos. Seu parceiro fica em frente e compartilha o resultado.",
+        "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "Jogador 3 · Jogar C♥. Siga os corações com o cavaleiro. Guarde trunfos para uma situação em que você não pode seguir o traje led.",
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "Jogador 4 · Jogar K♥. Pontos: reis 5, damas 4, cavaleiros 3, valetes 2, trunfos XXI e I e o Louco 5 cada, tudo o resto 1/2 (os pontos contam a dobrar)."
       },
       "client_strings": {
         "title": "Tarocchi",
@@ -2712,7 +2736,11 @@
       "game_ui_rules": "点击高亮的牌即可打出。坐在你对面的是队友，两人的得分相加。牌桌会显示轮到谁出牌，以及谁赢得上一墩。◆ 表示固定主牌，★ 表示愚人。如果领出愚人，则由下一张牌决定跟牌花色。",
       "tutorial_strings": {
         "Guard the XXI, the I and the Fool: each is worth a king.": "守护 XXI、I 和愚者:每张都值一张 K。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Nineteen tricks are played; the side with more points wins.": "共打十九墩;得分多的一方获胜。",
+        "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.": "玩家 2 · 打出 A♥. 领导 A 竞争 含有 贵重 牌 的 骗局 。 您的 合伙人 坐在 对面 , 分享 结果 。",
+        "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.": "玩家 3 · 打出 C♥. 随从骑士的心。 省下大王, 以备无法跟随领队的动作。",
+        "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).": "玩家 4 · 打出 K♥. 分值:K 5 分,Q 4 分,骑士 3 分,J 2 分,主牌 XXI、I 与愚者各 5 分,其余皆为 1/2 分(分数以双倍计)。"
       },
       "client_strings": {
         "title": "塔罗奇",
@@ -2833,5 +2861,30 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Nineteen tricks are played; the side with more points wins."
+      },
+      {
+        "text": "Player 2 · Play A♥. Lead an ace to compete for a trick containing valuable cards. Your partner sits opposite and shares the result.",
+        "move": {
+          "card": 14
+        }
+      },
+      {
+        "text": "Player 3 · Play C♥. Follow hearts with the cavalier. Save trumps for a situation where you cannot follow the led suit.",
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "text": "Player 4 · Play K♥. Points: kings 5, queens 4, cavaliers 3, jacks 2, trumps XXI and I and the Fool 5 each, everything else 1/2 (scores are counted doubled).",
+        "move": {
+          "card": 27
+        }
+      }
+    ]
   }
 }

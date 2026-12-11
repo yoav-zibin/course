@@ -1,0 +1,127 @@
+{
+  "game_id": "3a3c1981-77a3-4fc4-83c5-a37ff604c240",
+  "name": "Tic-Tac-Toe",
+  "server_code_sha256": "7309a3c6d2f051a12895f8f8afcedbef8cb29c4427b204e12ef4ded789370cba",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Make a straight line of three of your marks. X goes first.",
+        "move": null
+      },
+      {
+        "text": "X takes the center. Four winning lines pass through this square.",
+        "move": {
+          "cell": 4
+        }
+      },
+      {
+        "text": "O takes the top left. A corner can contribute to a row, a column, or a diagonal.",
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "text": "X takes the top right. With X in the center, the bottom left would finish a diagonal.",
+        "move": {
+          "cell": 2
+        }
+      },
+      {
+        "text": "O takes the bottom left to block X. Now O also threatens the empty square between its two marks.",
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "text": "X takes the middle left. This blocks O’s column and threatens to finish the middle row.",
+        "move": {
+          "cell": 3
+        }
+      },
+      {
+        "text": "O plays the bottom middle, aiming for a row along the bottom. That leaves the middle right open.",
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "text": "X takes the middle right and wins. Finishing three in a row ends the game before O gets another turn.",
+        "move": {
+          "cell": 5
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "es": {
+      "Make a straight line of three of your marks. X goes first.": "Forma una línea recta de tres marcas propias. Empieza X.",
+      "X takes the center. Four winning lines pass through this square.": "X ocupa el centro. Por esta casilla pasan cuatro líneas ganadoras.",
+      "O takes the top left. A corner can contribute to a row, a column, or a diagonal.": "O ocupa la esquina superior izquierda. Una esquina sirve para una fila, una columna o una diagonal.",
+      "X takes the top right. With X in the center, the bottom left would finish a diagonal.": "X ocupa la esquina superior derecha. Con otra X en el centro, la esquina inferior izquierda completaría la diagonal.",
+      "O takes the bottom left to block X. Now O also threatens the empty square between its two marks.": "O ocupa la esquina inferior izquierda para bloquear a X. Ahora también amenaza la casilla entre sus dos marcas.",
+      "X takes the middle left. This blocks O’s column and threatens to finish the middle row.": "X ocupa la casilla izquierda de la fila central. Bloquea la columna de O y amenaza con completar la fila central.",
+      "O plays the bottom middle, aiming for a row along the bottom. That leaves the middle right open.": "O juega en el centro de la fila inferior para formar una línea abajo. Deja libre la derecha de la fila central.",
+      "X takes the middle right and wins. Finishing three in a row ends the game before O gets another turn.": "X ocupa la derecha de la fila central y gana. Al formar tres en raya, la partida termina antes de que O vuelva a jugar."
+    },
+    "fr": {
+      "Make a straight line of three of your marks. X goes first.": "Alignez trois de vos marques. X commence.",
+      "X takes the center. Four winning lines pass through this square.": "X prend le centre. Quatre lignes gagnantes passent par cette case.",
+      "O takes the top left. A corner can contribute to a row, a column, or a diagonal.": "O prend le coin supérieur gauche. Un coin peut servir pour une rangée, une colonne ou une diagonale.",
+      "X takes the top right. With X in the center, the bottom left would finish a diagonal.": "X prend le coin supérieur droit. Avec le centre, il ne lui manque que le coin inférieur gauche pour former une diagonale.",
+      "O takes the bottom left to block X. Now O also threatens the empty square between its two marks.": "O prend le coin inférieur gauche pour bloquer X. O menace maintenant la case entre ses deux marques.",
+      "X takes the middle left. This blocks O’s column and threatens to finish the middle row.": "X joue à gauche sur la rangée du milieu. Ce coup bloque la colonne de O et menace de compléter la rangée.",
+      "O plays the bottom middle, aiming for a row along the bottom. That leaves the middle right open.": "O joue au milieu de la rangée du bas pour y former une ligne. La case à droite sur la rangée du milieu reste libre.",
+      "X takes the middle right and wins. Finishing three in a row ends the game before O gets another turn.": "X prend cette case et gagne. La partie se termine dès que trois marques sont alignées."
+    },
+    "de": {
+      "Make a straight line of three of your marks. X goes first.": "Bringe drei eigene Zeichen in eine gerade Linie. X beginnt.",
+      "X takes the center. Four winning lines pass through this square.": "X besetzt die Mitte. Vier mögliche Gewinnlinien führen über dieses Feld.",
+      "O takes the top left. A corner can contribute to a row, a column, or a diagonal.": "O nimmt die linke obere Ecke. Eine Ecke zählt für eine Reihe, eine Spalte oder eine Diagonale.",
+      "X takes the top right. With X in the center, the bottom left would finish a diagonal.": "X nimmt die rechte obere Ecke. Zusammen mit der Mitte fehlt nur noch links unten für eine Diagonale.",
+      "O takes the bottom left to block X. Now O also threatens the empty square between its two marks.": "O besetzt links unten und blockiert X. Nun droht O selbst, die Spalte zwischen den beiden Zeichen zu schließen.",
+      "X takes the middle left. This blocks O’s column and threatens to finish the middle row.": "X spielt links in die mittlere Reihe. Damit blockiert X die Spalte von O und droht in der mittleren Reihe.",
+      "O plays the bottom middle, aiming for a row along the bottom. That leaves the middle right open.": "O spielt unten in die Mitte und will die untere Reihe schließen. Das rechte Feld der mittleren Reihe bleibt frei.",
+      "X takes the middle right and wins. Finishing three in a row ends the game before O gets another turn.": "X besetzt dieses Feld und gewinnt. Mit drei Zeichen in einer Reihe endet das Spiel sofort."
+    },
+    "pt": {
+      "Make a straight line of three of your marks. X goes first.": "Forme uma linha reta com três marcas suas. X começa.",
+      "X takes the center. Four winning lines pass through this square.": "X ocupa o centro. Quatro linhas vencedoras passam por essa casa.",
+      "O takes the top left. A corner can contribute to a row, a column, or a diagonal.": "O ocupa o canto superior esquerdo. Um canto pode fazer parte de uma linha, coluna ou diagonal.",
+      "X takes the top right. With X in the center, the bottom left would finish a diagonal.": "X ocupa o canto superior direito. Com o centro, só falta o canto inferior esquerdo para completar a diagonal.",
+      "O takes the bottom left to block X. Now O also threatens the empty square between its two marks.": "O ocupa o canto inferior esquerdo para bloquear X. Agora O também ameaça a casa entre as suas marcas.",
+      "X takes the middle left. This blocks O’s column and threatens to finish the middle row.": "X joga à esquerda na linha central. Isso bloqueia a coluna de O e ameaça completar a linha central.",
+      "O plays the bottom middle, aiming for a row along the bottom. That leaves the middle right open.": "O joga no meio da linha inferior para tentar completá-la. A casa à direita na linha central fica livre.",
+      "X takes the middle right and wins. Finishing three in a row ends the game before O gets another turn.": "X ocupa a direita da linha central e vence. Ao alinhar três marcas, a partida termina imediatamente."
+    },
+    "zh": {
+      "Make a straight line of three of your marks. X goes first.": "把自己的三个标记连成一条直线。X先走。",
+      "X takes the center. Four winning lines pass through this square.": "X占据中心。四条可能获胜的直线都经过这一格。",
+      "O takes the top left. A corner can contribute to a row, a column, or a diagonal.": "O占据左上角。角上的棋子可以连成一行、一列或一条对角线。",
+      "X takes the top right. With X in the center, the bottom left would finish a diagonal.": "X占据右上角。加上中心的X，只差左下角就能连成对角线。",
+      "O takes the bottom left to block X. Now O also threatens the empty square between its two marks.": "O占据左下角挡住X。现在O的两个标记之间也只差一格了。",
+      "X takes the middle left. This blocks O’s column and threatens to finish the middle row.": "X占据中间一行的左格。这既挡住了O的左列，也让X有机会连成中间一行。",
+      "O plays the bottom middle, aiming for a row along the bottom. That leaves the middle right open.": "O落在底行中间，想连成底行，却留下了中间一行的右格。",
+      "X takes the middle right and wins. Finishing three in a row ends the game before O gets another turn.": "X占据中间一行的右格，获胜！三个标记连成直线，游戏立即结束。"
+    },
+    "hi": {
+      "Make a straight line of three of your marks. X goes first.": "अपने तीन निशान एक सीधी रेखा में लगाएँ। पहली चाल X की है।",
+      "X takes the center. Four winning lines pass through this square.": "X बीच का खाना लेता है। जीत की चार रेखाएँ इस खाने से गुज़रती हैं।",
+      "O takes the top left. A corner can contribute to a row, a column, or a diagonal.": "O ऊपर बायाँ कोना लेता है। कोना किसी पंक्ति, स्तंभ या विकर्ण का हिस्सा बन सकता है।",
+      "X takes the top right. With X in the center, the bottom left would finish a diagonal.": "X ऊपर दायाँ कोना लेता है। बीच में भी X है, इसलिए नीचे बायाँ कोना मिलने पर विकर्ण पूरा होगा।",
+      "O takes the bottom left to block X. Now O also threatens the empty square between its two marks.": "O नीचे बायाँ कोना लेकर X को रोकता है। अब अपने दोनों निशानों के बीच का खाना लेकर O भी जीत सकता है।",
+      "X takes the middle left. This blocks O’s column and threatens to finish the middle row.": "X बीच की पंक्ति का बायाँ खाना लेता है। इससे O का स्तंभ रुकता है और X बीच की पंक्ति पूरी करने के करीब आता है।",
+      "O plays the bottom middle, aiming for a row along the bottom. That leaves the middle right open.": "O नीचे बीच में खेलता है ताकि निचली पंक्ति पूरी कर सके। बीच की पंक्ति का दायाँ खाना खाली रह जाता है।",
+      "X takes the middle right and wins. Finishing three in a row ends the game before O gets another turn.": "X बीच की पंक्ति का दायाँ खाना लेकर जीत जाता है। तीन निशान एक रेखा में आते ही खेल समाप्त हो जाता है।"
+    },
+    "ar": {
+      "Make a straight line of three of your marks. X goes first.": "ضع ثلاث علامات لك على خط مستقيم. يبدأ X.",
+      "X takes the center. Four winning lines pass through this square.": "يأخذ X المربع الأوسط. تمر به أربعة خطوط يمكن أن تحقق الفوز.",
+      "O takes the top left. A corner can contribute to a row, a column, or a diagonal.": "يأخذ O الزاوية العليا اليسرى. يمكن للزاوية أن تدخل في صف أو عمود أو قطر.",
+      "X takes the top right. With X in the center, the bottom left would finish a diagonal.": "يأخذ X الزاوية العليا اليمنى. ومع علامته في الوسط يحتاج إلى الزاوية السفلى اليسرى ليكمل القطر.",
+      "O takes the bottom left to block X. Now O also threatens the empty square between its two marks.": "يأخذ O الزاوية السفلى اليسرى ليصد X. والآن يهدد O بأخذ المربع الفارغ بين علامتيه.",
+      "X takes the middle left. This blocks O’s column and threatens to finish the middle row.": "يلعب X في يسار الصف الأوسط. يصد عمود O ويهدد بإكمال الصف الأوسط.",
+      "O plays the bottom middle, aiming for a row along the bottom. That leaves the middle right open.": "يلعب O في وسط الصف السفلي سعيًا لإكماله، فيترك يمين الصف الأوسط فارغًا.",
+      "X takes the middle right and wins. Finishing three in a row ends the game before O gets another turn.": "يأخذ X يمين الصف الأوسط ويفوز. تنتهي اللعبة فور اصطفاف ثلاث علامات، قبل أن يلعب O مجددًا."
+    }
+  }
+}

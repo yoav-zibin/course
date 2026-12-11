@@ -1,0 +1,77 @@
+{
+  "game_id": "c867fdb8-3f5c-449d-a438-708e82a99613",
+  "name": "Ouk Chatrang",
+  "server_code_sha256": "2d59b76b9a8567de083dfa37ce7520c1db1dd526dfbb863997d879ee471fdadc",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king. Pawns begin farther forward than in ordinary chess, so the two sides meet quickly."
+      },
+      {
+        "text": "White pushes from a3 to a4. This claims space on the flank and clears the square behind.",
+        "move": {
+          "from": 40,
+          "to": 32
+        }
+      },
+      {
+        "text": "Black advances the opposite pawn to a5. The white pawn can no longer simply continue straight ahead.",
+        "move": {
+          "from": 16,
+          "to": 24
+        }
+      },
+      {
+        "text": "White develops the b-pawn. A second file gives the first pawn support and can create a diagonal capture.",
+        "move": {
+          "from": 41,
+          "to": 33
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Checkmate the opposing king. Pawns begin farther forward than in ordinary chess, so the two sides meet quickly.": "كش ملك الخصم. تبدأ البيادق إلى الأمام أبعد مما كانت عليه في الشطرنج العادي ، لذلك يجتمع الجانبان بسرعة.",
+      "White pushes from a3 to a4. This claims space on the flank and clears the square behind.": "الأبيض يدفع من a3 إلى a4. هذا يدعي مساحة على الجناح ويمسح الساحة وراء.",
+      "Black advances the opposite pawn to a5. The white pawn can no longer simply continue straight ahead.": "الأسود يتقدم البيدق المعاكس إلى a5. البيدق الأبيض لم يعد ببساطة يمكن أن تستمر مباشرة إلى الأمام.",
+      "White develops the b-pawn. A second file gives the first pawn support and can create a diagonal capture.": "الأبيض يطور البيدق. يعطي الملف الثاني دعم البيدق الأول ويمكن أن يخلق التقاط قطري."
+    },
+    "de": {
+      "Checkmate the opposing king. Pawns begin farther forward than in ordinary chess, so the two sides meet quickly.": "Schachmat der gegnerische König. Pawns beginnen weiter vor als im gewöhnlichen Schach, so dass die beiden Seiten schnell treffen.",
+      "White pushes from a3 to a4. This claims space on the flank and clears the square behind.": "Weiß schiebt von a3 nach a4. Dies beansprucht Platz an der Flanke und klärt das Quadrat hinter sich.",
+      "Black advances the opposite pawn to a5. The white pawn can no longer simply continue straight ahead.": "Schwarz rückt den gegenüberliegenden Bauer auf a5. Der weiße Bauer kann nicht mehr einfach geradeaus weiterfahren.",
+      "White develops the b-pawn. A second file gives the first pawn support and can create a diagonal capture.": "White entwickelt den B-Pawn. Eine zweite Datei gibt dem ersten Pawn Unterstützung und kann eine Diagonale erfassen."
+    },
+    "es": {
+      "Checkmate the opposing king. Pawns begin farther forward than in ordinary chess, so the two sides meet quickly.": "Jaque mate el rey contrario. Peones comienzan más adelante que en el ajedrez ordinario, por lo que los dos lados se encuentran rápidamente.",
+      "White pushes from a3 to a4. This claims space on the flank and clears the square behind.": "Blanco empuja de a3 a a4. Esto reclama espacio en el flanco y limpia la plaza detrás.",
+      "Black advances the opposite pawn to a5. The white pawn can no longer simply continue straight ahead.": "El negro avanza el peón opuesto a a5. El peón blanco ya no puede continuar simplemente derecho hacia adelante.",
+      "White develops the b-pawn. A second file gives the first pawn support and can create a diagonal capture.": "White desarrolla el b-pawn. Un segundo archivo da el primer soporte de peón y puede crear una captura diagonal."
+    },
+    "fr": {
+      "Checkmate the opposing king. Pawns begin farther forward than in ordinary chess, so the two sides meet quickly.": "Checkmate le roi adverse. Pawns commencent plus loin que dans les échecs ordinaires, donc les deux côtés se rencontrent rapidement.",
+      "White pushes from a3 to a4. This claims space on the flank and clears the square behind.": "Le blanc pousse de a3 à a4. Cette revendication d'espace sur le flanc et dégage le carré derrière.",
+      "Black advances the opposite pawn to a5. The white pawn can no longer simply continue straight ahead.": "Le pion blanc ne peut plus simplement continuer tout droit.",
+      "White develops the b-pawn. A second file gives the first pawn support and can create a diagonal capture.": "White développe le b-pawn. Un deuxième fichier donne le premier support de pawn et peut créer une capture diagonale."
+    },
+    "hi": {
+      "Checkmate the opposing king. Pawns begin farther forward than in ordinary chess, so the two sides meet quickly.": "विरोधी राजा की जाँच कीजिए ।",
+      "White pushes from a3 to a4. This claims space on the flank and clears the square behind.": "एक3 से एक3 के लिए सफेद धक्का. यह दिशा का दावा करता है और वर्ग को पीछे से साफ करता है.",
+      "Black advances the opposite pawn to a5. The white pawn can no longer simply continue straight ahead.": "सफेद पैदल अब सीधे आगे नहीं बढ़ सकता ।",
+      "White develops the b-pawn. A second file gives the first pawn support and can create a diagonal capture.": "सफेद जलीय बनता है. एक दूसरी फ़ाइल जो पहली पैदल समर्थन देता है और एक पालोपर कैप्चर बना सकता है."
+    },
+    "pt": {
+      "Checkmate the opposing king. Pawns begin farther forward than in ordinary chess, so the two sides meet quickly.": "Chequemate o rei oposto. Peões começam mais para a frente do que em xadrez comum, então os dois lados se encontram rapidamente.",
+      "White pushes from a3 to a4. This claims space on the flank and clears the square behind.": "Branco empurra de a3 para a4. Isto reivindica espaço no flanco e limpa o quadrado atrás.",
+      "Black advances the opposite pawn to a5. The white pawn can no longer simply continue straight ahead.": "Preto avança o peão oposto para a5. O peão branco não pode continuar simplesmente em frente.",
+      "White develops the b-pawn. A second file gives the first pawn support and can create a diagonal capture.": "O branco desenvolve o b-pawn. Um segundo arquivo dá o primeiro suporte de peões e pode criar uma captura diagonal."
+    },
+    "zh": {
+      "Checkmate the opposing king. Pawns begin farther forward than in ordinary chess, so the two sides meet quickly.": "将对方国王将军将军将军, 白鼠比普通象棋更前方, 双方会很快相会。",
+      "White pushes from a3 to a4. This claims space on the flank and clears the square behind.": "白色的推力从 A3 到 a4。 这要求侧翼有空间, 并清除后方的广场 。",
+      "Black advances the opposite pawn to a5. The white pawn can no longer simply continue straight ahead.": "黑棋进向相反的棋子A5. 白棋不能再继续直走",
+      "White develops the b-pawn. A second file gives the first pawn support and can create a diagonal capture.": "白方开发b-bawn。 第二个文件提供第一个当当支持, 并可以创建对角捕捉 。"
+    }
+  }
+}

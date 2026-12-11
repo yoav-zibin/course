@@ -1182,7 +1182,12 @@
       "game_ui_rules": "اضغط أربعة أرقام على لوحة الأرقام، ثم اختر تعيين الرمز أو التخمين. امسح الرقم الأخير لتصحيح الإدخال. في دورك للتخمين يمكنك إظهار رمزك أو إخفاؤه. يظهر أحدث تخمين أعلى السجل.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "عيّن رمزًا سريًا من أربعة أرقام مختلفة. ثم خمّن رمز خصمك. أربعة ثيران تحقق الفوز."
+        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "عيّن رمزًا سريًا من أربعة أرقام مختلفة. ثم خمّن رمز خصمك. أربعة ثيران تحقق الفوز.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "اختر سرك الخاص ، ثم استخدم التعليقات لكسر رمز اللاعب الآخر قبل أن يكسر رمزك.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "تعيين السر الأول. هذا هو الهدف الذي سيتعين على اللاعب الآخر اكتشافه في النهاية.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "الخصم يحدد سرا أيضا. لا يرى أي لاعب اختيار الآخر أثناء اللعب العادي.",
+        "Make a first guess to collect clues about matching symbols and positions.": "قم بالتخمين الأول لجمع أدلة حول مطابقة الرموز والمواقف.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "يختبر الخصم تخمينًا ضد السر الآخر. يجب على كل لاعب تتبع القرائن لهدفه الخاص."
       },
       "client_strings": {
         "round_left": "تخميناتك المتبقية: {n}",
@@ -1226,7 +1231,12 @@
       "game_ui_rules": "Tippe vier Ziffern auf dem Tastenfeld an und bestätige den Code oder Tipp. Zum Korrigieren lösche die letzte Ziffer. Wenn du mit Raten dran bist, kannst du deinen eigenen Code ein- und ausblenden. Der neueste Tipp steht oben im Verlauf.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "Wähle einen Geheimcode aus vier verschiedenen Ziffern. Errate dann den anderen Code. Vier Bullen gewinnen."
+        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "Wähle einen Geheimcode aus vier verschiedenen Ziffern. Errate dann den anderen Code. Vier Bullen gewinnen.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "Wählen Sie Ihr eigenes Geheimnis, dann verwenden Sie Feedback, um den Code des anderen Spielers zu knacken, bevor sie Ihren knacken.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "Setze das erste Geheimnis. Dies ist das Ziel, das der andere Spieler schließlich entdecken muss.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "Der Gegner setzt auch ein Geheimnis. Keiner der beiden Spieler sieht die Wahl des anderen beim normalen Spiel.",
+        "Make a first guess to collect clues about matching symbols and positions.": "Machen Sie eine erste Vermutung, um Hinweise auf passende Symbole und Positionen zu sammeln.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "Der Gegner testet eine Vermutung gegen das andere Geheimnis. Jeder Spieler muss die Spur der Hinweise für sein eigenes Ziel zu halten."
       },
       "client_strings": {
         "round_left": "Verbleibende Tipps für dich: {n}",
@@ -1270,7 +1280,12 @@
       "game_ui_rules": "Toca cuatro dígitos en el teclado y selecciona fijar el código o adivinar. Borra el último dígito si necesitas corregirlo. En tu turno de adivinar puedes mostrar u ocultar tu código. El intento más reciente aparece arriba en el historial.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "Fija un código secreto de cuatro dígitos distintos. Luego adivina el código rival. Gana quien consiga cuatro toros."
+        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "Fija un código secreto de cuatro dígitos distintos. Luego adivina el código rival. Gana quien consiga cuatro toros.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "Elige tu propio secreto, luego usa los comentarios para descifrar el código del otro jugador antes de que rompan el tuyo.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "Establece el primer secreto. Este es el objetivo que el otro jugador tendrá que descubrir.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "El oponente también establece un secreto. Ninguno de los jugadores ve la elección del otro durante el juego ordinario.",
+        "Make a first guess to collect clues about matching symbols and positions.": "Haga una primera conjetura para recoger pistas sobre símbolos y posiciones coincidentes.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "El oponente prueba una suposición contra el otro secreto. Cada jugador debe mantener un registro de pistas para su propio objetivo."
       },
       "client_strings": {
         "round_left": "Intentos que te quedan: {n}",
@@ -1314,7 +1329,12 @@
       "game_ui_rules": "Touche quatre chiffres sur le clavier, puis sélectionne le bouton pour fixer le code ou deviner. Efface le dernier chiffre pour corriger ta saisie. Quand tu cherches le code, tu peux afficher ou masquer le tien. Le dernier essai apparaît en haut de l’historique.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "Fixe un code secret de quatre chiffres différents. Puis devine le code adverse. Quatre taureaux font gagner."
+        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "Fixe un code secret de quatre chiffres différents. Puis devine le code adverse. Quatre taureaux font gagner.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "Choisissez votre propre secret, puis utilisez les commentaires pour casser le code de l'autre joueur avant qu'ils ne fissurent le vôtre.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "Définissez le premier secret. C'est la cible que l'autre joueur devra finalement découvrir.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "L'adversaire met un secret aussi. Aucun joueur ne voit le choix de l'autre pendant le jeu ordinaire.",
+        "Make a first guess to collect clues about matching symbols and positions.": "Faites une première supposition pour recueillir des indices sur la correspondance des symboles et des positions.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "L'adversaire teste une conjecture contre l'autre secret. Chaque joueur doit garder une trace des indices pour sa propre cible."
       },
       "client_strings": {
         "round_left": "Propositions restantes pour vous : {n}",
@@ -1358,7 +1378,12 @@
       "game_ui_rules": "कीपैड पर चार अंक टैप करें, फिर कोड तय करें या अनुमान भेजें। सुधार के लिए आखिरी अंक मिटाएँ। अनुमान लगाने की अपनी बारी में आप अपना कोड दिखा या छिपा सकते हैं। सबसे नया अनुमान इतिहास में ऊपर दिखता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "चार अलग-अलग अंकों का गुप्त कोड तय करें। फिर प्रतिद्वंद्वी का कोड बूझें। चार बुल से जीत होती है।"
+        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "चार अलग-अलग अंकों का गुप्त कोड तय करें। फिर प्रतिद्वंद्वी का कोड बूझें। चार बुल से जीत होती है।",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "अपना गुप्त चुनें, फिर अन्य खिलाड़ी के कोड को दरार करने के लिए फ़ीडबैक का उपयोग करें इससे पहले कि वे आपकी दरार डालें.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "प्रथम गुप्त सेट करें. यह अन्य खिलाड़ी का लक्ष्य है कि अंत में पता लगाएँ.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "विरोधी भी गुप्त सेट करता है. न ही खिलाड़ी साधारण खेल के दौरान अन्य का चुनाव देखता है.",
+        "Make a first guess to collect clues about matching symbols and positions.": "मेल खाते चिह्नों तथा पदों के बारे में संकेत इकट्ठा करने के लिए एक पहले एक अंदाजा बनाएँ.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "विरोधी अन्य गुप्त के खिलाफ एक अनुमान परीक्षण करता है. प्रत्येक खिलाड़ी को अपने ही लक्ष्य के लिए संकेत ट्रैक रखना चाहिए."
       },
       "client_strings": {
         "round_left": "आपके शेष अनुमान: {n}",
@@ -1402,7 +1427,12 @@
       "game_ui_rules": "Toque em quatro algarismos no teclado e escolha definir o código ou adivinhar. Apague o último algarismo para corrigir a entrada. Na sua vez de adivinhar, você pode mostrar ou ocultar seu código. A tentativa mais recente aparece no topo do histórico.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "Defina um código secreto de quatro algarismos diferentes. Depois, adivinhe o código rival. Quatro touros vencem."
+        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "Defina um código secreto de quatro algarismos diferentes. Depois, adivinhe o código rival. Quatro touros vencem.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "Escolha o seu próprio segredo, em seguida, use feedback para quebrar o código do outro jogador antes que ele quebre o seu.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "Defina o primeiro segredo. Este é o alvo que o outro jogador terá de descobrir.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "O oponente estabelece um segredo também. Nenhum jogador vê a escolha do outro durante o jogo normal.",
+        "Make a first guess to collect clues about matching symbols and positions.": "Faça um primeiro palpite para coletar pistas sobre símbolos e posições correspondentes.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "O adversário testa um palpite contra o outro segredo. Cada jogador deve manter o rastro de pistas para o seu próprio alvo."
       },
       "client_strings": {
         "round_left": "Palpites restantes para você: {n}",
@@ -1446,7 +1476,12 @@
       "game_ui_rules": "在数字键盘上点选四个数字，再选择设定密码或提交猜测。输错时可删除末位。轮到你猜测时，可以查看或隐藏自己的密码。最新的猜测显示在记录顶部。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "设定由四个不同数字组成的密码，再猜对方的密码。得到四头公牛即获胜。"
+        "Set a secret code with four different digits. Then guess your rival’s code. Four bulls win.": "设定由四个不同数字组成的密码，再猜对方的密码。得到四头公牛即获胜。",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "选择自己的秘密,然后使用反馈 破解对方玩家的代码 之前,他们打破了你的代码。",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "设置第一个秘密。 这是目标 , 最终其他玩家将不得不发现 。",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "对手也设置了一个秘密。 普通游戏中, 对手无法看到对方的选择 。",
+        "Make a first guess to collect clues about matching symbols and positions.": "初步猜测收集符号和位置匹配的线索。",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "对手要对另一个秘密进行猜测。 每个玩家必须跟踪自己目标的线索 。"
       },
       "client_strings": {
         "round_left": "你还剩 {n} 次猜测",
@@ -1484,5 +1519,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-bulls_and_cows_duel"
+  "game_addition_request_id_and_secret": "unpublished-example-bulls_and_cows_duel",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Choose your own secret, then use feedback to crack the other player's code before they crack yours."
+      },
+      {
+        "text": "Set the first secret. This is the target the other player will eventually have to discover.",
+        "move": {
+          "secret": "2034"
+        }
+      },
+      {
+        "text": "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.",
+        "move": {
+          "secret": "2034"
+        }
+      },
+      {
+        "text": "Make a first guess to collect clues about matching symbols and positions.",
+        "move": {
+          "guess": "2697"
+        }
+      },
+      {
+        "text": "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.",
+        "move": {
+          "guess": "2697"
+        }
+      }
+    ]
+  }
 }

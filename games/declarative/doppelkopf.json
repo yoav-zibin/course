@@ -2133,7 +2133,11 @@
       "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "راقب ملكتي السباتي: فهما تكشفان الفريقين، وعشرتا القلوب فوق كل شيء."
+        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "راقب ملكتي السباتي: فهما تكشفان الفريقين، وعشرتا القلوب فوق كل شيء.",
+        "Win card points in tricks for your partnership. The club queens help reveal partners.": "اربح نقاط البطاقة في الحيل لشراكتك. تساعد ملكات النادي في الكشف عن الشركاء.",
+        "Player 2 · Play 9♥\nLead a nine of hearts. A low lead probes the suit while saving high cards.": "اللاعب 2 · العب 9♥\nيؤدي تسعة من القلوب. يؤدي الرصاص المنخفض إلى تحقيق الدعوى مع توفير البطاقات العالية.",
+        "Player 3 · Play K♥\nThe king of hearts follows suit and overtakes the nine.": "اللاعب 3 · العب K♥\nملك القلوب يتبع الحكاية ويتجاوز التسعة.",
+        "Player 4 · Play K♥\nAnother king of hearts follows. In a double deck, two copies of the same card can appear in one trick.": "اللاعب 4 · العب K♥\nيتبع ملك آخر من القلوب. في سطح مزدوج ، يمكن أن تظهر نسختان من نفس البطاقة في خدعة واحدة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2162,7 +2166,11 @@
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Achte auf die Kreuz-Damen: Sie verraten die Teams, und die Herz-Zehnen toppen alles."
+        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Achte auf die Kreuz-Damen: Sie verraten die Teams, und die Herz-Zehnen toppen alles.",
+        "Win card points in tricks for your partnership. The club queens help reveal partners.": "Gewinnen Sie Kartenpunkte in Tricks für Ihre Partnerschaft. Die Clubköniginnen helfen, Partner zu offenbaren.",
+        "Player 2 · Play 9♥\nLead a nine of hearts. A low lead probes the suit while saving high cards.": "Spieler 2 · 9♥ spielen\nFühren Sie eine Herz neun. Ein niedriger Blei-Sondierung der Farbe beim Speichern hoher Karten.",
+        "Player 3 · Play K♥\nThe king of hearts follows suit and overtakes the nine.": "Spieler 3 · K♥ spielen\nDer Herzkönig folgt der Sache und überwindet die Neun.",
+        "Player 4 · Play K♥\nAnother king of hearts follows. In a double deck, two copies of the same card can appear in one trick.": "Spieler 4 · K♥ spielen\nEin weiterer Herzkönig folgt. In einem Doppeldeck können zwei Kopien derselben Karte in einem Stich erscheinen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2191,7 +2199,11 @@
       "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Vigila las reinas de trébol: revelan los equipos, y los dieces de corazones lo superan todo."
+        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Vigila las reinas de trébol: revelan los equipos, y los dieces de corazones lo superan todo.",
+        "Win card points in tricks for your partnership. The club queens help reveal partners.": "Gana puntos de cartas en trucos para tu sociedad. Las reinas del club ayudan a revelar socios.",
+        "Player 2 · Play 9♥\nLead a nine of hearts. A low lead probes the suit while saving high cards.": "Jugador 2 · Jugar 9♥\nLleva un nueve de corazones. Un bajo plomo escupe el traje mientras guarda cartas altas.",
+        "Player 3 · Play K♥\nThe king of hearts follows suit and overtakes the nine.": "Jugador 3 · Jugar K♥\nEl rey de corazones sigue el ejemplo y supera a los nueve.",
+        "Player 4 · Play K♥\nAnother king of hearts follows. In a double deck, two copies of the same card can appear in one trick.": "Jugador 4 · Jugar K♥\nOtro rey de corazones sigue. En una baraja doble, dos copias de la misma carta pueden aparecer en un truco."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2220,7 +2232,11 @@
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Surveillez les dames de trèfle : elles révèlent les équipes, et les dix de cœur battent tout."
+        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Surveillez les dames de trèfle : elles révèlent les équipes, et les dix de cœur battent tout.",
+        "Win card points in tricks for your partnership. The club queens help reveal partners.": "Gagnez des points de carte en tricks pour votre partenariat. Les reines du club aident à révéler des partenaires.",
+        "Player 2 · Play 9♥\nLead a nine of hearts. A low lead probes the suit while saving high cards.": "Joueur 2 · Jouer 9♥\nConduisez un neuf de cœur. Une piste basse sonde le costume tout en économisant des cartes hautes.",
+        "Player 3 · Play K♥\nThe king of hearts follows suit and overtakes the nine.": "Joueur 3 · Jouer K♥\nLe roi des cœurs suit la même voie et dépasse les neuf.",
+        "Player 4 · Play K♥\nAnother king of hearts follows. In a double deck, two copies of the same card can appear in one trick.": "Joueur 4 · Jouer K♥\nUn autre roi de cœur suit. Dans un double jeu, deux copies de la même carte peuvent apparaître dans un seul tour."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2249,7 +2265,11 @@
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "फूल वाली रानियों पर नज़र रखें: वे टीमों को उजागर करती हैं, और दिल वाले 10 सबसे ऊपर हैं।"
+        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "फूल वाली रानियों पर नज़र रखें: वे टीमों को उजागर करती हैं, और दिल वाले 10 सबसे ऊपर हैं।",
+        "Win card points in tricks for your partnership. The club queens help reveal partners.": "अपने भागीदारी के लिए ट्रिक्स में कार्ड अंक जीतें। क्लब की रानी भागीदारों को प्रकट करने में मदद करती है।",
+        "Player 2 · Play 9♥\nLead a nine of hearts. A low lead probes the suit while saving high cards.": "खिलाड़ी 2 · 9♥ खेलें\nनौ दिलों का नेतृत्व करें। एक कम लीड कपड़े का परीक्षण करता है, जबकि उच्च कार्ड बचाता है।",
+        "Player 3 · Play K♥\nThe king of hearts follows suit and overtakes the nine.": "खिलाड़ी 3 · K♥ खेलें\nदिलों का राजा अनुसरण करता है और नौ को पार करता है।",
+        "Player 4 · Play K♥\nAnother king of hearts follows. In a double deck, two copies of the same card can appear in one trick.": "खिलाड़ी 4 · K♥ खेलें\nदिल का एक और राजा आ रहा है। एक डबल डेक में, एक ही कार्ड की दो प्रतियां एक ट्रिक्स में दिखाई दे सकती हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2278,7 +2298,11 @@
       "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Observe as damas de paus: elas revelam as equipas, e os dez de copas superam tudo."
+        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "Observe as damas de paus: elas revelam as equipas, e os dez de copas superam tudo.",
+        "Win card points in tricks for your partnership. The club queens help reveal partners.": "Ganhe pontos de cartões em truques para sua parceria. As rainhas do clube ajudam a revelar parceiros.",
+        "Player 2 · Play 9♥\nLead a nine of hearts. A low lead probes the suit while saving high cards.": "Jogador 2 · Jogar 9♥\nLeve um nove de corações. Um chumbo baixo sonda o terno enquanto guarda cartas altas.",
+        "Player 3 · Play K♥\nThe king of hearts follows suit and overtakes the nine.": "Jogador 3 · Jogar K♥\nO rei de corações segue o mesmo e ultrapassa os nove.",
+        "Player 4 · Play K♥\nAnother king of hearts follows. In a double deck, two copies of the same card can appear in one trick.": "Jogador 4 · Jogar K♥\nSeguiu-se outro rei de corações. Em um deck duplo, duas cópias do mesmo cartão podem aparecer em um truque."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2307,7 +2331,11 @@
       "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "留意草花 Q:它们揭示队伍,而红桃 10 大过一切。"
+        "Watch for the club queens: they reveal the teams, and the hearts tens top everything.": "留意草花 Q:它们揭示队伍,而红桃 10 大过一切。",
+        "Win card points in tricks for your partnership. The club queens help reveal partners.": "成为你们合作伙伴的把戏赢牌点帮会皇后帮助暴露合伙人",
+        "Player 2 · Play 9♥\nLead a nine of hearts. A low lead probes the suit while saving high cards.": "玩家 2 · 打出 9♥\n领导一个红心 9。 低铅探测西装, 保存高卡。",
+        "Player 3 · Play K♥\nThe king of hearts follows suit and overtakes the nine.": "玩家 3 · 打出 K♥\n心王顺从后世,赶上九世。",
+        "Player 4 · Play K♥\nAnother king of hearts follows. In a double deck, two copies of the same card can appear in one trick.": "玩家 4 · 打出 K♥\n心之王也随之而来。在双甲板上 同一张牌的两张副本 可以用一个把戏出现"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2330,5 +2358,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-doppelkopf"
+  "game_addition_request_id_and_secret": "unpublished-example-doppelkopf",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win card points in tricks for your partnership. The club queens help reveal partners.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Play 9♥\nLead a nine of hearts. A low lead probes the suit while saving high cards.",
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "text": "Player 3 · Play K♥\nThe king of hearts follows suit and overtakes the nine.",
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "text": "Player 4 · Play K♥\nAnother king of hearts follows. In a double deck, two copies of the same card can appear in one trick.",
+        "move": {
+          "card": 32
+        }
+      }
+    ]
+  }
 }

@@ -1232,7 +1232,11 @@
         "Challenging": "Desafiar",
         "Think the last player is bluffing? Challenge: they must name a word that starts with the letters, or they lose the round. If they can, you lose it.": "¿Crees que el último jugador farolea? Desafíalo: debe decir una palabra que empiece con las letras o pierde la ronda. Si puede, la pierdes tú.",
         "G-H-O-S-T": "G-H-O-S-T",
-        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "Cada ronda perdida te da una letra de GHOST. Con las cinco quedas eliminado; gana el último jugador que queda."
+        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "Cada ronda perdida te da una letra de GHOST. Con las cinco quedas eliminado; gana el último jugador que queda.",
+        "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "Añadir letras sin terminar una palabra de cuatro o más letras. Mantenga una continuación real en mente en caso de que alguien se enfrenta.",
+        "Start with G. A single letter leaves many possible words open.": "Empieza con G. Una sola letra deja muchas palabras posibles abiertas.",
+        "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "Añadir H para hacer GH. Esto todavía comienza palabras reales, por lo que un desafío ahora necesitaría una buena razón.",
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Añadir A para hacer GHA. Una posible continuación es GHAST; completarlo usted mismo más tarde perdería la ronda."
       },
       "client_strings": {
         "title": "Fantasma",
@@ -1285,7 +1289,11 @@
         "Challenging": "Défier",
         "Think the last player is bluffing? Challenge: they must name a word that starts with the letters, or they lose the round. If they can, you lose it.": "Vous pensez que le dernier joueur bluffe ? Défiez-le : il doit donner un mot qui commence par les lettres, sinon il perd la manche. S'il y arrive, c'est vous qui la perdez.",
         "G-H-O-S-T": "G-H-O-S-T",
-        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "Chaque manche perdue vous donne une lettre de GHOST. Avec les cinq, vous êtes éliminé ; le dernier joueur restant gagne."
+        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "Chaque manche perdue vous donne une lettre de GHOST. Avec les cinq, vous êtes éliminé ; le dernier joueur restant gagne.",
+        "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "Ajoutez des lettres sans terminer un mot de quatre lettres ou plus. Gardez une vraie continuation à l'esprit au cas où quelqu'un défie.",
+        "Start with G. A single letter leaves many possible words open.": "Commencez par G. Une seule lettre laisse beaucoup de mots possibles ouverts.",
+        "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "Ajouter H pour faire GH. Cela commence toujours des mots réels, donc un défi maintenant aurait besoin d'une bonne raison.",
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Ajouter A pour faire GHA. Une possible continuation est GHAST; le compléter vous-même plus tard perdrait le tour."
       },
       "client_strings": {
         "title": "Fantôme",
@@ -1338,7 +1346,11 @@
         "Challenging": "Herausfordern",
         "Think the last player is bluffing? Challenge: they must name a word that starts with the letters, or they lose the round. If they can, you lose it.": "Glaubst du, der letzte Spieler blufft? Fordere ihn heraus: Er muss ein Wort nennen, das mit den Buchstaben beginnt, sonst verliert er die Runde. Kann er es, verlierst du sie.",
         "G-H-O-S-T": "G-H-O-S-T",
-        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "Jede verlorene Runde bringt dir einen Buchstaben von GHOST. Mit allen fünf scheidest du aus; der letzte verbliebene Spieler gewinnt."
+        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "Jede verlorene Runde bringt dir einen Buchstaben von GHOST. Mit allen fünf scheidest du aus; der letzte verbliebene Spieler gewinnt.",
+        "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "Fügen Sie Buchstaben hinzu, ohne ein Wort von vier oder mehr Buchstaben zu beenden. Halten Sie eine echte Fortsetzung im Kopf, falls jemand Herausforderungen.",
+        "Start with G. A single letter leaves many possible words open.": "Beginnen Sie mit G. Ein einziger Buchstabe lässt viele mögliche Wörter offen.",
+        "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "H hinzufügen, um GH zu machen. Dies beginnt immer noch echte Worte, so dass eine Herausforderung jetzt einen guten Grund brauchen würde.",
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Fügen Sie A, um GHA. Eine mögliche Fortsetzung ist GHAST; Abschluss es selbst später würde die Runde verlieren."
       },
       "client_strings": {
         "title": "Gespenst",
@@ -1391,7 +1403,11 @@
         "Challenging": "Desafiar",
         "Think the last player is bluffing? Challenge: they must name a word that starts with the letters, or they lose the round. If they can, you lose it.": "Acha que o último jogador está blefando? Desafie: ele precisa dizer uma palavra que comece com as letras, ou perde a rodada. Se conseguir, quem perde é você.",
         "G-H-O-S-T": "G-H-O-S-T",
-        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "Cada rodada perdida dá a você uma letra de GHOST. Com as cinco você está eliminado; o último jogador restante vence."
+        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "Cada rodada perdida dá a você uma letra de GHOST. Com as cinco você está eliminado; o último jogador restante vence.",
+        "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "Adicione cartas sem terminar uma palavra de quatro ou mais cartas. Tenha em mente uma continuação real no caso de alguém desafiar.",
+        "Start with G. A single letter leaves many possible words open.": "Comece com G. Uma única carta deixa muitas palavras possíveis abertas.",
+        "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "Adicione H para fazer GH. Isso ainda começa palavras reais, então um desafio agora precisaria de uma boa razão.",
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "Adicione A para fazer GHA. Uma possível continuação é GHAST; completá-lo você mesmo mais tarde perderia a rodada."
       },
       "client_strings": {
         "title": "Fantasma",
@@ -1444,7 +1460,11 @@
         "Challenging": "质疑",
         "Think the last player is bluffing? Challenge: they must name a word that starts with the letters, or they lose the round. If they can, you lose it.": "觉得上一位玩家在诈唬？质疑他：他必须说出一个以这些字母开头的单词，否则输掉本轮。如果他说得出，输的就是你。",
         "G-H-O-S-T": "G-H-O-S-T",
-        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "每输一轮获得 GHOST 的一个字母。五个字母集齐即出局；最后留下的玩家获胜。"
+        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "每输一轮获得 GHOST 的一个字母。五个字母集齐即出局；最后留下的玩家获胜。",
+        "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "添加字母, 但不完成四个或四个以上字母的字句。 注意在遇到有人挑战时要保持真实的连续性 。",
+        "Start with G. A single letter leaves many possible words open.": "以 G开头。 单封信留下许多可能的字词。",
+        "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "添加 H 来制造 GH 。 这仍然开始 真实的文字, 所以现在的挑战需要一个很好的理由。",
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "增加A,使GHA成为GHA。 可能的一个延续是GHAST; 完成后自己会失去这一回合。"
       },
       "client_strings": {
         "title": "幽灵拼词",
@@ -1497,7 +1517,11 @@
         "Challenging": "चुनौती देना",
         "Think the last player is bluffing? Challenge: they must name a word that starts with the letters, or they lose the round. If they can, you lose it.": "लगता है पिछला खिलाड़ी झाँसा दे रहा है? चुनौती दीजिए: उसे इन अक्षरों से शुरू होने वाला शब्द बताना होगा, वरना वह दौर हारेगा। अगर बता दे, तो आप हारेंगे।",
         "G-H-O-S-T": "G-H-O-S-T",
-        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "हर हारे दौर पर आपको GHOST का एक अक्षर मिलता है। पाँचों मिलने पर आप बाहर; आख़िर में बचा खिलाड़ी जीतता है।"
+        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "हर हारे दौर पर आपको GHOST का एक अक्षर मिलता है। पाँचों मिलने पर आप बाहर; आख़िर में बचा खिलाड़ी जीतता है।",
+        "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "खतों को चार या उससे ज़्यादा अक्षरों के शब्दों में लिख दीजिए ।",
+        "Start with G. A single letter leaves many possible words open.": "जी. एक अक्षर के साथ प्रारंभ करें",
+        "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "जीएच को यह अभी भी सच कह देने के लिए, तो अब एक चुनौती की एक अच्छी वजह होनी चाहिए ।",
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "जीबी बनाने के लिए एक जोड़े. एक संभावित परिपथ है; खुद को पूरा करना आगे चलकर गोल खो देगा."
       },
       "client_strings": {
         "title": "घोस्ट",
@@ -1550,7 +1574,11 @@
         "Challenging": "التحدي",
         "Think the last player is bluffing? Challenge: they must name a word that starts with the letters, or they lose the round. If they can, you lose it.": "تظن أن اللاعب الأخير يخدع؟ تحدَّه: عليه أن يذكر كلمة تبدأ بالحروف وإلا خسر الجولة. وإن استطاع خسرتها أنت.",
         "G-H-O-S-T": "G-H-O-S-T",
-        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "كل جولة تخسرها تمنحك حرفًا من GHOST. بالأحرف الخمسة تخرج؛ ويفوز آخر لاعب يبقى."
+        "Each round you lose earns a letter of GHOST. With all five you are out; the last player left wins.": "كل جولة تخسرها تمنحك حرفًا من GHOST. بالأحرف الخمسة تخرج؛ ويفوز آخر لاعب يبقى.",
+        "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges.": "أضف حروفًا دون إنهاء كلمة من أربعة أحرف أو أكثر. ضع في اعتبارك استمرارًا حقيقيًا في حالة تحدي شخص ما.",
+        "Start with G. A single letter leaves many possible words open.": "حرف واحد يترك العديد من الكلمات الممكنة مفتوحة.",
+        "Add H to make GH. This still begins real words, so a challenge now would need a good reason.": "إضافة H لجعل GH. هذا لا يزال يبدأ كلمات حقيقية ، لذلك فإن التحدي الآن يحتاج إلى سبب وجيه.",
+        "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.": "إضافة A لجعل GHA. استمرار محتمل هو GHAST ؛ الانتهاء من ذلك بنفسك في وقت لاحق سوف تفقد الجولة."
       },
       "client_strings": {
         "title": "الشبح",
@@ -1683,5 +1711,30 @@
       "server_the_fragment_is_full_challenge_the_last_player": "the fragment is full; challenge the last player"
     },
     "ui_code": "const WORDS = {\"title\": \"Ghost\", \"meta\": \"Round {round} · words of 4+ letters count\", \"fragment_label\": \"Letters so far: {letters}\", \"empty_fragment\": \"No letters yet\", \"keyboard\": \"Letters\", \"your_turn_first\": \"Your turn: start the round with any letter.\", \"your_turn\": \"Your turn: add a letter that keeps this the start of a word, or challenge.\", \"challenged\": \"{name} challenges you: type a word that starts with these letters.\", \"waiting\": \"Waiting for {name}.\", \"waiting_answer\": \"{name} must name a word that starts with these letters.\", \"watching\": \"You are watching this match.\", \"challenge\": \"Challenge\", \"answer\": \"Answer\", \"give_up\": \"Give up\", \"word_placeholder\": \"your word\", \"last_completed\": \"{name} completed “{word}” and takes a letter.\", \"last_challenge_failed\": \"{name} challenged, but “{word}” is a word: {name} takes a letter.\", \"last_bad_word\": \"“{word}” does not count, so {name} takes a letter.\", \"last_gave_up\": \"{name} could not name a word and takes a letter.\", \"you_win\": \"You are the last player left: you win!\", \"player_wins\": \"{name} is the last player left and wins.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_answer_the_challenge_with_a_word_or_give_up\": \"answer the challenge with a word, or give up\", \"server_there_is_nothing_to_challenge_yet\": \"there is nothing to challenge yet\", \"server_add_a_letter_or_challenge\": \"add a letter or challenge\", \"server_send_a_letter_a_challenge_a_word_or_give_up\": \"send a letter, a challenge, a word or give up\", \"turn_active\": \"Your turn · {name}\", \"turn_waiting\": \"{name} to play\", \"start_round\": \"Pick the first letter of an English word.\", \"append_or_challenge\": \"Add one letter or challenge the last player.\", \"prove_prefix\": \"{name} challenged. Enter a longer English word starting with the shown letters.\", \"last_added\": \"{name} added {letter}.\", \"challenge_only\": \"Letter limit reached. Challenge the last player.\", \"server_the_fragment_is_full_challenge_the_last_player\": \"the fragment is full; challenge the last player\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const view = state.view;\n    const challenge = view.challenge;\n    const seat = view.to_move;\n    const over = state.status === 'over' || view.winner !== null;\n    const active = state.status === 'ongoing' && !over && !state.replay\n      && state.acting_for_player_index === seat;\n    const atLimit = view.fragment.length >= 200;\n    const key = state.move_count + ':' + seat;\n    let answer = active && challenge && previous?.key === key ? previous.answer : '';\n    if (active && challenge && input?.type === 'change' && input.id === 'word') {\n      answer = String(input.value).slice(0, 30);\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 16 ? chars.slice(0, 15).join('') + '…' : player.name;\n    });\n    const scene = {labels: [], pieces: [], controls: []};\n    const moves = new Map();\n    const label = (id, text, x, y, font_size, color = '#e8eff8') => {\n      scene.labels.push({id, text, x, y, font_size, color});\n    };\n    const lineBlock = (id, text, y, fontSize, color) => {\n      const chunks = text.split(/(\\s+|(?=[\\u3400-\\u9fff]))/u).filter(Boolean);\n      const width = s => Array.from(s).reduce((sum, c) => sum + (\n        /[\\u3400-\\u9fff]/u.test(c) ? 1 : /[A-ZMW@]/.test(c) ? .76 : /\\s/.test(c) ? .34 : .63\n      ), 0) * fontSize;\n      const lines = [];\n      let line = '';\n      for (const chunk of chunks) {\n        if (line && width(line + chunk) > 384) {\n          lines.push(line.trim());\n          line = '';\n        }\n        line += !line ? chunk.trimStart() : chunk;\n      }\n      if (line) lines.push(line.trim());\n      lines.forEach((text, i) => label(id + '_' + i, text, 18, y + i * (fontSize + 3),\n        Math.min(fontSize, fontSize * 384 / width(text)), color));\n    };\n    const tile = (id, type, x, y, text, action) => {\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text,\n        actions: action ? ['tap'] : [], ...(action ? {aria_label: text} : {})});\n      if (action) moves.set(id, action);\n    };\n    const button = (id, text, action, disabled = false) => {\n      scene.controls.push({id, kind: 'button', label: text, disabled});\n      if (!disabled) moves.set(id, action);\n    };\n\n    label('round', t('meta', {round: view.round}), 18, 12, 15, '#c1d1e3');\n    const status = over && view.winner !== null ? t('player_wins', {name: names[view.winner]}) :\n      t(active ? 'turn_active' : 'turn_waiting', {name: names[seat]});\n    lineBlock('turn', status, 35, 23, '#ffe09a');\n    view.letters.forEach((losses, index) => {\n      const x = 18 + index % 3 * 134;\n      const y = 82 + Math.floor(index / 3) * 51;\n      const current = !over && index === seat;\n      const name = Array.from(names[index]);\n      const shortName = name.length > 10 ? name.slice(0, 9).join('') + '…' : names[index];\n      label('player_' + index, (current ? '▸ ' : '') + shortName, x, y, 15,\n        current ? '#ffe09a' : '#e8eff8');\n      label('score_' + index, 'GHOST'.slice(0, losses).padEnd(5, '·'), x, y + 20, 17,\n        losses === 5 ? '#ffab9b' : '#c1d1e3');\n    });\n\n    const fragment = view.fragment.toUpperCase();\n    if (fragment) {\n      const visible = fragment.length > 20 ? '…' + fragment.slice(-19) : fragment;\n      Array.from(visible).forEach((letter, index) => {\n        const latest = index === visible.length - 1;\n        tile('fragment_' + index, latest ? 'new_glyph' : 'glyph',\n          34 + index % 10 * 39, 201 + Math.floor(index / 10) * 39, letter);\n      });\n    } else if (!over) {\n      label('empty', t('empty_fragment'), 18, 187, 19, '#c1d1e3');\n    }\n\n    if (view.last) {\n      const last = view.last;\n      lineBlock('last', t('last_' + last.reason,\n        {name: names[last.loser], word: last.word?.toUpperCase()}), over ? 185 : 269, 16, '#ffe09a');\n    }\n\n    if (!over) {\n      const hint = challenge\n        ? active ? t('prove_prefix', {name: names[challenge.by]}) : t('waiting_answer', {name: names[seat]})\n        : active ? t(atLimit ? 'challenge_only' : fragment ? 'append_or_challenge' : 'start_round')\n          : fragment ? t('last_added', {name: names[view.last_adder], letter: fragment.slice(-1)}) : '';\n      if (hint) lineBlock('action', hint, 326, 17, '#e8eff8');\n    }\n\n    if (active && challenge) {\n      scene.controls.push({id: 'word', kind: 'text', label: t('word_placeholder'), value: answer});\n      const word = answer.trim();\n      button('answer', t('answer'), {word}, !/^[a-z]{1,30}$/i.test(word));\n      button('give_up', t('give_up'), {give_up: true});\n    } else if (!over && !challenge) {\n      if (!atLimit) {\n        Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').forEach((letter, index) => {\n          tile('write_' + letter.toLowerCase(), active ? 'keyboard' : 'muted_key',\n            42 + index % 7 * 56, 388 + Math.floor(index / 7) * 49, letter,\n            active ? {letter: letter.toLowerCase()} : null);\n        });\n      }\n      if (active && fragment) button('challenge', t('challenge'), {challenge: true});\n    }\n\n    const move = active && input?.type === 'tap' ? moves.get(input.id) : null;\n    return {scene, local_state: {key, answer}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Add letters without finishing a word of four or more letters. Keep a real continuation in mind in case someone challenges."
+      },
+      {
+        "text": "Start with G. A single letter leaves many possible words open.",
+        "move": {
+          "letter": "g"
+        }
+      },
+      {
+        "text": "Add H to make GH. This still begins real words, so a challenge now would need a good reason.",
+        "move": {
+          "letter": "h"
+        }
+      },
+      {
+        "text": "Add A to make GHA. A possible continuation is GHAST; completing it yourself later would lose the round.",
+        "move": {
+          "letter": "a"
+        }
+      }
+    ]
   }
 }

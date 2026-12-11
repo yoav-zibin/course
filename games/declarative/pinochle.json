@@ -2601,7 +2601,12 @@
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
       "tutorial_strings": {
         "Bid what your hand's points can make, then head every trick you can.": "زايد بقدر ما تستطيع نقاط يدك تحقيقه، وتصدّر كل أكلة تستطيعها.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points.": "بينوكل: اكتب مزايداتك في مزاد الشراكة، وسمِّ الحكم، وحقق العقد بنقاط الأوراق.",
+        "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "اللاعب 1 · زايد بـ 160. فتح في 160 لأن الشراكة على استعداد لاتخاذ على هذا الهدف نقطة. عقد ناجح يعتمد على ما يمكن للفريق الفوز في اللعب.",
+        "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "اللاعب 2 · مرّر. إذا استمر العرض، سيختار المزايد الأعلى ترامب.",
+        "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "اللاعب 3 · مرّر. يجلس الشريكان متقابلين: المقعدان 0 و2 ضد 1 و3.",
+        "Player 4 · Pass. The last bidder names trump.": "اللاعب 4 · مرّر. آخر مزايد يسمي الحكم."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2632,7 +2637,12 @@
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
       "tutorial_strings": {
         "Bid what your hand's points can make, then head every trick you can.": "Biete, was die Punkte deiner Hand erreichen können, und übernimm jeden Stich, den du kannst.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points.": "Pinochle: Tippe deine Gebote in der Partnerauktion, nenne Trumpf und erfülle den Kontrakt über Kartenpunkte.",
+        "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "Spieler 1 · 160 bieten. Eröffnet mit 160, weil die Partnerschaft bereit ist, dieses Ziel zu erreichen. Ein erfolgreicher Vertrag hängt davon ab, was das Team im Spiel gewinnen kann.",
+        "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "Spieler 2 · Passen. Pass statt der Erhöhung der Verpflichtung. Wenn das Gebot steht, wird der Hochbietende Trumpf wählen.",
+        "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "Spieler 3 · Passen. Partner sitzen sich gegenüber: Sitze 0 und 2 gegen 1 und 3.",
+        "Player 4 · Pass. The last bidder names trump.": "Spieler 4 · Passen. Der letzte Bieter nennt Trumpf."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2663,7 +2673,12 @@
       "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
       "tutorial_strings": {
         "Bid what your hand's points can make, then head every trick you can.": "Puja lo que los puntos de tu mano puedan cumplir y encabeza cada baza que puedas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points.": "Pinochle: escribe tus pujas en la subasta por parejas, nombra el triunfo y cumple el contrato con puntos de cartas.",
+        "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "Jugador 1 · Pujar 160. Abierto a 160 porque la asociación está dispuesta a asumir ese objetivo de punto. Un contrato exitoso depende de lo que el equipo puede ganar en el juego.",
+        "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "Jugador 2 · Pasar. Pase en lugar de aumentar el compromiso. Si la oferta se mantiene, el alto postor elegirá triunfar.",
+        "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "Jugador 3 · Pasar. Las parejas se sientan enfrente: los asientos 0 y 2 contra 1 y 3.",
+        "Player 4 · Pass. The last bidder names trump.": "Jugador 4 · Pasar. El último postor nombra el triunfo."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2694,7 +2709,12 @@
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
       "tutorial_strings": {
         "Bid what your hand's points can make, then head every trick you can.": "Enchérissez ce que les points de votre main peuvent réaliser, puis prenez la tête de chaque pli possible.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points.": "Pinochle : tapez vos enchères dans l'enchère en partenariat, nommez l'atout et remplissez le contrat aux points de cartes.",
+        "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "Joueur 1 · Enchère 160. Ouvert à 160 parce que le partenariat est prêt à prendre sur cette cible de point. Un contrat réussi dépend de ce que l'équipe peut gagner en jeu.",
+        "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "Joueur 2 · Passer. Passons au lieu d'augmenter l'engagement. Si la soumission est maintenue, le soumissionnaire élevé choisira l'avantage.",
+        "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "Joueur 3 · Passer. Les partenaires se font face : les places 0 et 2 contre 1 et 3.",
+        "Player 4 · Pass. The last bidder names trump.": "Joueur 4 · Passer. Le dernier enchérisseur nomme l'atout."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2725,7 +2745,12 @@
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
       "tutorial_strings": {
         "Bid what your hand's points can make, then head every trick you can.": "उतनी बोली लगाएँ जितना आपके हाथ के अंक बना सकें, और हर संभव चाल की अगुवाई करें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points.": "पिनॉकल: साझेदारी नीलामी में अपनी बोलियाँ लिखें, तुरुप चुनें और कार्ड अंकों से ठेका पूरा करें।",
+        "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "खिलाड़ी 1 · 160 की बोली. 160 पर खोलें क्योंकि साझेदारी उस बिंदु लक्ष्य पर लेने के लिए तैयार है. एक सफल अनुबंध पर निर्भर करता है कि टीम क्या खेल में जीत सकते हैं.",
+        "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "खिलाड़ी 2 · पास. अगर यह कहा जाए कि यह फैसला सही है, तो ऊँची शिक्षा देनेवाले को अपनी मरज़ी के मुताबिक फैसला करना चाहिए ।",
+        "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "खिलाड़ी 3 · पास. साझेदार आमने-सामने बैठते हैं: सीट 0 और 2 बनाम 1 और 3।",
+        "Player 4 · Pass. The last bidder names trump.": "खिलाड़ी 4 · पास. आखिरी बोली वाला तुरुप चुनता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2756,7 +2781,12 @@
       "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
       "tutorial_strings": {
         "Bid what your hand's points can make, then head every trick you can.": "Lance o que os pontos da sua mão conseguem fazer e lidere cada vaza que puder.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points.": "Pinochle: digite seus lances no leilão de parcerias, nomeie o trunfo e cumpra o contrato em pontos de cartas.",
+        "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "Jogador 1 · Licitar 160. Aberto em 160 porque a parceria está disposta a assumir esse alvo ponto. Um contrato de sucesso depende do que a equipe pode ganhar em jogo.",
+        "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "Jogador 2 · Passar. Passar em vez de aumentar o compromisso. Se a proposta se mantém, o alto licitador vai escolher trunfo.",
+        "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "Jogador 3 · Passar. As parcerias sentam-se frente a frente: assentos 0 e 2 contra 1 e 3.",
+        "Player 4 · Pass. The last bidder names trump.": "Jogador 4 · Passar. O último licitante nomeia o trunfo."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2787,7 +2817,12 @@
       "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
       "tutorial_strings": {
         "Bid what your hand's points can make, then head every trick you can.": "按你手牌的分数能完成的数目叫分，并抢下你能赢的每一墩。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points.": "皮纳克尔：在搭档竞价中输入你的叫分，定主，并以牌面分完成定约。",
+        "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.": "玩家 1 · 叫牌 160. 160分开放,因为伙伴关系愿意接受这一点目标。 成功合同取决于团队在比赛中能赢多少。",
+        "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.": "玩家 2 · 跳过. 高出价者将选择高出价者。",
+        "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.": "玩家 3 · 跳过. 搭档对面而坐：0 号与 2 号对 1 号与 3 号。",
+        "Player 4 · Pass. The last bidder names trump.": "玩家 4 · 跳过. 最后叫牌者定主。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2892,5 +2927,36 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Pinochle: type your bids in the partnership auction, name trump, and make the contract on card points."
+      },
+      {
+        "text": "Player 1 · Bid 160. Open at 160 because the partnership is willing to take on that point target. A successful contract depends on what the team can win in play.",
+        "move": {
+          "bid": 160
+        }
+      },
+      {
+        "text": "Player 2 · Pass. Pass instead of increasing the commitment. If the bid stands, the high bidder will choose trump.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 3 · Pass. Partners sit opposite: seats 0 and 2 against 1 and 3.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 4 · Pass. The last bidder names trump.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
   }
 }

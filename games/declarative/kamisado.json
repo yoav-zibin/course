@@ -2569,7 +2569,11 @@
         "How to play": "طريقة اللعب",
         "The colour of the square your tower lands on decides what happens next: your opponent must move the tower of that colour. If that tower is completely blocked, your opponent loses the turn, you move again, and the colour of the square the blocked tower stands on dictates your next tower. If the turns keep passing with nobody able to move, the player who moved last loses.": "لون المربع الذي ينتهي عنده برجك يقرر ما يحدث بعد ذلك: يجب على خصمك تحريك البرج الذي يحمل ذلك اللون. إذا كان ذلك البرج محاصَراً بالكامل، يخسر خصمك دوره، وتتحرك أنت مرة أخرى، ولون المربع الذي يقف عليه البرج المحاصَر يملي برجك التالي. إذا استمرت الأدوار في المرور دون أن يتمكن أحد من التحرك، يخسر اللاعب الذي تحرك أخيراً.",
         "You win by moving any of your towers onto a square of your opponent's home row. This game plays a single round as the whole match.": "تفوز بتحريك أي برج من أبراجك إلى أي مربع في الصف الأساسي لخصمك. تلعب هذه اللعبة جولة واحدة باعتبارها المباراة كاملة.",
-        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "تقف أبراجك الثمانية في صفك الأساسي، كل برج على المربع الذي يطابق لونه. الأسود يتحرك أولاً ويستطيع تحريك أي برج. ينزلق البرج أي عدد من المربعات الفارغة في خط مستقيم إلى الأمام أو قطرياً إلى الأمام — لا يتحرك جانباً أو إلى الخلف أبداً، ولا يعبر فوق برج آخر."
+        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "تقف أبراجك الثمانية في صفك الأساسي، كل برج على المربع الذي يطابق لونه. الأسود يتحرك أولاً ويستطيع تحريك أي برج. ينزلق البرج أي عدد من المربعات الفارغة في خط مستقيم إلى الأمام أو قطرياً إلى الأمام — لا يتحرك جانباً أو إلى الخلف أبداً، ولا يعبر فوق برج آخر.",
+        "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "حرّك برجًا إلى الصف البعيد. يحدد اللون الذي تهبط عليه أي برج عدو يتحرك بعد ذلك.",
+        "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "اللاعب 1 · المربع b1، الأخضر، برج الأخضر أسود → انتقل إلى b7، البرتقالي (8)\nالبرج الأخضر يهبط على البرتقال، مما اضطر الخصم لاستخدام البرج البرتقالي.",
+        "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "اللاعب 2 · انتقل إلى a2، البنفسجي (6)\nالبرتقالي يهبط على الأرجواني. تلك الخطوة واحدة يختار البرج المقبل للاعب الأول.",
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "اللاعب 1 · انتقل إلى f6، البني (1)\nالبرج الأرجواني يهبط على اللون البني. دائما تفقد برج منافسك مطابقة قبل اختيار الوجهة."
       }
     },
     "de": {
@@ -2618,7 +2622,11 @@
         "How to play": "So wird gespielt",
         "The colour of the square your tower lands on decides what happens next: your opponent must move the tower of that colour. If that tower is completely blocked, your opponent loses the turn, you move again, and the colour of the square the blocked tower stands on dictates your next tower. If the turns keep passing with nobody able to move, the player who moved last loses.": "Die Farbe des Feldes, auf dem dein Turm landet, entscheidet, was als Nächstes geschieht: Dein Gegner muss den Turm dieser Farbe bewegen. Ist dieser Turm vollständig blockiert, verliert dein Gegner seinen Zug, du ziehst erneut, und die Farbe des Feldes, auf dem der blockierte Turm steht, bestimmt deinen nächsten Turm. Wenn die Züge immer weiter übergeben werden und niemand ziehen kann, verliert der Spieler, der zuletzt gezogen hat.",
         "You win by moving any of your towers onto a square of your opponent's home row. This game plays a single round as the whole match.": "Du gewinnst, indem du einen deiner Türme auf ein Feld der gegnerischen Grundreihe bewegst. Dieses Spiel spielt eine einzelne Runde als ganze Partie.",
-        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "Deine acht Türme stehen auf deiner Grundreihe, jeder auf dem Feld seiner eigenen Farbe. Schwarz zieht zuerst und darf einen beliebigen Turm bewegen. Ein Turm gleitet beliebig viele leere Felder geradeaus oder diagonal vorwärts — niemals seitwärts oder rückwärts und niemals durch einen anderen Turm hindurch."
+        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "Deine acht Türme stehen auf deiner Grundreihe, jeder auf dem Feld seiner eigenen Farbe. Schwarz zieht zuerst und darf einen beliebigen Turm bewegen. Ein Turm gleitet beliebig viele leere Felder geradeaus oder diagonal vorwärts — niemals seitwärts oder rückwärts und niemals durch einen anderen Turm hindurch.",
+        "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "Bewegen Sie einen Turm in die weite Reihe. Die Farbe, auf der Sie landen, bestimmt, welcher feindliche Turm sich als nächstes bewegt.",
+        "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "Spieler 1 · Feld b1, grüner, schwarzer grüner Turm → Nach b7 ziehen, orangefarbener (8)\nDer grüne Turm landet auf orange, zwingt den Gegner, den orangen Turm zu benutzen.",
+        "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "Spieler 2 · Nach a2 ziehen, violetter (6)\nOrange landet auf lila. Dieser einzelne Zug wählt den nächsten Turm für den ersten Spieler.",
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Spieler 1 · Nach f6 ziehen, brauner (1)\nDer lila Turm landet auf braun. Immer überprüfen Sie Ihren Rivalen den passenden Turm, bevor Sie ein Ziel."
       }
     },
     "es": {
@@ -2667,7 +2675,11 @@
         "How to play": "Cómo jugar",
         "The colour of the square your tower lands on decides what happens next: your opponent must move the tower of that colour. If that tower is completely blocked, your opponent loses the turn, you move again, and the colour of the square the blocked tower stands on dictates your next tower. If the turns keep passing with nobody able to move, the player who moved last loses.": "El color de la casilla en la que termina tu torre decide lo que ocurre después: tu oponente debe mover la torre de ese color. Si esa torre está completamente bloqueada, tu oponente pierde el turno, tú mueves otra vez, y el color de la casilla en la que está la torre bloqueada dicta tu siguiente torre. Si los turnos siguen pasando sin que nadie pueda mover, pierde el jugador que movió en último lugar.",
         "You win by moving any of your towers onto a square of your opponent's home row. This game plays a single round as the whole match.": "Ganas moviendo cualquiera de tus torres a una casilla de la fila inicial de tu oponente. Esta partida juega una sola ronda como partida completa.",
-        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "Tus ocho torres están en tu fila inicial, cada una en la casilla de su propio color. Las negras mueven primero y pueden mover cualquier torre. Una torre se desliza cualquier número de casillas vacías en línea recta hacia adelante o en diagonal hacia adelante, nunca hacia los lados ni hacia atrás, y nunca a través de otra torre."
+        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "Tus ocho torres están en tu fila inicial, cada una en la casilla de su propio color. Las negras mueven primero y pueden mover cualquier torre. Una torre se desliza cualquier número de casillas vacías en línea recta hacia adelante o en diagonal hacia adelante, nunca hacia los lados ni hacia atrás, y nunca a través de otra torre.",
+        "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "Mueva una torre a la fila más lejana. El color que usted aterriza en determina qué torre enemiga se mueve a continuación.",
+        "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "Jugador 1 · Casilla b1, verde, torre verde negra → Mover a b7, naranja (8)\nLa torre verde aterriza en naranja, forzando al oponente a usar la torre naranja.",
+        "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "Jugador 2 · Mover a a2, morada (6)\nNaranja aterriza en púrpura. Ese solo movimiento elige la siguiente torre para el primer jugador.",
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Jugador 1 · Mover a f6, marrón (1)\nLa torre púrpura aterriza en marrón. Siempre inspeccionar la torre de su rival antes de elegir un destino."
       }
     },
     "fr": {
@@ -2716,7 +2728,11 @@
         "How to play": "Comment jouer",
         "The colour of the square your tower lands on decides what happens next: your opponent must move the tower of that colour. If that tower is completely blocked, your opponent loses the turn, you move again, and the colour of the square the blocked tower stands on dictates your next tower. If the turns keep passing with nobody able to move, the player who moved last loses.": "La couleur de la case où votre tour termine son déplacement décide de la suite : votre adversaire doit déplacer la tour de cette couleur. Si cette tour est complètement bloquée, votre adversaire perd son tour, vous rejouez, et la couleur de la case où se tient la tour bloquée dicte votre prochaine tour. Si les tours continuent de passer sans que personne puisse jouer, le joueur qui a joué en dernier perd.",
         "You win by moving any of your towers onto a square of your opponent's home row. This game plays a single round as the whole match.": "Vous gagnez en déplaçant l'une de vos tours sur une case de la rangée de départ de votre adversaire. Cette partie joue une seule manche comme partie complète.",
-        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "Vos huit tours se tiennent sur votre rangée de départ, chacune sur la case de sa propre couleur. Les Noirs jouent en premier et peuvent déplacer n'importe quelle tour. Une tour glisse d'un nombre quelconque de cases vides, tout droit vers l'avant ou en diagonale vers l'avant — jamais latéralement ni en arrière, et jamais à travers une autre tour."
+        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "Vos huit tours se tiennent sur votre rangée de départ, chacune sur la case de sa propre couleur. Les Noirs jouent en premier et peuvent déplacer n'importe quelle tour. Une tour glisse d'un nombre quelconque de cases vides, tout droit vers l'avant ou en diagonale vers l'avant — jamais latéralement ni en arrière, et jamais à travers une autre tour.",
+        "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "Déplacez une tour à la rangée la plus éloignée. La couleur que vous atterrissez détermine la tour ennemie qui se déplace ensuite.",
+        "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "Joueur 1 · Case b1, verte, tour verte noire → Aller en b7, orange (8)\nLa tour verte atterrit sur l'orange, forçant l'adversaire à utiliser la tour orange.",
+        "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "Joueur 2 · Aller en a2, violette (6)\nOrange atterrit sur le violet. Ce seul mouvement choisit la tour suivante pour le premier joueur.",
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Joueur 1 · Aller en f6, marron (1)\nLa tour pourpre se pose sur le brun. Inspectez toujours la tour correspondante de votre rival avant de choisir une destination."
       }
     },
     "hi": {
@@ -2765,7 +2781,11 @@
         "How to play": "कैसे खेलें",
         "The colour of the square your tower lands on decides what happens next: your opponent must move the tower of that colour. If that tower is completely blocked, your opponent loses the turn, you move again, and the colour of the square the blocked tower stands on dictates your next tower. If the turns keep passing with nobody able to move, the player who moved last loses.": "आपकी मीनार जिस वर्ग पर रुकती है, उसका रंग तय करता है कि आगे क्या होगा: आपके प्रतिद्वंद्वी को उसी रंग की मीनार चलानी होगी। यदि वह मीनार पूरी तरह अवरुद्ध है, तो आपके प्रतिद्वंद्वी की बारी चली जाती है, आप फिर से चलते हैं, और अवरुद्ध मीनार जिस वर्ग पर खड़ी है उसका रंग आपकी अगली मीनार तय करता है। यदि बारी ऐसे ही बीतती रहे और कोई न चल सके, तो अंतिम चाल चलने वाला खिलाड़ी हार जाता है।",
         "You win by moving any of your towers onto a square of your opponent's home row. This game plays a single round as the whole match.": "अपनी किसी भी मीनार को प्रतिद्वंद्वी की घरेलू पंक्ति के किसी वर्ग पर ले जाकर आप जीतते हैं। यह खेल एक ही दौर को पूरा मैच मानकर खेला जाता है।",
-        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "आपकी आठ मीनारें आपकी घरेलू पंक्ति में खड़ी हैं, हर एक अपने रंग के वर्ग पर। काला पहले चलता है और कोई भी मीनार चला सकता है। एक मीनार खाली वर्गों में सीधे आगे या तिरछे आगे कितनी भी दूर फिसल सकती है — कभी बग़ल में या पीछे नहीं, और कभी किसी दूसरी मीनार के ऊपर से नहीं।"
+        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "आपकी आठ मीनारें आपकी घरेलू पंक्ति में खड़ी हैं, हर एक अपने रंग के वर्ग पर। काला पहले चलता है और कोई भी मीनार चला सकता है। एक मीनार खाली वर्गों में सीधे आगे या तिरछे आगे कितनी भी दूर फिसल सकती है — कभी बग़ल में या पीछे नहीं, और कभी किसी दूसरी मीनार के ऊपर से नहीं।",
+        "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "एक टॉवर को दूर की पंक्ति में स्थानांतरित करें। जिस रंग पर आप उतरते हैं, वह निर्धारित करता है कि दुश्मन टॉवर अगले कदम उठाता है।",
+        "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "खिलाड़ी 1 · वर्ग b1, हरी, काली हरी मीनार → b7 पर जाएँ, नारंगी (8)\nग्रीन टॉवर नारंगी पर उतरता है, जिससे प्रतिद्वंद्वी को नारंगी टॉवर का उपयोग करने के लिए मजबूर किया जाता है।",
+        "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "खिलाड़ी 2 · a2 पर जाएँ, बैंगनी (6)\nनारंगी भूमि पर पूरपल। यह एकल कदम पहले खिलाड़ी के लिए अगले टॉवर का चयन करता है।",
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "खिलाड़ी 1 · f6 पर जाएँ, भूरी (1)\nपेरू टॉवर भूरे रंग पर उतरता है। हमेशा एक गंतव्य चुनने से पहले अपने प्रतिद्वंद्वी के मैच टॉवर की जांच करें।"
       }
     },
     "pt": {
@@ -2814,7 +2834,11 @@
         "How to play": "Como jogar",
         "The colour of the square your tower lands on decides what happens next: your opponent must move the tower of that colour. If that tower is completely blocked, your opponent loses the turn, you move again, and the colour of the square the blocked tower stands on dictates your next tower. If the turns keep passing with nobody able to move, the player who moved last loses.": "A cor da casa onde a sua torre termina o movimento decide o que acontece a seguir: o seu adversário tem de mover a torre dessa cor. Se essa torre estiver completamente bloqueada, o seu adversário perde a vez, você joga outra vez, e a cor da casa onde está a torre bloqueada dita a sua próxima torre. Se as vezes continuarem a passar sem ninguém conseguir mover, perde o jogador que moveu por último.",
         "You win by moving any of your towers onto a square of your opponent's home row. This game plays a single round as the whole match.": "Você vence movendo qualquer uma das suas torres para uma casa da fila inicial do seu adversário. Este jogo joga uma única ronda como partida completa.",
-        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "As suas oito torres estão na sua fila inicial, cada uma na casa da sua própria cor. As pretas jogam primeiro e podem mover qualquer torre. Uma torre desliza qualquer número de casas vazias em linha reta para a frente ou na diagonal para a frente — nunca para os lados nem para trás, e nunca através de outra torre."
+        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "As suas oito torres estão na sua fila inicial, cada uma na casa da sua própria cor. As pretas jogam primeiro e podem mover qualquer torre. Uma torre desliza qualquer número de casas vazias em linha reta para a frente ou na diagonal para a frente — nunca para os lados nem para trás, e nunca através de outra torre.",
+        "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "Mova uma torre para a fila mais distante. A cor em que você aterrissaria determina qual torre inimiga se move a seguir.",
+        "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "Jogador 1 · Casa b1, verde, torre verde preta → Mover para b7, laranja (8)\nA torre verde aterra em laranja, forçando o oponente a usar a torre laranja.",
+        "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "Jogador 2 · Mover para a2, roxa (6)\nLaranja aterra em roxo. Esse movimento escolhe a próxima torre para o primeiro jogador.",
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "Jogador 1 · Mover para f6, castanha (1)\nA torre roxa aterrissada em marrom. Inspeccione sempre a torre correspondente do seu rival antes de escolher um destino."
       }
     },
     "zh": {
@@ -2863,7 +2887,11 @@
         "How to play": "玩法",
         "The colour of the square your tower lands on decides what happens next: your opponent must move the tower of that colour. If that tower is completely blocked, your opponent loses the turn, you move again, and the colour of the square the blocked tower stands on dictates your next tower. If the turns keep passing with nobody able to move, the player who moved last loses.": "你的塔落点格子的颜色决定接下来发生什么：对手必须移动那个颜色的塔。如果那座塔被完全堵住，对手就失去这一回合，由你再移动一次，而被堵住的塔所在格子的颜色决定你下一座要移动的塔。如果回合不断传递、双方都无法移动，则最后移动的玩家判负。",
         "You win by moving any of your towers onto a square of your opponent's home row. This game plays a single round as the whole match.": "把你的任意一座塔移动到对手底线的任意格子上即可获胜。本游戏以一局定胜负。",
-        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "你的八座塔站在你的底线一行，每座塔都站在与自身颜色相同的格子上。黑方先行，可以移动任意一座塔。一座塔可以沿直线向前或斜向前滑行任意多个空格——绝不能横向或向后，也不能越过另一座塔。"
+        "Your eight towers stand on your home row, each on the square of its own colour. Black moves first and may move any tower. A tower slides any number of empty squares straight forwards or diagonally forwards — never sideways or backwards, and never through another tower.": "你的八座塔站在你的底线一行，每座塔都站在与自身颜色相同的格子上。黑方先行，可以移动任意一座塔。一座塔可以沿直线向前或斜向前滑行任意多个空格——绝不能横向或向后，也不能越过另一座塔。",
+        "Move a tower to the far row. The color you land on determines which enemy tower moves next.": "将塔移到远行。您所降落的颜色决定了敌人塔下一步移动。",
+        "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.": "玩家 1 · 第b1格，绿色，黑方绿色塔 → 移到 b7，橙色（8）\n绿塔在橙色上降落 迫使对手使用橙色塔",
+        "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.": "玩家 2 · 移到 a2，紫色（6）\n橙色土地紫色。单一个动作为第一个玩家选择下一塔。",
+        "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.": "玩家 1 · 移到 f6，棕色（1）\n紫色塔在棕色上着陆在选择目的地之前 总是检查对手的匹配塔"
       }
     }
   },
@@ -3143,5 +3171,34 @@
       "width": 600
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-kamisado"
+  "game_addition_request_id_and_secret": "unpublished-example-kamisado",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Move a tower to the far row. The color you land on determines which enemy tower moves next.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Square b1, Green, black Green tower → Move to b7, Orange (8)\nThe green tower lands on orange, forcing the opponent to use the orange tower.",
+        "move": {
+          "from": 1,
+          "to": 49
+        }
+      },
+      {
+        "text": "Player 2 · Move to a2, Purple (6)\nOrange lands on purple. That single move chooses the next tower for the first player.",
+        "move": {
+          "from": 56,
+          "to": 8
+        }
+      },
+      {
+        "text": "Player 1 · Move to f6, Brown (1)\nThe purple tower lands on brown. Always inspect your rival's matching tower before picking a destination.",
+        "move": {
+          "from": 5,
+          "to": 45
+        }
+      }
+    ]
+  }
 }

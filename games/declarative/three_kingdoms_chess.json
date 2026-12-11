@@ -4781,7 +4781,11 @@
       "game_logic_rules": "Drei Xiangqi-Heere beginnen auf drei 9×5-Hälften. Shu beginnt; Wei und Wu folgen gegen den Uhrzeigersinn. Wagen ziehen auf freien Reihen und Linien. Kanonen ziehen ebenso, schlagen aber über genau einen Schirmstein. Die mittlere Linie verzweigt am Fluss. Pferde ziehen gerade einen Schritt und schräg weiter; das erste Feld muss frei sein. Elefanten ziehen zwei diagonal ohne Sprung am eigenen Ufer. Berater gehen diagonal im ursprünglichen Palast; Generäle gehen gerade im Palast. Gegnerische Generäle dürfen nicht auf einer freien Linie einander gegenüberstehen. Soldaten gehen vorwärts und nach dem Übergang auch seitwärts. Halte deinen General vor beiden Gegnern sicher. Fehlt dem nächsten Reich ein legaler Zug, übernimmt der schachgebende Angreifer das Heer in einer eigenen Aktion, bei Patt der letzte Spieler. Bei Matt nimmt der Angreifer den Platz des Generals ein; bei Patt wird der General entfernt. Übernommene Figuren behalten Palast und Marschrichtung. Der letzte General gewinnt. Dreifache Wiederholung oder hundert umkehrbare Züge ergeben Remis.",
       "game_ui_rules": "Tippe auf ein markiertes Siegel und ein farbiges Ziel. Goldringe sind Schlagfelder. Das Mitteldreieck zeigt die Ausgänge für Wagen und Kanonen. Bei einem Fall wähle die Übernahme oder ein markiertes Angriffssiegel. Die Figurenhilfe zeigt alle Züge.",
       "tutorial_strings": {
-        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "Wähle ein Heersiegel und ein legales Feld. Folge dem verzweigten Fluss, schütze deinen General und übernimm das Heer eines gefallenen Reichs."
+        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "Wähle ein Heersiegel und ein legales Feld. Folge dem verzweigten Fluss, schütze deinen General und übernimm das Heer eines gefallenen Reichs.",
+        "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "Besiege rivalisierende Armeen auf einem Dreier-Board. Die dritte Armee kann einen Austausch zwischen den beiden anderen ausnutzen.",
+        "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "Shus Kanonen-Fang auf der ganzen Welt. Suchen Sie nach dem intervenierenden Bildschirm, der eine Kanonen-Fang möglich macht.",
+        "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "Wei macht seine eigene Kanone an einer anderen Front. Der nächste Zug gehört Wu, nicht zurück zu Shu.",
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "Wus Wagen nimmt die fortgeschrittene Shu Kanone. Eine erfolgreiche Ergreifung kann ein Stück offen für die dritte Armee lassen."
       },
       "client_strings": {
         "title": "Schach der Drei Reiche",
@@ -4831,7 +4835,11 @@
       "game_logic_rules": "Tres ejércitos de xiangqi parten de sus mitades de 9×5. Empieza Shu, seguido de Wei y Wu en sentido antihorario. Los carros recorren filas y columnas libres. Los cañones también, pero para capturar saltan exactamente una pieza. La columna central se bifurca al cruzar el río. El caballo da un paso recto libre y luego uno diagonal hacia fuera. El elefante recorre dos en diagonal, sin saltar y en su orilla. El consejero va en diagonal en su palacio inicial y el general da un paso recto en su palacio. Los generales enemigos no pueden quedar frente a frente por una columna libre. El soldado avanza y tras cruzar también va de lado. Protege al general de ambos rivales. Si el reino que sigue no puede mover, el atacante que da jaque toma su ejército en un turno aparte, o el último jugador en caso de ahogado. En mate el atacante ocupa el punto del general; en ahogado el general se retira. Las tropas heredadas conservan su palacio y dirección de marcha. Gana el último general. Triple repetición o cien movimientos reversibles dan tablas.",
       "game_ui_rules": "Toca un sello marcado y un destino. Los anillos dorados señalan capturas. El triángulo central muestra ambas salidas para carros y cañones. Usa la opción de reclamar o toca un sello atacante. Abre la guía para ver los movimientos.",
       "tutorial_strings": {
-        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "Elige un sello y un destino legal. Sigue el río de tres brazos, protege a tu general y reclama el ejército de un reino caído."
+        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "Elige un sello y un destino legal. Sigue el río de tres brazos, protege a tu general y reclama el ejército de un reino caído.",
+        "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "Derrota a los ejércitos rivales en una tabla de tres vías.",
+        "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "Shu captura el cañón en todo el tablero, busca la pantalla que intervenga y que haga posible una captura de cañón.",
+        "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "Wei hace su propia captura de cañón en otro frente.",
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "El carro de Wu toma el cañón Shu avanzado. Una captura exitosa puede dejar una pieza abierta al tercer ejército."
       },
       "client_strings": {
         "title": "Ajedrez de los Tres Reinos",
@@ -4881,7 +4889,11 @@
       "game_logic_rules": "Trois armées de xiangqi occupent chacune un demi-plateau de 9×5. Shu commence, puis Wei et Wu dans le sens antihoraire. Le char glisse sur les lignes libres. Le canon fait de même, mais prend par-dessus une seule pièce. La colonne centrale se ramifie sur le fleuve. Le cheval fait un pas droit libre puis un pas diagonal vers l’extérieur. L’éléphant va de deux cases en diagonale sans sauter et reste sur sa rive. Le conseiller marche en diagonale dans son palais d’origine; le général avance droit dans son palais. Deux généraux adverses ne peuvent se faire face sur une colonne libre. Le soldat va en avant et peut aller de côté après la traversée. Protégez votre général des deux rivaux. Si le royaume suivant n’a aucun coup, l’attaquant qui donne échec prend son armée dans un tour distinct, ou le dernier joueur en cas de pat. En cas de mat, la pièce qui donne échec remplace le général. En cas de pat, le général est retiré. Les pièces acquises gardent leur palais et leur direction. Le dernier général gagne. Triple répétition ou cent demi-coups réversibles donnent la nulle.",
       "game_ui_rules": "Touchez un sceau marqué puis une destination. Les anneaux dorés indiquent les prises. Le triangle montre les deux sorties des chars et canons. Pour reprendre une armée, utilisez le bouton ou un sceau attaquant. Le guide explique les déplacements.",
       "tutorial_strings": {
-        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "Choisissez un sceau puis une destination légale. Suivez les bras du fleuve, protégez votre général et incorporez l’armée d’un royaume défait."
+        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "Choisissez un sceau puis une destination légale. Suivez les bras du fleuve, protégez votre général et incorporez l’armée d’un royaume défait.",
+        "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "La troisième armée peut exploiter un échange entre les deux autres.",
+        "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "Le canon de Shu capture à travers le tableau.",
+        "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "Wei fait sa propre capture de canon sur un autre front. Le prochain mouvement appartient à Wu, pas de retour à Shu.",
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "Le char de Wu prend le canon Shu avancé. Une capture réussie peut laisser une pièce ouverte à la troisième armée."
       },
       "client_strings": {
         "title": "Échecs des Trois Royaumes",
@@ -4931,7 +4943,11 @@
       "game_logic_rules": "Três exércitos de xiangqi começam nas metades de 9×5. Shu começa e seguem Wei e Wu em sentido anti-horário. Carros deslizam por filas e colunas livres. Canhões também, mas para capturar saltam exatamente uma peça. A coluna central divide-se no rio. O cavalo dá um passo reto livre e depois um diagonal para fora. O elefante anda duas casas na diagonal sem saltar e fica na sua margem. O conselheiro anda na diagonal dentro do seu palácio inicial; o general dá um passo reto no palácio. Generais adversários não podem ficar frente a frente numa coluna livre. O soldado avança e pode andar de lado depois de cruzar. Proteja o general dos dois rivais. Se o reino seguinte não pode jogar, quem dá xeque assume seu exército num turno separado. Em afogamento, assume o último jogador. Por mate, a peça que dá xeque ocupa o ponto do general. Por afogamento, retire o general. As peças recebidas mantêm palácio e direção. O último general ganha. Repetição tripla ou cem meios-lances reversíveis dão empate.",
       "game_ui_rules": "Toque num selo marcado e no destino. Anéis dourados marcam capturas. O triângulo mostra as duas saídas de carros e canhões. Use o botão ou toque num selo atacante para assumir o exército. O guia explica os movimentos.",
       "tutorial_strings": {
-        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "Escolha um selo e um destino legal. Siga os braços do rio, proteja o general e assuma o exército de um reino derrotado."
+        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "Escolha um selo e um destino legal. Siga os braços do rio, proteja o general e assuma o exército de um reino derrotado.",
+        "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "Derrotar exércitos rivais num tabuleiro de três vias, o terceiro exército pode explorar uma troca entre os outros dois.",
+        "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "O canhão de Shu captura em todo o bordo.",
+        "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "Wei faz a sua própria captura de canhão em outra frente. O próximo movimento pertence a Wu, não de volta a Shu.",
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "O carro de Wu leva o canhão Shu avançado. Uma captura bem sucedida pode deixar uma peça aberta para o terceiro exército."
       },
       "client_strings": {
         "title": "Xadrez dos Três Reinos",
@@ -4981,7 +4997,11 @@
       "game_logic_rules": "三支象棋军队各占 9×5 半场。蜀先行，魏、吴按逆时针接着走。车沿通畅的横纵线走，炮走同样线路，吃子时须隔一枚棋。中央纵线可分向另外两个半场。马先走一步直格再向外斜一步，第一步被堵则不能走。象斜走两步，不跳棋且不能过河。士在原九宫斜走，将在九宫直走一步。两方将不能在无阻的同一纵线上对面。兵直进一格，过河可横走，不能后退。走后己将须免受两方攻击。轮到某方却无合法走法时，给将的一方在独立回合接收其军队；若是困毙，由上一走棋方接收。将死时给将棋子占据败方将位；困毙时移走败方将。接收棋子保留原九宫和前进方向。最后存活的将获胜。三次重复或一百个可逆半回合为和棋。",
       "game_ui_rules": "点选有标记的棋子，再选亮起的落点。金圈代表吃子。中心三角显示车炮的两条出路。接收军队时点按钮或有标记的给将棋子。走法见指南。",
       "tutorial_strings": {
-        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "选择军队棋子和合法落点。沿分岔河道行动，保护己将并接收战败方军队。"
+        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "选择军队棋子和合法落点。沿分岔河道行动，保护己将并接收战败方军队。",
+        "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "第三支军队可以利用其他两支军队之间的交换",
+        "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "舒的炮兵横扫了整个区域 寻找能让炮兵大炮大获的 干扰屏",
+        "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "魏威在另一条战线上 自己抓大炮 下一步是吴的,不是回舒",
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "武军乘车攻占了先进的舒大炮 成功捕捉后,第三军可以攻下一小片"
       },
       "client_strings": {
         "title": "三国棋",
@@ -5031,7 +5051,11 @@
       "game_logic_rules": "तीन श्यांगची सेनाएँ अपने 9×5 आधे पट पर शुरू करती हैं। शू पहले, फिर वेई और वू वामावर्त चलते हैं। रथ खाली पंक्ति या स्तंभ पर चलता है। तोप वैसी ही चलती है, पर काटने के लिए ठीक एक गोटी लाँघती है। नदी पर केंद्रीय स्तंभ दो ओर बँटता है। घोड़ा एक खाली घर सीधा, फिर बाहर की ओर तिरछा कदम चलता है। हाथी तिरछे दो घर बिना छलाँग चलता और अपने किनारे रहता है। सलाहकार अपने मूल महल में तिरछा, सेनापति महल में सीधा एक कदम चलता है। विरोधी सेनापति खाली स्तंभ पर आमने-सामने नहीं रह सकते। सैनिक एक घर आगे और नदी पार कर बगल भी चलता है। सेनापति को दोनों विरोधियों से सुरक्षित रखें। अगले राज्य की कोई वैध चाल न हो तो शह देने वाला अलग चाल में उसकी सेना लेता है, और गतिरोध में पिछली चाल वाला लेता है। मात देने वाली गोटी पराजित सेनापति की जगह लेती है। गतिरोध में सेनापति हटता है। मिली गोटियाँ अपना महल और दिशा रखती हैं। अंतिम सेनापति जीतता है। तीन दोहराव या सौ उलट सकने वाली चालों पर बराबरी होती है।",
       "game_ui_rules": "चिह्नित गोटी और चमकता लक्ष्य छुएँ। सुनहरे घेरे काट दिखाते हैं। मध्य त्रिकोण रथ और तोप के दो रास्ते दिखाता है। सेना लेने के लिए बटन या हमला करती गोटी चुनें। चालों के लिए मार्गदर्शिका खोलें।",
       "tutorial_strings": {
-        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "गोटी और वैध खाना चुनें। नदी की शाखाओं पर चलें, सेनापति सुरक्षित रखें और पराजित राज्य की सेना लें।"
+        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "गोटी और वैध खाना चुनें। नदी की शाखाओं पर चलें, सेनापति सुरक्षित रखें और पराजित राज्य की सेना लें।",
+        "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "तीनवे बोर्ड पर विरोधी सेना को हराएँ. तीसरी सेना दूसरे दो के बीच एक विनिमय का लाभ उठा सकती है.",
+        "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "ली के लेप के बोर्ड के पार ले सकते हैं. इस स्क्रीन के लिए देखें कि एक पारॉन कैप्चर संभव बनाता है.",
+        "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "वेनी अपनी खुद के सिवानॉन ले लेती है. अगली चाल ली के पीछे नहीं, वे वु के अंतर्गत आता है.",
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "वमू के रथ में बड़ी लीपॉन है. एक सफल कैप्चर तीसरी सेना के लिए एक टुकड़ा छोड़ सकते हैं."
       },
       "client_strings": {
         "title": "तीन राज्यों की शतरंज",
@@ -5081,7 +5105,11 @@
       "game_logic_rules": "تبدأ ثلاثة جيوش شيانغتشي في ثلاثة أنصاف 9×5. تبدأ شو ثم وي وو عكس عقارب الساعة. تسير العربة على صف أو عمود خال. يتحرك المدفع كذلك لكنه يقفز قطعة واحدة بالضبط للأسر. يتفرع العمود الأوسط عبر النهر. يخطو الحصان خطوة مستقيمة خالية ثم خطوة قطرية للخارج. يتحرك الفيل خطوتين قطريتين بلا قفز ويبقى في ضفته. يتحرك المستشار قطرياً في قصره الأصلي ويخطو القائد باستقامة في قصره. لا يتواجه قائدان متنافسان على عمود خال. يتقدم الجندي خطوة ويمكنه التحرك جانباً بعد العبور. احمِ قائدك من الخصمين. إذا انعدمت النقلات القانونية للمملكة التالية يستولي المهاجم الذي يهدد القائد على جيشها في دور منفصل، أو صاحب النقلة السابقة عند الجمود. تحل القطعة المهاجمة محل القائد عند المات، ويزال القائد عند الجمود. تحتفظ القطع المضمومة بقصرها واتجاهها. يفوز آخر قائد. التكرار ثلاثاً أو مئة نصف نقلة قابلة للعكس تعادل.",
       "game_ui_rules": "المس ختماً مميزاً ثم وجهة مضيئة. الحلقات الذهبية للأسر. يبين مثلث الوسط مخرجي العربات والمدافع. لاستملاك جيش، استخدم الزر أو المس ختماً مهاجماً. راجع دليل القطع.",
       "tutorial_strings": {
-        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "اختر ختماً ووجهة قانونية. اتبع تفرعات النهر واحمِ قائدك وضم جيش المملكة المهزومة."
+        "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.": "اختر ختماً ووجهة قانونية. اتبع تفرعات النهر واحمِ قائدك وضم جيش المملكة المهزومة.",
+        "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two.": "هزيمة الجيوش المتنافسة على لوحة ثلاثية. يمكن للجيش الثالث استغلال التبادل بين الاثنين الآخرين.",
+        "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.": "مدفع شو يلتقط في جميع المجالات. ابحث عن الشاشة المتداخلة التي تجعل التقاط المدفع ممكنًا.",
+        "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.": "(وي) يقوم بأسر مدفعه الخاص على جبهة أخرى، الخطوة التالية تخص (وو) وليس (شو)",
+        "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.": "عربة (وو) تأخذ مدفع (شو) المتقدم، القبض الناجح يمكن أن يترك قطعة مفتوحة للجيش الثالث"
       },
       "client_strings": {
         "title": "شطرنج الممالك الثلاث",
@@ -5125,5 +5153,36 @@
         "captured": "أسر {side} قطعة {piece} عند {square}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Defeat rival armies on a three-way board. The third army can exploit an exchange between the other two."
+      },
+      {
+        "text": "Shu's cannon captures across the board. Look for the intervening screen that makes a cannon capture possible.",
+        "move": {
+          "from": 19,
+          "to": 97,
+          "kind": "move"
+        }
+      },
+      {
+        "text": "Wei makes its own cannon capture on another front. The next move belongs to Wu, not back to Shu.",
+        "move": {
+          "from": 64,
+          "to": 7,
+          "kind": "move"
+        }
+      },
+      {
+        "text": "Wu's chariot takes the advanced Shu cannon. A successful capture can leave a piece open to the third army.",
+        "move": {
+          "from": 98,
+          "to": 97,
+          "kind": "move"
+        }
+      }
+    ]
   }
 }

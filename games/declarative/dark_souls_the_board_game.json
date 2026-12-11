@@ -816,7 +816,11 @@
       "game_ui_rules": "2 or 3 لاعبين يتعاونون ضد اللعبة. في دورك تختار إجراءً: هجوم (احتمال 70 بالمئة لكسب 2 تقدم وإلا 1)، أو رفع الدروع (+2 درع لهذه الجولة)، أو إصلاح (+1 صحة للفريق حتى 8). بعد أن يتصرف الجميع يضرب التهديد بضرر من 1 إلى 4 ناقص الدرع. يفوز الفريق معًا إذا بلغ التقدم 14 قبل نفاد صحة الفريق (8 عند البداية) أو مرور 10 جولات.",
       "tutorial_strings": {
         "A cooperative version of Dark Souls: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "نسخة تعاونية من Dark Souls: The Board Game: يهاجم الفريق كله ويدافع ويصلح ليهزموا التهديد معًا.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Defeat the enemies as a team before their damage overwhelms you.": "هزيمة الأعداء كفريق واحد قبل أن يطغى الضرر عليك.",
+        "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "اللاعب 1 · هجوم (+1–2 تقدم)\nهجوم لإضافة التقدم ضد العدو. كل هجوم يساعد كل لاعب نحو الهدف المشترك.",
+        "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "اللاعب 2 · هجوم (+1–2 تقدم)\nهجوم ثان يقرب الحزب من أقرب ، لكن الطرف غير المحمي يمكن أن يتضرر.",
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "اللاعب 1 · رفع الدروع (+2)\nرفع الدروع لامتصاص الضرر. يمكن أن يحافظ التقدم والحماية على استمرار الحزب بأكمله في اللعب."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -852,7 +856,11 @@
       "game_ui_rules": "2 or 3 Spieler arbeiten gemeinsam gegen das Spiel. Wer am Zug ist, wählt eine Aktion: angreifen (70 Prozent für 2 Fortschritt, sonst 1), Schilde hochfahren (+2 Schild für diese Runde) oder reparieren (+1 Teamgesundheit, höchstens 8). Haben alle gehandelt, trifft die Bedrohung mit 1 bis 4 Schaden abzüglich des Schilds. Das Team gewinnt gemeinsam, wenn der Fortschritt 14 erreicht, bevor die Teamgesundheit (8 zu Beginn) aufgebraucht ist oder 10 Runden vergehen.",
       "tutorial_strings": {
         "A cooperative version of Dark Souls: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Eine kooperative Version von Dark Souls: The Board Game: Das ganze Team greift an, verteidigt und repariert, um die Bedrohung gemeinsam zu besiegen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Defeat the enemies as a team before their damage overwhelms you.": "Besiege die Feinde als Team, bevor ihr Schaden dich überwältigt.",
+        "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "Spieler 1 · Angreifen (+1–2 Fortschritt)\nAngriff, um Fortschritt gegen den Feind hinzuzufügen. Jeder Angriff hilft jedem Spieler, das gemeinsame Ziel zu erreichen.",
+        "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "Spieler 2 · Angreifen (+1–2 Fortschritt)\nEin zweiter Angriff bringt die Partei näher, aber eine ungeschützte Partei kann Schaden anrichten.",
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Spieler 1 · Schilde heben (+2)\nSchilde aufheben, um Schäden aufzunehmen. Fortschritt und Schutz abgleichen können die ganze Party im Spiel halten."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -888,7 +896,11 @@
       "game_ui_rules": "2 or 3 jugadores cooperan contra el juego. En tu turno eliges una acción: atacar (70 por ciento de ganar 2 de progreso, si no 1), levantar escudos (+2 de escudo esta ronda) o reparar (+1 de salud del equipo, hasta 8). Cuando todos han actuado, la amenaza golpea con 1 a 4 de daño menos el escudo. El equipo gana junto si el progreso llega a 14 antes de que se agote la salud del equipo (8 al empezar) o pasen 10 rondas.",
       "tutorial_strings": {
         "A cooperative version of Dark Souls: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Una versión cooperativa de Dark Souls: The Board Game: todo el equipo ataca, defiende y repara para vencer juntos a la amenaza.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Defeat the enemies as a team before their damage overwhelms you.": "Derrota a los enemigos como equipo antes de que su daño te abrume.",
+        "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "Jugador 1 · Atacar (+1–2 de progreso)\nAtaque para añadir progreso contra el enemigo. Cada ataque ayuda a cada jugador hacia la meta compartida.",
+        "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "Jugador 2 · Atacar (+1–2 de progreso)\nUn segundo ataque acerca al partido, pero un partido desprotegido puede recibir daños.",
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Jugador 1 · Alzar escudos (+2)\nLevantar escudos para absorber daños. Alternar el progreso y la protección puede mantener a todo el partido en juego."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -924,7 +936,11 @@
       "game_ui_rules": "2 or 3 joueurs coopèrent contre le jeu. À votre tour, choisissez une action : attaquer (70 pour cent de gagner 2 de progression, sinon 1), lever les boucliers (+2 de bouclier pour cette manche) ou réparer (+1 de santé d'équipe, jusqu'à 8). Quand tous ont agi, la menace frappe de 1 à 4 dégâts moins le bouclier. L'équipe gagne ensemble si la progression atteint 14 avant que la santé de l'équipe (8 au départ) tombe à zéro ou que 10 manches passent.",
       "tutorial_strings": {
         "A cooperative version of Dark Souls: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Une version coopérative de Dark Souls: The Board Game : toute l'équipe attaque, défend et répare pour vaincre ensemble la menace.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Defeat the enemies as a team before their damage overwhelms you.": "Vaincre les ennemis en équipe avant que leurs dégâts ne vous écrasent.",
+        "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "Joueur 1 · Attaquer (+1–2 progression)\nAttaque pour ajouter des progrès contre l'ennemi. Chaque attaque aide chaque joueur à atteindre le but commun.",
+        "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "Joueur 2 · Attaquer (+1–2 progression)\nUne seconde attaque rapproche le parti, mais un parti non protégé peut endommager.",
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Joueur 1 · Lever les boucliers (+2)\nÉlever les boucliers pour absorber les dommages. Alterner le progrès et la protection peut maintenir toute la partie en jeu."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -960,7 +976,11 @@
       "game_ui_rules": "2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं। अपनी बारी पर एक कार्रवाई चुनें: हमला (70 प्रतिशत संभावना से 2 प्रगति, नहीं तो 1), ढाल उठाएँ (इस राउंड के लिए +2 ढाल) या मरम्मत (टीम की सेहत +1, अधिकतम 8)। सबके कार्रवाई करने के बाद ख़तरा 1 से 4 नुक़सान में से ढाल घटाकर चोट करता है। अगर टीम की सेहत (शुरू में 8) ख़त्म होने या 10 राउंड बीतने से पहले प्रगति 14 तक पहुँचे तो टीम साथ जीतती है।",
       "tutorial_strings": {
         "A cooperative version of Dark Souls: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Dark Souls: The Board Game का सहयोगी संस्करण: पूरी टीम हमला, बचाव और मरम्मत करके मिलकर ख़तरे को हराती है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Defeat the enemies as a team before their damage overwhelms you.": "एक टीम के रूप में दुश्मनों को हराएं, इससे पहले कि उनके नुकसान आप पर विजय प्राप्त करें।",
+        "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "खिलाड़ी 1 · हमला (+1–2 प्रगति)\nदुश्मन के खिलाफ आगे बढ़ने के लिए हमला करें। प्रत्येक हमला हर खिलाड़ी को साझा लक्ष्य की ओर मदद करता है।",
+        "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "खिलाड़ी 2 · हमला (+1–2 प्रगति)\nदूसरा हमला पार्टी को करीब लाता है, लेकिन एक असुरक्षित पार्टी को नुकसान हो सकता है।",
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "खिलाड़ी 1 · ढाल उठाएँ (+2)\nनुकसान को अवशोषित करने के लिए ढाल उठाएं। परिवर्तन प्रगति और संरक्षण पूरे पार्टी को खेल में रख सकते हैं।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -996,7 +1016,11 @@
       "game_ui_rules": "2 or 3 jogadores cooperam contra o jogo. Na sua vez escolhe uma ação: atacar (70 por cento de ganhar 2 de progresso, senão 1), levantar escudos (+2 de escudo nesta ronda) ou reparar (+1 de saúde da equipa, até 8). Depois de todos agirem, a ameaça atinge com 1 a 4 de dano menos o escudo. A equipa ganha em conjunto se o progresso chegar a 14 antes de a saúde da equipa (8 no início) acabar ou de passarem 10 rondas.",
       "tutorial_strings": {
         "A cooperative version of Dark Souls: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Uma versão cooperativa de Dark Souls: The Board Game: toda a equipa ataca, defende e repara para vencer a ameaça em conjunto.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Defeat the enemies as a team before their damage overwhelms you.": "Derrote os inimigos como uma equipa antes que os danos o assobran.",
+        "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "Jogador 1 · Atacar (+1–2 de progresso)\nAtaque para adicionar progresso contra o inimigo. Cada ataque ajuda cada jogador para o objetivo compartilhado.",
+        "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "Jogador 2 · Atacar (+1–2 de progresso)\nUm segundo ataque aproxima a festa, mas uma parte desprotegida pode sofrer danos.",
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "Jogador 1 · Erguer escudos (+2)\nLevante escudos para absorver danos. Alternando progresso e proteção pode manter toda a parte em jogo."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1032,7 +1056,11 @@
       "game_ui_rules": "2 or 3名玩家合作对抗游戏。轮到你时选择一个行动：进攻（70%几率获得2点进度，否则1点）、升起护盾（本轮+2护盾）或修复（团队生命+1，上限8）。所有玩家行动后，威胁造成1到4点伤害，减去护盾。如果进度在团队生命（开局8）耗尽或经过10轮之前达到14，团队共同获胜。",
       "tutorial_strings": {
         "A cooperative version of Dark Souls: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Dark Souls: The Board Game的合作版：全队一起进攻、防守和修复，共同击败威胁。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Defeat the enemies as a team before their damage overwhelms you.": "在敌人的破坏压倒你之前 打败敌人",
+        "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.": "玩家 1 · 进攻（进度 +1–2）\n攻击是为了增加对抗敌人的进展。每次攻击都有助于每个参与者实现共同目标。",
+        "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.": "玩家 2 · 进攻（进度 +1–2）\n第二次攻击使当事方更接近,但无保护一方可以造成破坏。",
+        "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.": "玩家 1 · 举盾（+2）\n将防护罩升起以吸收破坏。 不同的进步和保护可以让整个政党都参与其中。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -1062,5 +1090,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dark_souls_the_board_game"
+  "game_addition_request_id_and_secret": "unpublished-example-dark_souls_the_board_game",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Defeat the enemies as a team before their damage overwhelms you.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Attack (+1–2 progress)\nAttack to add progress against the enemy. Each attack helps every player toward the shared goal.",
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "text": "Player 2 · Attack (+1–2 progress)\nA second attack brings the party closer, but an unprotected party can take damage.",
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "text": "Player 1 · Raise shields (+2)\nRaise shields to absorb damage. Alternating progress and protection can keep the whole party in play.",
+        "move": {
+          "defend": 1
+        }
+      }
+    ]
+  }
 }

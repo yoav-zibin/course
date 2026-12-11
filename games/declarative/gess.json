@@ -1343,7 +1343,11 @@
         "How to play": "Cómo jugar",
         "Black moves first. On your turn, slide one piece: any 3x3 footprint holding only your stones, with at least one stone around its centre. The stones around the centre are a map — each one lets the piece slide in that direction.": "Las negras mueven primero. En tu turno, desliza una pieza: cualquier huella de 3x3 que contenga solo tus piedras, con al menos una piedra alrededor de su centro. Las piedras que rodean el centro son un mapa: cada una permite que la pieza se deslice en esa dirección.",
         "If the centre square of the footprint holds a stone, the piece slides any distance; if it is empty, at most three squares. The slide stops at the first stones it meets and captures them, even your own — and stones that slide off the board are lost.": "Si la casilla central de la huella contiene una piedra, la pieza se desliza cualquier distancia; si está vacía, como máximo tres casillas. El deslizamiento se detiene ante las primeras piedras que encuentra y las captura, incluso las tuyas, y las piedras que salen del tablero se pierden.",
-        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "Un anillo son ocho de tus piedras alrededor de un centro vacío. Pierdes en el momento en que un turno termina sin ningún anillo tuyo en el tablero, así que defiende tu anillo y rompe el del enemigo. Romper tu propio último anillo también pierde."
+        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "Un anillo son ocho de tus piedras alrededor de un centro vacío. Pierdes en el momento en que un turno termina sin ningún anillo tuyo en el tablero, así que defiende tu anillo y rompe el del enemigo. Romper tu propio último anillo también pierde.",
+        "Break the opposing ring while keeping at least one ring of your own.": "Rompe el anillo opuesto mientras mantienes al menos un anillo propio.",
+        "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "Jugador 1 · Elige el área centrada en c3 → Mueve el centro a c4\nDeslice la huella hacia adelante. Sus piedras circundantes muestran las direcciones que la huella puede viajar.",
+        "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "Jugador 2 · Elige el área centrada en b13 → Mueve el centro a c14\nEl oponente cambia de huella en diagonal. El patrón dentro de cada área de tres por tres actúa como su mapa de movimiento.",
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Jugador 1 · Elige el área centrada en f2 → Mueve el centro a e2\nDeslice de lado desde un nuevo centro. Antes de moverse, compruebe si la huella contiene piedras de su último anillo."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "otra piedra bloquea el camino",
@@ -1381,7 +1385,11 @@
         "How to play": "Comment jouer",
         "Black moves first. On your turn, slide one piece: any 3x3 footprint holding only your stones, with at least one stone around its centre. The stones around the centre are a map — each one lets the piece slide in that direction.": "Les Noirs jouent en premier. À votre tour, faites glisser une pièce : toute empreinte de 3x3 ne contenant que vos pierres, avec au moins une pierre autour de son centre. Les pierres autour du centre forment une carte — chacune permet à la pièce de glisser dans sa direction.",
         "If the centre square of the footprint holds a stone, the piece slides any distance; if it is empty, at most three squares. The slide stops at the first stones it meets and captures them, even your own — and stones that slide off the board are lost.": "Si la case centrale de l'empreinte contient une pierre, la pièce glisse de n'importe quelle distance ; si elle est vide, de trois cases au maximum. Le glissement s'arrête aux premières pierres rencontrées et les capture, même les vôtres — et les pierres qui sortent du plateau sont perdues.",
-        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "Un anneau, ce sont huit de vos pierres autour d'un centre vide. Vous perdez dès qu'un tour se termine sans aucun anneau à vous sur le plateau — défendez donc votre anneau et brisez celui de l'adversaire. Briser votre propre dernier anneau perd aussi."
+        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "Un anneau, ce sont huit de vos pierres autour d'un centre vide. Vous perdez dès qu'un tour se termine sans aucun anneau à vous sur le plateau — défendez donc votre anneau et brisez celui de l'adversaire. Briser votre propre dernier anneau perd aussi.",
+        "Break the opposing ring while keeping at least one ring of your own.": "Brisez l'anneau adverse tout en conservant au moins un anneau de votre propre.",
+        "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "Joueur 1 · Choisir la zone centrée sur c3 → Déplacer le centre vers c4\nFaites glisser l'empreinte vers l'avant. Ses pierres environnantes montrent les directions que l'empreinte peut parcourir.",
+        "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "Joueur 2 · Choisir la zone centrée sur b13 → Déplacer le centre vers c14\nL'adversaire déplace une empreinte de pas différente en diagonale. Le motif à l'intérieur de chaque zone trois par trois agit comme sa carte de mouvement.",
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Joueur 1 · Choisir la zone centrée sur f2 → Déplacer le centre vers e2\nFaites glisser latéralement d'un nouveau centre. Avant de bouger, vérifiez si l'empreinte contient des pierres de votre dernier anneau."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "une autre pierre bloque le passage",
@@ -1419,7 +1427,11 @@
         "How to play": "So wird gespielt",
         "Black moves first. On your turn, slide one piece: any 3x3 footprint holding only your stones, with at least one stone around its centre. The stones around the centre are a map — each one lets the piece slide in that direction.": "Schwarz zieht zuerst. Ziehe in deinem Zug ein Stück: jeden 3x3-Fußabdruck, der nur deine Steine enthält und mindestens einen Stein um seine Mitte hat. Die Steine um die Mitte sind eine Karte — jeder lässt das Stück in seine Richtung gleiten.",
         "If the centre square of the footprint holds a stone, the piece slides any distance; if it is empty, at most three squares. The slide stops at the first stones it meets and captures them, even your own — and stones that slide off the board are lost.": "Steht auf dem Mittelfeld des Fußabdrucks ein Stein, gleitet das Stück beliebig weit; ist es leer, höchstens drei Felder. Der Zug endet an den ersten Steinen, die er trifft, und schlägt sie — auch deine eigenen — und Steine, die vom Brett gleiten, sind verloren.",
-        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "Ein Ring sind acht deiner Steine um eine leere Mitte. Du verlierst, sobald ein Zug endet und kein Ring von dir auf dem Brett ist — verteidige also deinen Ring und zerstöre den des Gegners. Auch den eigenen letzten Ring zu zerstören verliert."
+        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "Ein Ring sind acht deiner Steine um eine leere Mitte. Du verlierst, sobald ein Zug endet und kein Ring von dir auf dem Brett ist — verteidige also deinen Ring und zerstöre den des Gegners. Auch den eigenen letzten Ring zu zerstören verliert.",
+        "Break the opposing ring while keeping at least one ring of your own.": "Brechen Sie den gegnerischen Ring, während mindestens einen eigenen Ring zu halten.",
+        "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "Spieler 1 · Bereich mit Mitte c3 wählen → Mitte nach c4 bewegen\nSchieben Sie den Fußabdruck nach vorne. Seine umliegenden Steine zeigen die Richtungen, die Fußabdruck reisen kann.",
+        "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "Spieler 2 · Bereich mit Mitte b13 wählen → Mitte nach c14 bewegen\nDer Gegner verschiebt einen anderen Fußabdruck diagonal. Das Muster innerhalb jedes drei-für-drei Bereiches fungiert als Bewegungskarte.",
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Spieler 1 · Bereich mit Mitte f2 wählen → Mitte nach e2 bewegen\nSchieben Sie seitlich von einem neuen Zentrum. Bevor Sie sich bewegen, überprüfen Sie, ob der Fußabdruck Steine aus Ihrem letzten Ring enthält."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "ein anderer Stein blockiert den Weg",
@@ -1457,7 +1469,11 @@
         "How to play": "Como jogar",
         "Black moves first. On your turn, slide one piece: any 3x3 footprint holding only your stones, with at least one stone around its centre. The stones around the centre are a map — each one lets the piece slide in that direction.": "As pretas jogam primeiro. Na sua vez, deslize uma peça: qualquer pegada de 3x3 que contenha apenas as suas pedras, com pelo menos uma pedra ao redor do centro. As pedras ao redor do centro são um mapa — cada uma permite que a peça deslize naquela direção.",
         "If the centre square of the footprint holds a stone, the piece slides any distance; if it is empty, at most three squares. The slide stops at the first stones it meets and captures them, even your own — and stones that slide off the board are lost.": "Se a casa central da pegada contiver uma pedra, a peça desliza qualquer distância; se estiver vazia, no máximo três casas. O deslizamento para nas primeiras pedras que encontra e as captura, mesmo as suas — e pedras que saem do tabuleiro são perdidas.",
-        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "Um anel são oito das suas pedras ao redor de um centro vazio. Você perde no momento em que um turno termina sem nenhum anel seu no tabuleiro — defenda o seu anel e quebre o do inimigo. Quebrar o seu próprio último anel também perde."
+        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "Um anel são oito das suas pedras ao redor de um centro vazio. Você perde no momento em que um turno termina sem nenhum anel seu no tabuleiro — defenda o seu anel e quebre o do inimigo. Quebrar o seu próprio último anel também perde.",
+        "Break the opposing ring while keeping at least one ring of your own.": "Quebre o anel oposto enquanto mantém pelo menos um anel seu.",
+        "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "Jogador 1 · Escolher a área com centro em c3 → Mover o centro para c4\nDeslize a pegada para a frente. Suas pedras circundantes mostram as direções que a pegada pode viajar.",
+        "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "Jogador 2 · Escolher a área com centro em b13 → Mover o centro para c14\nO oponente desloca uma pegada diferente em diagonal. O padrão dentro de cada área três por três atua como seu mapa de movimento.",
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "Jogador 1 · Escolher a área com centro em f2 → Mover o centro para e2\nDeslize de lado de um novo centro. Antes de se mover, verifique se a pegada contém pedras do seu último anel."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "outra pedra bloqueia o caminho",
@@ -1495,7 +1511,11 @@
         "How to play": "玩法",
         "Black moves first. On your turn, slide one piece: any 3x3 footprint holding only your stones, with at least one stone around its centre. The stones around the centre are a map — each one lets the piece slide in that direction.": "黑方先行。轮到你时，滑动一枚棋子组合：任意一个 3x3 footprint（足迹），其中只能有你的棋子，且中心周围至少有一枚棋子。中心周围的棋子就是一张地图——每一枚都让组合朝那个方向滑动。",
         "If the centre square of the footprint holds a stone, the piece slides any distance; if it is empty, at most three squares. The slide stops at the first stones it meets and captures them, even your own — and stones that slide off the board are lost.": "如果足迹的中心格有棋子，组合可以滑动任意距离；如果中心为空，最多滑动三格。滑动会在遇到的第一批棋子处停下并将其吃掉，哪怕是你自己的棋子——滑出棋盘的棋子也会失去。",
-        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "环是由你的八枚棋子围住一个空中心组成的。只要某个回合结束时棋盘上没有你的环，你就输了——所以要守护你的环并破坏敌人的环。破坏自己最后一个环同样会输。"
+        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "环是由你的八枚棋子围住一个空中心组成的。只要某个回合结束时棋盘上没有你的环，你就输了——所以要守护你的环并破坏敌人的环。破坏自己最后一个环同样会输。",
+        "Break the opposing ring while keeping at least one ring of your own.": "打破对立的戒指 并保持至少一个你自己的戒指。",
+        "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "玩家 1 · 选择以 c3 为中心的区域 → 将中心移到 c4\n向前滑动足迹。其周围的石头展示了足迹可以穿行的方向。",
+        "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "玩家 2 · 选择以 b13 为中心的区域 → 将中心移到 c14\n对手对角移动不同的足迹。 每一个三三三个区域内的图案都作为移动图。",
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "玩家 1 · 选择以 f2 为中心的区域 → 将中心移到 e2\n从新的中心滑行在移动之前,检查脚印是否包含上个戒指上的石头。"
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "有其他棋子挡住了路径",
@@ -1533,7 +1553,11 @@
         "How to play": "कैसे खेलें",
         "Black moves first. On your turn, slide one piece: any 3x3 footprint holding only your stones, with at least one stone around its centre. The stones around the centre are a map — each one lets the piece slide in that direction.": "काला पहले चलता है। अपनी बारी में एक समूह सरकाएँ: कोई भी 3x3 फुटप्रिंट जिसमें सिर्फ़ आपकी गोटियाँ हों और उसके केंद्र के चारों ओर कम से कम एक गोटी हो। केंद्र के चारों ओर की गोटियाँ एक नक्शा हैं — हर गोटी समूह को उस दिशा में सरकने देती है।",
         "If the centre square of the footprint holds a stone, the piece slides any distance; if it is empty, at most three squares. The slide stops at the first stones it meets and captures them, even your own — and stones that slide off the board are lost.": "यदि फुटप्रिंट के केंद्र वाले खाने में गोटी है, तो समूह कितनी भी दूर सरक सकता है; यदि वह खाली है, तो अधिकतम तीन खाने। सरकाव सबसे पहले मिलने वाली गोटियों पर रुकता है और उन्हें मार देता है, आपकी अपनी गोटियों को भी — और बोर्ड से बाहर सरक जाने वाली गोटियाँ खो जाती हैं।",
-        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "वलय आपकी आठ गोटियों का खाली केंद्र के चारों ओर का घेरा है। जिस क्षण कोई बारी बोर्ड पर आपके किसी वलय के बिना समाप्त होती है, आप हार जाते हैं — इसलिए अपने वलय की रक्षा करें और शत्रु का वलय तोड़ें। अपना आखिरी वलय खुद तोड़ना भी हार है।"
+        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "वलय आपकी आठ गोटियों का खाली केंद्र के चारों ओर का घेरा है। जिस क्षण कोई बारी बोर्ड पर आपके किसी वलय के बिना समाप्त होती है, आप हार जाते हैं — इसलिए अपने वलय की रक्षा करें और शत्रु का वलय तोड़ें। अपना आखिरी वलय खुद तोड़ना भी हार है।",
+        "Break the opposing ring while keeping at least one ring of your own.": "विपरीत अंगूठी को तोड़कर, कम से कम एक अंगूठी अपने आप में रखें।",
+        "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "खिलाड़ी 1 · c3 के केंद्र वाला क्षेत्र चुनें → केंद्र को c4 पर ले जाएँ\nपैरों के निशान को आगे बढ़ाएं। इसके आसपास के पत्थर उन दिशाओं को दिखाते हैं जिनके लिए पैरों का निशान यात्रा कर सकता है।",
+        "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "खिलाड़ी 2 · b13 के केंद्र वाला क्षेत्र चुनें → केंद्र को c14 पर ले जाएँ\nविरोधी एक अलग निशान को डायगोनल रूप से बदलता है। प्रत्येक तीन-तीन क्षेत्र के अंदर पैटर्न अपने आंदोलन का नक्शा के रूप में कार्य करता है।",
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "खिलाड़ी 1 · f2 के केंद्र वाला क्षेत्र चुनें → केंद्र को e2 पर ले जाएँ\nएक नए केंद्र से साइडवे स्लाइड करें। आगे बढ़ने से पहले, यह सुनिश्चित करें कि आपके निशान में अंतिम अंगूठी से पत्थर हैं या नहीं।"
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "रास्ते में कोई अन्य गोटी है",
@@ -1571,7 +1595,11 @@
         "How to play": "طريقة اللعب",
         "Black moves first. On your turn, slide one piece: any 3x3 footprint holding only your stones, with at least one stone around its centre. The stones around the centre are a map — each one lets the piece slide in that direction.": "يبدأ الأسود. في دورك، ازلِق قطعة واحدة: أي بصمة 3x3 لا تحتوي إلا على أحجارك، مع حجر واحد على الأقل حول مركزها. الأحجار حول المركز خريطة — كل حجر يتيح للقطعة الانزلاق في اتجاهه.",
         "If the centre square of the footprint holds a stone, the piece slides any distance; if it is empty, at most three squares. The slide stops at the first stones it meets and captures them, even your own — and stones that slide off the board are lost.": "إذا كان مربّع المركز في البصمة يحتوي على حجر، تنزلق القطعة أي مسافة؛ وإذا كان فارغًا، ثلاث مربّعات كحد أقصى. يتوقف الانزلاق عند أول أحجار يصادفها ويأسرها، حتى أحجارك — والأحجار التي تنزلق خارج اللوحة تُفقد.",
-        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "الحلقة هي ثمانية من أحجارك حول مركز فارغ. تخسر في اللحظة التي ينتهي فيها دور دون أي حلقة لك على اللوحة — لذا دافع عن حلقتك واكسر حلقة العدو. كسر حلقتك الأخيرة بنفسك خسارة أيضًا."
+        "A ring is eight of your stones around an empty centre. You lose the moment a turn ends with no ring of yours on the board — so defend your ring and break the enemy's. Breaking your own last ring loses too.": "الحلقة هي ثمانية من أحجارك حول مركز فارغ. تخسر في اللحظة التي ينتهي فيها دور دون أي حلقة لك على اللوحة — لذا دافع عن حلقتك واكسر حلقة العدو. كسر حلقتك الأخيرة بنفسك خسارة أيضًا.",
+        "Break the opposing ring while keeping at least one ring of your own.": "كسر حلقة معارضة مع الحفاظ على حلقة واحدة على الأقل الخاصة بك.",
+        "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.": "اللاعب 1 · اختر المنطقة التي مركزها c3 → انقل المركز إلى c4\nحرك البصمة للأمام. تُظهر الأحجار المحيطة بها الاتجاهات التي يمكن أن تنتقل بها البصمة.",
+        "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.": "اللاعب 2 · اختر المنطقة التي مركزها b13 → انقل المركز إلى c14\nيتحول الخصم بصمة مختلفة قطريا. يعمل النمط داخل كل منطقة من ثلاثة إلى ثلاثة كخريطة للحركة.",
+        "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.": "اللاعب 1 · اختر المنطقة التي مركزها f2 → انقل المركز إلى e2\nانزلق جانبياً من مركز جديد. قبل التحرك، تحقق مما إذا كانت البصمة تحتوي على أحجار من الحلقة الأخيرة."
       },
       "client_strings": {
         "server_another_stone_blocks_the_path": "حجر آخر يسدّ الطريق",
@@ -1730,5 +1758,34 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-gess"
+  "game_addition_request_id_and_secret": "unpublished-example-gess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Break the opposing ring while keeping at least one ring of your own.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select the area centered on c3 → Move the center to c4\nSlide the footprint forward. Its surrounding stones show the directions that footprint can travel.",
+        "move": {
+          "from": 42,
+          "to": 62
+        }
+      },
+      {
+        "text": "Player 2 · Select the area centered on b13 → Move the center to c14\nThe opponent shifts a different footprint diagonally. The pattern inside each three-by-three area acts as its movement map.",
+        "move": {
+          "from": 241,
+          "to": 262
+        }
+      },
+      {
+        "text": "Player 1 · Select the area centered on f2 → Move the center to e2\nSlide sideways from a new center. Before moving, check whether the footprint contains stones from your last ring.",
+        "move": {
+          "from": 25,
+          "to": 24
+        }
+      }
+    ]
+  }
 }

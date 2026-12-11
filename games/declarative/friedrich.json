@@ -1696,7 +1696,11 @@
       "game_ui_rules": "اضغط على وحدة مميزة ثم على خانة معلَّمة، أو اسحب الوحدة إليها. تنجو الوحدة الأقوى من الهجوم. إن تساوت القوتان، تُزال الوحدتان. إن لم تستطع التحرك، اختر التمرير. تعرض الرقعة الإجراء الأخير والقوة المتبقية لكل جيش.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Friedrich on a small board: step, attack and out-muscle your opponent.": "نسخة تكتيكية مبسطة من Friedrich بجيشين على رقعة صغيرة: تقدم وهاجم وتفوق على خصمك.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "تنتهي المباراة عند فناء أحد الجيشين أو بعد 30 إجراءات؛ ثم يفوز الجيش ذو القوة الإجمالية الأكبر، وعند التساوي تنتهي المباراة بالتعادل.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "نقل وحدة قوية إلى الأمام. يمكن أن تتصل بالعدو عاجلاً ، لكن الوحدة المعارضة يمكنها تحديها في المقابل.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "يتقدم الخصم على نفس الطريق. قارن نقاط القوة المعروضة قبل أن تقرر ما إذا كنت ستقاتل أو تنتقل إلى مكان آخر.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "أدخل المربع المحتل للهجوم. يتم حل الصدام على الفور ، وبالتالي فإن النتيجة أكثر أهمية من الوجهة المقصودة."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -1738,7 +1742,11 @@
       "game_ui_rules": "Tippe auf eine hervorgehobene Einheit und dann auf ein markiertes Feld oder ziehe die Einheit dorthin. Die stärkere Einheit überlebt einen Angriff. Gleich starke Einheiten werden beide entfernt. Wenn du nicht ziehen kannst, passe. Das Brett zeigt die letzte Aktion und die verbleibende Stärke beider Armeen.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Friedrich on a small board: step, attack and out-muscle your opponent.": "Eine vereinfachte Taktikversion von Friedrich mit zwei Armeen auf einem kleinen Brett: ziehen, angreifen und den Gegner überwältigen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "Die Partie endet, wenn eine Armee ausgelöscht ist oder nach 30 Aktionen; dann gewinnt die Armee mit der größeren Gesamtstärke, bei Gleichstand endet die Partie unentschieden.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Bewegen Sie eine starke Einheit nach vorne. Es kann den Feind früher kontaktieren, aber die gegnerische Einheit kann sie im Gegenzug herausfordern.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "Der Gegner rückt auf der gleichen Route. Vergleichen Sie ihre angezeigten Stärken, bevor Sie entscheiden, ob Sie kämpfen oder sich woanders bewegen.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Betreten Sie das belegte Quadrat zum Angriff. Der Kampf löst sich sofort, so dass das Ergebnis mehr zählt als das beabsichtigte Ziel."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -1780,7 +1788,11 @@
       "game_ui_rules": "Toca una unidad resaltada y luego una casilla marcada, o arrastra la unidad hasta allí. La unidad más fuerte sobrevive al ataque. Si tienen la misma fuerza, ambas se retiran. Si no puedes mover, elige Pasar. El tablero muestra la última acción y la fuerza restante de cada ejército.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Friedrich on a small board: step, attack and out-muscle your opponent.": "Una versión simplificada de Friedrich de tácticas entre dos ejércitos en un tablero pequeño: avanza, ataca y supera a tu oponente.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "La partida termina cuando un ejército queda aniquilado o tras 30 acciones; entonces gana el ejército con mayor fuerza total, y si hay igualdad, la partida acaba en empate.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Mueve una unidad fuerte hacia adelante. Puede contactar con el enemigo antes, pero la unidad contraria puede desafiarlo a cambio.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "El oponente avanza en la misma ruta. Compare sus puntos fuertes mostrados antes de decidir si luchar o moverse a otro lugar.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entra en la plaza ocupada para atacar. El choque se resuelve inmediatamente, por lo que el resultado importa más que el destino previsto."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -1822,7 +1834,11 @@
       "game_ui_rules": "Touchez une unité en surbrillance, puis une case marquée, ou faites-y glisser l’unité. L’unité la plus forte survit à l’attaque. À force égale, les deux sont retirées. Si vous ne pouvez pas jouer, choisissez Passer. Le plateau indique la dernière action et la force restante de chaque armée.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Friedrich on a small board: step, attack and out-muscle your opponent.": "Une version simplifiée de Friedrich avec deux armées sur un petit plateau : avancez, attaquez et dominez votre adversaire.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "La partie se termine quand une armée est anéantie ou après 30 actions ; l'armée de plus grande force totale gagne, et en cas d’égalité, la partie est nulle.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Déplacez une unité forte vers l'avant. Elle peut contacter l'ennemi plus tôt, mais l'unité adverse peut la contester en retour.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "L'adversaire avance sur la même route. Comparez leurs forces affichées avant de décider s'il faut se battre ou déménager ailleurs.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entrez sur la place occupée pour attaquer. Le choc se résout immédiatement, donc le résultat compte plus que la destination prévue."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -1864,7 +1880,11 @@
       "game_ui_rules": "किसी हाइलाइट की गई इकाई पर टैप करें, फिर चिह्नित खाने पर टैप करें, या इकाई को वहाँ खींचें। हमले में ज़्यादा ताक़तवर इकाई बचती है। बराबर ताक़त होने पर दोनों हट जाती हैं। कोई चाल न हो तो पास करें। बोर्ड पर पिछली चाल और दोनों सेनाओं की बची ताक़त दिखती है।",
       "tutorial_strings": {
         "A simplified two-army tactics version of Friedrich on a small board: step, attack and out-muscle your opponent.": "Friedrich का छोटे बोर्ड पर दो सेनाओं वाला सरल रणनीतिक संस्करण: आगे बढ़ें, हमला करें और विरोधी को मात दें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "खेल तब ख़त्म होता है जब एक सेना मिट जाए या 30 कार्रवाइयों के बाद; तब ज़्यादा कुल ताक़त वाली सेना जीतती है और बराबरी पर खेल ड्रॉ होता है।",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "एक मज़बूत इकाई आगे बढ़ते हैं ।",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "एक ही मार्ग पर विरोधी प्रगति करता है ।",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "हमला करने के लिए व्यस्त वर्ग भरें. संघर्ष तुरंत खत्म हो जाता है, इसलिए परिणामी गंतव्य से ज़्यादा होता है."
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1906,7 +1926,11 @@
       "game_ui_rules": "Toque numa unidade destacada e depois numa casa marcada, ou arraste a unidade até lá. A unidade mais forte sobrevive ao ataque. Se tiverem a mesma força, ambas são retiradas. Se não puder mover, escolha Passar. O tabuleiro mostra a última ação e a força restante de cada exército.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Friedrich on a small board: step, attack and out-muscle your opponent.": "Uma versão simplificada de Friedrich com dois exércitos num tabuleiro pequeno: avance, ataque e supere o adversário.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "A partida termina quando um exército é aniquilado ou após 30 ações; então ganha o exército com maior força total, e em caso de igualdade, a partida termina empatada.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Mova uma unidade forte para a frente, pode contactar o inimigo mais cedo, mas a unidade oposta pode desafia-lo em troca.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "O adversário avança na mesma rota. Compare os seus pontos fortes exibidos antes de decidir se lutar ou se mover em outro lugar.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entre no quadrado ocupado para atacar. O choque resolve imediatamente, por isso o resultado importa mais do que o destino pretendido."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1948,7 +1972,11 @@
       "game_ui_rules": "点击高亮的单位，再点击标记的格子，或将单位拖到该格。交战时强度较高的单位存活；强度相等则两个单位均移除。无棋可走时请选择跳过。棋盘会显示上一步行动和双方的剩余总强度。",
       "tutorial_strings": {
         "A simplified two-army tactics version of Friedrich on a small board: step, attack and out-muscle your opponent.": "Friedrich的简化双军战术版，在小棋盘上前进、进攻并压倒对手。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw.": "当一方军队被全歼或进行30次行动后比赛结束；总强度较大的军队获胜，总强度相等则为平局。",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "能够更快地与敌人联系 但对方可以以挑战回报",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "对手在同一条路线上前进。 在决定是否战斗或迁移之前, 比较他们显示的强项 。",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "输入要攻击的被占领广场。冲突立即解决,结果比预定目的地更重要。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -1984,5 +2012,33 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-friedrich"
+  "game_addition_request_id_and_secret": "unpublished-example-friedrich",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals are a draw."
+      },
+      {
+        "text": "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.",
+        "move": {
+          "from": 12,
+          "to": 8
+        }
+      },
+      {
+        "text": "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.",
+        "move": {
+          "from": 0,
+          "to": 4
+        }
+      },
+      {
+        "text": "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.",
+        "move": {
+          "from": 8,
+          "to": 4
+        }
+      }
+    ]
+  }
 }

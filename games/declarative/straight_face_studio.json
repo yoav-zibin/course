@@ -106,7 +106,11 @@
       "game_logic_rules": "Escribe un remate original para el símbolo de la ronda. El juez rotativo ve las entradas anónimas y concede dos puntos a una. Gana quien tenga más puntos tras 24 acciones.",
       "game_ui_rules": "Escribe un chiste de una línea a partir del símbolo. Cuando seas juez, elige la entrada anónima más graciosa.",
       "tutorial_strings": {
-        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "Escribe un remate original para el símbolo de la ronda. El juez rotativo ve las entradas anónimas y concede dos puntos a una. Gana quien tenga más puntos tras 24 acciones."
+        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "Escribe un remate original para el símbolo de la ronda. El juez rotativo ve las entradas anónimas y concede dos puntos a una. Gana quien tenga más puntos tras 24 acciones.",
+        "Write a response to the shared symbol and win points when the judge chooses it.": "Escribe una respuesta al símbolo compartido y gana puntos cuando el juez lo elija.",
+        "The first writer pairs the shared fire symbol with a leaf. The response gives the judge one interpretation of the prompt.": "El primer escritor combina el símbolo de fuego compartido con una hoja. La respuesta da al juez una interpretación del aviso.",
+        "The second writer pairs fire with a gear. Using the same cue creates a direct choice between two answers.": "El segundo escritor combina fuego con un engranaje. Usando la misma señal crea una elección directa entre dos respuestas.",
+        "The judge picks the fire-and-gear response. Its author scores, and the judging role moves on.": "El juez elige la respuesta de fuego y gemas. Su autor anota, y el papel de juez sigue adelante."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -138,7 +142,11 @@
       "game_logic_rules": "Écrivez une chute originale pour le symbole commun. Le jury tourne, lit les textes anonymes et attribue deux points à l’un d’eux. Le meilleur score après 24 actions gagne.",
       "game_ui_rules": "Écrivez une blague d’une ligne inspirée du symbole. En tant que juge, choisissez la réponse anonyme la plus drôle.",
       "tutorial_strings": {
-        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "Écrivez une chute originale pour le symbole commun. Le jury tourne, lit les textes anonymes et attribue deux points à l’un d’eux. Le meilleur score après 24 actions gagne."
+        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "Écrivez une chute originale pour le symbole commun. Le jury tourne, lit les textes anonymes et attribue deux points à l’un d’eux. Le meilleur score après 24 actions gagne.",
+        "Write a response to the shared symbol and win points when the judge chooses it.": "Écrivez une réponse au symbole partagé et gagnez des points lorsque le juge le choisit.",
+        "The first writer pairs the shared fire symbol with a leaf. The response gives the judge one interpretation of the prompt.": "Le premier écrivain jumele le symbole du feu partagé avec une feuille. La réponse donne au juge une interprétation de l'invite.",
+        "The second writer pairs fire with a gear. Using the same cue creates a direct choice between two answers.": "Le deuxième auteur associe feu et vitesse. L'utilisation du même repère crée un choix direct entre deux réponses.",
+        "The judge picks the fire-and-gear response. Its author scores, and the judging role moves on.": "Le juge choisit la réponse au feu et au feu. Son auteur note, et le rôle de juge passe."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -170,7 +178,11 @@
       "game_logic_rules": "Schreibe eine eigene Pointe zum gemeinsamen Symbol. Die wechselnde Jury liest die anonymen Beiträge und vergibt zwei Punkte an einen davon. Höchstwert nach 24 Aktionen gewinnt.",
       "game_ui_rules": "Schreibe einen kurzen Witz zum Symbol. Wähle als Jury die lustigste anonyme Antwort.",
       "tutorial_strings": {
-        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "Schreibe eine eigene Pointe zum gemeinsamen Symbol. Die wechselnde Jury liest die anonymen Beiträge und vergibt zwei Punkte an einen davon. Höchstwert nach 24 Aktionen gewinnt."
+        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "Schreibe eine eigene Pointe zum gemeinsamen Symbol. Die wechselnde Jury liest die anonymen Beiträge und vergibt zwei Punkte an einen davon. Höchstwert nach 24 Aktionen gewinnt.",
+        "Write a response to the shared symbol and win points when the judge chooses it.": "Schreiben Sie eine Antwort auf das geteilte Symbol und gewinnen Sie Punkte, wenn der Richter es wählt.",
+        "The first writer pairs the shared fire symbol with a leaf. The response gives the judge one interpretation of the prompt.": "Der erste Schriftsteller paart das geteilte Feuersymbol mit einem Blatt. Die Antwort gibt dem Richter eine Interpretation der Aufforderung.",
+        "The second writer pairs fire with a gear. Using the same cue creates a direct choice between two answers.": "Der zweite Autor paart Feuer mit einem Getriebe. Mit dem gleichen Stichwort schafft eine direkte Wahl zwischen zwei Antworten.",
+        "The judge picks the fire-and-gear response. Its author scores, and the judging role moves on.": "Der Richter wählt die Feuer-und-Gear-Reaktion. Sein Autor punktet, und die Beurteilung Rolle geht weiter."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -202,7 +214,11 @@
       "game_logic_rules": "Escreva um remate original para o símbolo da ronda. O júri rotativo vê as respostas anónimas e dá dois pontos a uma delas. Maior pontuação após 24 ações vence.",
       "game_ui_rules": "Escreve uma piada de uma linha inspirada no símbolo. Quando fores juiz, escolhe a resposta anónima mais engraçada.",
       "tutorial_strings": {
-        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "Escreva um remate original para o símbolo da ronda. O júri rotativo vê as respostas anónimas e dá dois pontos a uma delas. Maior pontuação após 24 ações vence."
+        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "Escreva um remate original para o símbolo da ronda. O júri rotativo vê as respostas anónimas e dá dois pontos a uma delas. Maior pontuação após 24 ações vence.",
+        "Write a response to the shared symbol and win points when the judge chooses it.": "Escreva uma resposta ao símbolo compartilhado e ganhe pontos quando o juiz o escolher.",
+        "The first writer pairs the shared fire symbol with a leaf. The response gives the judge one interpretation of the prompt.": "O primeiro escritor combina o símbolo de fogo compartilhado com uma folha. A resposta dá ao juiz uma interpretação do prompt.",
+        "The second writer pairs fire with a gear. Using the same cue creates a direct choice between two answers.": "O segundo escritor pares fogo com uma engrenagem. Usando a mesma deixa cria uma escolha direta entre duas respostas.",
+        "The judge picks the fire-and-gear response. Its author scores, and the judging role moves on.": "O juiz escolhe a resposta de fogo e engrenagem. O seu autor marca, e o papel de juiz continua."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -234,7 +250,11 @@
       "game_logic_rules": "为公共符号写一句原创笑话。轮值评委查看匿名投稿并给其中一条两分。24次行动后最高分获胜。",
       "game_ui_rules": "根据符号写一句笑话。轮到你当评委时，选出最有趣的匿名投稿。",
       "tutorial_strings": {
-        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "为公共符号写一句原创笑话。轮值评委查看匿名投稿并给其中一条两分。24次行动后最高分获胜。"
+        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "为公共符号写一句原创笑话。轮值评委查看匿名投稿并给其中一条两分。24次行动后最高分获胜。",
+        "Write a response to the shared symbol and win points when the judge chooses it.": "法官选择共同符号和赢分时,请写回对共同符号和赢分的答复。",
+        "The first writer pairs the shared fire symbol with a leaf. The response gives the judge one interpretation of the prompt.": "第一个作家将共享火象与叶子配对。 回答给法官一种对火的感应。",
+        "The second writer pairs fire with a gear. Using the same cue creates a direct choice between two answers.": "第二个作家用一个装备对着火。使用同一个提示可以直接选择两个答案。",
+        "The judge picks the fire-and-gear response. Its author scores, and the judging role moves on.": "法官选择火和牙的回答,作者得分,裁判角色继续。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -266,7 +286,11 @@
       "game_logic_rules": "साझा चिह्न के लिए अपनी हास्य पंक्ति लिखें। बदलता निर्णायक बिना नाम के पंक्तियाँ देखकर एक को दो अंक देता है। 24 कार्रवाइयों के बाद सबसे अधिक अंक जीतते हैं।",
       "game_ui_rules": "चिह्न पर एक पंक्ति का मज़ाक लिखें। निर्णायक बनने पर सबसे मज़ेदार गुमनाम जवाब चुनें।",
       "tutorial_strings": {
-        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "साझा चिह्न के लिए अपनी हास्य पंक्ति लिखें। बदलता निर्णायक बिना नाम के पंक्तियाँ देखकर एक को दो अंक देता है। 24 कार्रवाइयों के बाद सबसे अधिक अंक जीतते हैं।"
+        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "साझा चिह्न के लिए अपनी हास्य पंक्ति लिखें। बदलता निर्णायक बिना नाम के पंक्तियाँ देखकर एक को दो अंक देता है। 24 कार्रवाइयों के बाद सबसे अधिक अंक जीतते हैं।",
+        "Write a response to the shared symbol and win points when the judge chooses it.": "जब न्यायी उसे चुनता है तब साझा प्रतीक को जवाब दीजिए और जीतेंगे.",
+        "The first writer pairs the shared fire symbol with a leaf. The response gives the judge one interpretation of the prompt.": "पहले लेखक ने आग के दो हिस्से दिए, जिनके फल एक पत्ते के साथ मिलते थे ।",
+        "The second writer pairs fire with a gear. Using the same cue creates a direct choice between two answers.": "उसी तरह, दो सवालों के जवाब के बीच एक सीधा चुनाव किया जाता है ।",
+        "The judge picks the fire-and-gear response. Its author scores, and the judging role moves on.": "न्यायाधीश आग-हस्त जवाब लेता है. इसके लेखक अंक, और न्याय भूमिका चालू है."
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -298,7 +322,11 @@
       "game_logic_rules": "اكتب عبارة ساخرة أصلية للرمز المشترك. يقرأ الحكم المتناوب المشاركات بلا أسماء ويمنح إحداها نقطتين. يفوز أعلى مجموع بعد 24 إجراءً.",
       "game_ui_rules": "اكتب نكتة من سطر واحد مستوحاة من الرمز. عندما تكون الحكم، اختر أطرف مشاركة مجهولة.",
       "tutorial_strings": {
-        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "اكتب عبارة ساخرة أصلية للرمز المشترك. يقرأ الحكم المتناوب المشاركات بلا أسماء ويمنح إحداها نقطتين. يفوز أعلى مجموع بعد 24 إجراءً."
+        "Write an original punchline for the shared symbol. The rotating judge sees the entries without names and awards two points to one. Highest score after 24 actions wins.": "اكتب عبارة ساخرة أصلية للرمز المشترك. يقرأ الحكم المتناوب المشاركات بلا أسماء ويمنح إحداها نقطتين. يفوز أعلى مجموع بعد 24 إجراءً.",
+        "Write a response to the shared symbol and win points when the judge chooses it.": "اكتب ردًا على الرمز المشترك واربح النقاط عندما يختاره القاضي.",
+        "The first writer pairs the shared fire symbol with a leaf. The response gives the judge one interpretation of the prompt.": "الكاتب الأول يربط رمز النار المشترك مع ورقة. يعطي الرد القاضي تفسير واحد من موجه.",
+        "The second writer pairs fire with a gear. Using the same cue creates a direct choice between two answers.": "الكاتب الثاني يزوج النار مع العتاد. باستخدام نفس الإشارة يخلق اختيارًا مباشرًا بين إجابتين.",
+        "The judge picks the fire-and-gear response. Its author scores, and the judging role moves on.": "يختار القاضي استجابة النار والعتاد. يسجل مؤلفه ، ويتحرك دور الحكم."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1519,5 +1547,32 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-straight_face_studio"
+  "game_addition_request_id_and_secret": "example-package-straight_face_studio",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Write a response to the shared symbol and win points when the judge chooses it."
+      },
+      {
+        "text": "The first writer pairs the shared fire symbol with a leaf. The response gives the judge one interpretation of the prompt.",
+        "move": {
+          "index": 0,
+          "entry": "🔥 🌿"
+        }
+      },
+      {
+        "text": "The second writer pairs fire with a gear. Using the same cue creates a direct choice between two answers.",
+        "move": {
+          "index": 0,
+          "entry": "🔥 ⚙"
+        }
+      },
+      {
+        "text": "The judge picks the fire-and-gear response. Its author scores, and the judging role moves on.",
+        "move": {
+          "index": 0
+        }
+      }
+    ]
+  }
 }

@@ -945,7 +945,11 @@
       "game_logic_rules": "صِل ذراعين حرتين في المنطقة نفسها دون عبور خط. يضيف الوصل ذراعين حرتين. تبين المناطق الأذرع التي يمكن وصلها. يفوز صاحب آخر وصلة.",
       "game_ui_rules": "صِل ذراعين حرتين في المنطقة نفسها دون عبور خط. يضيف الوصل ذراعين حرتين. تبين المناطق الأذرع التي يمكن وصلها. يفوز صاحب آخر وصلة.",
       "tutorial_strings": {
-        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "صِل ذراعين حرتين في المنطقة نفسها دون عبور خط. يضيف الوصل ذراعين حرتين. تبين المناطق الأذرع التي يمكن وصلها. يفوز صاحب آخر وصلة."
+        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "صِل ذراعين حرتين في المنطقة نفسها دون عبور خط. يضيف الوصل ذراعين حرتين. تبين المناطق الأذرع التي يمكن وصلها. يفوز صاحب آخر وصلة.",
+        "Make the last legal connection. A line joins two free arms in the same region without crossing another line.": "اصنع آخر اتصال قانوني. خط ينضم إلى سلاحين مجانيين في نفس المنطقة دون عبور خط آخر.",
+        "Connect arms one and two. Those two ends are used, but the new line grows two fresh arms.": "إربط الأسلحة واحد و إثنان. يتم إستخدام هذين الطرفين، لكن الخط الجديد ينمو بذراعين جديدين.",
+        "Use one of the new arms to connect to arm five. New lines can change which endpoints still share a region.": "استخدم أحد الأسلحة الجديدة للاتصال بالذراع الخامسة. يمكن أن تتغير الخطوط الجديدة التي لا تزال نقاط النهاية تشترك في منطقة.",
+        "Connect arms three and four. Look ahead for a division that leaves your opponent with fewer legal connections.": "ربط الأسلحة ثلاثة وأربعة. نتطلع إلى الأمام للتقسيم الذي يترك خصمك مع عدد أقل من الاتصالات القانونية."
       },
       "client_strings": {
         "arm": "الذراع {n}",
@@ -972,7 +976,11 @@
       "game_logic_rules": "Verbinde zwei freie Arme derselben Region ohne Kreuzung. Die Verbindung erzeugt zwei freie Arme. Die Regionen zeigen verbindbare Arme. Wer zuletzt verbindet, gewinnt.",
       "game_ui_rules": "Verbinde zwei freie Arme derselben Region ohne Kreuzung. Die Verbindung erzeugt zwei freie Arme. Die Regionen zeigen verbindbare Arme. Wer zuletzt verbindet, gewinnt.",
       "tutorial_strings": {
-        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Verbinde zwei freie Arme derselben Region ohne Kreuzung. Die Verbindung erzeugt zwei freie Arme. Die Regionen zeigen verbindbare Arme. Wer zuletzt verbindet, gewinnt."
+        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Verbinde zwei freie Arme derselben Region ohne Kreuzung. Die Verbindung erzeugt zwei freie Arme. Die Regionen zeigen verbindbare Arme. Wer zuletzt verbindet, gewinnt.",
+        "Make the last legal connection. A line joins two free arms in the same region without crossing another line.": "Die letzte rechtliche Verbindung herstellen. Eine Linie verbindet zwei freie Arme in der gleichen Region, ohne eine andere Linie zu überqueren.",
+        "Connect arms one and two. Those two ends are used, but the new line grows two fresh arms.": "Die beiden Enden werden benutzt, aber die neue Linie wächst zwei frische Arme.",
+        "Use one of the new arms to connect to arm five. New lines can change which endpoints still share a region.": "Verwenden Sie einen der neuen Arme, um sich mit Arm fünf zu verbinden. Neue Linien können ändern, welche Endpunkte noch eine Region teilen.",
+        "Connect arms three and four. Look ahead for a division that leaves your opponent with fewer legal connections.": "Verbinden Sie Arme drei und vier. Schauen Sie nach vorn für eine Division, die Ihren Gegner mit weniger rechtlichen Verbindungen lässt."
       },
       "client_strings": {
         "arm": "Arm {n}",
@@ -999,7 +1007,11 @@
       "game_logic_rules": "Une dos brazos libres de la misma región sin cruzar líneas. La conexión crea dos brazos libres. Las regiones indican qué brazos pueden unirse. Gana quien haga la última conexión.",
       "game_ui_rules": "Une dos brazos libres de la misma región sin cruzar líneas. La conexión crea dos brazos libres. Las regiones indican qué brazos pueden unirse. Gana quien haga la última conexión.",
       "tutorial_strings": {
-        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Une dos brazos libres de la misma región sin cruzar líneas. La conexión crea dos brazos libres. Las regiones indican qué brazos pueden unirse. Gana quien haga la última conexión."
+        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Une dos brazos libres de la misma región sin cruzar líneas. La conexión crea dos brazos libres. Las regiones indican qué brazos pueden unirse. Gana quien haga la última conexión.",
+        "Make the last legal connection. A line joins two free arms in the same region without crossing another line.": "Una línea une dos armas libres en la misma región sin cruzar otra línea.",
+        "Connect arms one and two. Those two ends are used, but the new line grows two fresh arms.": "Conecta los brazos uno y dos. Esos dos extremos se usan, pero la nueva línea crece dos brazos frescos.",
+        "Use one of the new arms to connect to arm five. New lines can change which endpoints still share a region.": "Usa uno de los nuevos brazos para conectarte al brazo cinco. Las nuevas líneas pueden cambiar los puntos finales que aún comparten una región.",
+        "Connect arms three and four. Look ahead for a division that leaves your opponent with fewer legal connections.": "Conecte los brazos tres y cuatro. Busque una división que deje a su oponente con menos conexiones legales."
       },
       "client_strings": {
         "arm": "Brazo {n}",
@@ -1026,7 +1038,11 @@
       "game_logic_rules": "Reliez deux bras libres d’une même région sans croiser de ligne. La connexion crée deux bras libres. Les régions montrent les bras reliables. La dernière connexion gagne.",
       "game_ui_rules": "Reliez deux bras libres d’une même région sans croiser de ligne. La connexion crée deux bras libres. Les régions montrent les bras reliables. La dernière connexion gagne.",
       "tutorial_strings": {
-        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Reliez deux bras libres d’une même région sans croiser de ligne. La connexion crée deux bras libres. Les régions montrent les bras reliables. La dernière connexion gagne."
+        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Reliez deux bras libres d’une même région sans croiser de ligne. La connexion crée deux bras libres. Les régions montrent les bras reliables. La dernière connexion gagne.",
+        "Make the last legal connection. A line joins two free arms in the same region without crossing another line.": "Une ligne rejoint deux armes libres dans la même région sans franchir une autre ligne.",
+        "Connect arms one and two. Those two ends are used, but the new line grows two fresh arms.": "Connectez les bras un et deux. Ces deux extrémités sont utilisées, mais la nouvelle ligne pousse deux bras frais.",
+        "Use one of the new arms to connect to arm five. New lines can change which endpoints still share a region.": "Utilisez l'un des nouveaux bras pour se connecter au bras cinq. De nouvelles lignes peuvent changer quels paramètres partagent encore une région.",
+        "Connect arms three and four. Look ahead for a division that leaves your opponent with fewer legal connections.": "Connectez les armes trois et quatre. Regardez devant vous une division qui laisse votre adversaire avec moins de connexions légales."
       },
       "client_strings": {
         "arm": "Branche {n}",
@@ -1053,7 +1069,11 @@
       "game_logic_rules": "एक ही क्षेत्र की दो खाली भुजाएँ जोड़ें और रेखा न काटें। नई जोड़ से दो खाली भुजाएँ मिलती हैं। क्षेत्र बताते हैं कि कौन सी भुजाएँ जुड़ सकती हैं। अंतिम जोड़ जीतता है।",
       "game_ui_rules": "एक ही क्षेत्र की दो खाली भुजाएँ जोड़ें और रेखा न काटें। नई जोड़ से दो खाली भुजाएँ मिलती हैं। क्षेत्र बताते हैं कि कौन सी भुजाएँ जुड़ सकती हैं। अंतिम जोड़ जीतता है।",
       "tutorial_strings": {
-        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "एक ही क्षेत्र की दो खाली भुजाएँ जोड़ें और रेखा न काटें। नई जोड़ से दो खाली भुजाएँ मिलती हैं। क्षेत्र बताते हैं कि कौन सी भुजाएँ जुड़ सकती हैं। अंतिम जोड़ जीतता है।"
+        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "एक ही क्षेत्र की दो खाली भुजाएँ जोड़ें और रेखा न काटें। नई जोड़ से दो खाली भुजाएँ मिलती हैं। क्षेत्र बताते हैं कि कौन सी भुजाएँ जुड़ सकती हैं। अंतिम जोड़ जीतता है।",
+        "Make the last legal connection. A line joins two free arms in the same region without crossing another line.": "एक रेखा दो मुफ्त शस्त्रों में शामिल होती है, बिना किसी दूसरी रेखा पार किए बिना ।",
+        "Connect arms one and two. Those two ends are used, but the new line grows two fresh arms.": "ये दोनों सिरों का उपयोग किया जाता है, लेकिन नई पंक्ति दो नई नई बाहें बन जाती हैं ।",
+        "Use one of the new arms to connect to arm five. New lines can change which endpoints still share a region.": "हाथ से कनेक्ट करने के लिए एक नयी हथियारों में से एक का इस्तेमाल कीजिए ।",
+        "Connect arms three and four. Look ahead for a division that leaves your opponent with fewer legal connections.": "हथियार तीन और चार कनेक्ट करें. एक विभाजन के लिए आगे देखें जो आपके विरोधी को कम कानूनी कनेक्शनों के साथ छोड़ देता है."
       },
       "client_strings": {
         "arm": "भुजा {n}",
@@ -1080,7 +1100,11 @@
       "game_logic_rules": "Liga dois braços livres da mesma região sem cruzar linhas. A ligação cria dois braços livres. As regiões mostram os braços que se podem ligar. A última ligação vence.",
       "game_ui_rules": "Liga dois braços livres da mesma região sem cruzar linhas. A ligação cria dois braços livres. As regiões mostram os braços que se podem ligar. A última ligação vence.",
       "tutorial_strings": {
-        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Liga dois braços livres da mesma região sem cruzar linhas. A ligação cria dois braços livres. As regiões mostram os braços que se podem ligar. A última ligação vence."
+        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "Liga dois braços livres da mesma região sem cruzar linhas. A ligação cria dois braços livres. As regiões mostram os braços que se podem ligar. A última ligação vence.",
+        "Make the last legal connection. A line joins two free arms in the same region without crossing another line.": "Uma linha junta duas armas livres na mesma região sem cruzar outra linha.",
+        "Connect arms one and two. Those two ends are used, but the new line grows two fresh arms.": "Conecte os braços um e dois. Essas duas extremidades são usadas, mas a nova linha cresce dois braços frescos.",
+        "Use one of the new arms to connect to arm five. New lines can change which endpoints still share a region.": "Use um dos novos braços para se conectar para o braço cinco. Novas linhas podem mudar quais pontos de endpoints ainda compartilham uma região.",
+        "Connect arms three and four. Look ahead for a division that leaves your opponent with fewer legal connections.": "Conecte os braços três e quatro. Olhe para a frente para uma divisão que deixa o seu oponente com menos conexões legais."
       },
       "client_strings": {
         "arm": "Braço {n}",
@@ -1107,7 +1131,11 @@
       "game_logic_rules": "连接同一区域内的两个空闲端点，不能穿过现有连线。新连线增加两个空闲端点。区域显示哪些端点可以相连。最后连线的玩家获胜。",
       "game_ui_rules": "连接同一区域内的两个空闲端点，不能穿过现有连线。新连线增加两个空闲端点。区域显示哪些端点可以相连。最后连线的玩家获胜。",
       "tutorial_strings": {
-        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "连接同一区域内的两个空闲端点，不能穿过现有连线。新连线增加两个空闲端点。区域显示哪些端点可以相连。最后连线的玩家获胜。"
+        "Connect two free arms in the same region without crossing an existing line. The new connection adds two free arms. The regions show which arms can be joined. The last player to connect a pair wins.": "连接同一区域内的两个空闲端点，不能穿过现有连线。新连线增加两个空闲端点。区域显示哪些端点可以相连。最后连线的玩家获胜。",
+        "Make the last legal connection. A line joins two free arms in the same region without crossing another line.": "一条线连接同一区域两条自由武器,而没有越过另一条线。",
+        "Connect arms one and two. Those two ends are used, but the new line grows two fresh arms.": "连接一和二臂,这两个目标被使用, 但新线又增加了两个新的手臂。",
+        "Use one of the new arms to connect to arm five. New lines can change which endpoints still share a region.": "使用新武器之一连接五臂,新的线线可以改变,终点仍然共享一个区域。",
+        "Connect arms three and four. Look ahead for a division that leaves your opponent with fewer legal connections.": "连接三四臂 向前看 将你的对手 留下更少的法律联系"
       },
       "client_strings": {
         "arm": "枝端 {n}",
@@ -1200,5 +1228,33 @@
       "height": 508,
       "camera_controls": true
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Make the last legal connection. A line joins two free arms in the same region without crossing another line."
+      },
+      {
+        "text": "Connect arms one and two. Those two ends are used, but the new line grows two fresh arms.",
+        "move": {
+          "a": 0,
+          "b": 1
+        }
+      },
+      {
+        "text": "Use one of the new arms to connect to arm five. New lines can change which endpoints still share a region.",
+        "move": {
+          "a": 8,
+          "b": 4
+        }
+      },
+      {
+        "text": "Connect arms three and four. Look ahead for a division that leaves your opponent with fewer legal connections.",
+        "move": {
+          "a": 2,
+          "b": 3
+        }
+      }
+    ]
   }
 }

@@ -2848,7 +2848,11 @@
         "On your turn, scoop one of your pits and sow its seeds one by one counterclockwise. If your last seed lands in an occupied pit, scoop that pit and keep sowing.": "En tu turno, recoge uno de tus hoyos y siembra sus semillas una a una en sentido contrario a las agujas del reloj. Si tu última semilla cae en un hoyo ocupado, recoge ese hoyo y sigue sembrando.",
         "You may never drop a seed into an opponent's pit that holds exactly two seeds — it is jumped over. The only exception is the very first move of the game.": "Nunca puedes dejar caer una semilla en un hoyo del rival que tenga exactamente dos semillas: se salta. La única excepción es la primera jugada de la partida.",
         "If your last seed lands in an empty pit on your side and the pit opposite holds exactly two seeds, you capture every pair on the opponent's row.": "Si tu última semilla cae en un hoyo vacío de tu lado y el hoyo de enfrente tiene exactamente dos semillas, capturas todos los pares de la fila del rival.",
-        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "La partida termina cuando una fila queda vacía: el otro jugador captura las semillas que quedan en el tablero. Gana quien más semillas haya capturado; 24-24 es empate."
+        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "La partida termina cuando una fila queda vacía: el otro jugador captura las semillas que quedan en el tablero. Gana quien más semillas haya capturado; 24-24 es empate.",
+        "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "Lamlameta, el mancala konso de Etiopía descrito por Pankhurst en 1971: siembra por relevos en dos filas de doce hoyos, salta los pares y captúralos todos a la vez.",
+        "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "Jugador 1 · Siembra 2 semillas del hoyo 11. Levantar las dos semillas de un hoyo y sembrarlas a lo largo de la tabla. El hoyo de aterrizaje, no sólo el recuento inicial, determina la siguiente acción.",
+        "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "Jugador 2 · Siembra 3 semillas del hoyo 8. Tres semillas alcanzan un hoyo de terminación diferente. Observe si la cerda continúa o conduce a una captura.",
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Jugador 1 · Siembra 4 semillas del hoyo 2. No hay almacenes; las semillas capturadas se cuentan junto al tablero."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2883,7 +2887,11 @@
         "On your turn, scoop one of your pits and sow its seeds one by one counterclockwise. If your last seed lands in an occupied pit, scoop that pit and keep sowing.": "À votre tour, ramassez un de vos trous et semez ses graines une par une dans le sens inverse des aiguilles d'une montre. Si votre dernière graine tombe dans un trou occupé, ramassez ce trou et continuez à semer.",
         "You may never drop a seed into an opponent's pit that holds exactly two seeds — it is jumped over. The only exception is the very first move of the game.": "Vous ne pouvez jamais laisser tomber une graine dans un trou adverse contenant exactement deux graines — il est sauté. La seule exception est le tout premier coup de la partie.",
         "If your last seed lands in an empty pit on your side and the pit opposite holds exactly two seeds, you capture every pair on the opponent's row.": "Si votre dernière graine tombe dans un trou vide de votre côté et que le trou d'en face contient exactement deux graines, vous capturez toutes les paires de la rangée adverse.",
-        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "La partie se termine quand une rangée est vide : l'autre joueur capture les graines restantes sur le plateau. Celui qui a capturé le plus de graines gagne ; 24-24 est un match nul."
+        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "La partie se termine quand une rangée est vide : l'autre joueur capture les graines restantes sur le plateau. Celui qui a capturé le plus de graines gagne ; 24-24 est un match nul.",
+        "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "Lamlameta, le mancala konso d'Éthiopie décrit par Pankhurst en 1971 : semez en relais sur deux rangées de douze trous, sautez les paires et capturez-les toutes d'un coup.",
+        "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "Joueur 1 · Semez les 2 graines de la case 11. Soulever les deux graines d'une seule fosse et les semer le long du plateau. La fosse d'atterrissage, pas seulement le nombre de départ, détermine l'action suivante.",
+        "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "Joueur 2 · Semez les 3 graines de la case 8. Trois graines atteignent une fosse de fin différente. Regardez si la truie continue ou mène à une capture.",
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Joueur 1 · Semez les 4 graines de la case 2. Il n'y a pas de réserve ; les graines capturées sont comptées à côté du plateau."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2918,7 +2926,11 @@
         "On your turn, scoop one of your pits and sow its seeds one by one counterclockwise. If your last seed lands in an occupied pit, scoop that pit and keep sowing.": "Nimm in deinem Zug eine deiner Mulden auf und säe ihre Samen einen nach dem anderen gegen den Uhrzeigersinn. Fällt dein letzter Same in eine belegte Mulde, nimm diese Mulde auf und säe weiter.",
         "You may never drop a seed into an opponent's pit that holds exactly two seeds — it is jumped over. The only exception is the very first move of the game.": "Du darfst niemals einen Samen in eine gegnerische Mulde fallen lassen, die genau zwei Samen enthält — sie wird übersprungen. Die einzige Ausnahme ist der allererste Zug der Partie.",
         "If your last seed lands in an empty pit on your side and the pit opposite holds exactly two seeds, you capture every pair on the opponent's row.": "Fällt dein letzter Same in eine leere Mulde auf deiner Seite und die gegenüberliegende Mulde enthält genau zwei Samen, eroberst du alle Paare in der gegnerischen Reihe.",
-        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "Die Partie endet, wenn eine Reihe leer ist: Der andere Spieler erobert die Samen, die noch auf dem Brett liegen. Wer mehr Samen erobert hat, gewinnt; 24-24 ist ein Unentschieden."
+        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "Die Partie endet, wenn eine Reihe leer ist: Der andere Spieler erobert die Samen, die noch auf dem Brett liegen. Wer mehr Samen erobert hat, gewinnt; 24-24 ist ein Unentschieden.",
+        "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "Lamlameta, das von Pankhurst 1971 beschriebene Konso-Mancala aus Äthiopien: Säe im Staffellauf über zwei Reihen mit zwölf Mulden, überspringe die Paare und erobere sie alle auf einmal.",
+        "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "Spieler 1 · Säe 2 Samen aus Mulde 11. Heben Sie die beiden Samen aus einer Grube und säen Sie sie entlang der Platine. Die Landegrube, nicht nur die Startzahl, bestimmt die nächste Aktion.",
+        "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "Spieler 2 · Säe 3 Samen aus Mulde 8. Drei Samen erreichen eine andere Endgrube. Sehen Sie, ob die Sau weitergeht oder in eine Einfangen führt.",
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Spieler 1 · Säe 4 Samen aus Mulde 2. Es gibt keine Speicher; eroberte Samen werden neben dem Brett gezählt."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2953,7 +2965,11 @@
         "On your turn, scoop one of your pits and sow its seeds one by one counterclockwise. If your last seed lands in an occupied pit, scoop that pit and keep sowing.": "Na sua vez, recolha um dos seus buracos e semeie suas sementes uma a uma no sentido anti-horário. Se sua última semente cair em um buraco ocupado, recolha esse buraco e continue semeando.",
         "You may never drop a seed into an opponent's pit that holds exactly two seeds — it is jumped over. The only exception is the very first move of the game.": "Você nunca pode deixar cair uma semente em um buraco do adversário que tenha exatamente duas sementes — ele é pulado. A única exceção é a primeira jogada da partida.",
         "If your last seed lands in an empty pit on your side and the pit opposite holds exactly two seeds, you capture every pair on the opponent's row.": "Se sua última semente cair em um buraco vazio do seu lado e o buraco oposto tiver exatamente duas sementes, você captura todos os pares da fileira do adversário.",
-        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "A partida termina quando uma fileira fica vazia: o outro jogador captura as sementes que restam no tabuleiro. Vence quem capturou mais sementes; 24-24 é empate."
+        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "A partida termina quando uma fileira fica vazia: o outro jogador captura as sementes que restam no tabuleiro. Vence quem capturou mais sementes; 24-24 é empate.",
+        "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "Lamlameta, o mancala konso da Etiópia descrito por Pankhurst em 1971: semeie em revezamento por duas fileiras de doze buracos, pule os pares e capture todos de uma vez.",
+        "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "Jogador 1 · Semeie 2 sementes da casa 11. Levante as duas sementes de um poço e semeá-las ao longo da placa. O poço de pouso, não apenas a contagem inicial, determina a ação seguinte.",
+        "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "Jogador 2 · Semeie 3 sementes da casa 8. Três sementes atingem um poço de final diferente. Observe se a porca continua ou leva a uma captura.",
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "Jogador 1 · Semeie 4 sementes da casa 2. Não há celeiros; as sementes capturadas são contadas ao lado do tabuleiro."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2988,7 +3004,11 @@
         "On your turn, scoop one of your pits and sow its seeds one by one counterclockwise. If your last seed lands in an occupied pit, scoop that pit and keep sowing.": "轮到你时，拿起自己的一个棋洞，把里面的种子一粒一粒逆时针播出。如果最后一粒种子落在一个有种子的棋洞里，就把那个棋洞拿起来继续播。",
         "You may never drop a seed into an opponent's pit that holds exactly two seeds — it is jumped over. The only exception is the very first move of the game.": "绝不能把种子落进恰好有两粒种子的对手棋洞里——要跳过它。唯一的例外是全场比赛的第一步。",
         "If your last seed lands in an empty pit on your side and the pit opposite holds exactly two seeds, you capture every pair on the opponent's row.": "如果最后一粒种子落进自己一边的一个空棋洞里，并且对面的棋洞恰好有两粒种子，你就捕获对手那一排所有的种子对。",
-        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "当一排变空时比赛结束：另一名玩家捕获棋盘上剩下的种子。捕获种子多者获胜；24 比 24 为平局。"
+        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "当一排变空时比赛结束：另一名玩家捕获棋盘上剩下的种子。捕获种子多者获胜；24 比 24 为平局。",
+        "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "拉姆拉梅塔，Pankhurst 于 1971 年记载的埃塞俄比亚孔索族播棋：在两排各十二个棋洞间接力播子，跳过种子对，并一次性把它们全部捕获。",
+        "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "玩家 1 · 播下坑 11 中的 2 粒种子. 着陆坑,不只是起计,决定下一步行动。",
+        "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "玩家 2 · 播下坑 8 中的 3 粒种子. 三个种子到达不同的终点坑。 看播种是否继续,还是导致捕获。",
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "玩家 1 · 播下坑 2 中的 4 粒种子. 没有仓库；捕获的种子在棋盘旁计数。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3023,7 +3043,11 @@
         "On your turn, scoop one of your pits and sow its seeds one by one counterclockwise. If your last seed lands in an occupied pit, scoop that pit and keep sowing.": "अपनी बारी में अपने किसी एक गड्ढे को उठाएँ और उसके बीजों को एक-एक करके घड़ी की विपरीत दिशा में बोएँ। यदि आपका आखिरी बीज किसी भरे हुए गड्ढे में गिरे, तो उस गड्ढे को उठाकर बोना जारी रखें।",
         "You may never drop a seed into an opponent's pit that holds exactly two seeds — it is jumped over. The only exception is the very first move of the game.": "आप कभी भी बीज को विरोधी के ऐसे गड्ढे में नहीं गिरा सकते जिसमें ठीक दो बीज हों — उसे छोड़ दिया जाता है। एकमात्र अपवाद खेल की सबसे पहली चाल है।",
         "If your last seed lands in an empty pit on your side and the pit opposite holds exactly two seeds, you capture every pair on the opponent's row.": "यदि आपका आखिरी बीज आपकी ओर के किसी खाली गड्ढे में गिरे और सामने वाले गड्ढे में ठीक दो बीज हों, तो आप विरोधी की पंक्ति के सभी जोड़े पकड़ लेते हैं।",
-        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "खेल तब समाप्त होता है जब एक पंक्ति खाली हो जाती है: दूसरा खिलाड़ी बोर्ड पर बचे बीज पकड़ लेता है। जिसने अधिक बीज पकड़े, वह जीतता है; 24-24 बराबरी है।"
+        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "खेल तब समाप्त होता है जब एक पंक्ति खाली हो जाती है: दूसरा खिलाड़ी बोर्ड पर बचे बीज पकड़ लेता है। जिसने अधिक बीज पकड़े, वह जीतता है; 24-24 बराबरी है।",
+        "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "लामलामेटा, इथियोपिया का कोंसो मैनकाला जिसका वर्णन पैंकहर्स्ट ने 1971 में किया था: बारह-बारह गड्ढों की दो पंक्तियों में रिले-बुवाई करें, जोड़ों को छोड़ें, और उन्हें एक साथ पकड़ लें।",
+        "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "खिलाड़ी 1 · गड्ढे 11 के 2 बीज बोएँ. दोनों बीज एक ही गड़हे में से खींच लीजिए और उन्हें नाव के बीच में बोइए ।",
+        "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "खिलाड़ी 2 · गड्ढे 8 के 3 बीज बोएँ. गौर कीजिए कि बीज का मतलब है, किसी चीज़ को लेकर या तो उसे मिटाना ।",
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "खिलाड़ी 1 · गड्ढे 2 के 4 बीज बोएँ. कोई भंडार नहीं है; पकड़े गए बीज बोर्ड के पास गिने जाते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -3058,7 +3082,11 @@
         "On your turn, scoop one of your pits and sow its seeds one by one counterclockwise. If your last seed lands in an occupied pit, scoop that pit and keep sowing.": "في دورك، اجمع إحدى حُفرك وازرع بذورها واحدة تلو الأخرى عكس اتجاه عقارب الساعة. وإذا سقطت بذرتك الأخيرة في حفرة مشغولة، اجمع تلك الحفرة وواصل الزرع.",
         "You may never drop a seed into an opponent's pit that holds exactly two seeds — it is jumped over. The only exception is the very first move of the game.": "لا يجوز أبدًا إسقاط بذرة في حفرة للخصم تحتوي على بذرتين بالضبط — يتم تخطيها. الاستثناء الوحيد هو النقلة الأولى في اللعبة.",
         "If your last seed lands in an empty pit on your side and the pit opposite holds exactly two seeds, you capture every pair on the opponent's row.": "إذا سقطت بذرتك الأخيرة في حفرة فارغة في جهتك وكانت الحفرة المقابلة تحتوي على بذرتين بالضبط، فأنت تلتقط كل الأزواج في صف الخصم.",
-        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "تنتهي اللعبة عندما يخلو أحد الصفين: يلتقط اللاعب الآخر البذور المتبقية على اللوح. من التقط بذورًا أكثر يفوز؛ و24-24 تعادل."
+        "The game ends when a row is empty: the other player captures the seeds left on the board. Most captured seeds wins; 24-24 is a draw.": "تنتهي اللعبة عندما يخلو أحد الصفين: يلتقط اللاعب الآخر البذور المتبقية على اللوح. من التقط بذورًا أكثر يفوز؛ و24-24 تعادل.",
+        "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once.": "لاملاميتا، لعبة المانكالا الكونسو من إثيوبيا التي وصفها بانكهرست عام 1971: ازرع بالتتابع على صفين من اثنتي عشرة حفرة، وتخطَّ الأزواج، والتقطها كلها دفعة واحدة.",
+        "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.": "اللاعب 1 · ازرع 2 بذور من الحفرة 11. ارفع البذرتين من حفرة واحدة وزرعهما على طول اللوحة. تحدد حفرة الهبوط ، وليس فقط عدد البداية ، الإجراء التالي.",
+        "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.": "اللاعب 2 · ازرع 3 بذور من الحفرة 8. ثلاث بذور تصل إلى حفرة نهاية مختلفة. راقب ما إذا كان البذر يستمر أو يؤدي إلى الالتقاط.",
+        "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.": "اللاعب 1 · ازرع 4 بذور من الحفرة 2. لا توجد مخازن؛ تُعدّ البذور المُلتقطة بجانب اللوح."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3083,5 +3111,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-lamlameta"
+  "game_addition_request_id_and_secret": "unpublished-example-lamlameta",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Lamlameta, the Konso mancala of Ethiopia described by Pankhurst in 1971: relay-sow around two rows of twelve pits, jump the pairs, and capture them all at once."
+      },
+      {
+        "text": "Player 1 · Sow pit 11 with 2 seeds. Lift the two seeds from one pit and sow them along the board. The landing pit, not just the starting count, determines the next action.",
+        "move": {
+          "pit": 10
+        }
+      },
+      {
+        "text": "Player 2 · Sow pit 8 with 3 seeds. Three seeds reach a different ending pit. Watch whether the sow continues or leads into a capture.",
+        "move": {
+          "pit": 19
+        }
+      },
+      {
+        "text": "Player 1 · Sow pit 2 with 4 seeds. There are no stores; captured seeds are counted beside the board.",
+        "move": {
+          "pit": 1
+        }
+      }
+    ]
+  }
 }

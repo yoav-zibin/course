@@ -4137,7 +4137,11 @@
         "Eight cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and sits at the bottom of the stock.": "Ocho cartas por jugador de una baraja española de 40 cartas (as, 3, rey, caballo, sota, 7, 6, 5, 4, 2). La siguiente carta se descubre para triunfo y queda al fondo del mazo.",
         "Lead a card. The follower must follow suit and beat it if they can; with no card of the suit they must trump if they can. The trick winner draws the top stock card, then the loser draws.": "Abre con una carta. Quien sigue debe seguir el palo y superarla si puede; si no tiene cartas del palo, debe jugar un triunfo si puede. Quien gana la baza roba la primera carta del mazo y quien pierde, la siguiente.",
         "After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards). Four kings or four knights is tute and wins the deal at once. You may also swap the 7 of trumps for a higher trump card.": "Tras ganar una baza, canta si puedes: rey y caballo de un palo valen 20, o 40 en triunfo (las cuarenta deben cantarse antes que cualquier veinte con las mismas cartas). Cuatro reyes o cuatro caballos es tute y gana la mano al momento. También puedes cambiar el 7 de triunfo por una carta de triunfo mayor.",
-        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "Las cartas valen: as 11, tres 10, rey 4, caballo 3, sota 2. La última baza suma 10. Tras 20 bazas, gana la mano quien tenga más puntos."
+        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "Las cartas valen: as 11, tres 10, rey 4, caballo 3, sota 2. La última baza suma 10. Tras 20 bazas, gana la mano quien tenga más puntos.",
+        "The classic Spanish ace-ten trick-taking game for two players: follow and beat, sing marriages for 20 or 40, and watch for tute.": "El clásico juego español de bazas as-diez para dos jugadores: sigue el palo y supera, canta matrimonios por 20 o 40 y cuidado con el tute.",
+        "Player 1 · Play 4♣. Lead a small club to begin a trick without spending an ace or ten. Those high-value cards matter when counting captured points.": "Jugador 1 · Jugar 4♣. Lidera un pequeño club para comenzar un truco sin gastar un as o diez. Esas cartas de alto valor importan al contar los puntos capturados.",
+        "Player 2 · Play 5♣. Follow with a higher club to take the trick. Winning the lead can set up a declaration on the following turn. P2 won the trick.": "Jugador 2 · Jugar 5♣. Siga con un club más alto para tomar el truco. Ganar el liderato puede configurar una declaración en el siguiente turno. P2 ganó la baza.",
+        "Player 2 · Sing twenty in ♦ (20 points). After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards).": "Jugador 2 · Cantar veinte en ♦ (20 puntos). Tras ganar una baza, canta si puedes: rey y caballo de un palo valen 20, o 40 en triunfo (las cuarenta deben cantarse antes que cualquier veinte con las mismas cartas)."
       },
       "client_strings": {
         "current_trick_one": "Baza actual: {first}",
@@ -4230,7 +4234,11 @@
         "Eight cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and sits at the bottom of the stock.": "Huit cartes chacun, avec un jeu espagnol de 40 cartes (as, 3, roi, cavalier, valet, 7, 6, 5, 4, 2). La carte suivante est retournée pour l'atout et reste au bas du talon.",
         "Lead a card. The follower must follow suit and beat it if they can; with no card of the suit they must trump if they can. The trick winner draws the top stock card, then the loser draws.": "Ouvrez avec une carte. Le suivant doit suivre la couleur et la battre s'il le peut ; sans carte de la couleur, il doit jouer un atout s'il le peut. Le gagnant de la levée prend la première carte du talon, puis le perdant prend la suivante.",
         "After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards). Four kings or four knights is tute and wins the deal at once. You may also swap the 7 of trumps for a higher trump card.": "Après avoir remporté une levée, annoncez si vous le pouvez : roi et cavalier d'une couleur valent 20, ou 40 à l'atout (les quarante doivent être annoncés avant tout vingt avec les mêmes cartes). Quatre rois ou quatre cavaliers, c'est tute, et la main est gagnée aussitôt. Vous pouvez aussi échanger le 7 d'atout contre une carte d'atout plus forte.",
-        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "Les cartes valent : as 11, trois 10, roi 4, cavalier 3, valet 2. La dernière levée ajoute 10. Après 20 levées, le score le plus élevé remporte la main."
+        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "Les cartes valent : as 11, trois 10, roi 4, cavalier 3, valet 2. La dernière levée ajoute 10. Après 20 levées, le score le plus élevé remporte la main.",
+        "The classic Spanish ace-ten trick-taking game for two players: follow and beat, sing marriages for 20 or 40, and watch for tute.": "Le jeu de levées espagnol classique as-dix pour deux joueurs : suivez et battez, annoncez les mariages pour 20 ou 40, et gare au tute.",
+        "Player 1 · Play 4♣. Lead a small club to begin a trick without spending an ace or ten. Those high-value cards matter when counting captured points.": "Joueur 1 · Jouer 4♣. Dirigez un petit club pour commencer un tour sans dépenser un as ou dix. Ces cartes de grande valeur comptent pour compter les points capturés.",
+        "Player 2 · Play 5♣. Follow with a higher club to take the trick. Winning the lead can set up a declaration on the following turn. P2 won the trick.": "Joueur 2 · Jouer 5♣. Suivez avec un club supérieur pour prendre le tour. Gagner le premier peut mettre en place une déclaration sur le tour suivant. P2 a pris le pli.",
+        "Player 2 · Sing twenty in ♦ (20 points). After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards).": "Joueur 2 · Annoncer vingt en ♦ (20 points). Après avoir remporté une levée, annoncez si vous le pouvez : roi et cavalier d'une couleur valent 20, ou 40 à l'atout (les quarante doivent être annoncés avant tout vingt avec les mêmes cartes)."
       },
       "client_strings": {
         "current_trick_one": "Levée en cours : {first}",
@@ -4323,7 +4331,11 @@
         "Eight cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and sits at the bottom of the stock.": "Acht Karten pro Spieler aus einem spanischen 40-Karten-Blatt (Ass, 3, König, Reiter, Bube, 7, 6, 5, 4, 2). Die nächste Karte wird als Trumpf aufgedeckt und liegt unten im Stapel.",
         "Lead a card. The follower must follow suit and beat it if they can; with no card of the suit they must trump if they can. The trick winner draws the top stock card, then the loser draws.": "Spiele eine Karte aus. Wer folgt, muss die Farbe bedienen und die Karte stechen, wenn er kann; wer die Farbe nicht hat, muss einen Trumpf spielen, wenn er kann. Wer den Stich gewinnt, zieht die oberste Stapelkarte, der Verlierer die nächste.",
         "After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards). Four kings or four knights is tute and wins the deal at once. You may also swap the 7 of trumps for a higher trump card.": "Nach einem gewonnenen Stich sage an, wenn du kannst: König und Reiter einer Farbe geben 20, in Trumpf 40 (die Vierzig müssen vor jedem Zwanziger mit denselben Karten angesagt werden). Vier Könige oder vier Reiter sind Tute und gewinnen die Hand sofort. Du kannst auch die Trumpf-7 gegen eine höhere Trumpfkarte tauschen.",
-        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "Kartenwerte: Ass 11, Drei 10, König 4, Reiter 3, Bube 2. Der letzte Stich gibt 10 dazu. Nach 20 Stichen gewinnt die Hand, wer mehr Punkte hat."
+        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "Kartenwerte: Ass 11, Drei 10, König 4, Reiter 3, Bube 2. Der letzte Stich gibt 10 dazu. Nach 20 Stichen gewinnt die Hand, wer mehr Punkte hat.",
+        "The classic Spanish ace-ten trick-taking game for two players: follow and beat, sing marriages for 20 or 40, and watch for tute.": "Das klassische spanische Ass-Zehn-Stichspiel für zwei Spieler: bedienen und stechen, Hochzeiten für 20 oder 40 ansagen — und auf Tute achten.",
+        "Player 1 · Play 4♣. Lead a small club to begin a trick without spending an ace or ten. Those high-value cards matter when counting captured points.": "Spieler 1 · 4♣ spielen. Führen Sie einen kleinen Club, um einen Trick zu beginnen, ohne ein Ass oder zehn. Diese hochwertigen Karten wichtig, wenn man Punkte erfasst.",
+        "Player 2 · Play 5♣. Follow with a higher club to take the trick. Winning the lead can set up a declaration on the following turn. P2 won the trick.": "Spieler 2 · 5♣ spielen. Folgen Sie mit einem höheren Verein, um den Trick zu nehmen. Gewinnen der Führung kann eine Erklärung auf der folgenden Kurve einrichten. P2 gewann den Stich.",
+        "Player 2 · Sing twenty in ♦ (20 points). After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards).": "Spieler 2 · Zwanzig in ♦ ansagen (20 Punkte). Nach einem gewonnenen Stich sage an, wenn du kannst: König und Reiter einer Farbe geben 20, in Trumpf 40 (die Vierzig müssen vor jedem Zwanziger mit denselben Karten angesagt werden)."
       },
       "client_strings": {
         "current_trick_one": "Aktueller Stich: {first}",
@@ -4416,7 +4428,11 @@
         "Eight cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and sits at the bottom of the stock.": "Oito cartas por jogador, de um baralho espanhol de 40 cartas (ás, 3, rei, cavalo, valete, 7, 6, 5, 4, 2). A próxima carta é virada para trunfo e fica no fundo do monte.",
         "Lead a card. The follower must follow suit and beat it if they can; with no card of the suit they must trump if they can. The trick winner draws the top stock card, then the loser draws.": "Abra com uma carta. Quem segue deve seguir o naipe e superá-la se puder; sem cartas do naipe, deve jogar um trunfo se puder. Quem vence a vaza pega a primeira carta do monte, e quem perde, a seguinte.",
         "After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards). Four kings or four knights is tute and wins the deal at once. You may also swap the 7 of trumps for a higher trump card.": "Depois de vencer uma vaza, cante se puder: rei e cavalo de um naipe valem 20, ou 40 em trunfo (os quarenta devem ser cantados antes de qualquer vinte com as mesmas cartas). Quatro reis ou quatro cavalos é tute e vence a mão na hora. Você também pode trocar o 7 de trunfo por uma carta de trunfo maior.",
-        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "As cartas valem: ás 11, três 10, rei 4, cavalo 3, valete 2. A última vaza soma 10. Após 20 vazas, vence a mão quem tiver mais pontos."
+        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "As cartas valem: ás 11, três 10, rei 4, cavalo 3, valete 2. A última vaza soma 10. Após 20 vazas, vence a mão quem tiver mais pontos.",
+        "The classic Spanish ace-ten trick-taking game for two players: follow and beat, sing marriages for 20 or 40, and watch for tute.": "O clássico jogo espanhol de vazas ás-dez para dois jogadores: siga e supere, cante casamentos por 20 ou 40 e cuidado com o tute.",
+        "Player 1 · Play 4♣. Lead a small club to begin a trick without spending an ace or ten. Those high-value cards matter when counting captured points.": "Jogador 1 · Jogar 4♣. Lide um pequeno clube para começar um truque sem gastar um ás ou dez. Esses cartões de alto valor importam quando contam pontos capturados.",
+        "Player 2 · Play 5♣. Follow with a higher club to take the trick. Winning the lead can set up a declaration on the following turn. P2 won the trick.": "Jogador 2 · Jogar 5♣. Siga com um clube superior para pegar o truque. Ganhar o líder pode configurar uma declaração na curva seguinte. P2 ganhou a vaza.",
+        "Player 2 · Sing twenty in ♦ (20 points). After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards).": "Jogador 2 · Cantar vinte em ♦ (20 pontos). Depois de vencer uma vaza, cante se puder: rei e cavalo de um naipe valem 20, ou 40 em trunfo (os quarenta devem ser cantados antes de qualquer vinte com as mesmas cartas)."
       },
       "client_strings": {
         "current_trick_one": "Vaza atual: {first}",
@@ -4509,7 +4525,11 @@
         "Eight cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and sits at the bottom of the stock.": "每人八张牌，使用西班牙 40 张牌组（A、3、K、骑士、J、7、6、5、4、2）。翻开下一张牌作为主牌，它位于牌堆底部。",
         "Lead a card. The follower must follow suit and beat it if they can; with no card of the suit they must trump if they can. The trick winner draws the top stock card, then the loser draws.": "领出一张牌。跟牌者必须跟花色，并且能大过时必须大过；没有该花色时，有主牌必须出主牌。赢墩者先抽牌堆顶牌，输者再抽下一张。",
         "After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards). Four kings or four knights is tute and wins the deal at once. You may also swap the 7 of trumps for a higher trump card.": "赢墩后可以唱牌：某花色的 K 与骑士值 20 分，主牌花色值 40 分（同一组牌时，四十必须在任何二十之前唱）。集齐四张 K 或四张骑士即为 tute，立即赢下这一手。你也可以用主牌 7 换一张更大的主牌。",
-        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "牌面分值：A 11 分，3 十分，K 4 分，骑士 3 分，J 2 分。最后一墩另加 10 分。20 墩后，总分更高者赢得这一手。"
+        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "牌面分值：A 11 分，3 十分，K 4 分，骑士 3 分，J 2 分。最后一墩另加 10 分。20 墩后，总分更高者赢得这一手。",
+        "The classic Spanish ace-ten trick-taking game for two players: follow and beat, sing marriages for 20 or 40, and watch for tute.": "经典的西班牙双人 A-十墩牌游戏：跟牌并大过，唱婚配得 20 或 40 分，小心 tute。",
+        "Player 1 · Play 4♣. Lead a small club to begin a trick without spending an ace or ten. Those high-value cards matter when counting captured points.": "玩家 1 · 出 4♣. 领导一个小俱乐部开始一个骗局,不用花一或十块A。那些高价值卡在计数得分时很重要。",
+        "Player 2 · Play 5♣. Follow with a higher club to take the trick. Winning the lead can set up a declaration on the following turn. P2 won the trick.": "玩家 2 · 出 5♣. 与高级俱乐部一起来玩这个把戏。赢得领先者可以在下一回合设定声明。 P2 赢得此墩.",
+        "Player 2 · Sing twenty in ♦ (20 points). After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards).": "玩家 2 · 唱 ♦ 的二十（20 分）. 赢墩后可以唱牌：某花色的 K 与骑士值 20 分，主牌花色值 40 分（同一组牌时，四十必须在任何二十之前唱）。"
       },
       "client_strings": {
         "current_trick_one": "当前墩：{first}",
@@ -4602,7 +4622,11 @@
         "Eight cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and sits at the bottom of the stock.": "स्पेनिश 40 पत्तों की गड्डी (इक्का, 3, बादशाह, घुड़सवार, गुलाम, 7, 6, 5, 4, 2) से प्रत्येक खिलाड़ी को आठ पत्ते। अगला पत्ता तुरुप के लिए खोला जाता है और गड्डी के नीचे रहता है।",
         "Lead a card. The follower must follow suit and beat it if they can; with no card of the suit they must trump if they can. The trick winner draws the top stock card, then the loser draws.": "एक पत्ता चलें। अनुसरण करने वाले को उसी रंग का पत्ता खेलना होगा और यदि हो सके तो उसे काटना होगा; रंग न हो तो, यदि हो सके, तुरुप खेलना होगा। बाज़ी जीतने वाला गड्डी का पहला पत्ता उठाता है, फिर हारने वाला अगला।",
         "After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards). Four kings or four knights is tute and wins the deal at once. You may also swap the 7 of trumps for a higher trump card.": "बाज़ी जीतने के बाद, यदि हो सके तो गाएँ: किसी रंग के बादशाह और घुड़सवार के 20 अंक, तुरुप में 40 अंक (उन्हीं पत्तों के साथ चालीस को किसी भी बीस से पहले गाना होगा)। चार बादशाह या चार घुड़सवार टुटे होते हैं और हाथ तुरंत जीता जाता है। आप तुरुप के 7 को बड़े तुरुप पत्ते से भी बदल सकते हैं।",
-        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "पत्तों के अंक: इक्का 11, तीन 10, बादशाह 4, घुड़सवार 3, गुलाम 2। अंतिम बाज़ी 10 अंक जोड़ती है। 20 बाज़ियों के बाद अधिक अंक वाला हाथ जीतता है।"
+        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "पत्तों के अंक: इक्का 11, तीन 10, बादशाह 4, घुड़सवार 3, गुलाम 2। अंतिम बाज़ी 10 अंक जोड़ती है। 20 बाज़ियों के बाद अधिक अंक वाला हाथ जीतता है।",
+        "The classic Spanish ace-ten trick-taking game for two players: follow and beat, sing marriages for 20 or 40, and watch for tute.": "दो खिलाड़ियों के लिए क्लासिक स्पेनिश इक्का-दस बाज़ियों वाला खेल: रंग का अनुसरण करें और काटें, जोड़ियाँ गाकर 20 या 40 अंक पाएँ, और टुटे से सावधान रहें।",
+        "Player 1 · Play 4♣. Lead a small club to begin a trick without spending an ace or ten. Those high-value cards matter when counting captured points.": "खिलाड़ी 1 · 4♣ खेलें. एक छोटा सा क्लब ले जाएँ बिना एक इक्का या दस खर्च के. वे उच्च मूल्य कार्ड के मामले जब प्राप्त बिन्दुओं को गिनते हैं.",
+        "Player 2 · Play 5♣. Follow with a higher club to take the trick. Winning the lead can set up a declaration on the following turn. P2 won the trick.": "खिलाड़ी 2 · 5♣ खेलें. चाल लेने के लिए एक उच्च क्लब के साथ - साथ चलिए । P2 ने चाल जीती.",
+        "Player 2 · Sing twenty in ♦ (20 points). After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards).": "खिलाड़ी 2 · ♦ में बीस गाएँ (20 अंक). बाज़ी जीतने के बाद, यदि हो सके तो गाएँ: किसी रंग के बादशाह और घुड़सवार के 20 अंक, तुरुप में 40 अंक (उन्हीं पत्तों के साथ चालीस को किसी भी बीस से पहले गाना होगा)।"
       },
       "client_strings": {
         "current_trick_one": "वर्तमान बाज़ी: {first}",
@@ -4695,7 +4719,11 @@
         "Eight cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and sits at the bottom of the stock.": "ثماني بطاقات لكل لاعب من رزمة إسبانية من 40 بطاقة (آس، 3، ملك، فارس، جاك، 7، 6، 5، 4، 2). تُقلب البطاقة التالية للرابح وتبقى في أسفل الرزمة.",
         "Lead a card. The follower must follow suit and beat it if they can; with no card of the suit they must trump if they can. The trick winner draws the top stock card, then the loser draws.": "العب بطاقة. يجب على التالي أن يتبع اللون وأن يتفوق عليها إن استطاع؛ وإن لم يكن لديه من اللون، يجب أن يلعب ورقة رابحة إن استطاع. الفائز بالجولة يسحب أول بطاقة من الرزمة، ثم يسحب الخاسر التالية.",
         "After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards). Four kings or four knights is tute and wins the deal at once. You may also swap the 7 of trumps for a higher trump card.": "بعد الفوز بجولة، أعلن إن استطعت: ملك وفارس من لون يساويان 20، أو 40 في لون الرابح (يجب إعلان الأربعين قبل أي عشرين بنفس البطاقات). أربعة ملوك أو أربعة فرسان هو توتي ويربح الجولة فورًا. يمكنك أيضًا تبديل 7 الرابح ببطاقة رابحة أكبر.",
-        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "قيم البطاقات: الآس 11، والثلاثة 10، والملك 4، والفارس 3، والجاك 2. الجولة الأخيرة تضيف 10. بعد 20 جولة، يفوز صاحب النقاط الأعلى بالجولة."
+        "Cards score ace 11, three 10, king 4, knight 3, jack 2. The last trick adds 10. After 20 tricks the higher score wins the deal.": "قيم البطاقات: الآس 11، والثلاثة 10، والملك 4، والفارس 3، والجاك 2. الجولة الأخيرة تضيف 10. بعد 20 جولة، يفوز صاحب النقاط الأعلى بالجولة.",
+        "The classic Spanish ace-ten trick-taking game for two players: follow and beat, sing marriages for 20 or 40, and watch for tute.": "لعبة الجولات الإسبانية الكلاسيكية آس-عشرة للاعبين: اتبع وتفوق، أعلن الزواج مقابل 20 أو 40، واحذر التوتي.",
+        "Player 1 · Play 4♣. Lead a small club to begin a trick without spending an ace or ten. Those high-value cards matter when counting captured points.": "اللاعب 1 · العب 4♣. يؤدي نادي صغير لبدء خدعة دون إنفاق الآس أو عشرة. هذه البطاقات ذات القيمة العالية مهمة عند حساب النقاط التي تم الاستيلاء عليها.",
+        "Player 2 · Play 5♣. Follow with a higher club to take the trick. Winning the lead can set up a declaration on the following turn. P2 won the trick.": "اللاعب 2 · العب 5♣. اتبع مع نادي أعلى لاتخاذ خدعة. الفوز في الصدارة يمكن إعداد إعلان على منعطف التالية. فاز P2 بالأكلة.",
+        "Player 2 · Sing twenty in ♦ (20 points). After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards).": "اللاعب 2 · أعلن عشرين في ♦ (20 نقطة). بعد الفوز بجولة، أعلن إن استطعت: ملك وفارس من لون يساويان 20، أو 40 في لون الرابح (يجب إعلان الأربعين قبل أي عشرين بنفس البطاقات)."
       },
       "client_strings": {
         "current_trick_one": "الجولة الحالية: {first}",
@@ -4954,5 +4982,31 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The classic Spanish ace-ten trick-taking game for two players: follow and beat, sing marriages for 20 or 40, and watch for tute."
+      },
+      {
+        "text": "Player 1 · Play 4♣. Lead a small club to begin a trick without spending an ace or ten. Those high-value cards matter when counting captured points.",
+        "move": {
+          "card": "4C"
+        }
+      },
+      {
+        "text": "Player 2 · Play 5♣. Follow with a higher club to take the trick. Winning the lead can set up a declaration on the following turn. P2 won the trick.",
+        "move": {
+          "card": "5C"
+        }
+      },
+      {
+        "text": "Player 2 · Sing twenty in ♦ (20 points). After winning a trick, sing if you can: king and knight of a suit score 20, or 40 in trumps (the forty must be sung before any twenty with the same cards).",
+        "move": {
+          "sing": "veinte",
+          "suit": "D"
+        }
+      }
+    ]
   }
 }

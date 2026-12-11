@@ -6505,7 +6505,11 @@
         "Nine cards each from a 36-card pack (ace, king, queen, jack, 10, 9, 8, 7, 2). There are no trumps; the ace is highest and the deuce lowest.": "Nueve cartas para cada uno de una baraja de 36 (as, rey, reina, jota, 10, 9, 8, 7, 2). No hay triunfos; el as es la más alta y el dos la más baja.",
         "The non-dealer may throw away their whole hand and take nine stock cards instead, up to twice; then the dealer may do the same. Three or four of a kind of aces, kings, queens, jacks or deuces score as combinations.": "Quien no reparte puede tirar toda su mano y tomar nueve cartas del talón, hasta dos veces; después el repartidor puede hacer lo mismo. Tres o cuatro cartas iguales de ases, reyes, reinas, jotas o doses puntúan como combinaciones.",
         "Win tricks by playing the highest card of the suit led; you must follow suit if you can. Captured aces score 6, kings 5, queens 4 and jacks 3.": "Gana bazas jugando la carta más alta del palo de salida; debes asistir al palo si puedes. Los ases capturados puntúan 6, los reyes 5, las reinas 4 y las jotas 3.",
-        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "Ganar una baza con un dos puntúa 10, y la última baza puntúa 6, o 26 si se gana con un dos. El total mayor tras dos repartos gana la partida."
+        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "Ganar una baza con un dos puntúa 10, y la última baza puntúa 6, o 26 si se gana con un dos. El total mayor tras dos repartos gana la partida.",
+        "Score combinations and win valuable tricks over two deals. There is no trump suit.": "Score combinaciones y ganar valiosos trucos sobre dos ofertas. No hay traje de triunfo.",
+        "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "Jugador 1 · Cambiar mano\nIntercambia la mano para buscar una mejor combinación de rangos.",
+        "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "Jugador 1 · Conservar mano\nQuédate con la mano nueva. Otro intercambio podría sacrificar cartas que ya funcionan juntas.",
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Jugador 2 · Conservar mano\nEl siguiente jugador también se mantiene. Sin triunfos, seguir el palo de plomo y preservar las cartas altas se vuelven importantes."
       },
       "client_strings": {
         "board_turn": "Tu turno",
@@ -6563,7 +6567,11 @@
         "Nine cards each from a 36-card pack (ace, king, queen, jack, 10, 9, 8, 7, 2). There are no trumps; the ace is highest and the deuce lowest.": "Neuf cartes chacun d'un jeu de 36 (as, roi, dame, valet, 10, 9, 8, 7, 2). Il n'y a pas d'atout ; l'as est le plus fort et le deux le plus faible.",
         "The non-dealer may throw away their whole hand and take nine stock cards instead, up to twice; then the dealer may do the same. Three or four of a kind of aces, kings, queens, jacks or deuces score as combinations.": "Le joueur qui ne donne pas peut jeter toute sa main et prendre neuf cartes du talon, jusqu'à deux fois ; ensuite le donneur peut faire de même. Un brelan ou un carré d'as, de rois, de dames, de valets ou de deux marque comme combinaison.",
         "Win tricks by playing the highest card of the suit led; you must follow suit if you can. Captured aces score 6, kings 5, queens 4 and jacks 3.": "Gagnez des levées en jouant la plus forte carte de la couleur entamée ; vous devez fournir si vous le pouvez. Les as capturés valent 6, les rois 5, les dames 4 et les valets 3.",
-        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "Remporter une levée avec un deux vaut 10, et la dernière levée vaut 6 — ou 26 si elle est remportée avec un deux. Le total le plus élevé sur deux donnes gagne la partie."
+        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "Remporter une levée avec un deux vaut 10, et la dernière levée vaut 6 — ou 26 si elle est remportée avec un deux. Le total le plus élevé sur deux donnes gagne la partie.",
+        "Score combinations and win valuable tricks over two deals. There is no trump suit.": "Les combinaisons de score et gagner des tours de valeur sur deux offres. Il n'y a pas de combinaison de prime.",
+        "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "Joueur 1 · Échanger la main\nÉchangez la main pour trouver une meilleure combinaison de rangs.",
+        "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "Joueur 1 · Garder la main\nGardez la nouvelle main. Un autre échange pourrait sacrifier des cartes qui travaillent déjà ensemble.",
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Joueur 2 · Garder la main\nLe prochain joueur se maintient également. Sans croupion, suivre le costume de tête et conserver les cartes hautes deviennent importantes."
       },
       "client_strings": {
         "board_turn": "À vous de jouer",
@@ -6621,7 +6629,11 @@
         "Nine cards each from a 36-card pack (ace, king, queen, jack, 10, 9, 8, 7, 2). There are no trumps; the ace is highest and the deuce lowest.": "Jeder erhält neun Karten aus einem Blatt mit 36 Karten (Ass, König, Dame, Bube, 10, 9, 8, 7, 2). Es gibt keinen Trumpf; das Ass ist die höchste und die Zwei die niedrigste Karte.",
         "The non-dealer may throw away their whole hand and take nine stock cards instead, up to twice; then the dealer may do the same. Three or four of a kind of aces, kings, queens, jacks or deuces score as combinations.": "Der Nicht-Geber darf seine ganze Hand wegwerfen und neun Talonkarten nehmen, bis zu zweimal; danach darf der Geber dasselbe tun. Drillinge oder Vierlinge aus Assen, Königen, Damen, Buben oder Zweien zählen als Kombinationen.",
         "Win tricks by playing the highest card of the suit led; you must follow suit if you can. Captured aces score 6, kings 5, queens 4 and jacks 3.": "Gewinne Stiche, indem du die höchste Karte der ausgespielten Farbe spielst; du musst Farbe bedienen, wenn du kannst. Gestochene Asse zählen 6, Könige 5, Damen 4 und Buben 3.",
-        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "Einen Stich mit einer Zwei zu gewinnen zählt 10, und der letzte Stich zählt 6 – oder 26, wenn er mit einer Zwei gewonnen wird. Die höhere Gesamtzahl über zwei Spiele gewinnt die Partie."
+        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "Einen Stich mit einer Zwei zu gewinnen zählt 10, und der letzte Stich zählt 6 – oder 26, wenn er mit einer Zwei gewonnen wird. Die höhere Gesamtzahl über zwei Spiele gewinnt die Partie.",
+        "Score combinations and win valuable tricks over two deals. There is no trump suit.": "Gewinnen Sie Kombinationen und gewinnen Sie wertvolle Tricks über zwei Angebote. Es gibt keinen Trumpfanzug.",
+        "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "Spieler 1 · Hand tauschen\nTauschen Sie die Hand, um eine bessere Kombination von Rängen zu suchen.",
+        "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "Spieler 1 · Hand behalten\nBehalte die neue Hand. Ein weiterer Austausch könnte Karten opfern, die bereits zusammen funktionieren.",
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Spieler 2 · Hand behalten\nDer nächste Spieler hält auch. Ohne Trumpf, der Bleifarbe folgen und hohe Karten erhalten, werden wichtig."
       },
       "client_strings": {
         "board_turn": "Du bist am Zug",
@@ -6679,7 +6691,11 @@
         "Nine cards each from a 36-card pack (ace, king, queen, jack, 10, 9, 8, 7, 2). There are no trumps; the ace is highest and the deuce lowest.": "Nove cartas para cada um de um baralho de 36 (ás, rei, dama, valete, 10, 9, 8, 7, 2). Não há trunfos; o ás é a mais alta e o dois a mais baixa.",
         "The non-dealer may throw away their whole hand and take nine stock cards instead, up to twice; then the dealer may do the same. Three or four of a kind of aces, kings, queens, jacks or deuces score as combinations.": "Quem não distribui pode deitar fora toda a sua mão e tomar nove cartas do monte, até duas vezes; depois o distribuidor pode fazer o mesmo. Três ou quatro cartas iguais de ases, reis, damas, valetes ou dois pontuam como combinações.",
         "Win tricks by playing the highest card of the suit led; you must follow suit if you can. Captured aces score 6, kings 5, queens 4 and jacks 3.": "Vença vazas jogando a carta mais alta do naipe de saída; deve seguir o naipe se puder. Os ases capturados pontuam 6, os reis 5, as damas 4 e os valetes 3.",
-        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "Ganhar uma vaza com um dois pontua 10, e a última vaza pontua 6 — ou 26 se for ganha com um dois. O total maior nas duas distribuições vence a partida."
+        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "Ganhar uma vaza com um dois pontua 10, e a última vaza pontua 6 — ou 26 se for ganha com um dois. O total maior nas duas distribuições vence a partida.",
+        "Score combinations and win valuable tricks over two deals. There is no trump suit.": "Marcar combinações e ganhar truques valiosos sobre duas ofertas. Não há nenhum atum de triunfo.",
+        "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "Jogador 1 · Trocar mão\nTroque a mão para buscar uma melhor combinação de filas.",
+        "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "Jogador 1 · Manter mão\nMantém a mão nova. Outra troca poderia sacrificar cartões que já trabalham juntos.",
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "Jogador 2 · Manter mão\nO próximo jogador também mantém. Sem trunfos, seguir o terno de chumbo e preservar cartas altas tornam-se importantes."
       },
       "client_strings": {
         "board_turn": "Sua vez",
@@ -6737,7 +6753,11 @@
         "Nine cards each from a 36-card pack (ace, king, queen, jack, 10, 9, 8, 7, 2). There are no trumps; the ace is highest and the deuce lowest.": "从36张牌组（A、K、Q、J、10、9、8、7、2）中每人发9张。没有主牌；A最大，2最小。",
         "The non-dealer may throw away their whole hand and take nine stock cards instead, up to twice; then the dealer may do the same. Three or four of a kind of aces, kings, queens, jacks or deuces score as combinations.": "非庄家可弃掉整手牌，改取牌堆的9张牌，最多两次；然后庄家也可如此。A、K、Q、J或2的三张或四张同点牌作为组合计分。",
         "Win tricks by playing the highest card of the suit led; you must follow suit if you can. Captured aces score 6, kings 5, queens 4 and jacks 3.": "打出领出花色中最大的牌来赢墩；能跟花色时必须跟。赢得的A计6分，K计5分，Q计4分，J计3分。",
-        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "用2赢墩计10分，最后一墩计6分——若用2赢得则计26分。两局总分较高者赢得比赛。"
+        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "用2赢墩计10分，最后一墩计6分——若用2赢得则计26分。两局总分较高者赢得比赛。",
+        "Score combinations and win valuable tricks over two deals. There is no trump suit.": "分数组合 赢得宝贵的技巧 以两笔交易。没有王牌西装",
+        "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "玩家 1 · 换牌\n交换手 寻求更好的组合 列队。",
+        "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "玩家 1 · 留牌\n保持新手。另一种交换可以使已经合作的牺牲卡。",
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "玩家 2 · 留牌\n下一个玩家也会保持。没有王牌, 紧跟领头西装和保存高牌变得很重要 。"
       },
       "client_strings": {
         "board_turn": "轮到你了",
@@ -6795,7 +6815,11 @@
         "Nine cards each from a 36-card pack (ace, king, queen, jack, 10, 9, 8, 7, 2). There are no trumps; the ace is highest and the deuce lowest.": "36 पत्तों के पैक (इक्का, राजा, रानी, ग़ुलाम, 10, 9, 8, 7, 2) से हर खिलाड़ी को नौ पत्ते। कोई ट्रम्प नहीं; इक्का सबसे बड़ा और दुग्गी सबसे छोटी होती है।",
         "The non-dealer may throw away their whole hand and take nine stock cards instead, up to twice; then the dealer may do the same. Three or four of a kind of aces, kings, queens, jacks or deuces score as combinations.": "ग़ैर-बाँटने वाला अपना पूरा हाथ फेंककर स्टॉक के नौ पत्ते ले सकता है, दो बार तक; फिर बाँटने वाला भी ऐसा कर सकता है। इक्कों, राजों, रानियों, ग़ुलामों या दुग्गियों की तीन या चार एक-जैसी पत्ते संयोजन के रूप में अंक देते हैं।",
         "Win tricks by playing the highest card of the suit led; you must follow suit if you can. Captured aces score 6, kings 5, queens 4 and jacks 3.": "चलाए गए रंग का सबसे बड़ा पत्ता खेलकर ट्रिक जीतें; यदि संभव हो तो रंग चलना ज़रूरी है। जीते गए इक्के 6, राजे 5, रानियाँ 4 और ग़ुलाम 3 अंक देते हैं।",
-        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "दुग्गी से ट्रिक जीतने पर 10 अंक, और आख़िरी ट्रिक पर 6 अंक — या 26 यदि वह दुग्गी से जीती जाए। दो बाँटों में अधिक कुल वाला मैच जीतता है।"
+        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "दुग्गी से ट्रिक जीतने पर 10 अंक, और आख़िरी ट्रिक पर 6 अंक — या 26 यदि वह दुग्गी से जीती जाए। दो बाँटों में अधिक कुल वाला मैच जीतता है।",
+        "Score combinations and win valuable tricks over two deals. There is no trump suit.": "स्कोर संयोजन और दो प्रस्तावों पर मूल्यवान चाल जीतें। कोई ट्रम्प नहीं है।",
+        "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "खिलाड़ी 1 · हाथ बदलें\nरैंकों के बेहतर संयोजन की तलाश करने के लिए हाथ बदलें।",
+        "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "खिलाड़ी 1 · हाथ रखें\nनया हाथ रखें। एक और एक्सचेंज कार्ड की बलिदान कर सकता है जो पहले से ही एक साथ काम कर रहे हैं।",
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "खिलाड़ी 2 · हाथ रखें\nअगले खिलाड़ी भी रहते हैं। बिना ट्रिप्स के, शीर्ष सूट का पालन करना और उच्च कार्ड बनाए रखना महत्वपूर्ण हो जाता है।"
       },
       "client_strings": {
         "board_turn": "आपकी बारी",
@@ -6853,7 +6877,11 @@
         "Nine cards each from a 36-card pack (ace, king, queen, jack, 10, 9, 8, 7, 2). There are no trumps; the ace is highest and the deuce lowest.": "تسع أوراق لكل لاعب من مجموعة من 36 ورقة (آس، ملك، ملكة، جاك، 10، 9، 8، 7، 2). لا توجد أوراق رابحة؛ الآس هو الأعلى والاثنان هو الأدنى.",
         "The non-dealer may throw away their whole hand and take nine stock cards instead, up to twice; then the dealer may do the same. Three or four of a kind of aces, kings, queens, jacks or deuces score as combinations.": "يجوز لغير الموزّع أن يرمي يده كاملة ويأخذ تسع أوراق من الرصيد، حتى مرتين؛ ثم يجوز للموزّع فعل الشيء نفسه. ثلاث أو أربع أوراق متماثلة من الآسات أو الملوك أو الملكات أو الجاكات أو الاثنينات تسجّل كمجموعات.",
         "Win tricks by playing the highest card of the suit led; you must follow suit if you can. Captured aces score 6, kings 5, queens 4 and jacks 3.": "اربح الخدع بلعب أعلى ورقة من اللون المقاد؛ يجب أن تتبع اللون إن استطعت. الآسات المأخوذة تسجّل 6، والملوك 5، والملكات 4، والجاكات 3.",
-        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "الفوز بخدعة بورقة اثنين يسجّل 10، والخدعة الأخيرة تسجّل 6 — أو 26 إذا فاز بها بورقة اثنين. الأعلى مجموعًا عبر جولتين يفوز بالمباراة."
+        "Winning a trick with a deuce scores 10, and the last trick scores 6 — or 26 if it is won with a deuce. The higher total over two deals wins the match.": "الفوز بخدعة بورقة اثنين يسجّل 10، والخدعة الأخيرة تسجّل 6 — أو 26 إذا فاز بها بورقة اثنين. الأعلى مجموعًا عبر جولتين يفوز بالمباراة.",
+        "Score combinations and win valuable tricks over two deals. There is no trump suit.": "نقاط مجموعات والفوز الحيل قيمة على صفقتين. لا يوجد دعوى ترامب.",
+        "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.": "اللاعب 1 · تبديل اليد\nتبادل اليد للحصول على مزيج أفضل من الرتب.",
+        "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.": "اللاعب 1 · الاحتفاظ باليد\nحافظ على اليد الجديدة. تبادل آخر يمكن أن يضحي بالبطاقات التي تعمل بالفعل معًا.",
+        "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.": "اللاعب 2 · الاحتفاظ باليد\nاللاعب التالي يحتفظ أيضا. مع عدم وجود أوراق رابحة ، يصبح اتباع البدلة الرئيسية والحفاظ على البطاقات العالية أمرًا مهمًا."
       },
       "client_strings": {
         "board_turn": "دورك",
@@ -7048,5 +7076,31 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score combinations and win valuable tricks over two deals. There is no trump suit.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Exchange hand\nExchange the hand to seek a better combination of ranks.",
+        "move": {
+          "action": "exchange"
+        }
+      },
+      {
+        "text": "Player 1 · Keep hand\nKeep the new hand. Another exchange could sacrifice cards that already work together.",
+        "move": {
+          "action": "keep"
+        }
+      },
+      {
+        "text": "Player 2 · Keep hand\nThe next player also keeps. With no trumps, following the lead suit and preserving high cards become important.",
+        "move": {
+          "action": "keep"
+        }
+      }
+    ]
   }
 }

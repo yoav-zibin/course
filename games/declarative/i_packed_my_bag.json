@@ -2296,7 +2296,11 @@
       "game_ui_rules": "تذكّر أول شكل يظهر في الحقيبة. في دورك، اضغط الأشكال بترتيب وضعها. إذا أخطأت تخرج من اللعبة. بعد تذكّر التسلسل كاملًا، اضغط أي شكل لوضعه في الحقيبة. يمكنك تكرار شكل موجود فيها. يفوز آخر لاعب يبقى في اللعبة. إذا وصلت الحقيبة إلى ستة أشكال، يفوز جميع اللاعبين الباقين معًا.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "كرّر الأشكال بالترتيب ثم أضف شكلًا آخر. يفوز آخر لاعب يبقى في اللعبة. إذا وصلت الحقيبة إلى ستة أشكال، يفوز جميع اللاعبين الباقين معًا."
+        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "كرّر الأشكال بالترتيب ثم أضف شكلًا آخر. يفوز آخر لاعب يبقى في اللعبة. إذا وصلت الحقيبة إلى ستة أشكال، يفوز جميع اللاعبين الباقين معًا.",
+        "The last player in wins.": "يفوز آخر لاعب يبقى في اللعبة.",
+        "Player 1 · Circle. Repeat the existing circle first. Adding a new item before finishing the list would spoil the sequence.": "اللاعب 1 · دائرة. كرر الدائرة الموجودة أولاً. إضافة عنصر جديد قبل الانتهاء من القائمة سيفسد التسلسل.",
+        "Player 1 · Star. Now add a star. The next player must reproduce both shapes in order before extending the list.": "اللاعب 1 · نجمة. الآن أضف نجمة. يجب على اللاعب التالي إعادة إنتاج كلا الشكلين بالترتيب قبل تمديد القائمة.",
+        "Player 2 · Circle. Repeat the shapes in order, then add one more.": "اللاعب 2 · دائرة. كرّر الأشكال بالترتيب ثم أضف شكلًا آخر."
       },
       "client_strings": {
         "add_item": "أضف عنصرًا جديدًا إلى التسلسل (حتى الآن {count}).",
@@ -2347,7 +2351,11 @@
       "game_ui_rules": "Merke dir die erste Form in der Tasche. Tippe in deinem Zug alle Formen in der Reihenfolge an, in der sie eingepackt wurden. Bei einem Fehler scheidest du aus. Wenn du die ganze Folge wiederholt hast, tippe auf eine beliebige Form, um sie einzupacken. Formen dürfen mehrfach vorkommen. Wer zuletzt übrig bleibt, gewinnt. Bei sechs Formen gewinnen alle, die noch dabei sind.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "Wiederhole die Formen der Reihe nach und packe eine weitere ein. Wer zuletzt übrig bleibt, gewinnt. Bei sechs Formen gewinnen alle, die noch dabei sind."
+        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "Wiederhole die Formen der Reihe nach und packe eine weitere ein. Wer zuletzt übrig bleibt, gewinnt. Bei sechs Formen gewinnen alle, die noch dabei sind.",
+        "The last player in wins.": "Wer zuletzt übrig bleibt, gewinnt.",
+        "Player 1 · Circle. Repeat the existing circle first. Adding a new item before finishing the list would spoil the sequence.": "Spieler 1 · Kreis. Wiederholen Sie zuerst den vorhandenen Kreis. Ein neues Element hinzufügen, bevor die Liste beendet wird, würde die Reihenfolge verderben.",
+        "Player 1 · Star. Now add a star. The next player must reproduce both shapes in order before extending the list.": "Spieler 1 · Stern. Jetzt einen Stern hinzufügen. Der nächste Spieler muss beide Formen reproduzieren, um die Liste zu erweitern.",
+        "Player 2 · Circle. Repeat the shapes in order, then add one more.": "Spieler 2 · Kreis. Wiederhole die Formen der Reihe nach und packe eine weitere ein."
       },
       "client_strings": {
         "add_item": "Füge der Folge ein neues Element hinzu (bisher {count}).",
@@ -2398,7 +2406,11 @@
       "game_ui_rules": "Recuerda la primera figura de la bolsa. En tu turno, toca las figuras en el orden en que se guardaron. Si te equivocas, quedas fuera. Tras recordar toda la lista, toca cualquier figura para guardarla. Puedes repetir una que ya esté en la bolsa. Gana la última persona que queda. Si la bolsa llega a seis figuras, ganan todos los que siguen en juego.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "Repite las figuras en orden y añade una más. Gana la última persona que queda. Si la bolsa llega a seis figuras, ganan todos los que siguen en juego."
+        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "Repite las figuras en orden y añade una más. Gana la última persona que queda. Si la bolsa llega a seis figuras, ganan todos los que siguen en juego.",
+        "The last player in wins.": "Gana la última persona que queda.",
+        "Player 1 · Circle. Repeat the existing circle first. Adding a new item before finishing the list would spoil the sequence.": "Jugador 1 · Círculo. Repetir el círculo existente primero. Agregar un nuevo elemento antes de terminar la lista estropearía la secuencia.",
+        "Player 1 · Star. Now add a star. The next player must reproduce both shapes in order before extending the list.": "Jugador 1 · Estrella. Ahora añada una estrella. El siguiente jugador debe reproducir ambas formas en orden antes de extender la lista.",
+        "Player 2 · Circle. Repeat the shapes in order, then add one more.": "Jugador 2 · Círculo. Repite las figuras en orden y añade una más."
       },
       "client_strings": {
         "add_item": "Añade un elemento nuevo a la secuencia (van {count}).",
@@ -2449,7 +2461,11 @@
       "game_ui_rules": "Mémorisez la première forme du sac. À votre tour, touchez les formes dans l’ordre où elles ont été rangées. Une erreur vous élimine. Après avoir retrouvé toute la liste, touchez une forme pour l’ajouter au sac. Vous pouvez reprendre une forme déjà présente. La dernière personne en jeu gagne. Si le sac atteint six formes, toutes les personnes encore en jeu gagnent ensemble.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "Répétez les formes dans l’ordre, puis ajoutez-en une. La dernière personne en jeu gagne. Si le sac atteint six formes, toutes les personnes encore en jeu gagnent ensemble."
+        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "Répétez les formes dans l’ordre, puis ajoutez-en une. La dernière personne en jeu gagne. Si le sac atteint six formes, toutes les personnes encore en jeu gagnent ensemble.",
+        "The last player in wins.": "La dernière personne en jeu gagne.",
+        "Player 1 · Circle. Repeat the existing circle first. Adding a new item before finishing the list would spoil the sequence.": "Joueur 1 · Cercle. Répétez le cercle existant en premier. Ajouter un nouvel élément avant de terminer la liste gâcherait la séquence.",
+        "Player 1 · Star. Now add a star. The next player must reproduce both shapes in order before extending the list.": "Joueur 1 · Étoile. Maintenant, ajoutez une étoile. Le prochain joueur doit reproduire les deux formes dans l'ordre avant d'étendre la liste.",
+        "Player 2 · Circle. Repeat the shapes in order, then add one more.": "Joueur 2 · Cercle. Répétez les formes dans l’ordre, puis ajoutez-en une."
       },
       "client_strings": {
         "add_item": "Ajoutez un nouvel élément à la séquence ({count} pour l'instant).",
@@ -2500,7 +2516,11 @@
       "game_ui_rules": "थैले में दिखाया गया पहला आकार याद रखें। अपनी बारी पर आकारों को उसी क्रम में दबाएँ जिस क्रम में वे रखे गए थे। गलत आकार दबाने पर आप बाहर हो जाते हैं। पूरा क्रम दोहराने के बाद कोई भी आकार रखें, भले ही वह पहले से थैले में हो। आखिरी बचा खिलाड़ी जीतता है। छह आकार हो जाने पर सभी बचे खिलाड़ी साथ जीतते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "आकारों को क्रम से दोहराएँ और एक और आकार रखें। आखिरी बचा खिलाड़ी जीतता है। छह आकार होने पर सभी बचे खिलाड़ी साथ जीतते हैं।"
+        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "आकारों को क्रम से दोहराएँ और एक और आकार रखें। आखिरी बचा खिलाड़ी जीतता है। छह आकार होने पर सभी बचे खिलाड़ी साथ जीतते हैं।",
+        "The last player in wins.": "आखिरी बचा खिलाड़ी जीतता है।",
+        "Player 1 · Circle. Repeat the existing circle first. Adding a new item before finishing the list would spoil the sequence.": "खिलाड़ी 1 · गोला. मौज़ूदा वृत्त को पहले दोहराएँ. सूची को पूरा करने से पहले एक नई वस्तु को जोड़ना अनुक्रम को बिगाड़ देगा.",
+        "Player 1 · Star. Now add a star. The next player must reproduce both shapes in order before extending the list.": "खिलाड़ी 1 · तारा. अब एक तारा जोड़ें. अगला खिलाड़ी सूची को बढ़ाने से पहले आकारों को दोबारा प्रारंभ करेगा.",
+        "Player 2 · Circle. Repeat the shapes in order, then add one more.": "खिलाड़ी 2 · गोला. आकारों को क्रम से दोहराएँ और एक और आकार रखें।"
       },
       "client_strings": {
         "add_item": "क्रम में एक नया तत्व जोड़ें (अब तक {count})।",
@@ -2551,7 +2571,11 @@
       "game_ui_rules": "Memorize a primeira forma da bolsa. Na sua vez, toque nas formas na ordem em que foram guardadas. Se errar, você sai do jogo. Após recordar a lista inteira, toque em qualquer forma para guardá-la. Você pode repetir uma que já está na bolsa. A última pessoa no jogo vence. Se a bolsa chegar a seis formas, todos que ainda estiverem no jogo vencem juntos.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "Repita as formas na ordem e acrescente mais uma. A última pessoa no jogo vence. Quando a bolsa chega a seis formas, todos que ainda estão no jogo vencem juntos."
+        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "Repita as formas na ordem e acrescente mais uma. A última pessoa no jogo vence. Quando a bolsa chega a seis formas, todos que ainda estão no jogo vencem juntos.",
+        "The last player in wins.": "A última pessoa no jogo vence.",
+        "Player 1 · Circle. Repeat the existing circle first. Adding a new item before finishing the list would spoil the sequence.": "Jogador 1 · Círculo. Repita primeiro o círculo existente. A adição de um novo item antes de terminar a lista estragaria a sequência.",
+        "Player 1 · Star. Now add a star. The next player must reproduce both shapes in order before extending the list.": "Jogador 1 · Estrela. Agora adicione uma estrela. O próximo jogador deve reproduzir ambas as formas em ordem antes de alargar a lista.",
+        "Player 2 · Circle. Repeat the shapes in order, then add one more.": "Jogador 2 · Círculo. Repita as formas na ordem e acrescente mais uma."
       },
       "client_strings": {
         "add_item": "Acrescente um novo elemento à sequência ({count} até agora).",
@@ -2602,7 +2626,11 @@
       "game_ui_rules": "记住袋子里显示的第一个图形。轮到你时，按放入顺序逐个点选图形。点错就出局。复述完整个顺序后，点选任意图形放入袋中，可以重复。最后留在游戏中的人获胜。如果袋中达到六个图形，所有尚未出局的人共同获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "按顺序复述图形，再放入一个。最后留在游戏中的人获胜。如果袋中达到六个图形，所有尚未出局的人共同获胜。"
+        "Repeat the shapes in order, then add one more. The last player in wins. If the bag reaches six shapes, everyone still in wins together.": "按顺序复述图形，再放入一个。最后留在游戏中的人获胜。如果袋中达到六个图形，所有尚未出局的人共同获胜。",
+        "The last player in wins.": "最后留在游戏中的人获胜。",
+        "Player 1 · Circle. Repeat the existing circle first. Adding a new item before finishing the list would spoil the sequence.": "玩家 1 · 圆形. 先重复现有的圆。 在完成列表前添加一个新项目会破坏序列 。",
+        "Player 1 · Star. Now add a star. The next player must reproduce both shapes in order before extending the list.": "玩家 1 · 星形. 现在添加一个恒星。 下一个玩家在扩展列表之前必须复制两个形状的顺序 。",
+        "Player 2 · Circle. Repeat the shapes in order, then add one more.": "玩家 2 · 圆形. 按顺序复述图形，再放入一个。"
       },
       "client_strings": {
         "add_item": "给序列添加一个新元素（目前 {count} 个）。",
@@ -2647,5 +2675,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-i_packed_my_bag"
+  "game_addition_request_id_and_secret": "unpublished-example-i_packed_my_bag",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The last player in wins."
+      },
+      {
+        "text": "Player 1 · Circle. Repeat the existing circle first. Adding a new item before finishing the list would spoil the sequence.",
+        "move": {
+          "item": 1
+        }
+      },
+      {
+        "text": "Player 1 · Star. Now add a star. The next player must reproduce both shapes in order before extending the list.",
+        "move": {
+          "item": 0
+        }
+      },
+      {
+        "text": "Player 2 · Circle. Repeat the shapes in order, then add one more.",
+        "move": {
+          "item": 1
+        }
+      }
+    ]
+  }
 }

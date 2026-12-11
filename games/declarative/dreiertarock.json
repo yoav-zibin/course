@@ -1790,7 +1790,11 @@
       "game_logic_rules": "يزايد كل لاعب أو يمرّر مرة واحدة. يصبح صاحب أعلى عرض المعلن ويبدّل 3 أو 2 أو 1 أو 0 من الأوراق مع الرزمة المخفية. إذا مرّر الجميع يصبح اللاعب الأول معلنًا بالعرض 1. تُحسب الأوراق المستبعدة للمعلن وتوضع بقية الرزمة جانبًا. اتبع النوع المطلوب، وإن لم يكن لديك منه فاستعمل ورقة حكم إن وجدت. يبدأ المعلن اللعب ويفوز إذا جمع 106 نقاط على الأقل من أصل 210. وإلا فاز المدافعان.",
       "game_ui_rules": "اختر العرض بحسب عدد الأوراق التي يتيح تبديلها. المس ورقة مميزة لاستبعادها أو لعبها. تبقى الجولة السابقة ظاهرة حتى تُلعب أول ورقة من الجولة التالية.",
       "tutorial_strings": {
-        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
+        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
+        "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "افز بالمزايدة ثم اجمع أغلبية نقاط الأوراق. يحدّد العقد الذي تختاره عدد الأوراق التي يمكنك مبادلتها مع الرزمة المقلوبة.",
+        "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "المزايدة على العقد الذي يتبادل ثلاث بطاقات. فرصة لتحسين اليد يساعد على تبرير أخذ على النقاط المستهدفة.",
+        "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "اللاعب الثاني يمر. سيحاولون رفض نقاط مقدم العرض بدلاً من قبول عقد أكثر صعوبة.",
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "يمر اللاعب النهائي ، مما يعطي مقدم العرض العقد. القرار التالي هو البطاقات التي يجب الاحتفاظ بها بعد التبادل."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1828,7 +1832,11 @@
       "game_logic_rules": "Beim Reizen bietet oder passt jede Person einmal. Das höchste Gebot spielt allein und tauscht 3, 2, 1 oder 0 Karten aus dem verdeckten Talon. Passen alle, spielt der erste Platz Gebot 1. Abgelegte Karten zählen fürs Alleinspiel. Der übrige Talon bleibt liegen. Bediene die Farbe oder spiele Tarock, wenn du sie nicht hast. Das Alleinspiel spielt zuerst aus und gewinnt ab 106 der 210 Punkte. Sonst gewinnen beide Gegner.",
       "game_ui_rules": "Wähle ein Gebot nach der Anzahl der Tauschkarten. Tippe zum Ablegen oder Spielen auf eine markierte Karte. Der letzte Stich bleibt bis zum nächsten Ausspiel sichtbar.",
       "tutorial_strings": {
-        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
+        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
+        "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "Gewinne die Reizung und sammle anschließend die Mehrheit der Kartenpunkte. Dein gewählter Kontrakt bestimmt, wie viele Karten du mit dem Talon tauschen darfst.",
+        "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "Bieten Sie für den Vertrag, der drei Karten tauscht. Die Chance, die Hand zu verbessern hilft zu rechtfertigen, auf die Punkte Ziel.",
+        "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "Der zweite Spieler geht. Sie werden versuchen, den Bieter Punkte zu verweigern, anstatt einen härteren Vertrag zu akzeptieren.",
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "Der letzte Spieler geht, geben dem Bieter den Vertrag. Die nächste Entscheidung ist, welche Karten nach dem Austausch zu halten."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1866,7 +1874,11 @@
       "game_logic_rules": "Cada jugador puja o pasa una vez. Quien más puja declara y cambia 3, 2, 1 o 0 cartas del mazo oculto. Si todos pasan, declara el primer asiento con la puja 1. Los descartes puntúan para el declarante y las cartas sobrantes se apartan. Sigue el palo si puedes; si no, juega un triunfo si tienes. El declarante sale primero y gana con al menos 106 de los 210 puntos. De lo contrario ganan ambos defensores.",
       "game_ui_rules": "Elige una puja según las cartas que permite cambiar. Toca una carta resaltada para descartarla o jugarla. La última baza queda visible hasta la siguiente salida.",
       "tutorial_strings": {
-        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
+        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
+        "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "Gana la subasta y consigue la mayoría de los puntos de las cartas. El contrato elegido determina cuántas cartas del talón puedes intercambiar.",
+        "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "La posibilidad de mejorar la mano ayuda a justificar la toma de los puntos objetivo.",
+        "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "El segundo jugador pasa. Tratarán de negar los puntos del postor en lugar de aceptar un contrato más difícil.",
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "El jugador final pasa, dando al postor el contrato. La siguiente decisión es qué tarjetas para guardar después del intercambio."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1904,7 +1916,11 @@
       "game_logic_rules": "Chaque joueur enchérit ou passe une fois. Le meilleur enchérisseur devient preneur et échange 3, 2, 1 ou 0 cartes avec le talon caché. Si tous passent, le premier siège prend avec l’enchère 1. L’écart compte pour le preneur et le reste du talon est mis de côté. Fournissez à la couleur ou coupez si possible. Le preneur entame et gagne avec au moins 106 des 210 points. Sinon, les deux défenseurs gagnent.",
       "game_ui_rules": "Choisissez une enchère selon le nombre de cartes échangées. Touchez une carte surlignée pour l’écarter ou la jouer. Le dernier pli reste visible jusqu’à l’entame suivante.",
       "tutorial_strings": {
-        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
+        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
+        "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "Remportez les enchères puis la majorité des points de cartes. Le contrat choisi détermine le nombre de cartes que vous pouvez échanger avec le talon.",
+        "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "Enchérir pour le contrat qui échange trois cartes. La chance d'améliorer la main aide à justifier l'adoption des points cibles.",
+        "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "Le deuxième joueur passe. Ils essaieront de refuser les points du soumissionnaire au lieu d'accepter un contrat plus difficile.",
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "Le joueur final passe, donnant au soumissionnaire le contrat. La prochaine décision est de choisir les cartes à conserver après l'échange."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1942,7 +1958,11 @@
       "game_logic_rules": "हर खिलाड़ी एक बार बोली लगाता है या पास करता है। सबसे ऊँची बोली वाला घोषक बनता है और ढके ढेर से 3, 2, 1 या 0 पत्ते बदलता है। सब पास करें तो पहला खिलाड़ी बोली 1 पर घोषक बनता है। छोड़े गए पत्तों के अंक घोषक को मिलते हैं और ढेर में बची गड्डी अलग रहती है। उसी रंग का पत्ता चलें, और वह न हो तो उपलब्ध तुरुप चलें। घोषक पहले चलता है और 210 में से कम से कम 106 अंकों पर जीतता है। वरना दोनों रक्षक जीतते हैं।",
       "game_ui_rules": "बदले जाने वाले पत्तों की संख्या देखकर बोली चुनें। चिह्नित पत्ते पर टैप करके उसे छोड़ें या खेलें। अगली चाल तक पिछली बाज़ी दिखती है।",
       "tutorial_strings": {
-        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
+        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
+        "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "पहले बोली जीतें और फिर पत्तों के कुल अंकों में से आधे से ज़्यादा हासिल करें। चुना हुआ अनुबंध तय करता है कि आप ढके हुए पत्तों में से कितने बदल सकते हैं।",
+        "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "तीन कार्ड के बदले जो सौदा के लिए Bad. हाथ को सुधारने का मौका बिंदुओं पर लेने के योग्य है.",
+        "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "द्वितीय खिलाड़ी जाता है. वे किसी भी कठोर समझौता को स्वीकार करने के बजाय आम तौर पर टालने की कोशिश करेंगे.",
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "अंतिम खिलाड़ी पास जाता है, शीर्षकक को दिया जाता है. अगला निर्णय है कि बदले में रखने के लिए कार्ड कौन सा है."
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1980,7 +2000,11 @@
       "game_logic_rules": "Cada jogador dá um lance ou passa uma vez. O maior lance declara e troca 3, 2, 1 ou 0 cartas do monte oculto. Se todos passarem, o primeiro lugar declara com o lance 1. Os descartes contam para o declarante e o restante do monte fica de lado. Siga o naipe; se não puder, jogue um trunfo se tiver. O declarante abre e vence com pelo menos 106 dos 210 pontos. Caso contrário, os dois defensores vencem.",
       "game_ui_rules": "Escolha um lance pelo número de cartas que permite trocar. Toque numa carta marcada para descartar ou jogar. A última vaza fica visível até a próxima abertura.",
       "tutorial_strings": {
-        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
+        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
+        "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "Vença o leilão e depois conquiste a maioria dos pontos das cartas. O contrato escolhido determina quantas cartas você pode trocar com o talão.",
+        "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "Oferta para o contrato que troca três cartas. A chance de melhorar a mão ajuda a justificar a tomada dos pontos alvo.",
+        "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "O segundo jogador passa. Eles vão tentar negar os pontos do licitante em vez de aceitar um contrato mais difícil.",
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "O jogador final passa, dando ao licitante o contrato. A próxima decisão é que cartas para manter após a troca."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2018,7 +2042,11 @@
       "game_logic_rules": "每人叫牌或跳过一次。最高叫牌者成为庄家，从暗牌堆换 3、2、1 或 0 张牌。若都跳过，首位玩家以叫牌 1 成为庄家。弃牌分数归庄家，未用的暗牌搁置。能跟花色时必须跟，不能跟时有王牌就打王牌。庄家先出牌，拿到全副 210 分中的至少 106 分即获胜，否则两名防守者获胜。",
       "game_ui_rules": "按换牌张数选择叫牌。点击高亮的牌弃掉或打出。上一墩保留到下一墩首张牌打出。",
       "tutorial_strings": {
-        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "单局奥地利塔罗克。竞叫后取零至三张底牌。跟花色，缺门时有主牌须打主。庄家牌分过半即获胜。"
+        "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "单局奥地利塔罗克。竞叫后取零至三张底牌。跟花色，缺门时有主牌须打主。庄家牌分过半即获胜。",
+        "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange.": "先赢得叫牌，再拿下过半牌分。所选合约决定你可以和底牌交换几张牌。",
+        "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.": "换三张牌的合约投标 有机会改进手势 证明可以选择点数目标",
+        "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.": "第二个球员通过。 他们将试图拒绝出价点, 而不是接受更强硬的合同 。",
+        "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.": "最后的玩家通过, 给投标人合同。 下一步决定是在交换后保留哪张牌 。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2051,5 +2079,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dreiertarock"
+  "game_addition_request_id_and_secret": "unpublished-example-dreiertarock",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the auction, then collect a majority of the available card points. The chosen contract determines how many blind cards you may exchange."
+      },
+      {
+        "text": "Bid for the contract that exchanges three cards. The chance to improve the hand helps justify taking on the points target.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "text": "The second player passes. They will try to deny the bidder points instead of accepting a harder contract.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "The final player passes, giving the bidder the contract. The next decision is which cards to keep after the exchange.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
+  }
 }

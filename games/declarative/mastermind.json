@@ -4880,7 +4880,11 @@
       "game_logic_rules": "El asiento 0 es el codificador y el asiento 1 es el descifrador; esta edición es una sola ronda sin cambio de roles. El codificador envía primero un código secreto de 4 clavijas, cada una de 6 colores, con repeticiones permitidas. El descifrador hace luego hasta 10 intentos. Tras cada intento la respuesta es pública: una clavija negra por cada clavija del color correcto en el lugar correcto, y luego una clavija blanca por cada clavija restante del color correcto en el lugar equivocado (contada desde los colores sobrantes, así los duplicados nunca puntúan dos veces). El descifrador gana si obtiene 4 clavijas negras en 10 intentos; si se acaban los intentos, gana el codificador. El ganador se lleva el bote. El código secreto permanece oculto para el descifrador y los espectadores hasta que termina la partida, cuando se revela a todos.",
       "game_ui_rules": "En tu turno, construye tu código en el área de la paleta: toca un color para fijar la casilla resaltada en ese color — el resaltado avanza a la siguiente casilla y, tras la última, vuelve a la primera — y luego pulsa Enviar. Solo tu turno es interactivo; el tablero se adapta a la pantalla.",
       "tutorial_strings": {
-        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "El codificador oculta un código de 4 clavijas elegidas entre 6 colores, con repeticiones permitidas. El descifrador tiene hasta 10 intentos. Las clavijas negras cuentan color y lugar correctos; las blancas, color correcto en lugar equivocado. Descifra el código en 10 intentos para ganar; si te quedas sin intentos, gana el codificador."
+        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "El codificador oculta un código de 4 clavijas elegidas entre 6 colores, con repeticiones permitidas. El descifrador tiene hasta 10 intentos. Las clavijas negras cuentan color y lugar correctos; las blancas, color correcto en lugar equivocado. Descifra el código en 10 intentos para ganar; si te quedas sin intentos, gana el codificador.",
+        "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Descifra el código en 10 intentos para ganar; si te quedas sin intentos, gana el codificador.",
+        "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "Jugador 1. El fabricante de códigos sella cuatro clavijas, con las repeticiones permitidas. El descifrador de códigos verá sólo la retroalimentación, nunca la fila oculta.",
+        "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "Jugador 2 · Intento · 1333. La primera suposición establece una línea de base. Compare las clavijas negras para posiciones correctas con clavijas blancas para colores correctos en los lugares equivocados.",
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jugador 2 · Intento · 1121. Esta elección busca información. Compara la pista nueva con las anteriores y descarta las respuestas incompatibles."
       },
       "client_strings": {
         "title": "Mastermind",
@@ -4902,7 +4906,11 @@
       "game_logic_rules": "Le siège 0 est le codeur et le siège 1 est le décodeur ; cette édition est une seule manche sans échange de rôles. Le codeur envoie d'abord un code secret de 4 pions, chacun parmi 6 couleurs, répétitions permises. Le décodeur fait ensuite jusqu'à 10 essais. Après chaque essai, la réponse est publique : un pion noir pour chaque pion de la bonne couleur à la bonne place, puis un pion blanc pour chaque pion restant de la bonne couleur à la mauvaise place (compté sur les couleurs restantes, donc les doublons ne comptent jamais deux fois). Le décodeur gagne en obtenant 4 pions noirs en 10 essais ; si les essais s'épuisent, le codeur gagne. Le gagnant remporte le pot. Le code secret reste caché au décodeur et aux spectateurs jusqu'à la fin de la partie, où il est révélé à tous.",
       "game_ui_rules": "À votre tour, composez votre code dans la zone palette : touchez une couleur pour fixer l'emplacement en surbrillance à cette couleur — la surbrillance avance à l'emplacement suivant et, après le dernier, revient au premier — puis appuyez sur Envoyer. Seul votre tour est interactif ; le plateau s'adapte à l'écran.",
       "tutorial_strings": {
-        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Le codeur cache un code de 4 pions choisis parmi 6 couleurs, répétitions permises. Le décodeur a jusqu'à 10 essais. Les pions noirs comptent la bonne couleur à la bonne place ; les pions blancs, la bonne couleur à la mauvaise place. Trouvez le code en 10 essais pour gagner ; à court d'essais, le codeur gagne."
+        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Le codeur cache un code de 4 pions choisis parmi 6 couleurs, répétitions permises. Le décodeur a jusqu'à 10 essais. Les pions noirs comptent la bonne couleur à la bonne place ; les pions blancs, la bonne couleur à la mauvaise place. Trouvez le code en 10 essais pour gagner ; à court d'essais, le codeur gagne.",
+        "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Trouvez le code en 10 essais pour gagner ; à court d'essais, le codeur gagne.",
+        "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "Joueur 1. Le codemaker scelle quatre pegs, avec des répétitions autorisées. Le codebreaker ne verra que des retours, jamais la ligne cachée.",
+        "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "Joueur 2 · Proposition · 1333. La première hypothèse établit une base. Comparez les pics noirs pour les positions correctes avec des pics blancs pour les couleurs correctes dans les mauvais endroits.",
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Joueur 2 · Proposition · 1121. Ce choix sert à recueillir un indice. Comparez-le aux précédents et éliminez les réponses incompatibles."
       },
       "client_strings": {
         "title": "Mastermind",
@@ -4924,7 +4932,11 @@
       "game_logic_rules": "Platz 0 ist der Codierer und Platz 1 ist der Knacker; diese Ausgabe ist eine einzige Runde ohne Rollenwechsel. Der Codierer übermittelt zuerst einen geheimen Code aus 4 Stiften, jeder in einer von 6 Farben, Wiederholungen erlaubt. Der Knacker macht danach bis zu 10 Versuche. Nach jedem Versuch ist die Antwort öffentlich: ein schwarzer Stift für jeden Stift mit richtiger Farbe an richtiger Stelle, danach ein weißer Stift für jeden übrigen Stift mit richtiger Farbe an falscher Stelle (aus den restlichen Farbzahlen gezählt, sodass Duplikate nie doppelt zählen). Der Knacker gewinnt mit 4 schwarzen Stiften innerhalb von 10 Versuchen; gehen die Versuche aus, gewinnt der Codierer. Der Gewinner erhält den Pot. Der geheime Code bleibt für Knacker und Zuschauer verborgen, bis die Partie endet, dann wird er allen gezeigt.",
       "game_ui_rules": "Baue in deinem Zug deinen Code im Palettenbereich: Tippe auf eine Farbe, um das markierte Feld auf diese Farbe zu setzen — die Markierung rückt zum nächsten Feld weiter und springt nach dem letzten zum ersten zurück — und drücke dann Senden. Nur dein Zug ist interaktiv; das Brett passt sich dem Bildschirm an.",
       "tutorial_strings": {
-        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Der Codierer versteckt einen Code aus 4 Stiften in 6 Farben, Wiederholungen erlaubt. Der Knacker rät bis zu 10-mal. Schwarze Stifte zählen richtige Farbe an richtiger Stelle; weiße zählen richtige Farbe an falscher Stelle. Knacke den Code in 10 Versuchen, um zu gewinnen; gehen die Versuche aus, gewinnt der Codierer."
+        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Der Codierer versteckt einen Code aus 4 Stiften in 6 Farben, Wiederholungen erlaubt. Der Knacker rät bis zu 10-mal. Schwarze Stifte zählen richtige Farbe an richtiger Stelle; weiße zählen richtige Farbe an falscher Stelle. Knacke den Code in 10 Versuchen, um zu gewinnen; gehen die Versuche aus, gewinnt der Codierer.",
+        "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Knacke den Code in 10 Versuchen, um zu gewinnen; gehen die Versuche aus, gewinnt der Codierer.",
+        "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "Spieler 1. Der Codemaker versiegelt vier Stifte, mit Wiederholungen erlaubt. Der Codebreaker wird nur Feedback sehen, nie die versteckte Zeile.",
+        "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "Spieler 2 · Tipp · 1333. Die erste Vermutung stellt eine Basislösung dar. Vergleichen Sie schwarze Stifte für korrekte Positionen mit weißen Stiften für korrekte Farben an den falschen Stellen.",
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Spieler 2 · Tipp · 1121. Diese Wahl liefert einen Hinweis. Vergleiche ihn mit früheren Hinweisen und streiche widersprüchliche Antworten."
       },
       "client_strings": {
         "title": "Mastermind",
@@ -4946,7 +4958,11 @@
       "game_logic_rules": "O assento 0 é o codificador e o assento 1 é o decifrador; esta edição é uma única rodada sem troca de papéis. O codificador envia primeiro um código secreto de 4 pinos, cada um de 6 cores, repetições permitidas. O decifrador faz então até 10 tentativas. Após cada tentativa, a resposta é pública: um pino preto para cada pino da cor certa no lugar certo e depois um pino branco para cada pino restante da cor certa no lugar errado (contado a partir das cores restantes, para que duplicados nunca contem duas vezes). O decifrador vence ao marcar 4 pinos pretos em até 10 tentativas; se as tentativas acabarem, vence o codificador. O vencedor leva o pote. O código secreto fica oculto do decifrador e dos espectadores até o fim da partida, quando é revelado a todos.",
       "game_ui_rules": "Na sua vez, monte seu código na área da paleta: toque numa cor para definir o espaço destacado com essa cor — o destaque avança para o próximo espaço e, após o último, volta ao primeiro — e depois pressione Enviar. Só a sua vez é interativa; o tabuleiro se adapta à tela.",
       "tutorial_strings": {
-        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "O codificador esconde um código de 4 pinos escolhidos entre 6 cores, repetições permitidas. O decifrador tem até 10 tentativas. Pinos pretos contam cor certa no lugar certo; pinos brancos contam cor certa no lugar errado. Descubra o código em 10 tentativas para vencer; se as tentativas acabarem, vence o codificador."
+        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "O codificador esconde um código de 4 pinos escolhidos entre 6 cores, repetições permitidas. O decifrador tem até 10 tentativas. Pinos pretos contam cor certa no lugar certo; pinos brancos contam cor certa no lugar errado. Descubra o código em 10 tentativas para vencer; se as tentativas acabarem, vence o codificador.",
+        "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "Descubra o código em 10 tentativas para vencer; se as tentativas acabarem, vence o codificador.",
+        "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "Jogador 1. O fabricante de códigos sela quatro pinos, com repetições permitidas. O quebra- códigos verá apenas feedback, nunca a linha oculta.",
+        "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "Jogador 2 · Palpite · 1333. O primeiro palpite estabelece uma linha de base. Compare os pinos pretos para posições corretas com pinos brancos para cores corretas nos lugares errados.",
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "Jogador 2 · Palpite · 1121. A escolha serve para obter informação. Compare a nova pista com as anteriores e elimine as respostas incompatíveis."
       },
       "client_strings": {
         "title": "Mastermind",
@@ -4968,7 +4984,11 @@
       "game_logic_rules": "0号位是出码者，1号位是破码者；本版本只有一轮，不交换角色。出码者先提交一个秘密代码，共4枚棋子，每枚可从6种颜色中选择，允许重复。随后破码者最多猜测10次。每次猜测后反馈公开：颜色和位置都正确得一枚黑棋；然后从剩余颜色计数中，颜色正确但位置错误得一枚白棋（重复颜色不会重复计分）。破码者在10次内得到4枚黑棋即获胜；猜测用完则出码者获胜。胜者赢得奖池。秘密代码在对局结束前对破码者和观众隐藏，结束后向所有人揭晓。",
       "game_ui_rules": "轮到你时，在调色区组建代码：点按一种颜色即可将高亮槽位设为该颜色——高亮会自动移到下一个槽位，最后一个之后回到第一个——然后按提交。只有你的回合可以操作；棋盘会适应屏幕。",
       "tutorial_strings": {
-        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "出码者隐藏一个由6种颜色选出的4枚棋子代码，允许重复。破码者最多猜10次。黑棋表示颜色和位置都对；白棋表示颜色对但位置错。在10次内破解代码获胜；猜测用完则出码者获胜。"
+        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "出码者隐藏一个由6种颜色选出的4枚棋子代码，允许重复。破码者最多猜10次。黑棋表示颜色和位置都对；白棋表示颜色对但位置错。在10次内破解代码获胜；猜测用完则出码者获胜。",
+        "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "在10次内破解代码获胜；猜测用完则出码者获胜。",
+        "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "玩家 1. 代码制造者封存四个串, 允许重复。 代码破解者只看到反馈, 而不看到隐藏的行 。",
+        "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "玩家 2 · 猜测 · 1333. 第一个猜测会建立一个基线。 比较黑比值以得出正确位置, 比较错误位置的颜色, 比较黑比值和白色比值 。",
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "玩家 2 · 猜测 · 1121. 这一步是为了获取线索。与之前的信息对照，排除无法同时满足条件的答案。"
       },
       "client_strings": {
         "title": "密码大师",
@@ -4990,7 +5010,11 @@
       "game_logic_rules": "सीट 0 कोड बनाने वाला है और सीट 1 कोड तोड़ने वाला; यह संस्करण एक ही राउंड का है, भूमिकाएँ नहीं बदलतीं। कोड बनाने वाला पहले 4 खूँटियों का गुप्त कोड भेजता है, हर खूँटी 6 रंगों में से एक, दोहराव की अनुमति है। फिर कोड तोड़ने वाला अधिकतम 10 अनुमान लगाता है। हर अनुमान के बाद प्रतिक्रिया सार्वजनिक होती है: सही रंग और सही जगह वाली हर खूँटी पर एक काली खूँटी, फिर बचे हुए रंगों की गिनती से सही रंग लेकिन गलत जगह वाली हर शेष खूँटी पर एक सफ़ेद खूँटी (ताकि दोहराव कभी दो बार न गिना जाए)। कोड तोड़ने वाला 10 अनुमानों में 4 काली खूँटियाँ पाकर जीतता है; अनुमान खत्म हो जाएँ तो कोड बनाने वाला जीतता है। विजेता पॉट लेता है। गुप्त कोड मैच खत्म होने तक कोड तोड़ने वाले और दर्शकों से छिपा रहता है, फिर सबको दिखाया जाता है।",
       "game_ui_rules": "अपनी बारी पर पैलेट क्षेत्र में अपना कोड बनाएँ: किसी रंग को दबाकर हाइलाइट किए गए स्लॉट को उस रंग पर सेट करें — हाइलाइट अगले स्लॉट पर आगे बढ़ता है और आखिरी के बाद पहले पर लौट आता है — फिर सबमिट दबाएँ। केवल आपकी बारी इंटरैक्टिव है; बोर्ड स्क्रीन के अनुसार ढलता है।",
       "tutorial_strings": {
-        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "कोड बनाने वाला 6 रंगों से चुनी 4 खूँटियों का कोड छिपाता है, दोहराव की अनुमति है। कोड तोड़ने वाला अधिकतम 10 बार अनुमान लगाता है। काली खूँटियाँ सही रंग और सही जगह गिनती हैं; सफ़ेद खूँटियाँ सही रंग लेकिन गलत जगह। 10 अनुमानों में कोड तोड़कर जीतें; अनुमान खत्म हों तो कोड बनाने वाला जीतता है।"
+        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "कोड बनाने वाला 6 रंगों से चुनी 4 खूँटियों का कोड छिपाता है, दोहराव की अनुमति है। कोड तोड़ने वाला अधिकतम 10 बार अनुमान लगाता है। काली खूँटियाँ सही रंग और सही जगह गिनती हैं; सफ़ेद खूँटियाँ सही रंग लेकिन गलत जगह। 10 अनुमानों में कोड तोड़कर जीतें; अनुमान खत्म हों तो कोड बनाने वाला जीतता है।",
+        "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "10 अनुमानों में कोड तोड़कर जीतें; अनुमान खत्म हों तो कोड बनाने वाला जीतता है।",
+        "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "खिलाड़ी 1. कोड निर्माता चार खटें, जो दोबारा तैयार करने की अनुमति से स्वीकार्य हैं. कोड ब्रेकर सिर्फ फ़ीडबैक ही देखेगा, कभी गुप्त पंक्ति नहीं.",
+        "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "खिलाड़ी 2 · अनुमान · 1333. पहली अनुमान एक आधार रेखा खड़ी करता है ।",
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "खिलाड़ी 2 · अनुमान · 1121. यह चुनाव जानकारी जुटाने के लिए है। नए सुराग को पुराने से मिलाकर असंगत उत्तर हटाएँ।"
       },
       "client_strings": {
         "title": "मास्टरमाइंड",
@@ -5012,7 +5036,11 @@
       "game_logic_rules": "المقعد 0 هو صانع الشفرة والمقعد 1 هو كاسر الشفرة؛ هذه النسخة جولة واحدة دون تبادل الأدوار. يرسل صانع الشفرة أولًا شفرة سرية من 4 أوتاد، كل منها من 6 ألوان، والتكرار مسموح. ثم يقوم كاسر الشفرة بما يصل إلى 10 محاولات. بعد كل محاولة تكون التغذية الراجعة علنية: وتد أسود لكل وتد باللون الصحيح في المكان الصحيح، ثم وتد أبيض لكل وتد متبقٍ باللون الصحيح في المكان الخاطئ (يُحسب من أعداد الألوان المتبقية، فلا تُحسب التكرارات مرتين أبدًا). يفوز كاسر الشفرة بإحراز 4 أوتاد سوداء خلال 10 محاولات؛ وإذا نفدت المحاولات يفوز صانع الشفرة. الفائز يأخذ الرهان. تبقى الشفرة السرية مخفية عن كاسر الشفرة والمتفرجين حتى تنتهي المباراة، فتُكشف للجميع.",
       "game_ui_rules": "في دورك، ابنِ شفرتك في منطقة اللوحة: اضغط لونًا لتعيين الخانة المظللة بذلك اللون — ينتقل التظليل إلى الخانة التالية ويعود بعد الأخيرة إلى الأولى — ثم اضغط إرسال. التفاعل متاح في دورك فقط؛ تتكيف اللوحة مع الشاشة.",
       "tutorial_strings": {
-        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "يخفي صانع الشفرة شفرة من 4 أوتاد مختارة من 6 ألوان، والتكرار مسموح. يخمّن كاسر الشفرة حتى 10 مرات. الأوتاد السوداء تعد اللون الصحيح في المكان الصحيح؛ والأوتاد البيضاء تعد اللون الصحيح في المكان الخاطئ. اكسر الشفرة خلال 10 محاولات لتفوز؛ وإن نفدت المحاولات يفوز صانع الشفرة."
+        "The codemaker hides a code of 4 pegs chosen from 6 colors, repeats allowed. The codebreaker guesses up to 10 times. Black feedback pegs count right color and right place; white pegs count right color in the wrong place. Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "يخفي صانع الشفرة شفرة من 4 أوتاد مختارة من 6 ألوان، والتكرار مسموح. يخمّن كاسر الشفرة حتى 10 مرات. الأوتاد السوداء تعد اللون الصحيح في المكان الصحيح؛ والأوتاد البيضاء تعد اللون الصحيح في المكان الخاطئ. اكسر الشفرة خلال 10 محاولات لتفوز؛ وإن نفدت المحاولات يفوز صانع الشفرة.",
+        "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins.": "اكسر الشفرة خلال 10 محاولات لتفوز؛ وإن نفدت المحاولات يفوز صانع الشفرة.",
+        "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.": "اللاعب 1. يقوم صانع الكود بإغلاق أربعة أوتاد ، مع السماح بالتكرار. سوف يرى فك الشفرة فقط ردود الفعل ، وليس الصف المخفي.",
+        "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.": "اللاعب 2 · التخمين · 1333. أول تخمين يضع خط الأساس. قارن أوتاد سوداء للمواقف الصحيحة مع أوتاد بيضاء للألوان الصحيحة في الأماكن الخاطئة.",
+        "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.": "اللاعب 2 · التخمين · 1121. الهدف من هذا الاختيار جمع المعلومات. قارِن الدليل الجديد بالسابق واستبعد الأجوبة المتعارضة."
       },
       "client_strings": {
         "title": "ماسترمايند",
@@ -5028,5 +5056,48 @@
         "server_invalid": "حركة غير قانونية"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Crack the code within 10 guesses to win; run out of guesses and the codemaker wins."
+      },
+      {
+        "text": "Player 1. The codemaker seals four pegs, with repeats allowed. The codebreaker will see only feedback, never the hidden row.",
+        "move": {
+          "type": "setCode",
+          "code": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Guess · 1333. The first guess establishes a baseline. Compare black pegs for correct positions with white pegs for correct colors in the wrong places.",
+        "move": {
+          "type": "guess",
+          "code": [
+            1,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Guess · 1121. This choice is a probe. Compare the new clue with earlier information and rule out answers that cannot fit both.",
+        "move": {
+          "type": "guess",
+          "code": [
+            1,
+            1,
+            2,
+            1
+          ]
+        }
+      }
+    ]
   }
 }

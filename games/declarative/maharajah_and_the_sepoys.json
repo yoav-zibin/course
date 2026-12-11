@@ -1985,7 +1985,11 @@
       "game_logic_rules": "يبدأ الأبيض بالمهراجا على h1. يتحرك مثل الوزير أو الحصان. يملك الأسود جيش شطرنج كاملًا ويمكنه التبييت بالقواعد المعتادة. لا تترقى البيادق. للفوز، أعطِ كش مات للقطعة الملكية للخصم. تنتهي المباراة بالتعادل عند الردب، أو تكرار الوضع ثلاث مرات، أو مرور ١٠٠ نقلة دون تحريك بيدق أو أخذ، أو بلوغ ١٦٠ نقلة إجمالًا.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز.",
       "tutorial_strings": {
-        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "للأبيض مهراجا يتحرك كالوزير أو الحصان. للأسود جيش عادي دون ترقية البيادق. حقق مات للقطعة الملكية المعادية. الجمود أو التكرار أو 160 نقلة تعادل."
+        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "للأبيض مهراجا يتحرك كالوزير أو الحصان. للأسود جيش عادي دون ترقية البيادق. حقق مات للقطعة الملكية المعادية. الجمود أو التكرار أو 160 نقلة تعادل.",
+        "Checkmate the opposing royal piece to win.": "حقق مات للقطعة الملكية المعادية.",
+        "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "اللاعب 1 · حدد القطعة على h1 → انتقل إلى d5. يستخدم المهراجا الوحيد وصولها مثل الملكة لدخول المركز. يحتاج إلى تهديدات نشطة لأن الأبيض ليس لديه قطع أخرى.",
+        "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "اللاعب 2 · حدد القطعة على b8 → انتقل إلى a6. الأسود يطور فارسا للتنافس على الساحات المركزية والبدء في تقييد طرق الهروب للمهاراجا.",
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "اللاعب 1 · حدد القطعة على d5 → انتقل إلى a5. للأسود جيش عادي دون ترقية البيادق."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -2021,7 +2025,11 @@
       "game_logic_rules": "Weiß beginnt mit dem Maharadscha auf h1. Er zieht wie Dame oder Springer. Schwarz spielt mit allen Schachfiguren und darf nach den üblichen Regeln rochieren. Bauern werden nicht umgewandelt. Wer die gegnerische Königsfigur mattsetzt, gewinnt. Patt, dreifache Stellungswiederholung, 100 Halbzüge ohne Bauernzug oder Schlagen sowie insgesamt 160 Halbzüge ergeben Remis.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld.",
       "tutorial_strings": {
-        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Weiß hat einen Maharadscha, der wie Dame oder Springer zieht. Schwarz hat die normale Armee ohne Bauernumwandlung. Setze die gegnerische Königsfigur matt. Patt, Wiederholung oder 160 Züge ergeben Remis."
+        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Weiß hat einen Maharadscha, der wie Dame oder Springer zieht. Schwarz hat die normale Armee ohne Bauernumwandlung. Setze die gegnerische Königsfigur matt. Patt, Wiederholung oder 160 Züge ergeben Remis.",
+        "Checkmate the opposing royal piece to win.": "Setze die gegnerische Königsfigur matt.",
+        "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "Spieler 1 · Figur auf h1 auswählen → Nach d5 ziehen. Der einsame Maharadscha benutzt seine königinartige Reichweite, um in das Zentrum zu gelangen. Es braucht aktive Bedrohungen, weil White keine anderen Stücke hat.",
+        "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "Spieler 2 · Figur auf b8 auswählen → Nach a6 ziehen. Schwarz entwickelt einen Ritter, um zentrale Plätze zu konkurrieren und zu beginnen, die Maharadschas Fluchtwege einzuschränken.",
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Spieler 1 · Figur auf d5 auswählen → Nach a5 ziehen. Schwarz hat die normale Armee ohne Bauernumwandlung."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -2057,7 +2065,11 @@
       "game_logic_rules": "Las blancas empiezan con el marajá en h1. Se mueve como dama o caballo. Las negras tienen un ejército completo y pueden enrocar según las reglas habituales. Sus peones no coronan. Gana quien da mate a la pieza real rival. Hay tablas por ahogado, triple repetición, 100 turnos seguidos sin mover peones ni capturar, o 160 turnos en total.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada.",
       "tutorial_strings": {
-        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Blancas tienen un maharajá que mueve como dama o caballo. Negras tienen el ejército normal sin promoción de peones. Da mate a la pieza real rival. Ahogado, repetición o 160 turnos son tablas."
+        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Blancas tienen un maharajá que mueve como dama o caballo. Negras tienen el ejército normal sin promoción de peones. Da mate a la pieza real rival. Ahogado, repetición o 160 turnos son tablas.",
+        "Checkmate the opposing royal piece to win.": "Da mate a la pieza real rival.",
+        "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "Jugador 1 · Seleccionar pieza en h1 → Mover a d5. El solitario Maharajah usa su alcance como reina para entrar en el centro. Necesita amenazas activas porque el Blanco no tiene otras piezas.",
+        "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "Jugador 2 · Seleccionar pieza en b8 → Mover a a6. El negro desarrolla un caballero para disputar las plazas centrales y comenzar a restringir las rutas de escape del Maharajah.",
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Jugador 1 · Seleccionar pieza en d5 → Mover a a5. Negras tienen el ejército normal sin promoción de peones."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2093,7 +2105,11 @@
       "game_logic_rules": "Les Blancs commencent avec le maharaja en h1. Il se déplace comme une dame ou un cavalier. Les Noirs ont une armée complète et peuvent roquer selon les règles habituelles, mais leurs pions ne sont pas promus. Mettez la pièce royale adverse échec et mat pour gagner. La partie est nulle en cas de pat, de triple répétition, après 100 tours sans déplacement de pion ni prise, ou après 160 tours au total.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance.",
       "tutorial_strings": {
-        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Les blancs ont un maharadjah qui se déplace comme une dame ou un cavalier. Les noirs ont une armée normale sans promotion. Matez la pièce royale adverse. Pat, répétition ou 160 tours donnent la nulle."
+        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Les blancs ont un maharadjah qui se déplace comme une dame ou un cavalier. Les noirs ont une armée normale sans promotion. Matez la pièce royale adverse. Pat, répétition ou 160 tours donnent la nulle.",
+        "Checkmate the opposing royal piece to win.": "Matez la pièce royale adverse.",
+        "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "Joueur 1 · Choisir la pièce en h1 → Déplacer en d5. Le seul Maharajah utilise sa portée comme une reine pour entrer dans le centre. Il a besoin de menaces actives parce que White n'a pas d'autres pièces.",
+        "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "Joueur 2 · Choisir la pièce en b8 → Déplacer en a6. Black développe un chevalier pour contester les places centrales et commencer à restreindre les voies d'évasion du Maharajah.",
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Joueur 1 · Choisir la pièce en d5 → Déplacer en a5. Les noirs ont une armée normale sans promotion."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2129,7 +2145,11 @@
       "game_logic_rules": "सफ़ेद पहले चलता है और उसका महाराजा h1 पर शुरू करता है। वह रानी या घोड़े की तरह चलता है। काले के पास शतरंज की पूरी सेना है और वह सामान्य नियमों के अनुसार कैसलिंग कर सकता है। प्यादों की पदोन्नति नहीं होती। विरोधी के शाही मोहरे को मात देकर जीतें। गतिरोध, एक ही स्थिति तीन बार आने, प्यादे की चाल या पकड़ के बिना 100 बारी, या कुल 160 बारी पर खेल बराबर होता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें।",
       "tutorial_strings": {
-        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "सफेद के पास एक महाराजा है जो रानी या घोड़े जैसा चलता है। काले के पास सामान्य सेना है, पर प्यादे पदोन्नत नहीं होते। विरोधी शाही मोहरे को मात दें। गतिरोध, दोहराव या 160 चाल पर बराबरी।"
+        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "सफेद के पास एक महाराजा है जो रानी या घोड़े जैसा चलता है। काले के पास सामान्य सेना है, पर प्यादे पदोन्नत नहीं होते। विरोधी शाही मोहरे को मात दें। गतिरोध, दोहराव या 160 चाल पर बराबरी।",
+        "Checkmate the opposing royal piece to win.": "विरोधी शाही मोहरे को मात दें।",
+        "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "खिलाड़ी 1 · h1 की गोटी चुनें → d5 पर चलें. अकेला माजाह अपने रानी जैसा तक केंद्र में प्रवेश करने के लिए उपयोग करता है. यह सक्रिय खतरों की जरूरत है क्योंकि व्हाइट के पास कोई अन्य टुकड़े नहीं है.",
+        "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "खिलाड़ी 2 · b8 की गोटी चुनें → a6 पर चलें. काला सागर, मध्य वर्गों को प्रतियोगिता में हिस्सा लेने के लिए एक घोड़े को बढ़ाता है और माजा के बचाव मार्ग पर पाबंदी लगा देता है ।",
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "खिलाड़ी 1 · d5 की गोटी चुनें → a5 पर चलें. काले के पास सामान्य सेना है, पर प्यादे पदोन्नत नहीं होते।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2165,7 +2185,11 @@
       "game_logic_rules": "As brancas começam com o marajá em h1. Ele se move como dama ou cavalo. As pretas têm um exército completo e podem rocar pelas regras normais. Seus peões não são promovidos. Dê xeque-mate à peça real adversária para vencer. Há empate por afogamento, tripla repetição, 100 turnos sem mover peões nem capturar, ou 160 turnos no total.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada.",
       "tutorial_strings": {
-        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Brancas têm um marajá que move como dama ou cavalo. Pretas têm o exército normal sem promoção de peões. Dá mate à peça real adversária. Afogamento, repetição ou 160 turnos empatam."
+        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "Brancas têm um marajá que move como dama ou cavalo. Pretas têm o exército normal sem promoção de peões. Dá mate à peça real adversária. Afogamento, repetição ou 160 turnos empatam.",
+        "Checkmate the opposing royal piece to win.": "Dá mate à peça real adversária.",
+        "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "Jogador 1 · Selecionar peça em h1 → Mover para d5. O solitário Maharajah usa seu alcance como rainha para entrar no centro. Ele precisa de ameaças ativas porque Branco não tem outras peças.",
+        "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "Jogador 2 · Selecionar peça em b8 → Mover para a6. Black desenvolve um cavaleiro para disputar quadrados centrais e começar a restringir as rotas de fuga de Maharajah.",
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "Jogador 1 · Selecionar peça em d5 → Mover para a5. Pretas têm o exército normal sem promoção de peões."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2201,7 +2225,11 @@
       "game_logic_rules": "白方先走，大君位于 h1，可以像后或马一样移动。黑方有全套国际象棋棋子，可按通常规则王车易位，但兵不能升变。将死对方的王或大君即可获胜。逼和、局面三次重复、连续100步未走兵或吃子，或走满160步，均判和棋。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。",
       "tutorial_strings": {
-        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "白方只有一枚大君，可像后或马走。黑方使用普通阵容，兵不能升变。将死对手的王棋获胜。逼和、重复局面或总计 160 步则和棋。"
+        "White has one Maharajah, which moves as a queen or knight. Black has a normal army, with no pawn promotion. Checkmate the opposing royal piece to win. Stalemate, repetition or 160 total turns draw.": "白方只有一枚大君，可像后或马走。黑方使用普通阵容，兵不能升变。将死对手的王棋获胜。逼和、重复局面或总计 160 步则和棋。",
+        "Checkmate the opposing royal piece to win.": "将死对手的王棋获胜。",
+        "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.": "玩家 1 · 选择 h1 上的棋子 → 移到 d5. 独身的Maharajah利用女王般的触角进入中心。它需要主动威胁,因为White没有其他碎片。",
+        "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.": "玩家 2 · 选择 b8 上的棋子 → 移到 a6. 黑人发展了骑士来争夺中央广场, 并开始限制Maharajah的逃亡路线。",
+        "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.": "玩家 1 · 选择 d5 上的棋子 → 移到 a5. 黑方使用普通阵容，兵不能升变。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2419,5 +2447,36 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-maharajah_and_the_sepoys"
+  "game_addition_request_id_and_secret": "unpublished-example-maharajah_and_the_sepoys",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing royal piece to win."
+      },
+      {
+        "text": "Player 1 · Select piece on h1 → Move to d5. The lone Maharajah uses its queen-like reach to enter the center. It needs active threats because White has no other pieces.",
+        "move": {
+          "from": 63,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on b8 → Move to a6. Black develops a knight to contest central squares and begin restricting the Maharajah’s escape routes.",
+        "move": {
+          "from": 1,
+          "to": 16,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on d5 → Move to a5. Black has a normal army, with no pawn promotion.",
+        "move": {
+          "from": 27,
+          "to": 24,
+          "promote": 0
+        }
+      }
+    ]
+  }
 }

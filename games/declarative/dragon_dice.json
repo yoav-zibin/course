@@ -1319,7 +1319,11 @@
       "game_ui_rules": "اختر ارمِ لرمي ثلاثة أحجار نرد. الحجر الذهبي هو الذي يتغير عند اختيار إعادة الرمي. اختر احتفظ لتثبيت الرمية الأصلية. تعرض اللوحة صاحب الدور وآخر إجراء وأحجار نرد الجولة السابقة ونقطتها والنتيجة الحالية.",
       "tutorial_strings": {
         "A dice-duel version of Dragon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "نسخة مبارزة نرد من Dragon Dice: ارمِ النرد وأعد رمي أقل حجر واهزم يد كل منافس لتفوز بالجولات.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "الفوز بجولات من خلال الانتهاء مع مجموعة أقوى من النرد من منافسيك.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "اللاعب 1 · ارمِ\nلفة يد البداية. قارن النرد قبل اختيار النتيجة التي تحتاج إلى تحسين.",
+        "Player 1 · Re-roll 1\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "اللاعب 1 · أعد رمي 1\nأعد تدوير أدنى يموت والحفاظ على وجوه أقوى. يمكن أن لا تزال إعادة إنتاج نتيجة أسوأ.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "اللاعب 2 · ارمِ\nاللاعب التالي يد جديدة لتحدي هذا المجموع."
       },
       "client_strings": {
         "duel_title": "النرد على الطاولة",
@@ -1377,7 +1381,11 @@
       "game_ui_rules": "Wähle Würfeln, um drei Würfel zu werfen. Beim erneuten Würfeln ändert sich der goldene Würfel. Wähle Behalten, um den ersten Wurf zu bestätigen. Das Spielfeld zeigt, wer am Zug ist, die letzte Aktion, Würfel und Punkt der vorigen Runde sowie den Punktestand.",
       "tutorial_strings": {
         "A dice-duel version of Dragon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Eine Würfelduell-Version von Dragon Dice: Würfle, würfle deinen niedrigsten Würfel neu und schlage jede gegnerische Hand, um Runden zu gewinnen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gewinnen Sie Runden, indem Sie mit einem stärkeren Satz Würfel als Ihre Rivalen beenden.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Spieler 1 · Würfeln\nRollen Sie die Starthand. Vergleichen Sie die Würfel, bevor Sie wählen, welches Ergebnis verbessert werden muss.",
+        "Player 1 · Re-roll 1\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Spieler 1 · 1 neu würfeln\nReroll die niedrigste sterben und erhalten die stärkeren Gesichter. Ein Reroll kann noch ein schlechteres Ergebnis zu produzieren.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Spieler 2 · Würfeln\nDer nächste Spieler rollt eine frische Hand, um diese insgesamt herauszufordern."
       },
       "client_strings": {
         "duel_title": "Würfel auf dem Tisch",
@@ -1435,7 +1443,11 @@
       "game_ui_rules": "Elige Tirar para lanzar tres dados. El dado dorado es el que cambia si eliges volver a tirar. Elige Conservar para confirmar la tirada original. El tablero muestra de quién es el turno, la última acción, los dados y el punto de la ronda anterior, y la puntuación acumulada.",
       "tutorial_strings": {
         "A dice-duel version of Dragon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Una versión de duelo de dados de Dragon Dice: tira, repite tu dado más bajo y supera la mano de cada rival para ganar rondas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gana rondas al terminar con un juego de dados más fuerte que tus rivales.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jugador 1 · Tirar\nHaga rodar la mano de partida. Compare los dados antes de elegir qué resultado necesita mejora.",
+        "Player 1 · Re-roll 1\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jugador 1 · Vuelve a tirar el 1\nRerollar la matriz más baja y preservar las caras más fuertes. Un reroll todavía puede producir un resultado peor.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Jugador 2 · Tirar\nEl siguiente jugador hace rodar una mano fresca para desafiar ese total."
       },
       "client_strings": {
         "duel_title": "Dados en la mesa",
@@ -1493,7 +1505,11 @@
       "game_ui_rules": "Sélectionnez Lancer pour jeter trois dés. Le dé doré change si vous choisissez de relancer. Sélectionnez Garder pour valider le premier résultat. Le plateau affiche le joueur actif, la dernière action, les dés et le point de la manche précédente, ainsi que les scores.",
       "tutorial_strings": {
         "A dice-duel version of Dragon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Une version duel de dés de Dragon Dice : lancez, relancez votre dé le plus bas et battez la main de chaque rival pour gagner des manches.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gagnez des rounds en terminant avec un jeu de dés plus fort que vos rivaux.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Joueur 1 · Lancer\nRoulez la main de départ. Comparez les dés avant de choisir le résultat qui doit être amélioré.",
+        "Player 1 · Re-roll 1\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Joueur 1 · Relancer le 1\nReroulez le plus bas et conservez les visages plus forts. Un reroulement peut encore produire un résultat pire.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Joueur 2 · Lancer\nLe prochain joueur roule une main fraîche pour défier ce total."
       },
       "client_strings": {
         "duel_title": "Dés sur la table",
@@ -1551,7 +1567,11 @@
       "game_ui_rules": "तीन पासे फेंकने के लिए फेंकें चुनें। फिर फेंकने पर सुनहरे पासे का अंक बदलता है। मूल परिणाम पक्का करने के लिए रखें चुनें। बोर्ड पर बारी, पिछली चाल, पिछले राउंड के पासे और अंक, और मौजूदा स्कोर दिखते हैं।",
       "tutorial_strings": {
         "A dice-duel version of Dragon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Dragon Dice का पासा-द्वंद्व संस्करण: पासे फेंकें, सबसे छोटा पासा दोबारा फेंकें और हर प्रतिद्वंद्वी के हाथ को हराकर राउंड जीतें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "अपने प्रतिद्वंद्वियों की तुलना में एक मजबूत सेट के साथ समाप्त करके दौर जीतें।",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "खिलाड़ी 1 · पासा फेंकें\nशुरुआती हाथ को मोड़ें। चुनने से पहले कटोरे की तुलना करें जिसके परिणाम में सुधार की आवश्यकता होती है।",
+        "Player 1 · Re-roll 1\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "खिलाड़ी 1 · 1 फिर फेंकें\nकम से कम मरने वाले को उतार दें और मजबूत चेहरे बनाए रखें। एक रिरोल अभी भी एक खराब परिणाम पैदा कर सकता है।",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "खिलाड़ी 2 · पासा फेंकें\nअगले खिलाड़ी उस कुल को चुनौती देने के लिए एक ताजा हाथ चलाता है।"
       },
       "client_strings": {
         "duel_title": "मेज़ पर पासे",
@@ -1609,7 +1629,11 @@
       "game_ui_rules": "Escolha Rolar para lançar três dados. O dado dourado é o que muda se você escolher rolar de novo. Escolha Manter para confirmar a rolagem original. O tabuleiro mostra a vez, a última ação, os dados e o ponto da rodada anterior e a pontuação acumulada.",
       "tutorial_strings": {
         "A dice-duel version of Dragon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Uma versão de duelo de dados de Dragon Dice: lance, relance o dado mais baixo e vença a mão de cada rival para ganhar rondas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Ganhe rodadas terminando com um conjunto de dados mais forte do que os seus rivais.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jogador 1 · Lançar\nRole a mão inicial. Compare os dados antes de escolher qual resultado precisa de melhoria.",
+        "Player 1 · Re-roll 1\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jogador 1 · Rolar o 1 de novo\nRerolar o mais baixo morre e preservar os rostos mais fortes. Um rerolar ainda pode produzir um resultado pior.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Jogador 2 · Lançar\nO próximo jogador roda uma mão nova para desafiar esse total."
       },
       "client_strings": {
         "duel_title": "Dados na mesa",
@@ -1667,7 +1691,11 @@
       "game_ui_rules": "选择掷骰来掷三颗骰子。选择重掷时，金色骰子的点数会改变。选择保留来确定原来的结果。棋盘会显示轮到谁、最近的操作、上一轮的骰子与得分情况，以及累计比分。",
       "tutorial_strings": {
         "A dice-duel version of Dragon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Dragon Dice的骰子对决版：掷骰、重掷最小的骰子，击败每位对手的牌型赢得回合。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "胜出 以比对手更厉害的骰子结束",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "玩家 1 · 掷骰\n滚动起始手。 比较骰子后再选择结果需要改进 。",
+        "Player 1 · Re-roll 1\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "玩家 1 · 重掷 1\n将最低的死者重新复活,并保护更坚强的面孔。 重新复活仍能产生更糟糕的结果。",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "玩家 2 · 掷骰\n下一个玩家会为挑战这个总数而重新伸出手。"
       },
       "client_strings": {
         "duel_title": "桌上的骰子",
@@ -1719,5 +1747,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dragon_dice"
+  "game_addition_request_id_and_secret": "unpublished-example-dragon_dice",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win rounds by finishing with a stronger set of dice than your rivals.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Player 1 · Re-roll 1\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.",
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "text": "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

@@ -4645,7 +4645,12 @@
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "في كل جولة، يزايد اللاعبون بالتناوب؛ صاحب أعلى مزايدة يلعب أولًا ويدفع مزايدته.",
         "How to play Age of Steam": "كيفية لعب عصر البخار",
         "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "ابنِ مقطع مسار مقابل 5 دولارات، أو انقل بضاعة على مقطع واحد من مسارك، أو مرّر. تكسب 5 دولارات ونقطة واحدة عندما تصل البضاعة إلى وجهتها.",
-        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "بعد أربع جولات، يفوز صاحب أعلى مجموع. تحصل على نقطة لكل تسليم ونقطة لكل 10 دولارات كاملة متبقية."
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "بعد أربع جولات، يفوز صاحب أعلى مجموع. تحصل على نقطة لكل تسليم ونقطة لكل 10 دولارات كاملة متبقية.",
+        "Ship goods along your track and keep cash in reserve. Deliveries and every full ten dollars left are worth points.": "شحن البضائع على طول المسار الخاص بك والحفاظ على النقدية في الاحتياطي. التسليم وكل عشرة دولارات كاملة اليسار هي نقاط تستحق.",
+        "Bid two dollars to try to build first. Only the winning bidder pays.": "راهن بدولارين لمحاولة البناء أولاً، فقط المزايد الفائز هو من يدفع",
+        "The second player matches the bid. The tie goes to the earlier seat, which pays two dollars.": "اللاعب الثاني يطابق العرض. التعادل يذهب إلى المقعد السابق ، الذي يدفع دولارين.",
+        "Build Milwaukee to St. Louis. The yellow cube in St. Louis wants to go to Milwaukee, so this link prepares a delivery.": "بناء ميلووكي إلى سانت لويس. المكعب الأصفر في سانت لويس يريد أن يذهب إلى ميلووكي ، لذلك هذا الرابط يعد التسليم.",
+        "Build Toledo to St. Louis. The green cube in Toledo can reach its destination along that one link.": "بناء توليدو إلى سانت لويس. يمكن أن يصل المكعب الأخضر في توليدو إلى وجهته على طول هذا الرابط."
       },
       "client_strings": {
         "bid_amount": "مزايدتك",
@@ -4731,7 +4736,12 @@
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "In jeder Runde bieten die Spieler der Reihe nach; der Höchstbietende zieht zuerst und zahlt sein Gebot.",
         "How to play Age of Steam": "So spielt man Age of Steam",
         "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "Baue für 5 $ eine Strecke, bewege eine Ware über eine eigene Strecke oder passe. Erreicht die Ware ihr Ziel, erhältst du 5 $ und 1 Punkt.",
-        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Nach vier Runden gewinnt die höchste Punktzahl. Jede Lieferung und je volle 10 $ Restgeld bringen jeweils 1 Punkt."
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Nach vier Runden gewinnt die höchste Punktzahl. Jede Lieferung und je volle 10 $ Restgeld bringen jeweils 1 Punkt.",
+        "Ship goods along your track and keep cash in reserve. Deliveries and every full ten dollars left are worth points.": "Versand Waren entlang Ihrer Spur und halten Bargeld in Reserve. Lieferungen und alle vollen zehn Dollar übrig sind Punkte wert.",
+        "Bid two dollars to try to build first. Only the winning bidder pays.": "Bieten Sie zwei Dollar, um zu versuchen, zuerst zu bauen. Nur der Gewinner zahlt.",
+        "The second player matches the bid. The tie goes to the earlier seat, which pays two dollars.": "Der zweite Spieler entspricht dem Gebot. Die Krawatte geht auf den früheren Sitz, der zwei Dollar zahlt.",
+        "Build Milwaukee to St. Louis. The yellow cube in St. Louis wants to go to Milwaukee, so this link prepares a delivery.": "Baue Milwaukee nach St. Louis. Der gelbe Würfel in St. Louis will nach Milwaukee, so dass dieser Link bereitet eine Lieferung.",
+        "Build Toledo to St. Louis. The green cube in Toledo can reach its destination along that one link.": "Bauen Sie Toledo nach St. Louis. Der grüne Würfel in Toledo kann sein Ziel entlang dieser einen Verbindung erreichen."
       },
       "client_strings": {
         "bid_amount": "Dein Gebot",
@@ -4817,7 +4827,12 @@
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "Cada ronda, los jugadores pujan por turnos; quien más puje va primero y paga su puja.",
         "How to play Age of Steam": "Cómo jugar a Age of Steam",
         "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "Construye un tramo por $5, mueve una mercancía un tramo por tu propia vía o pasa. Ganas $5 y 1 punto cuando la mercancía llega a su destino.",
-        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Tras cuatro rondas, gana la puntuación más alta. Suma 1 punto por entrega y 1 punto por cada $10 completos que te queden."
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Tras cuatro rondas, gana la puntuación más alta. Suma 1 punto por entrega y 1 punto por cada $10 completos que te queden.",
+        "Ship goods along your track and keep cash in reserve. Deliveries and every full ten dollars left are worth points.": "Envie mercancías a lo largo de su pista y mantenga el efectivo en reserva. Entregas y cada diez dólares que quedan son puntos de valor.",
+        "Bid two dollars to try to build first. Only the winning bidder pays.": "Pilla dos dólares para tratar de construir primero. Sólo el ganador del postor paga.",
+        "The second player matches the bid. The tie goes to the earlier seat, which pays two dollars.": "El segundo jugador coincide con la oferta. El empate va al asiento anterior, que paga dos dólares.",
+        "Build Milwaukee to St. Louis. The yellow cube in St. Louis wants to go to Milwaukee, so this link prepares a delivery.": "Construye Milwaukee a San Luis. El cubo amarillo en San Luis quiere ir a Milwaukee, por lo que este enlace prepara una entrega.",
+        "Build Toledo to St. Louis. The green cube in Toledo can reach its destination along that one link.": "Construye Toledo hasta San Luis. El cubo verde de Toledo puede llegar a su destino a lo largo de ese único enlace."
       },
       "client_strings": {
         "bid_amount": "Tu puja",
@@ -4903,7 +4918,12 @@
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "À chaque tour, les joueurs enchérissent à tour de rôle ; le plus offrant joue en premier et paie son enchère.",
         "How to play Age of Steam": "Comment jouer à Age of Steam",
         "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "Construisez une liaison pour 5 $, déplacez une marchandise sur une de vos liaisons, ou passez. Lorsqu’elle arrive à destination, vous gagnez 5 $ et 1 point.",
-        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Après quatre manches, le meilleur score gagne. Marquez 1 point par livraison et 1 point par tranche entière de 10 $ restants."
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Après quatre manches, le meilleur score gagne. Marquez 1 point par livraison et 1 point par tranche entière de 10 $ restants.",
+        "Ship goods along your track and keep cash in reserve. Deliveries and every full ten dollars left are worth points.": "Les livraisons et chaque dix dollars à l'unité sont des points de valeur.",
+        "Bid two dollars to try to build first. Only the winning bidder pays.": "Proposez deux dollars pour essayer de construire en premier. Seul le soumissionnaire gagnant paie.",
+        "The second player matches the bid. The tie goes to the earlier seat, which pays two dollars.": "Le deuxième joueur correspond à l'offre. La cravate va au siège antérieur, qui paie deux dollars.",
+        "Build Milwaukee to St. Louis. The yellow cube in St. Louis wants to go to Milwaukee, so this link prepares a delivery.": "Construisez Milwaukee à St. Louis. Le cube jaune à St. Louis veut aller à Milwaukee, donc ce lien prépare une livraison.",
+        "Build Toledo to St. Louis. The green cube in Toledo can reach its destination along that one link.": "Construire Tolède à Saint Louis. Le cube vert de Tolède peut atteindre sa destination le long de ce seul lien."
       },
       "client_strings": {
         "bid_amount": "Votre enchère",
@@ -4989,7 +5009,12 @@
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "हर दौर में, खिलाड़ी बारी-बारी से बोली लगाते हैं; सबसे ऊँची बोली लगाने वाला पहले खेलता है और अपनी बोली चुकाता है।",
         "How to play Age of Steam": "Age of Steam कैसे खेलें",
         "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "$5 में एक रेल खंड बनाएँ, अपनी पटरी पर एक सामान एक खंड आगे बढ़ाएँ, या बारी छोड़ें। सामान अपनी मंज़िल पर पहुँचने पर आपको $5 और 1 अंक मिलता है।",
-        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "चार दौर के बाद सबसे ज़्यादा अंक वाला जीतता है। हर डिलीवरी और बचे हुए हर पूरे $10 पर 1 अंक मिलता है।"
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "चार दौर के बाद सबसे ज़्यादा अंक वाला जीतता है। हर डिलीवरी और बचे हुए हर पूरे $10 पर 1 अंक मिलता है।",
+        "Ship goods along your track and keep cash in reserve. Deliveries and every full ten dollars left are worth points.": "धन - दौलत और ऐशो - आराम की चीज़ें जमा कीजिए ।",
+        "Bid two dollars to try to build first. Only the winning bidder pays.": "पहले निर्माण करने की कोशिश करने के लिए बीडी दो डॉलर. केवल जीतिश बोली भुगतान.",
+        "The second player matches the bid. The tie goes to the earlier seat, which pays two dollars.": "द्वितीय खिलाड़ी बोली से मेल खाता है. टाई पिछले सीट पर जाती है, जो दो डॉलर भुगतान करती है.",
+        "Build Milwaukee to St. Louis. The yellow cube in St. Louis wants to go to Milwaukee, so this link prepares a delivery.": "सेंट लुई में पीला घन बनाना चाहते हैं Milukukue के लिए, तो यह लिंक एक प्रसव के लिए तैयारी करता है.",
+        "Build Toledo to St. Louis. The green cube in Toledo can reach its destination along that one link.": "सेंट लुई लुई को टोलेओ को निर्माण कीजिए ।"
       },
       "client_strings": {
         "bid_amount": "आपकी बोली",
@@ -5075,7 +5100,12 @@
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "A cada rodada, os jogadores dão lances por vez; quem der o maior lance joga primeiro e paga o lance.",
         "How to play Age of Steam": "Como jogar Age of Steam",
         "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "Construa um trecho por $5, mova uma carga por um trecho da sua própria via ou passe. Você ganha $5 e 1 ponto quando a carga chega ao destino.",
-        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Depois de quatro rodadas, vence a maior pontuação. Marque 1 ponto por entrega e 1 ponto a cada $10 completos que sobrarem."
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Depois de quatro rodadas, vence a maior pontuação. Marque 1 ponto por entrega e 1 ponto a cada $10 completos que sobrarem.",
+        "Ship goods along your track and keep cash in reserve. Deliveries and every full ten dollars left are worth points.": "Envie mercadorias ao longo da sua pista e manter o dinheiro em reserva. Entregas e cada dez dólares que sobraram valem pontos.",
+        "Bid two dollars to try to build first. Only the winning bidder pays.": "Oferece dois dólares para tentar construir primeiro.",
+        "The second player matches the bid. The tie goes to the earlier seat, which pays two dollars.": "O segundo jogador bate com a lança. A empate vai para o assento anterior, que paga dois dólares.",
+        "Build Milwaukee to St. Louis. The yellow cube in St. Louis wants to go to Milwaukee, so this link prepares a delivery.": "Construa Milwaukee para St. Louis. O cubo amarelo em St. Louis quer ir para Milwaukee, então este link prepara uma entrega.",
+        "Build Toledo to St. Louis. The green cube in Toledo can reach its destination along that one link.": "Construa Toledo até St. Louis. O cubo verde em Toledo pode alcançar seu destino ao longo de um elo."
       },
       "client_strings": {
         "bid_amount": "Seu lance",
@@ -5161,7 +5191,12 @@
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "每轮玩家依次出价；出价最高者先行动并支付出价。",
         "How to play Age of Steam": "如何玩《蒸汽时代》",
         "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "花费 5 美元修建一段铁路，沿自己的铁路移动一件货物一站，或跳过。货物抵达目的地时，你获得 5 美元和 1 分。",
-        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "四轮后得分最高者获胜。每次完成交付得 1 分，剩余现金每满 10 美元再得 1 分。"
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "四轮后得分最高者获胜。每次完成交付得 1 分，剩余现金每满 10 美元再得 1 分。",
+        "Ship goods along your track and keep cash in reserve. Deliveries and every full ten dollars left are worth points.": "货物随行,现金储备 交货和每十元就值点",
+        "Bid two dollars to try to build first. Only the winning bidder pays.": "买两块钱,先建,只有中标的出价人出钱",
+        "The second player matches the bid. The tie goes to the earlier seat, which pays two dollars.": "第二个球员符合竞价,领带划到前一个座位,两美元",
+        "Build Milwaukee to St. Louis. The yellow cube in St. Louis wants to go to Milwaukee, so this link prepares a delivery.": "建造密尔沃基到圣路易斯。圣路易斯的黄色立方体想去密尔沃基,所以这个链接准备送货。",
+        "Build Toledo to St. Louis. The green cube in Toledo can reach its destination along that one link.": "建造托莱多至圣路易斯。托莱多的绿色立方体可以沿着这条连接到达目的地。"
       },
       "client_strings": {
         "bid_amount": "你的出价",
@@ -5431,5 +5466,40 @@
       "width": 600,
       "height": 667
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Ship goods along your track and keep cash in reserve. Deliveries and every full ten dollars left are worth points."
+      },
+      {
+        "text": "Bid two dollars to try to build first. Only the winning bidder pays.",
+        "move": {
+          "action": "bid",
+          "amount": 2
+        }
+      },
+      {
+        "text": "The second player matches the bid. The tie goes to the earlier seat, which pays two dollars.",
+        "move": {
+          "action": "bid",
+          "amount": 2
+        }
+      },
+      {
+        "text": "Build Milwaukee to St. Louis. The yellow cube in St. Louis wants to go to Milwaukee, so this link prepares a delivery.",
+        "move": {
+          "action": "build",
+          "link": 6
+        }
+      },
+      {
+        "text": "Build Toledo to St. Louis. The green cube in Toledo can reach its destination along that one link.",
+        "move": {
+          "action": "build",
+          "link": 9
+        }
+      }
+    ]
   }
 }

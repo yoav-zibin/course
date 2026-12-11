@@ -2889,7 +2889,13 @@
       "game_ui_rules": "يرى رئيس الجواسيس المفتاح السري ويكتب كلمة إنجليزية واحدة (من 2 إلى 20 حرفًا) ورقمًا من 1 إلى 9، مثل «ocean 2». يعتمد التلميح على المعنى. تتحقق اللعبة من عدم التداخل في التهجئة مع الكلمات المخفية. يضغط العميل الميداني على كلمة مخفية. بعد التخمين الصحيح، يمكنه المتابعة أو إنهاء دوره. يظهر عدد المحاولات المتبقية بجانب التلميح.",
       "tutorial_strings": {
         "Clue broadly, guess carefully, and never touch the assassin.": "أعط تلميحات واسعة، وخمّن بحذر، ولا تلمس القاتل أبدًا.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.": "كشف كل وكيل من لونك قبل الفريق الآخر. فقط spymasters رؤية المفتاح، وكشف القاتل يفقد على الفور.",
+        "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "اللاعب 1\nالأحمر يعطي فكرة عن الثعلب 1. الثعلب هو ثعلب أنثى ، لذلك يشير الدليل إلى كلمة واحدة محددة دون قول الكلمة نفسها.",
+        "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "اللاعب 3 · Fox\nالأحمر يختار فوكس. يتم الكشف عن وكيل أحمر والأحمر يحتاج الآن ثمانية أكثر.",
+        "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "اللاعب 3 · إنهاء الدور\nتوقف عن التخمين أشار الدليل إلى كلمة واحدة فقط ، ويمكن لتخمين إضافي أن يكشف عن عميل أزرق أو قاتل.",
+        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "اللاعب 2\nالبحث 1 لأن كلمة زرقاء واحدة تسمي المكان الذي تحدث فيه التجارب.",
+        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "اللاعب 4 · Lab\nالأزرق يختار المختبر. يكشف عن وكيل أزرق ، تاركاً الأزرق مع سبعة للعثور عليه."
       },
       "client_strings": {
         "clue_line": "التلميح {word} · {count}   |   المحاولات {left}",
@@ -2928,7 +2934,13 @@
       "game_ui_rules": "Als Geheimdienstchef siehst du den Schlüssel und gibst ein englisches Wort (2–20 Buchstaben) und eine Zahl von 1 bis 9 ein, etwa „ocean 2“. Der Hinweis soll sich auf die Bedeutung beziehen. Das Spiel prüft Überschneidungen mit verdeckten Wörtern. Als Ermittler tippst du auf ein verdecktes Wort. Nach einem Treffer darfst du weiterraten oder den Zug beenden. Die übrigen Versuche stehen beim Hinweis.",
       "tutorial_strings": {
         "Clue broadly, guess carefully, and never touch the assassin.": "Gib weit gefasste Hinweise, rate vorsichtig und berühre nie den Attentäter.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.": "Zeigt jeden Agenten eurer Farbe vor dem anderen Team. Nur die Spione sehen den Schlüssel und die Enthüllung des Attentäters verliert sofort.",
+        "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "Spieler 1\nRot gibt den Hinweis Vixen 1. Ein Vixen ist ein weiblicher Fuchs, so dass der Hinweis auf ein bestimmtes Wort verweist, ohne das Wort selbst zu sagen.",
+        "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "Spieler 3 · Fox\nRot wählt Fox. Ein roter Agent wird enthüllt und Rot braucht jetzt noch acht.",
+        "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "Spieler 3 · Zug beenden\nHör auf zu raten. Der Hinweis deutete auf nur ein Wort hin, und eine zusätzliche Vermutung konnte einen blauen Agenten oder den Attentäter aufdecken.",
+        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "Spieler 2\nBlaue Hinweise Forschung 1, weil ein blaues Wort einen Ort nennt, an dem Experimente stattfinden.",
+        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "Spieler 4 · Lab\nBlau wählt Lab. Es zeigt einen blauen Agenten, so dass Blue mit sieben zu finden."
       },
       "client_strings": {
         "clue_line": "Hinweis {word} · {count}   |   Versuche {left}",
@@ -2967,7 +2979,13 @@
       "game_ui_rules": "Como jefe de espías, consulta la clave secreta y escribe una palabra en inglés (2–20 letras) y un número del 1 al 9, por ejemplo «ocean 2». La pista debe basarse en el significado. El juego comprueba que la grafía no coincida con palabras sin revelar. Como agente, toca una palabra sin revelar. Tras un acierto, puedes seguir o terminar el turno. Junto a la pista verás cuántos intentos quedan.",
       "tutorial_strings": {
         "Clue broadly, guess carefully, and never touch the assassin.": "Da pistas amplias, adivina con cuidado y no toques nunca al asesino.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.": "Revela a cada agente de tu color ante el otro equipo. Sólo los maestros espías ven la llave, y revelar que el asesino pierde inmediatamente.",
+        "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "Jugador 1\nEl rojo da la pista de Vixen 1. Un vixen es una zorra hembra, por lo que la pista apunta hacia una palabra específica sin decir la palabra en sí.",
+        "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "Jugador 3 · Fox\nRojo selecciona a Fox. Un agente rojo es revelado y Rojo ahora necesita ocho más.",
+        "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "Jugador 3 · Terminar turno\nDeja de adivinar. La pista apuntaba a una sola palabra, y una suposición adicional podría descubrir a un agente azul o al asesino.",
+        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "Jugador 2\nPistas azules Investigación 1 porque una palabra azul nombra un lugar donde los experimentos ocurren.",
+        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "Jugador 4 · Lab\nAzul selecciona laboratorio. Revela un agente azul, dejando Azul con siete para encontrar."
       },
       "client_strings": {
         "clue_line": "Pista {word} · {count}   |   Intentos {left}",
@@ -3006,7 +3024,13 @@
       "game_ui_rules": "Le maître-espion voit la clé secrète et saisit un mot anglais (2–20 lettres) et un nombre de 1 à 9, par exemple « ocean 2 ». L’indice repose sur le sens. Le jeu vérifie les chevauchements orthographiques avec les mots cachés. L’agent touche un mot caché. Après une bonne réponse, il peut continuer ou terminer son tour. Le nombre d’essais restants figure près de l’indice.",
       "tutorial_strings": {
         "Clue broadly, guess carefully, and never touch the assassin.": "Donnez des indices larges, devinez prudemment, et ne touchez jamais l'assassin.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.": "Révélez chaque agent de votre couleur devant l'autre équipe. Seuls les spymasters voient la clé, et révéler l'assassin perd immédiatement.",
+        "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "Joueur 1\nLe rouge donne l'indice Vixen 1. Un ixen est un renard femelle, donc l'indice pointe vers un mot spécifique sans dire le mot lui-même.",
+        "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "Joueur 3 · Fox\nRouge sélectionne Fox. Un agent rouge est révélé et Red a maintenant besoin de huit autres.",
+        "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "Joueur 3 · Terminer le tour\nArrête de deviner. L'indice n'indique qu'un seul mot, et une conjecture supplémentaire pourrait révéler un agent bleu ou l'assassin.",
+        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "Joueur 2\nBlue indices Research 1 parce qu'un mot bleu désigne un endroit où des expériences se produisent.",
+        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "Joueur 4 · Lab\nBlue sélectionne Lab. Il révèle un agent bleu, laissant Blue avec sept à trouver."
       },
       "client_strings": {
         "clue_line": "Indice {word} · {count}   |   Essais {left}",
@@ -3045,7 +3069,13 @@
       "game_ui_rules": "जासूस प्रमुख गुप्त कुंजी देखता है और एक अंग्रेज़ी शब्द (2–20 अक्षर) के साथ 1 से 9 तक की संख्या लिखता है, जैसे “ocean 2”। सुराग शब्द के अर्थ पर आधारित हो। खेल छिपे शब्दों से वर्तनी का मेल जाँचता है। फ़ील्ड एजेंट किसी छिपे शब्द पर टैप करता है। सही अनुमान के बाद वह जारी रख सकता है या बारी समाप्त कर सकता है। सुराग के पास शेष प्रयास दिखते हैं।",
       "tutorial_strings": {
         "Clue broadly, guess carefully, and never touch the assassin.": "व्यापक संकेत दें, सावधानी से अनुमान लगाएँ और हत्यारे को कभी न छुएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.": "दूसरे टीम के सामने अपने रंग के प्रत्येक एजेंट को प्रकट करें। केवल स्पामास्टर कुंजी को देखते हैं, और हत्यारा तुरंत खो देता है।",
+        "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "खिलाड़ी 1\nरेड ने विक्सन 1 का संकेत दिया है। एक विक्सन एक महिला फोक्स है, इसलिए संकेत शब्द के बिना एक विशिष्ट शब्द की ओर जाता है।",
+        "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "खिलाड़ी 3 · Fox\nरेड फॉक्स का चयन करता है। लाल एजेंट का पता लगाया जा रहा है और अब लाल को आठ और की जरूरत है।",
+        "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "खिलाड़ी 3 · बारी समाप्त करें\nअनुमान लगाना बंद करो। संकेत केवल एक शब्द को इंगित करता था, और एक अतिरिक्त अनुमान एक ब्लू एजेंट या हत्यारे का पता लगा सकता था।",
+        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "खिलाड़ी 2\nनीले संकेत अनुसंधान 1 क्योंकि एक नीला शब्द एक जगह का नाम देता है जहां प्रयोग होते हैं।",
+        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "खिलाड़ी 4 · Lab\nनीले रंग का चयन करें। यह एक ब्लू एजेंट का खुलासा करता है, नीले को ढूंढने के लिए सात के साथ छोड़ देता है।"
       },
       "client_strings": {
         "clue_line": "सुराग {word} · {count}   |   बाकी प्रयास {left}",
@@ -3084,7 +3114,13 @@
       "game_ui_rules": "O mestre-espião vê a chave secreta e digita uma palavra em inglês (2–20 letras) e um número de 1 a 9, por exemplo “ocean 2”. A pista deve se basear no significado. O jogo verifica a grafia em comum com palavras ocultas. O operativo toca em uma palavra oculta. Depois de acertar, pode continuar ou encerrar o turno. A pista mostra quantas tentativas restam.",
       "tutorial_strings": {
         "Clue broadly, guess carefully, and never touch the assassin.": "Dê pistas amplas, adivinhe com cuidado e nunca toque no assassino.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.": "Revela todos os agentes da tua cor antes da outra equipa. Só os espiões veem a chave e revelam que o assassino perde imediatamente.",
+        "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "Jogador 1\nRed dá a pista Vixen 1. Uma vixen é uma raposa fêmea, então a pista aponta para uma palavra específica sem dizer a palavra em si.",
+        "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "Jogador 3 · Fox\nVermelho seleciona Fox. Um agente vermelho é revelado e Vermelho agora precisa de mais oito.",
+        "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "Jogador 3 · Encerrar turno\nPára de adivinhar. A pista apontou para apenas uma palavra, e um palpite extra poderia descobrir um agente azul ou o assassino.",
+        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "Jogador 2\nIndícios azuis Pesquisa 1 porque uma palavra azul nomeia um lugar onde as experiências acontecem.",
+        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "Jogador 4 · Lab\nAzul seleciona Laboratório. Ele revela um agente azul, deixando Blue com sete para encontrar."
       },
       "client_strings": {
         "clue_line": "Pista {word} · {count}   |   Tentativas {left}",
@@ -3123,7 +3159,13 @@
       "game_ui_rules": "情报长可查看密钥。输入一个英文词（2 到 20 个字母）和一个 1 到 9 的数字，例如“ocean 2”。提示应基于词义。系统检查提示词与未揭开的词是否互相包含。行动员点按未揭开的词。猜对后可以继续猜或结束回合。提示旁会显示剩余次数。",
       "tutorial_strings": {
         "Clue broadly, guess carefully, and never touch the assassin.": "线索要宽泛，猜测要谨慎，永远不要碰刺客。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.": "向另一组人 透露你所有颜色的特工只有间谍主管才看到钥匙 立即暴露刺客的失手",
+        "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.": "玩家 1\n红色给出了线索Vixen 1 。一个狐狸是一个女性, 所以线索指向一个特定单词 而不说单词本身。",
+        "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.": "玩家 3 · Fox\n红色选择狐狸。红色毒剂暴露了 红军现在需要8个",
+        "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.": "玩家 3 · 结束回合\n别再猜了线索只指一个字, 额外的猜测可能发现 一个蓝色特工或刺客。",
+        "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.": "玩家 2\n蓝线索研究1是因为一个蓝字 命名一个实验地点",
+        "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.": "玩家 4 · Lab\n布鲁斯选择实验室。发现一个蓝色的特工 离开蓝7号去寻找"
       },
       "client_strings": {
         "clue_line": "提示 {word} · {count}   |   剩余 {left} 次",
@@ -3365,5 +3407,43 @@
       "key_legend": "● Red   ◆ Blue   – Bystander   × Assassin"
     },
     "ui_code": "const gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const {view, players, strings} = state;\n    const {event} = message;\n    const scene = {labels: [], pieces: [], controls: []};\n    const t = (id, args = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const team = n => t(n === 0 ? 'team_red' : 'team_blue');\n    const role = spymaster => t(spymaster ? 'role_spymaster' : 'role_operative');\n    const ink = '#eef4fa';\n    const muted = '#b8c9db';\n    const accent = '#ffe0a2';\n    const label = (id, text, y, size, color = ink) => {\n      scene.labels.push({id, text, x: 14, y, font_size: size, color});\n    };\n    const piece = (id, type, x, y, text, actions = []) => {\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions});\n    };\n\n    const over = state.status === 'over' || view.over;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat && view.your_seat === view.seat;\n    const givingClue = view.phase === 'clue';\n    const key = state.move_count + ':' + view.your_seat + ':' + view.phase;\n    let draft = active && previous?.key === key ? previous.draft : '';\n    let move;\n    const tap = event?.type === 'tap' ? event.id : null;\n\n    if (over) {\n      const status = view.winner_team != null ? t('won_line', {team: team(view.winner_team)})\n        : t(view.draw ? 'board_draw' : 'match_ended');\n      label('status', status, 10, 26, accent);\n    } else {\n      const name = Array.from(players[view.seat]?.name || '').slice(0, 14).join('');\n      label('status', t(active ? 'your_turn' : 'active_player',\n        {name, team: team(view.turn_team), role: role(givingClue)}), 10, 23, accent);\n    }\n    if (view.your_team != null && !over) {\n      label('role', t('your_role', {team: team(view.your_team), role: role(view.you_are_spymaster)}),\n        42, 19, muted);\n    }\n    label('remaining', t('remaining_label', {red: view.remaining[0], blue: view.remaining[1]}),\n      view.your_team != null && !over ? 70 : 42, 20);\n\n    const last = view.last_action;\n    const colors = view.key ?? view.key_masked;\n    if (last) {\n      if (last.guess == null) {\n        label('recap', t('passed', {team: team(last.team)}), 100, 18, muted);\n      } else {\n        const color = colors[last.guess];\n        const result = color === 3 ? 'hit_assassin' : color === 2 ? 'hit_bystander' : 'hit_agent';\n        label('recap', t(result, {word: view.words[last.guess], team: team(color)}), 100, 18, muted);\n      }\n    }\n    if (view.clue && !over) {\n      label('clue', t('clue_line', {word: view.clue.word, count: view.clue.count,\n        left: view.guesses_left}), 129, 22, accent);\n    }\n    if (active && givingClue && view.text_entry) {\n      if (event?.type === 'change' && event.id === 'clue_text') draft = String(event.value);\n      const match = /^([a-z]{2,20})\\s+([1-9])$/i.exec(draft.trim());\n      const lower = match?.[1].toLowerCase();\n      const overlap = match && view.words.some((word, i) => !view.revealed[i] &&\n        (word.toLowerCase().includes(lower) || lower.includes(word.toLowerCase())));\n      const valid = draft.length <= 30 && match && !overlap;\n      label('instruction', t(overlap ? 'clue_overlap' : 'clue_turn'), 129, 21, accent);\n      scene.controls.push({id: 'clue_text', kind: 'text', label: t('placeholder'),\n        value: draft.slice(0, 80)});\n      scene.controls.push({id: 'submit', kind: 'button', label: t('submit'), disabled: !valid});\n      if (tap === 'submit' && valid) move = {clue_text: draft.trim()};\n    }\n\n    const options = active ? view.options : [];\n    const guesses = new Set(options.filter(option => option.guess !== undefined).map(option => option.guess));\n    const canPass = options.some(option => option.pass);\n    if (canPass) {\n      scene.controls.push({id: 'pass', kind: 'button', label: t('pass_label')});\n      if (tap === 'pass') move = {pass: true};\n    }\n    if (active && !givingClue) {\n      label('instruction', t(canPass ? 'guess_or_pass' : 'guess_turn'), 158, 19);\n    } else if (view.key) {\n      label('legend', t('key_legend'), 158, 18, muted);\n    }\n\n    const marks = ['●', '◆', '–', '×'];\n    for (const [i, word] of view.words.entries()) {\n      const x = 64 + (i % 5) * 118;\n      const y = 225 + Math.floor(i / 5) * 78;\n      const color = colors[i];\n      const legal = guesses.has(i);\n      if (last?.guess === i) piece('latest_' + i, 'latest', x, y);\n      const type = color == null ? (legal ? 'guessable' : 'word') : 'word_' + color;\n      const size = word.length > 13 ? '_extra' : word.length > 9 ? '_long' : '';\n      piece('word_' + i, type + size, x, y, word,\n        legal ? ['tap'] : []);\n      if (color != null) {\n        piece('mark_' + i, 'mark', x, y + 22, marks[color] + (view.revealed[i] ? ' ✓' : ''));\n      }\n      if (legal && tap === 'word_' + i) move = {guess: i};\n    }\n    return {scene, local_state: {key, draft}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reveal every agent of your color before the other team. Only the spymasters see the key, and revealing the assassin loses immediately.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nRed gives the clue Vixen 1. A vixen is a female fox, so the clue points toward one specific word without saying the word itself.",
+        "move": {
+          "clue_text": "Vixen 1"
+        }
+      },
+      {
+        "text": "Player 3 · Fox\nRed selects Fox. A red agent is revealed and Red now needs eight more.",
+        "move": {
+          "guess": 11
+        }
+      },
+      {
+        "text": "Player 3 · End turn\nStop guessing. The clue pointed to only one word, and an extra guess could uncover a blue agent or the assassin.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 2\nBlue clues Research 1 because one blue word names a place where experiments happen.",
+        "move": {
+          "clue_text": "Research 1"
+        }
+      },
+      {
+        "text": "Player 4 · Lab\nBlue selects Lab. It reveals a blue agent, leaving Blue with seven to find.",
+        "move": {
+          "guess": 5
+        }
+      }
+    ]
   }
 }

@@ -889,7 +889,11 @@
       "game_ui_rules": "اضغط على نقطة مميزة لوضع قطعة. للتحريك، اسحب قطعة مميزة إلى النقطة الفارغة أو اضغط على القطعة ثم على النقطة الفارغة.",
       "tutorial_strings": {
         "Each player drops three stones on the seven points of a triangle with a horizontal middle line and a vertical center line. After all six are down, slide one edge to the empty point or jump over one adjacent stone of either color along a straight board line. Jumping never captures. Complete three in a marked straight line to win. The third occurrence of the same position and side to move is a draw.": "ضع ثلاث أحجار لكل لاعب على سبع نقاط لمثلث بخط أوسط أفقي ومحور عمودي. بعد الست تحرك حافة واحدة للفراغ أو اقفز فوق حجر مجاور من أي لون على خط مستقيم. القفز لا يلتقط. ثلاث على خط مرسوم تفوز. التكرار الثالث لنفس الموضع واللاعب صاحب الدور يؤدي إلى التعادل.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Complete three in a marked straight line to win.": "ثلاث على خط مرسوم تفوز.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "العب في الموضع 2. إطلب نقطة فارغة للبدء بالبناء نحو خط من ثلاثة. لاحظ أي نقاط أخرى تقع على نفس الخط المحدد.",
+        "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "العب في الموضع 3. يختار الخصم نقطة مختلفة. كل نقطة محتلة هي مكان أقل لخطك الخاص.",
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "العب في الموضع 4. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -922,7 +926,11 @@
       "game_ui_rules": "Tippe auf einen markierten Punkt, um einen Stein zu setzen. Ziehe einen markierten Stein zum freien Punkt oder tippe erst auf den Stein, dann auf den freien Punkt.",
       "tutorial_strings": {
         "Each player drops three stones on the seven points of a triangle with a horizontal middle line and a vertical center line. After all six are down, slide one edge to the empty point or jump over one adjacent stone of either color along a straight board line. Jumping never captures. Complete three in a marked straight line to win. The third occurrence of the same position and side to move is a draw.": "Setzt je drei Steine auf sieben Punkte eines Dreiecks mit waagerechter Mittellinie und senkrechter Achse. Danach eine Kante zum freien Punkt ziehen oder einen benachbarten Stein beliebiger Farbe entlang einer Geraden überspringen. Kein Schlagen. Drei auf einer markierten Linie gewinnen. Die dritte Wiederholung derselben Stellung mit demselben Zugrecht ist unentschieden.",
-        "How to play": "Spielregeln"
+        "How to play": "Spielregeln",
+        "Complete three in a marked straight line to win.": "Drei auf einer markierten Linie gewinnen.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Auf Feld 2 spielen. Beanspruchen Sie einen leeren Punkt, um zu beginnen, in Richtung einer Linie von drei zu bauen.",
+        "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Auf Feld 3 spielen. Der Gegner wählt einen anderen Punkt. Jeder belegte Punkt ist ein weniger Platz für Ihre eigene Linie.",
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf Feld 4 spielen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -955,7 +963,11 @@
       "game_ui_rules": "Toca un punto marcado para colocar una ficha. Para moverla, arrastra una ficha marcada al punto libre o toca primero la ficha y luego el punto libre.",
       "tutorial_strings": {
         "Each player drops three stones on the seven points of a triangle with a horizontal middle line and a vertical center line. After all six are down, slide one edge to the empty point or jump over one adjacent stone of either color along a straight board line. Jumping never captures. Complete three in a marked straight line to win. The third occurrence of the same position and side to move is a draw.": "Cada jugador coloca tres piedras en los siete puntos de un triángulo con línea horizontal media y vertical central. Después desliza por una arista al hueco o salta una piedra vecina de cualquier color por una línea recta. Saltar no captura. Tres en línea marcada ganan. La tercera repetición de la misma posición y turno es un empate.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Complete three in a marked straight line to win.": "Tres en línea marcada ganan.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Juega en la posición 2. Reclamar un punto vacío para empezar a construir hacia una línea de tres. Observe que otros puntos se encuentran en la misma línea marcada.",
+        "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Juega en la posición 3. El oponente elige un punto diferente. Cada punto ocupado es un lugar menos para su propia línea.",
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Juega en la posición 4. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -988,7 +1000,11 @@
       "game_ui_rules": "Touchez un point marqué pour poser une pierre. Pour la déplacer, faites glisser une pierre marquée vers le point libre ou touchez la pierre puis le point libre.",
       "tutorial_strings": {
         "Each player drops three stones on the seven points of a triangle with a horizontal middle line and a vertical center line. After all six are down, slide one edge to the empty point or jump over one adjacent stone of either color along a straight board line. Jumping never captures. Complete three in a marked straight line to win. The third occurrence of the same position and side to move is a draw.": "Chacun pose trois pierres sur les sept points d’un triangle à médiane horizontale et axe vertical. Ensuite glissez sur une arête ou sautez une pierre voisine de toute couleur sur une ligne droite vers le point vide. Aucun saut ne capture. Trois sur une ligne tracée gagnent. La troisième répétition de la même position et du même tour donne un match nul.",
-        "How to play": "Règles du jeu"
+        "How to play": "Règles du jeu",
+        "Complete three in a marked straight line to win.": "Trois sur une ligne tracée gagnent.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Jouer en position 2. Déclarez un point vide pour commencer à construire vers une ligne de trois. Notez quels autres points se trouvent sur la même ligne marquée.",
+        "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Jouer en position 3. L'adversaire choisit un point différent. Chaque point occupé est un endroit de moins pour votre propre ligne.",
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jouer en position 4. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1021,7 +1037,11 @@
       "game_ui_rules": "गोटी रखने के लिए चमकते बिंदु पर टैप करें। चलने के लिए चमकती गोटी को खाली बिंदु तक खींचें, या पहले गोटी और फिर खाली बिंदु पर टैप करें।",
       "tutorial_strings": {
         "Each player drops three stones on the seven points of a triangle with a horizontal middle line and a vertical center line. After all six are down, slide one edge to the empty point or jump over one adjacent stone of either color along a straight board line. Jumping never captures. Complete three in a marked straight line to win. The third occurrence of the same position and side to move is a draw.": "क्षैतिज मध्यरेखा और लंबवत धुरी वाले सात-बिंदु त्रिकोण पर तीन-तीन पत्थर रखें। छह के बाद खाली बिंदु तक एक किनारा चलें या सीधी रेखा पर किसी रंग के एक सटे पत्थर पर कूदें। कूदने से मार नहीं होती। बनी सीधी रेखा पर तीन से जीतें। समान स्थिति और समान खिलाड़ी की बारी तीसरी बार आए तो बराबरी होती है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Complete three in a marked straight line to win.": "बनी सीधी रेखा पर तीन से जीतें।",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "स्थान 2 पर खेलें. ध्यान दीजिए कि दूसरी बातें एक ही रेखा पर आधारित हैं ।",
+        "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "स्थान 3 पर खेलें. विरोधी एक अलग बिन्दु चुनता है. हर व्यस्त बिंदु आपके अपने लाइन के लिए कम जगह है.",
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "स्थान 4 पर खेलें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1054,7 +1074,11 @@
       "game_ui_rules": "Toque num ponto marcado para colocar uma peça. Para mover, arraste uma peça marcada até ao ponto livre ou toque na peça e depois no ponto livre.",
       "tutorial_strings": {
         "Each player drops three stones on the seven points of a triangle with a horizontal middle line and a vertical center line. After all six are down, slide one edge to the empty point or jump over one adjacent stone of either color along a straight board line. Jumping never captures. Complete three in a marked straight line to win. The third occurrence of the same position and side to move is a draw.": "Cada jogador põe três pedras nos sete pontos de um triângulo com linha média horizontal e eixo vertical. Depois deslize uma aresta ao vazio ou salte uma pedra vizinha de qualquer cor em linha reta. Saltar não captura. Três numa linha marcada vencem. A terceira repetição da mesma posição e vez resulta em empate.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Complete three in a marked straight line to win.": "Três numa linha marcada vencem.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Jogar na posição 2. Reclamar um ponto vazio para começar a construir em direção a uma linha de três. Note quais outros pontos estão na mesma linha marcada.",
+        "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Jogar na posição 3. O oponente escolhe um ponto diferente. Cada ponto ocupado é um lugar menos para a sua própria linha.",
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jogar na posição 4. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1087,7 +1111,11 @@
       "game_ui_rules": "点击高亮的点落子。移子时，将高亮的棋子拖到空点，或先点击棋子，再点击空点。",
       "tutorial_strings": {
         "Each player drops three stones on the seven points of a triangle with a horizontal middle line and a vertical center line. After all six are down, slide one edge to the empty point or jump over one adjacent stone of either color along a straight board line. Jumping never captures. Complete three in a marked straight line to win. The third occurrence of the same position and side to move is a draw.": "双方在有横向中线和竖向中轴的七点三角盘上各放三子。六子放完后可沿一条边移至空点，或沿直线跳过相邻的一枚任意颜色棋子到空点。跳子不吃子。先在已画直线上连三子者胜。 同一局面且同一方走棋第三次出现时为平局。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Complete three in a marked straight line to win.": "先在已画直线上连三子者胜。",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "在位置 2 落子. 要求空点以开始向三线的线建起。 注意同一条标志线上还有其他点 。",
+        "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "在位置 3 落子. 对手选择不同的点。 每个占用点是您自己行的少一个位置 。",
+        "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "在位置 4 落子. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1114,5 +1142,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-tsoro_yematatu"
+  "game_addition_request_id_and_secret": "unpublished-example-tsoro_yematatu",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Complete three in a marked straight line to win."
+      },
+      {
+        "text": "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.",
+        "move": {
+          "a": -1,
+          "b": 1,
+          "c": 0
+        }
+      },
+      {
+        "text": "Play at position 3. The opponent chooses a different point. Every occupied point is one fewer place for your own line.",
+        "move": {
+          "a": -1,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "text": "Play at position 4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.",
+        "move": {
+          "a": -1,
+          "b": 3,
+          "c": 0
+        }
+      }
+    ]
+  }
 }

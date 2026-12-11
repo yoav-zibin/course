@@ -5280,7 +5280,14 @@
       "game_ui_rules": "يبدأ الأبيض. اختر قطعة عليها نقطة ذهبية، ثم اختر مربعًا مميزًا. تشير الحلقة إلى إمكانية الأخذ. عندما يصل البيدق إلى الصف الأخير، اختر وزيرًا أو رخًا أو حصانًا. تحدد الرقعة آخر نقلة وأي ملك في كش.",
       "tutorial_strings": {
         "6×6 chess without bishops, castling or pawn double steps. Promote to Q, R or N. Save your king from check; checkmate wins and stalemate draws. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. Five repetitions, 75 such moves each, or a dead position where neither side can ever checkmate through any legal sequence draw automatically. This edition also draws at 300 half-moves.": "شطرنج 6×6 بلا فيلة أو تبييت أو حركة مزدوجة للبيادق. الترقية إلى Q أو R أو N. يجب إنقاذ الملك من الكش؛ الكش مات يفوز والجمود تعادل. يمكن طلب التعادل عند تكرار الوضع ثلاث مرات أو مرور 50 نقلة لكل طرف بلا تحريك بيدق أو أسر، مع إمكان إعلان النقلة التالية. خمس مرات تكرار أو 75 نقلة كهذه لكل طرف أو وضع يستحيل فيه على الطرفين تنفيذ كش مات بأي تسلسل نقلات قانونية ينهي اللعبة بالتعادل تلقائياً. تنتهي هذه النسخة بالتعادل أيضاً عند 300 نصف نقلة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square.": "كش ملك العدو على لوحة مدمجة ستة من ستة. لا يوجد أساقفة وبيادق تقدم مربع واحد فقط.",
+        "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "الأبيض يدفع f-pawn مربع واحد. هذا يكسب مساحة دون خيار بدء مربعين من الشطرنج بالحجم الكامل.",
+        "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "الأسود يتقدم ج-الثعبان نحو الوسط. البيادق المركزية يمكن أن تصبح بسرعة أهداف التقاط على متن صغير.",
+        "The white knight develops to a3. From there its L-shaped move attacks c4.": "الفارس الأبيض يتطور إلى a3. من هناك ، تهاجم حركتها على شكل L c4.",
+        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "الأسود يجلب الملكة إلى C5. قبل القيام بالقبض ، تحقق من البيادق القريبة التي يمكن أن تستعيدها.",
+        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "يأخذ الفارس بيدق c4. يفوز بيدق على الفور ولكن انتقل إلى متناول بيدق أسود.",
+        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "يلتقط د-الدواجن الفارس على c4. عد الرد قبل التخلي عن قطعة قيمة لبيدق."
       },
       "client_strings": {
         "accept": "اقبل التعادل",
@@ -5335,7 +5342,14 @@
       "game_ui_rules": "Weiß beginnt. Wähle eine Figur mit goldenem Punkt und dann ein markiertes Feld. Ein Ring kennzeichnet einen Schlagzug. Erreicht ein Bauer die letzte Reihe, wähle Dame, Turm oder Springer. Das Brett zeigt den letzten Zug und jeden König im Schach.",
       "tutorial_strings": {
         "6×6 chess without bishops, castling or pawn double steps. Promote to Q, R or N. Save your king from check; checkmate wins and stalemate draws. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. Five repetitions, 75 such moves each, or a dead position where neither side can ever checkmate through any legal sequence draw automatically. This edition also draws at 300 half-moves.": "6×6-Schach ohne Läufer, Rochade oder Bauerndoppelschritt. Umwandlung in Q, R oder N. Rette den König aus dem Schach; Matt gewinnt, Patt ergibt Remis. Fordere Remis nach dreimaliger Stellung oder je 50 Zügen ohne Bauernzug oder Schlagzug, auch mit angekündigtem Zug. Fünfmalige Stellung, je 75 solche Züge oder eine tote Stellung, in der keine Seite durch irgendeine legale Zugfolge mattsetzen kann ergeben automatisch Remis. Diese Ausgabe endet auch nach 300 Halbzügen remis.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square.": "Schachmat der feindliche König auf einem kompakten sechs-mal-sechs-Brett. Es gibt keine Bischöfe und Bauern Vormarsch nur ein Quadrat.",
+        "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "Weiß schiebt das f-pawn ein Quadrat. Dies gewinnt Platz ohne die zweieckige Startoption des Full-Size Schachs.",
+        "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "Schwarz rückt die c-pawn in Richtung Mitte. Zentrale Bauern können schnell zu Fangzielen auf dem kleinen Brett werden.",
+        "The white knight develops to a3. From there its L-shaped move attacks c4.": "Der weiße Ritter entwickelt sich zu a3. Von dort aus greift sein L-förmiges Zug c4 an.",
+        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "Schwarz bringt die Königin auf c5. Bevor Sie eine Einnahme, überprüfen, welche nahe gelegenen Bauern könnte zurückerobern.",
+        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "Der Ritter nimmt den c4 Pfand. Er gewinnt sofort einen Pfand, ist aber in die Reichweite eines schwarzen Pfandes gerückt.",
+        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "Der D-Pädchen fängt den Ritter auf c4 ein. Zählen Sie die Antwort, bevor Sie ein wertvolles Stück für einen Pädchen aufgeben."
       },
       "client_strings": {
         "accept": "Remis annehmen",
@@ -5390,7 +5404,14 @@
       "game_ui_rules": "Juegan primero las blancas. Elige una pieza con un punto dorado y luego una casilla resaltada. Un anillo indica una captura. Si un peón llega a la última fila, elige dama, torre o caballo. El tablero señala la última jugada y el rey en jaque.",
       "tutorial_strings": {
         "6×6 chess without bishops, castling or pawn double steps. Promote to Q, R or N. Save your king from check; checkmate wins and stalemate draws. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. Five repetitions, 75 such moves each, or a dead position where neither side can ever checkmate through any legal sequence draw automatically. This edition also draws at 300 half-moves.": "Ajedrez 6×6 sin alfiles, enroque ni avance doble del peón. Promoción a Q, R o N. Salva al rey del jaque; el mate gana y el ahogado empata. Reclama tablas por triple repetición o 50 jugadas de cada lado sin mover peón ni capturar, incluida una jugada anunciada. Cinco repeticiones, 75 de esas jugadas de cada lado o una posición muerta en la que ningún bando pueda dar mate mediante ninguna secuencia legal dan tablas automáticamente. Esta edición también empata a las 300 medias jugadas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square.": "Jaque mate al rey enemigo en una compacta tabla de seis por seis. No hay obispos y peones avanzan sólo una plaza.",
+        "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "Blanco empuja el f-pawn un cuadrado. Esto gana espacio sin la opción de partida de dos cuadrados de ajedrez de tamaño completo.",
+        "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "Los peones centrales pueden convertirse rápidamente en blancos de captura en la pequeña tabla.",
+        "The white knight develops to a3. From there its L-shaped move attacks c4.": "El caballero blanco se desarrolla a a3. A partir de allí su movimiento en forma de L ataca c4.",
+        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "Negro lleva a la reina a c5. Antes de hacer una captura, compruebe qué peones cercanos podrían volver a capturar.",
+        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "El caballero toma el peón c4. Gana un peón inmediatamente pero se ha movido al alcance de un peón negro.",
+        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "El p-p-p-captura al caballero en c4. Cuenta la respuesta antes de renunciar a una pieza valiosa para un peón."
       },
       "client_strings": {
         "accept": "Aceptar tablas",
@@ -5445,7 +5466,14 @@
       "game_ui_rules": "Les blancs commencent. Choisissez une pièce marquée d’un point doré, puis une case en surbrillance. Un anneau indique une prise. Lorsqu’un pion atteint la dernière rangée, choisissez une dame, une tour ou un cavalier. Le plateau indique le dernier coup et tout roi en échec.",
       "tutorial_strings": {
         "6×6 chess without bishops, castling or pawn double steps. Promote to Q, R or N. Save your king from check; checkmate wins and stalemate draws. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. Five repetitions, 75 such moves each, or a dead position where neither side can ever checkmate through any legal sequence draw automatically. This edition also draws at 300 half-moves.": "Échecs 6×6 sans fous, roque ni double pas des pions. Promotion en Q, R ou N. Sauvez le roi de l’échec ; le mat gagne et le pat fait nulle. Réclamez la nulle après trois répétitions ou 50 coups de chaque camp sans mouvement de pion ni prise, y compris un coup annoncé. Cinq répétitions, 75 de ces coups par camp ou une position morte où aucun camp ne peut mater par aucune suite de coups légaux font automatiquement nulle. Cette édition fait aussi nulle à 300 demi-coups.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square.": "Vérifiez le roi ennemi sur un plateau compact six sur six. Il n'y a pas d'évêques et de pions avancer seulement une place.",
+        "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "White pousse le f-pawn un carré. Cela gagne de l'espace sans l'option de départ deux carrés d'échecs grandeur nature.",
+        "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "Le c-pion noir avance vers le milieu. Les pions centraux peuvent rapidement devenir des cibles de capture sur le petit plateau.",
+        "The white knight develops to a3. From there its L-shaped move attacks c4.": "Le chevalier blanc se développe à a3. De là son mouvement en L attaque c4.",
+        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "Black amène la reine au c5. Avant de faire une capture, vérifiez quels pions voisins pourraient récupérer.",
+        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "Le chevalier prend le pion c4. Il gagne un pion immédiatement mais a déménagé à la portée d'un pion noir.",
+        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "Le d-pawn capture le chevalier sur c4. Comptez la réponse avant de renoncer à une pièce de valeur pour un pion."
       },
       "client_strings": {
         "accept": "Accepter la nulle",
@@ -5500,7 +5528,14 @@
       "game_ui_rules": "सफ़ेद पहले चलता है। सुनहरे बिंदु वाली गोटी चुनें, फिर चिह्नित खाने को चुनें। घेरा बताता है कि गोटी मारी जा सकती है। प्यादा अंतिम पंक्ति पर पहुँचे तो रानी, हाथी या घोड़ा चुनें। बोर्ड पिछली चाल और शह में पड़े राजा को दिखाता है।",
       "tutorial_strings": {
         "6×6 chess without bishops, castling or pawn double steps. Promote to Q, R or N. Save your king from check; checkmate wins and stalemate draws. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. Five repetitions, 75 such moves each, or a dead position where neither side can ever checkmate through any legal sequence draw automatically. This edition also draws at 300 half-moves.": "6×6 शतरंज में ऊँट, कैसलिंग और प्यादे की दोहरी चाल नहीं हैं। Q, R या N में पदोन्नति करें। राजा को शह से बचाएँ; मात पर जीत और गतिरोध पर बराबरी होती है। तीन बार वही स्थिति या दोनों पक्षों की 50 चालों में न प्यादा चलने न मोहरा मारे जाने पर बराबरी माँगें, घोषित अगली चाल सहित। पाँच बार वही स्थिति, दोनों की 75 ऐसी चालें या ऐसी मृत स्थिति जिसमें किसी भी वैध चालक्रम से कोई पक्ष मात नहीं दे सकता पर स्वतः बराबरी होती है। यह संस्करण 300 आधी चालों पर भी बराबरी करता है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square.": "दुश्मन राजा को छः से छह इंच पट्ट में जांच करें. वहां कोई बिशप और पैदल पहले ही एक वर्ग में नहीं हैं.",
+        "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "सफेद धक्काों को एक वर्ग में लाता है. यह दो वर्ग के बिना दोनों वर्ग के प्रारंभ विकल्प के बिना अंतरिक्ष प्राप्त करता है.",
+        "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "काला प्रयद प्रयद मध्य की ओर से कोल-पियप्राय को आगे बढ़ा देता है. मध्य पैदल जल्दी ही छोटे बोर्ड पर लक्ष्य खींच सकता है.",
+        "The white knight develops to a3. From there its L-shaped move attacks c4.": "सफेद घोड़े एक3 के लिए विकसित होता है. वहाँ से वहाँ से इसके L-विड हमला c4 हमले.",
+        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "यह एक ऐसी जगह है जहाँ से यह पता लगाया जा सकता है कि पास के पैदल - पैदल क्या कर सकते हैं ।",
+        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "घोड़े को को सी4 पैदल की ओर ले जाता है. यह तत्काल जीता है लेकिन काला पैदल की पहुँच में आ जाता है.",
+        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "D-ples घोड़े को c4 पर पकड़ लेता है. किसी पैदल के लिए मूल्यवान टुकड़ा देने से पहले जवाब की गिनती करें."
       },
       "client_strings": {
         "accept": "बराबरी स्वीकारें",
@@ -5555,7 +5590,14 @@
       "game_ui_rules": "As brancas começam. Escolha uma peça com um ponto dourado e depois uma casa destacada. Um anel indica uma captura. Quando um peão chega à última fileira, escolha dama, torre ou cavalo. O tabuleiro marca o último lance e qualquer rei em xeque.",
       "tutorial_strings": {
         "6×6 chess without bishops, castling or pawn double steps. Promote to Q, R or N. Save your king from check; checkmate wins and stalemate draws. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. Five repetitions, 75 such moves each, or a dead position where neither side can ever checkmate through any legal sequence draw automatically. This edition also draws at 300 half-moves.": "Xadrez 6×6 sem bispos, roque nem avanço duplo de peões. Promoção a Q, R ou N. Proteja o rei do xeque; mate vence e afogamento empata. Reivindique empate após três repetições ou 50 lances de cada lado sem mover peão nem capturar, incluindo um lance anunciado. Cinco repetições, 75 desses lances por lado ou uma posição morta em que nenhum lado pode dar mate por qualquer sequência legal empatam automaticamente. Esta edição também empata aos 300 meios-lances.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square.": "Chequemate o rei inimigo numa placa compacta de seis por seis. Não há bispos e peões avançam apenas um quadrado.",
+        "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "O branco empurra o f-pawn um quadrado. Isto ganha espaço sem a opção de início de dois quadrados de xadrez em tamanho completo.",
+        "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "Preto avança o peão c para o meio. Peões centrais podem rapidamente se tornar alvos de captura na pequena placa.",
+        "The white knight develops to a3. From there its L-shaped move attacks c4.": "O cavaleiro branco desenvolve-se para a3. De lá o seu movimento em forma de L ataca c4.",
+        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "Preto traz a rainha para o C5. Antes de fazer uma captura, verifique quais peões próximos poderiam recuperar.",
+        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "O cavaleiro pega no peão C4. Ele ganha um peão imediatamente, mas se mudou para o alcance de um peão preto.",
+        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "O peão D captura o cavaleiro em c4. Conta a resposta antes de entregar uma peça valiosa para um peão."
       },
       "client_strings": {
         "accept": "Aceitar empate",
@@ -5610,7 +5652,14 @@
       "game_ui_rules": "白方先走。选择带金色圆点的棋子，再选择高亮的格子。圆环表示可以吃子。兵到达底线时，可升变为后、车或马。棋盘会标出上一手和被将军的王。",
       "tutorial_strings": {
         "6×6 chess without bishops, castling or pawn double steps. Promote to Q, R or N. Save your king from check; checkmate wins and stalemate draws. Claim a draw after three repetitions or 50 moves each without a pawn move or capture, including an announced move. Five repetitions, 75 such moves each, or a dead position where neither side can ever checkmate through any legal sequence draw automatically. This edition also draws at 300 half-moves.": "6×6棋盘，无象、王车易位或兵的两格起步。可升变为Q、R或N。王受将军时必须解将；将杀获胜，无子可动且未被将军则逼和。同一局面三次出现或双方各50步无兵步和吃子时可申请和棋，也可指定下一步申请。五次重复、双方各75步无兵步和吃子或双方通过任何合法走法都无法将杀的死局会自动和棋。本版本另在300个半回合后和棋。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square.": "敌国国王在六乘六板上交火 没有一个主教和棋子只进一个方形",
+        "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.": "白方推开一个f-pawn方形。 这会增加空间, 但没有双方开始选择全尺寸象棋。",
+        "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.": "黑鼠将C-桶推进到中间。 中央当铺可以很快成为小板上的捕获目标。",
+        "The white knight develops to a3. From there its L-shaped move attacks c4.": "白色骑士从那里发展到A3 从那里,它的L形动作攻击C4",
+        "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.": "黑衣人把皇后带到C5,在抓捕之前 检查附近哪些人可以抓回",
+        "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.": "骑士拿了C4当子,马上赢得了棋子,但已经到了黑棋子的地盘",
+        "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.": "公鹿在C4上抓住骑士 给当兵放弃贵重物品之前先算一下答案"
       },
       "client_strings": {
         "accept": "接受和棋",
@@ -5659,5 +5708,60 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-los_alamos_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-los_alamos_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the enemy king on a compact six-by-six board. There are no bishops and pawns advance only one square."
+      },
+      {
+        "text": "White pushes the f-pawn one square. This gains space without the two-square starting option of full-size chess.",
+        "move": {
+          "from": 11,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black advances the c-pawn toward the middle. Central pawns can quickly become capture targets on the small board.",
+        "move": {
+          "from": 26,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "text": "The white knight develops to a3. From there its L-shaped move attacks c4.",
+        "move": {
+          "from": 1,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black brings the queen out to c5. Before making a capture, check which nearby pawns could recapture.",
+        "move": {
+          "from": 32,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "text": "The knight takes the c4 pawn. It wins a pawn immediately but has moved into the reach of a black pawn.",
+        "move": {
+          "from": 12,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "text": "The d-pawn captures the knight on c4. Count the reply before giving up a valuable piece for a pawn.",
+        "move": {
+          "from": 27,
+          "to": 20,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

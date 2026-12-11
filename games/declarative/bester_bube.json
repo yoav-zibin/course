@@ -1585,7 +1585,11 @@
       "game_logic_rules": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات.",
       "game_ui_rules": "اضغط على ورقة مميزة عندما يحين دورك. تعرض الطاولة النوع المطلوب والفائز بآخر أكلة. يُحسب الولدان المعروضان كأعلى أوراق الحكم ضمن نوع الحكم.",
       "tutorial_strings": {
-        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات."
+        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات.",
+        "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "اربح معظم الحيل في الصفقة. تعلم أي الرافعات تفوق البطاقات العادية لبدلاتهم.",
+        "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "يؤدي جاك البستوني. تحقق من علاقتها دعوى ترامب قبل مقارنتها إلى جاك العادي.",
+        "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "تسعة البستوني يتبع الرصاص. يمكن أن تضع الدعوى التالية بطاقة أضعف في خدعة لا يمكنك الفوز بها.",
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "الآس البستوني يتبع أيضا. قارن قواعد ترامب وجاك لترتيب الرتب العادية قبل أن تقرر من يقود التالي."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1615,7 +1619,11 @@
       "game_logic_rules": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen.",
       "game_ui_rules": "Tippe in deinem Zug auf eine markierte Karte. Der Tisch zeigt die zu bedienende Farbe und wer den letzten Stich gewann. Beide als höchste Trümpfe angezeigten Buben zählen zur Trumpffarbe.",
       "tutorial_strings": {
-        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen."
+        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen.",
+        "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "Gewinnen Sie die meisten Tricks im Deal. Erfahren Sie, welche Buben die gewöhnlichen Karten ihrer Anzüge übertreffen.",
+        "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "Führen Sie den Pik-Buben. Überprüfen Sie seine Beziehung zu dem Trumpfanzug, bevor Sie ihn mit einem gewöhnlichen Buben vergleichen.",
+        "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "Die Pik-Neun folgt der Spur. Nach der Farbe kann eine schwächere Karte in einen Stich, den Sie nicht gewinnen können, stecken.",
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "Das Pik-Ass folgt auch. Vergleichen Sie Trumpf- und Jack-Regeln mit der normalen Rangfolge, bevor Sie entscheiden, wer als nächstes führt."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1645,7 +1653,11 @@
       "game_logic_rules": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas.",
       "game_ui_rules": "Toca una carta resaltada en tu turno. La mesa indica el palo que debes seguir y quién ganó la última baza. Las dos jotas indicadas como triunfos mayores pertenecen al palo de triunfo.",
       "tutorial_strings": {
-        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas."
+        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas.",
+        "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "Ganar la mayoría de trucos en el trato. Aprenda que Jacks supera a las cartas ordinarias de sus trajes.",
+        "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "Lidera la jota de picas. Revisa su relación con el traje de triunfo antes de compararlo con un gato ordinario.",
+        "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "El nueve de picas sigue la delantera. Seguir el palo puede poner una carta más débil en un truco que no se puede ganar.",
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "El as de picas también sigue. Compare las reglas de triunfo y jack con el orden normal de rango antes de decidir quién lidera a continuación."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1675,7 +1687,11 @@
       "game_logic_rules": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne.",
       "game_ui_rules": "À votre tour, touchez une carte surlignée. La table indique la couleur à fournir et le gagnant du dernier pli. Les deux valets indiqués comme atouts maîtres font partie de la couleur d’atout.",
       "tutorial_strings": {
-        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne."
+        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne.",
+        "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "Gagnez le plus de tours dans l'affaire. Apprenez qui vacille sur les cartes ordinaires de leurs costumes.",
+        "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "Dirigez le jack de piques. Vérifiez sa relation avec le costume de la croupe avant de le comparer à un jack ordinaire.",
+        "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "Le neuf de pique suit la piste. Le costume suivant peut mettre une carte plus faible dans un tour que vous ne pouvez pas gagner.",
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "L'as de pique suit également. Comparez les règles de la trompette et du jack à l'ordre normal de classement avant de décider qui mène ensuite."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1705,7 +1721,11 @@
       "game_logic_rules": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।",
       "game_ui_rules": "अपनी बारी में चमकते पत्ते पर टैप करें। मेज़ पर चाल का सूट और पिछली चाल का विजेता दिखता है। सबसे बड़े तुरुप के रूप में दिखाए गए दोनों जैक तुरुप के सूट में गिने जाते हैं।",
       "tutorial_strings": {
-        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।"
+        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।",
+        "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "इस मामले में सबसे बड़ी चाल विनती. सीखिए कि कौन अपने सूट के साधारण कार्ड को दबाता है.",
+        "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "एक आम गुलाम की तुलना करने से पहले, उसके रिश्‍ते की तुलना एक आम जानवर के साथ कीजिए ।",
+        "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "हुकुम का नहला ले जाएँ. सूट के अनुसार एक कमजोर कार्ड को एक चाल में डाल सकते हैं जो आप जीत नहीं सकते.",
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "और यह भी कि कौन आगे आता है, यह तय करने से पहले कि कौन - सा काम करता है, इस बारे में दूसरे नियम की तुलना कीजिए ।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1735,7 +1755,11 @@
       "game_logic_rules": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas.",
       "game_ui_rules": "Na tua vez, toca numa carta destacada. A mesa indica o naipe a seguir e quem ganhou a última vaza. Os dois valetes indicados como trunfos mais altos pertencem ao naipe de trunfo.",
       "tutorial_strings": {
-        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas."
+        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas.",
+        "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "Ganhe a maioria dos truques no negócio. Aprenda quais vales acima dos cartões comuns de seus fatos.",
+        "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "Lide o valete de espadas. Verifique a relação com o fato de trunfo antes de o comparar com um valete comum.",
+        "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "O nove de espadas segue a liderança. Seguir o terno pode colocar uma carta mais fraca em um truque que você não pode ganhar.",
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "O ás de espadas também segue. Compare o trunfo e regras de Jack com a ordem normal de classificação antes de decidir quem lidera a seguir."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1765,7 +1789,11 @@
       "game_logic_rules": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。",
       "game_ui_rules": "轮到你时，点击高亮的牌。牌桌会显示要跟出的花色以及上一墩的赢家。标为最大主牌的两张 J 都属于主牌花色。",
       "tutorial_strings": {
-        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。"
+        "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。",
+        "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits.": "了解谁比他们西装的普通牌更靠前",
+        "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.": "领头黑桃 J。 检查它与王牌西装的关系, 然后再比较它和普通的 J 。",
+        "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.": "黑桃 9 跟随领先。 追击可以将较弱的牌放入一个你赢不了的游戏中 。",
+        "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.": "黑桃 A 也随之而来。 在决定下一个谁领先之前, 将王牌和王牌规则与普通的军衔顺序进行比较 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1790,5 +1818,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-bester_bube"
+  "game_addition_request_id_and_secret": "unpublished-example-bester_bube",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the most tricks in the deal. Learn which jacks outrank the ordinary cards of their suits."
+      },
+      {
+        "text": "Lead the jack of spades. Check its relation to the trump suit before comparing it to an ordinary jack.",
+        "move": {
+          "card": 48
+        }
+      },
+      {
+        "text": "The nine of spades follows the lead. Following suit can put a weaker card into a trick you cannot win.",
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "text": "The ace of spades also follows. Compare the trump and jack rules to the normal rank order before deciding who leads next.",
+        "move": {
+          "card": 51
+        }
+      }
+    ]
+  }
 }

@@ -7952,7 +7952,11 @@
       "game_ui_rules": "اضغط على قطعة في اللوحة أو في احتياطك ثم اضغط على وجهة مميزة. اختر الترقية عند ظهور الخيار.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Unleash the lion, and hunt the king.": "أطلق الأسد، واصطد الملك."
+        "Unleash the lion, and hunt the king.": "أطلق الأسد، واصطد الملك.",
+        "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "القبض على الملك المنافس أو ترك الخصم غير قادر على التحرك. القطع المختلفة لها طرق مختلفة عبر هذا المجلس الكبير.",
+        "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "المحرك الرأسي يصل على طول ملف مفتوح ويأخذ قطعة العدو. يمكن أن تصل الحركة الطويلة إلى ما وراء الرتب الأمامية.",
+        "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "يسترد البيدق في ساحة الهبوط. لا يزال من الممكن أن يترك التقاط بعيد المدى مهاجمه عرضة لرد قصير المدى.",
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "الغراب يفتح خط ثان من الهجوم. قارن ملفه المفتوح مع القطع التي يمكن أن تجيب في النهاية البعيدة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -7988,7 +7992,11 @@
       "game_ui_rules": "Tippe auf eine Figur auf dem Brett oder in deinem Vorrat und dann auf ein markiertes Ziel. Wähle eine Beförderung, wenn sie angeboten wird.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Unleash the lion, and hunt the king.": "Lass den Löwen los und jage den König."
+        "Unleash the lion, and hunt the king.": "Lass den Löwen los und jage den König.",
+        "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "Erobern Sie den gegnerischen König oder lassen Sie den Gegner nicht bewegen können. Die verschiedenen Stücke haben verschiedene Routen über dieses große Brett.",
+        "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "Der vertikale Beweger reicht entlang einer offenen Datei und nimmt ein feindliches Stück. Lange Bewegung kann weit über die vorderen Ränge hinausreichen.",
+        "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "Ein Bauer rekapituliert auf diesem Landeplatz. Eine Langstrecken-Erfassung kann seinen Angreifer immer noch einer Kurzstrecken-Antwort ausgesetzt lassen.",
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Ein Hahn öffnet eine zweite Angriffslinie. Vergleichen Sie seine offene Datei mit den Stücken, die am Ende der Antwort stehen könnten."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -8024,7 +8032,11 @@
       "game_ui_rules": "Toca una pieza del tablero o de tu reserva y luego un destino resaltado. Elige si quieres promocionar cuando se indique.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Unleash the lion, and hunt the king.": "Suelta al león y caza al rey."
+        "Unleash the lion, and hunt the king.": "Suelta al león y caza al rey.",
+        "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "Capturar al rey contrario o dejar al oponente incapaz de moverse. Las diferentes piezas tienen diferentes rutas a través de este gran tablero.",
+        "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "El movimiento vertical alcanza a lo largo de un archivo abierto y toma una pieza enemiga. El movimiento largo puede llegar más allá de las filas delanteras.",
+        "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "Una captura de largo alcance puede dejar a su atacante expuesto a una respuesta de corto alcance.",
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Una torre abre una segunda línea de ataque. Compare su archivo abierto con las piezas que podrían responder en el extremo más lejano."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -8060,7 +8072,11 @@
       "game_ui_rules": "Touchez une pièce du plateau ou de votre réserve, puis une destination en surbrillance. Choisissez une promotion si elle est proposée.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Unleash the lion, and hunt the king.": "Lâchez le lion, et chassez le roi."
+        "Unleash the lion, and hunt the king.": "Lâchez le lion, et chassez le roi.",
+        "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "Capturer le roi adverse ou laisser l'adversaire incapable de bouger. Les différents morceaux ont des itinéraires différents à travers cette grande carte.",
+        "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "Le mouvement vertical atteint le long d'un fichier ouvert et prend une pièce ennemie. Le long mouvement peut atteindre bien au-delà des rangs avant.",
+        "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "Une capture à longue portée peut encore laisser son attaquant exposé à une réponse à courte portée.",
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Un rook ouvre une deuxième ligne d'attaque. Comparez son fichier ouvert avec les pièces qui pourraient répondre à l'extrémité."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -8096,7 +8112,11 @@
       "game_ui_rules": "बोर्ड या अपनी आरक्षित गोटियों से गोटी चुनें, फिर चमकते गंतव्य पर टैप करें। पूछे जाने पर पदोन्नति चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Unleash the lion, and hunt the king.": "शेर को छोड़ें, और राजा का शिकार करें।"
+        "Unleash the lion, and hunt the king.": "शेर को छोड़ें, और राजा का शिकार करें।",
+        "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "विरोधी राजा का मुकाबला कीजिए या विरोधी को जाने में असमर्थ रहने दें ।",
+        "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "खड़ी चाल एक खुले फ़ाइल के साथ आती है और एक दुश्मनी टुकड़े ले जाता है. लंबा चाल सामने की वर्ग के पार तक पहुँच सकती है.",
+        "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "एक पैदल फिर से उस तली वर्ग पर . एक लंबी दूरी से दूरी पकड़ अब भी एक छोटे से दूरी जवाब के लिए अपने हमले को छोड़ सकते हैं.",
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "एक हाथी हमले की दूसरी रेखा खोल देता है ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -8132,7 +8152,11 @@
       "game_ui_rules": "Toque numa peça do tabuleiro ou da sua reserva e depois num destino destacado. Escolha se deseja promover quando solicitado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Unleash the lion, and hunt the king.": "Solte o leão e cace o rei."
+        "Unleash the lion, and hunt the king.": "Solte o leão e cace o rei.",
+        "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "Capture o rei oposto ou deixe o oponente incapaz de se mover. As diferentes peças têm rotas diferentes através deste grande tabuleiro.",
+        "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "O movimento vertical alcança ao longo de um arquivo aberto e leva uma peça inimiga. O movimento longo pode alcançar bem além das fileiras da frente.",
+        "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "Um peão recupera a praça de aterragem, uma captura de longo alcance pode ainda deixar o atacante exposto a uma resposta de curto alcance.",
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "Uma torre abre uma segunda linha de ataque. Compare seu arquivo aberto com as peças que poderiam responder no extremo mais distante."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -8168,7 +8192,11 @@
       "game_ui_rules": "点击棋盘上或手中的己方棋子，再点击高亮目的地。出现提示时选择是否升变。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Unleash the lion, and hunt the king.": "放出狮子，猎杀王。"
+        "Unleash the lion, and hunt the king.": "放出狮子，猎杀王。",
+        "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board.": "不同的碎片在大盘上有着不同的路径。",
+        "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.": "垂直移动器沿着一个打开的文件, 并取取一个敌人的碎片。 长移动可以到达远超过前线。",
+        "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.": "远程捕捉仍然可以让攻击者暴露在短距离回应中",
+        "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.": "rook 打开第二线攻击。 比较它的打开文件与可以在远端回答的碎片 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -8198,5 +8226,39 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dai_shogi"
+  "game_addition_request_id_and_secret": "unpublished-example-dai_shogi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture the opposing king or leave the opponent unable to move. The different pieces have different routes across this large board."
+      },
+      {
+        "text": "The vertical mover reaches along an open file and takes an enemy piece. Long movement can reach well beyond the front ranks.",
+        "move": {
+          "from": 165,
+          "to": 45,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "text": "A pawn recaptures on that landing square. A long-range capture can still leave its attacker exposed to a short-range reply.",
+        "move": {
+          "from": 30,
+          "to": 45,
+          "piece": null,
+          "promote": false
+        }
+      },
+      {
+        "text": "A rook opens a second line of attack. Compare its open file with the pieces that could answer at the far end.",
+        "move": {
+          "from": 167,
+          "to": 47,
+          "piece": null,
+          "promote": false
+        }
+      }
+    ]
+  }
 }

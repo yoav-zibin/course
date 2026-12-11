@@ -1461,7 +1461,11 @@
       "game_logic_rules": "اللاعبان المتقابلان شريكان. في كل توزيع خمس لطشات، وتحدد البطاقة المكشوفة نوع الترامب. يجوز لحامل آس الترامب أن يستبدل إحدى بطاقاته بالمكشوفة أو يحتفظ بيده. إذا كانت المكشوفة آسًا، فالخيار للموزّع. عند البدء بغير الترامب، العب من النوع المطلوب أو العب ترامِبًا. إذا تعذر اتباع النوع، العب أي بطاقة. عند البدء بترامب، العب ترامِبًا إن استطعت. يجوز الاحتفاظ بخمسة الترامب وولد الترامب وآس القلوب عند البدء بترامب أدنى إذا لم تكن لديك بطاقة ترامِب أخرى يجب لعبها. آس القلوب ترامِب دائمًا. يفوز أعلى ترامِب باللطشة، أو أعلى بطاقة من النوع المطلوب إن لم يُلعب ترامِب، ويبدأ الفائز اللطشة التالية. في البطاقات المرقمة، الرقم الأكبر أقوى في الأنواع الحمراء والأصغر أقوى في السوداء. لكل لطشة خمس نقاط، ولأقوى بطاقة فائزة في التوزيع خمس إضافية. يفوز الفريق المتقدم الذي جمع 45 نقطة على الأقل بعد توزيع مكتمل. بعد عشرة توزيعات يفوز الأعلى نقاطًا، وتتساوى النتيجة إذا تعادل الفريقان.",
       "game_ui_rules": "العب ضمن أحد فريقين. في دورك اضغط بطاقة مميزة. عند تبديل الترامب، اضغط البطاقة التي ستعطيها أو اختر الاحتفاظ بيدك. تعرض الطاولة نوع الترامب والنتيجة والفائز باللطشة السابقة.",
       "tutorial_strings": {
-        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "يجلس الشريكان متقابلين. تعطي كل لفة من الخمس خمس نقاط وتعطي أفضل بطاقة فائزة خمساً إضافية. خمسة الحكم وولده وآس القلوب هي الأعلى. يفوز من يصل إلى 45 أو يتقدم بعد عشر جولات."
+        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "يجلس الشريكان متقابلين. تعطي كل لفة من الخمس خمس نقاط وتعطي أفضل بطاقة فائزة خمساً إضافية. خمسة الحكم وولده وآس القلوب هي الأعلى. يفوز من يصل إلى 45 أو يتقدم بعد عشر جولات.",
+        "Reach 45 points to win, or lead after ten deals.": "يفوز من يصل إلى 45 أو يتقدم بعد عشر جولات.",
+        "Player 1 · Play J♦. Lead the jack of diamonds to start the trick. Count points by tricks won together with your partner.": "اللاعب 1 · العب J♦. يؤدي جاك الماس لبدء خدعة. عد النقاط عن طريق الحيل فاز جنبا إلى جنب مع شريك حياتك.",
+        "Player 2 · Play A♥. The ace of hearts has special strength in this game. Compare its rank with the trump cards before deciding who leads next.": "اللاعب 2 · العب A♥. الآس من قلوب لديه قوة خاصة في هذه اللعبة. مقارنة ترتيبها مع بطاقات رابحة قبل أن تقرر من يقود المقبل.",
+        "Player 3 · Play J♠. Five tricks per deal score five points each, plus five for the best winning card.": "اللاعب 3 · العب J♠. تعطي كل لفة من الخمس خمس نقاط وتعطي أفضل بطاقة فائزة خمساً إضافية."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1499,7 +1503,11 @@
       "game_logic_rules": "Gegenübersitzende bilden ein Team. Jede Runde hat fünf Stiche und die offene Karte bestimmt Trumpf. Wer das Trumpfass hält, darf eine Karte gegen die offene Karte tauschen oder sein Blatt behalten. Wird ein Ass aufgedeckt, entscheidet der Geber. Wird eine Fehlfarbe angespielt, bediene die Farbe oder spiele Trumpf. Kannst du die Farbe nicht bedienen, ist jede Karte erlaubt. Wird Trumpf angespielt, spiele wenn möglich Trumpf. Trumpffünf, Trumpfbube und Herzass dürfen gegen niedrigeren Trumpf zurückgehalten werden, sofern kein anderer verpflichtender Trumpf vorhanden ist. Das Herzass zählt immer als Trumpf. Der höchste Trumpf gewinnt den Stich. Ohne Trumpf gewinnt die höchste Karte der angespielten Farbe. Der Stichgewinner spielt als Nächstes an. Bei Zahlenkarten sind hohe rote und niedrige schwarze Karten stärker. Jeder Stich zählt fünf Punkte und die stärkste Siegerkarte der Runde bringt fünf weitere. Wer nach einer Runde mit mindestens 45 Punkten führt, gewinnt. Nach zehn Runden gewinnt der höhere Punktestand. Bei Gleichstand endet das Spiel unentschieden.",
       "game_ui_rules": "Spiele in einem von zwei Teams. Tippe in deinem Zug auf eine markierte Karte. Beim Trumpftausch tippst du auf die abzugebende Karte oder wählst Blatt behalten. Auf dem Tisch stehen Trumpf, Punktestand und der Gewinner des letzten Stichs.",
       "tutorial_strings": {
-        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Partner sitzen gegenüber. Jeder der fünf Stiche bringt fünf Punkte, die beste Gewinnerkarte fünf weitere. Trumpf-Fünf, Trumpf-Bube und Herz-Ass sind die höchsten Trümpfe. Es gewinnt das Team mit 45 Punkten oder der Führung nach zehn Runden."
+        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Partner sitzen gegenüber. Jeder der fünf Stiche bringt fünf Punkte, die beste Gewinnerkarte fünf weitere. Trumpf-Fünf, Trumpf-Bube und Herz-Ass sind die höchsten Trümpfe. Es gewinnt das Team mit 45 Punkten oder der Führung nach zehn Runden.",
+        "Reach 45 points to win, or lead after ten deals.": "Es gewinnt das Team mit 45 Punkten oder der Führung nach zehn Runden.",
+        "Player 1 · Play J♦. Lead the jack of diamonds to start the trick. Count points by tricks won together with your partner.": "Spieler 1 · J♦ spielen. Führen Sie den Buben von Diamanten, um den Trick zu starten. Zählen Sie Punkte von Tricks gewonnen zusammen mit Ihrem Partner.",
+        "Player 2 · Play A♥. The ace of hearts has special strength in this game. Compare its rank with the trump cards before deciding who leads next.": "Spieler 2 · A♥ spielen. Das Herz-Ass hat besondere Stärke in diesem Spiel. Vergleichen Sie seinen Rang mit den Trumpfkarten, bevor Sie entscheiden, wer als nächstes führt.",
+        "Player 3 · Play J♠. Five tricks per deal score five points each, plus five for the best winning card.": "Spieler 3 · J♠ spielen. Jeder der fünf Stiche bringt fünf Punkte, die beste Gewinnerkarte fünf weitere."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1537,7 +1545,11 @@
       "game_logic_rules": "Los jugadores que se sientan enfrente forman pareja. Cada mano tiene cinco bazas y la carta visible fija el triunfo. Quien tiene el as de triunfo puede cambiar una carta por la visible o conservar su mano. Si se descubre un as, decide quien reparte. Ante una salida que no sea de triunfo, sigue el palo o juega triunfo. Si no puedes seguir el palo, juega cualquier carta. Si se sale de triunfo, juega triunfo si puedes. El cinco y la jota de triunfo y el as de corazones pueden reservarse ante un triunfo inferior si no tienes otro triunfo obligatorio. El as de corazones siempre cuenta como triunfo. Gana el triunfo más alto o, si no hay triunfos, la carta más alta del palo de salida. Quien gana sale en la siguiente baza. Entre las cartas numéricas, ganan los valores altos en rojos y los bajos en negros. Cada baza vale cinco puntos y la mejor carta ganadora de la mano suma otros cinco. Gana quien quede por delante con al menos 45 puntos al terminar una mano. Tras diez manos gana la mayor puntuación y, si son iguales, hay empate.",
       "game_ui_rules": "Juega en una de las dos parejas. En tu turno toca una carta resaltada. Si puedes cambiar por la carta de triunfo visible, toca la carta que quieras entregar o elige Conservar mano. La mesa muestra el triunfo, las puntuaciones y quién ganó la última baza.",
       "tutorial_strings": {
-        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Juegan parejas sentadas enfrente. Cada una de las cinco bazas vale cinco puntos y la mejor carta ganadora vale cinco más. El cinco y la jota de triunfo y el as de corazones son los triunfos mayores. Gana quien llegue a 45 o lidere tras diez manos."
+        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Juegan parejas sentadas enfrente. Cada una de las cinco bazas vale cinco puntos y la mejor carta ganadora vale cinco más. El cinco y la jota de triunfo y el as de corazones son los triunfos mayores. Gana quien llegue a 45 o lidere tras diez manos.",
+        "Reach 45 points to win, or lead after ten deals.": "Gana quien llegue a 45 o lidere tras diez manos.",
+        "Player 1 · Play J♦. Lead the jack of diamonds to start the trick. Count points by tricks won together with your partner.": "Jugador 1 · Jugar J♦. Lidera la jota de diamantes para empezar el truco. Cuenta puntos por trucos ganados junto con tu pareja.",
+        "Player 2 · Play A♥. The ace of hearts has special strength in this game. Compare its rank with the trump cards before deciding who leads next.": "Jugador 2 · Jugar A♥. El as de corazones tiene una fuerza especial en este juego. Compare su rango con las cartas de triunfo antes de decidir quién lidera a continuación.",
+        "Player 3 · Play J♠. Five tricks per deal score five points each, plus five for the best winning card.": "Jugador 3 · Jugar J♠. Cada una de las cinco bazas vale cinco puntos y la mejor carta ganadora vale cinco más."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1575,7 +1587,11 @@
       "game_logic_rules": "Les joueurs assis face à face sont partenaires. Chaque donne comporte cinq plis et la carte retournée fixe l’atout. Le détenteur de l’as d’atout peut échanger une carte contre la retournée ou garder sa main. Si un as est retourné, le donneur a le choix. Sur une entame hors atout, fournissez à la couleur ou coupez. Si vous ne pouvez pas fournir, jouez n’importe quelle carte. Sur une entame à l’atout, jouez atout si possible. Le cinq et le valet d’atout ainsi que l’as de cœur peuvent être gardés face à un atout inférieur si vous n’avez aucun autre atout obligatoire. L’as de cœur compte toujours comme atout. Le plus fort atout, ou la plus forte carte de la couleur demandée en l’absence d’atout, remporte le pli et entame le suivant. Parmi les cartes numérales, les valeurs hautes l’emportent en rouge et les basses en noir. Chaque pli vaut cinq points et la meilleure carte gagnante de la donne en ajoute cinq. La première équipe en tête avec au moins 45 points à la fin d’une donne gagne. Après dix donnes, le meilleur total gagne et des scores égaux donnent un match nul.",
       "game_ui_rules": "Jouez dans l’une des deux équipes. À votre tour, touchez une carte surlignée. Pour prendre la carte retournée, touchez la carte à céder ou choisissez Garder la main. La table indique l’atout, les scores et qui a remporté le dernier pli.",
       "tutorial_strings": {
-        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Les partenaires se font face. Chacun des cinq plis vaut cinq points, avec cinq de plus pour la meilleure carte gagnante. Le cinq et le valet d’atout puis l’as de cœur sont les plus forts. Gagnez à 45 ou en tête après dix donnes."
+        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Les partenaires se font face. Chacun des cinq plis vaut cinq points, avec cinq de plus pour la meilleure carte gagnante. Le cinq et le valet d’atout puis l’as de cœur sont les plus forts. Gagnez à 45 ou en tête après dix donnes.",
+        "Reach 45 points to win, or lead after ten deals.": "Gagnez à 45 ou en tête après dix donnes.",
+        "Player 1 · Play J♦. Lead the jack of diamonds to start the trick. Count points by tricks won together with your partner.": "Joueur 1 · Jouer J♦. Conduisez le jack de diamants pour commencer l'astuce. Comptez les points par des astuces gagnées avec votre partenaire.",
+        "Player 2 · Play A♥. The ace of hearts has special strength in this game. Compare its rank with the trump cards before deciding who leads next.": "Joueur 2 · Jouer A♥. L'as de cœur a une force spéciale dans ce jeu. Comparez son rang avec les cartes de prime avant de décider qui mène ensuite.",
+        "Player 3 · Play J♠. Five tricks per deal score five points each, plus five for the best winning card.": "Joueur 3 · Jouer J♠. Chacun des cinq plis vaut cinq points, avec cinq de plus pour la meilleure carte gagnante."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1613,7 +1629,11 @@
       "game_logic_rules": "आमने-सामने बैठे खिलाड़ी साझेदार हैं। हर बाज़ी में पाँच चालें होती हैं और खुला पत्ता तुरुप का सूट तय करता है। तुरुप का इक्का रखने वाला खिलाड़ी खुले पत्ते से एक पत्ता बदल सकता है या अपने पत्ते रख सकता है। यदि इक्का खुलता है, तो बाँटने वाला चुनता है। गैर-तुरुप से शुरुआत हो तो उसी सूट का पत्ता या तुरुप खेलें। सूट का पत्ता न हो तो कोई भी पत्ता खेलें। तुरुप से शुरुआत हो तो संभव होने पर तुरुप खेलें। कमज़ोर तुरुप के सामने तुरुप का पाँच, तुरुप का गुलाम और दिल का इक्का बचा सकते हैं, बशर्ते कोई और अनिवार्य तुरुप न हो। दिल का इक्का हमेशा तुरुप है। सबसे ऊँचा तुरुप चाल जीतता है। तुरुप न खेला जाए तो पहले सूट का सबसे ऊँचा पत्ता जीतता है। विजेता अगली चाल शुरू करता है। अंकों वाले पत्तों में लाल सूट में बड़ी संख्या और काले सूट में छोटी संख्या मज़बूत है। हर चाल के पाँच अंक हैं और बाज़ी के सबसे मज़बूत विजयी पत्ते के पाँच अतिरिक्त अंक हैं। बाज़ी के बाद कम से कम 45 अंकों के साथ आगे रहने वाली टीम जीतती है। दस बाज़ियों के बाद अधिक अंक वाली टीम जीतती है। समान अंक होने पर मुकाबला बराबर है।",
       "game_ui_rules": "दो टीमों में से एक के लिए खेलें। अपनी बारी में चिह्नित पत्ते पर टैप करें। तुरुप बदलते समय देने वाले पत्ते पर टैप करें या पत्ते रखें चुनें। मेज़ पर तुरुप, अंक और पिछली चाल का विजेता दिखता है।",
       "tutorial_strings": {
-        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "साझेदार आमने-सामने बैठते हैं। पाँच चालों में हर चाल पाँच अंक देती है और सबसे अच्छे विजेता पत्ते के पाँच अतिरिक्त अंक मिलते हैं। तुरुप का पाँच, तुरुप का गुलाम और दिल का इक्का सबसे बड़े हैं। 45 अंक या दस दौर बाद बढ़त से जीतें।"
+        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "साझेदार आमने-सामने बैठते हैं। पाँच चालों में हर चाल पाँच अंक देती है और सबसे अच्छे विजेता पत्ते के पाँच अतिरिक्त अंक मिलते हैं। तुरुप का पाँच, तुरुप का गुलाम और दिल का इक्का सबसे बड़े हैं। 45 अंक या दस दौर बाद बढ़त से जीतें।",
+        "Reach 45 points to win, or lead after ten deals.": "45 अंक या दस दौर बाद बढ़त से जीतें।",
+        "Player 1 · Play J♦. Lead the jack of diamonds to start the trick. Count points by tricks won together with your partner.": "खिलाड़ी 1 · J♦ खेलें. चाल शुरू करने के लिए ईंट का गुलाम ले जाएँ. चाल द्वारा आंकड़ाो को अपने साथी के साथ साथ जीतता है.",
+        "Player 2 · Play A♥. The ace of hearts has special strength in this game. Compare its rank with the trump cards before deciding who leads next.": "खिलाड़ी 2 · A♥ खेलें. इस खेल में हृदय के इक्का की ख़ास ताकत है ।",
+        "Player 3 · Play J♠. Five tricks per deal score five points each, plus five for the best winning card.": "खिलाड़ी 3 · J♠ खेलें. पाँच चालों में हर चाल पाँच अंक देती है और सबसे अच्छे विजेता पत्ते के पाँच अतिरिक्त अंक मिलते हैं।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1651,7 +1671,11 @@
       "game_logic_rules": "Os lugares opostos formam uma equipa. Cada mão tem cinco vazas e a carta virada define o trunfo. Quem tem o ás de trunfo pode trocar uma carta pela virada ou manter a mão. Se sair um ás, decide quem deu as cartas. Se a saída não for de trunfo, segue o naipe ou joga trunfo. Se não puderes seguir o naipe, joga qualquer carta. Se a saída for de trunfo, joga trunfo se puderes. O cinco e o valete de trunfo e o ás de copas podem ser guardados contra um trunfo inferior, desde que não tenhas outro trunfo obrigatório. O ás de copas conta sempre como trunfo. Ganha o trunfo mais alto ou, sem trunfos, a carta mais alta do naipe de saída. Quem ganha abre a vaza seguinte. Entre cartas numeradas, as mais altas vencem em naipes vermelhos e as mais baixas em naipes pretos. Cada vaza vale cinco pontos e a melhor carta vencedora da mão vale mais cinco. Ganha a equipa que liderar com pelo menos 45 pontos após uma mão. Após dez mãos, vence o maior total e pontuações iguais dão empate.",
       "game_ui_rules": "Joga numa das duas equipas. No teu turno, toca numa carta destacada. Quando houver troca de trunfo, toca na carta a entregar ou escolhe Manter a mão. A mesa mostra o trunfo, as pontuações e quem ganhou a última vaza.",
       "tutorial_strings": {
-        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Parceiros sentam-se frente a frente. Cada uma das cinco vazas vale cinco pontos e a melhor carta vencedora dá mais cinco. O cinco e o valete de trunfo e o ás de copas são os mais fortes. Vence quem chegar a 45 ou liderar após dez mãos."
+        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "Parceiros sentam-se frente a frente. Cada uma das cinco vazas vale cinco pontos e a melhor carta vencedora dá mais cinco. O cinco e o valete de trunfo e o ás de copas são os mais fortes. Vence quem chegar a 45 ou liderar após dez mãos.",
+        "Reach 45 points to win, or lead after ten deals.": "Vence quem chegar a 45 ou liderar após dez mãos.",
+        "Player 1 · Play J♦. Lead the jack of diamonds to start the trick. Count points by tricks won together with your partner.": "Jogador 1 · Jogar J♦. Leve o valete de diamantes para começar o truque. Contar pontos por truques ganhos junto com o seu parceiro.",
+        "Player 2 · Play A♥. The ace of hearts has special strength in this game. Compare its rank with the trump cards before deciding who leads next.": "Jogador 2 · Jogar A♥. O ás de corações tem força especial neste jogo. Compare sua classificação com as cartas trunfo antes de decidir quem lidera a seguir.",
+        "Player 3 · Play J♠. Five tricks per deal score five points each, plus five for the best winning card.": "Jogador 3 · Jogar J♠. Cada uma das cinco vazas vale cinco pontos e a melhor carta vencedora dá mais cinco."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1689,7 +1713,11 @@
       "game_logic_rules": "相对的座位组成一队。每局有五墩，翻开的牌决定将牌花色。持有将牌 A 的玩家可以用一张手牌换取翻开的牌，也可以保留手牌。如果翻出的是 A，则由发牌者选择。领出普通花色时，可以跟出该花色或打出将牌。无法跟出时，可以出任意牌。领出将牌时，有将牌就必须出将牌。若领出的将牌低于你手中的将牌 5、将牌 J 或红桃 A，且你没有其他必须出的将牌，可以保留这些大牌。红桃 A 始终是将牌。有将牌时由最大的将牌赢墩，否则由领出花色中最大的牌赢墩。赢家领出下一墩。数字牌中，红色花色数字越大越强，黑色花色数字越小越强。每墩得 5 分，本局最强的获胜牌再得 5 分。一局结束后，领先且达到 45 分的一方获胜。十局结束后，分数高的一方获胜，同分则平局。",
       "game_ui_rules": "加入两队中的一队。轮到你时，点按高亮的牌。可以换入翻开的牌时，点按要交出的手牌，或选择保留手牌。桌面显示将牌、比分和上一墩的赢家。",
       "tutorial_strings": {
-        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "对座搭档。每局五墩，每墩五分，赢墩牌中最大的一张再得五分。主花色 5、主花色 J 和红桃 A 是最大的三张主牌。达到 45 分获胜，打满十局时领先者获胜。"
+        "Opposite seats play as partners. Five tricks per deal score five points each, plus five for the best winning card. The trump five, trump jack and heart ace are the highest trumps. Reach 45 points to win, or lead after ten deals.": "对座搭档。每局五墩，每墩五分，赢墩牌中最大的一张再得五分。主花色 5、主花色 J 和红桃 A 是最大的三张主牌。达到 45 分获胜，打满十局时领先者获胜。",
+        "Reach 45 points to win, or lead after ten deals.": "达到 45 分获胜，打满十局时领先者获胜。",
+        "Player 1 · Play J♦. Lead the jack of diamonds to start the trick. Count points by tricks won together with your partner.": "玩家 1 · 打出 J♦. 带领钻石 J 开始戏法。 数数时与你的搭档一起赢得了计数。",
+        "Player 2 · Play A♥. The ace of hearts has special strength in this game. Compare its rank with the trump cards before deciding who leads next.": "玩家 2 · 打出 A♥. 红桃 A 在这个游戏中具有特殊的力量。 在决定下一个谁领先之前, 比较它的名次和王牌 。",
+        "Player 3 · Play J♠. Five tricks per deal score five points each, plus five for the best winning card.": "玩家 3 · 打出 J♠. 每局五墩，每墩五分，赢墩牌中最大的一张再得五分。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1824,5 +1852,30 @@
       "height": 590
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-forty_five"
+  "game_addition_request_id_and_secret": "unpublished-example-forty_five",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach 45 points to win, or lead after ten deals."
+      },
+      {
+        "text": "Player 1 · Play J♦. Lead the jack of diamonds to start the trick. Count points by tricks won together with your partner.",
+        "move": {
+          "card": 22
+        }
+      },
+      {
+        "text": "Player 2 · Play A♥. The ace of hearts has special strength in this game. Compare its rank with the trump cards before deciding who leads next.",
+        "move": {
+          "card": 38
+        }
+      },
+      {
+        "text": "Player 3 · Play J♠. Five tricks per deal score five points each, plus five for the best winning card.",
+        "move": {
+          "card": 48
+        }
+      }
+    ]
+  }
 }

@@ -1807,7 +1807,11 @@
       "game_ui_rules": "اضغط على وحدة مميزة ثم على أحد مربعاتها المعلّمة. الرقم على كل وحدة يبيّن قوتها. تظهر القوة الإجمالية لجيشك وعدد الحركات المتبقية بجوار اللوحة. إذا لم تجد حركة قانونية فمرّر دورك.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Heroscape on a small board: step, attack and out-muscle your opponent.": "نسخة تكتيكية مبسطة من Heroscape بجيشين على رقعة صغيرة: تقدم وهاجم وتفوق على خصمك.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "تنتهي المباراة عند فناء أحد الجيشين أو بعد 30 إجراءات؛ ثم يفوز الجيش ذو القوة الإجمالية الأكبر، وعند التساوي يتشارك الاثنان الفوز.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "نقل وحدة قوية إلى الأمام. يمكن أن تتصل بالعدو عاجلاً ، لكن الوحدة المعارضة يمكنها تحديها في المقابل.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "يتقدم الخصم على نفس الطريق. قارن نقاط القوة المعروضة قبل أن تقرر ما إذا كنت ستقاتل أو تنتقل إلى مكان آخر.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "أدخل المربع المحتل للهجوم. يتم حل الصدام على الفور ، وبالتالي فإن النتيجة أكثر أهمية من الوجهة المقصودة."
       },
       "client_strings": {
         "board_title": "اللوحة",
@@ -1846,7 +1850,11 @@
       "game_ui_rules": "Tippe auf eine markierte Einheit und dann auf eines ihrer markierten Felder. Die Zahl auf der Einheit gibt ihre Stärke an. Neben dem Brett stehen die Gesamtstärke deiner Armee und die verbleibenden Aktionen. Wenn du keinen legalen Zug hast, setze aus.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Heroscape on a small board: step, attack and out-muscle your opponent.": "Eine vereinfachte Taktikversion von Heroscape mit zwei Armeen auf einem kleinen Brett: ziehen, angreifen und den Gegner überwältigen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "Die Partie endet, wenn eine Armee ausgelöscht ist oder nach 30 Aktionen; dann gewinnt die Armee mit der größeren Gesamtstärke, bei Gleichstand teilen sich beide den Sieg.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Bewegen Sie eine starke Einheit nach vorne. Es kann den Feind früher kontaktieren, aber die gegnerische Einheit kann sie im Gegenzug herausfordern.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "Der Gegner rückt auf der gleichen Route. Vergleichen Sie ihre angezeigten Stärken, bevor Sie entscheiden, ob Sie kämpfen oder sich woanders bewegen.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Betreten Sie das belegte Quadrat zum Angriff. Der Kampf löst sich sofort, so dass das Ergebnis mehr zählt als das beabsichtigte Ziel."
       },
       "client_strings": {
         "board_title": "Brett",
@@ -1885,7 +1893,11 @@
       "game_ui_rules": "Toca una unidad resaltada y luego una de sus casillas marcadas. El número de cada unidad indica su fuerza. Junto al tablero verás la fuerza total y las acciones restantes. Si no tienes una jugada legal, pulsa Pasar.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Heroscape on a small board: step, attack and out-muscle your opponent.": "Una versión simplificada de Heroscape de tácticas entre dos ejércitos en un tablero pequeño: avanza, ataca y supera a tu oponente.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "La partida termina cuando un ejército queda aniquilado o tras 30 acciones; entonces gana el ejército con mayor fuerza total, y si hay igualdad se comparte la victoria.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Mueve una unidad fuerte hacia adelante. Puede contactar con el enemigo antes, pero la unidad contraria puede desafiarlo a cambio.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "El oponente avanza en la misma ruta. Compare sus puntos fuertes mostrados antes de decidir si luchar o moverse a otro lugar.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entra en la plaza ocupada para atacar. El choque se resuelve inmediatamente, por lo que el resultado importa más que el destino previsto."
       },
       "client_strings": {
         "board_title": "Tablero",
@@ -1924,7 +1936,11 @@
       "game_ui_rules": "Touchez une unité surlignée, puis une de ses cases marquées. Le nombre sur l’unité indique sa force. La force totale de votre armée et les actions restantes sont affichées près du plateau. Si aucun coup n’est possible, choisissez Passer.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Heroscape on a small board: step, attack and out-muscle your opponent.": "Une version simplifiée de Heroscape avec deux armées sur un petit plateau : avancez, attaquez et dominez votre adversaire.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "La partie se termine quand une armée est anéantie ou après 30 actions ; l'armée de plus grande force totale gagne, et en cas d'égalité la victoire est partagée.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Déplacez une unité forte vers l'avant. Elle peut contacter l'ennemi plus tôt, mais l'unité adverse peut la contester en retour.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "L'adversaire avance sur la même route. Comparez leurs forces affichées avant de décider s'il faut se battre ou déménager ailleurs.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entrez sur la place occupée pour attaquer. Le choc se résout immédiatement, donc le résultat compte plus que la destination prévue."
       },
       "client_strings": {
         "board_title": "Plateau",
@@ -1963,7 +1979,11 @@
       "game_ui_rules": "हाइलाइट की गई इकाई पर टैप करें, फिर उसके किसी चिह्नित खाने पर टैप करें। हर इकाई की संख्या उसकी शक्ति है। बोर्ड के पास सेना की कुल शक्ति और बची कार्रवाइयाँ दिखती हैं। कोई वैध चाल न हो तो बारी छोड़ें।",
       "tutorial_strings": {
         "A simplified two-army tactics version of Heroscape on a small board: step, attack and out-muscle your opponent.": "Heroscape का छोटे बोर्ड पर दो सेनाओं वाला सरल रणनीतिक संस्करण: आगे बढ़ें, हमला करें और विरोधी को मात दें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "खेल तब ख़त्म होता है जब एक सेना मिट जाए या 30 कार्रवाइयों के बाद; तब ज़्यादा कुल ताक़त वाली सेना जीतती है और बराबर होने पर जीत साझा होती है।",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "एक मज़बूत इकाई आगे बढ़ते हैं ।",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "एक ही मार्ग पर विरोधी प्रगति करता है ।",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "हमला करने के लिए व्यस्त वर्ग भरें. संघर्ष तुरंत खत्म हो जाता है, इसलिए परिणामी गंतव्य से ज़्यादा होता है."
       },
       "client_strings": {
         "board_title": "बोर्ड",
@@ -2002,7 +2022,11 @@
       "game_ui_rules": "Toque em uma unidade destacada e depois em uma de suas casas marcadas. O número em cada unidade indica sua força. A força total do seu exército e as ações restantes aparecem junto ao tabuleiro. Se não houver jogada válida, use Passar.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Heroscape on a small board: step, attack and out-muscle your opponent.": "Uma versão simplificada de Heroscape com dois exércitos num tabuleiro pequeno: avance, ataque e supere o adversário.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "A partida termina quando um exército é aniquilado ou após 30 ações; então ganha o exército com maior força total, e em caso de igualdade a vitória é partilhada.",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Mova uma unidade forte para a frente, pode contactar o inimigo mais cedo, mas a unidade oposta pode desafia-lo em troca.",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "O adversário avança na mesma rota. Compare os seus pontos fortes exibidos antes de decidir se lutar ou se mover em outro lugar.",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entre no quadrado ocupado para atacar. O choque resolve imediatamente, por isso o resultado importa mais do que o destino pretendido."
       },
       "client_strings": {
         "board_title": "Tabuleiro",
@@ -2041,7 +2065,11 @@
       "game_ui_rules": "点击高亮的单位，再点击该单位可到达的标记方格。单位上的数字表示战力。棋盘旁显示军队总战力和剩余行动次数。没有合法行动时，请选择跳过。",
       "tutorial_strings": {
         "A simplified two-army tactics version of Heroscape on a small board: step, attack and out-muscle your opponent.": "Heroscape的简化双军战术版，在小棋盘上前进、进攻并压倒对手。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "当一方军队被全歼或进行30次行动后比赛结束；总强度较大的军队获胜，总强度相等则共同获胜。",
+        "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "能够更快地与敌人联系 但对方可以以挑战回报",
+        "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "对手在同一条路线上前进。 在决定是否战斗或迁移之前, 比较他们显示的强项 。",
+        "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "输入要攻击的被占领广场。冲突立即解决,结果比预定目的地更重要。"
       },
       "client_strings": {
         "board_title": "棋盘",
@@ -2074,5 +2102,33 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-heroscape"
+  "game_addition_request_id_and_secret": "unpublished-example-heroscape",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win."
+      },
+      {
+        "text": "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.",
+        "move": {
+          "from": 15,
+          "to": 10
+        }
+      },
+      {
+        "text": "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.",
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "text": "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.",
+        "move": {
+          "from": 10,
+          "to": 5
+        }
+      }
+    ]
+  }
 }

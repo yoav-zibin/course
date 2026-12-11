@@ -1,0 +1,88 @@
+{
+  "game_id": "a4dd2a36-7836-470c-8d76-b7a9d507536b",
+  "name": "Three Thirteen",
+  "server_code_sha256": "ffc05ed116c658eacdb9e77413345c153f29b05e2d4bf2a480eda7dfec708a2f",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Eleven rounds of rummy with a changing wild card.",
+        "move": null
+      },
+      {
+        "text": "Take the three of diamonds from the discard pile. Threes are wild in this three-card round, so it can fill a gap in a meld.",
+        "move": {
+          "draw": "pile"
+        }
+      },
+      {
+        "text": "Discard the jack of spades. Keeping the wild card gives more ways to turn the remaining cards into a set or run.",
+        "move": {
+          "discard": 0
+        }
+      },
+      {
+        "text": "Player 2 draws from the deck. The face-up jack would do little to connect the cards already in hand.",
+        "move": {
+          "draw": "deck"
+        }
+      },
+      {
+        "text": "Player 2 discards the nine of clubs, reducing the value of unmatched cards they might have to score if the opponent goes out.",
+        "move": {
+          "discard": 2
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Eleven rounds of rummy with a changing wild card.": "十一轮拉米牌，万能牌每轮变化。",
+      "Take the three of diamonds from the discard pile. Threes are wild in this three-card round, so it can fill a gap in a meld.": "从丢弃堆中取出三块钻石。 三块在三张牌的圆中野生, 这样它就能填补焊接的空白。",
+      "Discard the jack of spades. Keeping the wild card gives more ways to turn the remaining cards into a set or run.": "丢弃黑桃 J。 保留野卡会提供更多方法将剩余牌变成一套或运行 。",
+      "Player 2 draws from the deck. The face-up jack would do little to connect the cards already in hand.": "玩家 2 从牌上画出。 脸部插图将无法将手头的牌连接起来 。",
+      "Player 2 discards the nine of clubs, reducing the value of unmatched cards they might have to score if the opponent goes out.": "玩家 2 丢弃梅花 9, 降低不匹配的卡片值, 如果对手退出, 他们可能得分 。"
+    },
+    "ar": {
+      "Eleven rounds of rummy with a changing wild card.": "إحدى عشرة جولة رمي بورقة حرة متغيرة.",
+      "Take the three of diamonds from the discard pile. Threes are wild in this three-card round, so it can fill a gap in a meld.": "خذ ثلاثة من الماس من كومة التخلص منها. ثلاثة هي البرية في هذه الجولة من ثلاث بطاقات، لذلك يمكن أن تملأ فجوة في مزيج.",
+      "Discard the jack of spades. Keeping the wild card gives more ways to turn the remaining cards into a set or run.": "تجاهل جاك البستوني. حفظ البطاقة البرية يعطي المزيد من الطرق لتحويل البطاقات المتبقية إلى مجموعة أو تشغيل.",
+      "Player 2 draws from the deck. The face-up jack would do little to connect the cards already in hand.": "لاعب 2 يرسم من سطح السفينة. لن يفعل جاك الوجه ما يكفي لتوصيل البطاقات الموجودة بالفعل في متناول اليد.",
+      "Player 2 discards the nine of clubs, reducing the value of unmatched cards they might have to score if the opponent goes out.": "لاعب 2 يتجاهل تسعة من الأندية، والحد من قيمة بطاقات لا مثيل لها قد تضطر إلى تسجيل إذا كان الخصم يخرج."
+    },
+    "fr": {
+      "Eleven rounds of rummy with a changing wild card.": "Onze manches de rami avec un joker changeant.",
+      "Take the three of diamonds from the discard pile. Threes are wild in this three-card round, so it can fill a gap in a meld.": "Prenez les trois diamants de la pile de déchets. Les trois sont sauvages dans ce tour de trois cartes, afin qu'il puisse combler un vide dans une mélisse.",
+      "Discard the jack of spades. Keeping the wild card gives more ways to turn the remaining cards into a set or run.": "Jeter la prise de piques. Garder la carte joker donne plus de moyens de transformer les cartes restantes en un ensemble ou un court.",
+      "Player 2 draws from the deck. The face-up jack would do little to connect the cards already in hand.": "Le joueur 2 tire du jeu. La prise face vers le haut ferait peu pour connecter les cartes déjà en main.",
+      "Player 2 discards the nine of clubs, reducing the value of unmatched cards they might have to score if the opponent goes out.": "Le joueur 2 rejette les neuf clubs, réduisant la valeur des cartes non appariées qu'ils pourraient devoir marquer si l'adversaire sort."
+    },
+    "hi": {
+      "Eleven rounds of rummy with a changing wild card.": "बदलते वाइल्ड पत्ते के साथ रमी के ग्यारह दौर।",
+      "Take the three of diamonds from the discard pile. Threes are wild in this three-card round, so it can fill a gap in a meld.": "ढेर से हीरे की तिक्की ले लो. इस तीनकार्ड दौर में तीन जंगली हैं, ताकि यह एक चक्र में भर सकते हैं.",
+      "Discard the jack of spades. Keeping the wild card gives more ways to turn the remaining cards into a set or run.": "हुकुम की गुलाम को फेंक दें. जंगली कार्ड को बनाए रखने से शेष कार्ड को सेट या चलाने का और भी तरीका निकलता है.",
+      "Player 2 draws from the deck. The face-up jack would do little to connect the cards already in hand.": "खिलाड़ी 2 डेक से आकर्षित करता है. चेहरे का मालिक कनेक्शन को पहले से ही हाथ में करने के लिए थोड़ा सा करता है.",
+      "Player 2 discards the nine of clubs, reducing the value of unmatched cards they might have to score if the opponent goes out.": "खिलाड़ी 2 क्लब के नहला को छोड़े, औऱ कार्ड के मूल्य को कम करने के लिए उन्हें अंक मिल सकते हैं यदि विरोधी बाहर जाता है."
+    },
+    "pt": {
+      "Eleven rounds of rummy with a changing wild card.": "Onze rodadas de rummy com curinga variável.",
+      "Take the three of diamonds from the discard pile. Threes are wild in this three-card round, so it can fill a gap in a meld.": "Pegue o três de diamantes da pilha de dejeção. Três são selvagens nesta rodada de três cartas, para que possa preencher um espaço em uma mistura.",
+      "Discard the jack of spades. Keeping the wild card gives more ways to turn the remaining cards into a set or run.": "Descarte o valete de espadas. Manter o wild card dá mais maneiras de transformar os cartões restantes em um conjunto ou executar.",
+      "Player 2 draws from the deck. The face-up jack would do little to connect the cards already in hand.": "O jogador 2 tira do deck. O valete face-up faria pouco para conectar as cartas já em mãos.",
+      "Player 2 discards the nine of clubs, reducing the value of unmatched cards they might have to score if the opponent goes out.": "O jogador 2 descarta o nove de clubes, reduzindo o valor de cartas incomparáveis que eles podem ter que marcar se o adversário sai."
+    },
+    "de": {
+      "Eleven rounds of rummy with a changing wild card.": "Elf Runden Rommé mit wechselndem Joker.",
+      "Take the three of diamonds from the discard pile. Threes are wild in this three-card round, so it can fill a gap in a meld.": "Nehmen Sie die Diamanten drei aus dem Ablagestapel. Drei sind wild in dieser Drei-Karten-Runde, so dass es eine Lücke in einer Meldung füllen kann.",
+      "Discard the jack of spades. Keeping the wild card gives more ways to turn the remaining cards into a set or run.": "Verwerfen Sie den Pik-Buben. Halten Sie die Wildcard gibt mehr Möglichkeiten, um die restlichen Karten in ein Set oder laufen.",
+      "Player 2 draws from the deck. The face-up jack would do little to connect the cards already in hand.": "Spieler 2 zieht aus dem Deck. Der offene Jack würde wenig tun, um die Karten bereits in der Hand zu verbinden.",
+      "Player 2 discards the nine of clubs, reducing the value of unmatched cards they might have to score if the opponent goes out.": "Spieler 2 wirft die Kreuze der neun ab, wodurch der Wert der unerreichten Karten, die sie möglicherweise haben, reduziert wird, wenn der Gegner austritt."
+    },
+    "es": {
+      "Eleven rounds of rummy with a changing wild card.": "Once rondas de rummy con comodín cambiante.",
+      "Take the three of diamonds from the discard pile. Threes are wild in this three-card round, so it can fill a gap in a meld.": "Toma el tres de diamantes de la pila de descartes. Los tres son salvajes en esta ronda de tres cartas, para que pueda llenar un hueco en una fusión.",
+      "Discard the jack of spades. Keeping the wild card gives more ways to turn the remaining cards into a set or run.": "Desechar la jota de picas. Mantener la carta salvaje da más maneras de convertir las cartas restantes en un conjunto o correr.",
+      "Player 2 draws from the deck. The face-up jack would do little to connect the cards already in hand.": "El jugador 2 saca de la baraja. El gato boca arriba haría poco para conectar las cartas que ya están en mano.",
+      "Player 2 discards the nine of clubs, reducing the value of unmatched cards they might have to score if the opponent goes out.": "El jugador 2 descarta el nueve de tréboles, reduciendo el valor de las cartas sin igual que podrían tener que anotar si el oponente sale."
+    }
+  }
+}

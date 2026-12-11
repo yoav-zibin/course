@@ -3981,7 +3981,11 @@
         "You get nine cards: three in hand, and three stacks in front of you, each a face-down card with a face-up card on it. First swap cards between your hand and your face-up cards so your best cards — tens, twos and high cards — are face up, then tap Ready.": "Recibes nueve cartas: tres en la mano y tres montones frente a ti, cada uno con una carta boca abajo y otra boca arriba encima. Primero cambia cartas entre tu mano y tus cartas boca arriba para que tus mejores cartas — dieces, doses y cartas altas — queden boca arriba, y luego toca Listo.",
         "On your turn, play a card or a set of equal cards on the pile. It must be at least as high as the top card, unless it is a two or a ten, which can be played on anything. Afterwards your hand is refilled to three cards while the stock lasts.": "En tu turno, juega una carta o un conjunto de cartas iguales sobre la pila. Debe ser al menos tan alta como la carta superior, a menos que sea un dos o un diez, que se pueden jugar sobre cualquier carta. Después, tu mano se rellena hasta tres cartas mientras dure el mazo.",
         "A ten turns the whole pile away out of play, and you play again; four equal cards on top do the same. A two resets the pile. If you cannot or will not play, you must pick up the whole pile.": "Un diez desvía toda la pila fuera del juego, y juegas otra vez; cuatro cartas iguales encima hacen lo mismo. Un dos reinicia la pila. Si no puedes o no quieres jugar, debes recoger toda la pila.",
-        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "Cuando tu mano esté vacía, juega tus cartas boca arriba de la fila de una en una. El primer jugador sin ninguna carta gana — pero tu última carta no puede ser un dos, un diez o un as."
+        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "Cuando tu mano esté vacía, juega tus cartas boca arriba de la fila de una en una. El primer jugador sin ninguna carta gana — pero tu última carta no puede ser un dos, un diez o un as.",
+        "The classic Swedish shedding game, ancestor of Shithead: match or beat the pile, turn it away with tens, empty your hand and then your row to win.": "El clásico juego sueco de descarte, antepasado de Shithead: iguala o supera la pila, desvíala con dieces y vacía tu mano y luego tu fila para ganar.",
+        "Player 1 · 10♦ → 7♦. Swap the ten into the face-up row to save a powerful pile-clearing card for later.": "Jugador 1 · 10♦ → 7♦. Cambia los diez en la fila boca arriba para guardar una poderosa carta de limpieza de montones para más tarde.",
+        "Player 1 · 9♦ → 8♠. Swap again while setup is still open. Once play begins, the face-up cards must wait until the hand is exhausted.": "Jugador 1 · 9♦ → 8♠. Cambie de nuevo mientras la configuración sigue abierta. Una vez que comience el juego, las cartas boca arriba deben esperar hasta que la mano esté agotada.",
+        "Player 1 · Ready. On your turn, play a card or a set of equal cards on the pile.": "Jugador 1 · Listo. En tu turno, juega una carta o un conjunto de cartas iguales sobre la pila."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -4055,7 +4059,11 @@
         "You get nine cards: three in hand, and three stacks in front of you, each a face-down card with a face-up card on it. First swap cards between your hand and your face-up cards so your best cards — tens, twos and high cards — are face up, then tap Ready.": "Vous recevez neuf cartes : trois en main, et trois piles devant vous, chacune avec une carte face cachée et une carte face visible dessus. Échangez d'abord des cartes entre votre main et vos cartes face visible pour que vos meilleures cartes — les dix, les deux et les cartes hautes — soient face visible, puis touchez Prêt.",
         "On your turn, play a card or a set of equal cards on the pile. It must be at least as high as the top card, unless it is a two or a ten, which can be played on anything. Afterwards your hand is refilled to three cards while the stock lasts.": "À votre tour, jouez une carte ou un ensemble de cartes égales sur la pile. Elle doit être au moins aussi haute que la carte du dessus, sauf s'il s'agit d'un deux ou d'un dix, jouables sur n'importe quelle carte. Ensuite, votre main est complétée à trois cartes tant que la pioche dure.",
         "A ten turns the whole pile away out of play, and you play again; four equal cards on top do the same. A two resets the pile. If you cannot or will not play, you must pick up the whole pile.": "Un dix détourne toute la pile hors du jeu, et vous rejouez ; quatre cartes égales sur le dessus font de même. Un deux réinitialise la pile. Si vous ne pouvez pas ou ne voulez pas jouer, vous devez ramasser toute la pile.",
-        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "Quand votre main est vide, jouez vos cartes face visible de la rangée une par une. Le premier joueur sans aucune carte gagne — mais votre dernière carte ne peut pas être un deux, un dix ou un as."
+        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "Quand votre main est vide, jouez vos cartes face visible de la rangée une par une. Le premier joueur sans aucune carte gagne — mais votre dernière carte ne peut pas être un deux, un dix ou un as.",
+        "The classic Swedish shedding game, ancestor of Shithead: match or beat the pile, turn it away with tens, empty your hand and then your row to win.": "Le jeu de défausse suédois classique, ancêtre de Shithead : égalez ou battez la pile, détournez-la avec des dix, videz votre main puis votre rangée pour gagner.",
+        "Player 1 · 10♦ → 7♦. Swap the ten into the face-up row to save a powerful pile-clearing card for later.": "Joueur 1 · 10♦ → 7♦. Transférez les dix dans la rangée face-haute pour enregistrer une carte de nettoyage de pile puissante pour plus tard.",
+        "Player 1 · 9♦ → 8♠. Swap again while setup is still open. Once play begins, the face-up cards must wait until the hand is exhausted.": "Joueur 1 · 9♦ → 8♠. Swap à nouveau pendant que la configuration est toujours ouverte. Une fois que la lecture commence, les cartes face-up doivent attendre jusqu'à ce que la main soit épuisée.",
+        "Player 1 · Ready. On your turn, play a card or a set of equal cards on the pile.": "Joueur 1 · Prêt. À votre tour, jouez une carte ou un ensemble de cartes égales sur la pile."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -4129,7 +4137,11 @@
         "You get nine cards: three in hand, and three stacks in front of you, each a face-down card with a face-up card on it. First swap cards between your hand and your face-up cards so your best cards — tens, twos and high cards — are face up, then tap Ready.": "Du bekommst neun Karten: drei auf die Hand und drei Stapel vor dir, jeder mit einer verdeckten Karte und einer offenen Karte darauf. Tausche zuerst Karten zwischen deiner Hand und deinen offenen Karten, damit deine besten Karten — Zehnen, Zweien und hohe Karten — offen liegen, und tippe dann auf Fertig.",
         "On your turn, play a card or a set of equal cards on the pile. It must be at least as high as the top card, unless it is a two or a ten, which can be played on anything. Afterwards your hand is refilled to three cards while the stock lasts.": "In deinem Zug spielst du eine Karte oder einen Satz gleicher Karten auf den Stapel. Sie muss mindestens so hoch sein wie die oberste Karte, es sei denn, es ist eine Zwei oder eine Zehn, die auf alles gespielt werden darf. Danach wird deine Hand auf drei Karten aufgefüllt, solange der Stapel reicht.",
         "A ten turns the whole pile away out of play, and you play again; four equal cards on top do the same. A two resets the pile. If you cannot or will not play, you must pick up the whole pile.": "Eine Zehn räumt den ganzen Stapel aus dem Spiel ab, und du spielst noch einmal; vier gleiche Karten obenauf tun dasselbe. Eine Zwei setzt den Stapel zurück. Wenn du nicht spielen kannst oder willst, musst du den ganzen Stapel aufnehmen.",
-        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "Wenn deine Hand leer ist, spiele deine offenen Reihenkarten eine nach der anderen. Wer zuerst gar keine Karten mehr hat, gewinnt — aber deine letzte Karte darf keine Zwei, Zehn oder Ass sein."
+        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "Wenn deine Hand leer ist, spiele deine offenen Reihenkarten eine nach der anderen. Wer zuerst gar keine Karten mehr hat, gewinnt — aber deine letzte Karte darf keine Zwei, Zehn oder Ass sein.",
+        "The classic Swedish shedding game, ancestor of Shithead: match or beat the pile, turn it away with tens, empty your hand and then your row to win.": "Das klassische schwedische Ablegespiel, Vorfahr von Shithead: Den Stapel erreichen oder schlagen, ihn mit Zehnen abräumen, Hand und dann Reihe leeren, um zu gewinnen.",
+        "Player 1 · 10♦ → 7♦. Swap the ten into the face-up row to save a powerful pile-clearing card for later.": "Spieler 1 · 10♦ → 7♦. Tausche die zehn in die offene Reihe, um eine mächtige Stapelentreinigungskarte für später zu speichern.",
+        "Player 1 · 9♦ → 8♠. Swap again while setup is still open. Once play begins, the face-up cards must wait until the hand is exhausted.": "Spieler 1 · 9♦ → 8♠. Tauschen Sie erneut, während die Einrichtung noch offen ist. Sobald das Spiel beginnt, müssen die offenen Karten warten, bis die Hand erschöpft ist.",
+        "Player 1 · Ready. On your turn, play a card or a set of equal cards on the pile.": "Spieler 1 · Fertig. In deinem Zug spielst du eine Karte oder einen Satz gleicher Karten auf den Stapel."
       },
       "client_strings": {
         "waiting_platform": "Warten auf die Plattform…",
@@ -4203,7 +4215,11 @@
         "You get nine cards: three in hand, and three stacks in front of you, each a face-down card with a face-up card on it. First swap cards between your hand and your face-up cards so your best cards — tens, twos and high cards — are face up, then tap Ready.": "Você recebe nove cartas: três na mão e três montes à sua frente, cada um com uma carta virada para baixo e outra virada para cima. Primeiro troque cartas entre a sua mão e as cartas viradas para cima para que as suas melhores cartas — dez, dois e cartas altas — fiquem viradas para cima, e depois toque em Pronto.",
         "On your turn, play a card or a set of equal cards on the pile. It must be at least as high as the top card, unless it is a two or a ten, which can be played on anything. Afterwards your hand is refilled to three cards while the stock lasts.": "Na sua vez, jogue uma carta ou um conjunto de cartas iguais sobre a pilha. Ela deve ser pelo menos tão alta quanto a carta do topo, a menos que seja um dois ou um dez, que podem ser jogados sobre qualquer carta. Depois, a sua mão é reabastecida até três cartas enquanto durar o monte.",
         "A ten turns the whole pile away out of play, and you play again; four equal cards on top do the same. A two resets the pile. If you cannot or will not play, you must pick up the whole pile.": "Um dez desvia a pilha inteira para fora do jogo, e você joga novamente; quatro cartas iguais no topo fazem o mesmo. Um dois reinicia a pilha. Se não puder ou não quiser jogar, você deve recolher a pilha inteira.",
-        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "Quando a sua mão estiver vazia, jogue as cartas viradas para cima da fila, uma de cada vez. O primeiro jogador sem nenhuma carta vence — mas a sua última carta não pode ser um dois, um dez ou um ás."
+        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "Quando a sua mão estiver vazia, jogue as cartas viradas para cima da fila, uma de cada vez. O primeiro jogador sem nenhuma carta vence — mas a sua última carta não pode ser um dois, um dez ou um ás.",
+        "The classic Swedish shedding game, ancestor of Shithead: match or beat the pile, turn it away with tens, empty your hand and then your row to win.": "O clássico jogo sueco de descarte, ancestral de Shithead: iguale ou supere a pilha, desvie-a com dez, esvazie a sua mão e depois a sua fila para vencer.",
+        "Player 1 · 10♦ → 7♦. Swap the ten into the face-up row to save a powerful pile-clearing card for later.": "Jogador 1 · 10♦ → 7♦. Troque o dez na linha face-up para salvar um poderoso cartão de limpeza de pilha para mais tarde.",
+        "Player 1 · 9♦ → 8♠. Swap again while setup is still open. Once play begins, the face-up cards must wait until the hand is exhausted.": "Jogador 1 · 9♦ → 8♠. Troque novamente enquanto a configuração ainda está aberta. Uma vez que a jogada começa, as cartas face-up devem esperar até que a mão esteja esgotada.",
+        "Player 1 · Ready. On your turn, play a card or a set of equal cards on the pile.": "Jogador 1 · Pronto. Na sua vez, jogue uma carta ou um conjunto de cartas iguais sobre a pilha."
       },
       "client_strings": {
         "waiting_platform": "Aguardando a plataforma…",
@@ -4277,7 +4293,11 @@
         "You get nine cards: three in hand, and three stacks in front of you, each a face-down card with a face-up card on it. First swap cards between your hand and your face-up cards so your best cards — tens, twos and high cards — are face up, then tap Ready.": "你有九张牌：三张手牌，以及面前三叠牌，每叠一张扣着的牌上面压一张明牌。先在手牌和明牌之间换牌，让你最好的牌——10、2 和大牌——成为明牌，然后点“就绪”。",
         "On your turn, play a card or a set of equal cards on the pile. It must be at least as high as the top card, unless it is a two or a ten, which can be played on anything. Afterwards your hand is refilled to three cards while the stock lasts.": "轮到你时，在牌堆上打出一张牌或一组点数相同的牌。它必须不小于顶牌，除非是 2 或 10，它们可以打在任何牌上。之后，只要牌堆还有牌，你的手牌就会补到三张。",
         "A ten turns the whole pile away out of play, and you play again; four equal cards on top do the same. A two resets the pile. If you cannot or will not play, you must pick up the whole pile.": "打出一张 10 会把整个牌堆转走出局，然后由你再打；顶上四张点数相同的牌也有同样效果。2 会重置牌堆。如果你不能或不想打牌，就必须收走整个牌堆。",
-        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "当你的手牌打空时，逐张打出你牌列中的明牌。第一个一张牌都不剩的玩家获胜——但你的最后一张牌不能是 2、10 或 A。"
+        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "当你的手牌打空时，逐张打出你牌列中的明牌。第一个一张牌都不剩的玩家获胜——但你的最后一张牌不能是 2、10 或 A。",
+        "The classic Swedish shedding game, ancestor of Shithead: match or beat the pile, turn it away with tens, empty your hand and then your row to win.": "经典的瑞典出牌游戏，Shithead 的鼻祖：跟上或压过牌堆，用 10 把牌堆转走，先清空手牌再清空格子获胜。",
+        "Player 1 · 10♦ → 7♦. Swap the ten into the face-up row to save a powerful pile-clearing card for later.": "玩家 1 · 10♦ → 7♦. 10号换到正面排 省下一张强大的清理卡 以后再用",
+        "Player 1 · 9♦ → 8♠. Swap again while setup is still open. Once play begins, the face-up cards must wait until the hand is exhausted.": "玩家 1 · 9♦ → 8♠. 设置仍然打开时再次交换。 一旦播放开始, 脸部卡片必须等到手精疲力尽 。",
+        "Player 1 · Ready. On your turn, play a card or a set of equal cards on the pile.": "玩家 1 · 就绪. 轮到你时，在牌堆上打出一张牌或一组点数相同的牌。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -4351,7 +4371,11 @@
         "You get nine cards: three in hand, and three stacks in front of you, each a face-down card with a face-up card on it. First swap cards between your hand and your face-up cards so your best cards — tens, twos and high cards — are face up, then tap Ready.": "आपको नौ पत्ते मिलते हैं: तीन हाथ में, और सामने तीन ढेर, हर ढेर में एक उल्टा पत्ता और उसके ऊपर एक खुला पत्ता। पहले अपने हाथ और खुले पत्तों के बीच अदला-बदली करें ताकि आपके सबसे अच्छे पत्ते — दहले, दुक्कियाँ और बड़े पत्ते — खुले रहें, फिर तैयार छूएँ।",
         "On your turn, play a card or a set of equal cards on the pile. It must be at least as high as the top card, unless it is a two or a ten, which can be played on anything. Afterwards your hand is refilled to three cards while the stock lasts.": "अपनी बारी पर ढेर पर एक पत्ता या समान पत्तों का समूह खेलें। वह शीर्ष पत्ते के कम से कम बराबर होना चाहिए, जब तक कि वह दुक्की या दहला न हो, जो किसी भी पत्ते पर खेला जा सकता है। इसके बाद, जब तक गड्डी है, आपका हाथ तीन पत्तों तक फिर भर जाता है।",
         "A ten turns the whole pile away out of play, and you play again; four equal cards on top do the same. A two resets the pile. If you cannot or will not play, you must pick up the whole pile.": "दहला पूरे ढेर को खेल से हटा देता है, और आप फिर खेलते हैं; ऊपर के चार समान पत्ते भी यही करते हैं। दुक्की ढेर को फिर से शुरू करती है। यदि आप खेल नहीं सकते या नहीं चाहते, तो आपको पूरा ढेर उठाना होगा।",
-        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "जब आपका हाथ खाली हो जाए, तो पंक्ति के खुले पत्ते एक-एक करके खेलें। जिसके पास कोई पत्ता न बचे वह जीतता है — लेकिन आपका अंतिम पत्ता दुक्की, दहला या इक्का नहीं हो सकता।"
+        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "जब आपका हाथ खाली हो जाए, तो पंक्ति के खुले पत्ते एक-एक करके खेलें। जिसके पास कोई पत्ता न बचे वह जीतता है — लेकिन आपका अंतिम पत्ता दुक्की, दहला या इक्का नहीं हो सकता।",
+        "The classic Swedish shedding game, ancestor of Shithead: match or beat the pile, turn it away with tens, empty your hand and then your row to win.": "क्लासिक स्वीडिश पत्ते-त्याग खेल, Shithead का पूर्वज: ढेर के बराबर या उससे बड़ा पत्ता खेलें, दहले से ढेर हटाएँ, पहले हाथ और फिर अपनी पंक्ति खाली करके जीतें।",
+        "Player 1 · 10♦ → 7♦. Swap the ten into the face-up row to save a powerful pile-clearing card for later.": "खिलाड़ी 1 · 10♦ → 7♦. सामने के हिस्से में दस में बदलता है ताकि बाद के लिए एक शक्तिशाली ढेर को सहेजने के लिए.",
+        "Player 1 · 9♦ → 8♠. Swap again while setup is still open. Once play begins, the face-up cards must wait until the hand is exhausted.": "खिलाड़ी 1 · 9♦ → 8♠. जब तक सेटअप खुला है, फिर से क्लिक करें. एक बार जब तक कि खेल प्रारंभ नहीं हो जाता, चेहरे का कार्ड तब तक इंतजार करें जब तक कि हाथ थक न जाए.",
+        "Player 1 · Ready. On your turn, play a card or a set of equal cards on the pile.": "खिलाड़ी 1 · तैयार. अपनी बारी पर ढेर पर एक पत्ता या समान पत्तों का समूह खेलें।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
@@ -4425,7 +4449,11 @@
         "You get nine cards: three in hand, and three stacks in front of you, each a face-down card with a face-up card on it. First swap cards between your hand and your face-up cards so your best cards — tens, twos and high cards — are face up, then tap Ready.": "تحصل على تسع بطاقات: ثلاث في يدك، وثلاث أكوام أمامك، في كل كومة بطاقة مقلوبة وفوقها بطاقة مكشوفة. أولًا بدّل البطاقات بين يدك وبطاقاتك المكشوفة حتى تكون أفضل بطاقاتك — العشرات والاثنينات والبطاقات العالية — مكشوفة، ثم المس جاهز.",
         "On your turn, play a card or a set of equal cards on the pile. It must be at least as high as the top card, unless it is a two or a ten, which can be played on anything. Afterwards your hand is refilled to three cards while the stock lasts.": "في دورك، العب بطاقة أو مجموعة بطاقات متساوية على الكومة. يجب أن تكون على الأقل بعلو البطاقة العليا، ما لم تكن اثنين أو عشرة، إذ يمكن لعبهما على أي بطاقة. بعد ذلك تُستكمل يدك إلى ثلاث بطاقات ما دامت الرزمة موجودة.",
         "A ten turns the whole pile away out of play, and you play again; four equal cards on top do the same. A two resets the pile. If you cannot or will not play, you must pick up the whole pile.": "العشرة تحوّل الكومة بأكملها خارج اللعب، وتلعب مرة أخرى؛ وأربع بطاقات متساوية في الأعلى تفعل الشيء نفسه. الاثنان يعيد ضبط الكومة. إذا لم تستطع اللعب أو لم ترغب فيه، فيجب أن تأخذ الكومة بأكملها.",
-        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "عندما تفرغ يدك، العب بطاقات صفّك المكشوفة واحدة تلو الأخرى. أول لاعب لا يملك أي بطاقة يفوز — لكن بطاقتك الأخيرة لا يمكن أن تكون اثنين أو عشرة أو آسًا."
+        "When your hand is empty, play your face-up row cards one at a time. The first player with no cards at all wins — but your last card may not be a two, ten or ace.": "عندما تفرغ يدك، العب بطاقات صفّك المكشوفة واحدة تلو الأخرى. أول لاعب لا يملك أي بطاقة يفوز — لكن بطاقتك الأخيرة لا يمكن أن تكون اثنين أو عشرة أو آسًا.",
+        "The classic Swedish shedding game, ancestor of Shithead: match or beat the pile, turn it away with tens, empty your hand and then your row to win.": "لعبة التخلص السويدية الكلاسيكية، سلف Shithead: طابق الكومة أو تجاوزها، وحوّلها بالعشرات، وفرّغ يدك ثم صفّك لتفوز.",
+        "Player 1 · 10♦ → 7♦. Swap the ten into the face-up row to save a powerful pile-clearing card for later.": "اللاعب 1 · 10♦ → 7♦. قم بمبادلة العشرة في الصف المواجه للوجه لحفظ بطاقة قوية لإزالة الكومة في وقت لاحق.",
+        "Player 1 · 9♦ → 8♠. Swap again while setup is still open. Once play begins, the face-up cards must wait until the hand is exhausted.": "اللاعب 1 · 9♦ → 8♠. مبادلة مرة أخرى في حين لا يزال الإعداد مفتوحا. بمجرد بدء اللعب، يجب أن تنتظر بطاقات الوجه حتى يتم استنفاد اليد.",
+        "Player 1 · Ready. On your turn, play a card or a set of equal cards on the pile.": "اللاعب 1 · جاهز. في دورك، العب بطاقة أو مجموعة بطاقات متساوية على الكومة."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -4647,5 +4675,36 @@
       "move_ms": 260,
       "scene_transitions": true
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The classic Swedish shedding game, ancestor of Shithead: match or beat the pile, turn it away with tens, empty your hand and then your row to win."
+      },
+      {
+        "text": "Player 1 · 10♦ → 7♦. Swap the ten into the face-up row to save a powerful pile-clearing card for later.",
+        "move": {
+          "swap": {
+            "hand": 2,
+            "up": 0
+          }
+        }
+      },
+      {
+        "text": "Player 1 · 9♦ → 8♠. Swap again while setup is still open. Once play begins, the face-up cards must wait until the hand is exhausted.",
+        "move": {
+          "swap": {
+            "hand": 2,
+            "up": 1
+          }
+        }
+      },
+      {
+        "text": "Player 1 · Ready. On your turn, play a card or a set of equal cards on the pile.",
+        "move": {
+          "ready": true
+        }
+      }
+    ]
   }
 }

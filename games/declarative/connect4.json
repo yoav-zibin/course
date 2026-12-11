@@ -1707,7 +1707,10 @@
       "game_logic_rules": "Elige una columna para soltar una ficha. Conecta cuatro en horizontal, vertical o diagonal. Si se llena el tablero, hay empate.",
       "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
       "tutorial_strings": {
-        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Elige una columna para soltar una ficha. Conecta cuatro en horizontal, vertical o diagonal. Si se llena el tablero, hay empate."
+        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Elige una columna para soltar una ficha. Conecta cuatro en horizontal, vertical o diagonal. Si se llena el tablero, hay empate.",
+        "Connect four horizontally, vertically or diagonally.": "Conecta cuatro en horizontal, vertical o diagonal.",
+        "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "Jugador 1 · Casilla 4. Suelta el primer disco en la columna central. Un disco central puede contribuir a líneas horizontales y diagonales, así como verticales.",
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Jugador 2 · Casilla 4. Suelta la respuesta en la misma columna. Aterriza sobre el primer disco y detiene una pila vertical ininterrumpida desde allí."
       },
       "client_strings": {
         "title": "Cuatro en línea",
@@ -1735,7 +1738,10 @@
       "game_logic_rules": "Choisissez une colonne pour lâcher un jeton. Alignez quatre jetons horizontalement, verticalement ou en diagonale. Grille pleine : match nul.",
       "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
       "tutorial_strings": {
-        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Choisissez une colonne pour lâcher un jeton. Alignez quatre jetons horizontalement, verticalement ou en diagonale. Grille pleine : match nul."
+        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Choisissez une colonne pour lâcher un jeton. Alignez quatre jetons horizontalement, verticalement ou en diagonale. Grille pleine : match nul.",
+        "Connect four horizontally, vertically or diagonally.": "Alignez quatre jetons horizontalement, verticalement ou en diagonale.",
+        "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "Joueur 1 · Case 4. Déposer le premier disque dans la colonne centrale. Un disque central peut contribuer aux lignes horizontales et diagonales ainsi qu'à celles verticales.",
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Joueur 2 · Case 4. Laisser tomber la réponse dans la même colonne. Elle se pose au-dessus du premier disque et empêche une pile verticale ininterrompue de commencer là."
       },
       "client_strings": {
         "title": "Puissance quatre",
@@ -1763,7 +1769,10 @@
       "game_logic_rules": "Wähle eine Spalte zum Einwerfen. Verbinde vier waagerecht, senkrecht oder diagonal. Ein volles Brett bedeutet unentschieden.",
       "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
       "tutorial_strings": {
-        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Wähle eine Spalte zum Einwerfen. Verbinde vier waagerecht, senkrecht oder diagonal. Ein volles Brett bedeutet unentschieden."
+        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Wähle eine Spalte zum Einwerfen. Verbinde vier waagerecht, senkrecht oder diagonal. Ein volles Brett bedeutet unentschieden.",
+        "Connect four horizontally, vertically or diagonally.": "Verbinde vier waagerecht, senkrecht oder diagonal.",
+        "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "Spieler 1 · Feld 4. Die erste Scheibe in der Zentralsäule fallen lassen. Eine Mittelscheibe kann zu horizontalen und diagonalen Linien sowie vertikalen Linien beitragen.",
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Spieler 2 · Feld 4. Lassen Sie die Antwort in der gleichen Spalte fallen. Sie landet über der ersten Disc und stoppt einen ununterbrochenen vertikalen Stapel, der dort startet."
       },
       "client_strings": {
         "title": "Vier gewinnt",
@@ -1791,7 +1800,10 @@
       "game_logic_rules": "Escolha uma coluna para soltar uma ficha. Ligue quatro na horizontal, vertical ou diagonal. Tabuleiro cheio dá empate.",
       "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
       "tutorial_strings": {
-        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Escolha uma coluna para soltar uma ficha. Ligue quatro na horizontal, vertical ou diagonal. Tabuleiro cheio dá empate."
+        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "Escolha uma coluna para soltar uma ficha. Ligue quatro na horizontal, vertical ou diagonal. Tabuleiro cheio dá empate.",
+        "Connect four horizontally, vertically or diagonally.": "Ligue quatro na horizontal, vertical ou diagonal.",
+        "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "Jogador 1 · Casa 4. Largue o primeiro disco na coluna central. Um disco central pode contribuir para linhas horizontais e diagonais, bem como vertical.",
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "Jogador 2 · Casa 4. Largue a resposta na mesma coluna. Aterriza acima do primeiro disco e impede que uma pilha vertical ininterrupta comece lá."
       },
       "client_strings": {
         "title": "Quatro em linha",
@@ -1819,7 +1831,10 @@
       "game_logic_rules": "选择一列落子。横、竖或斜向连成四子获胜。满盘则平局。",
       "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
       "tutorial_strings": {
-        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "选择一列落子。横、竖或斜向连成四子获胜。满盘则平局。"
+        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "选择一列落子。横、竖或斜向连成四子获胜。满盘则平局。",
+        "Connect four horizontally, vertically or diagonally.": "横、竖或斜向连成四子获胜。",
+        "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "玩家 1 · 格4. 将第一张盘放在中央柱中。 中心盘可以帮助水平线和对角线以及垂直线。",
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "玩家 2 · 格4. 在同一列中将回复丢弃。 它会从第一个盘子上方, 从开始停止一个连续垂直的堆叠 。"
       },
       "client_strings": {
         "title": "四子棋",
@@ -1847,7 +1862,10 @@
       "game_logic_rules": "गोटी गिराने के लिए स्तंभ चुनें। चार गोटियाँ क्षैतिज, लंबवत या तिरछी जोड़ें। भरा बोर्ड बराबरी है।",
       "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
       "tutorial_strings": {
-        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "गोटी गिराने के लिए स्तंभ चुनें। चार गोटियाँ क्षैतिज, लंबवत या तिरछी जोड़ें। भरा बोर्ड बराबरी है।"
+        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "गोटी गिराने के लिए स्तंभ चुनें। चार गोटियाँ क्षैतिज, लंबवत या तिरछी जोड़ें। भरा बोर्ड बराबरी है।",
+        "Connect four horizontally, vertically or diagonally.": "चार गोटियाँ क्षैतिज, लंबवत या तिरछी जोड़ें।",
+        "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "खिलाड़ी 1 · खाना 4. मध्य स्तंभ में प्रथम डिस्क छोड़ें. एक केंद्र डिस्क क्षैतिज और अनर्जित पंक्तियाँ और अनुलंबियों में योगदान दे सकता है.",
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "खिलाड़ी 2 · खाना 4. जवाब एक ही स्तम्भ में छोड़ें. यह देश प्रथम डिस्क के ऊपर के देश छोड़ देता है और वहाँ से शुरू होने से रोके ."
       },
       "client_strings": {
         "title": "चार जोड़ें",
@@ -1875,7 +1893,10 @@
       "game_logic_rules": "اختر عمودًا لإسقاط قرص. صِل أربعة أفقيًا أو عموديًا أو قطريًا. امتلاء اللوحة يعني التعادل.",
       "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
       "tutorial_strings": {
-        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "اختر عمودًا لإسقاط قرص. صِل أربعة أفقيًا أو عموديًا أو قطريًا. امتلاء اللوحة يعني التعادل."
+        "Choose a column to drop a disc. Connect four horizontally, vertically or diagonally. A full board is a draw.": "اختر عمودًا لإسقاط قرص. صِل أربعة أفقيًا أو عموديًا أو قطريًا. امتلاء اللوحة يعني التعادل.",
+        "Connect four horizontally, vertically or diagonally.": "صِل أربعة أفقيًا أو عموديًا أو قطريًا.",
+        "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.": "اللاعب 1 · الخانة 4. إسقاط القرص الأول في العمود المركزي. يمكن أن يساهم القرص المركزي في الخطوط الأفقية والقطرية وكذلك الخطوط العمودية.",
+        "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.": "اللاعب 2 · الخانة 4. إسقاط الرد في نفس العمود. إنه ينزل فوق القرص الأول ويوقف كومة عمودية دون انقطاع من البدء هناك."
       },
       "client_strings": {
         "title": "أربعة متصلة",
@@ -1897,5 +1918,24 @@
         "move_to": "انتقل إلى الصف {r}، العمود {c}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Connect four horizontally, vertically or diagonally."
+      },
+      {
+        "text": "Player 1 · Cell 4. Drop the first disc in the central column. A center disc can contribute to horizontal and diagonal lines as well as vertical ones.",
+        "move": {
+          "column": 3
+        }
+      },
+      {
+        "text": "Player 2 · Cell 4. Drop the reply in the same column. It lands above the first disc and stops an uninterrupted vertical stack from starting there.",
+        "move": {
+          "column": 3
+        }
+      }
+    ]
   }
 }

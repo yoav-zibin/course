@@ -2553,7 +2553,11 @@
       "game_ui_rules": "المس ثلاثة ألوان لتكوين تخمين. المس خانة ممتلئة لإفراغها؛ يملأ اللون التالي أول خانة فارغة. اضغط على «تخمين» لرؤية العددين. راجع التخمينات السابقة من زري السجل أثناء دورك أو من إعادة عرض المباراة بعد انتهائها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "المس الألوان لبناء صف واقرأ الأوتاد السوداء والبيضاء لتضييق الخناق على الشفرة."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "المس الألوان لبناء صف واقرأ الأوتاد السوداء والبيضاء لتضييق الخناق على الشفرة.",
+        "The first player to reproduce the code exactly wins.": "أول من يطابق الشفرة بدقة يفوز.",
+        "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "اللاعب 1 · اللون 2 → اللون 1 → اللون 2 → خمّن. ابدأ بنمط ثلاثي الألوان لجمع المعلومات. تعني الأوتاد السوداء اللون والموضع الصحيح ؛ الأوتاد البيضاء تعني اللون الصحيح في مكان آخر.",
+        "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "اللاعب 1 · التخمين · 102. تغيير اللون الأخير فقط. مقارنة ردود الفعل الجديدة مع الصف السابق يعزل ما أنجز هذا التغيير.",
+        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "اللاعب 1 · التخمين · 100. تُقيّم الأوتاد السوداء والبيضاء كل تخمين."
       },
       "client_strings": {
         "round_left": "تخميناتك المتبقية: {n}",
@@ -2589,7 +2593,11 @@
       "game_ui_rules": "Tippe drei Farben für deinen Tipp an. Tippe ein belegtes Feld an, um es zu leeren; die nächste Farbe kommt ins erste freie Feld. Drücke „Raten“, um beide Anzahlen zu sehen. Frühere Tipps findest du im Verlauf während deines Zugs oder nach der Partie in der Wiederholung.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Tippe Farben an, um eine Zeile zu bauen, und lies die schwarzen und weißen Stifte, um den Code einzukreisen."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Tippe Farben an, um eine Zeile zu bauen, und lies die schwarzen und weißen Stifte, um den Code einzukreisen.",
+        "The first player to reproduce the code exactly wins.": "Wer zuerst den Code genau trifft, gewinnt.",
+        "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "Spieler 1 · Farbe 2 → Farbe 1 → Farbe 2 → Raten. Beginnen Sie mit einem Drei-Farben-Muster, um Informationen zu sammeln. Schwarze Stifte bedeuten richtige Farbe und Position; weiße Stifte bedeuten richtige Farbe anderswo.",
+        "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "Spieler 1 · Tipp · 102. Ändern Sie nur die letzte Farbe. Vergleicht man das neue Feedback mit der vorherigen Zeile, isoliert man, was diese Änderung bewirkt hat.",
+        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "Spieler 1 · Tipp · 100. Schwarze und weiße Stifte bewerten jeden Tipp."
       },
       "client_strings": {
         "round_left": "Verbleibende Tipps für dich: {n}",
@@ -2625,7 +2633,11 @@
       "game_ui_rules": "Toca tres colores para formar un intento. Toca una casilla llena para vaciarla; el siguiente color ocupa la primera casilla vacía. Pulsa Adivinar para ver ambos recuentos. Usa los botones de historial durante tu turno y la repetición al terminar para ver intentos anteriores.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toca colores para formar una fila y lee las clavijas negras y blancas para acorralar el código."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toca colores para formar una fila y lee las clavijas negras y blancas para acorralar el código.",
+        "The first player to reproduce the code exactly wins.": "Gana quien reproduzca el código exactamente primero.",
+        "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "Jugador 1 · Color 2 → Color 1 → Color 2 → Adivinar. Empieza con un patrón de tres colores para reunir información. Las clavijas negras significan color y posición correctas; las clavijas blancas significan color derecho en cualquier otro lugar.",
+        "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "Jugador 1 · Intento · 102. Cambiar sólo el último color. Comparar la nueva retroalimentación con la fila anterior aísla lo que ese cambio logró.",
+        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "Jugador 1 · Intento · 100. Las clavijas negras y blancas puntúan cada intento."
       },
       "client_strings": {
         "round_left": "Intentos que te quedan: {n}",
@@ -2661,7 +2673,11 @@
       "game_ui_rules": "Touchez trois couleurs pour composer votre proposition. Touchez une case remplie pour la vider ; la couleur suivante occupe la première case libre. Validez pour voir les deux décomptes. Pour revoir les anciens essais, utilisez les boutons d’historique à votre tour ou le replay après la partie.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Touchez des couleurs pour composer une rangée, puis lisez les pions noirs et blancs pour cerner le code."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Touchez des couleurs pour composer une rangée, puis lisez les pions noirs et blancs pour cerner le code.",
+        "The first player to reproduce the code exactly wins.": "Le premier qui reproduit le code exactement gagne.",
+        "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "Joueur 1 · Couleur 2 → Couleur 1 → Couleur 2 → Deviner. Commencez par un motif de trois couleurs pour recueillir des informations. Pegs noirs signifient la bonne couleur et la position; Pegs blancs signifient la bonne couleur ailleurs.",
+        "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "Joueur 1 · Proposition · 102. Changer seulement la dernière couleur. Comparer les nouvelles réactions avec la ligne précédente isole ce que ce changement a accompli.",
+        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "Joueur 1 · Proposition · 100. Des pions noirs et blancs notent chaque proposition."
       },
       "client_strings": {
         "round_left": "Propositions restantes pour vous : {n}",
@@ -2697,7 +2713,11 @@
       "game_ui_rules": "अनुमान बनाने के लिए तीन रंग छुएँ। भरा स्थान खाली करने के लिए उसे छुएँ। अगला रंग पहले खाली स्थान में जाएगा। दोनों गिनतियाँ देखने के लिए अनुमान भेजें। पहले के अनुमान अपनी बारी पर इतिहास में या मैच के बाद रीप्ले में देखें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "रंग छूकर पंक्ति बनाएँ और काली-सफेद खूंटियाँ पढ़कर कोड को घेरें।"
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "रंग छूकर पंक्ति बनाएँ और काली-सफेद खूंटियाँ पढ़कर कोड को घेरें।",
+        "The first player to reproduce the code exactly wins.": "जो पहले कोड को ठीक-ठीक बना दे वही जीतता है।",
+        "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "खिलाड़ी 1 · रंग 2 → रंग 1 → रंग 2 → अनुमान लगाएँ. जानकारी इकट्ठी करने के लिए तीन रंग पैटर्न से शुरू करें. काला खेल्स का अर्थ है सही रंग तथा स्थान; सफेद खे- खेड़ों का अर्थ है कहीं कहीं कहीं भी रंग.",
+        "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "खिलाड़ी 1 · अनुमान · 102. सिर्फ अंतिम रंग बदलें. नया फ़ीडबैक पिछले पंक्ति के साथ को अलग करता है जो परिवर्तन को पूरा करता है.",
+        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "खिलाड़ी 1 · अनुमान · 100. हर अनुमान पर काली और सफेद खूंटियाँ मिलती हैं।"
       },
       "client_strings": {
         "round_left": "आपके शेष अनुमान: {n}",
@@ -2733,7 +2753,11 @@
       "game_ui_rules": "Toque em três cores para montar um palpite. Toque em um espaço preenchido para esvaziá-lo; a próxima cor ocupa o primeiro espaço vazio. Toque em Adivinhar para ver as duas contagens. Consulte os palpites anteriores no histórico durante sua vez ou na repetição ao fim da partida.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toque nas cores para montar uma fileira e leia os pinos pretos e brancos para cercar o código."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toque nas cores para montar uma fileira e leia os pinos pretos e brancos para cercar o código.",
+        "The first player to reproduce the code exactly wins.": "Vence quem reproduzir o código exatamente primeiro.",
+        "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "Jogador 1 · Cor 2 → Cor 1 → Cor 2 → Adivinhar. Comece com um padrão de três cores para coletar informações. Os pinos pretos significam cor e posição direita; os pinos brancos significam cor direita em outro lugar.",
+        "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "Jogador 1 · Palpite · 102. Mudar apenas a última cor. Comparando o novo feedback com a linha anterior isola o que essa mudança realizou.",
+        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "Jogador 1 · Palpite · 100. Pinos pretos e brancos avaliam cada palpite."
       },
       "client_strings": {
         "round_left": "Palpites restantes para você: {n}",
@@ -2769,7 +2793,11 @@
       "game_ui_rules": "点选三次颜色组成猜测。点按已填的位置即可清空，下一次选择会填入第一个空位。点按“猜测”查看两项计数。轮到你时可使用历史按钮，对局结束后可通过回放查看之前的猜测。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "点选颜色组成一排，阅读黑白棋子，逐步锁定密码。"
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "点选颜色组成一排，阅读黑白棋子，逐步锁定密码。",
+        "The first player to reproduce the code exactly wins.": "对局隐藏着一个由 3 个棋子组成的秘密密码，颜色可以重复。玩家轮流点选颜色组成一排猜测。每次猜测后都会评分：黑棋子表示颜色和位置都正确，白棋子表示颜色正确但位置错误。第一个完整复现密码的人获胜。每名玩家有 8 次猜测机会。单人模式中用完即告失败；多人竞赛中，所有人都用完则为平局。",
+        "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.": "玩家 1 · 颜色 2 → 颜色 1 → 颜色 2 → 猜测. 以三色模式开始收集信息。 黑色钉意味着正确的颜色和位置; 白色钉意味着其他地方的正确颜色 。",
+        "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.": "玩家 1 · 猜测 · 102. 只更改最后的颜色。 比较新反馈与上行的比较, 将分隔该变化完成的内容 。",
+        "Player 1 · Guess · 100. Black and white pegs grade every guess.": "玩家 1 · 猜测 · 100. 每次猜测都会用黑白棋子评分。"
       },
       "client_strings": {
         "round_left": "你还剩 {n} 次猜测",
@@ -2799,5 +2827,42 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-mini_mastermind"
+  "game_addition_request_id_and_secret": "unpublished-example-mini_mastermind",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to reproduce the code exactly wins."
+      },
+      {
+        "text": "Player 1 · Color 2 → Color 1 → Color 2 → Guess. Start with a three-color pattern to gather information. Black pegs mean right color and position; white pegs mean right color elsewhere.",
+        "move": {
+          "guess": [
+            1,
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Guess · 102. Change only the last color. Comparing the new feedback with the previous row isolates what that change accomplished.",
+        "move": {
+          "guess": [
+            1,
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Guess · 100. Black and white pegs grade every guess.",
+        "move": {
+          "guess": [
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    ]
+  }
 }

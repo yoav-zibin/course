@@ -98,7 +98,11 @@
       "game_logic_rules": "Inventa un suceso para el año indicado y elige su posición en la cronología. Una inserción correcta vale dos y añade el suceso. Gana el mayor marcador con nueve sucesos o tras 14 turnos.",
       "game_ui_rules": "Inventa un suceso para el año indicado y elige su lugar entre los años de la cronología. Si aciertas, añades el suceso y ganas 2 puntos. Si fallas, ganas 0.",
       "tutorial_strings": {
-        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "Inventa un suceso para el año indicado y elige su posición en la cronología. Una inserción correcta vale dos y añade el suceso. Gana el mayor marcador con nueve sucesos o tras 14 turnos."
+        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "Inventa un suceso para el año indicado y elige su posición en la cronología. Una inserción correcta vale dos y añade el suceso. Gana el mayor marcador con nueve sucesos o tras 14 turnos.",
+        "Highest score when the timeline holds nine events or after 14 turns wins.": "Gana el mayor marcador con nueve sucesos o tras 14 turnos.",
+        "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "Jugador 1 · Suceso añadido · +2 ✦ 36. Inventa un suceso para el año indicado y elige su posición en la cronología.",
+        "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "Jugador 2 · Suceso añadido · +2 ✦ 27. Una inserción correcta vale dos y añade el suceso.",
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Jugador 1 · Suceso añadido · +2 ✦ 28. Compara los totales tras la jugada para ver si valió la pena."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -127,7 +131,11 @@
       "game_logic_rules": "Inventez un événement pour l’année tirée et choisissez sa place dans la chronologie commune. Une insertion correcte vaut deux points et ajoute l’événement. Le meilleur score l’emporte à neuf événements ou après 14 tours.",
       "game_ui_rules": "Inventez un événement pour l’année tirée, puis choisissez sa place dans la chronologie. Si elle est correcte, l’événement est ajouté et rapporte 2 points. Sinon, vous marquez 0 point.",
       "tutorial_strings": {
-        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "Inventez un événement pour l’année tirée et choisissez sa place dans la chronologie commune. Une insertion correcte vaut deux points et ajoute l’événement. Le meilleur score l’emporte à neuf événements ou après 14 tours."
+        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "Inventez un événement pour l’année tirée et choisissez sa place dans la chronologie commune. Une insertion correcte vaut deux points et ajoute l’événement. Le meilleur score l’emporte à neuf événements ou après 14 tours.",
+        "Highest score when the timeline holds nine events or after 14 turns wins.": "Le meilleur score l’emporte à neuf événements ou après 14 tours.",
+        "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "Joueur 1 · Événement ajouté · +2 ✦ 36. Inventez un événement pour l’année tirée et choisissez sa place dans la chronologie commune.",
+        "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "Joueur 2 · Événement ajouté · +2 ✦ 27. Une insertion correcte vaut deux points et ajoute l’événement.",
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Joueur 1 · Événement ajouté · +2 ✦ 28. Comparez les totaux après ce coup pour en mesurer le résultat."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -156,7 +164,11 @@
       "game_logic_rules": "Erfinde ein Ereignis für das gezogene Jahr und wähle seinen Platz im gemeinsamen Zeitstrahl. Ein richtig eingesetztes Ereignis bringt zwei Punkte. Höchstwert bei neun Ereignissen oder nach 14 Zügen gewinnt.",
       "game_ui_rules": "Erfinde ein Ereignis für das gezogene Jahr und wähle seine Position im Zeitstrahl. Ist sie richtig, wird das Ereignis hinzugefügt und du erhältst 2 Punkte. Bei einem Fehler erhältst du 0 Punkte.",
       "tutorial_strings": {
-        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "Erfinde ein Ereignis für das gezogene Jahr und wähle seinen Platz im gemeinsamen Zeitstrahl. Ein richtig eingesetztes Ereignis bringt zwei Punkte. Höchstwert bei neun Ereignissen oder nach 14 Zügen gewinnt."
+        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "Erfinde ein Ereignis für das gezogene Jahr und wähle seinen Platz im gemeinsamen Zeitstrahl. Ein richtig eingesetztes Ereignis bringt zwei Punkte. Höchstwert bei neun Ereignissen oder nach 14 Zügen gewinnt.",
+        "Highest score when the timeline holds nine events or after 14 turns wins.": "Höchstwert bei neun Ereignissen oder nach 14 Zügen gewinnt.",
+        "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "Spieler 1 · Ereignis eingefügt · +2 ✦ 36. Erfinde ein Ereignis für das gezogene Jahr und wähle seinen Platz im gemeinsamen Zeitstrahl.",
+        "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "Spieler 2 · Ereignis eingefügt · +2 ✦ 27. Ein richtig eingesetztes Ereignis bringt zwei Punkte.",
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Spieler 1 · Ereignis eingefügt · +2 ✦ 28. Vergleiche die Punktestände nach diesem Zug, um seinen Ertrag zu sehen."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -185,7 +197,11 @@
       "game_logic_rules": "Invente um acontecimento para o ano sorteado e escolha a sua posição na cronologia. Uma inserção correta vale dois pontos e adiciona o evento. Maior pontuação com nove eventos ou após 14 turnos vence.",
       "game_ui_rules": "Inventa um acontecimento para o ano sorteado e escolhe o seu lugar na cronologia. Se acertares, o acontecimento é adicionado e ganhas 2 pontos. Se falhares, ganhas 0.",
       "tutorial_strings": {
-        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "Invente um acontecimento para o ano sorteado e escolha a sua posição na cronologia. Uma inserção correta vale dois pontos e adiciona o evento. Maior pontuação com nove eventos ou após 14 turnos vence."
+        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "Invente um acontecimento para o ano sorteado e escolha a sua posição na cronologia. Uma inserção correta vale dois pontos e adiciona o evento. Maior pontuação com nove eventos ou após 14 turnos vence.",
+        "Highest score when the timeline holds nine events or after 14 turns wins.": "Maior pontuação com nove eventos ou após 14 turnos vence.",
+        "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "Jogador 1 · Acontecimento adicionado · +2 ✦ 36. Invente um acontecimento para o ano sorteado e escolha a sua posição na cronologia.",
+        "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "Jogador 2 · Acontecimento adicionado · +2 ✦ 27. Uma inserção correta vale dois pontos e adiciona o evento.",
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "Jogador 1 · Acontecimento adicionado · +2 ✦ 28. Compare os totais depois da jogada para ver o resultado."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -214,7 +230,11 @@
       "game_logic_rules": "为抽到的年份编一个事件，选择其在共同年表中的位置。插对得两分，并把事件加入年表。年表有九个事件或14回合后最高分获胜。",
       "game_ui_rules": "为抽到的年份编写一个虚构事件，然后在年表中选择它的位置。选对就把事件加入年表并获得2分。选错得0分。",
       "tutorial_strings": {
-        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "为抽到的年份编一个事件，选择其在共同年表中的位置。插对得两分，并把事件加入年表。年表有九个事件或14回合后最高分获胜。"
+        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "为抽到的年份编一个事件，选择其在共同年表中的位置。插对得两分，并把事件加入年表。年表有九个事件或14回合后最高分获胜。",
+        "Highest score when the timeline holds nine events or after 14 turns wins.": "年表有九个事件或14回合后最高分获胜。",
+        "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "玩家 1 · 已加入年表 · +2分 ✦ 36. 为抽到的年份编一个事件，选择其在共同年表中的位置。",
+        "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "玩家 2 · 已加入年表 · +2分 ✦ 27. 插对得两分，并把事件加入年表。",
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "玩家 1 · 已加入年表 · +2分 ✦ 28. 比较这一步之后的分数，看看这次选择有没有回报。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -243,7 +263,11 @@
       "game_logic_rules": "दिए गए वर्ष के लिए घटना गढ़ें और साझा समयरेखा में उसकी जगह चुनें। सही जगह पर दो अंक मिलते हैं और घटना जुड़ती है। नौ घटनाओं या 14 चालों के बाद अधिक अंक वाला जीतता है।",
       "game_ui_rules": "दिए गए वर्ष के लिए एक काल्पनिक घटना लिखें और समयरेखा में उसकी जगह चुनें। सही जगह चुनने पर घटना जुड़ती है और 2 अंक मिलते हैं। गलत जगह पर 0 अंक मिलते हैं।",
       "tutorial_strings": {
-        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "दिए गए वर्ष के लिए घटना गढ़ें और साझा समयरेखा में उसकी जगह चुनें। सही जगह पर दो अंक मिलते हैं और घटना जुड़ती है। नौ घटनाओं या 14 चालों के बाद अधिक अंक वाला जीतता है।"
+        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "दिए गए वर्ष के लिए घटना गढ़ें और साझा समयरेखा में उसकी जगह चुनें। सही जगह पर दो अंक मिलते हैं और घटना जुड़ती है। नौ घटनाओं या 14 चालों के बाद अधिक अंक वाला जीतता है।",
+        "Highest score when the timeline holds nine events or after 14 turns wins.": "नौ घटनाओं या 14 चालों के बाद अधिक अंक वाला जीतता है।",
+        "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "खिलाड़ी 1 · समयरेखा में जुड़ी · +2 ✦ 36. दिए गए वर्ष के लिए घटना गढ़ें और साझा समयरेखा में उसकी जगह चुनें।",
+        "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "खिलाड़ी 2 · समयरेखा में जुड़ी · +2 ✦ 27. सही जगह पर दो अंक मिलते हैं और घटना जुड़ती है।",
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "खिलाड़ी 1 · समयरेखा में जुड़ी · +2 ✦ 28. देखें कि इस चाल के बाद अंकों में कितना बदलाव आया।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -272,7 +296,11 @@
       "game_logic_rules": "ابتكر حدثًا للسنة المسحوبة واختر مكانه في التسلسل المشترك. يمنح الإدراج الصحيح نقطتين ويضيف الحدث. يفوز الأعلى عند تسعة أحداث أو بعد 14 دورًا.",
       "game_ui_rules": "اكتب حدثًا خياليًا للسنة المسحوبة ثم اختر موضعه في الخط الزمني. يضيف الاختيار الصحيح الحدث ويمنحك نقطتين. الاختيار الخاطئ لا يمنحك نقاطًا.",
       "tutorial_strings": {
-        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "ابتكر حدثًا للسنة المسحوبة واختر مكانه في التسلسل المشترك. يمنح الإدراج الصحيح نقطتين ويضيف الحدث. يفوز الأعلى عند تسعة أحداث أو بعد 14 دورًا."
+        "Invent an event for the year drawn and choose its position in the shared chronology. A correct insertion scores two and adds your event to the timeline. Highest score when the timeline holds nine events or after 14 turns wins.": "ابتكر حدثًا للسنة المسحوبة واختر مكانه في التسلسل المشترك. يمنح الإدراج الصحيح نقطتين ويضيف الحدث. يفوز الأعلى عند تسعة أحداث أو بعد 14 دورًا.",
+        "Highest score when the timeline holds nine events or after 14 turns wins.": "يفوز الأعلى عند تسعة أحداث أو بعد 14 دورًا.",
+        "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.": "اللاعب 1 · أضيف الحدث إلى الخط الزمني · +2 ✦ 36. ابتكر حدثًا للسنة المسحوبة واختر مكانه في التسلسل المشترك.",
+        "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.": "اللاعب 2 · أضيف الحدث إلى الخط الزمني · +2 ✦ 27. يمنح الإدراج الصحيح نقطتين ويضيف الحدث.",
+        "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.": "اللاعب 1 · أضيف الحدث إلى الخط الزمني · +2 ✦ 28. قارن المجموعين بعد هذه اللعبة لترى ما حققته."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1616,5 +1644,33 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-era_weavers"
+  "game_addition_request_id_and_secret": "example-package-era_weavers",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Highest score when the timeline holds nine events or after 14 turns wins."
+      },
+      {
+        "text": "Player 1 · Placed on the timeline · +2 ✦ 36. Invent an event for the year drawn and choose its position in the shared chronology.",
+        "move": {
+          "index": 1,
+          "entry": "✦ 36"
+        }
+      },
+      {
+        "text": "Player 2 · Placed on the timeline · +2 ✦ 27. A correct insertion scores two and adds your event to the timeline.",
+        "move": {
+          "index": 1,
+          "entry": "✦ 27"
+        }
+      },
+      {
+        "text": "Player 1 · Placed on the timeline · +2 ✦ 28. Compare the totals after this play to see whether it paid off.",
+        "move": {
+          "index": 2,
+          "entry": "✦ 28"
+        }
+      }
+    ]
+  }
 }

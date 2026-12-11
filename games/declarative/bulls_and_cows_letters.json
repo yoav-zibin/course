@@ -2697,7 +2697,10 @@
       "game_ui_rules": "في دورك، اكتب كلمة إنجليزية من أربعة أحرف من القائمة واختر إرسال التخمين. يمكنك استخدام ABLE مثالًا في البداية. تظهر أحدث الأدلة أولًا، ويمكنك استعراض الأدلة الأقدم في دورك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Type a guess and read the bulls and cows to corner the secret code.": "اكتب تخمينًا واقرأ الثيران والأبقار لتضييق الخناق على الشفرة السرية."
+        "Type a guess and read the bulls and cows to corner the secret code.": "اكتب تخمينًا واقرأ الثيران والأبقار لتضييق الخناق على الشفرة السرية.",
+        "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "العثور على جميع الرسائل السرية الأربعة بالترتيب. الثيران هي مباريات بالضبط والأبقار هي الحروف الصحيحة في مواقع مختلفة.",
+        "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "اللاعب 1 · استخدم ABLE → إرسال التخمين\nجرب ABLE. بقرة ولا الثيران يعني اثنين من رسائلها تحدث في مكان آخر في الإجابة.",
+        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "اللاعب 2\nجرب DEARE. لقد تحرك A و E ، وأكد أربعة ثيران الكلمة الدقيقة. يفوز اللاعب الثاني."
       },
       "client_strings": {
         "your_turn": "دورك",
@@ -2735,7 +2738,10 @@
       "game_ui_rules": "Gib in deinem Zug ein englisches Wort mit vier Buchstaben aus der Liste ein und wähle Wort abgeben. Zu Beginn kannst du ABLE als Beispiel verwenden. Die neuesten Hinweise stehen zuerst. In deinem Zug kannst du ältere Hinweise aufrufen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Type a guess and read the bulls and cows to corner the secret code.": "Tippe einen Tipp und lies Bullen und Kühe, um den geheimen Code einzukreisen."
+        "Type a guess and read the bulls and cows to corner the secret code.": "Tippe einen Tipp und lies Bullen und Kühe, um den geheimen Code einzukreisen.",
+        "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "Finden Sie alle vier geheimen Buchstaben in Ordnung. Bullen sind exakte Übereinstimmungen und Kühe sind korrekte Buchstaben in verschiedenen Positionen.",
+        "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "Spieler 1 · ABLE verwenden → Wort abgeben\nVersuchen Sie es. Zwei Kühe und keine Bullen bedeuten, dass zwei seiner Buchstaben irgendwo anders in der Antwort vorkommen.",
+        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "Spieler 2\nVersuch DEAR. A und E sind umgezogen, und vier Bullen bestätigen das genaue Wort. Der zweite Spieler gewinnt."
       },
       "client_strings": {
         "your_turn": "Du bist dran",
@@ -2773,7 +2779,10 @@
       "game_ui_rules": "En tu turno, escribe una palabra inglesa de cuatro letras de la lista y selecciona Enviar palabra. Al principio puedes usar ABLE como ejemplo. Las pistas más recientes aparecen primero. En tu turno puedes consultar las pistas anteriores.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Type a guess and read the bulls and cows to corner the secret code.": "Escribe un intento y lee los toros y las vacas para acorralar el código secreto."
+        "Type a guess and read the bulls and cows to corner the secret code.": "Escribe un intento y lee los toros y las vacas para acorralar el código secreto.",
+        "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "Buscar las cuatro letras secretas en orden. Los toros son cerillas exactas y las vacas son letras correctas en diferentes posiciones.",
+        "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "Jugador 1 · Usar ABLE → Enviar palabra\nPrueba con Sable. Dos vacas y ningún toro significan que dos de sus letras ocurren en otro lugar de la respuesta.",
+        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "Jugador 2\nPrueba querida. Los A y E se han movido, y cuatro toros confirman la palabra exacta. El segundo jugador gana."
       },
       "client_strings": {
         "your_turn": "Tu turno",
@@ -2811,7 +2820,10 @@
       "game_ui_rules": "À votre tour, saisissez un mot anglais de quatre lettres de la liste et sélectionnez Valider le mot. Au début, vous pouvez utiliser ABLE comme exemple. Les indices récents apparaissent en premier. À votre tour, vous pouvez consulter les indices précédents.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Type a guess and read the bulls and cows to corner the secret code.": "Tapez une proposition et lisez les taureaux et les vaches pour cerner le code secret."
+        "Type a guess and read the bulls and cows to corner the secret code.": "Tapez une proposition et lisez les taureaux et les vaches pour cerner le code secret.",
+        "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "Trouvez les quatre lettres secrètes dans l'ordre. Les taureaux sont des allumettes exactes et les vaches sont des lettres correctes dans différentes positions.",
+        "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "Joueur 1 · Utiliser ABLE → Valider le mot\nEssaie d'être capable. Deux vaches et aucun taureau signifient que deux de ses lettres se trouvent ailleurs dans la réponse.",
+        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "Joueur 2\nEssayez DEAR. Les A et E ont bougé, et quatre taureaux confirment le mot exact. Le deuxième joueur gagne."
       },
       "client_strings": {
         "your_turn": "À vous de jouer",
@@ -2849,7 +2861,10 @@
       "game_ui_rules": "अपनी बारी पर सूची से चार अक्षरों का अंग्रेज़ी शब्द लिखें और अनुमान भेजें चुनें। शुरुआत में उदाहरण के लिए ABLE भर सकते हैं। नए संकेत पहले दिखते हैं। अपनी बारी पर पुराने संकेत देख सकते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Type a guess and read the bulls and cows to corner the secret code.": "अनुमान लिखें और बुल व काउ पढ़कर गुप्त कोड को घेरें।"
+        "Type a guess and read the bulls and cows to corner the secret code.": "अनुमान लिखें और बुल व काउ पढ़कर गुप्त कोड को घेरें।",
+        "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "चार गुप्त पत्रों को क्रम में ढूंढें। बुल सटीक मैच हैं और गाय अलग-अलग पदों पर सही पत्र हैं।",
+        "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "खिलाड़ी 1 · ABLE भरें → अनुमान भेजें\nअब्दुल की कोशिश करें। दो गाय और कोई बकरियां का मतलब है कि उनके पत्रों में से दो कहीं और जवाब में दिखाई देते हैं।",
+        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "खिलाड़ी 2\nकोशिश करें प्रिय A और E चल रहे हैं, और चार बकरियां सटीक शब्द की पुष्टि करती हैं। दूसरा खिलाड़ी जीतता है।"
       },
       "client_strings": {
         "your_turn": "आपकी बारी",
@@ -2887,7 +2902,10 @@
       "game_ui_rules": "Na sua vez, digite uma palavra em inglês de quatro letras da lista e selecione Enviar palpite. No início, você pode usar ABLE como exemplo. As pistas recentes aparecem primeiro. Na sua vez, você pode consultar as pistas anteriores.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Type a guess and read the bulls and cows to corner the secret code.": "Digite um palpite e leia touros e vacas para cercar o código secreto."
+        "Type a guess and read the bulls and cows to corner the secret code.": "Digite um palpite e leia touros e vacas para cercar o código secreto.",
+        "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "Encontra as quatro letras secretas em ordem. Os touros são correspondências exatas e as vacas são letras corretas em diferentes posições.",
+        "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "Jogador 1 · Usar ABLE → Enviar palpite\nTente a abilitação. Duas vacas e nenhum touro significam que duas de suas cartas ocorrem em outro lugar na resposta.",
+        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "Jogador 2\nTente DEAR. O A e E se moveram, e quatro touros confirmam a palavra exata. O segundo jogador ganha."
       },
       "client_strings": {
         "your_turn": "Sua vez",
@@ -2925,7 +2943,10 @@
       "game_ui_rules": "轮到你时，输入词表中由四个字母组成的英文单词，然后选择提交猜词。开局可使用 ABLE 作为示例。最新线索排在最前面。轮到你时，可以查看较早的线索。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Type a guess and read the bulls and cows to corner the secret code.": "输入猜测，阅读公牛和母牛，逐步锁定秘密密码。"
+        "Type a guess and read the bulls and cows to corner the secret code.": "输入猜测，阅读公牛和母牛，逐步锁定秘密密码。",
+        "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.": "把所有四封秘密信件都按顺序找公牛是精确的火柴 牛是正确字母 在不同的位置。",
+        "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.": "玩家 1 · 使用 ABLE → 提交猜词\n试试可以。两头牛和两只牛 都表示两封信 发生在答案的其他地方",
+        "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.": "玩家 2\n试试亲爱的。A和E已经移动了 四头公牛证实了准确的字眼第二个球员赢了"
       },
       "client_strings": {
         "your_turn": "轮到你了",
@@ -2957,5 +2978,25 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-bulls_and_cows_letters"
+  "game_addition_request_id_and_secret": "unpublished-example-bulls_and_cows_letters",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Find all four secret letters in order. Bulls are exact matches and cows are correct letters in different positions.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Use ABLE → Submit guess\nTry ABLE. Two cows and no bulls mean two of its letters occur somewhere else in the answer.",
+        "move": {
+          "guess": "ABLE"
+        }
+      },
+      {
+        "text": "Player 2\nTry DEAR. The A and E have moved, and four bulls confirm the exact word. The second player wins.",
+        "move": {
+          "guess": "DEAR"
+        }
+      }
+    ]
+  }
 }

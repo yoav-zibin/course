@@ -1,0 +1,75 @@
+{
+  "game_id": "079a76b2-2a42-44b5-9de6-0ccf5fc54328",
+  "name": "Sim",
+  "server_code_sha256": "2eff591e8d932337e760dc93ab474e906b5209531a21676aef29756b7175fc60",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Six dots form a hexagon with fifteen possible lines. Players take turns claiming one unclaimed line in their colour. The first player to complete a triangle entirely in their own colour loses.",
+        "move": null
+      },
+      {
+        "text": "Claim a line between two dots. A single line cannot yet form a triangle in your color.",
+        "move": {
+          "edge": 3
+        }
+      },
+      {
+        "text": "Player 2 takes a different line. Each player must watch the triangles in their own color.",
+        "move": {
+          "edge": 4
+        }
+      },
+      {
+        "text": "Claim another line while leaving the third side of any triangle open. Later, that missing side can become a losing move.",
+        "move": {
+          "edge": 5
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Six dots form a hexagon with fifteen possible lines. Players take turns claiming one unclaimed line in their colour. The first player to complete a triangle entirely in their own colour loses.": "六个点组成六边形，共有十五条可能的线。双方轮流用自己的颜色占一条空线。最先连成完全属于自己颜色的三角形的一方落败。",
+      "Claim a line between two dots. A single line cannot yet form a triangle in your color.": "要求两个点之间的一条线。单条线不能形成您颜色的三角形。",
+      "Player 2 takes a different line. Each player must watch the triangles in their own color.": "玩家 2 取不同的线。 每个玩家必须用自己的颜色观看三角形 。",
+      "Claim another line while leaving the third side of any triangle open. Later, that missing side can become a losing move.": "右侧的偏差会变成一个失败的动作 。"
+    },
+    "ar": {
+      "Six dots form a hexagon with fifteen possible lines. Players take turns claiming one unclaimed line in their colour. The first player to complete a triangle entirely in their own colour loses.": "تشكّل ست نقاط سداسيًا فيه خمسة عشر خطًا ممكنًا. يتناوب اللاعبان على اختيار خط فارغ بلونه. من يكمل أولًا مثلثًا كاملًا بلونه يخسر.",
+      "Claim a line between two dots. A single line cannot yet form a triangle in your color.": "المطالبة خط بين نقطتين. خط واحد لا يمكن بعد تشكيل مثلث في اللون الخاص بك.",
+      "Player 2 takes a different line. Each player must watch the triangles in their own color.": "يأخذ اللاعب 2 خطًا مختلفًا. يجب على كل لاعب مشاهدة المثلثات بلونها الخاص.",
+      "Claim another line while leaving the third side of any triangle open. Later, that missing side can become a losing move.": "المطالبة سطر آخر في حين ترك الجانب الثالث من أي مثلث مفتوحة. في وقت لاحق، يمكن أن الجانب المفقود تصبح خطوة خاسرة."
+    },
+    "fr": {
+      "Six dots form a hexagon with fifteen possible lines. Players take turns claiming one unclaimed line in their colour. The first player to complete a triangle entirely in their own colour loses.": "Six points forment un hexagone avec quinze lignes possibles. À tour de rôle, chacun trace une ligne libre de sa couleur. Le premier qui complète un triangle entièrement de sa couleur perd.",
+      "Claim a line between two dots. A single line cannot yet form a triangle in your color.": "Une seule ligne ne peut pas encore former un triangle dans votre couleur.",
+      "Player 2 takes a different line. Each player must watch the triangles in their own color.": "Le joueur 2 prend une ligne différente. Chaque joueur doit regarder les triangles dans sa propre couleur.",
+      "Claim another line while leaving the third side of any triangle open. Later, that missing side can become a losing move.": "Réclamez une autre ligne tout en laissant le troisième côté de tout triangle ouvert. Plus tard, ce côté manquant peut devenir un mouvement perdant."
+    },
+    "hi": {
+      "Six dots form a hexagon with fifteen possible lines. Players take turns claiming one unclaimed line in their colour. The first player to complete a triangle entirely in their own colour loses.": "छह बिंदु एक षट्भुज बनाते हैं जिसमें पंद्रह संभावित रेखाएँ होती हैं। खिलाड़ी बारी-बारी से अपने रंग में एक खाली रेखा चुनते हैं। जो सबसे पहले अपने ही रंग का पूरा त्रिभुज बना ले, वह हार जाता है।",
+      "Claim a line between two dots. A single line cannot yet form a triangle in your color.": "दो बिन्दुओं के बीच एक लकीर को इंगित करें. एक एकल पंक्ति अब तक आपके रंग में त्रिभुज नहीं बन सकती.",
+      "Player 2 takes a different line. Each player must watch the triangles in their own color.": "खिलाड़ी 2 एक भिन्न लकीर लेता है. प्रत्येक खिलाड़ी को स्वयं के रंग में त्रिभुज देखना चाहिए.",
+      "Claim another line while leaving the third side of any triangle open. Later, that missing side can become a losing move.": "एक और रेखा को पार करते हुए, किसी भी त्रिकोण के तीसरी तरफ से निकल जाने के दौरान ।"
+    },
+    "pt": {
+      "Six dots form a hexagon with fifteen possible lines. Players take turns claiming one unclaimed line in their colour. The first player to complete a triangle entirely in their own colour loses.": "Seis pontos formam um hexágono com quinze linhas possíveis. Em turnos, cada jogador reivindica uma linha livre da sua cor. Quem completar primeiro um triângulo inteiro da própria cor perde.",
+      "Claim a line between two dots. A single line cannot yet form a triangle in your color.": "Reclamar uma linha entre dois pontos. Uma única linha ainda não pode formar um triângulo em sua cor.",
+      "Player 2 takes a different line. Each player must watch the triangles in their own color.": "O jogador 2 tem uma linha diferente. Cada jogador deve assistir aos triângulos na sua própria cor.",
+      "Claim another line while leaving the third side of any triangle open. Later, that missing side can become a losing move.": "Reclamar outra linha enquanto deixa o terceiro lado de qualquer triângulo aberto. Mais tarde, aquele lado faltando pode se tornar um movimento perdedor."
+    },
+    "de": {
+      "Six dots form a hexagon with fifteen possible lines. Players take turns claiming one unclaimed line in their colour. The first player to complete a triangle entirely in their own colour loses.": "Sechs Punkte bilden ein Sechseck mit fünfzehn möglichen Linien. Abwechselnd beansprucht jede Person eine freie Linie in ihrer Farbe. Wer zuerst ein Dreieck ganz in der eigenen Farbe schließt, verliert.",
+      "Claim a line between two dots. A single line cannot yet form a triangle in your color.": "Eine Linie zwischen zwei Punkten. Eine einzelne Linie kann noch kein Dreieck in Ihrer Farbe bilden.",
+      "Player 2 takes a different line. Each player must watch the triangles in their own color.": "Spieler 2 nimmt eine andere Linie. Jeder Spieler muss die Dreiecke in seiner eigenen Farbe beobachten.",
+      "Claim another line while leaving the third side of any triangle open. Later, that missing side can become a losing move.": "Beanspruchen Sie eine andere Linie, während Sie die dritte Seite eines Dreiecks offen lassen. Später, kann diese fehlende Seite ein Verlust Bewegung werden."
+    },
+    "es": {
+      "Six dots form a hexagon with fifteen possible lines. Players take turns claiming one unclaimed line in their colour. The first player to complete a triangle entirely in their own colour loses.": "Seis puntos forman un hexágono con quince líneas posibles. Por turnos, cada jugador reclama una línea libre de su color. Quien complete primero un triángulo de su propio color pierde.",
+      "Claim a line between two dots. A single line cannot yet form a triangle in your color.": "Reclama una línea entre dos puntos. Una sola línea todavía no puede formar un triángulo en su color.",
+      "Player 2 takes a different line. Each player must watch the triangles in their own color.": "El jugador 2 toma una línea diferente. Cada jugador debe ver los triángulos en su propio color.",
+      "Claim another line while leaving the third side of any triangle open. Later, that missing side can become a losing move.": "Reclama otra línea mientras deja el tercer lado de cualquier triángulo abierto. Más tarde, ese lado que falta puede convertirse en un movimiento perdedor."
+    }
+  }
+}

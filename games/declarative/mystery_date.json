@@ -901,7 +901,11 @@
       "game_ui_rules": "اسحب ورقة أو افتح الباب بثلاث أوراق من نوع الموعد نفسه. تعرض اللوحة عدد أوراقك من كل نوع وصاحب الدور ونتيجة الدور السابق.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Three of a kind is a gamble — the door hides only one date.": "ثلاث من نوع واحد مقامرة — فالباب لا يخفي سوى موعد واحد."
+        "Three of a kind is a gamble — the door hides only one date.": "ثلاث من نوع واحد مقامرة — فالباب لا يخفي سوى موعد واحد.",
+        "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "الموعد الغامض: اسحب أوراقاً لتستعد لواحد من أربعة مواعيد — فإذا حصلت على ثلاث أوراق متطابقة، فافتح الباب وآمل أن يكون موعدك.",
+        "Player 1 · Draw a card. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away.": "اللاعب 1 · اسحب ورقة. ففي دورك، إما أن تسحب الورقة العليا — فتنضم ورقة موعد إلى يدك، بينما تجعلك الورقة الفاشلة تسقط آخر ورقة التقطتها — أو، إن كنت تحمل ثلاث أوراق من نوع واحد، فافتح الباب لذلك النوع من المواعيد: فإن كان هو الموعد الغامض، فزت فوراً؛ وإن لم يكن، رميت تلك الأوراق الثلاث.",
+        "Player 2 · Draw a card. The deck holds five cards of each kind of date and four duds.": "اللاعب 2 · اسحب ورقة. وتحوي المجموعة خمس أوراق من كل نوع موعد وأربع أوراق فاشلة.",
+        "Player 1 · Draw a card. Three of a kind is a gamble — the door hides only one date.": "اللاعب 1 · اسحب ورقة. ثلاث من نوع واحد مقامرة — فالباب لا يخفي سوى موعد واحد."
       },
       "client_strings": {
         "cards_label": "{name}: {n} ورقة",
@@ -939,7 +943,11 @@
       "game_ui_rules": "Ziehe eine Karte oder öffne die Tür mit drei Karten desselben Dates. Das Spielfeld zeigt deine Kartenanzahl je Date, wer am Zug ist und das Ergebnis des letzten Zugs.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Three of a kind is a gamble — the door hides only one date.": "Drei Gleiche sind ein Wagnis — die Tür verbirgt nur ein einziges Date."
+        "Three of a kind is a gamble — the door hides only one date.": "Drei Gleiche sind ein Wagnis — die Tür verbirgt nur ein einziges Date.",
+        "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "Mystery Date: Ziehe Karten, um dich auf eines von vier Dates vorzubereiten — hast du drei gleiche Karten, öffne die Tür und hoffe, dass es dein Date ist.",
+        "Player 1 · Draw a card. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away.": "Spieler 1 · Eine Karte ziehen. Ziehe in deinem Zug entweder die oberste Karte — eine Datekarte kommt auf deine Hand, während eine Niete dich die zuletzt aufgenommene Karte abwerfen lässt — oder öffne, wenn du drei Karten einer Sorte hast, die Tür für diese Datesorte: Ist es das geheimnisvolle Date, gewinnst du sofort; wenn nicht, wirfst du diese drei Karten weg.",
+        "Player 2 · Draw a card. The deck holds five cards of each kind of date and four duds.": "Spieler 2 · Eine Karte ziehen. Das Deck enthält fünf Karten jeder Datesorte und vier Nieten.",
+        "Player 1 · Draw a card. Three of a kind is a gamble — the door hides only one date.": "Spieler 1 · Eine Karte ziehen. Drei Gleiche sind ein Wagnis — die Tür verbirgt nur ein einziges Date."
       },
       "client_strings": {
         "cards_label": "{name}: {n} Karten",
@@ -977,7 +985,11 @@
       "game_ui_rules": "Roba una carta o abre la puerta con tres cartas de la misma cita. El tablero muestra cuántas tienes de cada tipo, de quién es el turno y el resultado del último turno.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Three of a kind is a gamble — the door hides only one date.": "Tres de un tipo es una apuesta — la puerta esconde solo una cita."
+        "Three of a kind is a gamble — the door hides only one date.": "Tres de un tipo es una apuesta — la puerta esconde solo una cita.",
+        "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "Mystery Date: roba cartas para prepararte para una de cuatro citas — cuando tengas tres cartas iguales, abre la puerta y espera que sea tu cita.",
+        "Player 1 · Draw a card. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away.": "Jugador 1 · Robar una carta. En tu turno, roba la carta superior — una carta de cita se une a tu mano, mientras que un fiasco te hace soltar la última carta que recogiste — o, si tienes tres cartas de un tipo, abre la puerta para ese tipo de cita: si es la cita misteriosa, ganas al instante; si no, tiras esas tres cartas.",
+        "Player 2 · Draw a card. The deck holds five cards of each kind of date and four duds.": "Jugador 2 · Robar una carta. El mazo tiene cinco cartas de cada tipo de cita y cuatro fiascos.",
+        "Player 1 · Draw a card. Three of a kind is a gamble — the door hides only one date.": "Jugador 1 · Robar una carta. Tres de un tipo es una apuesta — la puerta esconde solo una cita."
       },
       "client_strings": {
         "cards_label": "{name}: {n} cartas",
@@ -1015,7 +1027,11 @@
       "game_ui_rules": "Piochez une carte ou ouvrez la porte avec trois cartes du même rendez-vous. Le plateau montre vos groupes de cartes, la personne qui joue et le résultat du dernier tour.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Three of a kind is a gamble — the door hides only one date.": "Trois cartes pareilles sont un pari — la porte ne cache qu'un seul rendez-vous."
+        "Three of a kind is a gamble — the door hides only one date.": "Trois cartes pareilles sont un pari — la porte ne cache qu'un seul rendez-vous.",
+        "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "Mystery Date : piochez des cartes pour vous préparer à un rendez-vous parmi quatre — quand vous tenez trois cartes pareilles, ouvrez la porte et espérez que ce soit votre rendez-vous.",
+        "Player 1 · Draw a card. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away.": "Joueur 1 · Piocher une carte. À votre tour, piochez la carte du dessus — une carte de rendez-vous rejoint votre main, tandis qu'un raté vous fait lâcher la dernière carte ramassée — ou, si vous tenez trois cartes d'une même sorte, ouvrez la porte pour cette sorte de rendez-vous : si c'est le rendez-vous mystère, vous gagnez aussitôt ; sinon, vous jetez ces trois cartes.",
+        "Player 2 · Draw a card. The deck holds five cards of each kind of date and four duds.": "Joueur 2 · Piocher une carte. Le paquet contient cinq cartes de chaque sorte de rendez-vous et quatre ratés.",
+        "Player 1 · Draw a card. Three of a kind is a gamble — the door hides only one date.": "Joueur 1 · Piocher une carte. Trois cartes pareilles sont un pari — la porte ne cache qu'un seul rendez-vous."
       },
       "client_strings": {
         "cards_label": "{name} : {n} cartes",
@@ -1053,7 +1069,11 @@
       "game_ui_rules": "एक पत्ता खींचें या एक ही डेट के तीन पत्तों से दरवाज़ा खोलें। बोर्ड पर हर प्रकार के पत्तों की संख्या, मौजूदा बारी और पिछली बारी का नतीजा दिखता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Three of a kind is a gamble — the door hides only one date.": "एक तरह के तीन पत्ते जुआ हैं — दरवाज़ा केवल एक डेट छिपाता है।"
+        "Three of a kind is a gamble — the door hides only one date.": "एक तरह के तीन पत्ते जुआ हैं — दरवाज़ा केवल एक डेट छिपाता है।",
+        "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "मिस्ट्री डेट: चार डेट्स में से एक के लिए तैयार होने के लिए पत्ते खींचें — जब आपके पास तीन एक-जैसे पत्ते हों, तो दरवाज़ा खोलें और उम्मीद करें कि वह आपकी डेट है।",
+        "Player 1 · Draw a card. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away.": "खिलाड़ी 1 · एक पत्ता खींचें. अपनी बारी पर या तो सबसे ऊपर का पत्ता खींचें — डेट का पत्ता आपके हाथ में जुड़ता है, जबकि खराब पत्ता आपको आखिरी उठाया पत्ता गिराने पर मजबूर करता है — या, यदि आपके पास एक तरह के तीन पत्ते हों, तो उस तरह की डेट के लिए दरवाज़ा खोलें: यदि वह रहस्यमयी डेट हो, तो आप तुरंत जीतते हैं; यदि नहीं, तो आप वे तीन पत्ते फेंक देते हैं।",
+        "Player 2 · Draw a card. The deck holds five cards of each kind of date and four duds.": "खिलाड़ी 2 · एक पत्ता खींचें. डेक में हर तरह की डेट के पाँच पत्ते और चार खराब पत्ते हैं।",
+        "Player 1 · Draw a card. Three of a kind is a gamble — the door hides only one date.": "खिलाड़ी 1 · एक पत्ता खींचें. एक तरह के तीन पत्ते जुआ हैं — दरवाज़ा केवल एक डेट छिपाता है।"
       },
       "client_strings": {
         "cards_label": "{name}: {n} पत्ते",
@@ -1091,7 +1111,11 @@
       "game_ui_rules": "Tira uma carta ou abre a porta com três cartas do mesmo encontro. O tabuleiro mostra quantas tens de cada tipo, de quem é a vez e o resultado da última jogada.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Three of a kind is a gamble — the door hides only one date.": "Três de um tipo é uma aposta — a porta esconde apenas um encontro."
+        "Three of a kind is a gamble — the door hides only one date.": "Três de um tipo é uma aposta — a porta esconde apenas um encontro.",
+        "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "Mystery Date: compre cartas para se preparar para um de quatro encontros — quando tiver três cartas iguais, abra a porta e espere que seja o seu encontro.",
+        "Player 1 · Draw a card. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away.": "Jogador 1 · Comprar uma carta. Na sua vez, compre a carta do topo — uma carta de encontro junta-se à sua mão, enquanto um fiasco o faz largar a última carta que apanhou — ou, se tiver três cartas de um tipo, abra a porta para esse tipo de encontro: se for o encontro misterioso, vence de imediato; se não, deita fora essas três cartas.",
+        "Player 2 · Draw a card. The deck holds five cards of each kind of date and four duds.": "Jogador 2 · Comprar uma carta. O baralho tem cinco cartas de cada tipo de encontro e quatro fiascos.",
+        "Player 1 · Draw a card. Three of a kind is a gamble — the door hides only one date.": "Jogador 1 · Comprar uma carta. Três de um tipo é uma aposta — a porta esconde apenas um encontro."
       },
       "client_strings": {
         "cards_label": "{name}: {n} cartas",
@@ -1129,7 +1153,11 @@
       "game_ui_rules": "抽一张牌，或用三张同类约会牌开门。牌桌显示各类手牌数量、当前玩家和上一回合的结果。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Three of a kind is a gamble — the door hides only one date.": "三张同类牌是一场赌博——门后只藏着一场约会。"
+        "Three of a kind is a gamble — the door hides only one date.": "三张同类牌是一场赌博——门后只藏着一场约会。",
+        "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date.": "神秘约会：抽牌为四种约会之一做准备——当你集齐三张相同的牌时，开门并祈祷那正是你的约会对象。",
+        "Player 1 · Draw a card. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away.": "玩家 1 · 抽一张牌. 轮到你时，你可以抽取最上面的一张牌——约会牌会加入你的手牌，而废牌会让你丢掉最后拿到的一张牌——或者，如果你持有同一类的三张牌，就为那类约会开门：如果正是神秘约会，你立即获胜；如果不是，你就扔掉那三张牌。",
+        "Player 2 · Draw a card. The deck holds five cards of each kind of date and four duds.": "玩家 2 · 抽一张牌. 牌堆里有每种约会牌各五张，以及四张废牌。",
+        "Player 1 · Draw a card. Three of a kind is a gamble — the door hides only one date.": "玩家 1 · 抽一张牌. 三张同类牌是一场赌博——门后只藏着一场约会。"
       },
       "client_strings": {
         "cards_label": "{name}：{n}张牌",
@@ -1252,5 +1280,33 @@
       "ready": "Waiting to start."
     },
     "ui_code": "const gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const strings = state.strings;\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name] ?? '');\n    const names = Object.fromEntries(state.players.map((player, index) => [\n      player.player_index ?? index, Array.from(player.name ?? player.display_name).slice(0, 14).join(''),\n    ]));\n    const dates = t('date_names').split('|');\n    const over = state.status === 'over' || view.over;\n    const playing = state.status === 'ongoing' && !over;\n    const active = playing && !state.replay && state.acting_for_player_index === view.seat;\n    const seat = state.turn_of_player_indices?.[0] ?? view.seat;\n    const scene = { labels: [], pieces: [], controls: [] };\n    const label = (id, text, x, y, font_size, color = '#f9ede5') =>\n      scene.labels.push({ id, text, x, y, font_size, color });\n    const mark = (id, type, x, y) =>\n      scene.pieces.push({ id, type, board: 'table', position: { x, y }, actions: [] });\n\n    const status = over\n      ? view.winner != null ? t('wins', { name: names[view.winner] }) : t(view.draw ? 'draw' : 'ended')\n      : playing ? t(active ? 'your_move' : 'waiting_for', { name: names[seat] }) : t('ready');\n    label('status', status, 16, 10, 24);\n    label('deck', t('deck_left', { n: view.deck_left }), 16, 45, 19, '#f4ce90');\n    view.sizes.forEach((count, index) => {\n      label('seat_' + index, t('cards_label', { name: names[index], n: count }),\n        16 + (index % 2) * 202, 77 + Math.floor(index / 2) * 25, 15,\n        playing && index === seat ? '#f4ce90' : '#dbc8d0');\n    });\n\n    if (view.your_seat >= 0) {\n      label('hand', t('your_hand'), 16, 148, 22);\n      label('goal', t('three_to_open'), 16, 177, 17, '#dbc8d0');\n      dates.forEach((date, index) => {\n        const y = 221 + index * 31;\n        const count = view.hand.filter(card => card === index).length;\n        const complete = count >= 3;\n        mark('suit_' + index, 'suit_' + index, 28, y);\n        label('date_name_' + index, date, 49, y - 11, 18);\n        for (let slot = 0; slot < 3; slot++) {\n          const type = slot < count ? 'suit_' + index : 'empty';\n          mark('slot_' + index + '_' + slot, type, 284 + slot * 28, y);\n        }\n        label('count_' + index, count + '/3', 365, y - 11, 17, complete ? '#f4ce90' : '#dbc8d0');\n      });\n      const duds = view.hand.filter(card => card === 9).length;\n      if (duds) label('dealt_duds', t('dealt_duds', { n: duds }), 16, 327, 16, '#dbc8d0');\n    }\n\n    const last = view.last;\n    if (last) {\n      const key = last.kind === 'draw' && last.date !== null ? 'draw_private' : last.kind + '_result';\n      label('last_actor', t('last_turn', { name: names[last.seat] }), 16, 361, 17, '#dbc8d0');\n      label('last_result', t(key, { date: dates[last.date] }), 16, 385, 18, '#f4ce90');\n    }\n    if (view.over && last?.kind !== 'match') {\n      label('finish', t(view.deck_left === 0 ? 'deck_end' : 'turn_limit'), 16, 418, 17);\n    }\n\n    let move;\n    for (const option of active ? view.options : []) {\n      const id = option.go ? 'draw_card' : 'date_' + option.date;\n      const title = option.go ? t('draw_word') : t('date_label', { thing: dates[option.date] });\n      scene.controls.push({ id, kind: 'button', label: title });\n      if (message.event?.type === 'tap' && message.event.id === id) {\n        move = option;\n      }\n    }\n    return move ? { scene, make_move: move } : { scene };\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Mystery Date: draw cards to get ready for one of four dates — when you hold three matching cards, open the door and hope it's your date."
+      },
+      {
+        "text": "Player 1 · Draw a card. On your turn, either draw the top card — a date card joins your hand, while a dud makes you drop the last card you picked up — or, if you hold three cards of one kind, open the door for that kind of date: if it is the mystery date, you win at once; if not, you throw those three cards away.",
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "text": "Player 2 · Draw a card. The deck holds five cards of each kind of date and four duds.",
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      },
+      {
+        "text": "Player 1 · Draw a card. Three of a kind is a gamble — the door hides only one date.",
+        "move": {
+          "go": true,
+          "date": -1
+        }
+      }
+    ]
   }
 }

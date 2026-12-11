@@ -282,7 +282,11 @@
       "game_ui_rules": "Un contador y un botón «Suma uno»; legible en teléfonos. Usa un tema azul tranquilo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Add one each turn. Reach three to win.": "Suma uno en cada turno. Llega a tres para ganar."
+        "Add one each turn. Reach three to win.": "Suma uno en cada turno. Llega a tres para ganar.",
+        "Reach three by adding one.": "Llega a tres sumando uno.",
+        "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "Jugador 1 · Añadir uno. El contador comienza en cero. Agregando uno lo mueve a uno, un tercio del camino al objetivo.",
+        "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "Jugador 1 · Añadir uno. Sólo hay una medida legal. Añadir de nuevo deja el contador un paso por debajo de tres.",
+        "Player 1 · Add one. This addition reaches three and ends the example.": "Jugador 1 · Añadir uno. Esta adición llega a tres y termina el ejemplo."
       },
       "client_strings": {
         "title": "Cuenta hasta tres",
@@ -305,7 +309,11 @@
       "game_ui_rules": "Un compteur et un bouton « Ajouter un » ; lisible sur téléphone. Utilisez un thème bleu calme.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Add one each turn. Reach three to win.": "Ajoutez un à chaque tour. Atteignez trois pour gagner."
+        "Add one each turn. Reach three to win.": "Ajoutez un à chaque tour. Atteignez trois pour gagner.",
+        "Reach three by adding one.": "Atteignez trois en ajoutant un.",
+        "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "Joueur 1 · Ajouter un. Le compteur commence à zéro. L'ajout d'un de ces deux mouvements le déplace à un tiers du chemin vers la cible.",
+        "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "Joueur 1 · Ajouter un. Il n'y a qu'une seule mesure légale, qui laisse encore une fois le comptoir à un pas de moins de trois.",
+        "Player 1 · Add one. This addition reaches three and ends the example.": "Joueur 1 · Ajouter un. Cet ajout atteint trois et termine l'exemple."
       },
       "client_strings": {
         "title": "Comptez jusqu'à trois",
@@ -328,7 +336,11 @@
       "game_ui_rules": "Eine Zählung und eine Schaltfläche „Eins addieren“; gut lesbar auf Telefonen. Verwende ein ruhiges blaues Thema.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Add one each turn. Reach three to win.": "Addiere in jedem Zug eins. Erreiche drei, um zu gewinnen."
+        "Add one each turn. Reach three to win.": "Addiere in jedem Zug eins. Erreiche drei, um zu gewinnen.",
+        "Reach three by adding one.": "Erreiche drei, indem du eins addierst.",
+        "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "Spieler 1 · Einen hinzufügen. Der Zähler beginnt bei Null. Hinzufügen bewegt einen auf einen, ein Drittel des Weges zum Ziel.",
+        "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "Spieler 1 · Einen hinzufügen. Es gibt nur einen legalen Schritt. Wieder das Hinzufügen lässt den Zähler einen Schritt hinter drei zurück.",
+        "Player 1 · Add one. This addition reaches three and ends the example.": "Spieler 1 · Einen hinzufügen. Diese Addition erreicht drei und beendet das Beispiel."
       },
       "client_strings": {
         "title": "Zähle bis drei",
@@ -351,7 +363,11 @@
       "game_ui_rules": "Um contador e um botão «Somar um»; legível em telefones. Use um tema azul calmo.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Add one each turn. Reach three to win.": "Some um a cada turno. Chegue a três para vencer."
+        "Add one each turn. Reach three to win.": "Some um a cada turno. Chegue a três para vencer.",
+        "Reach three by adding one.": "Chegue a três somando um.",
+        "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "Jogador 1 · Adicionar um. O contador começa a zero. A adição de um move-o para um, um terço do caminho para o alvo.",
+        "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "Jogador 1 · Adicionar um. Só há uma jogada legal. Adicionando novamente deixa o contador um passo a menos de três.",
+        "Player 1 · Add one. This addition reaches three and ends the example.": "Jogador 1 · Adicionar um. Esta adição chega a três e termina com o exemplo."
       },
       "client_strings": {
         "title": "Conte até três",
@@ -374,7 +390,11 @@
       "game_ui_rules": "一个计数器和一个“加一”按钮；在手机上清晰可读。使用平静的蓝色主题。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Add one each turn. Reach three to win.": "每回合加一。达到三即可获胜。"
+        "Add one each turn. Reach three to win.": "每回合加一。达到三即可获胜。",
+        "Reach three by adding one.": "每次加一，达到三。",
+        "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "玩家 1 · 增加一个. 计数器在零点开始。加上一个,它移到1, 三分之一到目标。",
+        "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "玩家 1 · 增加一个. 只有一个合法动作。 添加再次离开柜台, 距离3步还有1步。",
+        "Player 1 · Add one. This addition reaches three and ends the example.": "玩家 1 · 增加一个. 增加三个,结束这一例。"
       },
       "client_strings": {
         "title": "数到三",
@@ -397,7 +417,11 @@
       "game_ui_rules": "एक गिनती और 'एक जोड़ें' बटन; फ़ोन पर पढ़ने योग्य। शांत नीले रंग की थीम इस्तेमाल करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Add one each turn. Reach three to win.": "हर बारी में एक जोड़ें। जीतने के लिए तीन तक पहुँचें।"
+        "Add one each turn. Reach three to win.": "हर बारी में एक जोड़ें। जीतने के लिए तीन तक पहुँचें।",
+        "Reach three by adding one.": "एक जोड़कर तीन तक पहुँचें।",
+        "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "खिलाड़ी 1 · एक जोड़ें. गिनती शून्य से शुरू होता है. एक को एक करने के लिए इसे एक, लक्ष्य के लिए एक तिहाई तरीका.",
+        "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "खिलाड़ी 1 · एक जोड़ें. एक ही कानूनी कदम है, एक बार फिर वह कदम तीन से नीचे गिरा दिया जाएगा ।",
+        "Player 1 · Add one. This addition reaches three and ends the example.": "खिलाड़ी 1 · एक जोड़ें. यह एक और तरीका है, जो तीन और अंत में आता है ।"
       },
       "client_strings": {
         "title": "तीन तक गिनें",
@@ -420,7 +444,11 @@
       "game_ui_rules": "عدّاد وزر «أضف واحدًا»؛ مقروء على الهواتف. استخدم سمة زرقاء هادئة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Add one each turn. Reach three to win.": "أضف واحدًا في كل دور. صِل إلى ثلاثة لتفوز."
+        "Add one each turn. Reach three to win.": "أضف واحدًا في كل دور. صِل إلى ثلاثة لتفوز.",
+        "Reach three by adding one.": "صِل إلى ثلاثة بإضافة واحد.",
+        "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.": "اللاعب 1 · أضف واحدًا. العدّاد يبدأ من الصفر، إضافة واحد ينقله إلى واحد، ثلث الطريق إلى الهدف.",
+        "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.": "اللاعب 1 · أضف واحدًا. هناك خطوة قانونية واحدة فقط. إضافة مرة أخرى يترك العداد خطوة واحدة أقل من ثلاثة.",
+        "Player 1 · Add one. This addition reaches three and ends the example.": "اللاعب 1 · أضف واحدًا. هذه الإضافة تصل إلى ثلاثة وتنتهي المثال."
       },
       "client_strings": {
         "title": "عُدّ حتى ثلاثة",
@@ -499,5 +527,30 @@
     },
     "ui_code": "const GAME = {\"total\": 3, \"mode\": \"count\"};\nconst WORDS = {\"title\": \"Count to three\", \"add\": \"Add one\", \"server_add_one\": \"Add one\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"stars_progress\": \"{count} of {total}\", \"stars_left\": \"Stars left · {count}\", \"stars_add\": \"Add one\", \"stars_add_count\": \"Add {n}\", \"stars_take\": \"Take {n}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const words = {...WORDS, ...state.strings};\n    const text = (key, args = {}) =>\n      words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const over = state.status === 'over';\n    const turn = state.turn_of_player_indices?.[0];\n    const active = !over && state.status === 'ongoing' && state.acting_for_player_index === turn && !state.replay;\n    const names = state.players.map(player => Array.from(player.name).slice(0, 18).join(''));\n    const capacity = GAME.total;\n    const count = v.stars ?? v.count ?? v.score ?? v.total ?? v.n;\n    const rising = v.stars === undefined;\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff0d3') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    label('title', text('title'), 25, 18, 27);\n    const winner = v.winnerId ?? v.winner;\n    const winnerIndex = typeof winner === 'number' ? winner : winner ?\n      state.players.findIndex(player => player.player_id === winner) : 0;\n    label('status', over ? text('board_wins', {name: names[winnerIndex]}) :\n      active ? text('board_turn') : text('board_wait', {name: names[turn]}), 25, 56, 18, '#b6dfd4');\n    label('count', text(rising ? 'stars_progress' : 'stars_left', {count, total: capacity}), 25, 103, 20, '#f3cd86');\n    for (let i = 0; i < capacity; i++) {\n      const row = Math.floor(i / 5);\n      const cols = Math.min(5, capacity - row * 5);\n      const x = 260 + (i % 5 - (cols - 1) / 2) * 89;\n      scene.pieces.push({id: 'star_' + i, type: i < count ? 'full' : 'empty', board: 'main',\n        position: {x, y: 179 + row * 84}, text: '★', actions: []});\n    }\n    const choices = new Map();\n    const action = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      choices.set(id, move);\n    };\n    if (active && GAME.mode === 'dragonimo') {\n      for (const add of [1, 2]) action('add_' + add, text('stars_add_count', {n: add}), {add});\n    } else if (active && rising) action('add', text('stars_add'), GAME.mode === 'tap' ? {action: 'tap'} : {add: 1});\n    if (active && !rising) {\n      for (let take = 1; take <= Math.min(count, GAME.maxTake); take++) {\n        action('take_' + take, text('stars_take', {n: take}), {take});\n      }\n    }\n    const move = active && event?.type === 'tap' ? choices.get(event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const game={viewFor(state,id,ctx){return{n:state.n}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(0)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-count_to_three"
+  "game_addition_request_id_and_secret": "unpublished-example-count_to_three",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach three by adding one."
+      },
+      {
+        "text": "Player 1 · Add one. The counter starts at zero. Adding one moves it to one, a third of the way to the target.",
+        "move": {
+          "add": 1
+        }
+      },
+      {
+        "text": "Player 1 · Add one. There is only one legal move. Adding again leaves the counter one step short of three.",
+        "move": {
+          "add": 1
+        }
+      },
+      {
+        "text": "Player 1 · Add one. This addition reaches three and ends the example.",
+        "move": {
+          "add": 1
+        }
+      }
+    ]
+  }
 }

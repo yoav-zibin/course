@@ -4663,7 +4663,10 @@
         "You command the Red or Green pieces. A stack belongs to whoever has a piece on top of it.": "Comandas las piezas rojas o verdes. Una pila pertenece a quien tenga una pieza encima.",
         "Take the top pieces of one of your stacks and move them exactly that many squares in a straight line, landing on top of another stack or an empty square.": "Toma las piezas superiores de una de tus pilas y muévelas exactamente ese número de casillas en línea recta, cayendo sobre otra pila o una casilla vacía.",
         "If a stack grows past five pieces, the pieces at its bottom are removed: yours go to your reserve, your opponent's are captured.": "Si una pila supera las cinco piezas, las piezas de su fondo se retiran: las tuyas van a tu reserva y las de tu oponente quedan capturadas.",
-        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "En lugar de mover, puedes colocar una pieza de tu reserva sobre cualquier pila. Ganas cuando tu oponente no tiene ninguna pila que mover ni ninguna pieza de reserva que colocar."
+        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "En lugar de mover, puedes colocar una pieza de tu reserva sobre cualquier pila. Ganas cuando tu oponente no tiene ninguna pila que mover ni ninguna pieza de reserva que colocar.",
+        "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "El juego de apilar de Sid Sackson: mueve pilas según su altura, entierra las piezas enemigas y captura desde el fondo de las pilas demasiado altas: gana el último jugador que pueda mover.",
+        "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "Jugador 1 · b7, pila de abajo arriba: Rojo → Mover 1 a b6. Mueva la pila a un cuadrado vecino para que la pieza superior determine quién controla la pila resultante. Rojo movió 1 · b7 → b6.",
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Jugador 2 · c6, pila de abajo arriba: Verde → Mover 1 a b6. Mover a la misma pila cambia quién la controla. Cuenta su nueva altura antes de planificar dónde puede ir. Verde movió 1 · c6 → b6."
       },
       "client_strings": {
         "server_choose_a_different_square": "elige una casilla diferente",
@@ -4711,7 +4714,10 @@
         "You command the Red or Green pieces. A stack belongs to whoever has a piece on top of it.": "Vous commandez les pièces rouges ou vertes. Une pile appartient à celui qui a une pièce à son sommet.",
         "Take the top pieces of one of your stacks and move them exactly that many squares in a straight line, landing on top of another stack or an empty square.": "Prenez les pièces du dessus de l'une de vos piles et déplacez-les d'exactement ce nombre de cases en ligne droite, pour atterrir sur une autre pile ou une case vide.",
         "If a stack grows past five pieces, the pieces at its bottom are removed: yours go to your reserve, your opponent's are captured.": "Si une pile dépasse cinq pièces, les pièces de son bas sont retirées : les vôtres vont dans votre réserve, celles de votre adversaire sont capturées.",
-        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Au lieu de bouger, vous pouvez placer une pièce de votre réserve au sommet de n'importe quelle pile. Vous gagnez quand votre adversaire n'a aucune pile à déplacer et aucune pièce de réserve à placer."
+        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Au lieu de bouger, vous pouvez placer une pièce de votre réserve au sommet de n'importe quelle pile. Vous gagnez quand votre adversaire n'a aucune pile à déplacer et aucune pièce de réserve à placer.",
+        "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "Le jeu d'empilement de Sid Sackson : déplacez les piles selon leur hauteur, enterrez les pièces adverses et capturez par le bas des piles trop hautes — le dernier joueur capable de bouger gagne.",
+        "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "Joueur 1 · b7, pile de bas en haut : Rouge → Déplacer 1 vers b6. Déplacez la pile sur un carré voisin afin que la pièce supérieure détermine qui contrôle la pile résultante. Rouge a déplacé 1 · b7 → b6.",
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Joueur 2 · c6, pile de bas en haut : Vert → Déplacer 1 vers b6. Déplacer sur la même pile change qui la contrôle. Comptez sa nouvelle hauteur avant de planifier où elle peut aller. Vert a déplacé 1 · c6 → b6."
       },
       "client_strings": {
         "server_choose_a_different_square": "choisissez une autre case",
@@ -4759,7 +4765,10 @@
         "You command the Red or Green pieces. A stack belongs to whoever has a piece on top of it.": "Du führst die roten oder grünen Figuren. Ein Stapel gehört dem, dessen Figur oben liegt.",
         "Take the top pieces of one of your stacks and move them exactly that many squares in a straight line, landing on top of another stack or an empty square.": "Nimm die obersten Figuren eines deiner Stapel und bewege sie genau so viele Felder in einer geraden Linie, dass sie auf einem anderen Stapel oder einem leeren Feld landen.",
         "If a stack grows past five pieces, the pieces at its bottom are removed: yours go to your reserve, your opponent's are captured.": "Wächst ein Stapel über fünf Figuren hinaus, werden die Figuren an seinem Boden entfernt: Deine gehen in deine Reserve, die deines Gegners sind geschlagen.",
-        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Statt zu ziehen kannst du eine Figur aus deiner Reserve auf einen beliebigen Stapel setzen. Du gewinnst, wenn dein Gegner keinen Stapel mehr bewegen und keine Reservefigur mehr einsetzen kann."
+        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Statt zu ziehen kannst du eine Figur aus deiner Reserve auf einen beliebigen Stapel setzen. Du gewinnst, wenn dein Gegner keinen Stapel mehr bewegen und keine Reservefigur mehr einsetzen kann.",
+        "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "Sid Sacksons Stapelspiel: Bewege Stapel um ihre Höhe, begrabe gegnerische Figuren unter deinen und schlage vom Boden zu hoher Stapel — der letzte Spieler, der noch ziehen kann, gewinnt.",
+        "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "Spieler 1 · b7, Stapel von unten nach oben: Rot → 1 nach b6 ziehen. Bewegen Sie den Stapel auf ein benachbartes Quadrat, so dass das obere Stück bestimmt, wer den resultierenden Stapel steuert. Rot zog 1 · b7 → b6.",
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Spieler 2 · c6, Stapel von unten nach oben: Grün → 1 nach b6 ziehen. Auf den gleichen Stapel zu bewegen ändert, wer es kontrolliert. Zählen Sie seine neue Höhe, bevor Sie planen, wohin es gehen kann. Grün zog 1 · c6 → b6."
       },
       "client_strings": {
         "server_choose_a_different_square": "wähle ein anderes Feld",
@@ -4807,7 +4816,10 @@
         "You command the Red or Green pieces. A stack belongs to whoever has a piece on top of it.": "Você comanda as peças vermelhas ou verdes. Uma pilha pertence a quem tiver uma peça no topo.",
         "Take the top pieces of one of your stacks and move them exactly that many squares in a straight line, landing on top of another stack or an empty square.": "Pegue as peças do topo de uma das suas pilhas e mova-as exatamente esse número de casas em linha reta, pousando sobre outra pilha ou uma casa vazia.",
         "If a stack grows past five pieces, the pieces at its bottom are removed: yours go to your reserve, your opponent's are captured.": "Se uma pilha passar de cinco peças, as peças do seu fundo são removidas: as suas vão para a sua reserva e as do oponente são capturadas.",
-        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Em vez de mover, você pode colocar uma peça da sua reserva sobre qualquer pilha. Você vence quando o oponente não tem nenhuma pilha para mover nem peça de reserva para colocar."
+        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "Em vez de mover, você pode colocar uma peça da sua reserva sobre qualquer pilha. Você vence quando o oponente não tem nenhuma pilha para mover nem peça de reserva para colocar.",
+        "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "O jogo de empilhar de Sid Sackson: mova pilhas pela sua altura, enterre peças inimigas e capture a partir do fundo das pilhas altas demais — vence o último jogador capaz de mover.",
+        "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "Jogador 1 · b7, pilha de baixo para cima: Vermelho → Mover 1 para b6. Mova a pilha para um quadrado vizinho para que a peça superior determine quem controla a pilha resultante. Vermelho moveu 1 · b7 → b6.",
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "Jogador 2 · c6, pilha de baixo para cima: Verde → Mover 1 para b6. Movendo-se para as mesmas mudanças da pilha que controlam-na. Conta a sua nova altura antes de planear para onde pode ir. Verde moveu 1 · c6 → b6."
       },
       "client_strings": {
         "server_choose_a_different_square": "escolha uma casa diferente",
@@ -4855,7 +4867,10 @@
         "You command the Red or Green pieces. A stack belongs to whoever has a piece on top of it.": "你指挥红色或绿色的棋子。棋堆归顶端有其棋子的一方所有。",
         "Take the top pieces of one of your stacks and move them exactly that many squares in a straight line, landing on top of another stack or an empty square.": "取你一个棋堆顶部的棋子，沿直线恰好移动那么多格，落在另一个棋堆上或空格上。",
         "If a stack grows past five pieces, the pieces at its bottom are removed: yours go to your reserve, your opponent's are captured.": "若棋堆超过五枚，底部的棋子会被移除：你的回到你的后备区，对手的被吃掉。",
-        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "你可以不移动，而把一枚后备棋子放到任何棋堆之上。当对手没有棋堆可移动、也没有后备棋子可放时，你获胜。"
+        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "你可以不移动，而把一枚后备棋子放到任何棋堆之上。当对手没有棋堆可移动、也没有后备棋子可放时，你获胜。",
+        "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "Sid Sackson 的叠棋游戏：按棋堆的高度移动棋堆，把敌子埋在下方，并从过高的棋堆底部吃子——最后还能行动的玩家获胜。",
+        "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "玩家 1 · b7，从底到顶：红方 → 移动 1 枚至 b6. 将堆栈移动到相邻的广场, 由上方的块决定谁控制后端堆栈 。 红方移动了 1 枚 · b7 → b6.",
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "玩家 2 · c6，从底到顶：绿方 → 移动 1 枚至 b6. 移动到控制它的堆叠的更改。 在计划它可以去的地方之前先计数它的新高度 。 绿方移动了 1 枚 · c6 → b6."
       },
       "client_strings": {
         "server_choose_a_different_square": "请选择其他格子",
@@ -4903,7 +4918,10 @@
         "You command the Red or Green pieces. A stack belongs to whoever has a piece on top of it.": "आप लाल या हरी गोटियों का संचालन करते हैं। ढेर उसी का होता है जिसकी गोटी उसके शीर्ष पर हो।",
         "Take the top pieces of one of your stacks and move them exactly that many squares in a straight line, landing on top of another stack or an empty square.": "अपने किसी ढेर की शीर्ष गोटियाँ लें और उन्हें सीधी रेखा में ठीक उतने ही खाने चलें, किसी दूसरे ढेर या खाली खाने पर उतरते हुए।",
         "If a stack grows past five pieces, the pieces at its bottom are removed: yours go to your reserve, your opponent's are captured.": "यदि कोई ढेर पाँच गोटियों से बड़ा हो जाए, तो उसके तल की गोटियाँ हट जाती हैं: आपकी गोटियाँ आपके आरक्ष में जाती हैं, आपके प्रतिद्वंद्वी की मारी जाती हैं।",
-        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "चलने के बजाय, आप अपनी आरक्षित गोटी किसी भी ढेर के ऊपर रख सकते हैं। आप तब जीतते हैं जब आपके प्रतिद्वंद्वी के पास चलने के लिए कोई ढेर और रखने के लिए कोई आरक्षित गोटी न हो।"
+        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "चलने के बजाय, आप अपनी आरक्षित गोटी किसी भी ढेर के ऊपर रख सकते हैं। आप तब जीतते हैं जब आपके प्रतिद्वंद्वी के पास चलने के लिए कोई ढेर और रखने के लिए कोई आरक्षित गोटी न हो।",
+        "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "Sid Sackson का ढेर लगाने वाला खेल: ढेरों को उनकी ऊँचाई के बराबर चलें, दुश्मन की गोटियाँ अपने नीचे दबाएँ, और ज़रूरत से ऊँचे ढेरों के तल से मारें — जो खिलाड़ी सबसे अंत तक चल सके, वही जीतता है।",
+        "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "खिलाड़ी 1 · b7, नीचे से ऊपर: लाल → 1 गोटियाँ b6 पर चलाएँ. ढेर को पड़ोसी वर्ग में ले जाएँ इसलिए शीर्ष भाग निर्धारित करता है कि परिणाम स्टैक को कौन नियंत्रित करता है. लाल ने 1 गोटियाँ चलाईं · b7 → b6.",
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "खिलाड़ी 2 · c6, नीचे से ऊपर: हरा → 1 गोटियाँ b6 पर चलाएँ. एक ही ढेर में बदल कर आप उसे नियंत्रित करते हैं. योजना के पहले इसकी नयी ऊंचाई की गणना करें जहाँ यह जा सकते हैं. हरा ने 1 गोटियाँ चलाईं · c6 → b6."
       },
       "client_strings": {
         "server_choose_a_different_square": "कोई दूसरा खाना चुनें",
@@ -4951,7 +4969,10 @@
         "You command the Red or Green pieces. A stack belongs to whoever has a piece on top of it.": "أنت تقود القطع الحمراء أو الخضراء. الكومة ملك لمن تكون قطعته في أعلاها.",
         "Take the top pieces of one of your stacks and move them exactly that many squares in a straight line, landing on top of another stack or an empty square.": "خذ القطع العليا من إحدى كوماتك وحرّكها بالضبط ذلك العدد من الخانات في خط مستقيم، لتهبط فوق كومة أخرى أو خانة فارغة.",
         "If a stack grows past five pieces, the pieces at its bottom are removed: yours go to your reserve, your opponent's are captured.": "إذا تجاوزت كومة خمس قطع، تُزال القطع من قاعها: قطعك تذهب إلى احتياطك، وقطع خصمك تُؤسر.",
-        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "بدلًا من التحرك، يمكنك وضع قطعة من احتياطك فوق أي كومة. تفوز عندما لا يكون لدى خصمك أي كومة ليحركها ولا قطعة احتياط ليضعها."
+        "Instead of moving, you may place a piece from your reserve on top of any stack. You win when your opponent has no stack to move and no reserve piece to place.": "بدلًا من التحرك، يمكنك وضع قطعة من احتياطك فوق أي كومة. تفوز عندما لا يكون لدى خصمك أي كومة ليحركها ولا قطعة احتياط ليضعها.",
+        "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins.": "لعبة التكديس من Sid Sackson: حرّك الكومات بقدر ارتفاعها، وادفن قطع العدو تحت قطعك، وآسر من قاع الكومات الأطول من اللازم — آخر لاعب يستطيع التحرك يفوز.",
+        "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.": "اللاعب 1 · b7، الكومة من الأسفل إلى الأعلى: الأحمر → حرّك 1 إلى b6. انقل المكدس إلى مربع مجاور بحيث تحدد القطعة العلوية من يتحكم في المكدس الناتج. حرّك الأحمر عدد 1 · b7 ← b6.",
+        "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.": "اللاعب 2 · c6، الكومة من الأسفل إلى الأعلى: الأخضر → حرّك 1 إلى b6. الانتقال إلى نفس التغييرات كومة الذي يسيطر عليه. عد ارتفاعه الجديد قبل التخطيط حيث يمكن أن تذهب. حرّك الأخضر عدد 1 · c6 ← b6."
       },
       "client_strings": {
         "server_choose_a_different_square": "اختر خانة مختلفة",
@@ -5136,5 +5157,26 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-focus"
+  "game_addition_request_id_and_secret": "unpublished-example-focus",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Sid Sackson's stacking game: move stacks by their height, bury enemy pieces under yours, and capture from the bottom of over-tall stacks — the last player able to move wins."
+      },
+      {
+        "text": "Player 1 · b7, stack bottom to top: Red → Move 1 to b6. Move the stack to a neighboring square so the top piece determines who controls the resulting stack. Red moved 1 · b7 → b6.",
+        "move": {
+          "from": 4,
+          "to": 11
+        }
+      },
+      {
+        "text": "Player 2 · c6, stack bottom to top: Green → Move 1 to b6. Moving onto the same stack changes who controls it. Count its new height before planning where it can go. Green moved 1 · c6 → b6.",
+        "move": {
+          "from": 12,
+          "to": 11
+        }
+      }
+    ]
+  }
 }

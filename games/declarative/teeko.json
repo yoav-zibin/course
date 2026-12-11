@@ -1325,7 +1325,11 @@
       "game_ui_rules": "اضغط على مربع فارغ محدد لوضع قطعة. بعد وضع القطع الثماني، اضغط على إحدى قطعك المحددة بإطار ثم على مربع مجاور محدد. اضغط على القطعة المختارة مرة أخرى للإلغاء.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "ضع أربع قطع لكل لاعب بالتناوب على5×5. بعد الثماني حرك قطعة لك إلى خانة فارغة مجاورة، قطريًا أيضًا. أربع في خط أفقي أو عمودي أو قطري، أو أركان مربع2×2 تفوز. لا التقاط؛ المربعات الأكبر لا تفوز. التكرار الثالث لنفس الموضع واللاعب صاحب الدور يؤدي إلى التعادل."
+        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "ضع أربع قطع لكل لاعب بالتناوب على5×5. بعد الثماني حرك قطعة لك إلى خانة فارغة مجاورة، قطريًا أيضًا. أربع في خط أفقي أو عمودي أو قطري، أو أركان مربع2×2 تفوز. لا التقاط؛ المربعات الأكبر لا تفوز. التكرار الثالث لنفس الموضع واللاعب صاحب الدور يؤدي إلى التعادل.",
+        "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "أربع في خط أفقي أو عمودي أو قطري، أو أركان مربع2×2 تفوز.",
+        "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "اللاعب 1 · ضع قطعة في B2. مكان بالقرب من المركز للحفاظ على عدة صفوف ومربعات صغيرة متاحة. يمكن الفوز Teeko مع أي نمط. في الاحتياط  ● 3   ◆ 4.",
+        "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "اللاعب 2 · ضع قطعة في C2. خذ نقطة مجاورة للتدخل في تلك الأنماط أثناء البناء نحو خط خاص بك. في الاحتياط  ● 3   ◆ 3.",
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "اللاعب 1 · ضع قطعة في D2. بعد الثماني حرك قطعة لك إلى خانة فارغة مجاورة، قطريًا أيضًا."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1358,7 +1362,11 @@
       "game_ui_rules": "Tippe zum Setzen auf ein markiertes freies Feld. Sobald alle acht Steine gesetzt sind, tippe auf einen deiner umrandeten Steine und dann auf ein markiertes Nachbarfeld. Tippe zum Abwählen erneut auf den Stein.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
-        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "Setzt je vier Steine abwechselnd auf5×5. Danach einen eigenen Stein auf ein benachbartes freies Feld ziehen, auch diagonal. Vier in gerader Linie oder die vier Ecken eines2×2-Quadrats gewinnen. Kein Schlagen; größere Quadrate zählen nicht. Die dritte Wiederholung derselben Stellung mit demselben Zugrecht ist unentschieden."
+        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "Setzt je vier Steine abwechselnd auf5×5. Danach einen eigenen Stein auf ein benachbartes freies Feld ziehen, auch diagonal. Vier in gerader Linie oder die vier Ecken eines2×2-Quadrats gewinnen. Kein Schlagen; größere Quadrate zählen nicht. Die dritte Wiederholung derselben Stellung mit demselben Zugrecht ist unentschieden.",
+        "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "Vier in gerader Linie oder die vier Ecken eines2×2-Quadrats gewinnen.",
+        "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "Spieler 1 · Auf B2 setzen. Platz in der Nähe der Mitte, um mehrere Reihen und kleine Quadrate zur Verfügung zu halten. Teeko kann mit beiden Muster gewonnen werden. Vorrat  ● 3   ◆ 4.",
+        "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "Spieler 2 · Auf C2 setzen. Nehmen Sie einen Nachbarpunkt, um mit diesen Mustern beim Bau in Richtung einer Linie von eigenen stören. Vorrat  ● 3   ◆ 3.",
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Spieler 1 · Auf D2 setzen. Danach einen eigenen Stein auf ein benachbartes freies Feld ziehen, auch diagonal."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1391,7 +1399,11 @@
       "game_ui_rules": "Toca una casilla vacía marcada para colocar. Con las ocho fichas en el tablero, toca una de tus fichas resaltadas y después una casilla vecina marcada. Toca de nuevo la ficha elegida para cancelar.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "Coloca cuatro piezas por jugador alternadamente en5×5. Después de ocho, mueve una propia a una casilla vecina vacía, incluso diagonal. Gana con cuatro en línea horizontal, vertical o diagonal, o las cuatro esquinas de un cuadrado2×2. Sin capturas; cuadrados mayores no ganan. La tercera repetición de la misma posición y turno es un empate."
+        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "Coloca cuatro piezas por jugador alternadamente en5×5. Después de ocho, mueve una propia a una casilla vecina vacía, incluso diagonal. Gana con cuatro en línea horizontal, vertical o diagonal, o las cuatro esquinas de un cuadrado2×2. Sin capturas; cuadrados mayores no ganan. La tercera repetición de la misma posición y turno es un empate.",
+        "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "Gana con cuatro en línea horizontal, vertical o diagonal, o las cuatro esquinas de un cuadrado2×2.",
+        "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "Jugador 1 · Colocar en B2. Colocar cerca del centro para mantener varias filas y pequeños cuadrados disponibles. Teeko se puede ganar con cualquiera de los patrones. En reserva  ● 3   ◆ 4.",
+        "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "Jugador 2 · Colocar en C2. Tome un punto vecino para interferir con esos patrones mientras se construye hacia una línea propia. En reserva  ● 3   ◆ 3.",
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Jugador 1 · Colocar en D2. Después de ocho, mueve una propia a una casilla vecina vacía, incluso diagonal."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1424,7 +1436,11 @@
       "game_ui_rules": "Touchez une case vide marquée pour poser un pion. Quand les huit pions sont posés, touchez un de vos pions encadrés, puis une case voisine marquée. Retouchez le pion choisi pour annuler.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
-        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "Placez quatre pièces chacun sur5×5. Après les huit, déplacez une pièce sur une case vide voisine, diagonales incluses. Gagnez avec quatre en ligne horizontale, verticale ou diagonale, ou les coins d’un carré2×2. Pas de captures ; les carrés plus grands ne gagnent pas. La troisième répétition de la même position et du même tour donne un match nul."
+        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "Placez quatre pièces chacun sur5×5. Après les huit, déplacez une pièce sur une case vide voisine, diagonales incluses. Gagnez avec quatre en ligne horizontale, verticale ou diagonale, ou les coins d’un carré2×2. Pas de captures ; les carrés plus grands ne gagnent pas. La troisième répétition de la même position et du même tour donne un match nul.",
+        "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "Gagnez avec quatre en ligne horizontale, verticale ou diagonale, ou les coins d’un carré2×2.",
+        "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "Joueur 1 · Poser en B2. Placez près du centre pour garder plusieurs rangées et de petits carrés disponibles. Teeko peut être gagné avec l'un ou l'autre motif. En réserve  ● 3   ◆ 4.",
+        "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "Joueur 2 · Poser en C2. Prenez un point voisin pour interférer avec ces modèles tout en construisant vers une ligne de votre propre. En réserve  ● 3   ◆ 3.",
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Joueur 1 · Poser en D2. Après les huit, déplacez une pièce sur une case vide voisine, diagonales incluses."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1457,7 +1473,11 @@
       "game_ui_rules": "गोटी रखने के लिए निशान वाले खाली खाने पर टैप करें। आठों गोटियाँ रखने के बाद, घेरे वाली अपनी गोटी और फिर निशान वाले बगल के खाने पर टैप करें। चयन रद्द करने के लिए उसी गोटी पर फिर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "5×5 पर बारी-बारी चार-चार मोहरे रखें। आठ के बाद अपना एक मोहरा किसी सटे खाली घर में ले जाएँ, तिरछा भी। क्षैतिज, लंबवत या तिरछे सीधे चार, या2×2 वर्ग के चार कोने जीतते हैं। मार नहीं; बड़े वर्ग नहीं गिने जाते। समान स्थिति और समान खिलाड़ी की बारी तीसरी बार आए तो बराबरी होती है।"
+        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "5×5 पर बारी-बारी चार-चार मोहरे रखें। आठ के बाद अपना एक मोहरा किसी सटे खाली घर में ले जाएँ, तिरछा भी। क्षैतिज, लंबवत या तिरछे सीधे चार, या2×2 वर्ग के चार कोने जीतते हैं। मार नहीं; बड़े वर्ग नहीं गिने जाते। समान स्थिति और समान खिलाड़ी की बारी तीसरी बार आए तो बराबरी होती है।",
+        "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "क्षैतिज, लंबवत या तिरछे सीधे चार, या2×2 वर्ग के चार कोने जीतते हैं।",
+        "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "खिलाड़ी 1 · B2 पर रखें. केंद्र के पास अनेक पंक्तियों और छोटी वर्गों को रखने के लिए स्थान. टेको को या तो पैटर्न से जीता जा सकता है. आरक्षित गोटियाँ  ● 3   ◆ 4.",
+        "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "खिलाड़ी 2 · C2 पर रखें. एक पड़ोसी को अपनी रेखा की ओर निर्माण करते समय उन पैटर्नों में दखल देने की एक ओर ले जाने की ओर ले जाने की एक संकेत दीजिए । आरक्षित गोटियाँ  ● 3   ◆ 3.",
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "खिलाड़ी 1 · D2 पर रखें. आठ के बाद अपना एक मोहरा किसी सटे खाली घर में ले जाएँ, तिरछा भी।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1490,7 +1510,11 @@
       "game_ui_rules": "Toque numa casa vazia marcada para colocar. Depois de colocar as oito peças, toque numa das suas peças realçadas e numa casa vizinha marcada. Toque novamente na peça escolhida para cancelar.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "Coloque quatro peças cada em5×5. Após oito, mova uma sua a uma casa vizinha vazia, inclusive diagonal. Quatro em reta horizontal, vertical ou diagonal, ou os cantos de um quadrado2×2 vencem. Sem capturas; quadrados maiores não vencem. A terceira repetição da mesma posição e vez resulta em empate."
+        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "Coloque quatro peças cada em5×5. Após oito, mova uma sua a uma casa vizinha vazia, inclusive diagonal. Quatro em reta horizontal, vertical ou diagonal, ou os cantos de um quadrado2×2 vencem. Sem capturas; quadrados maiores não vencem. A terceira repetição da mesma posição e vez resulta em empate.",
+        "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "Quatro em reta horizontal, vertical ou diagonal, ou os cantos de um quadrado2×2 vencem.",
+        "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "Jogador 1 · Colocar em B2. Coloque perto do centro para manter várias linhas e quadrados pequenos disponíveis. Teeko pode ser ganho com qualquer um dos padrões. Na reserva  ● 3   ◆ 4.",
+        "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "Jogador 2 · Colocar em C2. Tome um ponto vizinho para interferir com esses padrões enquanto se construírem em direção a uma linha própria. Na reserva  ● 3   ◆ 3.",
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "Jogador 1 · Colocar em D2. Após oito, mova uma sua a uma casa vizinha vazia, inclusive diagonal."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1523,7 +1547,11 @@
       "game_ui_rules": "点击带标记的空格放棋。八枚棋子放完后，点击己方带边框的棋子，再点击带标记的相邻方格。再次点击所选棋子可取消。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "双方轮流在5×5棋盘上各放四子。八子放完后每回合将己方一子移到相邻空格，可斜走。己方四子横、竖、斜成一直线，或占据一个2×2小正方形的四角即胜。无吃子；标准版不计更大的正方形。 同一局面且同一方走棋第三次出现时为平局。"
+        "Place four pieces each, alternately, anywhere on a 5×5 board. After all eight are placed, move one own piece to an adjacent empty square, including diagonally. Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square. No captures; larger squares are not winning shapes in standard Teeko. The third occurrence of the same position and side to move is a draw.": "双方轮流在5×5棋盘上各放四子。八子放完后每回合将己方一子移到相邻空格，可斜走。己方四子横、竖、斜成一直线，或占据一个2×2小正方形的四角即胜。无吃子；标准版不计更大的正方形。 同一局面且同一方走棋第三次出现时为平局。",
+        "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square.": "己方四子横、竖、斜成一直线，或占据一个2×2小正方形的四角即胜。",
+        "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.": "玩家 1 · 在 B2 放棋. 中心附近的位置可以保留多个行和小方块。 Teeko 可以用两种模式都赢。 备用棋子  ● 3   ◆ 4.",
+        "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.": "玩家 2 · 在 C2 放棋. 利用一个相邻的点来干扰这些模式 同时向自己的线条发展 备用棋子  ● 3   ◆ 3.",
+        "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.": "玩家 1 · 在 D2 放棋. 八子放完后每回合将己方一子移到相邻空格，可斜走。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1550,5 +1578,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-teeko"
+  "game_addition_request_id_and_secret": "unpublished-example-teeko",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win with four in a straight horizontal, vertical or diagonal line, or the four corners of a 2×2 square."
+      },
+      {
+        "text": "Player 1 · Place at B2. Place near the center to keep several rows and small squares available. Teeko can be won with either pattern. In reserve  ● 3   ◆ 4.",
+        "move": {
+          "a": -1,
+          "b": 6,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 2 · Place at C2. Take a neighboring point to interfere with those patterns while building toward a line of your own. In reserve  ● 3   ◆ 3.",
+        "move": {
+          "a": -1,
+          "b": 7,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 1 · Place at D2. After all eight are placed, move one own piece to an adjacent empty square, including diagonally.",
+        "move": {
+          "a": -1,
+          "b": 8,
+          "c": 0
+        }
+      }
+    ]
+  }
 }

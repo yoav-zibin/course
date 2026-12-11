@@ -804,7 +804,15 @@
       "game_logic_rules": "Empieza con 15 piedras. Retira una, dos o tres por turno. Gana quien retire la última.",
       "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
       "tutorial_strings": {
-        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "Empieza con 15 piedras. Retira una, dos o tres por turno. Gana quien retire la última."
+        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "Empieza con 15 piedras. Retira una, dos o tres por turno. Gana quien retire la última.",
+        "There are fifteen stones in one heap. Take one, two or three per turn. Whoever takes the last stone wins.": "Hay quince piedras en un montón. Toma una, dos o tres por turno. Quien tome la última piedra gana.",
+        "Player 1 · Take 3. Take three from fifteen to leave twelve, a multiple of four. Against any legal reply, you can finish the pair of turns by taking four stones in total.": "Jugador 1 · Retirar 3. Toma tres de quince para dejar doce, un múltiplo de cuatro. Contra cualquier respuesta legal, puedes terminar el par de turnos tomando cuatro piedras en total.",
+        "Player 2 · Take 2. Two stones come away, leaving ten. Notice that the other player can restore a multiple of four in one move.": "Jugador 2 · Retirar 2. Dos piedras se alejan, dejando diez. Observe que el otro jugador puede restaurar un múltiplo de cuatro en un movimiento.",
+        "Player 1 · Take 2. Take two more. The two turns removed four altogether and left eight.": "Jugador 1 · Retirar 2. Dos más, los dos giros quitaron cuatro en total y dejaron ocho.",
+        "Player 2 · Take 3. The opponent takes the maximum three and leaves five.": "Jugador 2 · Retirar 3. El oponente toma el máximo de tres y deja cinco.",
+        "Player 1 · Take 1. Take one to leave four. Whatever the next player removes, at most three stones will remain.": "Jugador 1 · Retirar 1. Tome uno para dejar cuatro. Lo que el siguiente jugador quita, como mucho tres piedras permanecerán.",
+        "Player 2 · Take 1. Taking one leaves three. The opponent cannot take all four stones in a single turn.": "Jugador 2 · Retirar 1. Tomando una deja tres. El oponente no puede tomar las cuatro piedras en un solo giro.",
+        "Player 1 · Take 3. Take the final three stones to win. Leaving twelve, eight and four guaranteed the last move.": "Jugador 1 · Retirar 3. Toma las últimas tres piedras para ganar. Dejando doce, ocho y cuatro garantizamos el último movimiento."
       },
       "client_strings": {
         "title": "Nim",
@@ -825,7 +833,15 @@
       "game_logic_rules": "Commencez avec 15 pierres. Prenez-en une, deux ou trois par tour. La dernière pierre fait gagner.",
       "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
       "tutorial_strings": {
-        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "Commencez avec 15 pierres. Prenez-en une, deux ou trois par tour. La dernière pierre fait gagner."
+        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "Commencez avec 15 pierres. Prenez-en une, deux ou trois par tour. La dernière pierre fait gagner.",
+        "There are fifteen stones in one heap. Take one, two or three per turn. Whoever takes the last stone wins.": "Il y a quinze pierres dans un tas, prenez un, deux ou trois par tour, celui qui prend la dernière pierre gagne.",
+        "Player 1 · Take 3. Take three from fifteen to leave twelve, a multiple of four. Against any legal reply, you can finish the pair of turns by taking four stones in total.": "Joueur 1 · Prendre 3. Prenez trois de quinze pour laisser douze, un multiple de quatre. Contre toute réponse légale, vous pouvez terminer la paire de tours en prenant quatre pierres au total.",
+        "Player 2 · Take 2. Two stones come away, leaving ten. Notice that the other player can restore a multiple of four in one move.": "Joueur 2 · Prendre 2. Deux pierres s'en vont, laissant dix. Notez que l'autre joueur peut restaurer un multiple de quatre dans un seul mouvement.",
+        "Player 1 · Take 2. Take two more. The two turns removed four altogether and left eight.": "Joueur 1 · Prendre 2. Deux autres tours, quatre en tout et huit en tout.",
+        "Player 2 · Take 3. The opponent takes the maximum three and leaves five.": "Joueur 2 · Prendre 3. L'adversaire prend le maximum de trois et laisse cinq.",
+        "Player 1 · Take 1. Take one to leave four. Whatever the next player removes, at most three stones will remain.": "Joueur 1 · Prendre 1. Prenez un pour laisser quatre. Quoi que le prochain joueur enlève, au plus trois pierres resteront.",
+        "Player 2 · Take 1. Taking one leaves three. The opponent cannot take all four stones in a single turn.": "Joueur 2 · Prendre 1. L'adversaire ne peut pas prendre les quatre pierres en un seul tour.",
+        "Player 1 · Take 3. Take the final three stones to win. Leaving twelve, eight and four guaranteed the last move.": "Joueur 1 · Prendre 3. Prendre les trois derniers pierres pour gagner. Laisser douze, huit et quatre garanti le dernier coup."
       },
       "client_strings": {
         "title": "Nim",
@@ -846,7 +862,15 @@
       "game_logic_rules": "Beginne mit 15 Steinen. Nimm pro Zug einen, zwei oder drei. Wer den letzten nimmt, gewinnt.",
       "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
       "tutorial_strings": {
-        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "Beginne mit 15 Steinen. Nimm pro Zug einen, zwei oder drei. Wer den letzten nimmt, gewinnt."
+        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "Beginne mit 15 Steinen. Nimm pro Zug einen, zwei oder drei. Wer den letzten nimmt, gewinnt.",
+        "There are fifteen stones in one heap. Take one, two or three per turn. Whoever takes the last stone wins.": "Es gibt fünfzehn Steine in einem Haufen. Nehmen Sie ein, zwei oder drei pro Runde. Wer den letzten Stein nimmt, gewinnt.",
+        "Player 1 · Take 3. Take three from fifteen to leave twelve, a multiple of four. Against any legal reply, you can finish the pair of turns by taking four stones in total.": "Spieler 1 · Nimm 3. Nehmen Sie drei von fünfzehn, um zwölf zu verlassen, ein Vielfaches von vier. Gegen jede rechtliche Antwort, können Sie das Paar der Kurven beenden, indem Sie vier Steine insgesamt.",
+        "Player 2 · Take 2. Two stones come away, leaving ten. Notice that the other player can restore a multiple of four in one move.": "Spieler 2 · Nimm 2. Zwei Steine kommen weg, so dass zehn. Beachten Sie, dass der andere Spieler ein Vielfaches von vier in einem Zug wiederherzustellen.",
+        "Player 1 · Take 2. Take two more. The two turns removed four altogether and left eight.": "Spieler 1 · Nimm 2. Die beiden Kurven entfernten insgesamt vier und verließen acht.",
+        "Player 2 · Take 3. The opponent takes the maximum three and leaves five.": "Spieler 2 · Nimm 3. Der Gegner nimmt die maximalen drei und verlässt fünf.",
+        "Player 1 · Take 1. Take one to leave four. Whatever the next player removes, at most three stones will remain.": "Spieler 1 · Nimm 1. Nehmen Sie einen, um vier zu verlassen. Was immer der nächste Spieler entfernt, bleiben höchstens drei Steine.",
+        "Player 2 · Take 1. Taking one leaves three. The opponent cannot take all four stones in a single turn.": "Spieler 2 · Nimm 1. Der Gegner kann nicht alle vier Steine in einer einzigen Runde nehmen.",
+        "Player 1 · Take 3. Take the final three stones to win. Leaving twelve, eight and four guaranteed the last move.": "Spieler 1 · Nimm 3. Die letzten drei Steine gewinnen. Zwölf, acht und vier bleiben, um den letzten Zug zu garantieren."
       },
       "client_strings": {
         "title": "Nim",
@@ -867,7 +891,15 @@
       "game_logic_rules": "Comece com 15 pedras. Retire uma, duas ou três por turno. Quem retirar a última vence.",
       "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
       "tutorial_strings": {
-        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "Comece com 15 pedras. Retire uma, duas ou três por turno. Quem retirar a última vence."
+        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "Comece com 15 pedras. Retire uma, duas ou três por turno. Quem retirar a última vence.",
+        "There are fifteen stones in one heap. Take one, two or three per turn. Whoever takes the last stone wins.": "Há quinze pedras em um montão. Tomar um, dois ou três por turno. Quem pegar a última pedra ganha.",
+        "Player 1 · Take 3. Take three from fifteen to leave twelve, a multiple of four. Against any legal reply, you can finish the pair of turns by taking four stones in total.": "Jogador 1 · Retirar 3. Tome três de quinze para deixar doze, um múltiplo de quatro. Contra qualquer resposta legal, você pode terminar o par de turnos, tomando quatro pedras no total.",
+        "Player 2 · Take 2. Two stones come away, leaving ten. Notice that the other player can restore a multiple of four in one move.": "Jogador 2 · Retirar 2. Duas pedras vêm embora, deixando dez. Note que o outro jogador pode restaurar um múltiplo de quatro em um movimento.",
+        "Player 1 · Take 2. Take two more. The two turns removed four altogether and left eight.": "Jogador 1 · Retirar 2. As duas voltas retiraram quatro e deixaram oito.",
+        "Player 2 · Take 3. The opponent takes the maximum three and leaves five.": "Jogador 2 · Retirar 3. O oponente toma o máximo três e deixa cinco.",
+        "Player 1 · Take 1. Take one to leave four. Whatever the next player removes, at most three stones will remain.": "Jogador 1 · Retirar 1. Leve uma para deixar quatro. O que o próximo jogador remove, no máximo três pedras permanecerá.",
+        "Player 2 · Take 1. Taking one leaves three. The opponent cannot take all four stones in a single turn.": "Jogador 2 · Retirar 1. Tirando um deixa três, o oponente não pode pegar as quatro pedras num único giro.",
+        "Player 1 · Take 3. Take the final three stones to win. Leaving twelve, eight and four guaranteed the last move.": "Jogador 1 · Retirar 3. Leve as três pedras finais para ganhar."
       },
       "client_strings": {
         "title": "Nim",
@@ -888,7 +920,15 @@
       "game_logic_rules": "从15颗石子开始。每回合拿走一、二或三颗。拿走最后一颗者获胜。",
       "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
       "tutorial_strings": {
-        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "从15颗石子开始。每回合拿走一、二或三颗。拿走最后一颗者获胜。"
+        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "从15颗石子开始。每回合拿走一、二或三颗。拿走最后一颗者获胜。",
+        "There are fifteen stones in one heap. Take one, two or three per turn. Whoever takes the last stone wins.": "每一堆有十五块石头,每堆一、二、三块,谁拿最后一块石头,谁赢谁赢",
+        "Player 1 · Take 3. Take three from fifteen to leave twelve, a multiple of four. Against any legal reply, you can finish the pair of turns by taking four stones in total.": "玩家 1 · 拿走3. 三次从15到12, 一次从4 倍。 任何法律答复都不允许你再拿四块石头来完成转弯。",
+        "Player 2 · Take 2. Two stones come away, leaving ten. Notice that the other player can restore a multiple of four in one move.": "玩家 2 · 拿走2. 两块石头走掉,剩下十块,注意对方可以一动中恢复四块的倍数",
+        "Player 1 · Take 2. Take two more. The two turns removed four altogether and left eight.": "玩家 1 · 拿走2. 再拿两个,两个转弯,四个全部移走,八个留下",
+        "Player 2 · Take 3. The opponent takes the maximum three and leaves five.": "玩家 2 · 拿走3. 对手拿最多三张,再剩下五张",
+        "Player 1 · Take 1. Take one to leave four. Whatever the next player removes, at most three stones will remain.": "玩家 1 · 拿走1. 取一个再离开四个。不管下一个玩家删除什么,最多剩下三个石头。",
+        "Player 2 · Take 1. Taking one leaves three. The opponent cannot take all four stones in a single turn.": "玩家 2 · 拿走1. 对方不能一转就拿下所有四块石头",
+        "Player 1 · Take 3. Take the final three stones to win. Leaving twelve, eight and four guaranteed the last move.": "玩家 1 · 拿走3. 以最后三块石头赢 离开十二块 八块四块保证了最后的动作"
       },
       "client_strings": {
         "title": "尼姆",
@@ -909,7 +949,15 @@
       "game_logic_rules": "15 पत्थरों से शुरू करें। हर बारी एक, दो या तीन लें। अंतिम पत्थर लेने वाला जीतता है।",
       "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
       "tutorial_strings": {
-        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "15 पत्थरों से शुरू करें। हर बारी एक, दो या तीन लें। अंतिम पत्थर लेने वाला जीतता है।"
+        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "15 पत्थरों से शुरू करें। हर बारी एक, दो या तीन लें। अंतिम पत्थर लेने वाला जीतता है।",
+        "There are fifteen stones in one heap. Take one, two or three per turn. Whoever takes the last stone wins.": "एक ढेर में पन्द्रह पत्थर हैं, एक दो, तीन को एक बारी कर लो; जो कोई पिछला पत्थर जीता उसे जो जीत लेगा।",
+        "Player 1 · Take 3. Take three from fifteen to leave twelve, a multiple of four. Against any legal reply, you can finish the pair of turns by taking four stones in total.": "खिलाड़ी 1 · 3 लें. 12 से 12 तक के लिए एक और चार को जाने के लिए तीन ले लो. किसी भी कानूनी जवाब के खिलाफ, आप 4 पत्थरों को कुल मिलाकर लेने के द्वारा बदल सकते हैं.",
+        "Player 2 · Take 2. Two stones come away, leaving ten. Notice that the other player can restore a multiple of four in one move.": "खिलाड़ी 2 · 2 लें. दो पत्थर दूर हो जाते हैं, दस छोड़कर जाते हैं ।",
+        "Player 1 · Take 2. Take two more. The two turns removed four altogether and left eight.": "खिलाड़ी 1 · 2 लें. दो और ले लो. दोनों ने चार ले लिया और आठ छोड़ दिया.",
+        "Player 2 · Take 3. The opponent takes the maximum three and leaves five.": "खिलाड़ी 2 · 3 लें. विरोधी अधिकतम तीन और पांच छोड़ देता है.",
+        "Player 1 · Take 1. Take one to leave four. Whatever the next player removes, at most three stones will remain.": "खिलाड़ी 1 · 1 लें. चार को छोड़ दो. अगला खिलाड़ी जो भी हटाता है, वह तीन पत्थरों में बना रहेगा.",
+        "Player 2 · Take 1. Taking one leaves three. The opponent cannot take all four stones in a single turn.": "खिलाड़ी 2 · 1 लें. एक ही रास्ते पर तीन रास्ते ले जा सकते हैं ।",
+        "Player 1 · Take 3. Take the final three stones to win. Leaving twelve, eight and four guaranteed the last move.": "खिलाड़ी 1 · 3 लें. जीत पाने के लिए आखिरी तीन पत्थरों को ले जाइए ।"
       },
       "client_strings": {
         "title": "निम",
@@ -930,7 +978,15 @@
       "game_logic_rules": "ابدأ بـ15 حجرًا. خذ حجرًا أو اثنين أو ثلاثة في كل دور. يفوز من يأخذ الحجر الأخير.",
       "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
       "tutorial_strings": {
-        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "ابدأ بـ15 حجرًا. خذ حجرًا أو اثنين أو ثلاثة في كل دور. يفوز من يأخذ الحجر الأخير."
+        "Start with 15 stones. Take one, two or three per turn. Whoever takes the last stone wins.": "ابدأ بـ15 حجرًا. خذ حجرًا أو اثنين أو ثلاثة في كل دور. يفوز من يأخذ الحجر الأخير.",
+        "There are fifteen stones in one heap. Take one, two or three per turn. Whoever takes the last stone wins.": "هناك خمسة عشر حجرا في كومة واحدة. خذ واحد أو اثنين أو ثلاثة في كل منعطف. من يأخذ آخر حجر يفوز.",
+        "Player 1 · Take 3. Take three from fifteen to leave twelve, a multiple of four. Against any legal reply, you can finish the pair of turns by taking four stones in total.": "اللاعب 1 · خذ 3. خذ ثلاثة من خمسة عشر لترك اثني عشر ، مضاعف أربعة. ضد أي رد قانوني ، يمكنك إنهاء الزوج من المنعطفات عن طريق أخذ أربعة أحجار في المجموع.",
+        "Player 2 · Take 2. Two stones come away, leaving ten. Notice that the other player can restore a multiple of four in one move.": "اللاعب 2 · خذ 2. اثنين من الحجارة تأتي بعيدا ، وترك عشرة. لاحظ أن اللاعب الآخر يمكنه استعادة مضاعف أربعة في خطوة واحدة.",
+        "Player 1 · Take 2. Take two more. The two turns removed four altogether and left eight.": "اللاعب 1 · خذ 2. خذ اثنين آخرين. اثنين من المنعطفات إزالة أربعة تماما وترك ثمانية.",
+        "Player 2 · Take 3. The opponent takes the maximum three and leaves five.": "اللاعب 2 · خذ 3. الخصم يأخذ الحد الأقصى ثلاثة ويترك خمسة.",
+        "Player 1 · Take 1. Take one to leave four. Whatever the next player removes, at most three stones will remain.": "اللاعب 1 · خذ 1. خذ واحدة لترك أربعة. مهما كان اللاعب التالي يزيل ، على الأكثر ستبقى ثلاثة أحجار.",
+        "Player 2 · Take 1. Taking one leaves three. The opponent cannot take all four stones in a single turn.": "اللاعب 2 · خذ 1. أخذ واحد يترك ثلاثة. الخصم لا يمكن أن تأخذ كل أربعة الحجارة في منعطف واحد.",
+        "Player 1 · Take 3. Take the final three stones to win. Leaving twelve, eight and four guaranteed the last move.": "اللاعب 1 · خذ 3. خذوا الثلاث أحجار الأخيرة للفوز تركوا 12 و 8 و 4 يضمنون الخطوة الأخيرة"
       },
       "client_strings": {
         "title": "نيم",
@@ -945,5 +1001,54 @@
         "score": "{a} : {b}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "There are fifteen stones in one heap. Take one, two or three per turn. Whoever takes the last stone wins."
+      },
+      {
+        "text": "Player 1 · Take 3. Take three from fifteen to leave twelve, a multiple of four. Against any legal reply, you can finish the pair of turns by taking four stones in total.",
+        "move": {
+          "take": 3
+        }
+      },
+      {
+        "text": "Player 2 · Take 2. Two stones come away, leaving ten. Notice that the other player can restore a multiple of four in one move.",
+        "move": {
+          "take": 2
+        }
+      },
+      {
+        "text": "Player 1 · Take 2. Take two more. The two turns removed four altogether and left eight.",
+        "move": {
+          "take": 2
+        }
+      },
+      {
+        "text": "Player 2 · Take 3. The opponent takes the maximum three and leaves five.",
+        "move": {
+          "take": 3
+        }
+      },
+      {
+        "text": "Player 1 · Take 1. Take one to leave four. Whatever the next player removes, at most three stones will remain.",
+        "move": {
+          "take": 1
+        }
+      },
+      {
+        "text": "Player 2 · Take 1. Taking one leaves three. The opponent cannot take all four stones in a single turn.",
+        "move": {
+          "take": 1
+        }
+      },
+      {
+        "text": "Player 1 · Take 3. Take the final three stones to win. Leaving twelve, eight and four guaranteed the last move.",
+        "move": {
+          "take": 3
+        }
+      }
+    ]
   }
 }

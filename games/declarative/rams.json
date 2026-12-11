@@ -1269,7 +1269,12 @@
       "game_logic_rules": "العب الجولة الافتتاحية الإلزامية. احتفظ ببطاقاتك الخمس أو بادلها باليد الاحتياطية دون نظر إن بقيت. اتبع النوع وتغلب إن أمكن أو العب حكماً عند تعذر الاتباع. يفوز صاحب أكثر اللفات.",
       "game_ui_rules": "ابدأ بالاحتفاظ بيدك أو تبديل أوراقها الخمس باليد الاحتياطية المقلوبة. يمكن للاعب واحد فقط التبديل. اضغط على ورقة مميزة لتلعبها. اتبع النوع الذي بدأت به الأكلة إن أمكن، وإلا فالعب ورقة حكم إن كانت لديك. تغلب على الورقة المتصدرة متى سمحت هذه القواعد. من يأخذ الأكلة يبدأ التالية. يفوز من أخذ أكبر عدد من الأكلات بعد خمس أكلات. إذا تساوى المتصدرون تنتهي المباراة بالتعادل.",
       "tutorial_strings": {
-        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "العب الجولة الافتتاحية الإلزامية. احتفظ ببطاقاتك الخمس أو بادلها باليد الاحتياطية دون نظر إن بقيت. اتبع النوع وتغلب إن أمكن أو العب حكماً عند تعذر الاتباع. يفوز صاحب أكثر اللفات."
+        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "العب الجولة الافتتاحية الإلزامية. احتفظ ببطاقاتك الخمس أو بادلها باليد الاحتياطية دون نظر إن بقيت. اتبع النوع وتغلب إن أمكن أو العب حكماً عند تعذر الاتباع. يفوز صاحب أكثر اللفات.",
+        "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping.": "خذ الحيل في صفقة الافتتاح الإجبارية. أولاً قرر ما إذا كانت بطاقاتك الخمس تستحق الاحتفاظ بها.",
+        "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "تبادل جميع البطاقات الخمس. اليد الجديدة هي فرصة للعثور على بطاقات أكثر فائدة للحيل القادمة.",
+        "Keep the original five. This player prefers a known hand to the risk of a replacement.": "احتفظ بالخمسة الأصلية. هذا اللاعب يفضل يد معروفة على خطر الاستبدال.",
+        "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "يحتفظ اللاعب الثالث أيضًا. مع تسوية قرارات التبادل ، يمكن أن تبدأ الخدعة الأولى.",
+        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "قيادة بطاقة. يجب على اللاعبين الذين يتبعون مراعاة قواعد اللعبة لمتابعة الدعوى وتوجيه الخدعة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1306,7 +1311,12 @@
       "game_logic_rules": "Spiele die verpflichtende Anfangsrunde. Behalte fünf Karten oder tausche sie gegen die ungesehene Reservehand, wenn sie noch da ist. Bediene und überstich wenn möglich oder trumpfe, wenn du nicht bedienen kannst. Die meisten Stiche gewinnen.",
       "game_ui_rules": "Behalte deine Hand oder tausche alle fünf Karten gegen die verdeckte Ersatzhand. Nur eine Person darf tauschen. Tippe zum Spielen auf eine markierte Karte. Bediene die ausgespielte Farbe, wenn möglich. Sonst musst du trumpfen, falls du einen Trumpf hast. Überbiete die führende Karte, wenn es nach diesen Regeln möglich ist. Wer den Stich gewinnt, spielt als Nächstes aus. Nach fünf Stichen gewinnt, wer die meisten hat. Gleichstand an der Spitze bedeutet Unentschieden.",
       "tutorial_strings": {
-        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "Spiele die verpflichtende Anfangsrunde. Behalte fünf Karten oder tausche sie gegen die ungesehene Reservehand, wenn sie noch da ist. Bediene und überstich wenn möglich oder trumpfe, wenn du nicht bedienen kannst. Die meisten Stiche gewinnen."
+        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "Spiele die verpflichtende Anfangsrunde. Behalte fünf Karten oder tausche sie gegen die ungesehene Reservehand, wenn sie noch da ist. Bediene und überstich wenn möglich oder trumpfe, wenn du nicht bedienen kannst. Die meisten Stiche gewinnen.",
+        "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping.": "Nehmen Sie Tricks in der obligatorischen Eröffnung Deal. Zuerst entscheiden, ob Ihre fünf Karten wert sind, halten.",
+        "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "Tauschen Sie alle fünf Karten aus. Ein frisches Blatt ist die Chance, nützlichere Karten für die kommenden Tricks zu finden.",
+        "Keep the original five. This player prefers a known hand to the risk of a replacement.": "Behalten Sie die ursprünglichen fünf. Dieser Spieler bevorzugt eine bekannte Hand, um das Risiko eines Ersatzes.",
+        "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "Der dritte Spieler hält auch. Mit den vereinbarten Tauschentscheidungen kann der erste Stich beginnen.",
+        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "Führen Sie eine Karte. Die Spieler, die folgen müssen die Spielregeln für die folgenden Farbe und Richtung des Stiches zu beachten."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1343,7 +1353,12 @@
       "game_logic_rules": "Juega la mano inicial obligatoria. Conserva tus cinco cartas o cambia por la mano de reserva sin mirarla si está disponible. Sigue el palo y supera si puedes, o juega triunfo si no puedes seguir. Gana quien tome más bazas.",
       "game_ui_rules": "Empieza conservando tu mano o cambiando las cinco cartas por la mano de reserva, que está boca abajo. Solo una persona puede cambiar. Toca una carta resaltada para jugarla. Asiste al palo de salida si puedes. Si no puedes, juega un triunfo si tienes uno. Supera la carta que va ganando cuando estas reglas te lo permitan. Quien gane la baza sale en la siguiente. Gana quien consiga más bazas de las cinco. Un empate en cabeza se considera un empate de la partida.",
       "tutorial_strings": {
-        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "Juega la mano inicial obligatoria. Conserva tus cinco cartas o cambia por la mano de reserva sin mirarla si está disponible. Sigue el palo y supera si puedes, o juega triunfo si no puedes seguir. Gana quien tome más bazas."
+        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "Juega la mano inicial obligatoria. Conserva tus cinco cartas o cambia por la mano de reserva sin mirarla si está disponible. Sigue el palo y supera si puedes, o juega triunfo si no puedes seguir. Gana quien tome más bazas.",
+        "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping.": "Tome trucos en el acuerdo de apertura obligatoria. Primero decida si sus cinco cartas vale la pena mantener.",
+        "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "Cambiar las cinco cartas. Una mano nueva es una oportunidad para encontrar cartas más útiles para los trucos que vienen.",
+        "Keep the original five. This player prefers a known hand to the risk of a replacement.": "Mantenga el cinco original. Este jugador prefiere una mano conocida al riesgo de un reemplazo.",
+        "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "El tercer jugador también se mantiene. Con las decisiones de intercambio resueltas, el primer truco puede comenzar.",
+        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "Los jugadores que sigan las reglas del juego deben cumplir con las reglas para seguir el juego y dirigir el truco."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1380,7 +1395,12 @@
       "game_logic_rules": "Jouez la donne initiale obligatoire. Gardez vos cinq cartes ou prenez la main de réserve sans la regarder si elle est disponible. Fournissez et montez si possible, sinon coupez si vous ne pouvez fournir. Le plus de plis gagne.",
       "game_ui_rules": "Gardez votre main ou échangez vos cinq cartes contre la main de réserve, face cachée. Une seule personne peut faire cet échange. Touchez une carte en surbrillance pour la jouer. Fournissez la couleur demandée si possible, sinon coupez si vous avez un atout. Dépassez la carte maîtresse chaque fois que ces règles le permettent. Le gagnant du pli entame le suivant. Qui remporte le plus de plis sur cinq gagne. Une égalité en tête donne un match nul.",
       "tutorial_strings": {
-        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "Jouez la donne initiale obligatoire. Gardez vos cinq cartes ou prenez la main de réserve sans la regarder si elle est disponible. Fournissez et montez si possible, sinon coupez si vous ne pouvez fournir. Le plus de plis gagne."
+        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "Jouez la donne initiale obligatoire. Gardez vos cinq cartes ou prenez la main de réserve sans la regarder si elle est disponible. Fournissez et montez si possible, sinon coupez si vous ne pouvez fournir. Le plus de plis gagne.",
+        "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping.": "Prenez des tours dans l'accord d'ouverture obligatoire. Commencez par décider si vos cinq cartes valent la peine d'être conservées.",
+        "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "Échangez les cinq cartes. Une nouvelle main est une chance de trouver des cartes plus utiles pour les tours à venir.",
+        "Keep the original five. This player prefers a known hand to the risk of a replacement.": "Gardez le cinq original. Ce joueur préfère une main connue au risque d'un remplacement.",
+        "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "Le troisième joueur se maintient également. Avec les décisions d'échange réglées, le premier tour peut commencer.",
+        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "Dirigez une carte. Les joueurs qui suivent doivent observer les règles du jeu pour suivre le costume et diriger l'astuce."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1417,7 +1437,12 @@
       "game_logic_rules": "अनिवार्य शुरुआती दौर खेलें। पाँच पत्ते रखें या उपलब्ध होने पर बिना देखे अतिरिक्त हाथ से बदलें। सूट का पालन करें और संभव हो तो चाल जीतें, सूट न हो तो तुरुप खेलें। सबसे अधिक चालें जीतती हैं।",
       "game_ui_rules": "शुरू में अपने पत्ते रखें या पाँचों पत्ते ढके हुए अतिरिक्त पत्तों से बदलें। केवल एक खिलाड़ी पत्ते बदल सकता है। खेलने के लिए चमकते पत्ते पर टैप करें। हो सके तो पहले चले पत्ते का सूट चलें, वरना आपके पास तुरुप हो तो उसे चलें। इन नियमों के भीतर हो सके तो सबसे बड़े चले पत्ते को हराएँ। चाल का विजेता अगली चाल शुरू करता है। पाँच चालों के बाद सबसे ज़्यादा चालें लेने वाला जीतता है। पहले स्थान पर बराबरी हो तो खेल बराबर है।",
       "tutorial_strings": {
-        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "अनिवार्य शुरुआती दौर खेलें। पाँच पत्ते रखें या उपलब्ध होने पर बिना देखे अतिरिक्त हाथ से बदलें। सूट का पालन करें और संभव हो तो चाल जीतें, सूट न हो तो तुरुप खेलें। सबसे अधिक चालें जीतती हैं।"
+        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "अनिवार्य शुरुआती दौर खेलें। पाँच पत्ते रखें या उपलब्ध होने पर बिना देखे अतिरिक्त हाथ से बदलें। सूट का पालन करें और संभव हो तो चाल जीतें, सूट न हो तो तुरुप खेलें। सबसे अधिक चालें जीतती हैं।",
+        "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping.": "सबसे पहले यह तय कीजिए कि आपके पाँच कार्ड कितने योग्य हैं ।",
+        "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "सभी पांच कार्ड प्राप्त करें. आवधिक चाल के लिए और अधिक उपयोगी ताश का उपयोग करने का एक मौका है.",
+        "Keep the original five. This player prefers a known hand to the risk of a replacement.": "मूल पांच को रखें. यह खिलाड़ी बदले जाने के ख़तरे में एक ज्ञात हाथ पसन्द करता है.",
+        "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "तीसरे खिलाड़ी ने भी ऐसा ही किया ।",
+        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "लीड. जो खिलाड़ी का पालन करते हैं उन्हें खेल के नियमों को सूट के अनुसार और चाल की ओर इशारा करना चाहिए."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1454,7 +1479,12 @@
       "game_logic_rules": "Joga a mão inicial obrigatória. Guarda as cinco cartas ou troca pela mão de reserva sem a ver, se disponível. Segue o naipe e supera se puderes, ou joga trunfo quando não puderes seguir. Vence quem ganhar mais vazas.",
       "game_ui_rules": "Comece por manter a mão ou trocar as cinco cartas pela mão de reserva virada para baixo. Só uma pessoa pode trocar. Toque numa carta destacada para a jogar. Siga o naipe de saída se puder. Caso contrário, jogue um trunfo se tiver. Cubra a carta que está a ganhar sempre que essas regras permitirem. Quem ganhar a vaza sai na próxima. Ganha quem fizer mais vazas ao fim de cinco. Um empate na liderança resulta num empate da partida.",
       "tutorial_strings": {
-        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "Joga a mão inicial obrigatória. Guarda as cinco cartas ou troca pela mão de reserva sem a ver, se disponível. Segue o naipe e supera se puderes, ou joga trunfo quando não puderes seguir. Vence quem ganhar mais vazas."
+        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "Joga a mão inicial obrigatória. Guarda as cinco cartas ou troca pela mão de reserva sem a ver, se disponível. Segue o naipe e supera se puderes, ou joga trunfo quando não puderes seguir. Vence quem ganhar mais vazas.",
+        "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping.": "Faça truques no acordo de abertura obrigatório. Primeiro decida se as suas cinco cartas valem a pena manter.",
+        "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "Troque todas as cinco cartas. Uma mão nova é uma chance de encontrar cartas mais úteis para os truques que vêm.",
+        "Keep the original five. This player prefers a known hand to the risk of a replacement.": "Mantém os cinco originais. Este jogador prefere uma mão conhecida ao risco de uma substituição.",
+        "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "O terceiro jogador também mantém. Com as decisões de troca resolvidas, o primeiro truque pode começar.",
+        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "Leve uma carta. Os jogadores que seguem devem observar as regras do jogo para seguir o namoro e dirigir o truque."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1491,7 +1521,12 @@
       "game_logic_rules": "打一局必须参加的 Rams 开局。保留五张牌，或在备用手牌尚未被取走时盲换整手。能跟花色则跟并尽量压过，不能跟时出主牌。赢墩最多者获胜。",
       "game_ui_rules": "先选择保留手牌，或用全部五张牌换取盖着的备用手牌。只有一人能换牌。点击高亮的牌出牌。有领出花色就跟牌，无该花色时有主牌就打主牌。在这些规则允许的范围内，能压过当前最大牌就必须压。赢得这一墩的人领出下一墩。五墩结束后赢墩最多者获胜，并列第一则为平局。",
       "tutorial_strings": {
-        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "打一局必须参加的 Rams 开局。保留五张牌，或在备用手牌尚未被取走时盲换整手。能跟花色则跟并尽量压过，不能跟时出主牌。赢墩最多者获胜。"
+        "Play the compulsory opening deal of Rams. Keep your five cards or exchange them for the unseen spare hand if it remains available. Follow suit and head the trick if possible, or trump when unable to follow. Most tricks wins.": "打一局必须参加的 Rams 开局。保留五张牌，或在备用手牌尚未被取走时盲换整手。能跟花色则跟并尽量压过，不能跟时出主牌。赢墩最多者获胜。",
+        "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping.": "强制开张交易要耍花招 先决定你的五张牌是否值得保留",
+        "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.": "换五张牌 换一手新鲜的牌 就能找到有用的牌来玩",
+        "Keep the original five. This player prefers a known hand to the risk of a replacement.": "保留原版的 5。 此玩家更喜欢已知的手, 而不是替换的风险 。",
+        "The third player also keeps. With the exchange decisions settled, the first trick can begin.": "第三玩家也保留着。随着交易决定的解决,第一种技巧可以开始。",
+        "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.": "领队牌 球员们要遵守游戏规则"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1616,5 +1651,42 @@
       "width": 344,
       "height": 375
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Take tricks in the compulsory opening deal. First decide whether your five cards are worth keeping."
+      },
+      {
+        "text": "Exchange all five cards. A fresh hand is a chance to find more useful cards for the coming tricks.",
+        "move": {
+          "discard": [
+            48,
+            36,
+            38,
+            45,
+            44
+          ]
+        }
+      },
+      {
+        "text": "Keep the original five. This player prefers a known hand to the risk of a replacement.",
+        "move": {
+          "discard": []
+        }
+      },
+      {
+        "text": "The third player also keeps. With the exchange decisions settled, the first trick can begin.",
+        "move": {
+          "discard": []
+        }
+      },
+      {
+        "text": "Lead a card. The players who follow must observe the game's rules for following suit and heading the trick.",
+        "move": {
+          "card": 32
+        }
+      }
+    ]
   }
 }

@@ -2197,7 +2197,12 @@
       "game_logic_rules": "Voltea al centro. Una jota, reina, rey o as da al siguiente uno, dos, tres o cuatro intentos de responder con otra figura. Golpea una combinación válida para llevarte la pila. Reúne todas las cartas.",
       "game_ui_rules": "Voltea al centro. Una jota, reina, rey o as da al siguiente uno, dos, tres o cuatro intentos de responder con otra figura. Golpea una combinación válida para llevarte la pila. Reúne todas las cartas.",
       "tutorial_strings": {
-        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "Voltea al centro. Una jota, reina, rey o as da al siguiente uno, dos, tres o cuatro intentos de responder con otra figura. Golpea una combinación válida para llevarte la pila. Reúne todas las cartas."
+        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "Voltea al centro. Una jota, reina, rey o as da al siguiente uno, dos, tres o cuatro intentos de responder con otra figura. Golpea una combinación válida para llevarte la pila. Reúne todas las cartas.",
+        "Collect all the cards to win.": "Reúne todas las cartas.",
+        "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "Jugador 1 · Voltear carta. Voltea la siguiente carta sobre el montón común. Sigue observando las filas mientras aterrizan porque los patrones de coincidencia se pueden abofetear. Intentos · 4.",
+        "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "Jugador 2 · Voltear carta. Una carta de cara comienza un desafío. El siguiente jugador ahora tiene un número limitado de oportunidades de responder. Intentos · 3.",
+        "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "Jugador 2 · Voltear carta. Golpea una combinación válida para llevarte la pila.",
+        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "Jugador 1 · Golpear la pila. Golpea una combinación válida para llevarte la pila."
       },
       "client_strings": {
         "title": "Rata egipcia",
@@ -2240,7 +2245,12 @@
       "game_logic_rules": "Retournez une carte au centre. Valet, dame, roi et as donnent un, deux, trois ou quatre essais pour répondre par une figure. Tapez sur un motif valable pour prendre la pile. Ramassez toutes les cartes.",
       "game_ui_rules": "Retournez une carte au centre. Valet, dame, roi et as donnent un, deux, trois ou quatre essais pour répondre par une figure. Tapez sur un motif valable pour prendre la pile. Ramassez toutes les cartes.",
       "tutorial_strings": {
-        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "Retournez une carte au centre. Valet, dame, roi et as donnent un, deux, trois ou quatre essais pour répondre par une figure. Tapez sur un motif valable pour prendre la pile. Ramassez toutes les cartes."
+        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "Retournez une carte au centre. Valet, dame, roi et as donnent un, deux, trois ou quatre essais pour répondre par une figure. Tapez sur un motif valable pour prendre la pile. Ramassez toutes les cartes.",
+        "Collect all the cards to win.": "Ramassez toutes les cartes.",
+        "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "Joueur 1 · Retourner une carte. Déposez la carte suivante sur la pile commune. Continuez à regarder les rangs à mesure qu'ils atterrissent parce que les modèles correspondants peuvent être giflés. Essais restants · 4.",
+        "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "Joueur 2 · Retourner une carte. Une carte faciale lance un défi. Le joueur suivant a maintenant un nombre limité de chances de répondre. Essais restants · 3.",
+        "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "Joueur 2 · Retourner une carte. Tapez sur un motif valable pour prendre la pile.",
+        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "Joueur 1 · Taper sur la pile. Tapez sur un motif valable pour prendre la pile."
       },
       "client_strings": {
         "title": "Bataille égyptienne",
@@ -2283,7 +2293,12 @@
       "game_logic_rules": "Decke auf den Mittelstapel auf. Bube, Dame, König und Ass geben einen, zwei, drei oder vier Versuche für eine weitere Bildkarte. Schlage bei einem gültigen Muster zu. Sammle alle Karten.",
       "game_ui_rules": "Decke auf den Mittelstapel auf. Bube, Dame, König und Ass geben einen, zwei, drei oder vier Versuche für eine weitere Bildkarte. Schlage bei einem gültigen Muster zu. Sammle alle Karten.",
       "tutorial_strings": {
-        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "Decke auf den Mittelstapel auf. Bube, Dame, König und Ass geben einen, zwei, drei oder vier Versuche für eine weitere Bildkarte. Schlage bei einem gültigen Muster zu. Sammle alle Karten."
+        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "Decke auf den Mittelstapel auf. Bube, Dame, König und Ass geben einen, zwei, drei oder vier Versuche für eine weitere Bildkarte. Schlage bei einem gültigen Muster zu. Sammle alle Karten.",
+        "Collect all the cards to win.": "Sammle alle Karten.",
+        "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "Spieler 1 · Karte aufdecken. Drehen Sie die nächste Karte auf den gemeinsamen Stapel. Achten Sie weiterhin auf die Ränge, während sie landen, weil passende Muster geohrfeigt werden können. Versuche übrig · 4.",
+        "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "Spieler 2 · Karte aufdecken. Eine Gesichtskarte beginnt eine Herausforderung. Der folgende Spieler hat jetzt eine begrenzte Anzahl von Chancen, sie zu beantworten. Versuche übrig · 3.",
+        "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "Spieler 2 · Karte aufdecken. Schlage bei einem gültigen Muster zu.",
+        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "Spieler 1 · Auf den Stapel schlagen. Schlage bei einem gültigen Muster zu."
       },
       "client_strings": {
         "title": "Ägyptisches Kartenklatschen",
@@ -2326,7 +2341,12 @@
       "game_logic_rules": "Vire no centro. Valete, dama, rei e ás dão uma, duas, três ou quatro tentativas para responder com outra figura. Bata ao ver um padrão válido para levar a pilha. Reúna todas as cartas.",
       "game_ui_rules": "Vire no centro. Valete, dama, rei e ás dão uma, duas, três ou quatro tentativas para responder com outra figura. Bata ao ver um padrão válido para levar a pilha. Reúna todas as cartas.",
       "tutorial_strings": {
-        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "Vire no centro. Valete, dama, rei e ás dão uma, duas, três ou quatro tentativas para responder com outra figura. Bata ao ver um padrão válido para levar a pilha. Reúna todas as cartas."
+        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "Vire no centro. Valete, dama, rei e ás dão uma, duas, três ou quatro tentativas para responder com outra figura. Bata ao ver um padrão válido para levar a pilha. Reúna todas as cartas.",
+        "Collect all the cards to win.": "Reúna todas as cartas.",
+        "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "Jogador 1 · Virar carta. Vire a próxima carta para a pilha comum. Continue a observar as fileiras enquanto aterrissam, porque os padrões de correspondência podem ser tapados. Tentativas · 4.",
+        "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "Jogador 2 · Virar carta. Uma carta de rosto começa um desafio. O jogador a seguir tem agora um número limitado de chances de responder a ele. Tentativas · 3.",
+        "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "Jogador 2 · Virar carta. Bata ao ver um padrão válido para levar a pilha.",
+        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "Jogador 1 · Bater na pilha. Bata ao ver um padrão válido para levar a pilha."
       },
       "client_strings": {
         "title": "Batalha egípcia",
@@ -2369,7 +2389,12 @@
       "game_logic_rules": "向中央翻牌。J、Q、K、A分别给下家一、二、三、四次翻出另一张人头牌的机会。出现合法组合时拍牌可拿走牌堆。收齐所有牌获胜。",
       "game_ui_rules": "向中央翻牌。J、Q、K、A分别给下家一、二、三、四次翻出另一张人头牌的机会。出现合法组合时拍牌可拿走牌堆。收齐所有牌获胜。",
       "tutorial_strings": {
-        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "向中央翻牌。J、Q、K、A分别给下家一、二、三、四次翻出另一张人头牌的机会。出现合法组合时拍牌可拿走牌堆。收齐所有牌获胜。"
+        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "向中央翻牌。J、Q、K、A分别给下家一、二、三、四次翻出另一张人头牌的机会。出现合法组合时拍牌可拿走牌堆。收齐所有牌获胜。",
+        "Collect all the cards to win.": "收齐所有牌获胜。",
+        "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "玩家 1 · 翻牌. 将下一张牌翻到普通牌堆上。 继续观察列队, 因为匹配模式可以被扇耳光 。 剩余机会 · 4.",
+        "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "玩家 2 · 翻牌. 脸牌会引发挑战。 以下玩家现在有有限的回答机会 。 剩余机会 · 3.",
+        "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "玩家 2 · 翻牌. 出现合法组合时拍牌可拿走牌堆。",
+        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "玩家 1 · 拍牌. 出现合法组合时拍牌可拿走牌堆。"
       },
       "client_strings": {
         "title": "埃及拍牌",
@@ -2412,7 +2437,12 @@
       "game_logic_rules": "बीच के ढेर पर पत्ता पलटें। जैक, क्वीन, किंग या ऐस अगले खिलाड़ी को वैसा पत्ता निकालने के एक, दो, तीन या चार मौके देता है। मान्य जोड़ पर थपकी देकर ढेर लें। सभी पत्ते जीतें।",
       "game_ui_rules": "बीच के ढेर पर पत्ता पलटें। जैक, क्वीन, किंग या ऐस अगले खिलाड़ी को वैसा पत्ता निकालने के एक, दो, तीन या चार मौके देता है। मान्य जोड़ पर थपकी देकर ढेर लें। सभी पत्ते जीतें।",
       "tutorial_strings": {
-        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "बीच के ढेर पर पत्ता पलटें। जैक, क्वीन, किंग या ऐस अगले खिलाड़ी को वैसा पत्ता निकालने के एक, दो, तीन या चार मौके देता है। मान्य जोड़ पर थपकी देकर ढेर लें। सभी पत्ते जीतें।"
+        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "बीच के ढेर पर पत्ता पलटें। जैक, क्वीन, किंग या ऐस अगले खिलाड़ी को वैसा पत्ता निकालने के एक, दो, तीन या चार मौके देता है। मान्य जोड़ पर थपकी देकर ढेर लें। सभी पत्ते जीतें।",
+        "Collect all the cards to win.": "सभी पत्ते जीतें।",
+        "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "खिलाड़ी 1 · पत्ता पलटें. अगला कार्ड को सामान्य ढेर में पलटें. भूमि के रूप में वर्ग को देखते रहिए क्योंकि मेल से पैटर्न थप्पड़ मारे जा सकते हैं. बाकी मौके · 4.",
+        "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "खिलाड़ी 2 · पत्ता पलटें. एक मुख कार्ड चुनौती शुरू करता है. निम्न खिलाड़ी की संख्या में इसका जवाब देने की सीमित संभावना है. बाकी मौके · 3.",
+        "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "खिलाड़ी 2 · पत्ता पलटें. मान्य जोड़ पर थपकी देकर ढेर लें।",
+        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "खिलाड़ी 1 · ढेर पर थपकी दें. मान्य जोड़ पर थपकी देकर ढेर लें।"
       },
       "client_strings": {
         "title": "इजिप्शियन रैट स्क्रू",
@@ -2455,7 +2485,12 @@
       "game_logic_rules": "اقلب ورقة إلى كومة الوسط. يعطي الولد أو الملكة أو الملك أو الآس للاعب التالي محاولة أو محاولتين أو ثلاثًا أو أربعًا للرد بورقة مماثلة. اصفع نمطًا صحيحًا لأخذ الكومة. اجمع كل الأوراق للفوز.",
       "game_ui_rules": "اقلب ورقة إلى كومة الوسط. يعطي الولد أو الملكة أو الملك أو الآس للاعب التالي محاولة أو محاولتين أو ثلاثًا أو أربعًا للرد بورقة مماثلة. اصفع نمطًا صحيحًا لأخذ الكومة. اجمع كل الأوراق للفوز.",
       "tutorial_strings": {
-        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "اقلب ورقة إلى كومة الوسط. يعطي الولد أو الملكة أو الملك أو الآس للاعب التالي محاولة أو محاولتين أو ثلاثًا أو أربعًا للرد بورقة مماثلة. اصفع نمطًا صحيحًا لأخذ الكومة. اجمع كل الأوراق للفوز."
+        "Flip onto the center pile. A jack, queen, king, or ace gives the next player one, two, three, or four tries to answer with another face card. Slap a matching pattern to take the pile. Collect all the cards to win.": "اقلب ورقة إلى كومة الوسط. يعطي الولد أو الملكة أو الملك أو الآس للاعب التالي محاولة أو محاولتين أو ثلاثًا أو أربعًا للرد بورقة مماثلة. اصفع نمطًا صحيحًا لأخذ الكومة. اجمع كل الأوراق للفوز.",
+        "Collect all the cards to win.": "اجمع كل الأوراق للفوز.",
+        "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.": "اللاعب 1 · اقلب ورقة. اقلب البطاقة التالية على الكومة الشائعة. استمر في مراقبة الرتب أثناء هبوطها لأن الأنماط المطابقة يمكن صفعها. المحاولات المتبقية · 4.",
+        "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.": "اللاعب 2 · اقلب ورقة. بطاقة الوجه تبدأ التحدي. اللاعب التالي لديه الآن عدد محدود من الفرص للرد عليه. المحاولات المتبقية · 3.",
+        "Player 2 · Flip a card. Slap a matching pattern to take the pile.": "اللاعب 2 · اقلب ورقة. اصفع نمطًا صحيحًا لأخذ الكومة.",
+        "Player 1 · Slap the pile. Slap a matching pattern to take the pile.": "اللاعب 1 · اصفع الكومة. اصفع نمطًا صحيحًا لأخذ الكومة."
       },
       "client_strings": {
         "title": "صفعة الورق المصرية",
@@ -2607,5 +2642,36 @@
       "server_p1_played_p2": "{p1} played {p2}"
     },
     "ui_code": "const BOARD = {\"kind\": \"ers\"};\nconst WORDS = {\"title\": \"Egyptian Rat Screw\", \"wins\": \"{name} wins\", \"draw\": \"Draw\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting {name}\", \"pass_card\": \"Pass {card}\", \"round\": \"Round {count}\", \"stake\": \"Cards in play · {count}\", \"war\": \"War · equal ranks\", \"flip\": \"Flip a card\", \"flip_war\": \"Play a war card\", \"slap\": \"Slap the pile\", \"bottom\": \"Bottom card\", \"challenge\": \"Attempts left · {count}\", \"spoons_left\": \"Spoons left · {count}\", \"hand\": \"Your hand\", \"grab\": \"Grab a spoon\", \"next_round\": \"Deal next round\", \"missed\": \"{name} missed a spoon\", \"server_game_over\": \"game over\", \"server_unknown_player\": \"unknown player\", \"server_slap_round_slap\": \"slap round: slap!\", \"server_unknown_move\": \"unknown move\", \"server_not_your_turn_to_flip\": \"not your turn to flip\", \"server_no_cards_to_flip\": \"no cards to flip\", \"server_p1_p2_slap_it\": \"{p1} → {p2} SLAP IT!\", \"server_p1_slapped_and_takes_p2_cards\": \"{p1} SLAPPED and takes {p2} cards!\", \"server_p1_false_slap_penalty_1_card\": \"{p1} FALSE SLAP! Penalty 1 card.\", \"server_p1_slapped_at_nothing\": \"{p1} slapped at nothing.\", \"server_p1_p2_wins_the_pile\": \"{p1} → {p2} wins the pile!\", \"server_move_cap_reached_most_cards_wins\": \"Move cap reached — most cards wins!\", \"server_p1_played_p2\": \"{p1} played {p2}\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\nconst RANK = {11:'J', 12:'Q', 13:'K', 14:'A'};\n\nfunction face(card) {\n  if (typeof card === 'string') return card;\n  if (card.r === 99) return '★';\n  return (RANK[card.r] ?? card.r) + (SUIT[card.s] ?? card.s);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id,args={}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0,13).join(''));\n    const seat = state.acting_for_player_index;\n    const turns = state.turn_of_player_indices ?? [];\n    const ongoing = state.status === 'ongoing';\n    const active = ongoing && !state.replay && turns.includes(seat);\n    const over = state.status === 'over';\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    const label = (id,text,x,y,font_size=20,color='#f4e7d1') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      commands.set(id,move);\n    };\n    const piece = (id,type,x,y,text) => scene.pieces.push({id,type,board:'main',position:{x,y},text,actions:[]});\n    const card = (id,value,x,y,action = null) => {\n      const text = value == null ? '◇' : face(value);\n      const type = value == null ? 'back' : text.endsWith('♦') || text.endsWith('♥') ? 'red' : 'dark';\n      piece('body_'+id,type,x,y,text);\n      if (action) {\n        scene.targets.push({id,board:'main',position:{x,y},aria_label:t('pass_card',{card:text}),\n          color:'#00000000',hit_area:{x:-40,y:-49,width:80,height:98}});\n        commands.set(id,action);\n      }\n    };\n\n    label('title',t('title'),23,16,33);\n    const status = over ? v.winner >= 0 && v.winner != null ? t('wins',{name:names[v.winner]}) : t('draw') :\n      active ? t('your_turn') : t('waiting',{name:turns.length === 1 ? names[turns[0]] : ''});\n    label('status',status,24,58,20,'#a9d3c7');\n    const counts = v.counts ?? v.handCounts;\n    counts.forEach((count,i) => {\n      const turn = turns.includes(i);\n      const progress = v.letters?.[i];\n      const mark = v.spoons?.includes(i) ? ' ◆' : v.passed?.[i] ? ' ✓' : '';\n      const caption = names[i]+' · '+(progress || count)+mark;\n      label('player_'+i,caption,24+(i%3)*204,98+Math.floor(i/3)*25,16,turn?'#ffc879':'#eee1cb');\n    });\n\n    if (BOARD.kind === 'war') {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('stock',t('stake',{count:v.potCount}),455,186,18);\n      const shown = v.faceUp.some(Boolean) ? v.faceUp : v.lastFaceUp;\n      for (let i=0; i<2; i++) {\n        card('battle_'+i,shown?.[i],190+i*238,303);\n        label('battle_name_'+i,names[i],147+i*238,376,19);\n      }\n      if (v.warDepth) label('war',t('war'),24,414,20,'#ffc879');\n      if (active) button('flip',t(v.warDepth?'flip_war':'flip'),{flip:true});\n    } else if (BOARD.kind === 'ers') {\n      const pile = v.pile;\n      label('pile_count',t('stake',{count:pile.length}),24,186,18);\n      if (v.challenge) label('challenge',t('challenge',{count:v.challenge.left}),355,186,18);\n      const cards = pile.slice(-4);\n      if (pile.length > cards.length) {\n        card('bottom',pile[0],72,304);\n        label('bottom_label',t('bottom'),31,369,14,'#a9d3c7');\n      }\n      if (cards.length) cards.forEach((value,i) => card('pile_'+i,value,206+i*101,304));\n      else card('pile_empty',null,310,304);\n      if (v.slap) label('slap_call',t('slap'),24,404,26,'#ffc879');\n      if (active && !v.slap) button('flip',t('flip'),{type:'flip'});\n      if (active && pile.length) button('slap',t('slap'),{type:'slap'});\n    } else {\n      label('round',t('round',{count:v.round}),24,186,18);\n      label('spoons',t('spoons_left',{count:v.spoonsLeft}),410,186,18);\n      const spoons = Math.max(0,v.aliveCount-1);\n      for (let i=0; i<spoons; i++) {\n        const x = 49+i*82;\n        const color = i < v.spoons.length ? 'spoon_taken' : 'spoon';\n        piece('handle_'+i,color+'_handle',x,263);\n        piece('bowl_'+i,color+'_bowl',x,230);\n      }\n      const playerHand = v.hand ?? [];\n      if (playerHand.length) label('hand',t('hand'),24,310,19,'#a9d3c7');\n      playerHand.forEach((value,i) => card('hand_'+i,value,153+i*103,390,\n        active && v.phase === 'pass' ? {kind:'pass',card:value} : null));\n      const four = playerHand.length === 4 && playerHand.every(c=>c.slice(0,-1) === playerHand[0].slice(0,-1));\n      if (active && (v.phase === 'grab' || (v.phase === 'pass' && four))) button('grab',t('grab'),{kind:'grab'});\n      if (active && v.phase === 'roundEnd') button('next',t('next_round'),{kind:'next'});\n      if (v.phase === 'roundEnd' && v.loser != null) label('missed',t('missed',{name:names[v.loser]}),24,457,18);\n    }\n    const move = event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene,...(move ? {make_move:move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect all the cards to win."
+      },
+      {
+        "text": "Player 1 · Flip a card. Flip the next card onto the common pile. Keep watching the ranks as they land because matching patterns can be slapped. Attempts left · 4.",
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "text": "Player 2 · Flip a card. A face card starts a challenge. The following player now has a limited number of chances to answer it. Attempts left · 3.",
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "text": "Player 2 · Flip a card. Slap a matching pattern to take the pile.",
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "text": "Player 1 · Slap the pile. Slap a matching pattern to take the pile.",
+        "move": {
+          "type": "slap"
+        }
+      }
+    ]
   }
 }

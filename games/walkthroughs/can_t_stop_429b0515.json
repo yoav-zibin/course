@@ -1,0 +1,102 @@
+{
+  "game_id": "429b0515-1cbe-4cd0-9519-e6a0242bec43",
+  "name": "Can't Stop",
+  "server_code_sha256": "9c6ae34731f92eacde8730d92aefed5680655b15a450143b8fee488cedccbacd",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Claim three columns to win."
+      },
+      {
+        "text": "Player 1 · Roll four dice. Roll four dice to find possible pair sums. The way you pair the dice determines which columns you can climb.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Climb 3 twice. Climb column three twice because both pairs total three. Concentrating progress is efficient but still temporary until you stop and bank it.",
+        "move": {
+          "action": "choose",
+          "pairing": 0
+        }
+      },
+      {
+        "text": "Player 1 · Roll again. Roll again instead of stopping. The player risks both temporary steps for a chance to climb farther.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Climb 3 twice. Advance on three again. If a future roll cannot use any allowed pairing, the temporary progress will vanish.",
+        "move": {
+          "action": "choose",
+          "pairing": 0
+        }
+      },
+      {
+        "text": "Player 1 · Stop & save. Stop now to bank the climb. The next player can roll without putting these banked steps at risk.",
+        "move": {
+          "action": "stop"
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Claim three columns to win.": "أغلق ثلاثة أعمدة لتفوز.",
+      "Player 1 · Roll four dice. Roll four dice to find possible pair sums. The way you pair the dice determines which columns you can climb.": "اللاعب 1 · ارمِ أربعة نرود. لفة أربعة النرد للعثور على مبالغ زوج ممكن. الطريقة التي تقرن النرد يحدد الأعمدة التي يمكنك تسلق.",
+      "Player 1 · Climb 3 twice. Climb column three twice because both pairs total three. Concentrating progress is efficient but still temporary until you stop and bank it.": "اللاعب 1 · اصعد خطوتين في 3. تسلق العمود الثالث مرتين لأن كلا الزوجين مجموع ثلاثة. التقدم المركزة فعالة ولكن لا يزال مؤقتا حتى يمكنك التوقف وبنك ذلك.",
+      "Player 1 · Roll again. Roll again instead of stopping. The player risks both temporary steps for a chance to climb farther.": "اللاعب 1 · ارمِ مجددًا. لفة مرة أخرى بدلا من التوقف. اللاعب يخاطر بكلا الخطوتين المؤقتتين للحصول على فرصة للتسلق أبعد.",
+      "Player 1 · Climb 3 twice. Advance on three again. If a future roll cannot use any allowed pairing, the temporary progress will vanish.": "اللاعب 1 · اصعد خطوتين في 3. تقدم على ثلاثة مرة أخرى. إذا لم تتمكن لفة مستقبلية من استخدام أي الاقتران المسموح به ، فسيختفي التقدم المؤقت.",
+      "Player 1 · Stop & save. Stop now to bank the climb. The next player can roll without putting these banked steps at risk.": "اللاعب 1 · توقّف واحفظ. توقف الآن لبنك الصعود. يمكن للاعب التالي أن يتدحرج دون تعريض هذه الخطوات المصرفية للخطر."
+    },
+    "de": {
+      "Claim three columns to win.": "Gewinne drei Spalten.",
+      "Player 1 · Roll four dice. Roll four dice to find possible pair sums. The way you pair the dice determines which columns you can climb.": "Spieler 1 · Vier Würfel werfen. Rollen Sie vier Würfel, um mögliche Paar Summen zu finden. Die Art, wie Sie die Würfel paaren, bestimmt, welche Spalten Sie klettern können.",
+      "Player 1 · Climb 3 twice. Climb column three twice because both pairs total three. Concentrating progress is efficient but still temporary until you stop and bank it.": "Spieler 1 · Aufstieg 3 ×2. Doppelte Spalte klettern, weil beide Paare insgesamt drei. Konzentrierender Fortschritt ist effizient, aber immer noch temporär, bis Sie stoppen und Bank es.",
+      "Player 1 · Roll again. Roll again instead of stopping. The player risks both temporary steps for a chance to climb farther.": "Spieler 1 · Erneut würfeln. Rollen Sie wieder statt zu stoppen. Der Spieler riskiert beide temporäre Schritte für eine Chance, weiter zu klettern.",
+      "Player 1 · Climb 3 twice. Advance on three again. If a future roll cannot use any allowed pairing, the temporary progress will vanish.": "Spieler 1 · Aufstieg 3 ×2. Wenn eine zukünftige Rolle keine erlaubte Paarung verwenden kann, verschwindet der temporäre Fortschritt.",
+      "Player 1 · Stop & save. Stop now to bank the climb. The next player can roll without putting these banked steps at risk.": "Spieler 1 · Stoppen & sichern. Stoppen Sie jetzt, um die Steigung zu überbrücken. Der nächste Spieler kann rollen, ohne diese Bankettschritte zu gefährden."
+    },
+    "es": {
+      "Claim three columns to win.": "Gana al cerrar tres columnas.",
+      "Player 1 · Roll four dice. Roll four dice to find possible pair sums. The way you pair the dice determines which columns you can climb.": "Jugador 1 · Tirar cuatro dados. Tira cuatro dados para encontrar posibles sumas de pares. La forma en que pares los dados determina qué columnas puedes subir.",
+      "Player 1 · Climb 3 twice. Climb column three twice because both pairs total three. Concentrating progress is efficient but still temporary until you stop and bank it.": "Jugador 1 · Subir 3 dos veces. Sube la columna tres dos veces porque ambos pares totalizan tres. Concentrar el progreso es eficiente pero todavía temporal hasta que te detengas y lo acorrales.",
+      "Player 1 · Roll again. Roll again instead of stopping. The player risks both temporary steps for a chance to climb farther.": "Jugador 1 · Tirar de nuevo. Rodar de nuevo en lugar de detenerse. El jugador se arriesga tanto pasos temporales para una oportunidad de subir más lejos.",
+      "Player 1 · Climb 3 twice. Advance on three again. If a future roll cannot use any allowed pairing, the temporary progress will vanish.": "Jugador 1 · Subir 3 dos veces. Avance en tres de nuevo. Si un futuro rollo no puede utilizar ningún emparejamiento permitido, el progreso temporal desaparecerá.",
+      "Player 1 · Stop & save. Stop now to bank the climb. The next player can roll without putting these banked steps at risk.": "Jugador 1 · Parar y guardar. El siguiente jugador puede rodar sin poner en riesgo estos pasos bancarios."
+    },
+    "fr": {
+      "Claim three columns to win.": "Remportez trois colonnes pour gagner.",
+      "Player 1 · Roll four dice. Roll four dice to find possible pair sums. The way you pair the dice determines which columns you can climb.": "Joueur 1 · Lancer quatre dés. Roulez quatre dés pour trouver des sommes de paires possibles. La façon dont vous jumelez les dés détermine quelles colonnes vous pouvez grimper.",
+      "Player 1 · Climb 3 twice. Climb column three twice because both pairs total three. Concentrating progress is efficient but still temporary until you stop and bank it.": "Joueur 1 · Gravir 3 deux fois. Montez la colonne trois deux fois parce que les deux paires total trois. Concentrer le progrès est efficace mais toujours temporaire jusqu'à ce que vous arrêtez et que vous le banc.",
+      "Player 1 · Roll again. Roll again instead of stopping. The player risks both temporary steps for a chance to climb farther.": "Joueur 1 · Relancer. Rouler à nouveau au lieu de s'arrêter. Le joueur risque les deux étapes temporaires pour une chance de grimper plus loin.",
+      "Player 1 · Climb 3 twice. Advance on three again. If a future roll cannot use any allowed pairing, the temporary progress will vanish.": "Joueur 1 · Gravir 3 deux fois. Avancez encore sur trois. Si un futur rouleau ne peut pas utiliser un appariement autorisé, le progrès temporaire disparaîtra.",
+      "Player 1 · Stop & save. Stop now to bank the climb. The next player can roll without putting these banked steps at risk.": "Joueur 1 · Arrêter et garder. Arrêtez maintenant pour faire la rive. Le prochain joueur peut rouler sans mettre ces étapes en péril."
+    },
+    "hi": {
+      "Claim three columns to win.": "जीतने के लिए तीन स्तंभ जीतें।",
+      "Player 1 · Roll four dice. Roll four dice to find possible pair sums. The way you pair the dice determines which columns you can climb.": "खिलाड़ी 1 · चार पासे फेंकें. चार पाँसा फेंकने के लिए पाँसा फेंकें. आप जिस तरह से पाँसे को एक साथ जोड़ते हैं उसे निर्धारित करता है कि आप कौन सा स्तम्भ ऊपर चढ़ सकते हैं.",
+      "Player 1 · Climb 3 twice. Climb column three twice because both pairs total three. Concentrating progress is efficient but still temporary until you stop and bank it.": "खिलाड़ी 1 · 3 पर दो कदम. [ पेज 3 पर बक्स]",
+      "Player 1 · Roll again. Roll again instead of stopping. The player risks both temporary steps for a chance to climb farther.": "खिलाड़ी 1 · फिर पासे फेंकें. रोक के बजाय फिर से रोल. आगे बढ़ने के लिए खिलाड़ी दोनों अस्थायी चरणों का जोखिम आगे बढ़ने के लिए.",
+      "Player 1 · Climb 3 twice. Advance on three again. If a future roll cannot use any allowed pairing, the temporary progress will vanish.": "खिलाड़ी 1 · 3 पर दो कदम. अगर अगली बार एक जोड़ा किसी भी तरह की छूट नहीं दे सकता, तो अस्थायी प्रगति खत्म हो जाएगी ।",
+      "Player 1 · Stop & save. Stop now to bank the climb. The next player can roll without putting these banked steps at risk.": "खिलाड़ी 1 · रुकें और बढ़त रखें. अब चढ़ जाओ. अगले खिलाड़ी इन बैंक के क़दमों को जोखिम में डाले बिना रोल कर सकते हैं."
+    },
+    "pt": {
+      "Claim three columns to win.": "Conquiste três colunas para vencer.",
+      "Player 1 · Roll four dice. Roll four dice to find possible pair sums. The way you pair the dice determines which columns you can climb.": "Jogador 1 · Jogar quatro dados. Role quatro dados para encontrar possíveis somas de par. A forma como você emparelha os dados determina quais colunas você pode escalar.",
+      "Player 1 · Climb 3 twice. Climb column three twice because both pairs total three. Concentrating progress is efficient but still temporary until you stop and bank it.": "Jogador 1 · Subir 3 duas vezes. Suba a coluna três duas vezes porque ambos os pares totalizam três. Concentrar o progresso é eficiente, mas ainda temporário até parar e colocá-lo em banco.",
+      "Player 1 · Roll again. Roll again instead of stopping. The player risks both temporary steps for a chance to climb farther.": "Jogador 1 · Jogar de novo. Role novamente em vez de parar. O jogador arrisca ambos os passos temporários para uma chance de escalar mais longe.",
+      "Player 1 · Climb 3 twice. Advance on three again. If a future roll cannot use any allowed pairing, the temporary progress will vanish.": "Jogador 1 · Subir 3 duas vezes. Avance em três novamente. Se um futuro rolo não puder usar qualquer pareamento permitido, o progresso temporário desaparecerá.",
+      "Player 1 · Stop & save. Stop now to bank the climb. The next player can roll without putting these banked steps at risk.": "Jogador 1 · Parar e guardar. Pare agora para virar a subida. O próximo jogador pode rolar sem colocar estes passos em risco."
+    },
+    "zh": {
+      "Claim three columns to win.": "占领三列即获胜。",
+      "Player 1 · Roll four dice. Roll four dice to find possible pair sums. The way you pair the dice determines which columns you can climb.": "玩家 1 · 掷四颗骰子. 四张骰子可以找到一对的金额。对骰子的配对方式决定了您可以攀登的柱子。",
+      "Player 1 · Climb 3 twice. Climb column three twice because both pairs total three. Concentrating progress is efficient but still temporary until you stop and bank it.": "玩家 1 · 在 3 攀登两步. 3列 双倍 是因为两对总共3对。 集中进步是有效的, 但仍然是暂时的, 直到你停下来并存银行。",
+      "Player 1 · Roll again. Roll again instead of stopping. The player risks both temporary steps for a chance to climb farther.": "玩家 1 · 再掷一次. 玩家冒着两个临时步骤的风险 来获得进一步攀升的机会",
+      "Player 1 · Climb 3 twice. Advance on three again. If a future roll cannot use any allowed pairing, the temporary progress will vanish.": "玩家 1 · 在 3 攀登两步. 如果未来的卷不能使用任何允许的配对,那么暂时的进展就会消失。",
+      "Player 1 · Stop & save. Stop now to bank the climb. The next player can roll without putting these banked steps at risk.": "玩家 1 · 停止并保存. 下一个玩家可以滚动,而不会让这些银行步骤面临风险。"
+    }
+  }
+}

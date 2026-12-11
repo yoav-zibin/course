@@ -3403,7 +3403,11 @@
         "last": "Última jugada"
       },
       "tutorial_strings": {
-        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "Lleva tus tres mensajeros a la cima. Los dados permiten avanzar llevando a los de arriba o mover dos carros unidos. El refugio protege a quienes están debajo y lleva a los de arriba. Capturar a un rival da una jugada extra antes de devolverlo a la salida. Puede haber victoria compartida."
+        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "Lleva tus tres mensajeros a la cima. Los dados permiten avanzar llevando a los de arriba o mover dos carros unidos. El refugio protege a quienes están debajo y lleva a los de arriba. Capturar a un rival da una jugada extra antes de devolverlo a la salida. Puede haber victoria compartida.",
+        "Guide all three couriers to the summit. A roll gives options, but you decide which courier uses them.": "Guía a los tres mensajeros a la cumbre. Un rollo da opciones, pero usted decide qué mensajero los utiliza.",
+        "Start race. Start on the short track so you can see the route from the starting line to the summit.": "Iniciar carrera. Comience por la pista corta para que pueda ver la ruta desde la línea de salida hasta la cumbre.",
+        "Roll dice. Roll to reveal the available movement. Compare the couriers that can use it before choosing one.": "Tirar dados. Rebobinar para revelar el movimiento disponible. Comparar los mensajeros que pueden usarlo antes de elegir uno.",
+        "A1 → 1. Send the first courier onto the track. It has begun its trip while the other two are still available for later rolls.": "A1 → 1. Envía el primer mensajero a la pista. Ha comenzado su viaje mientras que los otros dos están todavía disponibles para los rollos posteriores."
       }
     },
     "fr": {
@@ -3453,7 +3457,11 @@
         "last": "Dernier coup"
       },
       "tutorial_strings": {
-        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "Amenez vos trois coursiers au sommet. Les dés font avancer un coursier avec ses passagers ou les chariots reliés. L’abri protège les occupants dessous et transporte ceux du dessus. Capturer un adversaire donne un déplacement bonus avant son retour au départ. La victoire peut être partagée."
+        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "Amenez vos trois coursiers au sommet. Les dés font avancer un coursier avec ses passagers ou les chariots reliés. L’abri protège les occupants dessous et transporte ceux du dessus. Capturer un adversaire donne un déplacement bonus avant son retour au départ. La victoire peut être partagée.",
+        "Guide all three couriers to the summit. A roll gives options, but you decide which courier uses them.": "Guidez les trois messagers au sommet. Un rouleau donne des options, mais vous décidez quel messager les utilise.",
+        "Start race. Start on the short track so you can see the route from the starting line to the summit.": "Lancer la course. Commencez sur la piste courte pour voir le parcours de la ligne de départ au sommet.",
+        "Roll dice. Roll to reveal the available movement. Compare the couriers that can use it before choosing one.": "Lancer les dés. Roulez pour révéler le mouvement disponible. Comparez les messagers qui peuvent l'utiliser avant de choisir un.",
+        "A1 → 1. Send the first courier onto the track. It has begun its trip while the other two are still available for later rolls.": "A1 → 1. Envoyez le premier courrier sur la piste. Il a commencé son voyage tandis que les deux autres sont encore disponibles pour les rouleaux plus tard."
       }
     },
     "de": {
@@ -3503,7 +3511,11 @@
         "last": "Letzter Zug"
       },
       "tutorial_strings": {
-        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "Bringe deine drei Kuriere zum Gipfel. Die Würfel bewegen einen Kurier mit seinen Mitfahrern oder die gekoppelten Laufwagen. Die Hütte schützt Figuren darunter und trägt die oberen mit. Ein gefangener Gegner bringt einen Bonuszug und kehrt zum Start zurück. Gemeinsame Siege sind möglich."
+        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "Bringe deine drei Kuriere zum Gipfel. Die Würfel bewegen einen Kurier mit seinen Mitfahrern oder die gekoppelten Laufwagen. Die Hütte schützt Figuren darunter und trägt die oberen mit. Ein gefangener Gegner bringt einen Bonuszug und kehrt zum Start zurück. Gemeinsame Siege sind möglich.",
+        "Guide all three couriers to the summit. A roll gives options, but you decide which courier uses them.": "Führen Sie alle drei Kuriere zum Gipfel. Eine Rolle gibt Optionen, aber Sie entscheiden, welcher Kurier sie verwendet.",
+        "Start race. Start on the short track so you can see the route from the starting line to the summit.": "Rennen starten. Starten Sie auf der kurzen Strecke, so dass Sie die Route von der Startlinie zum Gipfel sehen können.",
+        "Roll dice. Roll to reveal the available movement. Compare the couriers that can use it before choosing one.": "Würfeln. Rollen Sie, um die verfügbare Bewegung zu offenbaren. Vergleichen Sie die Kuriere, die es verwenden können, bevor Sie einen wählen.",
+        "A1 → 1. Send the first courier onto the track. It has begun its trip while the other two are still available for later rolls.": "A1 → 1. Schicken Sie den ersten Kurier auf die Strecke. Er hat seine Reise begonnen, während die anderen beiden noch für spätere Rollen verfügbar sind."
       }
     },
     "pt": {
@@ -3553,7 +3565,11 @@
         "last": "Última jogada"
       },
       "tutorial_strings": {
-        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "Leve seus três mensageiros ao cume. Os dados movem um mensageiro com seus passageiros ou os carros ligados pelo cabo. O abrigo protege os de baixo e leva os de cima. Capturar um adversário dá uma jogada extra antes de devolvê-lo ao início. A vitória pode ser compartilhada."
+        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "Leve seus três mensageiros ao cume. Os dados movem um mensageiro com seus passageiros ou os carros ligados pelo cabo. O abrigo protege os de baixo e leva os de cima. Capturar um adversário dá uma jogada extra antes de devolvê-lo ao início. A vitória pode ser compartilhada.",
+        "Guide all three couriers to the summit. A roll gives options, but you decide which courier uses them.": "Guia os três correios para a cúpula. Um rolo dá opções, mas você decide que correio os usa.",
+        "Start race. Start on the short track so you can see the route from the starting line to the summit.": "Iniciar corrida. Comece na pista curta para que você possa ver a rota da linha de partida para o summit.",
+        "Roll dice. Roll to reveal the available movement. Compare the couriers that can use it before choosing one.": "Lançar dados. Role para revelar o movimento disponível. Compare os correios que podem usá-lo antes de escolher um.",
+        "A1 → 1. Send the first courier onto the track. It has begun its trip while the other two are still available for later rolls.": "A1 → 1. Envie o primeiro mensageiro para a pista. Começou a viagem enquanto os outros dois ainda estão disponíveis para os roles posteriores."
       }
     },
     "zh": {
@@ -3603,7 +3619,11 @@
         "last": "上一步"
       },
       "tutorial_strings": {
-        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "将自己的三名信使送到山顶。按骰子移动信使及其上方乘客，或移动两辆相连的滑车。小屋保护下方的信使并带走上方乘客。吊起对手可额外移动，再将被吊者送回起点。可共同获胜。"
+        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "将自己的三名信使送到山顶。按骰子移动信使及其上方乘客，或移动两辆相连的滑车。小屋保护下方的信使并带走上方乘客。吊起对手可额外移动，再将被吊者送回起点。可共同获胜。",
+        "Guide all three couriers to the summit. A roll gives options, but you decide which courier uses them.": "三个信使都来领头 一份名册可以选择 但由你决定谁使用",
+        "Start race. Start on the short track so you can see the route from the starting line to the summit.": "开始比赛. 开始在短轨上,以便你可以看到从起点到高峰会的路线。",
+        "Roll dice. Roll to reveal the available movement. Compare the couriers that can use it before choosing one.": "掷骰子. 滚动以显示可用的运动。 比较那些在选择之前可以使用它的人。",
+        "A1 → 1. Send the first courier onto the track. It has begun its trip while the other two are still available for later rolls.": "A1 → 1. 已经出发了,另外两个仍可供日后使用。"
       }
     },
     "hi": {
@@ -3653,7 +3673,11 @@
         "last": "पिछली चाल"
       },
       "tutorial_strings": {
-        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "अपने तीनों दूत शिखर पर पहुँचाएँ। पासों के अनुसार दूत और उसके ऊपर बैठे यात्री या जुड़ी हुई ट्रॉलियाँ चलाएँ। आश्रय नीचे के दूतों को बचाता है और ऊपर के यात्रियों को साथ ले जाता है। विरोधी को पकड़ने पर अतिरिक्त चाल मिलती है और वह आरंभ पर लौटता है। जीत साझा हो सकती है।"
+        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "अपने तीनों दूत शिखर पर पहुँचाएँ। पासों के अनुसार दूत और उसके ऊपर बैठे यात्री या जुड़ी हुई ट्रॉलियाँ चलाएँ। आश्रय नीचे के दूतों को बचाता है और ऊपर के यात्रियों को साथ ले जाता है। विरोधी को पकड़ने पर अतिरिक्त चाल मिलती है और वह आरंभ पर लौटता है। जीत साझा हो सकती है।",
+        "Guide all three couriers to the summit. A roll gives options, but you decide which courier uses them.": "शिखर के सभी तीन क्रेओं को गाइड. एक रोल विकल्प देता है, लेकिन आप निर्णय लेते हैं कि कौन से कवरक उनका उपयोग करता है.",
+        "Start race. Start on the short track so you can see the route from the starting line to the summit.": "दौड़ शुरू करें. छोटे ट्रैक पर शुरू करें ताकि आप शिखर से प्रारंभ पंक्ति तक रास्ता देख सकें.",
+        "Roll dice. Roll to reveal the available movement. Compare the couriers that can use it before choosing one.": "पासे फेंकें. उपलब्ध गतिविधि को प्रकट करने के लिए रोल.",
+        "A1 → 1. Send the first courier onto the track. It has begun its trip while the other two are still available for later rolls.": "A1 → 1. पहले कैंटर को ट्रैक में भेजें. यह अपनी यात्रा शुरू कर दी है जबकि दूसरे दो अभी भी बाद में रोल के लिए उपलब्ध हैं."
       }
     },
     "ar": {
@@ -3703,8 +3727,43 @@
         "last": "آخر حركة"
       },
       "tutorial_strings": {
-        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "أوصل سعاتك الثلاثة إلى القمة. حرك الساعي ومن فوقه أو العربتين المتصلتين وفق النرد. يحمي الملجأ من تحته ويحمل من فوقه. يمنحك رفع خصم حركة إضافية ثم يعود إلى البداية. يمكن تقاسم الفوز."
+        "Deliver all three couriers to the summit. Roll three dice. On a courier face, advance one of yours the full distance, carrying everyone above it. On a trolley face, spend the cable die between the two trolleys. Each step runs through a junction to a post. Keep the trolleys within three posts and avoid retracing a rail with the same trolley. On a shelter face, move either couriers or trolleys and relocate the shelter in either order. Cover one or two couriers if possible. Protected couriers stay behind when the shelter moves and riders go with it. The hoist lifts the first exposed courier it touches when low enough. Finish the trolley movement, take a bonus courier move for an opponent caught, send the lifted courier to the start, then reset one trolley three posts from the other. Couriers can travel together across the finish and share victory.": "أوصل سعاتك الثلاثة إلى القمة. حرك الساعي ومن فوقه أو العربتين المتصلتين وفق النرد. يحمي الملجأ من تحته ويحمل من فوقه. يمنحك رفع خصم حركة إضافية ثم يعود إلى البداية. يمكن تقاسم الفوز.",
+        "Guide all three couriers to the summit. A roll gives options, but you decide which courier uses them.": "توجيه جميع سعاة ثلاثة إلى القمة. لفة يعطي خيارات، ولكن عليك أن تقرر الذي ساعي يستخدم لهم.",
+        "Start race. Start on the short track so you can see the route from the starting line to the summit.": "ابدأ السباق. ابدأ على المسار القصير حتى تتمكن من رؤية الطريق من خط البداية إلى القمة.",
+        "Roll dice. Roll to reveal the available movement. Compare the couriers that can use it before choosing one.": "ارم النرد. لفة للكشف عن الحركة المتاحة. قارن بين سعاة التي يمكن استخدامها قبل اختيار واحد.",
+        "A1 → 1. Send the first courier onto the track. It has begun its trip while the other two are still available for later rolls.": "A1 → 1. إرسال أول ساعي على المسار. وقد بدأت رحلتها في حين أن اثنين آخرين لا تزال متاحة لفات في وقت لاحق."
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Guide all three couriers to the summit. A roll gives options, but you decide which courier uses them."
+      },
+      {
+        "text": "Start race. Start on the short track so you can see the route from the starting line to the summit.",
+        "move": {
+          "type": "setup",
+          "track": "short",
+          "starter": 0,
+          "carrier": 0,
+          "other": 3,
+          "bark": 1
+        }
+      },
+      {
+        "text": "Roll dice. Roll to reveal the available movement. Compare the couriers that can use it before choosing one.",
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "text": "A1 → 1. Send the first courier onto the track. It has begun its trip while the other two are still available for later rolls.",
+        "move": {
+          "type": "ant",
+          "ant": 0
+        }
+      }
+    ]
   }
 }

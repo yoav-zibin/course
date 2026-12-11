@@ -2884,7 +2884,11 @@
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "ناد أكلاتك بصدق، ثم العب لتجعل الرقم يتحقق.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Win tricks with the partner across the table. The highest bidder chooses trump and commits the partnership to winning six tricks plus the bid.": "اربح الحيل مع الشريك عبر الطاولة. يختار أعلى مزايد ترامب ويلتزم بالشراكة للفوز بست حيل بالإضافة إلى المزايدة.",
+        "Player 1 · Trump ♥. The first bidder promises three tricks above six with hearts as trump. The choice of suit tells the partner what the hand can support. Bid 3.": "اللاعب 1 · الحكم ♥. يعد المزايد الأول بثلاث حيل فوق ستة مع قلوب ترامب. اختيار الدعوى يخبر الشريك بما يمكن أن تدعمه اليد. زايد بـ 3.",
+        "Player 2 · Trump ♣. The next bidder raises the contract to four above six and proposes clubs. Winning this auction means having to make that larger contract. Bid 4.": "اللاعب 2 · الحكم ♣. المزايد التالي يرفع العقد إلى أربعة فوق ستة ويقترح الأندية. الفوز في هذا المزاد يعني الاضطرار إلى جعل هذا العقد أكبر. زايد بـ 4.",
+        "Player 3 · Pass. Passing leaves the current bid in place. It avoids promising more than this hand can deliver.": "اللاعب 3 · مرّر. يترك التمرير العرض الحالي قائماً ويتجنب التعهد بما يتجاوز قوة الأوراق."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2915,7 +2919,11 @@
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Sage deine Stiche ehrlich an und spiele dann so, dass die Zahl wahr wird.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Win tricks with the partner across the table. The highest bidder chooses trump and commits the partnership to winning six tricks plus the bid.": "Gewinnen Sie Tricks mit dem Partner über den Tisch. Der Meistbietende wählt Trumpf und verpflichtet die Partnerschaft, sechs Tricks zu gewinnen plus das Gebot.",
+        "Player 1 · Trump ♥. The first bidder promises three tricks above six with hearts as trump. The choice of suit tells the partner what the hand can support. Bid 3.": "Spieler 1 · Trumpf ♥. Der erste Bieter verspricht drei Tricks über sechs mit Herzen als Trumpf. Die Wahl der Anzug sagt dem Partner, was die Hand unterstützen kann. 3 bieten.",
+        "Player 2 · Trump ♣. The next bidder raises the contract to four above six and proposes clubs. Winning this auction means having to make that larger contract. Bid 4.": "Spieler 2 · Trumpf ♣. Der nächste Bieter erhöht den Vertrag auf vier über sechs und schlägt Vereine vor. Gewinnen dieser Auktion bedeutet, dass dieser größere Vertrag zu machen. 4 bieten.",
+        "Player 3 · Pass. Passing leaves the current bid in place. It avoids promising more than this hand can deliver.": "Spieler 3 · Passen. Passen lässt das aktuelle Gebot bestehen und vermeidet ein zu hohes Versprechen mit diesem Blatt."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2946,7 +2954,11 @@
       "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Llama tus bazas con honestidad y luego juega para que el número se cumpla.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Win tricks with the partner across the table. The highest bidder chooses trump and commits the partnership to winning six tricks plus the bid.": "Ganar trucos con el socio en la mesa. El mejor postor elige triunfar y compromete a la asociación a ganar seis trucos más la oferta.",
+        "Player 1 · Trump ♥. The first bidder promises three tricks above six with hearts as trump. The choice of suit tells the partner what the hand can support. Bid 3.": "Jugador 1 · Triunfo ♥. El primer postor promete tres trucos por encima de seis con corazones como triunfo. La elección del traje le dice al socio lo que la mano puede soportar. Pujar 3.",
+        "Player 2 · Trump ♣. The next bidder raises the contract to four above six and proposes clubs. Winning this auction means having to make that larger contract. Bid 4.": "Jugador 2 · Triunfo ♣. El siguiente postor eleva el contrato a cuatro por encima de seis y propone clubes. Ganar esta subasta significa tener que hacer que el contrato más grande. Pujar 4.",
+        "Player 3 · Pass. Passing leaves the current bid in place. It avoids promising more than this hand can deliver.": "Jugador 3 · Pasar. Pasar mantiene la oferta actual y evita comprometerse a más de lo que permite la mano."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2977,7 +2989,11 @@
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Annoncez vos plis honnêtement, puis jouez pour que le nombre se réalise.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Win tricks with the partner across the table. The highest bidder chooses trump and commits the partnership to winning six tricks plus the bid.": "Gagnez des tours avec le partenaire à travers la table. Le plus offrant choisit le poteau et engage le partenariat à gagner six tours plus l'offre.",
+        "Player 1 · Trump ♥. The first bidder promises three tricks above six with hearts as trump. The choice of suit tells the partner what the hand can support. Bid 3.": "Joueur 1 · Atout ♥. Le premier soumissionnaire promet trois tours au-dessus de six avec cœur comme atout. Le choix de la combinaison indique au partenaire ce que la main peut soutenir. Enchère 3.",
+        "Player 2 · Trump ♣. The next bidder raises the contract to four above six and proposes clubs. Winning this auction means having to make that larger contract. Bid 4.": "Joueur 2 · Atout ♣. Le prochain soumissionnaire élève le contrat à quatre au-dessus de six et propose des clubs. Enchère 4.",
+        "Player 3 · Pass. Passing leaves the current bid in place. It avoids promising more than this hand can deliver.": "Joueur 3 · Passer. Passer laisse l’enchère en place et évite de promettre plus que ce que permet la main."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3008,7 +3024,11 @@
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "अपनी चालों की ईमानदारी से बोली लगाएँ, फिर उस संख्या को सच करने के लिए खेलें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Win tricks with the partner across the table. The highest bidder chooses trump and commits the partnership to winning six tricks plus the bid.": "तालिका के पार साथी के साथ विनती. उच्च बोली पसन्द करता है और छह चाल जीत के लिए साझेदारी करता है और आदेश.",
+        "Player 1 · Trump ♥. The first bidder promises three tricks above six with hearts as trump. The choice of suit tells the partner what the hand can support. Bid 3.": "खिलाड़ी 1 · तुरुप ♥. पहला कथनी से तीन चाल - चलन जो छः हृदय से ऊपर है, वह है हृदय की ओर ले जानेवाले तीन चाल । 3 की बोली.",
+        "Player 2 · Trump ♣. The next bidder raises the contract to four above six and proposes clubs. Winning this auction means having to make that larger contract. Bid 4.": "खिलाड़ी 2 · तुरुप ♣. अगले उपदेशर ने 4 से ऊपर के अनुबंध को खड़ा किया और क्लब को प्रस्ताव किया । 4 की बोली.",
+        "Player 3 · Pass. Passing leaves the current bid in place. It avoids promising more than this hand can deliver.": "खिलाड़ी 3 · पास. पास करने से मौजूदा बोली बनी रहती है। इससे अपने पत्तों से अधिक का वादा करने से बचते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3039,7 +3059,11 @@
       "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Chame suas vazas com honestidade e depois jogue para o número se realizar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Win tricks with the partner across the table. The highest bidder chooses trump and commits the partnership to winning six tricks plus the bid.": "Ganhar truques com o parceiro em toda a mesa. O maior licitante escolhe trunfo e compromete a parceria para ganhar seis truques mais a licitação.",
+        "Player 1 · Trump ♥. The first bidder promises three tricks above six with hearts as trump. The choice of suit tells the partner what the hand can support. Bid 3.": "Jogador 1 · Trunfo ♥. O primeiro proponente promete três truques acima de seis com corações como trunfo. A escolha do terno diz ao parceiro o que a mão pode apoiar. Licitar 3.",
+        "Player 2 · Trump ♣. The next bidder raises the contract to four above six and proposes clubs. Winning this auction means having to make that larger contract. Bid 4.": "Jogador 2 · Trunfo ♣. O próximo licitante eleva o contrato para quatro acima de seis e propõe clubes. Ganhar este leilão significa ter que fazer aquele contrato maior. Licitar 4.",
+        "Player 3 · Pass. Passing leaves the current bid in place. It avoids promising more than this hand can deliver.": "Jogador 3 · Passar. Passar mantém o lance atual e evita prometer mais do que a mão permite."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3070,7 +3094,11 @@
       "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "诚实地叫出你的墩数，然后努力让数字成真。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Win tricks with the partner across the table. The highest bidder chooses trump and commits the partnership to winning six tricks plus the bid.": "高出价者选择高胜者,并承诺合作者将赢得6个高胜者加出价。",
+        "Player 1 · Trump ♥. The first bidder promises three tricks above six with hearts as trump. The choice of suit tells the partner what the hand can support. Bid 3.": "玩家 1 · 主牌 ♥. 第一个出价者承诺用心来做大牌三招,三招比六招高。 诉讼的选择告诉了合伙人什么是手能支持的。 叫牌 3.",
+        "Player 2 · Trump ♣. The next bidder raises the contract to four above six and proposes clubs. Winning this auction means having to make that larger contract. Bid 4.": "玩家 2 · 主牌 ♣. 下一个投标人将合同提升到高于6的4个以上并提议设立俱乐部。 赢得这次拍卖意味着必须签订更大的合同。 叫牌 4.",
+        "Player 3 · Pass. Passing leaves the current bid in place. It avoids promising more than this hand can deliver.": "玩家 3 · 跳过. 不叫可保留现有叫价，避免对这手牌作出过高承诺。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3175,5 +3203,32 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win tricks with the partner across the table. The highest bidder chooses trump and commits the partnership to winning six tricks plus the bid."
+      },
+      {
+        "text": "Player 1 · Trump ♥. The first bidder promises three tricks above six with hearts as trump. The choice of suit tells the partner what the hand can support. Bid 3.",
+        "move": {
+          "bid": 3,
+          "trump": 2
+        }
+      },
+      {
+        "text": "Player 2 · Trump ♣. The next bidder raises the contract to four above six and proposes clubs. Winning this auction means having to make that larger contract. Bid 4.",
+        "move": {
+          "bid": 4,
+          "trump": 0
+        }
+      },
+      {
+        "text": "Player 3 · Pass. Passing leaves the current bid in place. It avoids promising more than this hand can deliver.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
   }
 }

@@ -1765,7 +1765,12 @@
       "game_logic_rules": "يتلقى كل من اللاعبين الأربعة عشر أوراق. لا تشمل الرزمة أوراق 8 و9 و10. يزايد كل لاعب مرة واحدة أو يمرّر. زايد على 6 إلى 10 لمّات وتجاوز أي مزايدة سابقة. يلعب صاحب أعلى مزايدة وحده ويختار الحكم ويبدأ اللعب. إذا مرّر الجميع يلعب أول لاعب على عقد من ست لمّات. ورقة A♠ أقوى حكم وتليها A♣ مهما كانت الفئة المختارة. تترتب بقية الأوراق من الآس إلى الاثنين. اتبع فئة الورقة الأولى إن استطعت واعتبر A♠ وA♣ من فئة الحكم. وإلا فيمكنك لعب أي ورقة. تفوز أقوى ورقة حكم باللمّة. إن لم يُلعب حكم، تفوز أقوى ورقة من الفئة التي بدأت بها اللمّة. يبدأ الفائز اللمّة التالية. بعد عشر لمّات يفوز اللاعب المنفرد إن حقق مزايدته، وإلا فاز المدافعون الثلاثة.",
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
       "tutorial_strings": {
-        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract."
+        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.",
+        "Win the auction and play the promised number of tricks alone, or work with the other defenders to stop the soloist.": "اربح المزاد ولعب عدد الحيل الموعودة بمفردك ، أو اعمل مع المدافعين الآخرين لإيقاف عازف منفرد.",
+        "Player 1 · Bid 6. Promise six tricks as soloist. If no one raises, this player chooses trump and must make the contract against the other three.": "اللاعب 1 · زايد بـ 6. وعد ست الحيل كما عازف منفرد. إذا لم يرفع أحد، هذا اللاعب يختار ترامب ويجب أن تجعل العقد ضد الثلاثة الآخرين.",
+        "Player 2 · Pass. Pass instead of promising an even larger number of tricks. The hand can still help the defenders stop the soloist.": "اللاعب 2 · مرّر. تمرير بدلا من وعد عدد أكبر من الحيل. اليد لا يزال يمكن أن تساعد المدافعين عن وقف عازف منفرد.",
+        "Player 3 · Pass. Bid higher or pass.": "اللاعب 3 · مرّر. ارفع المزايدة أو مرّر.",
+        "Player 4 · Pass. High bidder plays alone and must make their bid.": "اللاعب 4 · مرّر. صاحب أعلى مزايدة يلعب وحده وعليه تحقيقها."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1809,7 +1814,12 @@
       "game_logic_rules": "Vier Spieler erhalten je zehn Karten. Achten, Neunen und Zehnen fehlen. Jeder bietet einmal oder passt. Biete 6 bis 10 Stiche und überbiete jedes bisherige Gebot. Wer am höchsten bietet, spielt allein, bestimmt Trumpf und spielt zuerst aus. Passen alle, spielt der erste Spieler um sechs Stiche. A♠ ist der höchste Trumpf und A♣ der zweithöchste, unabhängig von der gewählten Farbe. Die übrigen Karten zählen vom Ass abwärts bis zur Zwei. Bediene die ausgespielte Farbe, wenn du kannst. A♠ und A♣ zählen dabei als Trumpf. Sonst darfst du jede Karte spielen. Der höchste Trumpf gewinnt den Stich, ohne Trumpf die höchste Karte der ausgespielten Farbe. Wer den Stich gewinnt, spielt zum nächsten aus. Nach zehn Stichen gewinnt der Solospieler, wenn er sein Gebot erreicht. Sonst gewinnen die drei Gegenspieler.",
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
       "tutorial_strings": {
-        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract."
+        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.",
+        "Win the auction and play the promised number of tricks alone, or work with the other defenders to stop the soloist.": "Gewinnen Sie die Auktion und spielen Sie die versprochene Anzahl von Tricks allein, oder arbeiten Sie mit den anderen Verteidigern, um den Solisten zu stoppen.",
+        "Player 1 · Bid 6. Promise six tricks as soloist. If no one raises, this player chooses trump and must make the contract against the other three.": "Spieler 1 · 6 bieten. Versprich sechs Tricks als Solist. Wenn niemand erhöht, wählt dieser Spieler Trumpf und muss den Vertrag gegen die anderen drei zu machen.",
+        "Player 2 · Pass. Pass instead of promising an even larger number of tricks. The hand can still help the defenders stop the soloist.": "Spieler 2 · Passen. Pass statt zu versprechen, eine noch größere Anzahl von Tricks. Die Hand kann immer noch helfen, die Verteidiger stoppen den Solisten.",
+        "Player 3 · Pass. Bid higher or pass.": "Spieler 3 · Passen. Biete höher oder passe.",
+        "Player 4 · Pass. High bidder plays alone and must make their bid.": "Spieler 4 · Passen. Wer am höchsten bietet, spielt allein um das Gebot."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1853,7 +1863,12 @@
       "game_logic_rules": "Cuatro jugadores reciben diez cartas cada uno. La baraja no tiene ochos, nueves ni dieces. Cada jugador puja una vez o pasa. Puja de 6 a 10 bazas, superando toda puja previa. Quien más puja juega en solitario, elige triunfo y abre la mano. Si todos pasan, el primer jugador debe hacer seis bazas. A♠ es el triunfo más alto y A♣ el segundo, sea cual sea el palo elegido. Las demás cartas van del as al dos. Asiste al palo de salida si puedes, contando A♠ y A♣ como triunfos. Si no, puedes jugar cualquier carta. Gana la baza el mayor triunfo o, si no se juega ninguno, la carta más alta del palo de salida. Quien gana la baza sale en la siguiente. Tras diez bazas, gana el solista si alcanza su puja. Si no, ganan los tres defensores.",
       "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
       "tutorial_strings": {
-        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract."
+        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.",
+        "Win the auction and play the promised number of tricks alone, or work with the other defenders to stop the soloist.": "Ganar la subasta y jugar el número prometido de trucos solo, o trabajar con los otros defensores para detener al solista.",
+        "Player 1 · Bid 6. Promise six tricks as soloist. If no one raises, this player chooses trump and must make the contract against the other three.": "Jugador 1 · Pujar 6. Prométeme seis trucos como solista. Si nadie se levanta, este jugador elige triunfar y debe hacer el contrato contra los otros tres.",
+        "Player 2 · Pass. Pass instead of promising an even larger number of tricks. The hand can still help the defenders stop the soloist.": "Jugador 2 · Pasar. Pase en lugar de prometer un número aún mayor de trucos. La mano todavía puede ayudar a los defensores a detener al solista.",
+        "Player 3 · Pass. Bid higher or pass.": "Jugador 3 · Pasar. Sube la puja o pasa.",
+        "Player 4 · Pass. High bidder plays alone and must make their bid.": "Jugador 4 · Pasar. Quien más puja juega en solitario y debe cumplir."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1897,7 +1912,12 @@
       "game_logic_rules": "Quatre joueurs reçoivent dix cartes chacun. Le jeu ne comporte ni huit, ni neuf, ni dix. Chaque joueur enchérit une fois ou passe. Annoncez de 6 à 10 plis, au-dessus de toute enchère précédente. Le plus offrant joue seul, choisit l’atout et entame. Si tout le monde passe, le premier joueur joue un contrat de six plis. A♠ est le plus fort atout et A♣ le deuxième, quelle que soit la couleur choisie. Les autres cartes vont de l’as au deux. Fournissez dans la couleur demandée si possible, en comptant A♠ et A♣ comme atouts. Sinon, jouez la carte de votre choix. Le plus fort atout gagne le pli, ou la plus forte carte de la couleur demandée si aucun atout n’est joué. Le gagnant du pli entame le suivant. Après dix plis, le soliste gagne s’il atteint son enchère. Sinon, les trois défenseurs gagnent.",
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
       "tutorial_strings": {
-        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract."
+        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.",
+        "Win the auction and play the promised number of tricks alone, or work with the other defenders to stop the soloist.": "Gagnez la vente aux enchères et jouez le nombre promis de tours seul, ou travaillez avec les autres défenseurs pour arrêter le soliste.",
+        "Player 1 · Bid 6. Promise six tricks as soloist. If no one raises, this player chooses trump and must make the contract against the other three.": "Joueur 1 · Enchère 6. Promets six tours en soliste. Si personne ne soulève, ce joueur choisit la prime et doit faire le contrat contre les trois autres.",
+        "Player 2 · Pass. Pass instead of promising an even larger number of tricks. The hand can still help the defenders stop the soloist.": "Joueur 2 · Passer. Passons au lieu de promettre un nombre encore plus grand de tours. La main peut encore aider les défenseurs à arrêter le soliste.",
+        "Player 3 · Pass. Bid higher or pass.": "Joueur 3 · Passer. Surenchérissez ou passez.",
+        "Player 4 · Pass. High bidder plays alone and must make their bid.": "Joueur 4 · Passer. Le gagnant des enchères joue seul et doit réussir."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1941,7 +1961,12 @@
       "game_logic_rules": "चार खिलाड़ियों को दस-दस पत्ते मिलते हैं। गड्डी में 8, 9 और 10 नहीं हैं। हर खिलाड़ी एक बार बोली लगाता है या पास करता है। पिछली बोली से अधिक, 6 से 10 हाथ की बोली लगाएँ। सबसे ऊँची बोली वाला अकेले खेलता है, तुरुप चुनता है और पहली चाल चलता है। सबके पास करने पर पहले खिलाड़ी का लक्ष्य छह हाथ है। चुना गया सूट कोई भी हो, A♠ सबसे बड़ा और A♣ दूसरा सबसे बड़ा तुरुप है। बाकी पत्ते इक्के से दो तक घटते क्रम में हैं। संभव हो तो पहले खेले गए सूट का पत्ता खेलें, A♠ और A♣ को तुरुप मानें। वरना कोई भी पत्ता खेल सकते हैं। सबसे बड़ा तुरुप हाथ जीतता है। तुरुप न होने पर पहले खेले गए सूट का सबसे बड़ा पत्ता जीतता है। हाथ का विजेता अगला हाथ शुरू करता है। दस हाथों के बाद, बोली का लक्ष्य पूरा करने पर अकेला खिलाड़ी जीतता है। वरना तीनों रक्षक जीतते हैं।",
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
       "tutorial_strings": {
-        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract."
+        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.",
+        "Win the auction and play the promised number of tricks alone, or work with the other defenders to stop the soloist.": "लेकिन, यह सच नहीं है ।",
+        "Player 1 · Bid 6. Promise six tricks as soloist. If no one raises, this player chooses trump and must make the contract against the other three.": "खिलाड़ी 1 · 6 की बोली. छः चाल की प्रतिज्ञा करो इस तरह. यदि कोई भी उठ नहीं सकता, तो यह खिलाड़ी तिहास चुनता है और दूसरे तीन के खिलाफ समझौता करना चाहिए.",
+        "Player 2 · Pass. Pass instead of promising an even larger number of tricks. The hand can still help the defenders stop the soloist.": "खिलाड़ी 2 · पास. हाथ अब भी रक्षकों को छलनी को रोकने में मदद कर सकता है ।",
+        "Player 3 · Pass. Bid higher or pass.": "खिलाड़ी 3 · पास. बोली बढ़ाएँ या पास करें।",
+        "Player 4 · Pass. High bidder plays alone and must make their bid.": "खिलाड़ी 4 · पास. सबसे ऊँची बोली वाला अकेले अपना लक्ष्य पूरा करता है।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1985,7 +2010,12 @@
       "game_logic_rules": "Quatro jogadores recebem dez cartas cada. O baralho não tem oitos, noves nem dez. Cada jogador dá um lance ou passa. Ofereça de 6 a 10 vazas, acima dos lances anteriores. Quem der o maior lance joga só, escolhe o trunfo e abre a primeira vaza. Se todos passarem, o primeiro jogador assume um contrato de seis vazas. A♠ é o maior trunfo e A♣ o segundo, qualquer que seja o naipe escolhido. As outras cartas vão do ás ao dois. Siga o naipe de saída se puder, contando A♠ e A♣ como trunfos. Caso contrário, jogue qualquer carta. O maior trunfo leva a vaza. Sem trunfos, vence a maior carta do naipe de saída. Quem leva a vaza abre a seguinte. Após dez vazas, o solista vence se atingir o lance. Caso contrário, os três defensores vencem.",
       "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
       "tutorial_strings": {
-        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract."
+        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.",
+        "Win the auction and play the promised number of tricks alone, or work with the other defenders to stop the soloist.": "Ganhe o leilão e jogue o número prometido de truques sozinho, ou trabalhe com os outros defensores para parar o solista.",
+        "Player 1 · Bid 6. Promise six tricks as soloist. If no one raises, this player chooses trump and must make the contract against the other three.": "Jogador 1 · Licitar 6. Prometa seis truques como solista. Se ninguém levantar, este jogador escolhe trunfo e deve fazer o contrato contra os outros três.",
+        "Player 2 · Pass. Pass instead of promising an even larger number of tricks. The hand can still help the defenders stop the soloist.": "Jogador 2 · Passar. Passar em vez de prometer um número ainda maior de truques. A mão ainda pode ajudar os defensores parar o solista.",
+        "Player 3 · Pass. Bid higher or pass.": "Jogador 3 · Passar. Aumente o lance ou passe.",
+        "Player 4 · Pass. High bidder plays alone and must make their bid.": "Jogador 4 · Passar. Quem der o maior lance joga só e deve cumpri-lo."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2029,7 +2059,12 @@
       "game_logic_rules": "四人各发十张牌，牌组不含 8、9 和 10。每人叫牌一次，也可以跳过。可叫 6 至 10 墩，必须高于先前的叫牌。最高叫牌者独自应战，选择将牌花色并首攻。若所有人都跳过，则首位玩家承担六墩定约。无论选择何种花色，A♠ 都是最大将牌，A♣ 次之。其他牌按 A 到 2 从大到小排列。若手中有领出的花色，必须跟出，A♠ 和 A♣ 算作将牌。否则可出任意牌。有将牌时最大将牌赢墩，否则领出花色中的最大牌赢墩。赢墩者领出下一墩。十墩过后，独打者达到叫牌墩数即获胜，否则三名防守者获胜。",
       "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
       "tutorial_strings": {
-        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "单局独家变体。至少叫六墩并定主。黑桃 A 和梅花 A 是特殊主牌。必须跟花色，达成合约即获胜。"
+        "Single-deal solo variant. Bid at least six tricks and choose trump. The spade ace and club ace are special trumps. Follow suit. The soloist wins by making the contract.": "单局独家变体。至少叫六墩并定主。黑桃 A 和梅花 A 是特殊主牌。必须跟花色，达成合约即获胜。",
+        "Win the auction and play the promised number of tricks alone, or work with the other defenders to stop the soloist.": "或与其他维权者合作阻止独唱者。",
+        "Player 1 · Bid 6. Promise six tricks as soloist. If no one raises, this player chooses trump and must make the contract against the other three.": "玩家 1 · 叫牌 6. 保证六招独奏,如果没人出手,这个玩家会选择王牌,必须让合同对抗其他三个。",
+        "Player 2 · Pass. Pass instead of promising an even larger number of tricks. The hand can still help the defenders stop the soloist.": "玩家 2 · 跳过. 手仍然可以帮助维权者阻止独唱者。",
+        "Player 3 · Pass. Bid higher or pass.": "玩家 3 · 跳过. 提高叫牌或跳过。",
+        "Player 4 · Pass. High bidder plays alone and must make their bid.": "玩家 4 · 跳过. 叫牌最高者独自应战，须完成所叫墩数。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2068,5 +2103,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-quadrille"
+  "game_addition_request_id_and_secret": "unpublished-example-quadrille",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the auction and play the promised number of tricks alone, or work with the other defenders to stop the soloist."
+      },
+      {
+        "text": "Player 1 · Bid 6. Promise six tricks as soloist. If no one raises, this player chooses trump and must make the contract against the other three.",
+        "move": {
+          "bid": 6
+        }
+      },
+      {
+        "text": "Player 2 · Pass. Pass instead of promising an even larger number of tricks. The hand can still help the defenders stop the soloist.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 3 · Pass. Bid higher or pass.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 4 · Pass. High bidder plays alone and must make their bid.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
+  }
 }

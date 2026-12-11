@@ -2847,7 +2847,11 @@
       "game_ui_rules": "من 2 إلى 4 لاعبين. هناك 25 بلاطة كلمات، تُظهر كل منها حرف بداية وحرف نهاية من A إلى E (كل تركيبة مرة واحدة). يحصل كل لاعب على 5 بلاطات وتبدأ بلاطة السلسلة. في دورك يجب أن تلعب بلاطة يساوي حرف بدايتها حرف نهاية آخر بلاطة. وإن لم تملك واحدة تسحب بلاطة (أو تتخطى إذا فرغت الرزمة) وينتهي دورك. يفوز أول من يلعب كل بلاطاته. وإذا تخطى الجميع على التوالي يفوز صاحب أقل عدد من البلاطات.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "صِل بلاطات الكلمات في سلسلة: يجب أن تبدأ كل بلاطة بالحرف الذي انتهت به السابقة. يفوز أول من تفرغ يده."
+        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "صِل بلاطات الكلمات في سلسلة: يجب أن تبدأ كل بلاطة بالحرف الذي انتهت به السابقة. يفوز أول من تفرغ يده.",
+        "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "أفرغ يدك عن طريق مطابقة الحرف الأول من البلاط التالي مع الحرف الأخير من البلاط السابق.",
+        "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "تلعب البلاط من B إلى D. الرسالة في نهاية بعيدة، D، يحدد الآن الشرط التالي.",
+        "The opponent plays D to E. The starting D fits, and E is the new target letter.": "الخصم يلعب D إلى E. بداية D يناسب، و E هو الحرف الهدف الجديد.",
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "ارسم بلاطة لأن أيا من البطاقات في متناول اليد لا يمكن أن تستمر من E. السلسلة نفسها تبقى في مكانها."
       },
       "client_strings": {
         "cards_count": "{count} بطاقات",
@@ -2899,7 +2903,11 @@
       "game_ui_rules": "2 bis 4 Spieler. Es gibt 25 Worttafeln mit je einem Anfangs- und einem Endbuchstaben von A bis E (jede Kombination einmal). Jeder erhält 5 Tafeln, und eine Tafel beginnt die Kette. Wer am Zug ist, muss eine Tafel spielen, deren Anfangsbuchstabe dem Endbuchstaben der letzten Tafel entspricht. Hat man keine, zieht man eine Tafel (oder passt bei leerem Nachziehstapel) und der Zug endet. Wer zuerst alle Tafeln gespielt hat, gewinnt. Passen alle hintereinander, gewinnt, wer die wenigsten Tafeln hat.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "Verbinde Worttafeln zu einer Kette: Jede muss mit dem Buchstaben beginnen, auf den die letzte endete. Wer zuerst keine Tafeln mehr hat, gewinnt."
+        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "Verbinde Worttafeln zu einer Kette: Jede muss mit dem Buchstaben beginnen, auf den die letzte endete. Wer zuerst keine Tafeln mehr hat, gewinnt.",
+        "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "Leeren Sie Ihre Hand, indem Sie den ersten Buchstaben der nächsten Kachel auf den letzten Buchstaben der vorherigen Kachel anpassen.",
+        "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "Spielen Sie die Kachel von B bis D. Der Buchstabe am Ende, D, setzt jetzt die nächste Anforderung.",
+        "The opponent plays D to E. The starting D fits, and E is the new target letter.": "Der Gegner spielt D bis E. Der Start D passt, und E ist der neue Zielbuchstabe.",
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Ziehen Sie eine Kachel, weil keine der Karten in der Hand kann von E weiter.Die Kette selbst bleibt an Ort und Stelle."
       },
       "client_strings": {
         "cards_count": "{count} Karten",
@@ -2951,7 +2959,11 @@
       "game_ui_rules": "De 2 a 4 jugadores. Hay 25 fichas de palabras, cada una con una letra inicial y una final de la A a la E (cada combinación una vez). A cada jugador se le reparten 5 fichas y una ficha inicia la cadena. En tu turno debes jugar una ficha cuya letra inicial sea la letra final de la última ficha. Si no tienes ninguna robas una ficha (o pasas si el mazo está vacío) y termina tu turno. Gana el primero que juegue todas sus fichas. Si todos pasan seguidos, gana quien tenga menos fichas.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "Enlaza fichas de palabras: cada ficha debe empezar con la letra con que acabó la anterior. Gana quien se quede sin fichas primero."
+        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "Enlaza fichas de palabras: cada ficha debe empezar con la letra con que acabó la anterior. Gana quien se quede sin fichas primero.",
+        "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "Vacía tu mano igualando la primera letra de la siguiente ficha con la última letra de la anterior.",
+        "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "Reproduce el azulejo de B a D. La letra en el extremo lejano, D, ahora establece el siguiente requisito.",
+        "The opponent plays D to E. The starting D fits, and E is the new target letter.": "El oponente juega D a E. La D inicial encaja, y E es la nueva letra de destino.",
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Dibuja un azulejo porque ninguna de las cartas en la mano puede continuar desde E. La cadena en sí se mantiene en su lugar."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -3003,7 +3015,11 @@
       "game_ui_rules": "2 à 4 joueurs. Il y a 25 tuiles de mots, chacune avec une lettre de début et une lettre de fin de A à E (chaque combinaison une fois). Chaque joueur reçoit 5 tuiles et une tuile commence la chaîne. À votre tour, vous devez jouer une tuile dont la lettre de début est la lettre de fin de la dernière tuile. Sinon, vous piochez une tuile (ou passez si la pioche est vide) et votre tour se termine. Le premier à jouer toutes ses tuiles gagne. Si tout le monde passe de suite, le joueur avec le moins de tuiles gagne.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "Enchaînez des tuiles de mots : chaque tuile doit commencer par la lettre qui termine la précédente. Le premier sans tuiles gagne."
+        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "Enchaînez des tuiles de mots : chaque tuile doit commencer par la lettre qui termine la précédente. Le premier sans tuiles gagne.",
+        "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "Videz votre main en appartenant à la première lettre de la tuile suivante à la dernière lettre de la tuile précédente.",
+        "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "Jouer la tuile de B à D. La lettre à l'extrémité, D, définit maintenant la prochaine exigence.",
+        "The opponent plays D to E. The starting D fits, and E is the new target letter.": "L'adversaire joue D à E. Le D de départ correspond, et E est la nouvelle lettre cible.",
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Dessiner une tuile car aucune des cartes en main ne peut continuer à partir de E. La chaîne elle-même reste en place."
       },
       "client_strings": {
         "cards_count": "{count} cartes",
@@ -3055,7 +3071,11 @@
       "game_ui_rules": "2 से 4 खिलाड़ी। 25 शब्द टाइलें हैं, हर एक पर A से E तक का एक शुरुआती और एक अंतिम अक्षर है (हर संयोजन एक बार)। हर खिलाड़ी को 5 टाइलें मिलती हैं और एक टाइल श्रृंखला शुरू करती है। अपनी बारी पर आपको ऐसी टाइल खेलनी होती है जिसका शुरुआती अक्षर आख़िरी टाइल के अंतिम अक्षर के बराबर हो। न हो तो आप एक टाइल उठाते हैं (गड्डी ख़ाली हो तो पास) और बारी ख़त्म हो जाती है। सारी टाइलें सबसे पहले खेलने वाला जीतता है। अगर सब लगातार पास करें तो सबसे कम टाइलों वाला जीतता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "शब्द टाइलों को जोड़ें: हर टाइल उस अक्षर से शुरू होनी चाहिए जिस पर पिछली ख़त्म हुई। सबसे पहले टाइलें ख़त्म करने वाला जीतता है।"
+        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "शब्द टाइलों को जोड़ें: हर टाइल उस अक्षर से शुरू होनी चाहिए जिस पर पिछली ख़त्म हुई। सबसे पहले टाइलें ख़त्म करने वाला जीतता है।",
+        "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "पिछले टाइल के अंतिम अक्षर को प्राप्त करने के लिये अगला टाइल्स के प्रथम अक्षर खाली अपना हाथ खाली करे.",
+        "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "बी से डी. के निकट, डी.",
+        "The opponent plays D to E. The starting D fits, and E is the new target letter.": "विरोधी ई. डी.",
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "टाइल बनाएं क्योंकि हाथ में कोई भी कार्डस् नहीं रह सकता, वह जंजीर स्थान पर बनी रहती है"
       },
       "client_strings": {
         "cards_count": "{count} पत्ते",
@@ -3107,7 +3127,11 @@
       "game_ui_rules": "De 2 a 4 jogadores. Há 25 peças de palavras, cada uma com uma letra inicial e uma final de A a E (cada combinação uma vez). Cada jogador recebe 5 peças e uma peça inicia a corrente. Na sua vez tem de jogar uma peça cuja letra inicial seja a letra final da última peça. Se não tiver nenhuma, compra uma peça (ou passa se o baralho estiver vazio) e a vez termina. Ganha o primeiro a jogar todas as peças. Se todos passarem seguidamente, ganha quem tiver menos peças.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "Encadeie peças de palavras: cada peça deve começar com a letra em que a anterior terminou. Ganha quem ficar primeiro sem peças."
+        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "Encadeie peças de palavras: cada peça deve começar com a letra em que a anterior terminou. Ganha quem ficar primeiro sem peças.",
+        "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "Esvazia a mão combinando com a primeira letra da próxima telha com a última letra da telha anterior.",
+        "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "Jogue a telha de B a D. A letra no extremo mais distante, D, agora estabelece o requisito seguinte.",
+        "The opponent plays D to E. The starting D fits, and E is the new target letter.": "O adversário joga D a E. O D inicial encaixa, e E é a nova letra-alvo.",
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "Desenhar um azulejo porque nenhum dos cartões em mãos pode continuar a partir de E. A própria cadeia permanece no lugar."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -3159,7 +3183,11 @@
       "game_ui_rules": "2到4名玩家。共有25张单词牌，每张显示A到E的起始字母和结尾字母（每种组合各一张）。每位玩家发5张牌，翻开一张牌开始接龙。轮到你时，必须打出起始字母等于上一张结尾字母的牌。如果没有，就抽一张牌（牌堆空了则跳过），回合结束。最先出完所有牌的玩家获胜。如果所有人连续跳过，手牌最少的玩家获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "把单词牌连成链：每张牌必须以上一张结尾的字母开头。最先出完手牌的玩家获胜。"
+        "Link word tiles into a chain: each tile must start with the letter the last tile ended with. Empty your hand first to win.": "把单词牌连成链：每张牌必须以上一张结尾的字母开头。最先出完手牌的玩家获胜。",
+        "Empty your hand by matching the next tile's first letter to the previous tile's last letter.": "将下一个瓷砖的第一个字母与上一个瓷砖的最后一封信匹配, 以空空手 。",
+        "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.": "从 B 到 D 播放牌。 远端的字母 D 设置了下一个要求 。",
+        "The opponent plays D to E. The starting D fits, and E is the new target letter.": "对手玩D到E的D开头的D匹配 E是新的目标字母",
+        "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.": "绘制瓷砖,因为手头的牌不能从E继续。 链条本身就留在原地。"
       },
       "client_strings": {
         "cards_count": "{count} 张牌",
@@ -3205,5 +3233,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-word_chain"
+  "game_addition_request_id_and_secret": "unpublished-example-word_chain",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Empty your hand by matching the next tile's first letter to the previous tile's last letter."
+      },
+      {
+        "text": "Play the tile from B to D. The letter at the far end, D, now sets the next requirement.",
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "text": "The opponent plays D to E. The starting D fits, and E is the new target letter.",
+        "move": {
+          "play": 3
+        }
+      },
+      {
+        "text": "Draw a tile because none of the cards in hand can continue from E. The chain itself stays in place.",
+        "move": {
+          "draw": 1
+        }
+      }
+    ]
+  }
 }

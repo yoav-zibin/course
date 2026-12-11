@@ -1414,7 +1414,11 @@
       "game_ui_rules": "ابدأ برمي النردات الخمسة. اضغط على النردات التي تريد إعادة رميها ثم اختر إعادة الرمي. تُعاد رمية النردات الذهبية المرتفعة وتبقى البقية كما هي. تمسح كل رمية التحديد. ثبّت يدك لإنهاء دورك. عدد رميات اللاعب الأول هو الحد الأقصى للثاني. قارن اليدين المثبّتتين في النهاية.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "ارمِ خمسة نرود بوجوه 9,10,J,Q,K,A. حدد ما تعيد رميه حتى ثلاث رميات ثم احتفظ. الأول يحدد حد رميات الثاني. الترتيب: خمسة متماثلة، أربعة، منزل كامل، تسلسل، ثلاثة، زوجان، زوج، أعلى ورقة. التعادل يقارن المجموعات ثم البقية."
+        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "ارمِ خمسة نرود بوجوه 9,10,J,Q,K,A. حدد ما تعيد رميه حتى ثلاث رميات ثم احتفظ. الأول يحدد حد رميات الثاني. الترتيب: خمسة متماثلة، أربعة، منزل كامل، تسلسل، ثلاثة، زوجان، زوج، أعلى ورقة. التعادل يقارن المجموعات ثم البقية.",
+        "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "الترتيب: خمسة متماثلة، أربعة، منزل كامل، تسلسل، ثلاثة، زوجان، زوج، أعلى ورقة.",
+        "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "اللاعب 1 · ارمِ النردات الخمسة. لفة كل خمسة الزهر وتفتيش المجموعات. العديد من الوجوه المطابقة تستحق الحفاظ عليها عند اختيار لفة. زوج واحد.",
+        "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "اللاعب 1 · أعد رمي النرد المحدد. إعادة لفة النرد المحدد فقط. حفظ الوجوه المطابقة يعطي اللاعب فرصة لتحسين الجمع دون البدء من جديد. أربعة متطابقة.",
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "اللاعب 1 · ثبّت اليد. الأول يحدد حد رميات الثاني. النتيجة 128282 · 0."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -1456,7 +1460,11 @@
       "game_ui_rules": "Wirf zuerst alle fünf Würfel. Tippe auf die Würfel für den nächsten Wurf und wähle Erneut würfeln. Die angehobenen goldenen Würfel werden neu geworfen, die übrigen bleiben liegen. Jeder Wurf setzt die Auswahl zurück. Lege deine Hand fest, um deinen Zug zu beenden. Die Wurfzahl des ersten Spielers begrenzt den zweiten. Vergleiche am Ende beide Hände.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
-        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "Würfle fünf Pokerwürfel 9,10,B,D,K,A. Wähle Würfel zum Wiederholen, höchstens drei Würfe, dann behalte. Der erste bestimmt die Wurfgrenze des zweiten. Rang: Fünfling, Vierling, Full House, Straße, Drilling, zwei Paare, Paar, höchste Karte. Gleichstand nach Gruppen und Beikarten."
+        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "Würfle fünf Pokerwürfel 9,10,B,D,K,A. Wähle Würfel zum Wiederholen, höchstens drei Würfe, dann behalte. Der erste bestimmt die Wurfgrenze des zweiten. Rang: Fünfling, Vierling, Full House, Straße, Drilling, zwei Paare, Paar, höchste Karte. Gleichstand nach Gruppen und Beikarten.",
+        "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "Rang: Fünfling, Vierling, Full House, Straße, Drilling, zwei Paare, Paar, höchste Karte.",
+        "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "Spieler 1 · Fünf Würfel werfen. Rollen Sie alle fünf Würfel und überprüfen Sie die Gruppen. Mehrere passende Gesichter sind es wert, erhalten, wenn Sie eine Reroll. Ein Paar.",
+        "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "Spieler 1 · Gewählte Würfel neu werfen. Reroll nur ausgewählte Würfel. Passende Gesichter zu halten gibt dem Spieler die Chance, die Kombination zu verbessern, ohne von vorne zu beginnen. Vierling.",
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Spieler 1 · Hand festlegen. Der erste bestimmt die Wurfgrenze des zweiten. Punktestand 128282 · 0."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -1498,7 +1506,11 @@
       "game_ui_rules": "Lanza los cinco dados para empezar. Toca los que quieras volver a lanzar y pulsa Relanzar dados. Los dados dorados y elevados se relanzan, los demás se conservan. Cada tirada borra la selección. Cierra tu mano para terminar tu turno. Las tiradas del primer jugador fijan el límite del segundo. Al final puedes comparar ambas manos.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "Lanza cinco dados con 9, 10, J, Q, K, A. Toca cuáles relanzar, máximo tres tiradas, y guarda. El primero fija el límite del segundo. Orden: cinco iguales, cuatro, full, escalera, trío, dos pares, par, alta. Empates comparan grupos y cartas restantes."
+        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "Lanza cinco dados con 9, 10, J, Q, K, A. Toca cuáles relanzar, máximo tres tiradas, y guarda. El primero fija el límite del segundo. Orden: cinco iguales, cuatro, full, escalera, trío, dos pares, par, alta. Empates comparan grupos y cartas restantes.",
+        "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "Orden: cinco iguales, cuatro, full, escalera, trío, dos pares, par, alta.",
+        "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "Jugador 1 · Lanzar cinco dados. Tirar los cinco dados e inspeccionar los grupos. Varias caras coincidentes son dignos de preservar al elegir un reroll. Una pareja.",
+        "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "Jugador 1 · Volver a tirar los dados elegidos. Reroll sólo dados seleccionados. Mantener las caras iguales da al jugador la oportunidad de mejorar la combinación sin empezar de nuevo. Póquer.",
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Jugador 1 · Cerrar mano. El primero fija el límite del segundo. Puntuación 128282 · 0."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -1540,7 +1552,11 @@
       "game_ui_rules": "Commencez par lancer les cinq dés. Touchez ceux à relancer, puis choisissez Relancer les dés. Les dés dorés et surélevés seront relancés, les autres resteront en place. Après chaque lancer, la sélection est effacée. Validez votre main pour finir votre tour. Le nombre de lancers du premier joueur fixe la limite du second. Comparez les deux mains à la fin.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "Lancez cinq dés 9,10,J,Q,K,A. Touchez ceux à relancer, trois lancers maximum, puis gardez. Le premier fixe la limite du second. Ordre : cinq identiques, carré, full, suite, brelan, deux paires, paire, hauteur. Égalités par rangs puis cartes restantes."
+        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "Lancez cinq dés 9,10,J,Q,K,A. Touchez ceux à relancer, trois lancers maximum, puis gardez. Le premier fixe la limite du second. Ordre : cinq identiques, carré, full, suite, brelan, deux paires, paire, hauteur. Égalités par rangs puis cartes restantes.",
+        "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "Ordre : cinq identiques, carré, full, suite, brelan, deux paires, paire, hauteur.",
+        "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "Joueur 1 · Lancer les cinq dés. Roulez les cinq dés et inspectez les groupes. Plusieurs visages correspondants méritent d'être conservés lors du choix d'un reroll. Une paire.",
+        "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "Joueur 1 · Relancer les dés choisis. Reroller seulement les dés sélectionnés. Garder des visages assortis donne au joueur une chance d'améliorer la combinaison sans recommencer. Carré.",
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Joueur 1 · Valider la main. Le premier fixe la limite du second. Score 128282 · 0."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -1582,7 +1598,11 @@
       "game_ui_rules": "शुरू करने के लिए पाँचों पासे फेंकें। जिन पासों को फिर फेंकना है, उन्हें चुनें और फिर से फेंकें दबाएँ। उठे हुए सुनहरे पासे फिर से फेंके जाएँगे और बाकी वैसे ही रहेंगे। हर थ्रो के बाद चयन हट जाता है। बारी पूरी करने के लिए हाथ पक्का करें। पहले खिलाड़ी के थ्रो की संख्या दूसरे की सीमा है। अंत में दोनों हाथों की तुलना करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "पाँच पोकर पासे 9,10,J,Q,K,A फेंकें। चुनकर दोबारा फेंकें, अधिकतम तीन बार, फिर रखें। पहले की फेंक-गिनती दूसरे की सीमा है। क्रम: पाँच समान, चार, फुल हाउस, सीधा, तीन, दो जोड़े, जोड़ा, ऊँचा। बराबरी पर समूह फिर बाकी अंक देखें।"
+        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "पाँच पोकर पासे 9,10,J,Q,K,A फेंकें। चुनकर दोबारा फेंकें, अधिकतम तीन बार, फिर रखें। पहले की फेंक-गिनती दूसरे की सीमा है। क्रम: पाँच समान, चार, फुल हाउस, सीधा, तीन, दो जोड़े, जोड़ा, ऊँचा। बराबरी पर समूह फिर बाकी अंक देखें।",
+        "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "क्रम: पाँच समान, चार, फुल हाउस, सीधा, तीन, दो जोड़े, जोड़ा, ऊँचा।",
+        "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "खिलाड़ी 1 · पाँच पासे फेंकें. दोबारा देखने के दौरान अनेक मेल खाने के चेहरे सुरक्षित रहते हैं. एक जोड़ी.",
+        "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "खिलाड़ी 1 · चुने हुए पासे फिर फेंकें. सिर्फ चयनित पॉंसा को फिर से चालू करें. जिससे मेल खाने से पहले खिलाड़ी को एक मौका मिलता है बिना प्रारंभ किए संयुक्त संख्या सुधार करने का मौका देता है. चार एक जैसे.",
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "खिलाड़ी 1 · हाथ पक्का करें. पहले की फेंक-गिनती दूसरे की सीमा है। स्कोर 128282 · 0."
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -1624,7 +1644,11 @@
       "game_ui_rules": "Role os cinco dados para começar. Toque nos dados que quer rolar novamente e escolha Rolar de novo. Os dados dourados e elevados serão rolados, e os demais ficam. Cada rolagem limpa a seleção. Feche sua mão para encerrar a vez. O número de rolagens do primeiro jogador define o limite do segundo. Compare as duas mãos no final.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "Lance cinco dados 9,10,J,Q,K,A. Toque nos que deseja relançar, até três vezes, e guarde. O primeiro define o limite do segundo. Ordem: cinco iguais, quatro, full house, sequência, três, dois pares, par, carta alta. Empates comparam grupos e restantes."
+        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "Lance cinco dados 9,10,J,Q,K,A. Toque nos que deseja relançar, até três vezes, e guarde. O primeiro define o limite do segundo. Ordem: cinco iguais, quatro, full house, sequência, três, dois pares, par, carta alta. Empates comparam grupos e restantes.",
+        "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "Ordem: cinco iguais, quatro, full house, sequência, três, dois pares, par, carta alta.",
+        "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "Jogador 1 · Rolar cinco dados. Role todos os cinco dados e inspecione os grupos. Várias faces combinando vale a pena preservar ao escolher um reroll. Um par.",
+        "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "Jogador 1 · Rolar novamente os dados selecionados. Rerolar apenas dados seleccionados. Manter as faces correspondentes dá ao jogador a oportunidade de melhorar a combinação sem começar novamente. Quadra.",
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "Jogador 1 · Fechar mão. O primeiro define o limite do segundo. Pontuação 128282 · 0."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -1666,7 +1690,11 @@
       "game_ui_rules": "先掷全部五枚骰子。点选要重掷的骰子，再按“重掷骰子”。抬起的金色骰子会重掷，其余保留。每次掷骰后会清空选择。锁定牌型后结束回合。先手实际掷骰次数就是后手的上限。结束时可以比较双方锁定的牌型。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "掷五颗扑克牌骰，面为9、10、J、Q、K、A。点击选择重掷骰，最多三次后保留。先手使用次数限制后手。牌型由高至低：五同、四同、葫芦、顺子、三同、两对、一对、散牌。同型比较组合点数及余牌。"
+        "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.": "掷五颗扑克牌骰，面为9、10、J、Q、K、A。点击选择重掷骰，最多三次后保留。先手使用次数限制后手。牌型由高至低：五同、四同、葫芦、顺子、三同、两对、一对、散牌。同型比较组合点数及余牌。",
+        "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card.": "牌型由高至低：五同、四同、葫芦、顺子、三同、两对、一对、散牌。",
+        "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.": "玩家 1 · 掷五枚骰子. 滚动所有五张骰子并检查组。 选择重滚时, 几个相配的面孔值得保留 。 一对.",
+        "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.": "玩家 1 · 重掷选中的骰子. 只重新滚动选中的骰子。 保持对齐面孔让玩家有机会在不开始重现的情况下改进组合。 四条.",
+        "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.": "玩家 1 · 锁定牌型. 先手使用次数限制后手。 得分 128282 · 0."
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1702,5 +1730,32 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-poker_dice"
+  "game_addition_request_id_and_secret": "unpublished-example-poker_dice",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card."
+      },
+      {
+        "text": "Player 1 · Roll five dice. Roll all five dice and inspect the groups. Several matching faces are worth preserving when choosing a reroll. One pair.",
+        "move": {
+          "a": "roll",
+          "n": 31
+        }
+      },
+      {
+        "text": "Player 1 · Reroll the selected dice. Reroll only selected dice. Keeping matching faces gives the player a chance to improve the combination without starting over. Four of a kind.",
+        "move": {
+          "a": "roll",
+          "n": 21
+        }
+      },
+      {
+        "text": "Player 1 · Lock hand. The first player sets the second player’s roll limit. Score 128282 · 0.",
+        "move": {
+          "a": "bank"
+        }
+      }
+    ]
+  }
 }

@@ -1,0 +1,88 @@
+{
+  "game_id": "9bfbf1d3-1138-44e6-a937-7bf7dc281bbf",
+  "name": "Call Bridge",
+  "server_code_sha256": "87cb4eeb9f9600d4747c646a190e33604073a42c2b2c3ffe4258e8484a45caee",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Promise a number of tricks, then make the bid with spades as trump.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Bid 5 tricks → Bid 5 tricks\nBid five tricks based on the expected strength of the hand.",
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "text": "Player 2 · Bid 2 tricks → Bid 2 tricks\nThe next player bids two. A smaller target can reduce the risk of failing a bid.",
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "text": "Player 3 · Bid 2 tricks → Bid 2 tricks\nAnother player chooses two. Remember all the bids because thirteen tricks must be shared among four players.",
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "text": "Player 4 · Bid 5 tricks → Bid 5 tricks\nThe last player bids five. The four targets now total fourteen, so at least one player will miss their bid.",
+        "move": {
+          "bid": 5
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Promise a number of tricks, then make the bid with spades as trump.": "وعد عدد من الحيل، ثم جعل محاولة مع البستوني كما ترامب.",
+      "Player 1 · Bid 5 tricks → Bid 5 tricks\nBid five tricks based on the expected strength of the hand.": "اللاعب 1 · المزايدة بـ 5 أكلات → المزايدة بـ 5 أكلات\nخدع خمس حيل بناءً على القوة المتوقعة لليد.",
+      "Player 2 · Bid 2 tricks → Bid 2 tricks\nThe next player bids two. A smaller target can reduce the risk of failing a bid.": "اللاعب 2 · المزايدة بـ 2 أكلات → المزايدة بـ 2 أكلات\nاللاعب التالي يقدم عرضين. يمكن أن يقلل هدف أصغر من خطر فشل العرض.",
+      "Player 3 · Bid 2 tricks → Bid 2 tricks\nAnother player chooses two. Remember all the bids because thirteen tricks must be shared among four players.": "اللاعب 3 · المزايدة بـ 2 أكلات → المزايدة بـ 2 أكلات\nلاعب آخر يختار اثنين. تذكر جميع العروض لأنه يجب مشاركة ثلاثة عشر خدعة بين أربعة لاعبين.",
+      "Player 4 · Bid 5 tricks → Bid 5 tricks\nThe last player bids five. The four targets now total fourteen, so at least one player will miss their bid.": "اللاعب 4 · المزايدة بـ 5 أكلات → المزايدة بـ 5 أكلات\nآخر لاعب يقدم خمسة عروض. الأهداف الأربعة الآن يبلغ مجموعها أربعة عشر ، لذلك سيفقد لاعب واحد على الأقل عرضهم."
+    },
+    "de": {
+      "Promise a number of tricks, then make the bid with spades as trump.": "Versprich eine Reihe von Tricks, dann machen Sie das Gebot mit Pik als Trumpf.",
+      "Player 1 · Bid 5 tricks → Bid 5 tricks\nBid five tricks based on the expected strength of the hand.": "Spieler 1 · 5 Stiche bieten → 5 Stiche bieten\nFünf Tricks auf der Grundlage der erwarteten Stärke der Hand.",
+      "Player 2 · Bid 2 tricks → Bid 2 tricks\nThe next player bids two. A smaller target can reduce the risk of failing a bid.": "Spieler 2 · 2 Stiche bieten → 2 Stiche bieten\nDer nächste Spieler bietet zwei. Ein kleineres Ziel kann das Risiko eines Ausfalls eines Gebots verringern.",
+      "Player 3 · Bid 2 tricks → Bid 2 tricks\nAnother player chooses two. Remember all the bids because thirteen tricks must be shared among four players.": "Spieler 3 · 2 Stiche bieten → 2 Stiche bieten\nEin anderer Spieler wählt zwei. Denken Sie daran, alle Gebote, weil dreizehn Stiche müssen auf vier Spieler geteilt werden.",
+      "Player 4 · Bid 5 tricks → Bid 5 tricks\nThe last player bids five. The four targets now total fourteen, so at least one player will miss their bid.": "Spieler 4 · 5 Stiche bieten → 5 Stiche bieten\nDer letzte Spieler bietet fünf. Die vier Ziele sind jetzt vierzehn, so dass mindestens ein Spieler ihr Gebot verpassen wird."
+    },
+    "es": {
+      "Promise a number of tricks, then make the bid with spades as trump.": "Prométeme una serie de trucos, y luego haz la oferta con picas como triunfo.",
+      "Player 1 · Bid 5 tricks → Bid 5 tricks\nBid five tricks based on the expected strength of the hand.": "Jugador 1 · Apostar 5 bazas → Apostar 5 bazas\nCinco trucos basados en la fuerza esperada de la mano.",
+      "Player 2 · Bid 2 tricks → Bid 2 tricks\nThe next player bids two. A smaller target can reduce the risk of failing a bid.": "Jugador 2 · Apostar 2 bazas → Apostar 2 bazas\nEl siguiente jugador ofrece dos. Un objetivo más pequeño puede reducir el riesgo de fallar una oferta.",
+      "Player 3 · Bid 2 tricks → Bid 2 tricks\nAnother player chooses two. Remember all the bids because thirteen tricks must be shared among four players.": "Jugador 3 · Apostar 2 bazas → Apostar 2 bazas\nOtro jugador elige dos. Recuerde todas las ofertas porque trece trucos deben ser compartidos entre cuatro jugadores.",
+      "Player 4 · Bid 5 tricks → Bid 5 tricks\nThe last player bids five. The four targets now total fourteen, so at least one player will miss their bid.": "Jugador 4 · Apostar 5 bazas → Apostar 5 bazas\nEl último jugador ofrece cinco. Los cuatro objetivos ahora suman catorce, por lo que al menos un jugador perderá su puja."
+    },
+    "fr": {
+      "Promise a number of tricks, then make the bid with spades as trump.": "Promettez un certain nombre de tours, puis faites l'offre avec des piques comme la prime.",
+      "Player 1 · Bid 5 tricks → Bid 5 tricks\nBid five tricks based on the expected strength of the hand.": "Joueur 1 · Annoncer 5 plis → Annoncer 5 plis\nOffrez cinq tours en fonction de la force attendue de la main.",
+      "Player 2 · Bid 2 tricks → Bid 2 tricks\nThe next player bids two. A smaller target can reduce the risk of failing a bid.": "Joueur 2 · Annoncer 2 plis → Annoncer 2 plis\nLe joueur suivant offre deux. Une cible plus petite peut réduire le risque de faire échouer une offre.",
+      "Player 3 · Bid 2 tricks → Bid 2 tricks\nAnother player chooses two. Remember all the bids because thirteen tricks must be shared among four players.": "Joueur 3 · Annoncer 2 plis → Annoncer 2 plis\nUn autre joueur en choisit deux. Souvenez-vous de toutes les offres car treize tours doivent être partagés entre quatre joueurs.",
+      "Player 4 · Bid 5 tricks → Bid 5 tricks\nThe last player bids five. The four targets now total fourteen, so at least one player will miss their bid.": "Joueur 4 · Annoncer 5 plis → Annoncer 5 plis\nLe dernier joueur offre cinq. Les quatre cibles totalisent maintenant quatorze, donc au moins un joueur va manquer leur offre."
+    },
+    "hi": {
+      "Promise a number of tricks, then make the bid with spades as trump.": "कई चालों का वादा करें, फिर ट्रम्प के रूप में स्पाइड्स के साथ प्रस्ताव बनाएं।",
+      "Player 1 · Bid 5 tricks → Bid 5 tricks\nBid five tricks based on the expected strength of the hand.": "खिलाड़ी 1 · 5 ट्रिक की बोली → 5 ट्रिक की बोली\nहाथ की अपेक्षित ताकत के आधार पर पांच चाल दें।",
+      "Player 2 · Bid 2 tricks → Bid 2 tricks\nThe next player bids two. A smaller target can reduce the risk of failing a bid.": "खिलाड़ी 2 · 2 ट्रिक की बोली → 2 ट्रिक की बोली\nअगला खिलाड़ी दो बार दे रहा है। एक छोटे से लक्ष्य प्रस्ताव को विफल होने का जोखिम कम कर सकता है।",
+      "Player 3 · Bid 2 tricks → Bid 2 tricks\nAnother player chooses two. Remember all the bids because thirteen tricks must be shared among four players.": "खिलाड़ी 3 · 2 ट्रिक की बोली → 2 ट्रिक की बोली\nदूसरे खिलाड़ी दो चुनते हैं। सभी प्रस्तावों को याद रखें क्योंकि चार खिलाड़ियों के बीच 13 चाल साझा किए जाने चाहिए।",
+      "Player 4 · Bid 5 tricks → Bid 5 tricks\nThe last player bids five. The four targets now total fourteen, so at least one player will miss their bid.": "खिलाड़ी 4 · 5 ट्रिक की बोली → 5 ट्रिक की बोली\nअंतिम खिलाड़ी पांच की पेशकश करता है। चार लक्ष्य अब कुल चालीस हैं, इसलिए कम से कम एक खिलाड़ी अपनी पेशकश को याद करेगा।"
+    },
+    "pt": {
+      "Promise a number of tricks, then make the bid with spades as trump.": "Promete um número de truques, depois faz a oferta com espadas como trunfo.",
+      "Player 1 · Bid 5 tricks → Bid 5 tricks\nBid five tricks based on the expected strength of the hand.": "Jogador 1 · Lance de 5 vazas → Lance de 5 vazas\nLance cinco truques baseados na força esperada da mão.",
+      "Player 2 · Bid 2 tricks → Bid 2 tricks\nThe next player bids two. A smaller target can reduce the risk of failing a bid.": "Jogador 2 · Lance de 2 vazas → Lance de 2 vazas\nO próximo jogador oferece dois. Um alvo menor pode reduzir o risco de falhar uma oferta.",
+      "Player 3 · Bid 2 tricks → Bid 2 tricks\nAnother player chooses two. Remember all the bids because thirteen tricks must be shared among four players.": "Jogador 3 · Lance de 2 vazas → Lance de 2 vazas\nOutro jogador escolhe dois. Lembre-se de todas as propostas porque treze truques devem ser compartilhados entre quatro jogadores.",
+      "Player 4 · Bid 5 tricks → Bid 5 tricks\nThe last player bids five. The four targets now total fourteen, so at least one player will miss their bid.": "Jogador 4 · Lance de 5 vazas → Lance de 5 vazas\nO último jogador oferece cinco. Os quatro alvos agora totalizam catorze, então pelo menos um jogador vai perder a sua oferta."
+    },
+    "zh": {
+      "Promise a number of tricks, then make the bid with spades as trump.": "答应我几招 然后用黑桃出价",
+      "Player 1 · Bid 5 tricks → Bid 5 tricks\nBid five tricks based on the expected strength of the hand.": "玩家 1 · 叫5墩 → 叫5墩\n根据手的预期实力 出五招",
+      "Player 2 · Bid 2 tricks → Bid 2 tricks\nThe next player bids two. A smaller target can reduce the risk of failing a bid.": "玩家 2 · 叫2墩 → 叫2墩\n下一个出价者出价2。一个较小的目标可以降低出价失败的风险。",
+      "Player 3 · Bid 2 tricks → Bid 2 tricks\nAnother player chooses two. Remember all the bids because thirteen tricks must be shared among four players.": "玩家 3 · 叫2墩 → 叫2墩\n另一玩家选择两个。 记住所有出价, 因为13个技巧必须由四个玩家分享 。",
+      "Player 4 · Bid 5 tricks → Bid 5 tricks\nThe last player bids five. The four targets now total fourteen, so at least one player will miss their bid.": "玩家 4 · 叫5墩 → 叫5墩\n最后一个出价是五。现在四个目标共14个, 所以至少一个球员会错过他们的出价。"
+    }
+  }
+}

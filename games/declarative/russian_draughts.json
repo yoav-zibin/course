@@ -5018,7 +5018,12 @@
       "game_ui_rules": "اختر قطعة مميزة أو اسحبها إلى مربع الهبوط. إذا وجب مواصلة القفز، فاتبع علامات ×. تُنفذ النقلة كاملة بعد الهبوط الأخير.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "يتقدم لاعبان بقطعهما على الخانات الداكنة في لوحة 8 في 8، ويأسران بالقفز، حتى لا يبقى لدى طرف قطع أو حركات.",
+        "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "اللاعب 1 · قطعة من الجانب الفاتح في c3 → انتقل إلى d4. الرجل يأخذ خطوة واحدة قطري نحو الترقية. توقف للتحقق من التقاطات الإجبارية قبل اختيار خطوة هادئة.",
+        "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "اللاعب 2 · قطعة من الجانب الداكن في b6 → انتقل إلى a5. اللاعب الثاني أيضا يتقدم رجل. القطع التي تتحرك في اتصال يمكن أن تجبر سلسلة من القفزات على المنعطفات اللاحقة.",
+        "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "اللاعب 1 · قطعة من الجانب الفاتح في d4 → انتقل إلى c5. الأسر إلزامي، وأي أسر مسموح به.",
+        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 2 · قطعة من الجانب الداكن في d6 → اقفز إلى b4. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5058,7 +5063,12 @@
       "game_ui_rules": "Wähle einen markierten Stein oder ziehe ihn auf ein Landefeld. Folge bei weiteren Sprüngen den ×-Markierungen. Der Zug wird mit der letzten Landung ausgeführt.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Zwei Spieler führen ihre Steine über die dunklen Felder eines 8-mal-8-Bretts und schlagen durch Springen, bis eine Seite keine Steine oder Züge mehr hat.",
+        "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "Spieler 1 · Stein der Seite Hell auf c3 → Nach d4 ziehen. Der Mann nimmt einen diagonalen Schritt in Richtung Beförderung. Stoppen Sie, um auf Zwangsaufnahmen vor der Wahl einer ruhigen Bewegung zu überprüfen.",
+        "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "Spieler 2 · Stein der Seite Dunkel auf b6 → Nach a5 ziehen. Der zweite Spieler treibt auch einen Mann voran. Die in Kontakt kommenden Stücke können eine Sprungkette auf spätere Drehungen zwingen.",
+        "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "Spieler 1 · Stein der Seite Hell auf d4 → Nach c5 ziehen. Schlagen ist Pflicht, jeder Schlagzug ist erlaubt.",
+        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 2 · Stein der Seite Dunkel auf d6 → Nach b4 springen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5098,7 +5108,12 @@
       "game_ui_rules": "Elige una ficha marcada o arrástrala a una casilla de llegada. Si hay que seguir saltando, sigue las marcas ×. La jugada se ejecuta al llegar a la última casilla.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Dos jugadores avanzan sus piezas por las casillas oscuras de un tablero de 8 por 8, capturando con saltos, hasta que un bando se queda sin piezas o sin movimientos.",
+        "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "Jugador 1 · Ficha del bando Claras en c3 → Mover a d4. El hombre da un paso diagonal hacia la promoción. Deténgase para comprobar si las capturas obligatorias antes de elegir un movimiento silencioso.",
+        "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "Jugador 2 · Ficha del bando Oscuras en b6 → Mover a a5. El segundo jugador también avanza un hombre. Las piezas que se mueven en contacto pueden forzar una cadena de saltos en las vueltas posteriores.",
+        "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "Jugador 1 · Ficha del bando Claras en d4 → Mover a c5. Capturar es obligatorio, y vale cualquier captura.",
+        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 2 · Ficha del bando Oscuras en d6 → Saltar a b4. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5138,7 +5153,12 @@
       "game_ui_rules": "Choisissez un pion marqué ou faites-le glisser vers une case d’arrivée. Si la prise continue, suivez les marques ×. Le coup est joué à la dernière case.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Deux joueurs font avancer leurs pièces sur les cases sombres d'un plateau de 8 sur 8, capturant par sauts, jusqu'à ce qu'un camp n'ait plus ni pièces ni coups.",
+        "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "Joueur 1 · Pion du camp Clairs en c3 → Déplacer en d4. L'homme fait un pas en diagonale vers la promotion. Arrêtez de vérifier les captures obligatoires avant de choisir un mouvement tranquille.",
+        "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "Joueur 2 · Pion du camp Foncés en b6 → Déplacer en a5. Le deuxième joueur avance aussi un homme. Les pièces se déplaçant en contact peuvent forcer une chaîne de sauts sur des tours plus tard.",
+        "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "Joueur 1 · Pion du camp Clairs en d4 → Déplacer en c5. La prise est obligatoire, et toute prise est permise.",
+        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 2 · Pion du camp Foncés en d6 → Sauter sur b4. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5178,7 +5198,12 @@
       "game_ui_rules": "चिह्नित गोटी चुनें या उसे उतरने के खाने तक खींचें। और छलाँग लगानी हो तो × चिह्नों का अनुसरण करें। पूरी चाल आखिरी खाने पर उतरने के बाद खेली जाती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "दो खिलाड़ी 8 गुणा 8 बोर्ड के गहरे घरों पर अपने मोहरे आगे बढ़ाते हैं और छलांग लगाकर मारते हैं, जब तक एक दल के पास न मोहरे बचें न चाल।",
+        "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "खिलाड़ी 1 · c3 पर हल्का पक्ष गोटी → d4 पर चलें. एक शांत चाल चुनने से पहले ज़रूरी टाइटैनिक पकड़ने की कोशिश कीजिए ।",
+        "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "खिलाड़ी 2 · b6 पर गहरा पक्ष गोटी → a5 पर चलें. दूसरे खिलाड़ी ने एक आदमी को भी तरक्की करने में मदद दी है ।",
+        "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "खिलाड़ी 1 · d4 पर हल्का पक्ष गोटी → c5 पर चलें. मारना अनिवार्य है, कोई भी मार चल सकती है।",
+        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 2 · d6 पर गहरा पक्ष गोटी → b4 पर कूदें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5218,7 +5243,12 @@
       "game_ui_rules": "Escolha uma peça marcada ou arraste-a até uma casa de chegada. Se a captura continuar, siga as marcas ×. A jogada é executada ao chegar à última casa.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Dois jogadores avançam as suas peças pelas casas escuras de um tabuleiro de 8 por 8, capturando com saltos, até um lado ficar sem peças ou sem jogadas.",
+        "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "Jogador 1 · Peça do lado Claras em c3 → Mover para d4. O homem dá um passo diagonal para a promoção. Pare para verificar se capturas obrigatórias antes de escolher um movimento silencioso.",
+        "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "Jogador 2 · Peça do lado Escuras em b6 → Mover para a5. O segundo jogador também avança um homem. As peças que se movem para o contato podem forçar uma cadeia de saltos em voltas posteriores.",
+        "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "Jogador 1 · Peça do lado Claras em d4 → Mover para c5. Capturar é obrigatório, e qualquer captura é válida.",
+        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 2 · Peça do lado Escuras em d6 → Saltar para b4. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5258,7 +5288,12 @@
       "game_ui_rules": "点选有标记的棋子，或将其拖到落点。如果必须连跳，请按 × 标记继续。到达最后一个落点后才会完成整步。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "两名玩家在 8 乘 8 棋盘的深色格上推进棋子,通过跳跃吃子,直到一方无子可走或无路可走。",
+        "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.": "玩家 1 · 浅色方方棋子，位于c3 → 移到 d4. 男人向晋升方向迈出了两步 停止检查强制抓捕",
+        "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.": "玩家 2 · 深色方方棋子，位于b6 → 移到 a5. 第二个玩家也推向一个男人。 进入接触的碎片可以迫使一连串跳跃在后转。",
+        "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.": "玩家 1 · 浅色方方棋子，位于d4 → 移到 c5. 吃子是强制的,任选一种吃法即可。",
+        "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 2 · 深色方方棋子，位于d6 → 跳到 b4. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5292,5 +5327,48 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-russian_draughts"
+  "game_addition_request_id_and_secret": "unpublished-example-russian_draughts",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left."
+      },
+      {
+        "text": "Player 1 · Light checker on c3 → Move to d4. The man takes one diagonal step toward promotion. Stop to check for compulsory captures before choosing a quiet move.",
+        "move": {
+          "path": [
+            42,
+            35
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Dark checker on b6 → Move to a5. The second player also advances a man. The pieces moving into contact can force a chain of jumps on later turns.",
+        "move": {
+          "path": [
+            17,
+            24
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Light checker on d4 → Move to c5. Capturing is compulsory, with any capture allowed.",
+        "move": {
+          "path": [
+            35,
+            26
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Dark checker on d6 → Jump to b4. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
+        "move": {
+          "path": [
+            19,
+            33
+          ]
+        }
+      }
+    ]
+  }
 }

@@ -106,7 +106,11 @@
       "game_logic_rules": "Escribe una línea con el icono recibido y pasa otro al siguiente narrador. El equipo gana si pasa los seis iconos. Repetir uno cuesta uno de tres hilos. Perderlos todos termina la historia.",
       "game_ui_rules": "Escribe una línea sobre el icono recibido y elige otro para pasar. Los iconos con −1 cuestan un hilo.",
       "tutorial_strings": {
-        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "Escribe una línea con el icono recibido y pasa otro al siguiente narrador. El equipo gana si pasa los seis iconos. Repetir uno cuesta uno de tres hilos. Perderlos todos termina la historia."
+        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "Escribe una línea con el icono recibido y pasa otro al siguiente narrador. El equipo gana si pasa los seis iconos. Repetir uno cuesta uno de tres hilos. Perderlos todos termina la historia.",
+        "Pass all six different icons through the shared story before the team's threads run out.": "Pase los seis iconos diferentes a través de la historia compartida antes de que los hilos del equipo se agoten.",
+        "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "Escribe una línea sobre una chispa y pasa la luna al siguiente narrador de historias. Cada turno utiliza el icono entrante y elige uno nuevo.",
+        "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "Continuar con la luz de la luna y pasar el fuego. La conexión hace una historia continua a pesar del cambio de autor.",
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Utilice la llama de nuevo, pero la mano fuera de una ola esta vez. Elegir una nueva entrega ayuda al equipo a cubrir los seis iconos."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -134,7 +138,11 @@
       "game_logic_rules": "Écrivez une ligne avec le symbole reçu et transmettez un autre symbole. L’équipe gagne en transmettant les six symboles. Répéter un symbole coûte un fil sur trois. Perdre tous les fils fait perdre l’histoire.",
       "game_ui_rules": "Écrivez une ligne sur le symbole reçu, puis transmettez un autre symbole. Un symbole marqué −1 coûte un fil.",
       "tutorial_strings": {
-        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "Écrivez une ligne avec le symbole reçu et transmettez un autre symbole. L’équipe gagne en transmettant les six symboles. Répéter un symbole coûte un fil sur trois. Perdre tous les fils fait perdre l’histoire."
+        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "Écrivez une ligne avec le symbole reçu et transmettez un autre symbole. L’équipe gagne en transmettant les six symboles. Répéter un symbole coûte un fil sur trois. Perdre tous les fils fait perdre l’histoire.",
+        "Pass all six different icons through the shared story before the team's threads run out.": "Passez les six icônes différentes à travers l'histoire partagée avant que les fils de l'équipe ne s'épuisent.",
+        "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "Écrivez une ligne sur une étincelle et passez la lune au conteur suivant. Chaque tour utilise l'icône entrante et choisit une nouvelle.",
+        "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "Continuez avec le clair de lune et passez le feu. La connexion fait une histoire continue malgré le changement d'auteur.",
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Utilisez encore la flamme mais laissez-la tomber cette fois. Choisir une nouvelle poignée aide l'équipe à couvrir les six icônes."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -162,7 +170,11 @@
       "game_logic_rules": "Schreibe eine Zeile zum erhaltenen Symbol und gib ein anderes weiter. Das Team gewinnt, wenn es alle sechs Symbole weitergibt. Eine Wiederholung kostet einen von drei Fäden. Ohne Fäden verliert das Team.",
       "game_ui_rules": "Schreibe eine Zeile zum erhaltenen Symbol und gib ein anderes weiter. Ein Symbol mit −1 kostet einen Faden.",
       "tutorial_strings": {
-        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "Schreibe eine Zeile zum erhaltenen Symbol und gib ein anderes weiter. Das Team gewinnt, wenn es alle sechs Symbole weitergibt. Eine Wiederholung kostet einen von drei Fäden. Ohne Fäden verliert das Team."
+        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "Schreibe eine Zeile zum erhaltenen Symbol und gib ein anderes weiter. Das Team gewinnt, wenn es alle sechs Symbole weitergibt. Eine Wiederholung kostet einen von drei Fäden. Ohne Fäden verliert das Team.",
+        "Pass all six different icons through the shared story before the team's threads run out.": "Übergeben Sie alle sechs verschiedenen Symbole durch die gemeinsame Geschichte, bevor die Threads des Teams laufen.",
+        "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "Schreibe eine Zeile über einen Funken und übergib den Mond an den nächsten Erzähler. Jeder Zug verwendet das eingehende Symbol und wählt ein neues.",
+        "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "Weiter mit Mondlicht und Pass Feuer. Die Verbindung macht eine kontinuierliche Geschichte trotz der Änderung des Autors.",
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Benutze die Flamme wieder, aber gib sie diesmal einer Welle ab. Die Auswahl einer frischen Übergabe hilft dem Team, alle sechs Icons zu bedecken."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -190,7 +202,11 @@
       "game_logic_rules": "Escreva uma linha com o símbolo recebido e passe outro ao próximo narrador. A equipa vence ao passar os seis símbolos. Repetir um símbolo custa um dos três fios. Perder todos os fios acaba com a história.",
       "game_ui_rules": "Escreva uma linha sobre o símbolo recebido e passe outro. Os símbolos com −1 custam um fio.",
       "tutorial_strings": {
-        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "Escreva uma linha com o símbolo recebido e passe outro ao próximo narrador. A equipa vence ao passar os seis símbolos. Repetir um símbolo custa um dos três fios. Perder todos os fios acaba com a história."
+        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "Escreva uma linha com o símbolo recebido e passe outro ao próximo narrador. A equipa vence ao passar os seis símbolos. Repetir um símbolo custa um dos três fios. Perder todos os fios acaba com a história.",
+        "Pass all six different icons through the shared story before the team's threads run out.": "Passe os seis ícones diferentes através da história compartilhada antes que os fios da equipe se esgotem.",
+        "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "Escreva uma linha sobre uma faísca e passe a lua para o próximo conta- histórias. Cada turno usa o ícone entrante e escolhe um novo.",
+        "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "Continuar com a luz da lua e passar fogo. A conexão faz uma história contínua apesar da mudança de autor.",
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "Use a chama novamente, mas desligue para uma onda desta vez. Escolher uma nova entrega ajuda a equipe a cobrir todos os seis ícones."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -218,7 +234,11 @@
       "game_logic_rules": "写一句包含接到的符号的故事，再把不同的符号传给下一位。传过六个符号即获胜。重复传递消耗三条线中的一条。线耗完即失败。",
       "game_ui_rules": "围绕收到的符号写一句故事，再选择一个不同的符号传下去。标有 −1 的符号会消耗一条线。",
       "tutorial_strings": {
-        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "写一句包含接到的符号的故事，再把不同的符号传给下一位。传过六个符号即获胜。重复传递消耗三条线中的一条。线耗完即失败。"
+        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "写一句包含接到的符号的故事，再把不同的符号传给下一位。传过六个符号即获胜。重复传递消耗三条线中的一条。线耗完即失败。",
+        "Pass all six different icons through the shared story before the team's threads run out.": "团队的线索没完没了之前 将六个不同的图标 传遍共享故事",
+        "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "写一条关于火花的线, 并将月亮传递给下一个故事作者。 每个转弯都使用即将到来的图标, 并选择一个新的图标 。",
+        "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "继续月光和过火,尽管作者改变,但连结仍持续不断。",
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "选择新手可以帮助团队覆盖所有六个图标"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -246,7 +266,11 @@
       "game_logic_rules": "मिले चिह्न पर एक पंक्ति लिखें और अलग चिह्न आगे दें। सभी छह चिह्न आगे देने पर टीम जीतती है। दोहराया चिह्न तीन में से एक धागा काटता है। सारे धागे कटने पर हार होती है।",
       "game_ui_rules": "मिले चिह्न पर एक पंक्ति लिखें, फिर कोई अलग चिह्न आगे दें। −1 वाला चिह्न एक धागा खर्च करता है।",
       "tutorial_strings": {
-        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "मिले चिह्न पर एक पंक्ति लिखें और अलग चिह्न आगे दें। सभी छह चिह्न आगे देने पर टीम जीतती है। दोहराया चिह्न तीन में से एक धागा काटता है। सारे धागे कटने पर हार होती है।"
+        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "मिले चिह्न पर एक पंक्ति लिखें और अलग चिह्न आगे दें। सभी छह चिह्न आगे देने पर टीम जीतती है। दोहराया चिह्न तीन में से एक धागा काटता है। सारे धागे कटने पर हार होती है।",
+        "Pass all six different icons through the shared story before the team's threads run out.": "टीम की फलक बाहर चलाने से पहले साझा कहानी के माध्यम से सभी छह अलग प्रतीक पास.",
+        "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "एक चिंगारी के बारे में एक रेखा बनाइए और अगले कहानी से सिखाती है. हर बार आने वाले प्रतीक का इस्तेमाल करके एक नया चुन लीजिए.",
+        "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "वह कनेक्शन लेखक के परिवर्तन के बावजूद एक निरंतर कहानी बनाता है ।",
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "फिर से लौ का इस्तेमाल इस बार लहर से करते हुए कीजिए ।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -274,7 +298,11 @@
       "game_logic_rules": "اكتب سطرًا يتضمن الرمز الوارد ومرر رمزًا مختلفًا للراوي التالي. يفوز الفريق بتمرير الرموز الستة. يستهلك تكرار رمز خيطًا من ثلاثة. نفاد الخيوط يعني خسارة القصة.",
       "game_ui_rules": "اكتب سطرًا عن الرمز الوارد ثم مرّر رمزًا مختلفًا. الرمز الذي يحمل علامة −1 يستهلك خيطًا.",
       "tutorial_strings": {
-        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "اكتب سطرًا يتضمن الرمز الوارد ومرر رمزًا مختلفًا للراوي التالي. يفوز الفريق بتمرير الرموز الستة. يستهلك تكرار رمز خيطًا من ثلاثة. نفاد الخيوط يعني خسارة القصة."
+        "Write a line starring the incoming icon and hand a different icon to the next storyteller. The team wins by handing off all six icons. Reusing a handoff icon costs one of three threads. Losing every thread loses the story.": "اكتب سطرًا يتضمن الرمز الوارد ومرر رمزًا مختلفًا للراوي التالي. يفوز الفريق بتمرير الرموز الستة. يستهلك تكرار رمز خيطًا من ثلاثة. نفاد الخيوط يعني خسارة القصة.",
+        "Pass all six different icons through the shared story before the team's threads run out.": "مرر جميع الرموز الستة المختلفة من خلال القصة المشتركة قبل نفاد خيوط الفريق.",
+        "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.": "اكتب سطرًا عن شرارة ومرر القمر إلى راوي القصص التالي. يستخدم كل منعطف الرمز الوارد ويختار واحدًا جديدًا.",
+        "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.": "استمر في ضوء القمر وتمرير النار. الاتصال يجعل قصة مستمرة على الرغم من تغيير المؤلف.",
+        "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.": "استخدم اللهب مرة أخرى ولكن قم بتسليمه إلى موجة هذه المرة. اختيار تسليم جديد يساعد الفريق على تغطية جميع الرموز الستة."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1663,5 +1691,33 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-thread_and_tale"
+  "game_addition_request_id_and_secret": "example-package-thread_and_tale",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Pass all six different icons through the shared story before the team's threads run out."
+      },
+      {
+        "text": "Write a line about a spark and pass the moon to the next storyteller. Each turn uses the incoming icon and chooses a new one.",
+        "move": {
+          "index": 0,
+          "entry": "A spark lit a lantern beside the path."
+        }
+      },
+      {
+        "text": "Continue with moonlight and pass fire. The connection makes a continuous story despite the change of author.",
+        "move": {
+          "index": 1,
+          "entry": "Moonlight revealed a path through the mist."
+        }
+      },
+      {
+        "text": "Use the flame again but hand off to a wave this time. Choosing a fresh handoff helps the team cover all six icons.",
+        "move": {
+          "index": 2,
+          "entry": "A spark lit a lantern beside the path."
+        }
+      }
+    ]
+  }
 }

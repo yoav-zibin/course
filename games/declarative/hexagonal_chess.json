@@ -3874,7 +3874,11 @@
       "game_ui_rules": "اختر قطعة عليها علامة ثم خانة سداسية مميزة. تشير النقطة إلى خانة فارغة والحلقة إلى الأسر. عند ترقية بيدق، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "العب نسخة من الشطرنج السداسي على 91 خانة بثلاثة ألوان. يبدأ كل طرف بتسعة بيادق وثلاثة أفيال."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "العب نسخة من الشطرنج السداسي على 91 خانة بثلاثة ألوان. يبدأ كل طرف بتسعة بيادق وثلاثة أفيال.",
+        "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "كش ملك الملك المعارض على لوحة سداسية. يسافر الغراب والأساقفة على طول مجموعات مختلفة من الخطوط ، لذلك يمكن أن يفوت الحدس على اللوحة المربعة هجومًا طويل المدى.",
+        "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "اللاعب 1 · حدد القطعة على b2 → أسر في f10. انظر على طول اللوحة السداسية لخط واضح إلى عدو بعيد. يأخذ الالتقاط قطعة ولكن يعرض المهاجم للرد.",
+        "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "اللاعب 2 · حدد القطعة على g10 → أسر في f10. استعادة على نفس مسدس. أصبح التقاط الأول تبادل ، لذلك قارن ما فقده كل جانب.",
+        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "اللاعب 1 · حدد القطعة على c2 → أسر في g9. يقفز الحصان ويتحرك الملك خطوة في أي من الاتجاهات الاثني عشر."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3910,7 +3914,11 @@
       "game_ui_rules": "Wähle eine markierte Figur und dann ein markiertes Feld. Ein Punkt zeigt ein freies Zielfeld, ein Ring einen Schlag. Wähle bei einer Bauernumwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Spiele eine Hexagonalschach-Variante auf 91 Feldern in drei Farben. Beide Seiten beginnen mit neun Bauern und drei Läufern."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Spiele eine Hexagonalschach-Variante auf 91 Feldern in drei Farben. Beide Seiten beginnen mit neun Bauern und drei Läufern.",
+        "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Schachmat der gegnerische König auf einem sechseckigen Brett. Rooks und Bischöfe reisen entlang verschiedener Liniensätze, so dass eine quadratische Intuition einen Langstreckenangriff verpassen kann.",
+        "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Spieler 1 · Figur auf b2 auswählen → Auf f10 schlagen. Schauen Sie entlang der sechseckigen Tafel nach einer klaren Linie zu einem entfernten Feind. Die Einnahme nimmt ein Stück, aber setzt den Angreifer auf eine Antwort.",
+        "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Spieler 2 · Figur auf g10 auswählen → Auf f10 schlagen. Die erste Aufnahme ist ein Austausch geworden, also vergleichen Sie, was jede Seite verloren hat.",
+        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "Spieler 1 · Figur auf c2 auswählen → Auf g9 schlagen. Springer springen und Könige ziehen je einen Schritt in eine der zwölf Richtungen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3946,7 +3954,11 @@
       "game_ui_rules": "Selecciona una pieza marcada y después un hexágono resaltado. Un punto indica un destino vacío y un anillo indica una captura. Si un peón corona, elige su nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Juega a una variante de ajedrez hexagonal con 91 casillas de tres colores. Cada bando empieza con nueve peones y tres alfiles."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Juega a una variante de ajedrez hexagonal con 91 casillas de tres colores. Cada bando empieza con nueve peones y tres alfiles.",
+        "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Jaque mate al rey contrario en una tabla hexagonal. Rooks y obispos viajan a lo largo de diferentes conjuntos de líneas, por lo que una intuición de tabla cuadrada puede perder un ataque de largo alcance.",
+        "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Jugador 1 · Seleccionar pieza en b2 → Capturar en f10. Mira a lo largo de la tabla hexagonal para una línea clara a un enemigo distante. La captura toma una pieza, pero expone al atacante a una respuesta.",
+        "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Jugador 2 · Seleccionar pieza en g10 → Capturar en f10. La primera captura se ha convertido en un intercambio, así que compare lo que perdió cada lado.",
+        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "Jugador 1 · Seleccionar pieza en c2 → Capturar en g9. Los caballos saltan y los reyes avanzan un paso en cualquiera de las doce direcciones."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3982,7 +3994,11 @@
       "game_ui_rules": "Sélectionnez une pièce marquée, puis une case en surbrillance. Un point indique une case vide et un anneau une prise. Lors d’une promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Jouez à une variante des échecs hexagonaux sur 91 cases de trois couleurs. Chaque camp commence avec neuf pions et trois fous."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Jouez à une variante des échecs hexagonaux sur 91 cases de trois couleurs. Chaque camp commence avec neuf pions et trois fous.",
+        "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Vérifiez le roi adverse sur un tableau hexagonal. Les Rooks et les évêques voyagent sur différents ensembles de lignes, de sorte qu'une intuition de tableau carré peut manquer une attaque à longue portée.",
+        "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Joueur 1 · Choisir la pièce en b2 → Prendre en f10. Regardez le long de la planche hexagonale pour une ligne claire à un ennemi lointain. La capture prend une pièce mais expose l'agresseur à une réponse.",
+        "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Joueur 2 · Choisir la pièce en g10 → Prendre en f10. Recapture sur le même hexagone. La première capture est devenue un échange, alors comparez ce que chaque côté a perdu.",
+        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "Joueur 1 · Choisir la pièce en c2 → Prendre en g9. Les cavaliers sautent et les rois avancent d’un pas dans l’une des douze directions."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4018,7 +4034,11 @@
       "game_ui_rules": "निशान वाला मोहरा चुनें, फिर उभरा हुआ खाना चुनें। बिंदु खाली खाने को और घेरा मारने की चाल को दिखाता है। प्यादे की पदोन्नति पर नया मोहरा चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "तीन रंगों के 91 खानों पर षट्कोणीय शतरंज का एक रूप खेलें। दोनों पक्ष नौ प्यादों और तीन ऊँटों से शुरू करते हैं।"
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "तीन रंगों के 91 खानों पर षट्कोणीय शतरंज का एक रूप खेलें। दोनों पक्ष नौ प्यादों और तीन ऊँटों से शुरू करते हैं।",
+        "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "एक troclal बोर्ड पर विरोधी राजा की जाँच करें. हाथी और बिशप अलग रेखाओं के सेट के साथ यात्रा, तो एक वर्गबोर्ड के हमले की कमी हो सकती है.",
+        "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "खिलाड़ी 1 · b2 की गोटी चुनें → f10 पर मोहरा मारें. एक दूर शत्रु के लिए एक स्पष्ट रेखा के लिए trolalal बोर्ड पर देखिए.",
+        "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "खिलाड़ी 2 · g10 की गोटी चुनें → f10 पर मोहरा मारें. पहले टाइटैनिक एक नया आकार बन गया है, सो तुलना कीजिए कि हर तरफ क्या खराब हुआ ।",
+        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "खिलाड़ी 1 · c2 की गोटी चुनें → g9 पर मोहरा मारें. घोड़ा छलाँग लगाता है और राजा बारह दिशाओं में से किसी एक में एक कदम चलता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4054,7 +4074,11 @@
       "game_ui_rules": "Selecione uma peça marcada e depois um hexágono destacado. Um ponto indica um destino vazio e um anel indica uma captura. Se um peão for promovido, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Jogue uma variante de xadrez hexagonal em 91 casas de três cores. Cada lado começa com nove peões e três bispos."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Jogue uma variante de xadrez hexagonal em 91 casas de três cores. Cada lado começa com nove peões e três bispos.",
+        "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Chequemate o rei oposto em uma placa hexagonal. Torres e bispos viajam ao longo de diferentes conjuntos de linhas, para que uma intuição de placa quadrada possa perder um ataque de longo alcance.",
+        "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Jogador 1 · Selecionar peça em b2 → Capturar em f10. Olhe ao longo da placa hexagonal para uma linha clara para um inimigo distante. A captura leva uma peça, mas expõe o atacante a uma resposta.",
+        "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Jogador 2 · Selecionar peça em g10 → Capturar em f10. Recaptura no mesmo hexagone. A primeira captura tornou-se uma troca, então compare o que cada lado perdeu.",
+        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "Jogador 1 · Selecionar peça em c2 → Capturar em g9. Os cavalos saltam e os reis dão um passo em qualquer uma das doze direções."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4090,7 +4114,11 @@
       "game_ui_rules": "选择有标记的棋子，再选择高亮的六边形格。圆点表示空格，圆环表示可吃子。有兵升变时，选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "在由三种颜色的91个格子组成的棋盘上玩六角国际象棋变体。双方开局各有九个兵和三个象。"
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "在由三种颜色的91个格子组成的棋盘上玩六角国际象棋变体。双方开局各有九个兵和三个象。",
+        "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "将对方国王在六角板上进行检查。 路克斯和主教沿着不同路线行走, 使方格直觉可以忽略远程攻击。",
+        "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "玩家 1 · 选择 b2 上的棋子 → 在f10吃子. 向远方敌人的直线看六角形板。 抓捕过程取了一块, 但让攻击者暴露了答案。",
+        "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "玩家 2 · 选择 g10 上的棋子 → 在f10吃子. 在同一六边形上重新捕捉。第一个捕捉已经变成了交换, 比较每一方的损失。",
+        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "玩家 1 · 选择 c2 上的棋子 → 在g9吃子. 马可以跳跃，王可向十二个方向之一走一步。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4120,5 +4148,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-hexagonal_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-hexagonal_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack."
+      },
+      {
+        "text": "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.",
+        "move": {
+          "from": 100,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.",
+        "move": {
+          "from": 6,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.",
+        "move": {
+          "from": 101,
+          "to": 17,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

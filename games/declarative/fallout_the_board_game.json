@@ -788,7 +788,11 @@
       "game_ui_rules": "2 or 3 لاعبين يتعاونون ضد اللعبة. في دورك تختار إجراءً: هجوم (احتمال 70 بالمئة لكسب 2 تقدم وإلا 1)، أو رفع الدروع (+2 درع لهذه الجولة)، أو إصلاح (+1 صحة للفريق حتى 7). بعد أن يتصرف الجميع يضرب التهديد بضرر من 1 إلى 3 ناقص الدرع. يفوز الفريق معًا إذا بلغ التقدم 11 قبل نفاد صحة الفريق (7 عند البداية) أو مرور 9 جولات.",
       "tutorial_strings": {
         "A cooperative version of Fallout: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "نسخة تعاونية من Fallout: The Board Game: يهاجم الفريق كله ويدافع ويصلح ليهزموا التهديد معًا.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "الوصول إلى هدف تقدم الفريق قبل نفاد الصحة المشتركة. الجميع يفوز أو يخسر معا.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "هجوم لإضافة التقدم. هناك هدف مشترك ، لذلك هذا يساعد الفريق بأكمله.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "الهجوم الثاني يضيف المزيد من التقدم ، ولكن الجولة تجلب أيضا حدث. مشاهدة الصحة المشتركة وكذلك عداد التقدم.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "رفع درع بدلا من الهجوم مرة أخرى. يمكن أن تمتص الضرر من الحدث التالي وشراء الفريق جولة أخرى."
       },
       "client_strings": {
         "act_attack": "هجوم",
@@ -843,7 +847,11 @@
       "game_ui_rules": "2 or 3 Spieler arbeiten gemeinsam gegen das Spiel. Wer am Zug ist, wählt eine Aktion: angreifen (70 Prozent für 2 Fortschritt, sonst 1), Schilde hochfahren (+2 Schild für diese Runde) oder reparieren (+1 Teamgesundheit, höchstens 7). Haben alle gehandelt, trifft die Bedrohung mit 1 bis 3 Schaden abzüglich des Schilds. Das Team gewinnt gemeinsam, wenn der Fortschritt 11 erreicht, bevor die Teamgesundheit (7 zu Beginn) aufgebraucht ist oder 9 Runden vergehen.",
       "tutorial_strings": {
         "A cooperative version of Fallout: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Eine kooperative Version von Fallout: The Board Game: Das ganze Team greift an, verteidigt und repariert, um die Bedrohung gemeinsam zu besiegen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Erreichen Sie das Fortschrittsziel des Teams, bevor seine gemeinsame Gesundheit abläuft. Jeder gewinnt oder verliert zusammen.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "Angriff, um Fortschritt hinzuzufügen. Es gibt ein gemeinsames Ziel, so dass dies dem gesamten Team hilft.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "Der zweite Angriff bringt mehr Fortschritte, aber die Runde bringt auch ein Ereignis. Achten Sie auf die gemeinsame Gesundheit sowie den Fortschrittszähler.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Erhöhen Sie einen Schild, anstatt erneut anzugreifen. Er kann Schäden vom nächsten Event absorbieren und dem Team eine weitere Runde kaufen."
       },
       "client_strings": {
         "act_attack": "Angreifen",
@@ -898,7 +906,11 @@
       "game_ui_rules": "2 or 3 jugadores cooperan contra el juego. En tu turno eliges una acción: atacar (70 por ciento de ganar 2 de progreso, si no 1), levantar escudos (+2 de escudo esta ronda) o reparar (+1 de salud del equipo, hasta 7). Cuando todos han actuado, la amenaza golpea con 1 a 3 de daño menos el escudo. El equipo gana junto si el progreso llega a 11 antes de que se agote la salud del equipo (7 al empezar) o pasen 9 rondas.",
       "tutorial_strings": {
         "A cooperative version of Fallout: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Una versión cooperativa de Fallout: The Board Game: todo el equipo ataca, defiende y repara para vencer juntos a la amenaza.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Llegar al objetivo de progreso del equipo antes de que su salud compartida se agote. Todos ganan o pierden juntos.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "Ataque para agregar progreso. Hay un objetivo compartido, por lo que esto ayuda a todo el equipo.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "El segundo ataque añade más progreso, pero la ronda también trae un evento. Observe la salud compartida, así como el contador de progreso.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levantar un escudo en lugar de atacar de nuevo. Puede absorber el daño del próximo evento y comprar al equipo otra ronda."
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -953,7 +965,11 @@
       "game_ui_rules": "2 or 3 joueurs coopèrent contre le jeu. À votre tour, choisissez une action : attaquer (70 pour cent de gagner 2 de progression, sinon 1), lever les boucliers (+2 de bouclier pour cette manche) ou réparer (+1 de santé d'équipe, jusqu'à 7). Quand tous ont agi, la menace frappe de 1 à 3 dégâts moins le bouclier. L'équipe gagne ensemble si la progression atteint 11 avant que la santé de l'équipe (7 au départ) tombe à zéro ou que 9 manches passent.",
       "tutorial_strings": {
         "A cooperative version of Fallout: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Une version coopérative de Fallout: The Board Game : toute l'équipe attaque, défend et répare pour vaincre ensemble la menace.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Atteindre la cible de progrès de l'équipe avant que sa santé commune ne s'épuise. Tout le monde gagne ou perd ensemble.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "Attaque pour ajouter des progrès. Il y a une cible partagée, donc cela aide toute l'équipe.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "La deuxième attaque ajoute plus de progrès, mais le tour apporte également un événement. Regardez la santé partagée ainsi que le compteur de progrès.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levez un bouclier au lieu d'attaquer à nouveau. Il peut absorber les dommages du prochain événement et acheter l'équipe une autre ronde."
       },
       "client_strings": {
         "act_attack": "Attaquer",
@@ -1008,7 +1024,11 @@
       "game_ui_rules": "2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं। अपनी बारी पर एक कार्रवाई चुनें: हमला (70 प्रतिशत संभावना से 2 प्रगति, नहीं तो 1), ढाल उठाएँ (इस राउंड के लिए +2 ढाल) या मरम्मत (टीम की सेहत +1, अधिकतम 7)। सबके कार्रवाई करने के बाद ख़तरा 1 से 3 नुक़सान में से ढाल घटाकर चोट करता है। अगर टीम की सेहत (शुरू में 7) ख़त्म होने या 9 राउंड बीतने से पहले प्रगति 11 तक पहुँचे तो टीम साथ जीतती है।",
       "tutorial_strings": {
         "A cooperative version of Fallout: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Fallout: The Board Game का सहयोगी संस्करण: पूरी टीम हमला, बचाव और मरम्मत करके मिलकर ख़तरे को हराती है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "टीम के साझा स्वास्थ्य बाहर निकलने से पहले प्रगति लक्ष्य पर पहुँच जाओ. हर कोई जीतता है या एक साथ खेलता है.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "प्रगति जोड़ने के लिए हमला. वहाँ एक साझा लक्ष्य है, तो यह पूरी टीम को मदद करता है.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "दूसरे हमले में और भी तरक्की होती जा रही है, लेकिन चारों तरफ एक घटना भी आती है ।",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "हमला करने के बजाय एक ढाल बनाइए ।"
       },
       "client_strings": {
         "act_attack": "हमला करें",
@@ -1063,7 +1083,11 @@
       "game_ui_rules": "2 or 3 jogadores cooperam contra o jogo. Na sua vez escolhe uma ação: atacar (70 por cento de ganhar 2 de progresso, senão 1), levantar escudos (+2 de escudo nesta ronda) ou reparar (+1 de saúde da equipa, até 7). Depois de todos agirem, a ameaça atinge com 1 a 3 de dano menos o escudo. A equipa ganha em conjunto se o progresso chegar a 11 antes de a saúde da equipa (7 no início) acabar ou de passarem 9 rondas.",
       "tutorial_strings": {
         "A cooperative version of Fallout: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Uma versão cooperativa de Fallout: The Board Game: toda a equipa ataca, defende e repara para vencer a ameaça em conjunto.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Alcance o alvo de progresso da equipe antes que a sua saúde compartilhada acabe. Todos ganham ou perdem juntos.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "Ataque para adicionar progresso. Há um alvo compartilhado, por isso, isso ajuda a equipe inteira.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "O segundo ataque adiciona mais progresso, mas a rodada também traz um evento. Assista à saúde compartilhada, bem como ao contador de progresso.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levante um escudo em vez de atacar novamente. Ele pode absorver danos do próximo evento e comprar a equipe outra rodada."
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -1118,7 +1142,11 @@
       "game_ui_rules": "2 or 3名玩家合作对抗游戏。轮到你时选择一个行动：进攻（70%几率获得2点进度，否则1点）、升起护盾（本轮+2护盾）或修复（团队生命+1，上限7）。所有玩家行动后，威胁造成1到3点伤害，减去护盾。如果进度在团队生命（开局7）耗尽或经过9轮之前达到11，团队共同获胜。",
       "tutorial_strings": {
         "A cooperative version of Fallout: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Fallout: The Board Game的合作版：全队一起进攻、防守和修复，共同击败威胁。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "达到团队的进度目标 共同健康就耗尽了 每个人都会一起赢或者输",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "攻击可以增加进度。 有一个共同的目标, 这样可以帮助整个团队。",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "第二起袭击增加了更多进展,但这一轮也带来了一个事件。 观察共同的健康以及进步的反面。 这场袭击也带来了一个事件。",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "它可以吸收下一次事件造成的破坏 再买一回合"
       },
       "client_strings": {
         "act_attack": "进攻",
@@ -1167,5 +1195,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-fallout_the_board_game"
+  "game_addition_request_id_and_secret": "unpublished-example-fallout_the_board_game",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach the team's progress target before its shared health runs out. Everyone wins or loses together."
+      },
+      {
+        "text": "Attack to add progress. There is a shared target, so this helps the whole team.",
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "text": "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.",
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "text": "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.",
+        "move": {
+          "defend": 1
+        }
+      }
+    ]
+  }
 }

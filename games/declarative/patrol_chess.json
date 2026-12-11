@@ -2194,7 +2194,13 @@
       "game_logic_rules": "حرّك القطع كما في الشطرنج. لا تأسر القطعة أو تعطي كشاً إلا إذا حمتها قطعة صديقة. مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل.",
       "game_ui_rules": "اضغط قطعة عليها علامة ثم مربعًا مميزًا. يوضح التلميح هل قطعتك محمية. عند ترقية بيدق، اختر قطعته الجديدة.",
       "tutorial_strings": {
-        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "حرّك القطع كما في الشطرنج. لا تأسر القطعة أو تعطي كشاً إلا إذا حمتها قطعة صديقة. مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل."
+        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "حرّك القطع كما في الشطرنج. لا تأسر القطعة أو تعطي كشاً إلا إذا حمتها قطعة صديقة. مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل.",
+        "Checkmate the king. A piece needs support from a friendly piece to capture or give check.": "كش ملك الملك. قطعة يحتاج إلى دعم من قطعة ودية لالتقاط أو إعطاء الاختيار.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite claims the center with e4. An isolated attacking pawn cannot capture under the patrol rule.": "اللاعب 1 · اختر بيدق من الأبيض على e2 → انتقل إلى e4\nيدعي وايت المركز مع e4. بيدق هجوم معزول لا يمكن القبض عليه تحت قاعدة الدورية.",
+        "Player 2 · Select Black pawn on a7 → Move to a6\nBlack gains space with a quiet pawn move, leaving the center open.": "اللاعب 2 · اختر بيدق من الأسود على a7 → انتقل إلى a6\nيكسب الأسود مساحة مع حركة بيدق هادئة ، تاركا المركز مفتوحا.",
+        "Player 1 · Select White knight on b1 → Move to c3\nDevelop the knight to c3. From there it guards the white pawn on e4.": "اللاعب 1 · اختر حصان من الأبيض على b1 → انتقل إلى c3\nتطوير فارس إلى c3. من هناك يحرس البيدق الأبيض على e4.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack advances to d5, within the guarded pawn's diagonal reach.": "اللاعب 2 · اختر بيدق من الأسود على d7 → انتقل إلى d5\nالأسود يتقدم إلى d5، ضمن نطاق البيدق حراسة قطري.",
+        "Player 1 · Select White pawn on e4 → Capture Black pawn on d5\nThe pawn can now capture on d5 because the knight guarded e4 when the move began.": "اللاعب 1 · اختر بيدق من الأبيض على e4 → خذ بيدق من الأسود على d5\nيمكن الآن للبيدق التقاط d5 لأن الفارس كان يحرس e4 عندما بدأت الحركة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2240,7 +2246,13 @@
       "game_logic_rules": "Ziehe wie beim Schach. Zum Schlagen oder Schachgeben muss die Figur von einer eigenen Figur gedeckt sein. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis.",
       "game_ui_rules": "Tippe auf eine markierte Figur und dann auf ein hervorgehobenes Feld. Der Hinweis zeigt, ob deine Figur gedeckt ist. Wähle bei einer Bauernumwandlung die neue Figur.",
       "tutorial_strings": {
-        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Ziehe wie beim Schach. Zum Schlagen oder Schachgeben muss die Figur von einer eigenen Figur gedeckt sein. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis."
+        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Ziehe wie beim Schach. Zum Schlagen oder Schachgeben muss die Figur von einer eigenen Figur gedeckt sein. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis.",
+        "Checkmate the king. A piece needs support from a friendly piece to capture or give check.": "Schachmat der König. Ein Stück braucht Unterstützung von einem freundlichen Stück zu erfassen oder Scheck geben.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite claims the center with e4. An isolated attacking pawn cannot capture under the patrol rule.": "Spieler 1 · Bauer von Weiß auf e2 auswählen → Nach e4 ziehen\nWeiß behauptet, das Zentrum mit e4. Ein isolierter Angriff Bauer kann nicht unter der Patrouillenregel gefangen nehmen.",
+        "Player 2 · Select Black pawn on a7 → Move to a6\nBlack gains space with a quiet pawn move, leaving the center open.": "Spieler 2 · Bauer von Schwarz auf a7 auswählen → Nach a6 ziehen\nSchwarz gewinnt Raum mit einem ruhigen Pfandzug, so dass das Zentrum offen.",
+        "Player 1 · Select White knight on b1 → Move to c3\nDevelop the knight to c3. From there it guards the white pawn on e4.": "Spieler 1 · Springer von Weiß auf b1 auswählen → Nach c3 ziehen\nEntwickeln Sie den Ritter zu c3. Von dort aus bewacht er den weißen Bauer auf e4.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack advances to d5, within the guarded pawn's diagonal reach.": "Spieler 2 · Bauer von Schwarz auf d7 auswählen → Nach d5 ziehen\nSchwarz geht auf d5, innerhalb der diagonalen Reichweite des bewachten Bauern.",
+        "Player 1 · Select White pawn on e4 → Capture Black pawn on d5\nThe pawn can now capture on d5 because the knight guarded e4 when the move began.": "Spieler 1 · Bauer von Weiß auf e4 auswählen → Bauer von Schwarz auf d5 schlagen\nDer Bauer kann nun auf d5 einfangen, weil der Ritter e4 bewachte, als der Umzug begann."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2286,7 +2298,13 @@
       "game_logic_rules": "Usa los movimientos del ajedrez. Para capturar o dar jaque, la pieza debe estar defendida por una aliada. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por lado o 160 turnos son tablas.",
       "game_ui_rules": "Toca una pieza marcada y luego una casilla resaltada. El aviso te indica si tu pieza está protegida. Si un peón corona, elige su nueva pieza.",
       "tutorial_strings": {
-        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Usa los movimientos del ajedrez. Para capturar o dar jaque, la pieza debe estar defendida por una aliada. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por lado o 160 turnos son tablas."
+        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Usa los movimientos del ajedrez. Para capturar o dar jaque, la pieza debe estar defendida por una aliada. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por lado o 160 turnos son tablas.",
+        "Checkmate the king. A piece needs support from a friendly piece to capture or give check.": "Jaque mate el rey. Una pieza necesita apoyo de una pieza amistosa para capturar o dar cheque.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite claims the center with e4. An isolated attacking pawn cannot capture under the patrol rule.": "Jugador 1 · Seleccionar peón de Blancas en e2 → Mover a e4\nBlanco reclama el centro con e4. Un peón de ataque aislado no puede capturar bajo el gobierno de la patrulla.",
+        "Player 2 · Select Black pawn on a7 → Move to a6\nBlack gains space with a quiet pawn move, leaving the center open.": "Jugador 2 · Seleccionar peón de Negras en a7 → Mover a a6\nNegro gana espacio con un movimiento de peón tranquilo, dejando el centro abierto.",
+        "Player 1 · Select White knight on b1 → Move to c3\nDevelop the knight to c3. From there it guards the white pawn on e4.": "Jugador 1 · Seleccionar caballo de Blancas en b1 → Mover a c3\nDesarrolla el caballero a c3. De allí guarda el peón blanco en e4.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack advances to d5, within the guarded pawn's diagonal reach.": "Jugador 2 · Seleccionar peón de Negras en d7 → Mover a d5\nEl negro avanza a d5, dentro del alcance diagonal del peón vigilado.",
+        "Player 1 · Select White pawn on e4 → Capture Black pawn on d5\nThe pawn can now capture on d5 because the knight guarded e4 when the move began.": "Jugador 1 · Seleccionar peón de Blancas en e4 → Capturar peón de Negras en d5\nEl peón puede capturar ahora en d5 porque el caballero guardó e4 cuando comenzó el movimiento."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2332,7 +2350,13 @@
       "game_logic_rules": "Utilisez les déplacements des échecs. Pour prendre ou donner échec, la pièce doit être protégée par une alliée. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle.",
       "game_ui_rules": "Touchez une pièce marquée, puis une case en surbrillance. Le message indique si votre pièce est protégée. Si un pion est promu, choisissez sa nouvelle pièce.",
       "tutorial_strings": {
-        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Utilisez les déplacements des échecs. Pour prendre ou donner échec, la pièce doit être protégée par une alliée. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle."
+        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Utilisez les déplacements des échecs. Pour prendre ou donner échec, la pièce doit être protégée par une alliée. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle.",
+        "Checkmate the king. A piece needs support from a friendly piece to capture or give check.": "Vérifiez le roi. Une pièce a besoin de soutien d'une pièce amicale pour capturer ou donner le contrôle.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite claims the center with e4. An isolated attacking pawn cannot capture under the patrol rule.": "Joueur 1 · Sélectionner la pièce pion, Blancs, en e2 → Déplacer en e4\nWhite revendique le centre avec e4. Un pion attaquant isolé ne peut pas capturer sous la règle de patrouille.",
+        "Player 2 · Select Black pawn on a7 → Move to a6\nBlack gains space with a quiet pawn move, leaving the center open.": "Joueur 2 · Sélectionner la pièce pion, Noirs, en a7 → Déplacer en a6\nBlack gagne de l'espace avec un mouvement de pion tranquille, laissant le centre ouvert.",
+        "Player 1 · Select White knight on b1 → Move to c3\nDevelop the knight to c3. From there it guards the white pawn on e4.": "Joueur 1 · Sélectionner la pièce cavalier, Blancs, en b1 → Déplacer en c3\nDéveloppez le chevalier à c3. De là, il garde le pion blanc sur e4.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack advances to d5, within the guarded pawn's diagonal reach.": "Joueur 2 · Sélectionner la pièce pion, Noirs, en d7 → Déplacer en d5\nLe noir passe à d5, dans la diagonale du pion gardé.",
+        "Player 1 · Select White pawn on e4 → Capture Black pawn on d5\nThe pawn can now capture on d5 because the knight guarded e4 when the move began.": "Joueur 1 · Sélectionner la pièce pion, Blancs, en e4 → Prendre la pièce pion, Noirs, en d5\nLe pion peut maintenant capturer sur le d5 parce que le chevalier a gardé e4 quand le mouvement a commencé."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2378,7 +2402,13 @@
       "game_logic_rules": "शतरंज के सामान्य तरीके से चलें। मारने या शह देने के लिए अपने दूसरे मोहरे का बचाव चाहिए। मात जीतती है। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या 160 चाल पर बराबरी।",
       "game_ui_rules": "चिह्नित गोटी पर टैप करें, फिर उभरे हुए खाने पर टैप करें। संकेत बताएगा कि गोटी सुरक्षित है या नहीं। प्यादे की पदोन्नति पर नई गोटी चुनें।",
       "tutorial_strings": {
-        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "शतरंज के सामान्य तरीके से चलें। मारने या शह देने के लिए अपने दूसरे मोहरे का बचाव चाहिए। मात जीतती है। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या 160 चाल पर बराबरी।"
+        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "शतरंज के सामान्य तरीके से चलें। मारने या शह देने के लिए अपने दूसरे मोहरे का बचाव चाहिए। मात जीतती है। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या 160 चाल पर बराबरी।",
+        "Checkmate the king. A piece needs support from a friendly piece to capture or give check.": "राजा की जांच करें। एक टुकड़े को पकड़ने या चेक करने के लिए एक दोस्ताना टुकड़े से समर्थन की आवश्यकता होती है।",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite claims the center with e4. An isolated attacking pawn cannot capture under the patrol rule.": "खिलाड़ी 1 · e2 पर सफ़ेद की गोटी (प्यादा) चुनें → e4 पर चलें\nसफेद E4 के साथ केंद्र का दावा करता है। एक अकेले हमला करने वाले पाउंड को पैट्रॉल नियम के तहत पकड़ नहीं सकता है।",
+        "Player 2 · Select Black pawn on a7 → Move to a6\nBlack gains space with a quiet pawn move, leaving the center open.": "खिलाड़ी 2 · a7 पर काला की गोटी (प्यादा) चुनें → a6 पर चलें\nब्लैक एक शांत धीरे-धीरे आंदोलन के साथ जगह प्राप्त करता है, केंद्र को खुला छोड़ देता है।",
+        "Player 1 · Select White knight on b1 → Move to c3\nDevelop the knight to c3. From there it guards the white pawn on e4.": "खिलाड़ी 1 · b1 पर सफ़ेद की गोटी (घोड़ा) चुनें → c3 पर चलें\nC3 के लिए नायक को विकसित करें। वहां से यह E4 पर सफेद पाउंड की रक्षा करता है।",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack advances to d5, within the guarded pawn's diagonal reach.": "खिलाड़ी 2 · d7 पर काला की गोटी (प्यादा) चुनें → d5 पर चलें\nकाले डी 5 के लिए आगे बढ़ते हैं, संरक्षित पाउंड की डायगॉनल रेंज के भीतर।",
+        "Player 1 · Select White pawn on e4 → Capture Black pawn on d5\nThe pawn can now capture on d5 because the knight guarded e4 when the move began.": "खिलाड़ी 1 · e4 पर सफ़ेद की गोटी (प्यादा) चुनें → d5 पर काला की गोटी (प्यादा) मारें\nपाउंड अब डी 5 पर पकड़ सकता है क्योंकि चट्टान आंदोलन शुरू होने पर ई 4 की रक्षा कर रहा था।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2424,7 +2454,13 @@
       "game_logic_rules": "Move como no xadrez. Para capturar ou dar xeque, a peça tem de estar protegida por uma aliada. Mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam.",
       "game_ui_rules": "Toque numa peça marcada e depois numa casa em destaque. O aviso indica se a sua peça está protegida. Se um peão for promovido, escolha a nova peça.",
       "tutorial_strings": {
-        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Move como no xadrez. Para capturar ou dar xeque, a peça tem de estar protegida por uma aliada. Mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam."
+        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Move como no xadrez. Para capturar ou dar xeque, a peça tem de estar protegida por uma aliada. Mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam.",
+        "Checkmate the king. A piece needs support from a friendly piece to capture or give check.": "Cheque-mate o rei. Uma peça precisa de apoio de uma peça amigável para capturar ou dar cheque.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite claims the center with e4. An isolated attacking pawn cannot capture under the patrol rule.": "Jogador 1 · Selecionar peão de Brancas em e2 → Mover para e4\nWhite reclama o centro com e4. Um peão atacante isolado não pode capturar sob a regra da patrulha.",
+        "Player 2 · Select Black pawn on a7 → Move to a6\nBlack gains space with a quiet pawn move, leaving the center open.": "Jogador 2 · Selecionar peão de Pretas em a7 → Mover para a6\nPreto ganha espaço com um movimento de peão tranquilo, deixando o centro aberto.",
+        "Player 1 · Select White knight on b1 → Move to c3\nDevelop the knight to c3. From there it guards the white pawn on e4.": "Jogador 1 · Selecionar cavalo de Brancas em b1 → Mover para c3\nDesenvolver o cavaleiro para c3. De lá guarda o peão branco em e4.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack advances to d5, within the guarded pawn's diagonal reach.": "Jogador 2 · Selecionar peão de Pretas em d7 → Mover para d5\nPreto passa para d5, dentro do alcance diagonal do peão guardado.",
+        "Player 1 · Select White pawn on e4 → Capture Black pawn on d5\nThe pawn can now capture on d5 because the knight guarded e4 when the move began.": "Jogador 1 · Selecionar peão de Brancas em e4 → Capturar peão de Pretas em d5\nO peão agora pode capturar em d5 porque o cavaleiro guardou e4 quando o movimento começou."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2470,7 +2506,13 @@
       "game_logic_rules": "按国际象棋规则走子。棋子只有受到己方棋子保护时才能吃子或将军。将死获胜。逼和、重复局面、双方各五十步无兵步无吃子或总计 160 步则和棋。",
       "game_ui_rules": "点击有标记的棋子，再点击高亮格。提示会显示棋子是否受到保护。兵升变时请选择新棋子。",
       "tutorial_strings": {
-        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "按国际象棋规则走子。棋子只有受到己方棋子保护时才能吃子或将军。将死获胜。逼和、重复局面、双方各五十步无兵步无吃子或总计 160 步则和棋。"
+        "Use standard chess movement. To capture or give check, a piece must be guarded by a friendly piece. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "按国际象棋规则走子。棋子只有受到己方棋子保护时才能吃子或将军。将死获胜。逼和、重复局面、双方各五十步无兵步无吃子或总计 160 步则和棋。",
+        "Checkmate the king. A piece needs support from a friendly piece to capture or give check.": "将国王关进监狱一块需要友好的一块支持 来捕捉或检查。",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite claims the center with e4. An isolated attacking pawn cannot capture under the patrol rule.": "玩家 1 · 选择e2的白方兵 → 移到 e4\n白方声称中心有e4 。 孤立的攻击小卒无法在巡逻规则下被俘虏。",
+        "Player 2 · Select Black pawn on a7 → Move to a6\nBlack gains space with a quiet pawn move, leaving the center open.": "玩家 2 · 选择a7的黑方兵 → 移到 a6\n黑人以静静的棋子移动获得空间 使中心打开",
+        "Player 1 · Select White knight on b1 → Move to c3\nDevelop the knight to c3. From there it guards the white pawn on e4.": "玩家 1 · 选择b1的白方马 → 移到 c3\n将骑士培养为c3。从那里它守卫着E4上的白卒子",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack advances to d5, within the guarded pawn's diagonal reach.": "玩家 2 · 选择d7的黑方兵 → 移到 d5\n黑进D5 在看守的典当的对角范围内",
+        "Player 1 · Select White pawn on e4 → Capture Black pawn on d5\nThe pawn can now capture on d5 because the knight guarded e4 when the move began.": "玩家 1 · 选择e4的白方兵 → 吃掉d5的黑方兵\n棋子现在可以抓D5了 因为当行动开始的时候骑士守卫了e4"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2511,5 +2553,53 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-patrol_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-patrol_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the king. A piece needs support from a friendly piece to capture or give check.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select White pawn on e2 → Move to e4\nWhite claims the center with e4. An isolated attacking pawn cannot capture under the patrol rule.",
+        "move": {
+          "from": 52,
+          "to": 36,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 2 · Select Black pawn on a7 → Move to a6\nBlack gains space with a quiet pawn move, leaving the center open.",
+        "move": {
+          "from": 8,
+          "to": 16,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 1 · Select White knight on b1 → Move to c3\nDevelop the knight to c3. From there it guards the white pawn on e4.",
+        "move": {
+          "from": 57,
+          "to": 42,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 2 · Select Black pawn on d7 → Move to d5\nBlack advances to d5, within the guarded pawn's diagonal reach.",
+        "move": {
+          "from": 11,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 1 · Select White pawn on e4 → Capture Black pawn on d5\nThe pawn can now capture on d5 because the knight guarded e4 when the move began.",
+        "move": {
+          "from": 36,
+          "to": 27,
+          "promote": 0
+        }
+      }
+    ]
+  }
 }

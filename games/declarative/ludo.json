@@ -1151,7 +1151,14 @@
       "game_logic_rules": "Lleva tus cuatro fichas a la meta primero. Con un seis puedes sacar una ficha o mover una que ya esté jugando, y vuelves a tirar. El dado se lanza al inicio de cada turno. Si caes sobre un rival en una casilla sin marca, lo devuelves a su patio. Las estrellas y salidas son seguras y se pueden compartir. Las demás casillas solo admiten una ficha. Entra a la meta con la cuenta exacta y pasa si no puedes moverte.",
       "game_ui_rules": "Toca una ficha que pueda moverse o su botón numerado. Usa Pasar si ninguna puede moverse.",
       "tutorial_strings": {
-        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "Lleva tus cuatro fichas a la meta primero. Con un seis puedes sacar una ficha o mover una que ya esté jugando, y vuelves a tirar. El dado se lanza al inicio de cada turno. Si caes sobre un rival en una casilla sin marca, lo devuelves a su patio. Las estrellas y salidas son seguras y se pueden compartir. Las demás casillas solo admiten una ficha. Entra a la meta con la cuenta exacta y pasa si no puedes moverte."
+        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "Lleva tus cuatro fichas a la meta primero. Con un seis puedes sacar una ficha o mover una que ya esté jugando, y vuelves a tirar. El dado se lanza al inicio de cada turno. Si caes sobre un rival en una casilla sin marca, lo devuelves a su patio. Las estrellas y salidas son seguras y se pueden compartir. Las demás casillas solo admiten una ficha. Entra a la meta con la cuenta exacta y pasa si no puedes moverte.",
+        "Get all four pawns home first.": "Lleva tus cuatro fichas a la meta primero.",
+        "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "Jugador 1 · Pasar. No seis significa que no hay ninguna salida legal del patio todavía, por lo que el primer jugador debe pasar. Tirada anterior: 1.",
+        "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "Jugador 2 · Pasar. El segundo jugador también está esperando un seis. Pasando aquí es forzado, no una opción para quedarse atrás. Tirada anterior: 4.",
+        "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "Jugador 1 · Pasar. Ninguno de los dos bandos tiene un peón en la pista, así que un no-seis no puede avanzar un peón diferente. Tirada anterior: 5.",
+        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "Jugador 2 · Pasar. El turno pasa de nuevo. Vea el siguiente dado: un seis cambios que se mueve peón están disponibles.",
+        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "Jugador 1 · Jugador 1, ficha 1. Usa el seis para sacar a peón 1 del patio. Rodando seis también gana otro turno. Tirada anterior: 6.",
+        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "Jugador 1 · Jugador 1, ficha 1. Mueve el mismo peón a lo largo de la pista. Una vez que un peón está fuera, los valores comunes de troquelado pueden avanzar. Tirada anterior: 5."
       },
       "client_strings": {
         "turn": "Turno del jugador {n}",
@@ -1187,7 +1194,14 @@
       "game_logic_rules": "Menez vos quatre pions à l’arrivée en premier. Un six permet de sortir un pion ou d’en avancer un et donne un nouveau lancer. Le dé est lancé au début du tour. Atterrir sur un adversaire sur une case ordinaire le renvoie dans sa cour. Les étoiles et les cases de départ sont sûres et peuvent être partagées. Les autres cases n’accueillent qu’un pion. Il faut le compte exact pour arriver. Passez si aucun coup n’est possible.",
       "game_ui_rules": "Touchez un pion mobile ou son bouton numéroté. Passez si aucun pion ne peut bouger.",
       "tutorial_strings": {
-        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "Menez vos quatre pions à l’arrivée en premier. Un six permet de sortir un pion ou d’en avancer un et donne un nouveau lancer. Le dé est lancé au début du tour. Atterrir sur un adversaire sur une case ordinaire le renvoie dans sa cour. Les étoiles et les cases de départ sont sûres et peuvent être partagées. Les autres cases n’accueillent qu’un pion. Il faut le compte exact pour arriver. Passez si aucun coup n’est possible."
+        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "Menez vos quatre pions à l’arrivée en premier. Un six permet de sortir un pion ou d’en avancer un et donne un nouveau lancer. Le dé est lancé au début du tour. Atterrir sur un adversaire sur une case ordinaire le renvoie dans sa cour. Les étoiles et les cases de départ sont sûres et peuvent être partagées. Les autres cases n’accueillent qu’un pion. Il faut le compte exact pour arriver. Passez si aucun coup n’est possible.",
+        "Get all four pawns home first.": "Menez vos quatre pions à l’arrivée en premier. Un six permet de sortir un pion ou d’en avancer un et donne un nouveau lancer. Le dé est lancé au début du tour. Atterrir sur un adversaire sur une case ordinaire le renvoie dans sa cour. Les étoiles et les cases de départ sont sûres et peuvent être partagées. Les autres cases n’accueillent qu’un pion. Il faut le compte exact pour arriver. Passez si aucun coup n’est possible.",
+        "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "Joueur 1 · Passer. Non six signifie qu'il n'y a pas encore de sortie légale de la cour, donc le premier joueur doit passer. Lancer précédent : 1.",
+        "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "Joueur 2 · Passer. Le deuxième joueur attend aussi un six. Passer ici est forcé, pas un choix de rester derrière. Lancer précédent : 4.",
+        "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "Joueur 1 · Passer. Aucun des deux côtés n'a de pion sur la piste, donc un non-six ne peut pas faire avancer un pion différent. Lancer précédent : 5.",
+        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "Joueur 2 · Passer. Le tour passe encore. Regardez la prochaine mort: un six changements qui se déplace pion sont disponibles.",
+        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "Joueur 1 · Joueur 1, pion 1. Utilisez les six pour faire sortir le pion 1 de la cour. Rouler six gagne également un autre tour. Lancer précédent : 6.",
+        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "Joueur 1 · Joueur 1, pion 1. Déplacez le même pion sur la piste. Une fois qu'un pion est sorti, les valeurs de la mort ordinaire peuvent l'avancer. Lancer précédent : 5."
       },
       "client_strings": {
         "turn": "Au tour du joueur {n}",
@@ -1223,7 +1237,14 @@
       "game_logic_rules": "Bringe zuerst alle vier Figuren ins Ziel. Mit einer Sechs setzt du eine Figur ein oder ziehst eine Figur und würfelst erneut. Zu Beginn jedes Zuges wird gewürfelt. Auf einem unmarkierten Feld schickst du eine getroffene gegnerische Figur zurück. Stern- und Startfelder sind sicher und können geteilt werden. Andere Felder fassen nur eine Figur. Das Ziel braucht die genaue Augenzahl. Ohne Zug setzt du aus.",
       "game_ui_rules": "Tippe auf eine bewegliche Figur oder ihre Nummer. Setze aus, wenn keine Figur ziehen kann.",
       "tutorial_strings": {
-        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "Bringe zuerst alle vier Figuren ins Ziel. Mit einer Sechs setzt du eine Figur ein oder ziehst eine Figur und würfelst erneut. Zu Beginn jedes Zuges wird gewürfelt. Auf einem unmarkierten Feld schickst du eine getroffene gegnerische Figur zurück. Stern- und Startfelder sind sicher und können geteilt werden. Andere Felder fassen nur eine Figur. Das Ziel braucht die genaue Augenzahl. Ohne Zug setzt du aus."
+        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "Bringe zuerst alle vier Figuren ins Ziel. Mit einer Sechs setzt du eine Figur ein oder ziehst eine Figur und würfelst erneut. Zu Beginn jedes Zuges wird gewürfelt. Auf einem unmarkierten Feld schickst du eine getroffene gegnerische Figur zurück. Stern- und Startfelder sind sicher und können geteilt werden. Andere Felder fassen nur eine Figur. Das Ziel braucht die genaue Augenzahl. Ohne Zug setzt du aus.",
+        "Get all four pawns home first.": "Bringe zuerst alle vier Figuren ins Ziel. Mit einer Sechs setzt du eine Figur ein oder ziehst eine Figur und würfelst erneut. Zu Beginn jedes Zuges wird gewürfelt. Auf einem unmarkierten Feld schickst du eine getroffene gegnerische Figur zurück. Stern- und Startfelder sind sicher und können geteilt werden. Andere Felder fassen nur eine Figur. Das Ziel braucht die genaue Augenzahl. Ohne Zug setzt du aus.",
+        "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "Spieler 1 · Aussetzen. Keine sechs bedeutet, dass es noch keinen legalen Weg aus dem Hof gibt, also muss der erste Spieler passieren. Letzter Wurf: 1.",
+        "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "Spieler 2 · Aussetzen. Der zweite Spieler wartet auch auf eine Sechs. Hierhin zu gehen ist erzwungen, keine Wahl, zurück zu bleiben. Letzter Wurf: 4.",
+        "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "Spieler 1 · Aussetzen. Keine Seite hat einen Pfand auf der Strecke, so dass ein Nicht-Sechs kann nicht einen anderen Pfand vorrücken. Letzter Wurf: 5.",
+        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "Spieler 2 · Aussetzen. Der Turn geht wieder vorbei. Beobachten Sie den nächsten sterben: eine sechs Veränderungen, die Bauer bewegt sind verfügbar.",
+        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "Spieler 1 · Spieler 1, Figur 1. Mit den sechs Pfand 1 aus dem Hof zu bringen. Rollen sechs verdient auch eine weitere Runde. Letzter Wurf: 6.",
+        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "Spieler 1 · Spieler 1, Figur 1. Verschieben Sie denselben Pfand entlang der Strecke. Sobald ein Pfand aus ist, können gewöhnliche sterben Werte es voranbringen. Letzter Wurf: 5."
       },
       "client_strings": {
         "turn": "Spieler {n} ist am Zug",
@@ -1259,7 +1280,14 @@
       "game_logic_rules": "Leve os quatro peões à chegada primeiro. Um seis permite tirar um peão do pátio ou mover um que esteja no tabuleiro e dá novo lançamento. O dado é lançado no início da vez. Cair sobre um rival numa casa sem marca manda-o de volta ao pátio. Estrelas e partidas são seguras e podem ser compartilhadas. As outras casas só admitem um peão. Chegue com a contagem exata e passe se não puder jogar.",
       "game_ui_rules": "Toque num peão disponível ou no botão numerado. Passe se nenhum puder se mover.",
       "tutorial_strings": {
-        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "Leve os quatro peões à chegada primeiro. Um seis permite tirar um peão do pátio ou mover um que esteja no tabuleiro e dá novo lançamento. O dado é lançado no início da vez. Cair sobre um rival numa casa sem marca manda-o de volta ao pátio. Estrelas e partidas são seguras e podem ser compartilhadas. As outras casas só admitem um peão. Chegue com a contagem exata e passe se não puder jogar."
+        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "Leve os quatro peões à chegada primeiro. Um seis permite tirar um peão do pátio ou mover um que esteja no tabuleiro e dá novo lançamento. O dado é lançado no início da vez. Cair sobre um rival numa casa sem marca manda-o de volta ao pátio. Estrelas e partidas são seguras e podem ser compartilhadas. As outras casas só admitem um peão. Chegue com a contagem exata e passe se não puder jogar.",
+        "Get all four pawns home first.": "Leve os quatro peões à chegada primeiro.",
+        "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "Jogador 1 · Passar. Não há seis significa que não há nenhuma saída legal do quintal ainda, por isso o primeiro jogador deve passar. Lançamento anterior: 1.",
+        "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "Jogador 2 · Passar. O segundo jogador também está esperando por um seis. Passar aqui é forçado, não uma escolha para ficar atrás. Lançamento anterior: 4.",
+        "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "Jogador 1 · Passar. Nenhum dos lados tem um peão na pista, por isso um não-seis não pode avançar um peão diferente. Lançamento anterior: 5.",
+        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "Jogador 2 · Passar. A virada passa novamente. Assista ao próximo morrer: seis mudanças que movimentos de peões estão disponíveis.",
+        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "Jogador 1 · Jogador 1, peão 1. Use o seis para trazer peão 1 fora do quintal. Rolling seis também ganha outra volta. Lançamento anterior: 6.",
+        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "Jogador 1 · Jogador 1, peão 1. Mova o mesmo peão ao longo da pista. Uma vez que um peão está fora, os valores comuns podem avançar. Lançamento anterior: 5."
       },
       "client_strings": {
         "turn": "Vez do jogador {n}",
@@ -1295,7 +1323,14 @@
       "game_logic_rules": "率先让四枚棋子全部到家。掷到六可出发或移动场上棋子，并再掷一次。每回合开始时自动掷骰。落在普通格上的对手棋子会被送回其基地。星标格与起点格安全且可共享。其他格只能有一枚棋子。须点数恰好才能到家，无棋可走时跳过。",
       "game_ui_rules": "点击可移动的棋子或对应的数字按钮。无棋可走时点击跳过。",
       "tutorial_strings": {
-        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "率先让四枚棋子全部到家。掷到六可出发或移动场上棋子，并再掷一次。每回合开始时自动掷骰。落在普通格上的对手棋子会被送回其基地。星标格与起点格安全且可共享。其他格只能有一枚棋子。须点数恰好才能到家，无棋可走时跳过。"
+        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "率先让四枚棋子全部到家。掷到六可出发或移动场上棋子，并再掷一次。每回合开始时自动掷骰。落在普通格上的对手棋子会被送回其基地。星标格与起点格安全且可共享。其他格只能有一枚棋子。须点数恰好才能到家，无棋可走时跳过。",
+        "Get all four pawns home first.": "率先让四枚棋子全部到家。",
+        "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "玩家 1 · 跳过. 6号代表没有合法通道离开院子 所以第一个玩家必须经过 上次点数：1.",
+        "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "玩家 2 · 跳过. 第二个玩家也在等待一个 6。 必须通过这里是被迫的, 而不是选择留在后面 。 上次点数：4.",
+        "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "玩家 1 · 跳过. 任何一方都没有一个棋子,所以一个非六国人不能 推进另一个棋子。 上次点数：5.",
+        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "玩家 2 · 跳过. 转转转传票。 注意下一人死亡: 可用六处更改, 棋子移动 。",
+        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "玩家 1 · 玩家 1，棋子 1. 用六号把当子一从院子里带出来 滚六号也换了另一圈 上次点数：6.",
+        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "玩家 1 · 玩家 1，棋子 1. 将棋子沿着轨道移动。 一旦棋子出来, 普通的死法值可以推进它 。 上次点数：5."
       },
       "client_strings": {
         "turn": "玩家 {n} 的回合",
@@ -1331,7 +1366,14 @@
       "game_logic_rules": "चारों गोटियाँ सबसे पहले घर पहुँचाएँ। छह आने पर एक गोटी निकालें या मैदान की गोटी चलाएँ और फिर पासा पाएँ। बारी के शुरू में पासा अपने आप फेंका जाता है। सामान्य खाने पर विरोधी की गोटी पर उतरने से वह वापस जाती है। तारे और शुरुआती खाने सुरक्षित हैं और साझा हो सकते हैं। बाकी खानों में एक ही गोटी रहती है। घर पहुँचने के लिए ठीक अंक चाहिए। चाल न हो तो बारी छोड़ें।",
       "game_ui_rules": "चलने वाली गोटी या उसका नंबर बटन दबाएँ। कोई चाल न हो तो बारी छोड़ें।",
       "tutorial_strings": {
-        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "चारों गोटियाँ सबसे पहले घर पहुँचाएँ। छह आने पर एक गोटी निकालें या मैदान की गोटी चलाएँ और फिर पासा पाएँ। बारी के शुरू में पासा अपने आप फेंका जाता है। सामान्य खाने पर विरोधी की गोटी पर उतरने से वह वापस जाती है। तारे और शुरुआती खाने सुरक्षित हैं और साझा हो सकते हैं। बाकी खानों में एक ही गोटी रहती है। घर पहुँचने के लिए ठीक अंक चाहिए। चाल न हो तो बारी छोड़ें।"
+        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "चारों गोटियाँ सबसे पहले घर पहुँचाएँ। छह आने पर एक गोटी निकालें या मैदान की गोटी चलाएँ और फिर पासा पाएँ। बारी के शुरू में पासा अपने आप फेंका जाता है। सामान्य खाने पर विरोधी की गोटी पर उतरने से वह वापस जाती है। तारे और शुरुआती खाने सुरक्षित हैं और साझा हो सकते हैं। बाकी खानों में एक ही गोटी रहती है। घर पहुँचने के लिए ठीक अंक चाहिए। चाल न हो तो बारी छोड़ें।",
+        "Get all four pawns home first.": "चारों गोटियाँ सबसे पहले घर पहुँचाएँ। छह आने पर एक गोटी निकालें या मैदान की गोटी चलाएँ और फिर पासा पाएँ। बारी के शुरू में पासा अपने आप फेंका जाता है। सामान्य खाने पर विरोधी की गोटी पर उतरने से वह वापस जाती है। तारे और शुरुआती खाने सुरक्षित हैं और साझा हो सकते हैं। बाकी खानों में एक ही गोटी रहती है। घर पहुँचने के लिए ठीक अंक चाहिए। चाल न हो तो बारी छोड़ें।",
+        "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "खिलाड़ी 1 · बारी छोड़ें. कोई छः मतलब नहीं हैं, अब तक या तो कोई कानूनी रास्ता नहीं है, इसलिए पहले खिलाड़ी को होना चाहिए । पिछला पासा: 1.",
+        "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "खिलाड़ी 2 · बारी छोड़ें. दूसरे खिलाड़ी छः का इंतज़ार कर रहे हैं । पिछला पासा: 4.",
+        "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "खिलाड़ी 1 · बारी छोड़ें. ट्रैक में कोई पैदल नहीं है, इसलिए गैर- प्रारूप एक भिन्न पैदल पहले से ही नहीं चल सकता. पिछला पासा: 5.",
+        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "खिलाड़ी 2 · बारी छोड़ें. बारी फिर से आगे देखें:",
+        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "खिलाड़ी 1 · खिलाड़ी 1, गोटी 1. छह का उपयोग यार्ड से पैदल 1 लाने के लिए करें. आगे बढ़ने के लिए 6 और भी प्रयास करता है. पिछला पासा: 6.",
+        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "खिलाड़ी 1 · खिलाड़ी 1, गोटी 1. एक बार जब पैदल बाहर होता है, तो साधारण मृत्यु मान इसे पहले से ही आगे बढ़ा सकते हैं । पिछला पासा: 5."
       },
       "client_strings": {
         "turn": "खिलाड़ी {n} की बारी",
@@ -1367,7 +1409,14 @@
       "game_logic_rules": "أوصل البيادق الأربعة إلى المنزل أولًا. يتيح الرقم ستة إخراج بيدق أو تحريكه ويمنح رمية إضافية. يُرمى النرد بداية الدور. الهبوط على بيدق خصم في خانة عادية يعيده إلى ساحته. خانات النجوم والبداية آمنة ومشتركة. تتسع الخانات الأخرى لبيدق واحد. دخول المنزل يتطلب العدد الدقيق. مرّر دورك إذا لم تتوفر نقلة.",
       "game_ui_rules": "المس بيدقًا قابلًا للحركة أو زره المرقّم. مرّر إذا لم يستطع أي بيدق التحرك.",
       "tutorial_strings": {
-        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "أوصل البيادق الأربعة إلى المنزل أولًا. يتيح الرقم ستة إخراج بيدق أو تحريكه ويمنح رمية إضافية. يُرمى النرد بداية الدور. الهبوط على بيدق خصم في خانة عادية يعيده إلى ساحته. خانات النجوم والبداية آمنة ومشتركة. تتسع الخانات الأخرى لبيدق واحد. دخول المنزل يتطلب العدد الدقيق. مرّر دورك إذا لم تتوفر نقلة."
+        "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.": "أوصل البيادق الأربعة إلى المنزل أولًا. يتيح الرقم ستة إخراج بيدق أو تحريكه ويمنح رمية إضافية. يُرمى النرد بداية الدور. الهبوط على بيدق خصم في خانة عادية يعيده إلى ساحته. خانات النجوم والبداية آمنة ومشتركة. تتسع الخانات الأخرى لبيدق واحد. دخول المنزل يتطلب العدد الدقيق. مرّر دورك إذا لم تتوفر نقلة.",
+        "Get all four pawns home first.": "أوصل البيادق الأربعة إلى المنزل أولًا. يتيح الرقم ستة إخراج بيدق أو تحريكه ويمنح رمية إضافية. يُرمى النرد بداية الدور. الهبوط على بيدق خصم في خانة عادية يعيده إلى ساحته. خانات النجوم والبداية آمنة ومشتركة. تتسع الخانات الأخرى لبيدق واحد. دخول المنزل يتطلب العدد الدقيق. مرّر دورك إذا لم تتوفر نقلة.",
+        "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.": "اللاعب 1 · تمرير. لا يعني رقم ستة أنه لا يوجد مخرج قانوني من الفناء بعد ، لذلك يجب على اللاعب الأول المرور. الرمية السابقة: 1.",
+        "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.": "اللاعب 2 · تمرير. اللاعب الثاني ينتظر أيضا ستة. المرور هنا مجبر ، وليس خيارًا للبقاء خلفه. الرمية السابقة: 4.",
+        "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.": "اللاعب 1 · تمرير. لا يوجد بيدق على المسار ، لذلك لا يمكن لغير الستة دفع بيدق مختلف. الرمية السابقة: 5.",
+        "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.": "اللاعب 2 · تمرير. الدور يمر مرة أخرى. مشاهدة يموت المقبل: ستة تغييرات التي التحركات بيدق المتاحة.",
+        "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.": "اللاعب 1 · اللاعب 1، البيدق 1. استخدم الستة لجلب البيدق 1 من الفناء. المتداول ستة أيضا يكسب بدوره آخر. الرمية السابقة: 6.",
+        "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.": "اللاعب 1 · اللاعب 1، البيدق 1. حرك نفس البيدق على طول المسار. بمجرد خروج البيدق ، يمكن لقيم الموت العادية أن تدفعه. الرمية السابقة: 5."
       },
       "client_strings": {
         "turn": "دور اللاعب {n}",
@@ -1398,5 +1447,49 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "example-only-ludo-replace-before-publishing"
+  "game_addition_request_id_and_secret": "example-only-ludo-replace-before-publishing",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get all four pawns home first."
+      },
+      {
+        "text": "Player 1 · Pass. No six means there is no legal way out of the yard yet, so the first player must pass. Previous roll: 1.",
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "text": "Player 2 · Pass. The second player is also waiting for a six. Passing here is forced, not a choice to stay behind. Previous roll: 4.",
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "text": "Player 1 · Pass. Neither side has a pawn on the track, so a non-six cannot advance a different pawn. Previous roll: 5.",
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "text": "Player 2 · Pass. The turn passes again. Watch the next die: a six changes which pawn moves are available.",
+        "move": {
+          "pawn": -1
+        }
+      },
+      {
+        "text": "Player 1 · Player 1, pawn 1. Use the six to bring pawn 1 out of the yard. Rolling six also earns another turn. Previous roll: 6.",
+        "move": {
+          "pawn": 0
+        }
+      },
+      {
+        "text": "Player 1 · Player 1, pawn 1. Move the same pawn along the track. Once a pawn is out, ordinary die values can advance it. Previous roll: 5.",
+        "move": {
+          "pawn": 0
+        }
+      }
+    ],
+    "vary_seed": true
+  }
 }

@@ -945,7 +945,11 @@
       "game_ui_rules": "اضغط خانة مضيئة لوضع X. اتبع الأرقام عبر المنعطفات: 4 و5 و6 خانات متتالية. يشير الإطار إلى آخر علامة X وُضعت.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "يضع كلا اللاعبين علامة X. اتبع الشريط من 1 إلى 20 عبر المنعطفات. أكمل ثلاث علامات X متتالية لتفوز. قبل اللعب، تحقق مما إذا كانت نقلتك تتيح لخصمك وضع العلامة الثالثة والفوز."
+        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "يضع كلا اللاعبين علامة X. اتبع الشريط من 1 إلى 20 عبر المنعطفات. أكمل ثلاث علامات X متتالية لتفوز. قبل اللعب، تحقق مما إذا كانت نقلتك تتيح لخصمك وضع العلامة الثالثة والفوز.",
+        "Complete three consecutive Xs to win.": "أكمل ثلاث علامات X متتالية لتفوز.",
+        "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "اللاعب 1 · العب في الموضع 11. ضع X في منتصف الشريط. يستخدم كلا اللاعبين نفس العلامة ، لذلك يمكن أن يساعد هذا X أي لاعب على إكمال ثلاثة.",
+        "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "اللاعب 2 · العب في الموضع 10. X المجاورة يخلق زوج. هذا أمر خطير لأن اللاعب الآخر يمكن الآن إكمال ثلاثة على أي طرف مفتوح.",
+        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "اللاعب 1 · العب في الموضع 9. ضع علامة X الثالثة على الطرف الأيسر. العلامات الثلاثة المتتالية المشتركة تفوز على الفور."
       },
       "client_strings": {
         "board_position": "العب في الموضع {n}",
@@ -974,7 +978,11 @@
       "game_ui_rules": "Tippe auf ein helles Feld, um ein X zu setzen. Folge den Zahlen um die Kurven: 4, 5 und 6 liegen in Folge. Der Rahmen markiert das zuletzt gesetzte X.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "Beide Spieler setzen X. Folge dem Streifen von 1 bis 20, auch um die Kurven. Vervollständige drei X in Folge, um zu gewinnen. Prüfe vor deinem Zug, ob du dem anderen Spieler das dritte X ermöglichst."
+        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "Beide Spieler setzen X. Folge dem Streifen von 1 bis 20, auch um die Kurven. Vervollständige drei X in Folge, um zu gewinnen. Prüfe vor deinem Zug, ob du dem anderen Spieler das dritte X ermöglichst.",
+        "Complete three consecutive Xs to win.": "Vervollständige drei X in Folge, um zu gewinnen.",
+        "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "Spieler 1 · Auf Feld 11 spielen. Platzieren Sie ein X in der Mitte des Streifens. Beide Spieler verwenden die gleiche Marke, so dass dieses X helfen kann, jeder Spieler drei zu beenden.",
+        "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "Spieler 2 · Auf Feld 10 spielen. Das benachbarte X erzeugt ein Paar. Dies ist gefährlich, weil der andere Spieler nun drei auf beiden offenen Enden abschließen kann.",
+        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "Spieler 1 · Auf Feld 9 spielen. Legen Sie das dritte X auf das linke Ende. Die drei aufeinanderfolgenden gemeinsamen Marken gewinnen sofort."
       },
       "client_strings": {
         "board_position": "Auf Feld {n} spielen",
@@ -1003,7 +1011,11 @@
       "game_ui_rules": "Toca una casilla iluminada para colocar una X. Sigue los números en las curvas: 4, 5 y 6 son consecutivos. El borde señala la última X colocada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "Ambos jugadores colocan X. Sigue la tira del 1 al 20, también en las curvas. Completa tres X consecutivas para ganar. Antes de jugar, comprueba si tu jugada permite que tu rival ponga la tercera X."
+        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "Ambos jugadores colocan X. Sigue la tira del 1 al 20, también en las curvas. Completa tres X consecutivas para ganar. Antes de jugar, comprueba si tu jugada permite que tu rival ponga la tercera X.",
+        "Complete three consecutive Xs to win.": "Completa tres X consecutivas para ganar.",
+        "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "Jugador 1 · Juega en la posición 11. Colocar una X en el medio de la tira. Ambos jugadores usan la misma marca, por lo que esta X puede ayudar a cualquiera de los jugadores completar tres.",
+        "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "Jugador 2 · Juega en la posición 10. La X adyacente crea un par. Esto es peligroso porque el otro jugador ahora puede completar tres en cualquiera de los extremos abiertos.",
+        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "Jugador 1 · Juega en la posición 9. Ponga la tercera X en el extremo izquierdo. Los tres puntos compartidos consecutivos ganan inmediatamente."
       },
       "client_strings": {
         "board_position": "Juega en la posición {n}",
@@ -1032,7 +1044,11 @@
       "game_ui_rules": "Touchez une case claire pour poser un X. Suivez les numéros dans les virages : 4, 5 et 6 se suivent. Le cadre indique le dernier X posé.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "Les deux joueurs posent des X. Suivez la bande de 1 à 20, virages compris. Gagnez en complétant trois X consécutifs. Avant de jouer, vérifiez si votre coup permet à l’autre joueur de poser le troisième X."
+        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "Les deux joueurs posent des X. Suivez la bande de 1 à 20, virages compris. Gagnez en complétant trois X consécutifs. Avant de jouer, vérifiez si votre coup permet à l’autre joueur de poser le troisième X.",
+        "Complete three consecutive Xs to win.": "Gagnez en complétant trois X consécutifs.",
+        "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "Joueur 1 · Jouer en position 11. Placez un X au milieu de la bande. Les deux joueurs utilisent la même marque, de sorte que ce X peut aider chaque joueur à compléter trois.",
+        "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "Joueur 2 · Jouer en position 10. Le X adjacent crée une paire. C'est dangereux parce que l'autre joueur peut maintenant compléter trois sur l'une ou l'autre des deux extrémités ouvertes.",
+        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "Joueur 1 · Jouer en position 9. Mettez le troisième X à la fin gauche. Les trois points partagés consécutifs gagnent immédiatement."
       },
       "client_strings": {
         "board_position": "Jouer en position {n}",
@@ -1061,7 +1077,11 @@
       "game_ui_rules": "X रखने के लिए चमकते खाने पर टैप करें। मोड़ों पर संख्याओं का क्रम देखें: 4, 5 और 6 लगातार हैं। घेरे वाला X पिछली चाल दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "दोनों खिलाड़ी X रखते हैं। मोड़ों समेत पट्टी पर 1 से 20 तक चलें। जीतने के लिए लगातार तीन X पूरे करें। खेलने से पहले देखें कि आपकी चाल प्रतिद्वंद्वी को तीसरा X लगाकर जीतने का मौका तो नहीं देती।"
+        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "दोनों खिलाड़ी X रखते हैं। मोड़ों समेत पट्टी पर 1 से 20 तक चलें। जीतने के लिए लगातार तीन X पूरे करें। खेलने से पहले देखें कि आपकी चाल प्रतिद्वंद्वी को तीसरा X लगाकर जीतने का मौका तो नहीं देती।",
+        "Complete three consecutive Xs to win.": "जीतने के लिए लगातार तीन X पूरे करें।",
+        "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "खिलाड़ी 1 · स्थान 11 पर खेलें. बोर्ड के बीच एक X रखें. दोनों खिलाड़ी एक ही निशान का उपयोग करें, इसलिए यह एक्स या तो पूरा खिलाड़ी को मदद दे सकता है.",
+        "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "खिलाड़ी 2 · स्थान 10 पर खेलें. एक साथवाली एक्स एक जोड़ी पैदा करता है. यह खतरनाक है क्योंकि अन्य खिलाड़ी अब तीन बार खुले अंत में पूरा कर सकते हैं.",
+        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "खिलाड़ी 1 · स्थान 9 पर खेलें. बाएँ हाथ के अंत में तीसरा X रखें. तीन लगातार साझेदारी चिह्नों को तत्काल जीते हैं."
       },
       "client_strings": {
         "board_position": "स्थान {n} पर खेलें",
@@ -1090,7 +1110,11 @@
       "game_ui_rules": "Toque numa casa iluminada para colocar um X. Siga os números nas curvas: 4, 5 e 6 são consecutivos. A moldura marca o último X colocado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "Ambos os jogadores colocam X. Siga a faixa de 1 a 20, incluindo as curvas. Complete três X seguidos para vencer. Antes de jogar, verifique se a sua jogada permite ao adversário colocar o terceiro X."
+        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "Ambos os jogadores colocam X. Siga a faixa de 1 a 20, incluindo as curvas. Complete três X seguidos para vencer. Antes de jogar, verifique se a sua jogada permite ao adversário colocar o terceiro X.",
+        "Complete three consecutive Xs to win.": "Complete três X seguidos para vencer.",
+        "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "Jogador 1 · Jogar na posição 11. Coloque um X no meio da tira. Ambos os jogadores usam a mesma marca, para que este X possa ajudar qualquer jogador a completar três.",
+        "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "Jogador 2 · Jogar na posição 10. O X adjacente cria um par. Isto é perigoso porque o outro jogador agora pode completar três em ambos os extremos abertos.",
+        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "Jogador 1 · Jogar na posição 9. Coloque o terceiro X na extremidade esquerda. As três marcas compartilhadas consecutivas ganham imediatamente."
       },
       "client_strings": {
         "board_position": "Jogar na posição {n}",
@@ -1119,7 +1143,11 @@
       "game_ui_rules": "点击亮起的格子放置 X。沿编号经过转弯处，例如 4、5、6 连续相邻。带边框的 X 是最新落子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "双方都放置 X。沿长带从 1 数到 20，转弯处也连续。连成三个连续的 X 即获胜。落子前，先看看这一步会不会让对手放上获胜的第三个 X。"
+        "Both players place Xs. Follow the strip from 1 to 20, including around the bends. Complete three consecutive Xs to win. Before you play, check if your move gives the other player a winning third X.": "双方都放置 X。沿长带从 1 数到 20，转弯处也连续。连成三个连续的 X 即获胜。落子前，先看看这一步会不会让对手放上获胜的第三个 X。",
+        "Complete three consecutive Xs to win.": "连成三个连续的 X 即获胜。",
+        "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.": "玩家 1 · 在位置 11 落子. 在条纹中间放置 X。 两个玩家使用相同的标记, 这样这个 X 可以帮助两个玩家完成 3 。",
+        "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.": "玩家 2 · 在位置 10 落子. 相邻的 X 创建了对。 这很危险, 因为其他玩家现在可以在两个开端完成 3 。",
+        "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.": "玩家 1 · 在位置 9 落子. 左侧放第三X,连续三个分得分立即获胜"
       },
       "client_strings": {
         "board_position": "在位置 {n} 落子",
@@ -1142,5 +1170,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-treblecross"
+  "game_addition_request_id_and_secret": "unpublished-example-treblecross",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Complete three consecutive Xs to win."
+      },
+      {
+        "text": "Player 1 · Play at position 11. Place an X in the middle of the strip. Both players use the same mark, so this X can help either player complete three.",
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "text": "Player 2 · Play at position 10. The adjacent X creates a pair. This is dangerous because the other player can now complete three on either open end.",
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "text": "Player 1 · Play at position 9. Put the third X on the left end. The three consecutive shared marks win immediately.",
+        "move": {
+          "cell": 8
+        }
+      }
+    ]
+  }
 }

@@ -2816,7 +2816,10 @@
       "game_logic_rules": "Cuatro jugadores forman dos parejas fijas; los compañeros se sientan enfrente. Se usan del nueve al as de los cuatro palos. El repartidor descubre la última carta. Empezando a su izquierda, cada jugador puede aceptar el palo descubierto. Si todos pasan, pueden proponer otro palo. Quien declara debe tener una carta de ese palo. Si vuelven a pasar todos, el reparto pasa al siguiente jugador. Sale quien está a la izquierda del repartidor. Asiste al palo de salida si puedes; si no puedes, juega un triunfo si tienes. Al jugar triunfo, supera el más alto de la baza si puedes. Gana el triunfo más alto o, si no hay triunfos, la carta más alta del palo de salida. Quien gana vuelve a salir. La pareja con la combinación válida más alta puntúa sus combinaciones. El rey y la dama de triunfo en la misma mano puntúan Bell por separado. La última baza vale 10 puntos adicionales. La pareja que eligió el triunfo debe superar a la otra en esa mano o anota cero. Al alcanzarse 500 puntos acumulados, gana la pareja con más puntos; la igualdad es empate.",
       "game_ui_rules": "Arriba se muestran el turno, el palo de triunfo y el total de cada equipo. Usa los botones durante la declaración. Juega una carta elevada y resaltada y consulta el aviso para saber qué palo seguir. La última baza queda en el centro hasta la siguiente salida. Al terminar el reparto se indican los puntos sumados por cada equipo.",
       "tutorial_strings": {
-        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Gana bazas con tu compañero. Asiste al palo si puedes. Si no puedes asistir, juega un triunfo si tienes y supera el triunfo anterior si es posible."
+        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Gana bazas con tu compañero. Asiste al palo si puedes. Si no puedes asistir, juega un triunfo si tienes y supera el triunfo anterior si es posible.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jugador 3 · Paso. Pasar deja el contrato a otro postor, que tendrá que cumplir su oferta.",
+        "Player 4 · Play ♣. Call trump, contest melds, and take tricks with a compact 24-card pack.": "Jugador 4 · Juego ♣. Declara el triunfo, disputa las combinaciones y gana bazas con una baraja de 24 cartas.",
+        "Player 3 · 9♥. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 3 · 9♥. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza."
       },
       "client_strings": {
         "west": "Oeste",
@@ -2865,7 +2868,10 @@
       "game_logic_rules": "Quatre joueurs forment deux équipes fixes; les partenaires se font face. On utilise les cartes du neuf à l’as dans les quatre couleurs. Le donneur retourne la dernière carte. En commençant à sa gauche, chacun peut accepter la couleur retournée. Si tous passent, ils peuvent proposer une autre couleur. Pour annoncer une couleur, il faut en détenir une carte. Si tous passent à nouveau, le donneur suivant redistribue. Le joueur à gauche du donneur entame. Fournissez à la couleur si possible; sinon, coupez si vous avez un atout. Lorsque vous jouez un atout, dépassez le plus fort atout du pli si possible. Le plus fort atout l’emporte ou, en l’absence d’atout, la plus forte carte de la couleur demandée. Le gagnant du pli entame le suivant. L’équipe qui détient la meilleure combinaison admissible marque ses annonces. Le roi et la dame d’atout dans une même main rapportent séparément le Bell. Le dernier pli vaut 10 points de plus. L’équipe qui choisit l’atout doit dépasser l’autre lors de cette donne, sinon elle marque zéro. Dès qu’une équipe atteint 500 points cumulés, le total le plus élevé gagne; à égalité, la partie est nulle.",
       "game_ui_rules": "Le haut de la table indique le tour, l’atout et les scores des équipes. Utilisez les boutons pour enchérir. Jouez une carte surélevée et surlignée, et consultez la consigne de jeu. Le dernier pli reste au centre jusqu’à l’entame suivante. En fin de donne, la table indique les points ajoutés par chaque équipe.",
       "tutorial_strings": {
-        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Remportez des plis avec votre partenaire. Fournissez à la couleur si possible. Sinon, coupez si vous le pouvez et surcoupez si possible."
+        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Remportez des plis avec votre partenaire. Fournissez à la couleur si possible. Sinon, coupez si vous le pouvez et surcoupez si possible.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Joueur 3 · Passe. Passer laisse le contrat à un autre enchérisseur, qui devra tenir sa promesse.",
+        "Player 4 · Play ♣. Call trump, contest melds, and take tricks with a compact 24-card pack.": "Joueur 4 · Jouer ♣. Annoncez l’atout, disputez les annonces et remportez des plis avec un jeu de 24 cartes.",
+        "Player 3 · 9♥. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 3 · 9♥. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit."
       },
       "client_strings": {
         "west": "Ouest",
@@ -2914,7 +2920,10 @@
       "game_logic_rules": "Vier Spieler bilden zwei feste Teams mit gegenüber sitzenden Partnern. Alle vier Farben enthalten Karten von Neun bis Ass. Der Geber deckt die letzte Karte auf. Beginnend links vom Geber darf jeder die aufgedeckte Farbe annehmen. Passen alle, darf eine andere Farbe vorgeschlagen werden. Wer Trumpf ansagt, muss eine Karte dieser Farbe halten. Passen alle erneut, wechselt der Geber und teilt neu aus. Links vom Geber wird ausgespielt. Bediene wenn möglich die ausgespielte Farbe; andernfalls musst du, falls möglich, trumpfen. Beim Trumpfen musst du den höchsten Trumpf im Stich übertreffen, wenn du kannst. Der höchste Trumpf gewinnt, andernfalls die höchste Karte der angespielten Farbe. Der Stichgewinner spielt als Nächstes aus. Das Team mit der besten gültigen Kombination wertet seine Meldungen. König und Dame in Trumpf auf derselben Hand ergeben unabhängig davon Bell. Der letzte Stich zählt 10 Zusatzpunkte. Das Team, das Trumpf bestimmt, muss in der Runde mehr Punkte erzielen als die Gegenseite, sonst erhält es null Punkte. Sobald mindestens 500 Gesamtpunkte erreicht sind, gewinnt das höhere Ergebnis; Gleichstand bedeutet unentschieden.",
       "game_ui_rules": "Oben stehen der aktive Spieler, der Trumpf und die Gesamtstände. Benutze zum Reizen die Schaltflächen. Spiele eine angehobene, markierte Karte und beachte den Hinweis zur geforderten Farbe. Der letzte Stich bleibt bis zum nächsten Ausspiel in der Mitte. Am Rundenende erscheinen die hinzugewonnenen Punkte beider Teams.",
       "tutorial_strings": {
-        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Gewinne Stiche mit deinem Partner. Bediene die Farbe, wenn möglich. Kannst du nicht bedienen, spiele möglichst Trumpf und übertrumpfe, wenn du kannst."
+        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Gewinne Stiche mit deinem Partner. Bediene die Farbe, wenn möglich. Kannst du nicht bedienen, spiele möglichst Trumpf und übertrumpfe, wenn du kannst.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Spieler 3 · Passen. Wer passt, überlässt den Kontrakt einem anderen Spieler, der sein Gebot erfüllen muss.",
+        "Player 4 · Play ♣. Call trump, contest melds, and take tricks with a compact 24-card pack.": "Spieler 4 · Spiele ♣. Bestimmt den Trumpf, meldet Kombinationen und gewinnt Stiche mit einem Blatt aus 24 Karten.",
+        "Player 3 · 9♥. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 3 · 9♥. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich."
       },
       "client_strings": {
         "west": "West",
@@ -2963,7 +2972,10 @@
       "game_logic_rules": "Quatro jogadores formam duas duplas fixas e os parceiros sentam-se frente a frente. Usam-se as cartas de nove a ás nos quatro naipes. Quem distribui vira a última carta. A partir de quem está à sua esquerda, cada jogador pode aceitar o naipe revelado. Se todos passarem, podem propor outro naipe. Quem declara trunfo precisa ter uma carta desse naipe. Se todos passarem novamente, o próximo jogador distribui. Quem está à esquerda do distribuidor abre a primeira vaza. Siga o naipe da saída se puder; caso contrário, jogue um trunfo se tiver. Ao jogar trunfo, supere o trunfo mais alto da vaza se puder. Vence o maior trunfo ou, se não houver trunfos, a maior carta do naipe da saída. Quem vence abre a vaza seguinte. A dupla com a melhor combinação válida marca suas combinações. O rei e a dama de trunfo na mesma mão valem Bell separadamente. A última vaza soma 10 pontos. A dupla que escolheu o trunfo precisa superar os adversários nessa mão para pontuar. Ao atingir 500 pontos acumulados, vence o maior total; totais iguais empatam.",
       "game_ui_rules": "No alto aparecem a vez, o trunfo e os totais das equipes. Use os botões durante a declaração. Jogue uma carta elevada e destacada e leia a instrução para saber qual naipe seguir. A última vaza fica no centro até a próxima saída. Ao fim da mão, aparecem os pontos acrescentados por cada equipe.",
       "tutorial_strings": {
-        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Ganhe vazas com seu parceiro. Siga o naipe quando puder. Se não puder seguir, use trunfo se tiver e supere o trunfo anterior se for possível."
+        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Ganhe vazas com seu parceiro. Siga o naipe quando puder. Se não puder seguir, use trunfo se tiver e supere o trunfo anterior se for possível.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jogador 3 · Passar. Passar deixa o contrato para outro jogador, que terá de cumprir o lance.",
+        "Player 4 · Play ♣. Call trump, contest melds, and take tricks with a compact 24-card pack.": "Jogador 4 · Jogar ♣. Defina o trunfo, dispute as combinações e ganhe vazas com um baralho de 24 cartas.",
+        "Player 3 · 9♥. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 3 · 9♥. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa."
       },
       "client_strings": {
         "west": "Oeste",
@@ -3012,7 +3024,10 @@
       "game_logic_rules": "四名玩家组成两支固定队伍，搭档相对而坐。四种花色各使用从9到A的牌。发牌者翻开最后一张牌，从其左手边开始，玩家依次选择是否接受该花色为主牌。若所有人都跳过，可另报一种花色；报主者手中必须有该花色。若再次全部跳过，由下一位发牌者重新发牌。发牌者左手边玩家先出牌。能跟首出花色时必须跟牌；不能跟牌时，如有主牌就必须出主牌。出主牌时，如能盖过当前最大主牌，就必须盖过。有主牌时最大主牌赢墩，否则首出花色的最大牌赢墩。赢墩者领出下一墩。持有最大有效组合的队伍可为本队的组合计分。同一玩家手中同时持有主牌K和Q，可单独获得钟对奖励。最后一墩加10分。定主队本局必须比对手得分更高，否则本局记零分。任一队累计达到500分后，总分较高者获胜，同分则打平。",
       "game_ui_rules": "桌面顶部显示当前玩家、主牌花色和双方总分。叫牌时使用按钮。打出上移并高亮的牌，按提示跟牌。上一墩留在桌面中央，直到下一次领牌。每局结束后会显示双方各自增加的分数。",
       "tutorial_strings": {
-        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "与搭档合作赢得牌墩。能跟则跟；不能跟时有主则打主，有更大的主牌时必须盖过当前最大主牌。"
+        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "与搭档合作赢得牌墩。能跟则跟；不能跟时有主则打主，有更大的主牌时必须盖过当前最大主牌。",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "玩家 3 · 跳过. 放弃叫牌，把合约交给别人，得标的人必须兑现自己的叫价。",
+        "Player 4 · Play ♣. Call trump, contest melds, and take tricks with a compact 24-card pack.": "玩家 4 · 叫 ♣. 用24张牌定主、比牌组、赢牌墩。",
+        "Player 3 · 9♥. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 3 · 9♥. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。"
       },
       "client_strings": {
         "west": "西",
@@ -3061,7 +3076,10 @@
       "game_logic_rules": "चार खिलाड़ी दो स्थायी जोड़ियाँ बनाते हैं; साथी आमने-सामने बैठते हैं। चारों सूटों में नौ से इक्के तक के पत्ते इस्तेमाल होते हैं। बाँटने वाला आखिरी पत्ता खोलता है। उसके बाएँ से शुरू करके खिलाड़ी खुले पत्ते का सूट स्वीकार कर सकते हैं। सभी पास करें तो कोई दूसरा सूट सुझा सकते हैं। तुरुप बताने वाले के हाथ में उस सूट का पत्ता होना चाहिए। फिर सभी पास करें तो अगला खिलाड़ी नए सिरे से बाँटता है। बाँटने वाले के बाएँ बैठा खिलाड़ी पहली चाल चलता है। संभव हो तो शुरू किए गए सूट का पत्ता डालें; वह सूट न हो तो तुरुप डालें, यदि हो। तुरुप डालते समय संभव हो तो बाज़ी में मौजूद सबसे बड़े तुरुप से बड़ा पत्ता डालें। सबसे बड़ा तुरुप जीतता है; तुरुप न हो तो शुरू किए गए सूट का सबसे बड़ा पत्ता जीतता है। बाज़ी जीतने वाला अगली चाल शुरू करता है। सबसे ऊँचा वैध मेल रखने वाली जोड़ी अपने मेलों के अंक लेती है। किसी एक खिलाड़ी के पास तुरुप का बादशाह और बेगम दोनों हों तो बेल के अलग अंक मिलते हैं। आखिरी बाज़ी के 10 अतिरिक्त अंक हैं। तुरुप चुनने वाली जोड़ी को उस दौर में विरोधियों से अधिक अंक लेने होंगे, नहीं तो उसके शून्य अंक दर्ज होंगे। किसी जोड़ी के कुल 500 अंक होने पर अधिक अंक वाली जोड़ी जीतती है; बराबर कुल पर खेल बराबर है।",
       "game_ui_rules": "ऊपर वर्तमान बारी, तुरुप का सूट और दोनों टीमों के कुल अंक दिखते हैं। बोली के लिए बटन इस्तेमाल करें। उभरा और चमकता पत्ता खेलें और सूट का संकेत पढ़ें। पिछली चाल अगली चाल शुरू होने तक बीच में दिखती है। बाज़ी के बाद दोनों टीमों के जुड़े अंक दिखते हैं।",
       "tutorial_strings": {
-        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "अपने साथी के साथ बाज़ियाँ जीतें। संभव हो तो वही सूट डालें। उस सूट का पत्ता न हो तो तुरुप डालें, और संभव हो तो पिछले तुरुप से बड़ा पत्ता डालें।"
+        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "अपने साथी के साथ बाज़ियाँ जीतें। संभव हो तो वही सूट डालें। उस सूट का पत्ता न हो तो तुरुप डालें, और संभव हो तो पिछले तुरुप से बड़ा पत्ता डालें।",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "खिलाड़ी 3 · पास. पास करने पर ठेका किसी और बोली लगाने वाले के पास रहता है, जिसे अपनी बोली पूरी करनी होगी।",
+        "Player 4 · Play ♣. Call trump, contest melds, and take tricks with a compact 24-card pack.": "खिलाड़ी 4 · ♣ खेलें. 24 पत्तों से तुरुप तय करें, मेल की होड़ लगाएँ और बाज़ियाँ जीतें।",
+        "Player 3 · 9♥. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 3 · 9♥. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।"
       },
       "client_strings": {
         "west": "पश्चिम",
@@ -3110,7 +3128,10 @@
       "game_logic_rules": "يلعب أربعة أشخاص في فريقين ثابتين، ويجلس كل شريكين متقابلين. تُستخدم الأوراق من التسعة إلى الآس في الأنواع الأربعة. يكشف الموزّع آخر ورقة، ويجوز للاعبين بدءًا من يساره قبول نوعها حكمًا. إذا مرّ الجميع، جاز لهم اقتراح نوع مختلف. يجب أن يحمل المعلن ورقة من النوع الذي يقترحه. إذا مرّ الجميع مرة أخرى، ينتقل التوزيع إلى اللاعب التالي وتُعاد القسمة. يبدأ اللاعب الجالس على يسار الموزّع. اتبع النوع المفتتح إن أمكن؛ وإلا فالعب من الحكم إذا كان معك. عند لعب الحكم، تجاوز أعلى ورقة حكم في الأكلة إن استطعت. تفوز أعلى ورقة حكم، وإذا لم يُلعب حكم تفوز أعلى ورقة من النوع المفتتح. يبدأ الفائز بالأكلة التالية. يسجّل الفريق صاحب أعلى تركيبة مؤهلة نقاط تركيباته. إذا حمل لاعب واحد ملك الحكم وملكته، احتسب لهما مكافأة بيل مستقلة. تضيف الأكلة الأخيرة 10 نقاط. على الفريق الذي اختار الحكم أن يتفوق على خصميه في الجولة وإلا سُجّل له صفر. عند بلوغ أحد الفريقين 500 نقطة تراكمية، يفوز صاحب المجموع الأعلى؛ وإذا تساويا فهذه نتيجة تعادل.",
       "game_ui_rules": "يظهر في أعلى الطاولة صاحب الدور ونوع الحكم ومجموع كل فريق. استخدم الأزرار أثناء الإعلان. العب ورقة مرفوعة ومميزة واقرأ التوجيه لمعرفة النوع المطلوب. تبقى اللّمة الأخيرة في الوسط حتى تبدأ التالية. بعد التوزيع تُعرض النقاط التي أضافها كل فريق.",
       "tutorial_strings": {
-        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "افز بالأكلات مع شريكك. اتبع النوع إن أمكن. إذا تعذّر ذلك فالعب حكمًا إن كان معك، وتجاوز الحكم السابق إن استطعت."
+        "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "افز بالأكلات مع شريكك. اتبع النوع إن أمكن. إذا تعذّر ذلك فالعب حكمًا إن كان معك، وتجاوز الحكم السابق إن استطعت.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "اللاعب 3 · تمرير. يترك التمرير العقد لمزايد آخر سيكون عليه الوفاء بمزايدته.",
+        "Player 4 · Play ♣. Call trump, contest melds, and take tricks with a compact 24-card pack.": "اللاعب 4 · العب ♣. حدّد الحكم، ونافس على التركيبات، وافز بالأكلات باستخدام 24 ورقة.",
+        "Player 3 · 9♥. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 3 · 9♥. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة."
       },
       "client_strings": {
         "west": "الغرب",
@@ -3153,5 +3174,30 @@
         "meld": "التوليفات  +{a} / +{b}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible."
+      },
+      {
+        "text": "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 4 · Play ♣. Call trump, contest melds, and take tricks with a compact 24-card pack.",
+        "move": {
+          "trump": 0
+        }
+      },
+      {
+        "text": "Player 3 · 9♥. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
+        "move": {
+          "card": 12
+        }
+      }
+    ]
   }
 }

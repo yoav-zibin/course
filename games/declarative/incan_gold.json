@@ -2230,7 +2230,13 @@
       "game_ui_rules": "بعد ظهور البطاقة الأولى، انتظر اسمك أو عبارة «دورك». اختر البقاء للمخاطرة بغنيمتك مع البطاقة التالية، أو احفظ المقدار المعروض وعد إلى المخيم. تعرض اللوحة ما يخاطر به كل مستكشف وما حفظه. إذا ظهر خطر من النوع نفسه مرة ثانية تنتهي الرحلة ويفقد كل من بقي في المعبد غنيمته غير المحفوظة. بعد ثلاث رحلات يفوز صاحب أكبر كنز محفوظ.",
       "tutorial_strings": {
         "An expedition version of Incan Gold: push your luck deeper into the unknown, then leave with your loot before disaster strikes.": "نسخة استكشاف من Incan Gold: غامر أكثر في المجهول ثم غادر بغنيمتك قبل أن تقع الكارثة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.": "كنوز أكثر من المستكشفين الآخرين على مدى ثلاث بعثات. خطر متكرر يمسح كل شيء لا يزال يجري حملها.",
+        "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "اللاعب 1 · ابقَ\nالبقاء في مع اثنين من الكنز غير المقيد. كانت البطاقة الأولى تساوي خمسة ، وتقاسمها بين اثنين من المستكشفين مع فقدان الباقي.",
+        "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "اللاعب 2 · ابقَ\nالمستكشف الآخر يبقى أيضا. بطاقة الكنز التالية هي أحد عشر ، إضافة خمسة إلى كل سهم غير مصرفي.",
+        "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "اللاعب 1 · ابقَ\nالبقاء مع سبعة في خطر، على أمل أن البطاقة التالية تعطي المزيد من الكنز.",
+        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "اللاعب 2 · احفظ 7 وغادر\nاللاعب الثاني يترك والبنوك سبعة. ولا يمكن للمخاطر اللاحقة أن تمس تلك النقاط.",
+        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "اللاعب 1 · احفظ 7 وغادر\nبعد ظهور الخطر ، يغادر المستكشف الأخير مع سبعة أيضًا. كلاهما حصل على غنائمهم لهذه الحملة."
       },
       "client_strings": {
         "hazard_0": "ثعبان",
@@ -2277,7 +2283,13 @@
       "game_ui_rules": "Sobald die erste Karte erscheint, warte auf deinen Namen oder „Du bist dran“. Wähle Bleiben, um deine Beute mit der nächsten Karte zu riskieren, oder sichere den angezeigten Betrag und geh ins Lager. Die Tafel zeigt gefährdete und gesicherte Beute. Eine zweite Gefahr derselben Art beendet die Expedition und alle, die noch im Tempel sind, verlieren ihre ungesicherte Beute. Nach drei Expeditionen gewinnt, wer am meisten gesichert hat.",
       "tutorial_strings": {
         "An expedition version of Incan Gold: push your luck deeper into the unknown, then leave with your loot before disaster strikes.": "Eine Expeditionsversion von Incan Gold: Riskiere mehr im Unbekannten und geh mit deiner Beute, bevor das Unglück zuschlägt.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.": "Über drei Expeditionen mehr Schätze als die anderen Entdecker. Immer wieder wird alles ausgelöscht, was noch durchgeführt wird.",
+        "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "Spieler 1 · Bleiben\nBleibt mit zwei unbankierten Schatz. Die erste Karte war fünf wert, geteilt zwischen zwei Entdeckern, wobei der Rest verloren ging.",
+        "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "Spieler 2 · Bleiben\nDer andere Entdecker bleibt auch. Die nächste Schatzkarte ist elf, wobei jeder unbankierte Aktie fünf hinzugefügt werden.",
+        "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "Spieler 1 · Bleiben\nBleiben Sie mit sieben in Gefahr, in der Hoffnung, die nächste Karte gibt mehr Schatz.",
+        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "Spieler 2 · 7 sichern und gehen\nDer zweite Spieler verlässt und bankiert sieben. Spätere Gefahren können diese Punkte nicht berühren.",
+        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "Spieler 1 · 7 sichern und gehen\nNach einer Gefahr geht der letzte Forscher mit sieben ebenfalls. Beide haben ihre Beute für diese Expedition gesichert."
       },
       "client_strings": {
         "hazard_0": "Schlange",
@@ -2324,7 +2336,13 @@
       "game_ui_rules": "Cuando aparezca la primera carta, espera a ver tu nombre o «Tu turno». Pulsa Seguir para arriesgar tu botín con la siguiente carta, o guarda la cantidad indicada y vuelve al campamento. El tablero muestra el botín en riesgo y el que ya está a salvo. Un segundo peligro del mismo tipo acaba la expedición y quienes siguen dentro pierden el botín en riesgo. Tras tres expediciones gana quien tenga más tesoros a salvo.",
       "tutorial_strings": {
         "An expedition version of Incan Gold: push your luck deeper into the unknown, then leave with your loot before disaster strikes.": "Una versión de expedición de Incan Gold: arriesga más en lo desconocido y sal con tu botín antes de que llegue el desastre.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.": "Banco más tesoro que los otros exploradores en tres expediciones. Un peligro repetido borra todo lo que todavía se lleva.",
+        "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "Jugador 1 · Seguir\nQuédate con dos tesoros no bancarios. La primera carta valía cinco, compartida entre dos exploradores con el resto perdido.",
+        "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "Jugador 2 · Seguir\nEl otro explorador también se queda. La próxima tarjeta del tesoro es once, añadiendo cinco a cada acción no bancaria.",
+        "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "Jugador 1 · Seguir\nQuédate con siete en riesgo, esperando que la próxima carta te dé más tesoro.",
+        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "Jugador 2 · Guarda 7 y sal\nEl segundo jugador sale y se va siete. Los riesgos posteriores no pueden tocar esos puntos.",
+        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "Jugador 1 · Guarda 7 y sal\nDespués de que aparezca un peligro, el último explorador se va con siete también. Ambos han asegurado su botín para esta expedición."
       },
       "client_strings": {
         "hazard_0": "Serpiente",
@@ -2371,7 +2389,13 @@
       "game_ui_rules": "Lorsque la première carte apparaît, attendez votre nom ou « À vous ». Choisissez Rester pour risquer votre butin avec la prochaine carte, ou sauvez le montant indiqué et rentrez au camp. Le plateau indique le butin en jeu et le butin à l’abri. Un deuxième danger du même type met fin à l’expédition et les personnes encore dans le temple perdent leur butin en jeu. Après trois expéditions, le plus grand trésor à l’abri l’emporte.",
       "tutorial_strings": {
         "An expedition version of Incan Gold: push your luck deeper into the unknown, then leave with your loot before disaster strikes.": "Une version expédition de Incan Gold : tentez votre chance plus loin dans l'inconnu, puis partez avec votre butin avant le désastre.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.": "Débarrassez plus de trésors que les autres explorateurs sur trois expéditions. Un risque répété efface tout ce qui est encore en cours.",
+        "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "Joueur 1 · Rester\nRester avec deux trésors non bancaires. La première carte valait cinq, partagée entre deux explorateurs avec le reste perdu.",
+        "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "Joueur 2 · Rester\nL'autre explorateur reste aussi. La prochaine carte au trésor est onze, en ajoutant cinq à chaque part non banked.",
+        "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "Joueur 1 · Rester\nRestez avec sept personnes à risque, en espérant que la prochaine carte donne plus de trésor.",
+        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "Joueur 2 · Sauver 7 et partir\nLe deuxième joueur part et se range sept. Les dangers ultérieurs ne peuvent pas toucher ces points.",
+        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "Joueur 1 · Sauver 7 et partir\nAprès qu'un danger apparaît, le dernier explorateur part avec sept autres. Les deux ont sécurisé leur butin pour cette expédition."
       },
       "client_strings": {
         "hazard_0": "Serpent",
@@ -2418,7 +2442,13 @@
       "game_ui_rules": "पहला कार्ड खुलने पर अपने नाम या “आपकी बारी” का इंतज़ार करें। अगले कार्ड पर अपनी लूट जोखिम में डालने के लिए रुकें, या दिखाई गई रकम सुरक्षित कर शिविर लौटें। बोर्ड दिखाता है कि हर खोजी की कितनी लूट जोखिम में है और कितनी सुरक्षित है। एक जैसा खतरा दोबारा आने पर अभियान खत्म होता है और मंदिर में बचे लोगों की असुरक्षित लूट चली जाती है। तीन अभियानों के बाद सबसे ज़्यादा सुरक्षित खज़ाने वाला खिलाड़ी जीतता है।",
       "tutorial_strings": {
         "An expedition version of Incan Gold: push your luck deeper into the unknown, then leave with your loot before disaster strikes.": "Incan Gold का अभियान संस्करण: अनजान में और आगे जोखिम लें और आपदा आने से पहले अपनी लूट लेकर निकल जाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.": "बैंक तीन अभियानों के दौरान अन्य अन्वेषकों की तुलना में अधिक खजाना है। एक बार फिर से खतरा अभी भी चल रहे सब कुछ हटा देता है।",
+        "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "खिलाड़ी 1 · रुकें\nदो अनगिनत खजाने के साथ रहें। पहला कार्ड पांच के लायक था, जो दो अन्वेषकों के बीच साझा किया गया था और बाकी खो गए थे।",
+        "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "खिलाड़ी 2 · रुकें\nदूसरा शोधकर्ता भी रहता है। अगले खजाना कार्ड 11 है, जो प्रत्येक अखबार के हिस्से में पांच जोड़ता है।",
+        "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "खिलाड़ी 1 · रुकें\nसात के साथ जोखिम में रहें, उम्मीद है कि अगली कार्ड अधिक खजाना देगा।",
+        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "खिलाड़ी 2 · 7 सुरक्षित कर निकलें\nदूसरा खिलाड़ी छोड़ देता है और सात बैंक करता है। बाद के खतरे इन बिंदुओं को नहीं छू सकते हैं।",
+        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "खिलाड़ी 1 · 7 सुरक्षित कर निकलें\nएक खतरा दिखाई देने के बाद, अंतिम खोजकर्ता सात के साथ भी छोड़ देता है। दोनों ने इस अभियान के लिए अपनी लूट सुरक्षित रखी है।"
       },
       "client_strings": {
         "hazard_0": "साँप",
@@ -2465,7 +2495,13 @@
       "game_ui_rules": "Quando aparecer a primeira carta, espera pelo teu nome ou por «A tua vez». Escolhe Ficar para arriscar o teu saque na próxima carta, ou guarda a quantia indicada e regressa ao acampamento. O tabuleiro mostra o saque em risco e o que já está a salvo. Um segundo perigo do mesmo tipo termina a expedição e quem ainda estiver no templo perde o saque em risco. Após três expedições, vence quem tiver mais tesouros a salvo.",
       "tutorial_strings": {
         "An expedition version of Incan Gold: push your luck deeper into the unknown, then leave with your loot before disaster strikes.": "Uma versão de expedição de Incan Gold: arrisque mais no desconhecido e saia com o saque antes que chegue o desastre.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.": "Banco mais tesouro do que os outros exploradores em três expedições. Um perigo repetido elimina tudo ainda sendo carregado.",
+        "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "Jogador 1 · Ficar\nFique com dois tesouros sem banco. O primeiro cartão valeu cinco, compartilhado entre dois exploradores com o resto perdido.",
+        "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "Jogador 2 · Ficar\nO outro explorador fica também. O próximo cartão do tesouro é onze, adicionando cinco a cada ação não bancária.",
+        "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "Jogador 1 · Ficar\nFique com sete em risco, esperando que o próximo cartão dê mais tesouro.",
+        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "Jogador 2 · Guarda 7 e sai\nO segundo jogador sai e sete bancos. Mais tarde os perigos não podem tocar esses pontos.",
+        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "Jogador 1 · Guarda 7 e sai\nDepois de um perigo aparecer, o último explorador parte com sete também. Ambos têm o seu saque para esta expedição."
       },
       "client_strings": {
         "hazard_0": "Cobra",
@@ -2512,7 +2548,13 @@
       "game_ui_rules": "翻开第一张卡牌后，等到显示你的名字或“轮到你了”。选择留下，就用当前战利品冒险等待下一张牌。也可以存入显示的数额并返回营地。面板显示每位探险者未入库和已入库的宝藏。同类危险第二次出现时，本次探险结束，留在神庙里的人失去全部未入库战利品。三次探险后，入库宝藏最多的人获胜。",
       "tutorial_strings": {
         "An expedition version of Incan Gold: push your luck deeper into the unknown, then leave with your loot before disaster strikes.": "Incan Gold的探险版：在未知中冒险前进，并在灾难降临前带着战利品离开。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.": "比其他探险家在三次探险中 还要多的宝藏一次又一次的危害 抹去了一切 仍然在携带。",
+        "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.": "玩家 1 · 留下\n留下两个没存钱的宝藏第一张牌价值五块 由两位探险家共享 其余的丢失",
+        "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.": "玩家 2 · 留下\n其他探险家也留下下一张财宝卡是11号,每张未存银行的股票加5块",
+        "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.": "玩家 1 · 留下\n留着七个人在危险中,希望下一张卡片能给更多财宝",
+        "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.": "玩家 2 · 存入 7 并离开\n第二个玩家离开, 银行七点。 以后的危险无法触及这些点 。",
+        "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.": "玩家 1 · 存入 7 并离开\n危险出现后,最后的探险者也带着7个人离开两人都为这次探险抢了他们的战利品"
       },
       "client_strings": {
         "hazard_0": "蛇",
@@ -2553,5 +2595,43 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-incan_gold"
+  "game_addition_request_id_and_secret": "unpublished-example-incan_gold",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bank more treasure than the other explorers over three expeditions. A repeated hazard wipes out everything still being carried.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Stay in\nStay in with two unbanked treasure. The first card was worth five, shared between two explorers with the remainder lost.",
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "text": "Player 2 · Stay in\nThe other explorer stays too. The next treasure card is eleven, adding five to each unbanked share.",
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "text": "Player 1 · Stay in\nStay with seven at risk, hoping the next card gives more treasure.",
+        "move": {
+          "go": 1
+        }
+      },
+      {
+        "text": "Player 2 · Bank 7 and leave\nThe second player leaves and banks seven. Later hazards cannot touch those points.",
+        "move": {
+          "leave": 1
+        }
+      },
+      {
+        "text": "Player 1 · Bank 7 and leave\nAfter a hazard appears, the last explorer leaves with seven as well. Both have secured their loot for this expedition.",
+        "move": {
+          "leave": 1
+        }
+      }
+    ]
+  }
 }

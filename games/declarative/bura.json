@@ -4056,7 +4056,11 @@
         "Three cards each from a 36-card pack: ace, ten, king, queen, jack, 9, 8, 7, 6. In your captured tricks, aces score 11, tens 10, kings 4, queens 3 and jacks 2. The turned-up card sets trump.": "Tres cartas para cada uno de un mazo de 36: as, diez, rey, reina, jota, 9, 8, 7, 6. En las bazas que capturas, los ases valen 11, los dieces 10, los reyes 4, las reinas 3 y las jotas 2. La carta vuelta fija el triunfo.",
         "The leader may lead one, two or three cards of one suit together. To win the trick you must beat every card led, with a higher card of its suit or with a trump. The trick winner draws first and leads next.": "Quien sale puede jugar una, dos o tres cartas del mismo palo a la vez. Para ganar la baza debes superar cada carta jugada, con una carta mayor de su palo o con un triunfo. Quien gana la baza roba primero y sale después.",
         "At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. Three trumps in hand are a Bura and win the deal at once; three aces or three cards of one suit (a molodka) let you steal the lead.": "Al comienzo de una baza puedes reclamar 31 o más puntos capturados para ganar la mano; una reclamación falsa da dos puntos de partida a tu rival. Tres triunfos en la mano son un Bura y ganan la mano al instante; tres ases o tres cartas del mismo palo (una molodka) te permiten quitar la salida.",
-        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "Ganar una mano da un punto de partida. Gana la partida quien llegue primero a 3 puntos, y se juegan como máximo siete manos."
+        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "Ganar una mano da un punto de partida. Gana la partida quien llegue primero a 3 puntos, y se juegan como máximo siete manos.",
+        "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "Recoger las cartas de puntos en trucos. El líder puede poner varias cartas juntas si pertenecen a un palo.",
+        "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "Lidera un solo ocho de tréboles. Un líder de una sola carta necesita sólo una carta en respuesta.",
+        "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "Responde con el siete de diamantes. Renunciar a una carta baja mantiene valiosas cartas de vuelta para un truco más aventable.",
+        "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "Lidera los diez y nueve de diamantes juntos. Ahora el otro jugador debe responder con dos cartas y batir a ambos para ganar el truco."
       },
       "client_strings": {
         "bura_button": "Declarar Bura",
@@ -4142,7 +4146,11 @@
         "Three cards each from a 36-card pack: ace, ten, king, queen, jack, 9, 8, 7, 6. In your captured tricks, aces score 11, tens 10, kings 4, queens 3 and jacks 2. The turned-up card sets trump.": "Trois cartes chacun d'un jeu de 36 : as, dix, roi, dame, valet, 9, 8, 7, 6. Dans vos plis capturés, les as valent 11, les dix 10, les rois 4, les dames 3 et les valets 2. La carte retournée fixe l'atout.",
         "The leader may lead one, two or three cards of one suit together. To win the trick you must beat every card led, with a higher card of its suit or with a trump. The trick winner draws first and leads next.": "Le joueur qui entame peut jouer une, deux ou trois cartes d'une même couleur ensemble. Pour gagner le pli, vous devez battre chaque carte entamée, par une carte plus forte de sa couleur ou par un atout. Le vainqueur du pli pioche en premier et entame ensuite.",
         "At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. Three trumps in hand are a Bura and win the deal at once; three aces or three cards of one suit (a molodka) let you steal the lead.": "Au début d'un pli, vous pouvez annoncer 31 points capturés ou plus pour gagner la donne ; une annonce fausse donne deux points de partie à votre adversaire. Trois atouts en main forment un Bura et gagnent la donne aussitôt ; trois as ou trois cartes d'une même couleur (une molodka) vous permettent de prendre la main.",
-        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "Gagner une donne rapporte un point de partie. Le premier joueur à 3 points gagne la partie, et sept donnes au plus sont jouées."
+        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "Gagner une donne rapporte un point de partie. Le premier joueur à 3 points gagne la partie, et sept donnes au plus sont jouées.",
+        "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "Recueillir des cartes point en tours. Le leader peut mettre plusieurs cartes ensemble si elles appartiennent à un seul costume.",
+        "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "Dirigez un seul huit de clubs. Une seule carte de tête a besoin d'une seule carte en réponse.",
+        "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "Répondre avec le sept de diamants. Donner une carte basse garde les cartes précieuses pour un tour plus winnable.",
+        "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "Dirigez les dix et neuf de diamants ensemble. Maintenant, l'autre joueur doit répondre avec deux cartes et battre les deux pour gagner le tour."
       },
       "client_strings": {
         "bura_button": "Déclarer Bura",
@@ -4228,7 +4236,11 @@
         "Three cards each from a 36-card pack: ace, ten, king, queen, jack, 9, 8, 7, 6. In your captured tricks, aces score 11, tens 10, kings 4, queens 3 and jacks 2. The turned-up card sets trump.": "Jeder erhält drei Karten aus einem 36er-Blatt: Ass, Zehn, König, Dame, Bube, 9, 8, 7, 6. In deinen eroberten Stichen zählen Asse 11, Zehnen 10, Könige 4, Damen 3 und Buben 2. Die aufgedeckte Karte bestimmt den Trumpf.",
         "The leader may lead one, two or three cards of one suit together. To win the trick you must beat every card led, with a higher card of its suit or with a trump. The trick winner draws first and leads next.": "Wer ausspielt, darf ein, zwei oder drei Karten einer Farbe zusammen ausspielen. Um den Stich zu gewinnen, musst du jede ausgespielte Karte schlagen — mit einer höheren Karte ihrer Farbe oder mit einem Trumpf. Der Stichgewinner zieht zuerst und spielt als Nächster aus.",
         "At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. Three trumps in hand are a Bura and win the deal at once; three aces or three cards of one suit (a molodka) let you steal the lead.": "Zu Beginn eines Stichs kannst du 31 oder mehr eroberte Punkte ansagen, um das Spiel zu gewinnen — eine falsche Ansage gibt deinem Gegner zwei Spielpunkte. Drei Trümpfe auf der Hand sind eine Bura und gewinnen das Spiel sofort; drei Asse oder drei Karten einer Farbe (eine Molodka) lassen dich die Führung übernehmen.",
-        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "Ein gewonnenes Spiel zählt einen Spielpunkt. Wer zuerst 3 Spielpunkte erreicht, gewinnt die Partie, und es werden höchstens sieben Spiele gespielt."
+        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "Ein gewonnenes Spiel zählt einen Spielpunkt. Wer zuerst 3 Spielpunkte erreicht, gewinnt die Partie, und es werden höchstens sieben Spiele gespielt.",
+        "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "Sammeln Sie Punktkarten in Tricks. Der Führer kann mehrere Karten zusammen, wenn sie zu einer Farbe gehören.",
+        "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "Führen Sie eine einzelne Acht von Vereinen. Eine eine Karte Blei braucht nur eine Karte in Antwort.",
+        "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "Antwort mit den Diamanten. Eine niedrige Karte zu geben, hält wertvolle Karten zurück für einen gewinnbaren Trick.",
+        "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "Führen Sie die zehn und neun Diamanten zusammen. Jetzt muss der andere Spieler mit zwei Karten antworten und beide schlagen, um den Stich zu gewinnen."
       },
       "client_strings": {
         "bura_button": "Bura ansagen",
@@ -4314,7 +4326,11 @@
         "Three cards each from a 36-card pack: ace, ten, king, queen, jack, 9, 8, 7, 6. In your captured tricks, aces score 11, tens 10, kings 4, queens 3 and jacks 2. The turned-up card sets trump.": "Três cartas para cada um de um baralho de 36: ás, dez, rei, rainha, valete, 9, 8, 7, 6. Nas vazas que você captura, ases valem 11, dez valem 10, reis 4, rainhas 3 e valetes 2. A carta virada define o trunfo.",
         "The leader may lead one, two or three cards of one suit together. To win the trick you must beat every card led, with a higher card of its suit or with a trump. The trick winner draws first and leads next.": "Quem sai pode jogar uma, duas ou três cartas do mesmo naipe juntas. Para vencer a vaza, você deve bater cada carta jogada, com uma carta maior do naipe dela ou com um trunfo. Quem vence a vaza compra primeiro e sai em seguida.",
         "At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. Three trumps in hand are a Bura and win the deal at once; three aces or three cards of one suit (a molodka) let you steal the lead.": "No início de uma vaza, você pode reivindicar 31 ou mais pontos capturados para vencer a mão — uma reivindicação falsa dá dois pontos de partida ao oponente. Três trunfos na mão são um Bura e vencem a mão na hora; três ases ou três cartas do mesmo naipe (uma molodka) permitem tomar a saída.",
-        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "Vencer uma mão dá um ponto de partida. O primeiro jogador a chegar a 3 pontos vence a partida, e no máximo sete mãos são jogadas."
+        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "Vencer uma mão dá um ponto de partida. O primeiro jogador a chegar a 3 pontos vence a partida, e no máximo sete mãos são jogadas.",
+        "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "Colete cartas pontuais em truques. O líder pode colocar várias cartas juntas se pertencem a um fato.",
+        "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "Liderar um único oito de paus. Um lead de um cartão precisa apenas de um cartão em resposta.",
+        "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "Responda com o sete de diamantes. Desistir de um cartão baixo mantém cartões valiosos de volta para um truque mais winnable.",
+        "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "Liderar os dez e nove de diamantes juntos. Agora o outro jogador deve responder com duas cartas e bater ambos para ganhar o truque."
       },
       "client_strings": {
         "bura_button": "Declarar Bura",
@@ -4400,7 +4416,11 @@
         "Three cards each from a 36-card pack: ace, ten, king, queen, jack, 9, 8, 7, 6. In your captured tricks, aces score 11, tens 10, kings 4, queens 3 and jacks 2. The turned-up card sets trump.": "每人三张牌，牌组共 36 张：A、10、K、Q、J、9、8、7、6。在你赢得的墩中，A 计 11 分，10 计 10 分，K 计 4 分，Q 计 3 分，J 计 2 分。翻开的牌决定主花色。",
         "The leader may lead one, two or three cards of one suit together. To win the trick you must beat every card led, with a higher card of its suit or with a trump. The trick winner draws first and leads next.": "领出方可以一次领出一至三张同一花色的牌。要赢下这一墩，你必须用更大的同花色牌或主牌逐一击败每一张领出的牌。赢墩者先补牌并领出下一墩。",
         "At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. Three trumps in hand are a Bura and win the deal at once; three aces or three cards of one suit (a molodka) let you steal the lead.": "在一墩开始时，你可以宣称已赢得 31 分或更多以赢下这一副——宣称错误会让对方得两分。手中有三张主牌即为 Bura，可立即赢下这一副；三张 A 或三张同花色牌（molodka）可以让你抢先领出。",
-        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "赢下一副得一分。先得到 3 分者赢得整局，最多打七副牌。"
+        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "赢下一副得一分。先得到 3 分者赢得整局，最多打七副牌。",
+        "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "领头人可以一起打好几张牌",
+        "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "领导一个 8 个俱乐部。 单卡铅只需要一张卡片来回答。",
+        "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "放弃一张低卡可以让贵重卡 来做一个更能赢的把戏",
+        "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "将钻石的10和9一起引领到一起。现在,另一个玩家必须用两张牌回答,打两张,才能赢球。"
       },
       "client_strings": {
         "bura_button": "宣布 Bura",
@@ -4486,7 +4506,11 @@
         "Three cards each from a 36-card pack: ace, ten, king, queen, jack, 9, 8, 7, 6. In your captured tricks, aces score 11, tens 10, kings 4, queens 3 and jacks 2. The turned-up card sets trump.": "36 पत्तों की गड्डी से हर खिलाड़ी को तीन पत्ते: इक्का, दहला, बादशाह, बेगम, गुलाम, 9, 8, 7, 6। तुम्हारी जीती चालों में इक्के 11, दहले 10, बादशाह 4, बेगम 3 और गुलाम 2 अंक के होते हैं। खुला पत्ता तुरुप तय करता है।",
         "The leader may lead one, two or three cards of one suit together. To win the trick you must beat every card led, with a higher card of its suit or with a trump. The trick winner draws first and leads next.": "चाल चलने वाला एक रंग के एक, दो या तीन पत्ते एक साथ चल सकता है। चाल जीतने के लिए हर चले गए पत्ते को उसकी रंग की बड़ी कार्ड या तुरुप से काटना होगा। चाल जीतने वाला पहले पत्ता उठाता है और अगली चाल चलता है।",
         "At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. Three trumps in hand are a Bura and win the deal at once; three aces or three cards of one suit (a molodka) let you steal the lead.": "किसी चाल की शुरुआत में तुम 31 या अधिक जीते अंकों का दावा करके हाथ जीत सकते हो — गलत दावा विरोधी को दो खेल अंक देता है। हाथ में तीन तुरुप बुरा होते हैं और हाथ तुरंत जिताते हैं; तीन इक्के या एक रंग के तीन पत्ते (मोलोद्का) चाल छीनने देते हैं।",
-        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "हाथ जीतने पर एक खेल अंक मिलता है। जो खिलाड़ी पहले 3 खेल अंकों तक पहुँचे वह मैच जीतता है, और अधिकतम सात हाथ खेले जाते हैं।"
+        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "हाथ जीतने पर एक खेल अंक मिलता है। जो खिलाड़ी पहले 3 खेल अंकों तक पहुँचे वह मैच जीतता है, और अधिकतम सात हाथ खेले जाते हैं।",
+        "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "समूहसंप के साथ बिंदु कार्ड ले जाएँ. नेता कई कार्ड एक सूट के हैं यदि वे एक साथ डाल सकते हैं.",
+        "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "चिड़ी का एक अट्ठा ले जाएँ. एक-एककार्ड ले जाएँ सिर्फ एक कार्ड को जवाब में.",
+        "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "एक कम कार्ड देने से पहले, एक और कार्ड बनाने से ज़्यादा जीत हासिल होती है ।",
+        "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "ईंट का दस और नहला को एकसाथ ले जाएँ. अब दूसरे खिलाड़ी को दो कार्ड के साथ जवाब देना होगा और दोनों को चाल जीतने के लिए हरा देना होगा."
       },
       "client_strings": {
         "bura_button": "बुरा घोषित करो",
@@ -4572,7 +4596,11 @@
         "Three cards each from a 36-card pack: ace, ten, king, queen, jack, 9, 8, 7, 6. In your captured tricks, aces score 11, tens 10, kings 4, queens 3 and jacks 2. The turned-up card sets trump.": "ثلاث أوراق لكل لاعب من رزمة من 36 ورقة: آس، عشرة، ملك، ملكة، ولد، 9، 8، 7، 6. في الأكلات التي تأسرها، يساوي الآس 11، والعشرة 10، والملك 4، والملكة 3، والولد 2. الورقة المكشوفة تحدد نوع الحكم.",
         "The leader may lead one, two or three cards of one suit together. To win the trick you must beat every card led, with a higher card of its suit or with a trump. The trick winner draws first and leads next.": "يمكن للبادئ أن يلعب ورقة أو ورقتين أو ثلاثًا من نوع واحد معًا. وللفوز بالأكلة يجب أن تهزم كل ورقة ملعوبة بورقة أعلى من نوعها أو بورقة حكم. فائز الأكلة يسحب أولًا ويبدأ التالية.",
         "At the start of a trick you may claim 31 or more captured points to win the deal — a wrong claim gives your opponent two game points. Three trumps in hand are a Bura and win the deal at once; three aces or three cards of one suit (a molodka) let you steal the lead.": "في بداية أكلة يمكنك ادعاء 31 نقطة مأسورة أو أكثر للفوز بالجولة — والادعاء الخاطئ يمنح خصمك نقطتين. ثلاث أوراق حكم في اليد هي بورا وتفوز بالجولة فورًا؛ وثلاثة آسات أو ثلاث أوراق من نوع واحد (مولودكا) تتيح لك انتزاع البدء.",
-        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "الفوز بجولة يساوي نقطة لعبة واحدة. أول لاعب يصل إلى 3 نقاط يفوز بالمباراة، وتُلعب سبع جولات كحد أقصى."
+        "A deal win scores one game point. The first player to 3 game points wins the match, and at most seven deals are played.": "الفوز بجولة يساوي نقطة لعبة واحدة. أول لاعب يصل إلى 3 نقاط يفوز بالمباراة، وتُلعب سبع جولات كحد أقصى.",
+        "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit.": "جمع بطاقات نقطة في الحيل. يمكن للقائد وضع عدة بطاقات معا إذا كانت تنتمي إلى دعوى واحدة.",
+        "Lead a single eight of clubs. A one-card lead needs only one card in reply.": "قيادة ثمانية واحدة من الأندية. يحتاج الرصاص بطاقة واحدة فقط بطاقة واحدة في الرد.",
+        "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.": "الإجابة مع سبعة من الماس. التخلي عن بطاقة منخفضة يبقي بطاقات قيمة مرة أخرى لخدعة أكثر ربحا.",
+        "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.": "قيادة عشرة وتسعة من الماس معا. الآن يجب على اللاعب الآخر الإجابة ببطاقتين والفوز على كليهما للفوز بالخدعة."
       },
       "client_strings": {
         "bura_button": "أعلن بورا",
@@ -4781,5 +4809,37 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect point cards in tricks. The leader can put out several cards together if they belong to one suit."
+      },
+      {
+        "text": "Lead a single eight of clubs. A one-card lead needs only one card in reply.",
+        "move": {
+          "lead": [
+            "8C"
+          ]
+        }
+      },
+      {
+        "text": "Answer with the seven of diamonds. Giving up a low card keeps valuable cards back for a more winnable trick.",
+        "move": {
+          "play": [
+            "7D"
+          ]
+        }
+      },
+      {
+        "text": "Lead the ten and nine of diamonds together. Now the other player must answer with two cards and beat both to win the trick.",
+        "move": {
+          "lead": [
+            "10D",
+            "9D"
+          ]
+        }
+      }
+    ]
   }
 }

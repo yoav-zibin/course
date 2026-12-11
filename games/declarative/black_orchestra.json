@@ -773,7 +773,11 @@
       "game_ui_rules": "في نسخة BuildPlay هذه يبدأ اللاعب الأول. في دورك اختر الهجوم أو رفع الدروع أو الإصلاح. يضرب التهديد بعد آخر دور في الجولة ثم تعود الدروع إلى الصفر. أحرز 9 نقاط تقدّم للفوز فورًا. يخسر الفريق إذا نفدت صحته أو انتهت الجولة السابعة أولًا.",
       "tutorial_strings": {
         "A cooperative version of Black Orchestra: the whole team attacks, defends and repairs to beat the threat together.": "نسخة تعاونية من Black Orchestra: يهاجم الفريق كله ويدافع ويصلح ليهزموا التهديد معًا.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "الوصول إلى هدف تقدم الفريق قبل نفاد الصحة المشتركة. الجميع يفوز أو يخسر معا.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "هجوم لإضافة التقدم. هناك هدف مشترك ، لذلك هذا يساعد الفريق بأكمله.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "الهجوم الثاني يضيف المزيد من التقدم ، ولكن الجولة تجلب أيضا حدث. مشاهدة الصحة المشتركة وكذلك عداد التقدم.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "رفع درع بدلا من الهجوم مرة أخرى. يمكن أن تمتص الضرر من الحدث التالي وشراء الفريق جولة أخرى."
       },
       "client_strings": {
         "act_attack": "هجوم",
@@ -816,7 +820,11 @@
       "game_ui_rules": "In dieser BuildPlay-Variante beginnt Platz 1. Wähle in deinem Zug Angreifen, Schilde hoch oder Reparieren. Die Bedrohung greift nach dem letzten Zug der Runde an, dann wird der Schild zurückgesetzt. Bei 9 Fortschritt gewinnt ihr sofort. Das Team verliert, wenn die Gesundheit auf null fällt oder die siebte Runde zuerst endet.",
       "tutorial_strings": {
         "A cooperative version of Black Orchestra: the whole team attacks, defends and repairs to beat the threat together.": "Eine kooperative Version von Black Orchestra: Das ganze Team greift an, verteidigt und repariert, um die Bedrohung gemeinsam zu besiegen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Erreichen Sie das Fortschrittsziel des Teams, bevor seine gemeinsame Gesundheit abläuft. Jeder gewinnt oder verliert zusammen.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "Angriff, um Fortschritt hinzuzufügen. Es gibt ein gemeinsames Ziel, so dass dies dem gesamten Team hilft.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "Der zweite Angriff bringt mehr Fortschritte, aber die Runde bringt auch ein Ereignis. Achten Sie auf die gemeinsame Gesundheit sowie den Fortschrittszähler.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Erhöhen Sie einen Schild, anstatt erneut anzugreifen. Er kann Schäden vom nächsten Event absorbieren und dem Team eine weitere Runde kaufen."
       },
       "client_strings": {
         "act_attack": "Angreifen",
@@ -859,7 +867,11 @@
       "game_ui_rules": "En esta variante de BuildPlay, empieza el asiento 1. En tu turno, elige Atacar, Subir escudos o Reparar. La amenaza golpea tras el último turno de la ronda y los escudos se reinician. Alcanza 9 de progreso para ganar de inmediato. El equipo pierde si la salud llega a cero o termina antes la séptima ronda.",
       "tutorial_strings": {
         "A cooperative version of Black Orchestra: the whole team attacks, defends and repairs to beat the threat together.": "Una versión cooperativa de Black Orchestra: todo el equipo ataca, defiende y repara para vencer juntos a la amenaza.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Llegar al objetivo de progreso del equipo antes de que su salud compartida se agote. Todos ganan o pierden juntos.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "Ataque para agregar progreso. Hay un objetivo compartido, por lo que esto ayuda a todo el equipo.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "El segundo ataque añade más progreso, pero la ronda también trae un evento. Observe la salud compartida, así como el contador de progreso.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levantar un escudo en lugar de atacar de nuevo. Puede absorber el daño del próximo evento y comprar al equipo otra ronda."
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -902,7 +914,11 @@
       "game_ui_rules": "Dans cette variante BuildPlay, la place 1 commence. À votre tour, choisissez Attaquer, Lever les boucliers ou Réparer. La menace frappe après le dernier tour de la manche, puis le bouclier retombe à zéro. Atteignez 9 de progression pour gagner immédiatement. L’équipe perd si la santé tombe à zéro ou si la septième manche se termine avant la victoire.",
       "tutorial_strings": {
         "A cooperative version of Black Orchestra: the whole team attacks, defends and repairs to beat the threat together.": "Une version coopérative de Black Orchestra : toute l'équipe attaque, défend et répare pour vaincre ensemble la menace.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Atteindre la cible de progrès de l'équipe avant que sa santé commune ne s'épuise. Tout le monde gagne ou perd ensemble.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "Attaque pour ajouter des progrès. Il y a une cible partagée, donc cela aide toute l'équipe.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "La deuxième attaque ajoute plus de progrès, mais le tour apporte également un événement. Regardez la santé partagée ainsi que le compteur de progrès.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levez un bouclier au lieu d'attaquer à nouveau. Il peut absorber les dommages du prochain événement et acheter l'équipe une autre ronde."
       },
       "client_strings": {
         "act_attack": "Attaquer",
@@ -945,7 +961,11 @@
       "game_ui_rules": "इस BuildPlay रूप में खिलाड़ी 1 शुरू करता है। अपनी बारी में हमला, ढाल या मरम्मत चुनें। राउंड में आखिरी खिलाड़ी के बाद ख़तरा वार करता है और ढाल हट जाती है। प्रगति 9 होते ही जीत मिलती है। सेहत शून्य होने पर या सातवाँ राउंड पहले खत्म होने पर टीम हार जाती है।",
       "tutorial_strings": {
         "A cooperative version of Black Orchestra: the whole team attacks, defends and repairs to beat the threat together.": "Black Orchestra का सहयोगी संस्करण: पूरी टीम हमला, बचाव और मरम्मत करके मिलकर ख़तरे को हराती है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "टीम के साझा स्वास्थ्य बाहर निकलने से पहले प्रगति लक्ष्य पर पहुँच जाओ. हर कोई जीतता है या एक साथ खेलता है.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "प्रगति जोड़ने के लिए हमला. वहाँ एक साझा लक्ष्य है, तो यह पूरी टीम को मदद करता है.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "दूसरे हमले में और भी तरक्की होती जा रही है, लेकिन चारों तरफ एक घटना भी आती है ।",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "हमला करने के बजाय एक ढाल बनाइए ।"
       },
       "client_strings": {
         "act_attack": "हमला करें",
@@ -988,7 +1008,11 @@
       "game_ui_rules": "Nesta variante BuildPlay, começa o lugar 1. No teu turno, escolhe Atacar, Erguer escudos ou Reparar. A ameaça ataca após a última jogada da ronda e os escudos voltam a zero. Chega a 9 de progresso para vencer de imediato. A equipa perde se a saúde chegar a zero ou se a sétima ronda terminar primeiro.",
       "tutorial_strings": {
         "A cooperative version of Black Orchestra: the whole team attacks, defends and repairs to beat the threat together.": "Uma versão cooperativa de Black Orchestra: toda a equipa ataca, defende e repara para vencer a ameaça em conjunto.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "Alcance o alvo de progresso da equipe antes que a sua saúde compartilhada acabe. Todos ganham ou perdem juntos.",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "Ataque para adicionar progresso. Há um alvo compartilhado, por isso, isso ajuda a equipe inteira.",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "O segundo ataque adiciona mais progresso, mas a rodada também traz um evento. Assista à saúde compartilhada, bem como ao contador de progresso.",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "Levante um escudo em vez de atacar novamente. Ele pode absorver danos do próximo evento e comprar a equipe outra rodada."
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -1031,7 +1055,11 @@
       "game_ui_rules": "在此 BuildPlay 变体中，1 号玩家先行动。轮到你时，选择攻击、举起护盾或修复。本轮最后一名玩家行动后，威胁反击，之后护盾清零。进度达到 9 即获胜。如果生命降至零或第 7 轮先结束，则全队失败。",
       "tutorial_strings": {
         "A cooperative version of Black Orchestra: the whole team attacks, defends and repairs to beat the threat together.": "Black Orchestra的合作版：全队一起进攻、防守和修复，共同击败威胁。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Reach the team's progress target before its shared health runs out. Everyone wins or loses together.": "达到团队的进度目标 共同健康就耗尽了 每个人都会一起赢或者输",
+        "Attack to add progress. There is a shared target, so this helps the whole team.": "攻击可以增加进度。 有一个共同的目标, 这样可以帮助整个团队。",
+        "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.": "第二起袭击增加了更多进展,但这一轮也带来了一个事件。 观察共同的健康以及进步的反面。 这场袭击也带来了一个事件。",
+        "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.": "它可以吸收下一次事件造成的破坏 再买一回合"
       },
       "client_strings": {
         "act_attack": "进攻",
@@ -1068,5 +1096,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-black_orchestra"
+  "game_addition_request_id_and_secret": "unpublished-example-black_orchestra",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach the team's progress target before its shared health runs out. Everyone wins or loses together."
+      },
+      {
+        "text": "Attack to add progress. There is a shared target, so this helps the whole team.",
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "text": "The second attack adds more progress, but the round also brings an event. Watch the shared health as well as the progress counter.",
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "text": "Raise a shield instead of attacking again. It can absorb damage from the next event and buy the team another round.",
+        "move": {
+          "defend": 1
+        }
+      }
+    ]
+  }
 }

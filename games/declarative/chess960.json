@@ -4272,7 +4272,11 @@
       "game_ui_rules": "اختر قطعة مميزة ثم مربع وصول محدد. للتبييت، اختر الملك ثم القلعة ذات الإطار الأزرق. عندما يصل البيدق إلى الصف الأخير، اختر قطعة الترقية.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج 960 يخلط الصف الخلفي في واحد من 960 وضعًا ابتدائيًا، لذا تبدأ كل مباراة بشكل مختلف. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
+        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج 960 يخلط الصف الخلفي في واحد من 960 وضعًا ابتدائيًا، لذا تبدأ كل مباراة بشكل مختلف. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+        "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "كش ملك الملك الخصم. تغيير رتبة البداية الخلفية المتغيرة التي تحتاج القطع إلى طريق للعب.",
+        "Advance the c-pawn one square. This clears c2 for a piece behind it.": "تقدم مربع c-pawn واحد. هذا يمسح c2 لقطعة وراء ذلك.",
+        "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "الأسود السلف مربع واحد البيدق ويحرر a7. قراءة رتبة الظهر الفعلية قبل التخطيط لفتحات المعتادة.",
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "نقل قطعة على a1 إلى c2. جعل خطوة البيدق افتتاح هذه الساحة المتاحة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4308,7 +4312,11 @@
       "game_ui_rules": "Wähle eine markierte Figur und dann ein markiertes Zielfeld. Wähle für die Rochade zuerst den König und dann den blau umrandeten Turm. Erreicht ein Bauer die letzte Reihe, wähle die Umwandlungsfigur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "Schach960 mischt die Grundreihe in eine von 960 Startpositionen, sodass jede Partie anders beginnt. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
+        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "Schach960 mischt die Grundreihe in eine von 960 Startpositionen, sodass jede Partie anders beginnt. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+        "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "Schachmat der gegnerische König. Der gemischte Start zurück Rang ändert, welche Stücke brauchen eine Route ins Spiel.",
+        "Advance the c-pawn one square. This clears c2 for a piece behind it.": "Das c-pawn ein Quadrat voranbringen. Das klärt c2 für ein Stück dahinter.",
+        "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "Schwarz geht das a-pawn ein Quadrat voran und befreit a7. Lesen Sie den eigentlichen Back-Rank vor der Planung der üblichen Öffnungen.",
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Bewegen Sie das Stück auf a1 zu c2. Durch den öffnenden Schachzug wurde dieses Quadrat verfügbar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4344,7 +4352,11 @@
       "game_ui_rules": "Elige una pieza resaltada y luego una casilla marcada. Para enrocar, elige el rey y luego la torre marcada en azul. Cuando un peón llegue a la última fila, elige la pieza de promoción.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez 960 mezcla la primera fila en una de 960 posiciones iniciales, así que cada partida empieza distinto. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
+        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez 960 mezcla la primera fila en una de 960 posiciones iniciales, así que cada partida empieza distinto. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+        "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "Jaque mate el rey contrario. El barajado empezando atrás rango cambia qué piezas necesitan una ruta en juego.",
+        "Advance the c-pawn one square. This clears c2 for a piece behind it.": "Avance el bostezo c un cuadrado. Esto limpia c2 para una pieza detrás de él.",
+        "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "Black avanza el a-pawn un cuadrado y libera a7. Lea el rango real de atrás antes de planificar las aperturas habituales.",
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Mueva la pieza a 1 a c2. El movimiento de peón de apertura hizo disponible este cuadrado."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4380,7 +4392,11 @@
       "game_ui_rules": "Choisissez une pièce en surbrillance, puis une case marquée. Pour roquer, choisissez le roi puis la tour encadrée en bleu. Lorsqu’un pion atteint la dernière rangée, choisissez sa pièce de promotion.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs 960 mélangent la dernière rangée dans l'une des 960 positions de départ, donc chaque partie commence différemment. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
+        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs 960 mélangent la dernière rangée dans l'une des 960 positions de départ, donc chaque partie commence différemment. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+        "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "Vérifiez le roi adverse. Le rang de départ serré change les morceaux qui ont besoin d'un itinéraire en jeu.",
+        "Advance the c-pawn one square. This clears c2 for a piece behind it.": "Avancez le c-pawn un carré. Cela efface c2 pour une pièce derrière.",
+        "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "Black avance le a-pawn un carré et libère a7. Lisez le rang antérieur réel avant de planifier les ouvertures habituelles.",
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Déplacez la pièce sur a1 à c2. Le pion d'ouverture a rendu ce carré disponible."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4416,7 +4432,11 @@
       "game_ui_rules": "पहले चमकती गोटी चुनें, फिर चिह्नित खाने को चुनें। कैसलिंग के लिए पहले राजा चुनें, फिर नीले घेरे वाला हाथी। प्यादा आखिरी पंक्ति तक पहुँचे तो पदोन्नति की गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "शतरंज 960 पिछली पंक्ति को 960 शुरुआती स्थितियों में से एक में फेरबदल करता है, इसलिए हर खेल अलग तरीके से शुरू होता है। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "शतरंज 960 पिछली पंक्ति को 960 शुरुआती स्थितियों में से एक में फेरबदल करता है, इसलिए हर खेल अलग तरीके से शुरू होता है। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "विरोधी राजा की जाँच करें। वापस रैंक शुरू हो गया परिवर्तन जो खेलने के लिए एक रास्ते की जरूरत है।",
+        "Advance the c-pawn one square. This clears c2 for a piece behind it.": "C-paple एक वर्ग को उन्नत करता है. यह स्पष्ट है एक टुकड़ा के लिए एक टुकड़ा के लिए.",
+        "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "ब्लैक प्रेस एक वर्ग और 707 मुक्त. हमेशा खोलने की योजना बनाने से पहले वास्तव में वापस स्थान पढ़ें.",
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "टुकड़ा को सी2 में ले जाएँ."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4452,7 +4472,11 @@
       "game_ui_rules": "Escolha uma peça realçada e depois uma casa marcada. Para rocar, escolha o rei e depois a torre contornada a azul. Quando um peão chegar à última fileira, escolha a peça de promoção.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez 960 embaralha a fileira inicial numa de 960 posições, por isso cada partida começa de forma diferente. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
+        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez 960 embaralha a fileira inicial numa de 960 posições, por isso cada partida começa de forma diferente. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+        "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "O rei oposto, que está a começar a mudar de posição, precisa de uma rota para o jogo.",
+        "Advance the c-pawn one square. This clears c2 for a piece behind it.": "Avance o c-pawn um quadrado. Isto elimina c2 por uma peça atrás dele.",
+        "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "Preto avança o a-pawn um quadrado e liberta a7. Leia o verdadeiro back rank antes de planejar as aberturas habituais.",
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "Mova a peça em a1 para c2. O movimento de peão de abertura tornou este quadrado disponível."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4488,7 +4512,11 @@
       "game_ui_rules": "先选高亮棋子，再选标记的目标格。王车易位时先选王，再选带蓝色边框的车。兵到达底线时，选择升变棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "菲舍尔随机棋将底线棋子洗成 960 种开局之一,因此每局开局都不同。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "Chess960 shuffles the back rank into one of 960 starting positions, so every game opens differently. Two players command full armies on an 8 by 8 board of alternating squares.": "菲舍尔随机棋将底线棋子洗成 960 种开局之一,因此每局开局都不同。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play.": "将对方国王将军将军将军, 换了后排的顺序, 需要使用一条路线来操作 。",
+        "Advance the c-pawn one square. This clears c2 for a piece behind it.": "推进C -bawn的1方形,这可以清除C2的后面一块",
+        "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.": "黑头黑尾先行开关,然后放A7。 在计划通常的开口前先读一下实际的后排。",
+        "Move the piece on a1 to c2. The opening pawn move made this square available.": "将 a1 上的片段移动到 C2 。 开端当当器移动使此方块可用 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4518,5 +4546,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-chess960"
+  "game_addition_request_id_and_secret": "unpublished-example-chess960",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king. The shuffled starting back rank changes which pieces need a route into play."
+      },
+      {
+        "text": "Advance the c-pawn one square. This clears c2 for a piece behind it.",
+        "move": {
+          "from": 10,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black advances the a-pawn one square and frees a7. Read the actual back rank before planning the usual openings.",
+        "move": {
+          "from": 48,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Move the piece on a1 to c2. The opening pawn move made this square available.",
+        "move": {
+          "from": 0,
+          "to": 10,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

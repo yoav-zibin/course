@@ -115,7 +115,12 @@
       "game_logic_rules": "Pon nombre a una carta y dale un poder: +2 suma dos, ↔ toma un punto del siguiente jugador si tiene y añade uno, y ◆ cobra el bote. Cada otra jugada añade uno al bote. Tras crear una carta por persona, juega cualquiera. Gana el mayor marcador tras 16 acciones.",
       "game_ui_rules": "Edita el nombre sugerido y elige un poder. Cuando todos hayan creado una carta, toca una carta resaltada para jugarla. Las cartas se pueden volver a usar. La mesa muestra el siguiente turno, el banco y el resultado.",
       "tutorial_strings": {
-        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "Pon nombre a una carta y dale un poder: +2 suma dos, ↔ toma un punto del siguiente jugador si tiene y añade uno, y ◆ cobra el bote. Cada otra jugada añade uno al bote. Tras crear una carta por persona, juega cualquiera. Gana el mayor marcador tras 16 acciones."
+        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "Pon nombre a una carta y dale un poder: +2 suma dos, ↔ toma un punto del siguiente jugador si tiene y añade uno, y ◆ cobra el bote. Cada otra jugada añade uno al bote. Tras crear una carta por persona, juega cualquiera. Gana el mayor marcador tras 16 acciones.",
+        "Highest score after 16 actions wins.": "Gana el mayor marcador tras 16 acciones.",
+        "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "Jugador 1 · “Lantern”. Nombre la tarjeta Linterna y darle el poder de más de dos. Será una manera confiable de anotar una vez que todos han creado una tarjeta.",
+        "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "Jugador 2 · “Pickpocket”. Pickpocket obtiene una potencia diferente. Puede tomar un punto del siguiente jugador si ese jugador tiene uno y luego añadir un punto.",
+        "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "Jugador 3 · “Treasure Chest”. Dale a Treasure Chest el poder bancario. Su valor depende del banco compartido cuando alguien lo juega.",
+        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "Jugador 1 · Treasure Chest · +3 puntos. Juega al Cofre del Tesoro mientras que el banco contiene tres puntos. Todo el mundo puede utilizar una carta creada, incluso cuando alguien más la nombró. Puntuación 3 · 0 · 0."
       },
       "client_strings": {
         "choose": "Toca una carta para jugarla",
@@ -153,7 +158,12 @@
       "game_logic_rules": "Nommez une carte et donnez-lui un pouvoir. +2 rapporte deux points, ↔ prend si possible un point au joueur suivant et en ajoute un, ◆ prend la réserve. Chaque autre action alimente la réserve. Créez une carte chacun, puis jouez la carte de votre choix. Plus haut total après 16 actions.",
       "game_ui_rules": "Modifiez le nom proposé, puis choisissez un pouvoir. Quand chacun a créé une carte, touchez une carte en surbrillance pour la jouer. Les cartes restent disponibles après usage. La table indique le prochain tour, la banque et le résultat.",
       "tutorial_strings": {
-        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "Nommez une carte et donnez-lui un pouvoir. +2 rapporte deux points, ↔ prend si possible un point au joueur suivant et en ajoute un, ◆ prend la réserve. Chaque autre action alimente la réserve. Créez une carte chacun, puis jouez la carte de votre choix. Plus haut total après 16 actions."
+        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "Nommez une carte et donnez-lui un pouvoir. +2 rapporte deux points, ↔ prend si possible un point au joueur suivant et en ajoute un, ◆ prend la réserve. Chaque autre action alimente la réserve. Créez une carte chacun, puis jouez la carte de votre choix. Plus haut total après 16 actions.",
+        "Highest score after 16 actions wins.": "Nommez une carte et donnez-lui un pouvoir. +2 rapporte deux points, ↔ prend si possible un point au joueur suivant et en ajoute un, ◆ prend la réserve. Chaque autre action alimente la réserve. Créez une carte chacun, puis jouez la carte de votre choix. Plus haut total après 16 actions.",
+        "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "Joueur 1 · “Lantern”. Nommez la carte Lantern et donnez-lui la puissance plus-deux. Ce sera une façon fiable de marquer une fois que tout le monde a créé une carte.",
+        "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "Joueur 2 · “Pickpocket”. Pickpocket obtient une puissance différente. Il peut prendre un point du prochain joueur si ce joueur en a un et ensuite ajouter un point.",
+        "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "Joueur 3 · “Treasure Chest”. Donnez au trésor le pouvoir de la banque. Sa valeur dépend de la banque partagée quand quelqu'un joue.",
+        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "Joueur 1 · Treasure Chest · +3 points. Jouer Treasure Chest pendant que la banque contient trois points. Tout le monde peut utiliser une carte créée, même quand quelqu'un d'autre l'a nommée. Score 3 · 0 · 0."
       },
       "client_strings": {
         "choose": "Touchez une carte pour la jouer",
@@ -191,7 +201,12 @@
       "game_logic_rules": "Benenne eine Karte und gib ihr eine Kraft. +2 bringt zwei Punkte, ↔ nimmt dem nächsten Spieler wenn möglich einen Punkt ab und bringt einen hinzu, ◆ leert die Kasse. Andere Züge füllen die Kasse. Nach der Kartenerstellung darfst du jede Karte spielen. Nach 16 Aktionen gewinnt der Höchstwert.",
       "game_ui_rules": "Ändere den vorgeschlagenen Kartennamen und wähle eine Kraft. Wenn alle eine Karte erstellt haben, tippe zum Spielen auf eine hervorgehobene Karte. Karten bleiben nach Gebrauch verfügbar. Der Tisch zeigt den nächsten Zug, die Bank und das Ergebnis.",
       "tutorial_strings": {
-        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "Benenne eine Karte und gib ihr eine Kraft. +2 bringt zwei Punkte, ↔ nimmt dem nächsten Spieler wenn möglich einen Punkt ab und bringt einen hinzu, ◆ leert die Kasse. Andere Züge füllen die Kasse. Nach der Kartenerstellung darfst du jede Karte spielen. Nach 16 Aktionen gewinnt der Höchstwert."
+        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "Benenne eine Karte und gib ihr eine Kraft. +2 bringt zwei Punkte, ↔ nimmt dem nächsten Spieler wenn möglich einen Punkt ab und bringt einen hinzu, ◆ leert die Kasse. Andere Züge füllen die Kasse. Nach der Kartenerstellung darfst du jede Karte spielen. Nach 16 Aktionen gewinnt der Höchstwert.",
+        "Highest score after 16 actions wins.": "Benenne eine Karte und gib ihr eine Kraft. +2 bringt zwei Punkte, ↔ nimmt dem nächsten Spieler wenn möglich einen Punkt ab und bringt einen hinzu, ◆ leert die Kasse. Andere Züge füllen die Kasse. Nach der Kartenerstellung darfst du jede Karte spielen. Nach 16 Aktionen gewinnt der Höchstwert.",
+        "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "Spieler 1 · “Lantern”. Nennen Sie die Laterne und geben Sie ihr die Plus-Zwei Macht. Es wird eine zuverlässige Möglichkeit, um zu punkten, sobald jeder eine Karte erstellt hat.",
+        "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "Spieler 2 · “Pickpocket”. Taschendiebstahl erhält eine andere Macht. Es kann einen Punkt vom nächsten Spieler nehmen, wenn dieser Spieler einen hat und dann einen Punkt hinzufügen.",
+        "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "Spieler 3 · “Treasure Chest”. Geben Sie Schatzkiste die Bank Macht. Sein Wert hängt von der gemeinsamen Bank, wenn jemand spielt.",
+        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "Spieler 1 · Treasure Chest · +3 Punkte. Spielen Schatzkiste, während die Bank enthält drei Punkte. Jeder kann eine erstellte Karte verwenden, auch wenn jemand anderes sie benannt. Punktestand 3 · 0 · 0."
       },
       "client_strings": {
         "choose": "Tippe auf eine Karte, um sie zu spielen",
@@ -229,7 +244,12 @@
       "game_logic_rules": "Dê um nome e um poder à sua carta. +2 vale dois pontos, ↔ tira um ponto do próximo jogador se possível e acrescenta um, e ◆ recolhe o banco. As outras jogadas abastecem o banco. Depois de todos criarem uma carta, escolha qualquer uma para jogar. Maior pontuação após 16 ações vence.",
       "game_ui_rules": "Edite o nome sugerido e escolha um poder. Depois que todos criarem uma carta, toque numa carta destacada para jogá-la. As cartas continuam disponíveis após o uso. A mesa mostra a próxima vez, o banco e o resultado.",
       "tutorial_strings": {
-        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "Dê um nome e um poder à sua carta. +2 vale dois pontos, ↔ tira um ponto do próximo jogador se possível e acrescenta um, e ◆ recolhe o banco. As outras jogadas abastecem o banco. Depois de todos criarem uma carta, escolha qualquer uma para jogar. Maior pontuação após 16 ações vence."
+        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "Dê um nome e um poder à sua carta. +2 vale dois pontos, ↔ tira um ponto do próximo jogador se possível e acrescenta um, e ◆ recolhe o banco. As outras jogadas abastecem o banco. Depois de todos criarem uma carta, escolha qualquer uma para jogar. Maior pontuação após 16 ações vence.",
+        "Highest score after 16 actions wins.": "Dê um nome e um poder à sua carta. +2 vale dois pontos, ↔ tira um ponto do próximo jogador se possível e acrescenta um, e ◆ recolhe o banco. As outras jogadas abastecem o banco. Depois de todos criarem uma carta, escolha qualquer uma para jogar. Maior pontuação após 16 ações vence.",
+        "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "Jogador 1 · “Lantern”. Nomea a Lanterna de cartão e dá-lhe a potência mais-dois. Será uma maneira confiável de marcar uma vez que todos criaram uma carta.",
+        "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "Jogador 2 · “Pickpocket”. O pickpocket recebe uma potência diferente. Pode levar um ponto do próximo jogador se aquele jogador tem um e, em seguida, adicionar um ponto.",
+        "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "Jogador 3 · “Treasure Chest”. Dê ao Tesouro o poder do banco. O seu valor depende do banco compartilhado quando alguém o toca.",
+        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "Jogador 1 · Treasure Chest · +3 pontos. Jogue o Tesouro Peito enquanto o banco contém três pontos. Todos podem usar um cartão criado, mesmo quando alguém o nomeou. Pontuação 3 · 0 · 0."
       },
       "client_strings": {
         "choose": "Toque numa carta para jogá-la",
@@ -267,7 +287,12 @@
       "game_logic_rules": "为卡牌命名并选择能力。+2 得两分，↔ 从下一位有分的玩家拿一分并额外得一分，◆ 领取公共分池。其他出牌给分池加一。每人造一张后，回合中可任选一张。16次行动后最高分获胜。",
       "game_ui_rules": "编辑建议的卡牌名称，再选择一种能力。每人制作一张卡牌后，点按任意高亮卡牌即可打出。已打出的卡牌仍可使用。牌桌会显示下一位玩家、奖池和结果。",
       "tutorial_strings": {
-        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "为卡牌命名并选择能力。+2 得两分，↔ 从下一位有分的玩家拿一分并额外得一分，◆ 领取公共分池。其他出牌给分池加一。每人造一张后，回合中可任选一张。16次行动后最高分获胜。"
+        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "为卡牌命名并选择能力。+2 得两分，↔ 从下一位有分的玩家拿一分并额外得一分，◆ 领取公共分池。其他出牌给分池加一。每人造一张后，回合中可任选一张。16次行动后最高分获胜。",
+        "Highest score after 16 actions wins.": "为卡牌命名并选择能力。+2 得两分，↔ 从下一位有分的玩家拿一分并额外得一分，◆ 领取公共分池。其他出牌给分池加一。每人造一张后，回合中可任选一张。16次行动后最高分获胜。",
+        "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "玩家 1 · “Lantern”. 命名绿灯侠并赋予它加2的能量。它将会是一个可靠的得分方法,一旦每个人都创建了一张卡。",
+        "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "玩家 2 · “Pickpocket”. 拾取器获得不同的电源。 如果下一个玩家有, 它可以从下一个玩家取一个点, 然后添加一个点 。",
+        "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "玩家 3 · “Treasure Chest”. 给宝藏胸股银行权力,它的价值取决于共同银行,当有人玩的时候。",
+        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "玩家 1 · Treasure Chest · +3 分. 银行存有三分时, 每个人都可以使用创建的卡片, 即使别人给它命名。 得分 3 · 0 · 0."
       },
       "client_strings": {
         "choose": "点按卡牌即可打出",
@@ -305,7 +330,12 @@
       "game_logic_rules": "कार्ड का नाम और शक्ति चुनें। +2 दो अंक देता है, ↔ अगले खिलाड़ी से संभव हो तो एक अंक लेकर एक और जोड़ता है, ◆ साझा भंडार लेता है। बाकी चालें भंडार में एक अंक जोड़ती हैं। सभी के कार्ड बनाने के बाद कोई भी कार्ड खेलें। 16 चालों बाद सबसे अधिक अंक जीतते हैं।",
       "game_ui_rules": "सुझाया गया कार्ड नाम बदलें और फिर उसकी शक्ति चुनें। सभी के एक कार्ड बनाने के बाद, खेलने के लिए किसी भी हाइलाइट किए गए कार्ड पर टैप करें। खेले गए कार्ड फिर उपलब्ध रहते हैं। बोर्ड पर अगली बारी, बैंक और नतीजा दिखता है।",
       "tutorial_strings": {
-        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "कार्ड का नाम और शक्ति चुनें। +2 दो अंक देता है, ↔ अगले खिलाड़ी से संभव हो तो एक अंक लेकर एक और जोड़ता है, ◆ साझा भंडार लेता है। बाकी चालें भंडार में एक अंक जोड़ती हैं। सभी के कार्ड बनाने के बाद कोई भी कार्ड खेलें। 16 चालों बाद सबसे अधिक अंक जीतते हैं।"
+        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "कार्ड का नाम और शक्ति चुनें। +2 दो अंक देता है, ↔ अगले खिलाड़ी से संभव हो तो एक अंक लेकर एक और जोड़ता है, ◆ साझा भंडार लेता है। बाकी चालें भंडार में एक अंक जोड़ती हैं। सभी के कार्ड बनाने के बाद कोई भी कार्ड खेलें। 16 चालों बाद सबसे अधिक अंक जीतते हैं।",
+        "Highest score after 16 actions wins.": "कार्ड का नाम और शक्ति चुनें। +2 दो अंक देता है, ↔ अगले खिलाड़ी से संभव हो तो एक अंक लेकर एक और जोड़ता है, ◆ साझा भंडार लेता है। बाकी चालें भंडार में एक अंक जोड़ती हैं। सभी के कार्ड बनाने के बाद कोई भी कार्ड खेलें। 16 चालों बाद सबसे अधिक अंक जीतते हैं।",
+        "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "खिलाड़ी 1 · “Lantern”. कार्ड Lande नाम और इसे जमा 2 शक्ति दे. यह एक बार प्रत्येक कार्ड बनाया है एक बार अंक के लिए एक विश्वसनीय तरीका होगा.",
+        "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "खिलाड़ी 2 · “Pickpocket”. पिकॉट भिन्न शक्ति हो जाता है. यह अगले खिलाड़ी से एक बिन्दु ले सकता है यदि खिलाड़ी एक है और फिर एक बिन्दु जोड़ सकता है.",
+        "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "खिलाड़ी 3 · “Treasure Chest”. बैंक शक्ति को अनमोल दीजिए ।",
+        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "खिलाड़ी 1 · Treasure Chest · +3 अंक. बैंक में तीन मुद्दे होते हैं । स्कोर 3 · 0 · 0."
       },
       "client_strings": {
         "choose": "कार्ड खेलने के लिए उसे टैप करें",
@@ -343,7 +373,12 @@
       "game_logic_rules": "سمِّ بطاقة واختر قدرتها. يمنح +2 نقطتين، ويسحب ↔ نقطة من اللاعب التالي إن أمكن ويضيف نقطة، ويأخذ ◆ الرصيد المشترك. تزيد الحركات الأخرى الرصيد. بعد أن يصنع الجميع بطاقة، اختر أي بطاقة للعب. يفوز أعلى مجموع بعد 16 حركة.",
       "game_ui_rules": "عدّل اسم البطاقة المقترح ثم اختر قدرتها. بعد أن يصنع كل لاعب بطاقة، اضغط على أي بطاقة مميزة للعبها. تظل البطاقات متاحة بعد استخدامها. تعرض الطاولة الدور التالي ورصيد البنك والنتيجة.",
       "tutorial_strings": {
-        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "سمِّ بطاقة واختر قدرتها. يمنح +2 نقطتين، ويسحب ↔ نقطة من اللاعب التالي إن أمكن ويضيف نقطة، ويأخذ ◆ الرصيد المشترك. تزيد الحركات الأخرى الرصيد. بعد أن يصنع الجميع بطاقة، اختر أي بطاقة للعب. يفوز أعلى مجموع بعد 16 حركة."
+        "Name a card and assign a power: +2 scores two, ↔ takes a point from the next player if available and adds one, and ◆ collects the shared bank. Each other play adds one to the bank. Once everyone has made a card, choose any card on your turn. Highest score after 16 actions wins.": "سمِّ بطاقة واختر قدرتها. يمنح +2 نقطتين، ويسحب ↔ نقطة من اللاعب التالي إن أمكن ويضيف نقطة، ويأخذ ◆ الرصيد المشترك. تزيد الحركات الأخرى الرصيد. بعد أن يصنع الجميع بطاقة، اختر أي بطاقة للعب. يفوز أعلى مجموع بعد 16 حركة.",
+        "Highest score after 16 actions wins.": "سمِّ بطاقة واختر قدرتها. يمنح +2 نقطتين، ويسحب ↔ نقطة من اللاعب التالي إن أمكن ويضيف نقطة، ويأخذ ◆ الرصيد المشترك. تزيد الحركات الأخرى الرصيد. بعد أن يصنع الجميع بطاقة، اختر أي بطاقة للعب. يفوز أعلى مجموع بعد 16 حركة.",
+        "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.": "اللاعب 1 · “Lantern”. اسم بطاقة فانوس وإعطائها زائد اثنين السلطة. وسوف تكون وسيلة موثوقة لتسجيل مرة واحدة وقد خلق الجميع بطاقة.",
+        "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.": "اللاعب 2 · “Pickpocket”. يحصل النشال على قوة مختلفة. يمكن أن يستغرق نقطة من اللاعب التالي إذا كان هذا اللاعب لديه واحد ثم إضافة نقطة.",
+        "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.": "اللاعب 3 · “Treasure Chest”. أعط صندوق الكنز قوة البنك. تعتمد قيمته على البنك المشترك عندما يلعبه شخص ما.",
+        "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.": "اللاعب 1 · Treasure Chest · نقاط: +3. لعب صندوق الكنز في حين أن البنك يحتوي على ثلاث نقاط. يمكن للجميع استخدام بطاقة تم إنشاؤها ، حتى عندما يسميها شخص آخر. النتيجة 3 · 0 · 0."
       },
       "client_strings": {
         "choose": "اضغط على بطاقة للعبها",
@@ -1673,5 +1708,39 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-card_foundry"
+  "game_addition_request_id_and_secret": "example-package-card_foundry",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Highest score after 16 actions wins."
+      },
+      {
+        "text": "Player 1 · “Lantern”. Name the card Lantern and give it the plus-two power. It will be a reliable way to score once everyone has created a card.",
+        "move": {
+          "index": 0,
+          "entry": "Lantern"
+        }
+      },
+      {
+        "text": "Player 2 · “Pickpocket”. Pickpocket gets a different power. It can take a point from the next player if that player has one and then add a point.",
+        "move": {
+          "index": 1,
+          "entry": "Pickpocket"
+        }
+      },
+      {
+        "text": "Player 3 · “Treasure Chest”. Give Treasure Chest the bank power. Its value depends on the shared bank when someone plays it.",
+        "move": {
+          "index": 2,
+          "entry": "Treasure Chest"
+        }
+      },
+      {
+        "text": "Player 1 · Treasure Chest · +3 points. Play Treasure Chest while the bank contains three points. Everyone can use a created card, even when someone else named it. Score 3 · 0 · 0.",
+        "move": {
+          "index": 2
+        }
+      }
+    ]
+  }
 }

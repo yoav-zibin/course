@@ -968,7 +968,11 @@
       "game_ui_rules": "اضغط على نقطة مميزة لوضع قطعة. لتحريكها اضغط على القطعة ثم على وجهة مميزة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "ضعوا ثلاث قطع لكل لاعب بالتناوب على3×3. بعد الست تنقل قطعة لك لأي فتحة فارغة. ثلاث قطع أفقيًا أو عموديًا تفوز؛ الأقطار لا تحتسب. لا التقاط. التكرار الثالث لنفس الموضع واللاعب صاحب الدور يؤدي إلى التعادل."
+        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "ضعوا ثلاث قطع لكل لاعب بالتناوب على3×3. بعد الست تنقل قطعة لك لأي فتحة فارغة. ثلاث قطع أفقيًا أو عموديًا تفوز؛ الأقطار لا تحتسب. لا التقاط. التكرار الثالث لنفس الموضع واللاعب صاحب الدور يؤدي إلى التعادل.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "اصنع خطًا مستقيمًا من ثلاثة. ضع القطع أولاً ، ثم مررها على طول اتصالات اللوحة.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "اللاعب 1 · العب في الموضع 3\nالمطالبة بنقطة مفتوحة يمكن أن تسهم في أكثر من سطر واحد ممكن.",
+        "Player 2 · Play at position 4\nThe opponent places a piece of their own. Watch which lines have become blocked.": "اللاعب 2 · العب في الموضع 4\nالخصم يضع قطعة خاصة بهم. مشاهدة الخطوط التي أصبحت محظورة.",
+        "Player 1 · Play at position 2\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "اللاعب 1 · العب في الموضع 2\nإضافة قطعة ثانية. يمكن للزوج أن يهدد نقطة ثالثة ويجبر الخصم على الدفاع."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1004,7 +1008,11 @@
       "game_ui_rules": "Tippe auf einen markierten Punkt, um eine Figur zu setzen. Zum Ziehen tippe auf die Figur und dann auf ein markiertes Ziel.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
-        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "Setzt abwechselnd je drei Steine auf3×3. Danach ziehst du einen eigenen Stein auf ein beliebiges freies Loch. Drei waagerecht oder senkrecht gewinnen; Diagonalen zählen nicht. Kein Schlagen. Die dritte Wiederholung derselben Stellung mit demselben Zugrecht ist unentschieden."
+        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "Setzt abwechselnd je drei Steine auf3×3. Danach ziehst du einen eigenen Stein auf ein beliebiges freies Loch. Drei waagerecht oder senkrecht gewinnen; Diagonalen zählen nicht. Kein Schlagen. Die dritte Wiederholung derselben Stellung mit demselben Zugrecht ist unentschieden.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "Machen Sie eine gerade Linie von drei. Stellen Sie zuerst Stücke, dann schieben Sie sie entlang der Board-Verbindungen.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "Spieler 1 · Auf Feld 3 spielen\nAnspruch auf einen offenen Punkt, der zu mehr als einer möglichen Linie beitragen kann.",
+        "Player 2 · Play at position 4\nThe opponent places a piece of their own. Watch which lines have become blocked.": "Spieler 2 · Auf Feld 4 spielen\nDer Gegner platziert ein Stück ihres eigenen. Beobachten Sie, welche Linien blockiert wurden.",
+        "Player 1 · Play at position 2\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "Spieler 1 · Auf Feld 2 spielen\nFügen Sie ein zweites Stück. Ein Paar kann einen dritten Punkt bedrohen und den Gegner zwingen, zu verteidigen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1040,7 +1048,11 @@
       "game_ui_rules": "Toca un punto resaltado para colocar una ficha. Para moverla, toca la ficha y luego un destino resaltado.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "Coloca tres piezas por jugador alternadamente en 3×3. Tras colocar las seis, mueve una propia a cualquier hueco. Ganan tres propias en línea horizontal o vertical; diagonales no cuentan. No hay capturas. La tercera repetición de la misma posición y turno es un empate."
+        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "Coloca tres piezas por jugador alternadamente en 3×3. Tras colocar las seis, mueve una propia a cualquier hueco. Ganan tres propias en línea horizontal o vertical; diagonales no cuentan. No hay capturas. La tercera repetición de la misma posición y turno es un empate.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "Haga una línea recta de tres. Coloque las piezas primero, luego deslice a lo largo de las conexiones del tablero.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "Jugador 1 · Juega en la posición 3\nReclama un punto abierto que puede contribuir a más de una línea posible.",
+        "Player 2 · Play at position 4\nThe opponent places a piece of their own. Watch which lines have become blocked.": "Jugador 2 · Juega en la posición 4\nEl oponente coloca una pieza de su propia. Mira qué líneas se han bloqueado.",
+        "Player 1 · Play at position 2\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "Jugador 1 · Juega en la posición 2\nAñadir una segunda pieza. Un par puede amenazar un tercer punto y forzar al oponente a defender."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1076,7 +1088,11 @@
       "game_ui_rules": "Touchez un point en surbrillance pour poser un pion. Pour le déplacer, touchez-le puis choisissez une destination en surbrillance.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
-        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "Placez trois pièces chacun à tour de rôle sur 3×3. Ensuite déplacez une pièce vers tout trou vide. Trois pièces en ligne horizontale ou verticale gagnent ; pas les diagonales. Aucune capture. La troisième répétition de la même position et du même tour donne un match nul."
+        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "Placez trois pièces chacun à tour de rôle sur 3×3. Ensuite déplacez une pièce vers tout trou vide. Trois pièces en ligne horizontale ou verticale gagnent ; pas les diagonales. Aucune capture. La troisième répétition de la même position et du même tour donne un match nul.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "Faites une ligne droite de trois. Placez les morceaux d'abord, puis glissez-les le long des connexions de la planche.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "Joueur 1 · Jouer en position 3\nDéclarez un point ouvert qui peut contribuer à plus d'une ligne possible.",
+        "Player 2 · Play at position 4\nThe opponent places a piece of their own. Watch which lines have become blocked.": "Joueur 2 · Jouer en position 4\nL'adversaire place un morceau de leur propre. Regardez quelles lignes sont devenues bloquées.",
+        "Player 1 · Play at position 2\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "Joueur 1 · Jouer en position 2\nAjouter une deuxième pièce. Une paire peut menacer un troisième point et forcer l'adversaire à se défendre."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1112,7 +1128,11 @@
       "game_ui_rules": "गोटी रखने के लिए चमकते बिंदु पर टैप करें। गोटी चलाने के लिए पहले गोटी, फिर चमकते गंतव्य पर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "3×3 के नौ छेदों पर बारी-बारी तीन-तीन मोहरे रखें। छह रखने के बाद अपना एक मोहरा किसी भी खाली छेद में ले जाएँ। क्षैतिज या लंबवत तीन से जीतें; तिरछा नहीं गिना जाता। मारना नहीं है। समान स्थिति और समान खिलाड़ी की बारी तीसरी बार आए तो बराबरी होती है।"
+        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "3×3 के नौ छेदों पर बारी-बारी तीन-तीन मोहरे रखें। छह रखने के बाद अपना एक मोहरा किसी भी खाली छेद में ले जाएँ। क्षैतिज या लंबवत तीन से जीतें; तिरछा नहीं गिना जाता। मारना नहीं है। समान स्थिति और समान खिलाड़ी की बारी तीसरी बार आए तो बराबरी होती है।",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "तीनों की एक सीधी रेखा बनाएं। पहले टुकड़ों को रखें, फिर उन्हें बोर्ड के कनेक्शन के साथ स्लाइड करें।",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "खिलाड़ी 1 · स्थान 3 पर खेलें\nएक खुले बिंदु का दावा करें जो एक से अधिक संभावित लाइनों में योगदान दे सकता है।",
+        "Player 2 · Play at position 4\nThe opponent places a piece of their own. Watch which lines have become blocked.": "खिलाड़ी 2 · स्थान 4 पर खेलें\nविरोधी ने अपना एक टुकड़ा लगाया। देखें कि कौन सी लाइनों को अवरुद्ध किया गया है।",
+        "Player 1 · Play at position 2\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "खिलाड़ी 1 · स्थान 2 पर खेलें\nएक दूसरा टुकड़ा जोड़ें। एक जोड़ी तीसरे बिंदु को धमकी दे सकती है और प्रतिद्वंद्वी को बचाने के लिए मजबूर कर सकती है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1148,7 +1168,11 @@
       "game_ui_rules": "Toque num ponto destacado para colocar uma peça. Para movê-la, toque na peça e depois num destino destacado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "Coloque três peças por jogador alternadamente em3×3. Após colocar seis, mova uma sua a qualquer buraco vazio. Três em linha horizontal ou vertical vencem; diagonais não contam. Não há capturas. A terceira repetição da mesma posição e vez resulta em empate."
+        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "Coloque três peças por jogador alternadamente em3×3. Após colocar seis, mova uma sua a qualquer buraco vazio. Três em linha horizontal ou vertical vencem; diagonais não contam. Não há capturas. A terceira repetição da mesma posição e vez resulta em empate.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "Faça uma linha reta de três. Coloque as peças primeiro, depois deslize-as ao longo das conexões da placa.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "Jogador 1 · Jogar na posição 3\nReclamar um ponto aberto que pode contribuir para mais de uma linha possível.",
+        "Player 2 · Play at position 4\nThe opponent places a piece of their own. Watch which lines have become blocked.": "Jogador 2 · Jogar na posição 4\nO oponente coloca um pedaço deles. Observe quais linhas ficaram bloqueadas.",
+        "Player 1 · Play at position 2\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "Jogador 1 · Jogar na posição 2\nAdicione uma segunda peça. Um par pode ameaçar um terceiro ponto e forçar o adversário a defender."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1184,7 +1208,11 @@
       "game_ui_rules": "点击高亮点放置棋子。移动时先点击棋子，再点击高亮的目的地。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "双方轮流在3×3九孔盘上各放三子。六子放完后，每回合将己方一子移至任一空孔。己方三子横向或竖向成线即获胜，斜线不算。无吃子。 同一局面且同一方走棋第三次出现时为平局。"
+        "Place three pieces each, alternately, on the nine holes of a 3×3 board. After all six are placed, move one of your pieces to any empty hole. Three of your pieces in a horizontal or vertical line win; diagonals do not count. There are no captures. The third occurrence of the same position and side to move is a draw.": "双方轮流在3×3九孔盘上各放三子。六子放完后，每回合将己方一子移至任一空孔。己方三子横向或竖向成线即获胜，斜线不算。无吃子。 同一局面且同一方走棋第三次出现时为平局。",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "直线直线为三。先放置碎片,然后沿着板的连接滑动它们。",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "玩家 1 · 在位置 3 落子\n提出一个可以促成不止一条可能线的开放点。",
+        "Player 2 · Play at position 4\nThe opponent places a piece of their own. Watch which lines have become blocked.": "玩家 2 · 在位置 4 落子\n对手自找了一块看哪条线被堵住了",
+        "Player 1 · Play at position 2\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "玩家 1 · 在位置 2 落子\n加上第二块。一对可以威胁第三点 迫使对手进行防御"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1214,5 +1242,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-nine_holes"
+  "game_addition_request_id_and_secret": "unpublished-example-nine_holes",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Make a straight line of three. Place pieces first, then slide them along the board's connections.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.",
+        "move": {
+          "a": -1,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 2 · Play at position 4\nThe opponent places a piece of their own. Watch which lines have become blocked.",
+        "move": {
+          "a": -1,
+          "b": 3,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 1 · Play at position 2\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.",
+        "move": {
+          "a": -1,
+          "b": 1,
+          "c": 0
+        }
+      }
+    ]
+  }
 }

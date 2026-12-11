@@ -42,7 +42,11 @@
       "game_logic_rules": "Toca una casilla vecina. Un muro oculto termina tu turno y queda marcado para todos. Gana quien llegue al centro y regrese primero. Si nadie gana en 144 jugadas, hay empate.",
       "game_ui_rules": "En tu turno, toca una casilla resaltada. Si encuentras un muro, tu ficha no avanza. El borde dorado indica tu objetivo actual.",
       "tutorial_strings": {
-        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "Toca una casilla vecina. Un muro oculto termina tu turno y queda marcado para todos. Gana quien llegue al centro y regrese primero. Si nadie gana en 144 jugadas, hay empate."
+        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "Toca una casilla vecina. Un muro oculto termina tu turno y queda marcado para todos. Gana quien llegue al centro y regrese primero. Si nadie gana en 144 jugadas, hay empate.",
+        "Find a route to the center and bring the lantern back to your starting corner.": "Encuentra una ruta al centro y trae la linterna de vuelta a tu esquina de inicio.",
+        "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "El paso abierto confirma parte de una ruta que puede ser reutilizada en el viaje de regreso.",
+        "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "El oponente intenta un pasaje diferente y golpea una pared oculta. El giro termina sin moverse, pero la ruta es ahora conocida por ser bloqueada.",
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Extender la ruta del primer jugador un cuadrado más. Recuerde tanto los pasajes abiertos como los enfoques fallidos."
       },
       "client_strings": {
         "collect": "Llega a la linterna del centro",
@@ -67,7 +71,11 @@
       "game_logic_rules": "Touchez une case voisine. Un mur caché met fin à votre tour et reste visible pour tous. Atteignez le centre et revenez en premier. Après 144 coups sans vainqueur, la partie est nulle.",
       "game_ui_rules": "À votre tour, touchez une case en surbrillance. Si vous rencontrez un mur, votre pion reste sur place. Le contour doré indique votre objectif actuel.",
       "tutorial_strings": {
-        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "Touchez une case voisine. Un mur caché met fin à votre tour et reste visible pour tous. Atteignez le centre et revenez en premier. Après 144 coups sans vainqueur, la partie est nulle."
+        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "Touchez une case voisine. Un mur caché met fin à votre tour et reste visible pour tous. Atteignez le centre et revenez en premier. Après 144 coups sans vainqueur, la partie est nulle.",
+        "Find a route to the center and bring the lantern back to your starting corner.": "Trouvez un itinéraire vers le centre et ramenez la lanterne à votre coin de départ.",
+        "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "Entrez dans une place voisine. Le passage ouvert confirme une partie d'un itinéraire qui peut être réutilisé lors du voyage de retour.",
+        "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "L'adversaire tente un passage différent et frappe un mur caché. Le virage se termine sans bouger, mais on sait maintenant que la route est bloquée.",
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Prolongez la route du premier joueur un carré de plus. Rappelez-vous les passages ouverts et les approches ratées."
       },
       "client_strings": {
         "collect": "Atteignez la lanterne au centre",
@@ -92,7 +100,11 @@
       "game_logic_rules": "Tippe auf ein benachbartes Feld. Eine versteckte Wand beendet deinen Zug und bleibt für alle sichtbar. Wer zuerst die Mitte erreicht und zurückkehrt, gewinnt. Nach 144 Zügen ohne Sieg endet das Spiel unentschieden.",
       "game_ui_rules": "Tippe in deinem Zug auf ein markiertes Feld. Triffst du auf eine Wand, bleibt deine Figur stehen. Der goldene Rahmen zeigt dein aktuelles Ziel.",
       "tutorial_strings": {
-        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "Tippe auf ein benachbartes Feld. Eine versteckte Wand beendet deinen Zug und bleibt für alle sichtbar. Wer zuerst die Mitte erreicht und zurückkehrt, gewinnt. Nach 144 Zügen ohne Sieg endet das Spiel unentschieden."
+        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "Tippe auf ein benachbartes Feld. Eine versteckte Wand beendet deinen Zug und bleibt für alle sichtbar. Wer zuerst die Mitte erreicht und zurückkehrt, gewinnt. Nach 144 Zügen ohne Sieg endet das Spiel unentschieden.",
+        "Find a route to the center and bring the lantern back to your starting corner.": "Finde eine Route ins Zentrum und bring die Laterne zurück zu deiner Startecke.",
+        "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "Treten Sie in einen benachbarten Platz. Der offene Durchgang bestätigt einen Teil einer Route, die auf der Rückfahrt wiederverwendet werden kann.",
+        "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "Der Gegner versucht einen anderen Gang und trifft eine versteckte Wand. Der Turn endet ohne sich zu bewegen, aber die Route ist nun bekannt, dass blockiert werden.",
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Erweitern Sie die Route des ersten Spielers noch ein Quadrat. Denken Sie daran, sowohl die offenen Passagen und die fehlgeschlagenen Ansätze."
       },
       "client_strings": {
         "collect": "Erreiche die Laterne in der Mitte",
@@ -117,7 +129,11 @@
       "game_logic_rules": "Toque numa casa vizinha. Uma parede oculta encerra a sua vez e fica marcada para todos. Vence quem chegar ao centro e voltar primeiro. Após 144 jogadas sem vencedor, há empate.",
       "game_ui_rules": "Na sua vez, toque numa casa destacada. Se encontrar uma parede, a sua peça fica no lugar. O contorno dourado indica o seu objetivo atual.",
       "tutorial_strings": {
-        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "Toque numa casa vizinha. Uma parede oculta encerra a sua vez e fica marcada para todos. Vence quem chegar ao centro e voltar primeiro. Após 144 jogadas sem vencedor, há empate."
+        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "Toque numa casa vizinha. Uma parede oculta encerra a sua vez e fica marcada para todos. Vence quem chegar ao centro e voltar primeiro. Após 144 jogadas sem vencedor, há empate.",
+        "Find a route to the center and bring the lantern back to your starting corner.": "Encontre uma rota para o centro e traga a lanterna de volta para o canto de partida.",
+        "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "Entre em uma quadrada vizinha. A passagem aberta confirma parte de uma rota que pode ser reutilizada na viagem de retorno.",
+        "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "O oponente tenta uma passagem diferente e bate numa parede escondida. A virada termina sem mover-se, mas a rota é agora conhecida por ser bloqueada.",
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "Estenda a rota do primeiro jogador mais um quadrado. Lembre- se tanto das passagens abertas como das aproximações falhadas."
       },
       "client_strings": {
         "collect": "Chegue à lanterna no centro",
@@ -142,7 +158,11 @@
       "game_logic_rules": "点击相邻的格子。撞到暗墙时回合结束，墙的位置会公开标记。先到达中心并返回起点的人获胜。144步后无人获胜则平局。",
       "game_ui_rules": "轮到你时，点击一个高亮格子。遇到墙时，棋子留在原地。金色边框标示当前目标。",
       "tutorial_strings": {
-        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "点击相邻的格子。撞到暗墙时回合结束，墙的位置会公开标记。先到达中心并返回起点的人获胜。144步后无人获胜则平局。"
+        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "点击相邻的格子。撞到暗墙时回合结束，墙的位置会公开标记。先到达中心并返回起点的人获胜。144步后无人获胜则平局。",
+        "Find a route to the center and bring the lantern back to your starting corner.": "找到通往中心的道路 把灯笼带回你的起跑角",
+        "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "开口确认返回途中可以再利用的路线",
+        "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "对手尝试不同的通道, 并击中隐藏的墙壁。 转弯结束时没有移动, 但路线现在已知被封锁 。",
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "将第一个玩家的路径再扩展一个方形。 记住打开通道和失败的路径 。"
       },
       "client_strings": {
         "collect": "前往中央取得灯笼",
@@ -167,7 +187,11 @@
       "game_logic_rules": "पास के खाने पर टैप करें। छिपी दीवार मिलने पर बारी खत्म होती है और दीवार सभी को दिखती है। जो पहले बीच में जाकर अपने कोने में लौटे वह जीतता है। 144 चालों में कोई न जीते तो खेल ड्रॉ है।",
       "game_ui_rules": "अपनी बारी में किसी हाइलाइट किए गए खाने पर टैप करें। दीवार मिलने पर आपकी गोटी वहीं रहती है। सुनहरा घेरा आपका मौजूदा लक्ष्य दिखाता है।",
       "tutorial_strings": {
-        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "पास के खाने पर टैप करें। छिपी दीवार मिलने पर बारी खत्म होती है और दीवार सभी को दिखती है। जो पहले बीच में जाकर अपने कोने में लौटे वह जीतता है। 144 चालों में कोई न जीते तो खेल ड्रॉ है।"
+        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "पास के खाने पर टैप करें। छिपी दीवार मिलने पर बारी खत्म होती है और दीवार सभी को दिखती है। जो पहले बीच में जाकर अपने कोने में लौटे वह जीतता है। 144 चालों में कोई न जीते तो खेल ड्रॉ है।",
+        "Find a route to the center and bring the lantern back to your starting corner.": "केंद्र के लिए एक मार्ग खोजो और अपने शुरू कोने में वापस ले आओ.",
+        "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "खुले भाग में एक रास्ते की पुष्टि करता है जो वापसी यात्रा पर फिर से उपयोग किया जा सकता है ।",
+        "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "विरोधी एक अलग रास्ते की कोशिश करता है और एक गुप्त दीवार को मारता है. बारी चलते बिना समाप्त होता है, लेकिन रास्ते अब बंद किया जा रहा है.",
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "पहले खिलाड़ी के मार्ग को एक और वर्ग में ले जाएँ. खुले भागों को याद रखें और असफल होने पर दोनों का रास्ता याद रखें."
       },
       "client_strings": {
         "collect": "बीच की लालटेन तक पहुँचें",
@@ -192,7 +216,11 @@
       "game_logic_rules": "اضغط على مربع مجاور. ينهي الجدار الخفي دورك ويبقى ظاهرًا للجميع. يفوز أول من يصل إلى الوسط ويعود. إذا مرّت 144 حركة من دون فائز، تنتهي اللعبة بالتعادل.",
       "game_ui_rules": "في دورك، اضغط على مربع مميز. إذا وجدت جدارًا، تبقى قطعتك مكانها. يحدد الإطار الذهبي هدفك الحالي.",
       "tutorial_strings": {
-        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "اضغط على مربع مجاور. ينهي الجدار الخفي دورك ويبقى ظاهرًا للجميع. يفوز أول من يصل إلى الوسط ويعود. إذا مرّت 144 حركة من دون فائز، تنتهي اللعبة بالتعادل."
+        "Tap a neighboring square. A hidden wall ends your turn and stays marked for everyone. First to reach the center and return home wins. After 144 moves without a winner, the game is a draw.": "اضغط على مربع مجاور. ينهي الجدار الخفي دورك ويبقى ظاهرًا للجميع. يفوز أول من يصل إلى الوسط ويعود. إذا مرّت 144 حركة من دون فائز، تنتهي اللعبة بالتعادل.",
+        "Find a route to the center and bring the lantern back to your starting corner.": "العثور على طريق إلى المركز وجلب فانوس العودة إلى الزاوية البداية الخاصة بك.",
+        "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.": "خطوة إلى ساحة مجاورة. يؤكد الممر المفتوح جزءًا من الطريق الذي يمكن إعادة استخدامه في رحلة العودة.",
+        "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.": "يحاول الخصم مرورًا مختلفًا ويضرب جدارًا مخفيًا. ينتهي المنعطف دون التحرك ، ولكن من المعروف الآن أن الطريق مسدود.",
+        "Extend the first player's route one more square. Remember both the open passages and the failed approaches.": "تمديد مسار اللاعب الأول مربع واحد أكثر. تذكر كل من الممرات المفتوحة والنهج الفاشلة."
       },
       "client_strings": {
         "collect": "اذهب إلى الفانوس في الوسط",
@@ -2075,5 +2103,30 @@
   "hidden_alternative_names": [
     "The Magic Labyrinth"
   ],
-  "game_addition_request_id_and_secret": "example-package-lantern-labyrinth"
+  "game_addition_request_id_and_secret": "example-package-lantern-labyrinth",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Find a route to the center and bring the lantern back to your starting corner."
+      },
+      {
+        "text": "Step into a neighboring square. The open passage confirms part of a route that can be reused on the return trip.",
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "text": "The opponent tries a different passage and hits a hidden wall. The turn ends without moving, but the route is now known to be blocked.",
+        "move": {
+          "cell": 19
+        }
+      },
+      {
+        "text": "Extend the first player's route one more square. Remember both the open passages and the failed approaches.",
+        "move": {
+          "cell": 2
+        }
+      }
+    ]
+  }
 }

@@ -2509,7 +2509,11 @@
       "game_ui_rules": "في دورك، اضغط على إحدى الإجابتين المميزتين. يجيب صاحب الاختيار سرًا أولًا، ثم يخمّن الآخرون. بعد أن يجيب الجميع، تعرض الجولة السابقة الاختيار الذي كُشف والنقاط المكتسبة.",
       "tutorial_strings": {
         "Guess which gift each player would pick; the better you know them, the more you score.": "خمّن أي هدية سيختارها كل لاعب؛ وكلما عرفتهم أكثر كسبت نقاطًا أكثر.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "توقع الهدية التي اختارها المانح سرا. كل تخمين صحيح يكسب نقطة واحدة ، وكل تخمين خاطئ يسجل للجهة المانحة.",
+        "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "اللاعب 1 · كلب\nيختار المانح كلبًا في السر. يجب على اللاعبين الآخرين التنبؤ بهذا الاختيار.",
+        "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "اللاعب 2 · كلب\nيختار التخمين الأول كلبًا. لا يزال التخمين المتبقي يحصل على خيار مستقل.",
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "اللاعب 3 · كلب\nيختار آخر تخمين أيضًا كلبًا. تتطابق كلتا التنبؤات ، لذلك يسجل كلا التخمينين واحدًا ولا يسجل المانح أيًا منهما."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2578,7 +2582,11 @@
       "game_ui_rules": "Tippe in deinem Zug auf eine der beiden markierten Antworten. Wer wählt, antwortet zuerst verdeckt. Danach raten alle anderen. Sobald alle geantwortet haben, zeigt die vorige Runde die Wahl und die Punkte.",
       "tutorial_strings": {
         "Guess which gift each player would pick; the better you know them, the more you score.": "Rate, welches Geschenk jeder Spieler wählen würde; je besser du sie kennst, desto mehr Punkte bekommst du.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "Vorhersage, welches Geschenk der Geber heimlich gewählt. Jede richtige Vermutung verdient einen Punkt, und jede falsche Vermutung Punkte für den Geber.",
+        "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "Spieler 1 · Einen Hund\nDer Geber wählt einen Hund im Geheimen. Die anderen Spieler müssen diese Wahl vorhersagen.",
+        "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "Spieler 2 · Einen Hund\nDer erste Rater wählt einen Hund. Der verbleibende Rater erhält immer noch eine unabhängige Wahl.",
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Spieler 3 · Einen Hund\nDer letzte Rater wählt auch einen Hund. Beide Vorhersagen entsprechen, so dass beide Rater einen Punkte und der Geber keine Punkte."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2647,7 +2655,11 @@
       "game_ui_rules": "En tu turno, toca una de las dos respuestas destacadas. Quien elige responde primero en secreto y los demás intentan adivinar. Cuando todos han respondido, la ronda anterior muestra la respuesta y los puntos.",
       "tutorial_strings": {
         "Guess which gift each player would pick; the better you know them, the more you score.": "Adivina qué regalo elegiría cada jugador; cuanto mejor los conozcas, más puntuarás.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "Predecir qué regalo el dador eligió secretamente. Cada conjetura correcta gana un punto, y cada conjetura incorrecta anota para el dador.",
+        "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "Jugador 1 · Un perro\nEl dador elige un perro en secreto. Los otros jugadores deben predecir esa elección.",
+        "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "Jugador 2 · Un perro\nEl primer adivinador elige un perro. El adivinador restante todavía tiene una opción independiente.",
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Jugador 3 · Un perro\nEl último adivinador también elige un perro. Ambas predicciones coinciden, por lo que ambos adivinadores anotar uno y el dador no anota ninguno."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2716,7 +2728,11 @@
       "game_ui_rules": "À votre tour, touchez l’une des deux réponses en surbrillance. La personne qui choisit répond en secret, puis les autres devinent. Une fois toutes les réponses données, le bilan affiche le choix révélé et les points.",
       "tutorial_strings": {
         "Guess which gift each player would pick; the better you know them, the more you score.": "Devinez quel cadeau chaque joueur choisirait ; mieux vous les connaissez, plus vous marquez.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "Prévoyez le cadeau que le donneur a choisi secrètement. Chaque estimation correcte gagne un point, et chaque estimation incorrecte scores pour le donneur.",
+        "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "Joueur 1 · Un chien\nLe donneur choisit un chien en secret. Les autres joueurs doivent prédire ce choix.",
+        "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "Joueur 2 · Un chien\nLe premier devin choisit un chien. Le reste devine obtient toujours un choix indépendant.",
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Joueur 3 · Un chien\nLe dernier devin choisit aussi un chien. Les deux prédictions correspondent, donc les deux devins en marquent un et le donneur ne marque aucun."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2785,7 +2801,11 @@
       "game_ui_rules": "अपनी बारी में दो हाइलाइट किए गए जवाबों में से एक पर टैप करें। चुनने वाला पहले गुप्त जवाब देता है, फिर बाकी खिलाड़ी अंदाज़ा लगाते हैं। सभी के जवाब देने पर पिछले दौर में असली चुनाव और मिले अंक दिखते हैं।",
       "tutorial_strings": {
         "Guess which gift each player would pick; the better you know them, the more you score.": "अनुमान लगाएँ कि हर खिलाड़ी कौन-सा उपहार चुनेगा; जितना बेहतर जानेंगे, उतने अंक मिलेंगे।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "यह भविष्यवाणी जो दानकर्ता गुप्त रूप से चुना है। प्रत्येक सही अनुमान एक अंक कमाता है, और प्रत्येक गलत अनुमान देने वाले के लिए स्कोर करता है।",
+        "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "खिलाड़ी 1 · कुत्ता\nकुत्ते को गुप्त रूप से चुना जाता है। अन्य खिलाड़ियों को इस विकल्प की भविष्यवाणी करनी चाहिए।",
+        "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "खिलाड़ी 2 · कुत्ता\nपहला मेहमान एक कुत्ते का चयन करता है। शेष मेहमान अभी भी स्वतंत्र विकल्प प्राप्त करते हैं।",
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "खिलाड़ी 3 · कुत्ता\nअंतिम मेहमान एक कुत्ते को भी चुनता है। दोनों भविष्यवाणियाँ मिलती हैं, इसलिए दोनों गवाह एक स्कोर करते हैं और दानकर्ता कोई स्कोर नहीं करता है।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2854,7 +2874,11 @@
       "game_ui_rules": "Na sua vez, toque em uma das duas respostas destacadas. Quem escolhe responde primeiro em segredo; os demais tentam adivinhar. Após todas as respostas, a rodada anterior mostra a escolha revelada e os pontos.",
       "tutorial_strings": {
         "Guess which gift each player would pick; the better you know them, the more you score.": "Adivinhe que presente cada jogador escolheria; quanto melhor os conhecer, mais pontua.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "Prevê qual presente o doador secretamente escolhido. Cada adivinhação correta ganha um ponto, e cada adivinhação incorreta pontuação para o doador.",
+        "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "Jogador 1 · Um cão\nO doador escolhe um cão em segredo. Os outros jogadores devem prever essa escolha.",
+        "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "Jogador 2 · Um cão\nO primeiro adivinhador escolhe um cão. O adivinhador restante ainda tem uma escolha independente.",
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "Jogador 3 · Um cão\nO último adivinhador também escolhe um cão. Ambas as previsões coincidem, então ambos adivinhadores marcam um e o doador não marca nenhum."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2923,7 +2947,11 @@
       "game_ui_rules": "轮到你时，点按两个高亮答案中的一个。选择者先秘密作答，其他人随后猜测。所有人作答后，上一轮会显示公开的选择和得分。",
       "tutorial_strings": {
         "Guess which gift each player would pick; the better you know them, the more you score.": "猜猜每位玩家会选哪件礼物；越了解他们，得分越高。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.": "给付者暗中选择了哪些预测。 每个正确的猜测都赚到一分, 而每个错误的猜测都给给付者分数。",
+        "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.": "玩家 1 · 狗\n赠与者秘密地选择狗其他球员必须预测这个选择",
+        "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.": "玩家 2 · 狗\n第一个猜家选择了一条狗其余的猜测者仍然有独立选择权。",
+        "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.": "玩家 3 · 狗\n最后一个猜数者也选择了一只狗。两种预测都匹配,所以两个猜数者都得一个分,给数者则得一个分。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2986,5 +3014,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-gift_trap"
+  "game_addition_request_id_and_secret": "unpublished-example-gift_trap",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Predict which gift the giver secretly chose. Each correct guess earns one point, and each incorrect guess scores for the giver.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · A dog\nThe giver chooses a dog in secret. The other players must predict that choice.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 2 · A dog\nThe first guesser chooses a dog. The remaining guesser still gets an independent choice.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 3 · A dog\nThe last guesser also chooses a dog. Both predictions match, so both guessers score one and the giver scores none.",
+        "move": {
+          "pick": 0
+        }
+      }
+    ]
+  }
 }

@@ -1507,7 +1507,11 @@
       "game_ui_rules": "اختر مربعًا فارغًا عليه علامة ثم مربعًا مجاورًا عليه علامة لوضع الدومينو. اضغط مجددًا على المربع المحدد لإلغاء تحديده.",
       "tutorial_strings": {
         "Cover any two orthogonally neighboring empty squares with a domino each turn on a 6×6 board. Both players may place horizontally or vertically. Dominoes never move or overlap. The last player able to place wins.": "غطّ خانتين فارغتين متجاورتين بضلع في كل دور على لوحة 6×6. يجوز لكلا اللاعبين الوضع أفقيًا أو عموديًا دون تحريك أو تداخل. يفوز آخر من يستطيع الوضع.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The last player able to place wins.": "غطّ خانتين فارغتين متجاورتين بضلع في كل دور على لوحة 6×6. يجوز لكلا اللاعبين الوضع أفقيًا أو عموديًا دون تحريك أو تداخل. يفوز آخر من يستطيع الوضع.",
+        "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "اللاعب 1 · ابدأ قطعة الدومينو عند C2 → أكمل وضع الدومينو عند D2. ضع الدومينو عبر مربعين مجاورين فارغين. موقعها مهم لأنه لا يمكن استخدام أي مربع مرة أخرى.",
+        "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "اللاعب 2 · ابدأ قطعة الدومينو عند F2 → أكمل وضع الدومينو عند F3. المطالبة زوج مختلف من الجيران. ابحث عن طرق لترك الساحات الفارغة المعزولة التي ستكون عديمة الفائدة للخصم.",
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "اللاعب 1 · ابدأ قطعة الدومينو عند A3 → أكمل وضع الدومينو عند B3. غطّ خانتين فارغتين متجاورتين بضلع في كل دور على لوحة 6×6. يجوز لكلا اللاعبين الوضع أفقيًا أو عموديًا دون تحريك أو تداخل. يفوز آخر من يستطيع الوضع."
       },
       "client_strings": {
         "title": "Cram",
@@ -1535,7 +1539,11 @@
       "game_ui_rules": "Wähle ein markiertes freies Feld und dann ein markiertes Nachbarfeld, um einen Domino zu legen. Tippe erneut auf das ausgewählte Feld, um die Auswahl aufzuheben.",
       "tutorial_strings": {
         "Cover any two orthogonally neighboring empty squares with a domino each turn on a 6×6 board. Both players may place horizontally or vertically. Dominoes never move or overlap. The last player able to place wins.": "Bedecke pro Zug zwei über eine Kante benachbarte leere Felder auf 6×6. Beide dürfen waagerecht oder senkrecht legen, ohne Bewegung oder Überlappung. Wer zuletzt legt, gewinnt.",
-        "How to play": "Spielregeln"
+        "How to play": "Spielregeln",
+        "The last player able to place wins.": "Bedecke pro Zug zwei über eine Kante benachbarte leere Felder auf 6×6. Beide dürfen waagerecht oder senkrecht legen, ohne Bewegung oder Überlappung. Wer zuletzt legt, gewinnt.",
+        "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "Spieler 1 · Domino bei C2 beginnen → Domino bei D2 vervollständigen. Legen Sie das Domino über zwei leere Nachbarquadrate. Seine Position zählt, weil kein Quadrat jemals wieder verwendet werden kann.",
+        "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "Spieler 2 · Domino bei F2 beginnen → Domino bei F3 vervollständigen. Beanspruchen Sie ein anderes Paar von Nachbarn. Suchen Sie nach Möglichkeiten, um isolierte leere Felder, die nutzlos für den Gegner sein wird verlassen.",
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Spieler 1 · Domino bei A3 beginnen → Domino bei B3 vervollständigen. Bedecke pro Zug zwei über eine Kante benachbarte leere Felder auf 6×6. Beide dürfen waagerecht oder senkrecht legen, ohne Bewegung oder Überlappung. Wer zuletzt legt, gewinnt."
       },
       "client_strings": {
         "title": "Cram",
@@ -1563,7 +1571,11 @@
       "game_ui_rules": "Elige una casilla vacía marcada y luego una vecina marcada para colocar una ficha. Toca otra vez la casilla seleccionada para desmarcarla.",
       "tutorial_strings": {
         "Cover any two orthogonally neighboring empty squares with a domino each turn on a 6×6 board. Both players may place horizontally or vertically. Dominoes never move or overlap. The last player able to place wins.": "Cubre dos casillas vacías vecinas por un lado con un dominó en cada turno del tablero 6×6. Ambos jugadores pueden colocar horizontal o verticalmente. Sin mover ni superponer. Gana quien coloque el último.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The last player able to place wins.": "Gana quien coloque el último.",
+        "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "Jugador 1 · Empezar ficha en C2 → Completar ficha en D2. Colocar el dominó en dos cuadrados vecinos vacíos. Su posición importa porque ninguno de los cuadrados puede ser utilizado de nuevo.",
+        "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "Jugador 2 · Empezar ficha en F2 → Completar ficha en F3. Reclama un par de vecinos diferentes. Busca maneras de dejar cuadrados vacíos aislados que serán inútiles para el oponente.",
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Jugador 1 · Empezar ficha en A3 → Completar ficha en B3. Ambos jugadores pueden colocar horizontal o verticalmente."
       },
       "client_strings": {
         "title": "Cram",
@@ -1591,7 +1603,11 @@
       "game_ui_rules": "Choisissez une case libre marquée, puis une case voisine marquée pour poser un domino. Touchez de nouveau la case choisie pour la désélectionner.",
       "tutorial_strings": {
         "Cover any two orthogonally neighboring empty squares with a domino each turn on a 6×6 board. Both players may place horizontally or vertically. Dominoes never move or overlap. The last player able to place wins.": "Couvrez deux cases vides voisines par un bord à chaque tour sur 6×6. Les deux joueurs placent horizontalement ou verticalement, sans déplacement ni chevauchement. Le dernier placement gagne.",
-        "How to play": "Règles du jeu"
+        "How to play": "Règles du jeu",
+        "The last player able to place wins.": "Couvrez deux cases vides voisines par un bord à chaque tour sur 6×6. Les deux joueurs placent horizontalement ou verticalement, sans déplacement ni chevauchement. Le dernier placement gagne.",
+        "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "Joueur 1 · Commencer le domino en C2 → Terminer le domino en D2. Placez le domino sur deux carrés vides voisins. Sa position compte parce qu'aucun carré ne peut être utilisé à nouveau.",
+        "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "Joueur 2 · Commencer le domino en F2 → Terminer le domino en F3. Cherchez des façons de laisser des carrés vides isolés qui seront inutiles pour l'adversaire.",
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Joueur 1 · Commencer le domino en A3 → Terminer le domino en B3. Couvrez deux cases vides voisines par un bord à chaque tour sur 6×6. Les deux joueurs placent horizontalement ou verticalement, sans déplacement ni chevauchement. Le dernier placement gagne."
       },
       "client_strings": {
         "title": "Cram",
@@ -1619,7 +1635,11 @@
       "game_ui_rules": "डोमिनो रखने के लिए पहले निशान वाला खाली खाना, फिर बगल का निशान वाला खाना चुनें। चयन हटाने के लिए चुने हुए खाने पर फिर से टैप करें।",
       "tutorial_strings": {
         "Cover any two orthogonally neighboring empty squares with a domino each turn on a 6×6 board. Both players may place horizontally or vertically. Dominoes never move or overlap. The last player able to place wins.": "6×6 बोर्ड में हर बारी किनारे से सटे दो खाली खाने डोमिनो से ढकें। दोनों खिलाड़ी क्षैतिज या लंबवत रख सकते हैं। डोमिनो न हिलते न एक-दूसरे पर आते हैं। अंतिम डोमिनो रखने वाला जीते।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The last player able to place wins.": "अंतिम डोमिनो रखने वाला जीते।",
+        "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "खिलाड़ी 1 · C2 से डोमिनो शुरू करें → D2 पर डोमिनो पूरा करें. दो खाली पड़ोसी वर्ग के पार दिरही रखें. इसकी स्थिति मामले को दुबारा नहीं प्रयोग किया जा सकता है.",
+        "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "खिलाड़ी 2 · F2 से डोमिनो शुरू करें → F3 पर डोमिनो पूरा करें. पड़ोसियों के अलग - अलग समूह को बदनाम करने के लिए अलग - अलग वर्गों को छोड़ किसी और को देखने के लिए देखिए ।",
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "खिलाड़ी 1 · A3 से डोमिनो शुरू करें → B3 पर डोमिनो पूरा करें. दोनों खिलाड़ी क्षैतिज या लंबवत रख सकते हैं।"
       },
       "client_strings": {
         "title": "Cram",
@@ -1647,7 +1667,11 @@
       "game_ui_rules": "Escolha uma casa vazia marcada e depois uma vizinha marcada para colocar um dominó. Toque de novo na casa selecionada para desmarcá-la.",
       "tutorial_strings": {
         "Cover any two orthogonally neighboring empty squares with a domino each turn on a 6×6 board. Both players may place horizontally or vertically. Dominoes never move or overlap. The last player able to place wins.": "Cubra duas casas vazias vizinhas por uma borda a cada turno no tabuleiro 6×6. Ambos podem colocar horizontal ou verticalmente, sem mover ou sobrepor. Quem colocar o último vence.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The last player able to place wins.": "Cubra duas casas vazias vizinhas por uma borda a cada turno no tabuleiro 6×6. Ambos podem colocar horizontal ou verticalmente, sem mover ou sobrepor. Quem colocar o último vence.",
+        "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "Jogador 1 · Começar dominó em C2 → Completar dominó em D2. Coloque o dominó em dois quadrados vizinhos vazios. Sua posição importa porque nenhum quadrado pode ser usado novamente.",
+        "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "Jogador 2 · Começar dominó em F2 → Completar dominó em F3. Reclamar um par diferente de vizinhos. Procure formas de deixar quadrados vazios isolados que serão inúteis para o oponente.",
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "Jogador 1 · Começar dominó em A3 → Completar dominó em B3. Cubra duas casas vazias vizinhas por uma borda a cada turno no tabuleiro 6×6. Ambos podem colocar horizontal ou verticalmente, sem mover ou sobrepor. Quem colocar o último vence."
       },
       "client_strings": {
         "title": "Cram",
@@ -1675,7 +1699,11 @@
       "game_ui_rules": "先选择一个有标记的空格，再选择一个有标记的相邻方格来放置骨牌。再次点击已选方格可取消选择。",
       "tutorial_strings": {
         "Cover any two orthogonally neighboring empty squares with a domino each turn on a 6×6 board. Both players may place horizontally or vertically. Dominoes never move or overlap. The last player able to place wins.": "在6×6棋盘上轮流覆盖共边的两个空格。双方均可横放或竖放。骨牌不可移动或重叠。最后能放下一枚的一方获胜。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The last player able to place wins.": "最后能放下一枚的一方获胜。",
+        "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.": "玩家 1 · 从 C2 开始放骨牌 → 在 D2 完成摆放. 将多米诺放在两个空的邻近方形上。 位置很重要, 因为两个方形都不能再使用 。",
+        "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.": "玩家 2 · 从 F2 开始放骨牌 → 在 F3 完成摆放. 寻找办法,让孤立的空方块对对手毫无用处",
+        "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.": "玩家 1 · 从 A3 开始放骨牌 → 在 B3 完成摆放. 双方均可横放或竖放。"
       },
       "client_strings": {
         "title": "Cram",
@@ -1697,5 +1725,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-cram"
+  "game_addition_request_id_and_secret": "unpublished-example-cram",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The last player able to place wins."
+      },
+      {
+        "text": "Player 1 · Start domino at C2 → Complete domino at D2. Place the domino across two empty neighboring squares. Its position matters because neither square can ever be used again.",
+        "move": {
+          "a": 8,
+          "b": 9,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 2 · Start domino at F2 → Complete domino at F3. Claim a different pair of neighbors. Look for ways to leave isolated empty squares that will be useless to the opponent.",
+        "move": {
+          "a": 11,
+          "b": 17,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 1 · Start domino at A3 → Complete domino at B3. Both players may place horizontally or vertically.",
+        "move": {
+          "a": 12,
+          "b": 13,
+          "c": 0
+        }
+      }
+    ]
+  }
 }

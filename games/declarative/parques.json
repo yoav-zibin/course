@@ -1194,7 +1194,11 @@
       "game_logic_rules": "باركيس كولومبي قصير للاعبين إلى أربعة. يبدأ كل لاعب بقطعتين في السجن. ارمِ النرد مرة في كل دور. عند ظهور رقمين متساويين تخرج قطعة إلى خانة بدايتها الآمنة وتُستخدم الرميتان. في الحالات الأخرى استخدم نردًا واحدًا في كل نقلة للقطعة نفسها أو لقطعتين مختلفتين. عند الوقوف في خانة بلا معين على المسار تُرسل كل قطع الخصوم فيها إلى السجن. المعين يدل على خانة آمنة. يلزم الرقم المطابق للوصول إلى الهدف. يفوز من يوصل قطعتيه أولًا. بعد 64 دورًا إجمالًا يفوز صاحب أعلى مجموع. للقطعة في الهدف 100 نقطة، ولكل خانة قطعتها بعد البداية نقطة، وللقطعة في السجن −1 نقطة. يتعادل المتصدرون عند تساوي نقاطهم.",
       "game_ui_rules": "ارمِ النرد ثم اختر قطعة مميزة واضغط على خانة الوصول المحددة أو اسحب القطعة إليها. ويمكنك استخدام زر النقل. تستهلك كل نقلة النرد الظاهر عليها. إذا تعذرت الحركة فاختر «أنه الدور». اتبع أسهم المسار. تبيّن الأرقام في خانات لونك المسافة المتبقية إلى الهدف.",
       "tutorial_strings": {
-        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+        "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "أوصل بيدقيك إلى خط النهاية. حتى يخرج بيدق من السجن ويشارك في السباق، يجب أن يظهر العدد نفسه على النردين.",
+        "Six and three are not doubles. The first pawn stays in jail despite the high total.": "ستة وثلاثة ليست مزدوجة. يبقى البيدق الأول في السجن على الرغم من ارتفاع المجموع.",
+        "The opponent rolls four and two. No pawn can leave on that roll either.": "الخصم يلف أربعة واثنان لا يمكن أن يترك أي بيدق على تلك اللفة أيضاً",
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "ثلاثة وثلاثة الافراج عن البيدق الأول. مطابقة النرد ، وليس مجموعهم ، هي التي فتحت الطريق."
       },
       "client_strings": {
         "circuit_roll": "ارمِ النرد",
@@ -1238,7 +1242,11 @@
       "game_logic_rules": "Kurzes kolumbianisches Parqués für 2 bis 4 Spieler. Zwei Figuren beginnen im Gefängnis. Würfle einmal pro Zug. Ein Pasch befreit eine Figur auf ihr sicheres Startfeld und verbraucht beide Würfel. Ziehe sonst mit jeweils einem Würfel, mit derselben oder mit verschiedenen Figuren. Landest du auf einem Rundkursfeld ohne Raute, kommen alle gegnerischen Figuren dort ins Gefängnis. Jede Raute markiert ein sicheres Feld. Zum Ziel brauchst du die genaue Augenzahl. Wer beide Figuren zuerst ins Ziel bringt, gewinnt. Nach insgesamt 64 Zügen gewinnt die höchste Punktzahl: 100 pro Figur im Ziel, ein Punkt pro Feld ab Start und −1 pro Figur im Gefängnis. Bei Gleichstand an der Spitze endet die Partie unentschieden.",
       "game_ui_rules": "Würfle. Wähle danach eine markierte Figur und tippe auf ein markiertes Zielfeld oder ziehe die Figur dorthin. Alternativ kannst du eine Zugschaltfläche verwenden. Jeder Zug verbraucht den angezeigten Würfel. Ist kein Zug möglich, beende den Zug. Folge den Pfeilen. Die Zahlen auf den Feldern deiner Farbe zeigen die Entfernung zum Ziel.",
       "tutorial_strings": {
-        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+        "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "Bringe beide Figuren ins Ziel. Ein Pasch befreit eine Figur aus dem Gefängnis, sodass sie am Rennen teilnehmen kann.",
+        "Six and three are not doubles. The first pawn stays in jail despite the high total.": "Sechs und drei sind keine Doppelgänger. Die ersten Bauern bleiben trotz der hohen Summe im Gefängnis.",
+        "The opponent rolls four and two. No pawn can leave on that roll either.": "Der Gegner rollt vier und zwei. Kein Bauer kann auf dieser Rolle auch gehen.",
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Drei und drei geben den ersten Bauer frei. Passende Würfel, nicht ihre Summe, sind die, die die Route geöffnet."
       },
       "client_strings": {
         "circuit_roll": "Würfeln",
@@ -1282,7 +1290,11 @@
       "game_logic_rules": "Parqués corto colombiano para 2 a 4 jugadores. Cada jugador empieza con dos fichas en la cárcel. Tira una vez por turno. Los pares sacan una ficha a su salida segura y gastan ambos dados. En los demás casos, usa un dado a la vez, con la misma ficha o con fichas distintas. Al caer en una casilla de la pista sin marca de seguro, todas las fichas rivales allí vuelven a la cárcel. Cada rombo marca un seguro. Llega a la meta con el número exacto. Gana quien lleve sus dos fichas a la meta primero. Tras 64 turnos en total, gana la mejor puntuación: 100 por ficha en la meta, un punto por casilla avanzada desde la salida y −1 por ficha en la cárcel. Si los líderes igualan, hay empate.",
       "game_ui_rules": "Tira los dados. Luego selecciona una ficha resaltada y toca su destino marcado o arrástrala hasta allí. También puedes usar un botón de movimiento. Cada jugada gasta el dado indicado. Si no hay una jugada válida, elige Terminar turno. Sigue las flechas. Las casillas numeradas de tu color cuentan lo que falta para la meta.",
       "tutorial_strings": {
-        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+        "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "Lleva tus dos peones a la meta. Para sacar un peón de la cárcel y ponerlo en carrera, necesitas un doble.",
+        "Six and three are not doubles. The first pawn stays in jail despite the high total.": "Seis y tres no son dobles, el primer peón permanece en la cárcel a pesar del alto total.",
+        "The opponent rolls four and two. No pawn can leave on that roll either.": "El oponente rueda cuatro y dos.",
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Tres y tres liberan al primer peón, los dados coincidentes, no su suma, son los que abrieron la ruta."
       },
       "client_strings": {
         "circuit_roll": "Tirar los dados",
@@ -1326,7 +1338,11 @@
       "game_logic_rules": "Parqués colombien court pour 2 à 4 joueurs. Commencez avec deux pions en prison. Lancez les dés une fois par tour. Un double libère un pion sur sa case de départ sûre et utilise les deux dés. Sinon, utilisez un dé à la fois, avec le même pion ou des pions différents. Sur une case du circuit sans losange, tous les pions adverses présents retournent en prison. Chaque losange indique une case sûre. L’arrivée exige le nombre exact. Le premier à rentrer ses deux pions gagne. Après 64 tours au total, le meilleur score gagne : 100 par pion arrivé, un point par case parcourue depuis le départ et −1 par pion en prison. Les premiers à égalité font match nul.",
       "game_ui_rules": "Lancez les dés. Ensuite, sélectionnez un pion en surbrillance puis touchez une case marquée ou faites-y glisser le pion. Vous pouvez aussi utiliser un bouton de déplacement. Chaque déplacement utilise le dé indiqué. Si aucun coup ne convient, terminez le tour. Suivez les flèches. Les cases numérotées de votre couleur indiquent la distance jusqu’à l’arrivée.",
       "tutorial_strings": {
-        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+        "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "Ramenez vos deux pions à l’arrivée. Pour faire sortir un pion de prison et le mettre en piste, il faut un double.",
+        "Six and three are not doubles. The first pawn stays in jail despite the high total.": "Six et trois ne sont pas des doubles, le premier pion reste en prison malgré le total élevé.",
+        "The opponent rolls four and two. No pawn can leave on that roll either.": "L'adversaire roule quatre et deux. Aucun pion ne peut laisser sur ce rouleau non plus.",
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Trois et trois libèrent le premier pion. Les dés correspondants, pas leur somme, sont ce qui a ouvert la route."
       },
       "client_strings": {
         "circuit_roll": "Lancer les dés",
@@ -1370,7 +1386,11 @@
       "game_logic_rules": "2 से 4 खिलाड़ियों के लिए छोटा कोलंबियाई पारकेस। हर खिलाड़ी की दो गोटियाँ जेल में शुरू होती हैं। हर बारी एक बार पासे फेंकें। दोनों पासों पर समान अंक आने से एक गोटी सुरक्षित शुरुआत पर आती है और दोनों पासे खर्च होते हैं। वरना एक बार में एक पासा, उसी या अलग गोटी पर लगाएँ। बिना हीरे वाले रास्ते के खाने पर रुकने से वहाँ की सभी विरोधी गोटियाँ जेल जाती हैं। हीरा सुरक्षित खाना दिखाता है। घर पहुँचने के लिए ठीक उतने अंक चाहिए। जिसकी दोनों गोटियाँ पहले घर पहुँचें, वह जीतता है। कुल 64 बारियों के बाद सबसे अधिक अंक वाला जीतता है। घर की हर गोटी के 100 अंक, शुरुआत से बढ़े हर खाने का एक अंक और जेल की हर गोटी का −1 अंक है। सबसे अधिक अंक बराबर हों तो मुकाबला बराबर है।",
       "game_ui_rules": "पासे फेंकें। फिर उभरी हुई गोटी चुनें और चिह्नित खाने पर टैप करें या गोटी वहाँ खींचें। चाल का बटन भी इस्तेमाल कर सकते हैं। हर चाल में दिखाया गया पासा खर्च होता है। कोई चाल न बने तो बारी समाप्त करें चुनें। तीरों के साथ चलें। अपने रंग के अंक वाले खानों से घर तक की दूरी पता चलती है।",
       "tutorial_strings": {
-        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+        "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "दोनों मोहरों को मंज़िल तक पहुँचाएँ। जेल से मोहरा निकालकर दौड़ में लाने के लिए दोनों पासों पर एक ही अंक आना चाहिए।",
+        "Six and three are not doubles. The first pawn stays in jail despite the high total.": "छह और तीन दोहरा नहीं हैं, पहले पैदल की लंबाई उच्च कुल के बावजूद जेल में रहता है.",
+        "The opponent rolls four and two. No pawn can leave on that roll either.": "विरोधी 4 और 2 चला जाता है. कोई प्यादा उस रोल पर या तो छोड़ सकता है.",
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "पहले पैदल बने तीन और तीन को छोड़ दो. अलग होने पर पाँसा फेंकें, उनकी संख्या नहीं, रास्ते में रास्ता खुला है."
       },
       "client_strings": {
         "circuit_roll": "पासे फेंकें",
@@ -1414,7 +1434,11 @@
       "game_logic_rules": "Parqués colombiano curto para 2 a 4 jogadores. Comece com duas peças na prisão. Lance uma vez por turno. Uma dupla liberta uma peça para a sua saída segura e gasta os dois dados. Caso contrário, use um dado de cada vez, na mesma peça ou em peças diferentes. Ao cair numa casa da pista sem losango, mande todas as peças adversárias daquela casa para a prisão. Cada losango marca uma casa segura. Use o valor exato para chegar. Quem levar primeiro as duas peças à chegada ganha. Após 64 turnos no total, vence a maior pontuação: 100 por peça na chegada, um ponto por casa percorrida desde a saída e −1 por peça na prisão. Líderes com pontuação igual empatam.",
       "game_ui_rules": "Lance os dados. Em seguida, selecione uma peça destacada e toque no destino marcado ou arraste a peça até ele. Também pode usar um botão de movimento. Cada jogada usa o dado indicado. Se nenhuma jogada for possível, selecione Encerrar turno. Siga as setas. As casas numeradas da sua cor mostram a distância até a chegada.",
       "tutorial_strings": {
-        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+        "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "Leve seus dois peões até a chegada. Para tirar um peão da prisão e colocá-lo na corrida, você precisa tirar uma dupla nos dados.",
+        "Six and three are not doubles. The first pawn stays in jail despite the high total.": "Seis e três não são duplos, o primeiro peão fica na cadeia apesar do alto total.",
+        "The opponent rolls four and two. No pawn can leave on that roll either.": "O oponente roda quatro e dois, nenhum peão pode deixar aquele rolo também.",
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "Três e três soltem o primeiro peão."
       },
       "client_strings": {
         "circuit_roll": "Lançar os dados",
@@ -1458,7 +1482,11 @@
       "game_logic_rules": "哥伦比亚短版帕尔克斯，供 2 至 4 人游玩。每人有两枚棋子，起初都在监狱里。每回合掷一次骰子。掷出对子时，将一枚棋子移到安全起点，并用完两个骰子。否则每次用一个骰子，可移动同一枚或不同的棋子。落在没有菱形的赛道格时，该格的所有对手棋子都回到监狱。菱形表示安全格。到达终点需要点数恰好。先让两枚棋子都到终点的人获胜。满 64 个回合后，分数最高者获胜：每枚到终点的棋子得 100 分，从起点走过一格得 1 分，在监狱中的棋子得 −1 分。最高分并列则为平局。",
       "game_ui_rules": "掷骰子后，选择高亮棋子，点按标记的目标格或把棋子拖过去，也可使用移动按钮。每次移动消耗所示的骰子。没有合法走法时，选择结束回合。沿箭头前进。你方颜色的编号格显示离终点还差几格。",
       "tutorial_strings": {
-        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count."
+        "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.": "Short Parqués with two pawns each. Roll two dice. Doubles release a pawn from jail. Spend dice to race around the board, capture rivals outside safe squares and reach home by exact count.",
+        "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail.": "把两枚棋子都送到终点。棋子出狱参赛前，必须掷出两个相同的点数。",
+        "Six and three are not doubles. The first pawn stays in jail despite the high total.": "6和3不是双倍,第一只当当子尽管总数很大,却仍留在监狱里。",
+        "The opponent rolls four and two. No pawn can leave on that roll either.": "对手四两轮 也不可能让棋子离开",
+        "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.": "3和3释放第一个当子。匹配骰子,而不是他们的数,是打开了这条路的。"
       },
       "client_strings": {
         "circuit_roll": "掷骰子",
@@ -1737,5 +1765,30 @@
       "move_ms": 700
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-parques"
+  "game_addition_request_id_and_secret": "unpublished-example-parques",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bring both pawns home. Before a pawn can join the race you need doubles to get it out of jail."
+      },
+      {
+        "text": "Six and three are not doubles. The first pawn stays in jail despite the high total.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "The opponent rolls four and two. No pawn can leave on that roll either.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Three and three release the first pawn. Matching dice, not their sum, are what opened the route.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

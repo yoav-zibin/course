@@ -372,7 +372,10 @@
       "game_logic_rules": "Añade uno cada vez. Llega a 10 para ganar.",
       "game_ui_rules": "Añade uno cada vez. Llega a 10 para ganar.",
       "tutorial_strings": {
-        "Add one each time. Reach 10 to win.": "Añade uno cada vez. Llega a 10 para ganar."
+        "Add one each time. Reach 10 to win.": "Añade uno cada vez. Llega a 10 para ganar.",
+        "Reach 10 to win.": "Llega a 10 para ganar.",
+        "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "Jugador 1 · Añadir uno. El primer golpe eleva el contador de cero a uno. El objetivo en la tabla se mantiene a diez. 1 de 10.",
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Jugador 1 · Añadir uno. El siguiente toque lo eleva a dos. Continúe contando hacia arriba hasta el movimiento que alcanza los diez. 2 de 10."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -393,7 +396,10 @@
       "game_logic_rules": "Ajoutez-en un à chaque fois. Atteignez 10 pour gagner.",
       "game_ui_rules": "Ajoutez-en un à chaque fois. Atteignez 10 pour gagner.",
       "tutorial_strings": {
-        "Add one each time. Reach 10 to win.": "Ajoutez-en un à chaque fois. Atteignez 10 pour gagner."
+        "Add one each time. Reach 10 to win.": "Ajoutez-en un à chaque fois. Atteignez 10 pour gagner.",
+        "Reach 10 to win.": "Atteignez 10 pour gagner.",
+        "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "Joueur 1 · Ajouter un. Le premier robinet soulève le compteur de zéro à un. La cible sur le plateau reste à dix. 1 sur 10.",
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Joueur 1 · Ajouter un. Le prochain robinet le porte à deux. Continuez à compter jusqu'à ce que le mouvement qui atteint dix. 2 sur 10."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -414,7 +420,10 @@
       "game_logic_rules": "Füge jedes Mal eins hinzu. Erreiche 10, um zu gewinnen.",
       "game_ui_rules": "Füge jedes Mal eins hinzu. Erreiche 10, um zu gewinnen.",
       "tutorial_strings": {
-        "Add one each time. Reach 10 to win.": "Füge jedes Mal eins hinzu. Erreiche 10, um zu gewinnen."
+        "Add one each time. Reach 10 to win.": "Füge jedes Mal eins hinzu. Erreiche 10, um zu gewinnen.",
+        "Reach 10 to win.": "Erreiche 10, um zu gewinnen.",
+        "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "Spieler 1 · Einen hinzufügen. Der erste Tipp hebt den Zähler von Null auf Eins. Das Ziel auf dem Brett bleibt bei zehn. 1 von 10.",
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Spieler 1 · Einen hinzufügen. Der nächste Hahn hebt ihn auf zwei. Zählt weiter nach oben, bis der Zug zehn erreicht. 2 von 10."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -435,7 +444,10 @@
       "game_logic_rules": "Adicione um por vez. Chegue a 10 para vencer.",
       "game_ui_rules": "Adicione um por vez. Chegue a 10 para vencer.",
       "tutorial_strings": {
-        "Add one each time. Reach 10 to win.": "Adicione um por vez. Chegue a 10 para vencer."
+        "Add one each time. Reach 10 to win.": "Adicione um por vez. Chegue a 10 para vencer.",
+        "Reach 10 to win.": "Chegue a 10 para vencer.",
+        "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "Jogador 1 · Adicionar um. A primeira toque eleva o contador de zero para um. O alvo no tabuleiro fica em dez. 1 de 10.",
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "Jogador 1 · Adicionar um. A próxima torneira eleva-a para dois. Continue a contar para cima até o movimento que atinge dez. 2 de 10."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -456,7 +468,10 @@
       "game_logic_rules": "每次加一。达到 10 即获胜。",
       "game_ui_rules": "每次加一。达到 10 即获胜。",
       "tutorial_strings": {
-        "Add one each time. Reach 10 to win.": "每次加一。达到 10 即获胜。"
+        "Add one each time. Reach 10 to win.": "每次加一。达到 10 即获胜。",
+        "Reach 10 to win.": "达到 10 即获胜。",
+        "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "玩家 1 · 增加一个. 第一个开关把柜台从零升到一 董事会的目标保持在十点 1 / 10.",
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "玩家 1 · 增加一个. 下一个水龙头将它提升到2。 继续向上计数, 直到移动到10个。 2 / 10."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -477,7 +492,10 @@
       "game_logic_rules": "एक बार में एक जोड़ें। जीतने के लिए 10 तक पहुँचें।",
       "game_ui_rules": "एक बार में एक जोड़ें। जीतने के लिए 10 तक पहुँचें।",
       "tutorial_strings": {
-        "Add one each time. Reach 10 to win.": "एक बार में एक जोड़ें। जीतने के लिए 10 तक पहुँचें।"
+        "Add one each time. Reach 10 to win.": "एक बार में एक जोड़ें। जीतने के लिए 10 तक पहुँचें।",
+        "Reach 10 to win.": "जीतने के लिए 10 तक पहुँचें।",
+        "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "खिलाड़ी 1 · एक जोड़ें. पहला नल शून्य से शून्य तक का फर्क उठा लेती है । 10 में से 1.",
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "खिलाड़ी 1 · एक जोड़ें. अगला नल इसे दो तक उठा लेता है । 10 में से 2."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -498,7 +516,10 @@
       "game_logic_rules": "أضف واحدًا في كل مرة. صِل إلى 10 لتفوز.",
       "game_ui_rules": "أضف واحدًا في كل مرة. صِل إلى 10 لتفوز.",
       "tutorial_strings": {
-        "Add one each time. Reach 10 to win.": "أضف واحدًا في كل مرة. صِل إلى 10 لتفوز."
+        "Add one each time. Reach 10 to win.": "أضف واحدًا في كل مرة. صِل إلى 10 لتفوز.",
+        "Reach 10 to win.": "صِل إلى 10 لتفوز.",
+        "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.": "اللاعب 1 · أضف واحدًا. الصنبور الأول يرفع العداد من صفر إلى واحد الهدف على اللوحة يبقى في عشرة 1 من 10.",
+        "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.": "اللاعب 1 · أضف واحدًا. النقرة التالية ترفعها إلى اثنين. استمر في العد لأعلى حتى تصل الحركة إلى عشرة. 2 من 10."
       },
       "client_strings": {
         "title": "Tap to 10 (TEST GAME)",
@@ -513,5 +534,24 @@
         "stars_take": "خذ {n}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach 10 to win."
+      },
+      {
+        "text": "Player 1 · Add one. The first tap raises the counter from zero to one. The target on the board stays at ten. 1 of 10.",
+        "move": {
+          "action": "tap"
+        }
+      },
+      {
+        "text": "Player 1 · Add one. The next tap raises it to two. Continue counting upward until the move that reaches ten. 2 of 10.",
+        "move": {
+          "action": "tap"
+        }
+      }
+    ]
   }
 }

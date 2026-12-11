@@ -2971,7 +2971,12 @@
       "game_ui_rules": "اختر قطعة مميزة، ثم اضغط على المربع المميز أو اسحب القطعة إليه. تدل النقطة على نقلة عادية وتدل × على قفزة. اتبع القفزات بالترتيب. تُرسل النقلة عند الوصول إلى المربع الأخير. تشير ◆ إلى الملك الطائر.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "يتقدم لاعبان بقطعهما على الخانات الداكنة في لوحة 8 في 8، ويأسران بالقفز، حتى لا يبقى لدى طرف قطع أو حركات.",
+        "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "اللاعب 1 · حدد القطعة على c3 → انتقل إلى d4. خطوة رجل قطريا إلى الأمام حتى يمكن أن تهدد المركز والتقدم نحو الترقية.",
+        "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "اللاعب 2 · حدد القطعة على b6 → انتقل إلى a5. الجانب الآخر يطور الرجل أيضا. تحقق من التقاط قبل اختيار خطوة هادئة لأن التقاط تأخذ الأولوية.",
+        "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "اللاعب 1 · حدد القطعة على d4 → انتقل إلى c5. اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير.",
+        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "اللاعب 2 · حدد القطعة على d6 → اقفز إلى b4. الأسر إجباري وللملك أولوية الأسر."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3010,7 +3015,12 @@
       "game_ui_rules": "Wähle eine markierte Figur und tippe auf ein markiertes Feld oder ziehe die Figur dorthin. Ein Punkt zeigt einen Zug und × einen Sprung. Führe die Sprünge der Reihe nach aus. Am letzten Ziel wird der Zug gesendet. ◆ zeigt eine fliegende Dame.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Zwei Spieler führen ihre Steine über die dunklen Felder eines 8-mal-8-Bretts und schlagen durch Springen, bis eine Seite keine Steine oder Züge mehr hat.",
+        "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "Spieler 1 · Figur auf c3 auswählen → Nach d4 ziehen. Tritt einen Mann diagonal vorwärts, damit er das Zentrum bedrohen und zur Beförderung voranschreiten kann.",
+        "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "Spieler 2 · Figur auf b6 auswählen → Nach a5 ziehen. Die andere Seite entwickelt auch einen Mann. Überprüfen Sie nach Einfangen, bevor Sie einen ruhigen Zug wählen, weil Einfangen Priorität hat.",
+        "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "Spieler 1 · Figur auf d4 auswählen → Nach c5 ziehen. Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe.",
+        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "Spieler 2 · Figur auf d6 auswählen → Nach b4 springen. Schlagen ist Pflicht und eine Dame hat Vorrang."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3049,7 +3059,12 @@
       "game_ui_rules": "Elige una ficha marcada y toca el destino marcado o arrastra la ficha hasta él. El punto indica un movimiento y × un salto. Sigue cada salto en orden. La jugada se envía al llegar al último destino. ◆ indica una dama voladora.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Dos jugadores avanzan sus piezas por las casillas oscuras de un tablero de 8 por 8, capturando con saltos, hasta que un bando se queda sin piezas o sin movimientos.",
+        "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "Jugador 1 · Seleccionar pieza en c3 → Mover a d4. Un paso hacia adelante diagonalmente para que pueda amenazar el centro y avanzar hacia la promoción.",
+        "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "Jugador 2 · Seleccionar pieza en b6 → Mover a a5. El otro lado desarrolla un hombre también. Compruebe para las capturas antes de elegir un movimiento silencioso porque las capturas tienen prioridad.",
+        "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "Jugador 1 · Seleccionar pieza en d4 → Mover a c5. Salta para capturar, encadena tus saltos y corona una dama en la última fila.",
+        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "Jugador 2 · Seleccionar pieza en d6 → Saltar a b4. La captura es obligatoria y la dama tiene prioridad."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3088,7 +3103,12 @@
       "game_ui_rules": "Choisissez une pièce marquée, puis touchez la case marquée ou faites-y glisser la pièce. Un point indique un déplacement et × un saut. Suivez les sauts dans l’ordre. Le coup est envoyé à la dernière case. ◆ indique une dame volante.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Deux joueurs font avancer leurs pièces sur les cases sombres d'un plateau de 8 sur 8, capturant par sauts, jusqu'à ce qu'un camp n'ait plus ni pièces ni coups.",
+        "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "Joueur 1 · Choisir la pièce en c3 → Déplacer en d4. Étape un homme diagonalement en avant pour qu'il puisse menacer le centre et progresser vers la promotion.",
+        "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "Joueur 2 · Choisir la pièce en b6 → Déplacer en a5. L'autre côté développe un homme aussi. Vérifier les captures avant de choisir un mouvement tranquille parce que les captures prennent la priorité.",
+        "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "Joueur 1 · Choisir la pièce en d4 → Déplacer en c5. Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée.",
+        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "Joueur 2 · Choisir la pièce en d6 → Sauter sur b4. La prise est obligatoire et la dame est prioritaire."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3127,7 +3147,12 @@
       "game_ui_rules": "चिह्नित मोहरा चुनें, फिर चिह्नित खाने पर टैप करें या मोहरे को वहाँ खींचें। बिंदु सामान्य चाल और × छलाँग दिखाता है। हर छलाँग क्रम से चुनें। आखिरी खाने पर चाल भेजी जाती है। ◆ लंबी चाल वाले राजा का निशान है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "दो खिलाड़ी 8 गुणा 8 बोर्ड के गहरे घरों पर अपने मोहरे आगे बढ़ाते हैं और छलांग लगाकर मारते हैं, जब तक एक दल के पास न मोहरे बचें न चाल।",
+        "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "खिलाड़ी 1 · c3 की गोटी चुनें → d4 पर चलें. एक आदमी को आगे कदम यह केन्द्र और उन्‍नति की ओर आगे बढ़ने के लिए धमकी दे सकता है.",
+        "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "खिलाड़ी 2 · b6 की गोटी चुनें → a5 पर चलें. दूसरे तरफ एक आदमी भी विकसित होता है ।",
+        "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "खिलाड़ी 1 · d4 की गोटी चुनें → c5 पर चलें. मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।",
+        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "खिलाड़ी 2 · d6 की गोटी चुनें → b4 पर कूदें. पकड़ना अनिवार्य है और यदि राजा पकड़ सकता है तो उसी से पकड़ें।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3166,7 +3191,12 @@
       "game_ui_rules": "Escolha uma peça marcada e toque na casa marcada ou arraste a peça até ela. O ponto indica um movimento e × um salto. Siga os saltos em ordem. A jogada é enviada no último destino. ◆ indica uma dama voadora.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila.",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Dois jogadores avançam as suas peças pelas casas escuras de um tabuleiro de 8 por 8, capturando com saltos, até um lado ficar sem peças ou sem jogadas.",
+        "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "Jogador 1 · Selecionar peça em c3 → Mover para d4. Passe um homem em diagonal para que ele possa ameaçar o centro e avançar para a promoção.",
+        "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "Jogador 2 · Selecionar peça em b6 → Mover para a5. O outro lado desenvolve um homem também. Verifique se capturas antes de escolher um movimento silencioso porque capturas têm prioridade.",
+        "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "Jogador 1 · Selecionar peça em d4 → Mover para c5. Salte para capturar, encadeie os saltos e coroe um rei na última fila.",
+        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "Jogador 2 · Selecionar peça em d6 → Saltar para b4. A captura é obrigatória e a dama tem prioridade."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3205,7 +3235,12 @@
       "game_ui_rules": "选择有标记的棋子，再点击标记格或将棋子拖到该格。圆点表示普通移动，× 表示跳跃。按顺序选择每一跳，最后一跳后自动提交。◆ 表示飞王。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。",
+        "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "两名玩家在 8 乘 8 棋盘的深色格上推进棋子,通过跳跃吃子,直到一方无子可走或无路可走。",
+        "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.": "玩家 1 · 选择 c3 上的棋子 → 移到 d4. 一步步向前 男人的对角 从而它可以威胁中心 并前进到晋升。",
+        "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.": "玩家 2 · 选择 b6 上的棋子 → 移到 a5. 另一边也开发出一个人。 在选择静静的动作前先检查是否捕捉, 因为捕捉占了优先。",
+        "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.": "玩家 1 · 选择 d4 上的棋子 → 移到 c5. 跳跃吃子,连续跳吃,在底线升王。",
+        "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.": "玩家 2 · 选择 d6 上的棋子 → 跳到 b4. 能吃必吃，有飞王能吃时必须用飞王。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3238,5 +3273,48 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-czech_draughts"
+  "game_addition_request_id_and_secret": "unpublished-example-czech_draughts",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Two players race their pieces across the dark squares of a 8 by 8 board, capturing by leaping, until one side has no pieces or no move left."
+      },
+      {
+        "text": "Player 1 · Select piece on c3 → Move to d4. Step a man diagonally forward so it can threaten the center and advance toward promotion.",
+        "move": {
+          "path": [
+            42,
+            35
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on b6 → Move to a5. The other side develops a man too. Check for captures before choosing a quiet move because captures take priority.",
+        "move": {
+          "path": [
+            17,
+            24
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on d4 → Move to c5. Leap to capture, chain your jumps, and crown a king on the far rank.",
+        "move": {
+          "path": [
+            35,
+            26
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on d6 → Jump to b4. Captures are compulsory, and a king must capture if one can.",
+        "move": {
+          "path": [
+            19,
+            33
+          ]
+        }
+      }
+    ]
+  }
 }

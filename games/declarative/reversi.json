@@ -1937,7 +1937,11 @@
       "game_logic_rules": "Coloca una ficha para encerrar y voltear fichas rivales. Sin jugadas se pasa automáticamente. Cuando nadie puede jugar, gana quien tenga más fichas.",
       "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
       "tutorial_strings": {
-        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "Coloca una ficha para encerrar y voltear fichas rivales. Sin jugadas se pasa automáticamente. Cuando nadie puede jugar, gana quien tenga más fichas."
+        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "Coloca una ficha para encerrar y voltear fichas rivales. Sin jugadas se pasa automáticamente. Cuando nadie puede jugar, gana quien tenga más fichas.",
+        "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "Termina con más discos de tu color. Un soporte legal de movimiento opuesto a los discos entre el nuevo disco y uno de los tuyos.",
+        "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "Coloca un disco para que un disco opuesto se encuentre entre dos de los tuyos. El disco entre corchetes se voltea inmediatamente.",
+        "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "El oponente hace un soporte propio. Los colores pueden cambiar de nuevo, por lo que el plomo es temporal.",
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construye otro soporte desde la nueva posición. Mira a lo largo de filas, columnas y diagonales para los discos que puedes voltear en un movimiento."
       },
       "client_strings": {
         "title": "Reversi",
@@ -1958,7 +1962,11 @@
       "game_logic_rules": "Posez un pion pour encadrer et retourner ceux de l’adversaire. Sans coup, le tour passe automatiquement. Quand personne ne peut jouer, le plus de pions gagne.",
       "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
       "tutorial_strings": {
-        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "Posez un pion pour encadrer et retourner ceux de l’adversaire. Sans coup, le tour passe automatiquement. Quand personne ne peut jouer, le plus de pions gagne."
+        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "Posez un pion pour encadrer et retourner ceux de l’adversaire. Sans coup, le tour passe automatiquement. Quand personne ne peut jouer, le plus de pions gagne.",
+        "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "Terminez avec plus de disques de votre couleur. Un move légalement des crochets opposant les disques entre le nouveau disque et l'un des vôtres.",
+        "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "Placez un disque de sorte qu'un disque adverse se trouve entre deux de vos disques. Le disque entre crochets se retourne immédiatement.",
+        "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "L'adversaire fait un support de son propre. Les couleurs peuvent changer en arrière, donc la tête est temporaire.",
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construisez un autre support à partir de la nouvelle position. Regardez le long des lignes, des colonnes et des diagonales pour les disques que vous pouvez basculer en un seul mouvement."
       },
       "client_strings": {
         "title": "Reversi",
@@ -1979,7 +1987,11 @@
       "game_logic_rules": "Setze einen Stein, um gegnerische Steine einzuschließen und umzudrehen. Ohne Zug wird automatisch gepasst. Kann niemand ziehen, gewinnt die Mehrheit.",
       "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
       "tutorial_strings": {
-        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "Setze einen Stein, um gegnerische Steine einzuschließen und umzudrehen. Ohne Zug wird automatisch gepasst. Kann niemand ziehen, gewinnt die Mehrheit."
+        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "Setze einen Stein, um gegnerische Steine einzuschließen und umzudrehen. Ohne Zug wird automatisch gepasst. Kann niemand ziehen, gewinnt die Mehrheit.",
+        "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "Beenden Sie mit mehr Discs Ihrer Farbe. Eine legale Bewegung Klammern gegenüber Scheiben zwischen der neuen Disc und einer Ihrer.",
+        "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "Legen Sie eine Scheibe so, dass eine gegnerische Scheibe zwischen zwei von Ihnen liegt. Die geklammerte Scheibe dreht sofort.",
+        "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "Der Gegner macht eine eigene Klammer. Die Farben können sich zurück ändern, so dass die Führung temporär ist.",
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Baue eine andere Halterung aus der neuen Position. Schaue Reihen, Spalten und Diagonalen für Scheiben entlang, die du in einem Zug drehen kannst."
       },
       "client_strings": {
         "title": "Reversi",
@@ -2000,7 +2012,11 @@
       "game_logic_rules": "Coloque uma peça para cercar e virar peças adversárias. Sem jogada, passa automaticamente. Quando ninguém puder jogar, vence quem tiver mais peças.",
       "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
       "tutorial_strings": {
-        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "Coloque uma peça para cercar e virar peças adversárias. Sem jogada, passa automaticamente. Quando ninguém puder jogar, vence quem tiver mais peças."
+        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "Coloque uma peça para cercar e virar peças adversárias. Sem jogada, passa automaticamente. Quando ninguém puder jogar, vence quem tiver mais peças.",
+        "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "Termine com mais discos de sua cor. Um movimento legal entre discos opostos entre o novo disco e um dos seus.",
+        "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "Coloque um disco para que um disco oposto fique entre dois dos seus. O disco entre parênteses gira imediatamente.",
+        "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "O adversário faz um suporte deles próprios. As cores podem mudar de volta, por isso o chumbo é temporário.",
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "Construa outro suporte da nova posição. Veja ao longo de linhas, colunas e diagonais para discos que você pode virar em um movimento."
       },
       "client_strings": {
         "title": "Reversi",
@@ -2021,7 +2037,11 @@
       "game_logic_rules": "落子夹住并翻转对方棋子。无合法着法时自动跳过。双方均无法落子时，棋子多者获胜。",
       "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
       "tutorial_strings": {
-        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "落子夹住并翻转对方棋子。无合法着法时自动跳过。双方均无法落子时，棋子多者获胜。"
+        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "落子夹住并翻转对方棋子。无合法着法时自动跳过。双方均无法落子时，棋子多者获胜。",
+        "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "完成更多您的颜色光碟。 在新光碟和您的一张之间, 合法的移动括号可以对着磁盘 。",
+        "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "将盘片放置到您之间的对立盘片。 括号盘片会立即翻转 。",
+        "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "对手自己制造一个括号。 颜色可以反转, 所以铅是暂时的 。",
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "从新位置另构建一个括号。 您可以在一动中翻转光碟, 以行、 列和对角线为对象 。"
       },
       "client_strings": {
         "title": "黑白棋",
@@ -2042,7 +2062,11 @@
       "game_logic_rules": "विरोधी गोटियों को घेरकर पलटने के लिए गोटी रखें। चाल न होने पर बारी स्वतः छूटती है। दोनों रुकें तो अधिक गोटियों वाला जीतता है।",
       "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
       "tutorial_strings": {
-        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "विरोधी गोटियों को घेरकर पलटने के लिए गोटी रखें। चाल न होने पर बारी स्वतः छूटती है। दोनों रुकें तो अधिक गोटियों वाला जीतता है।"
+        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "विरोधी गोटियों को घेरकर पलटने के लिए गोटी रखें। चाल न होने पर बारी स्वतः छूटती है। दोनों रुकें तो अधिक गोटियों वाला जीतता है।",
+        "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "अपने रंग के ज्यादा डिस्क के साथ समाप्त करें. एक कानूनी कदम नए डिस्क और अपने में से एक के बीच विरोधी डिस्क को पैक करता है.",
+        "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "डिस्क रखें ताकि विरोधी डिस्क आपका दो का हो। कोष्ठका डिस्क तुरंत उछालता है।",
+        "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "विरोधी अपना ध्यान अपनी तरफ रखता है ।",
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "नए स्थान से एक और कोष्ठक बनाएँ. पंक्तियों, स्तम्भों और डिस्क के लिए चारों ओर देखें जो आप एक चाल में उछाल सकते हैं."
       },
       "client_strings": {
         "title": "रिवर्सी",
@@ -2063,7 +2087,11 @@
       "game_logic_rules": "ضع قرصًا لحصر أقراص الخصم وقلبها. يُتجاوز الدور تلقائيًا عند غياب الحركات. عند عجز الطرفين يفوز صاحب الأقراص الأكثر.",
       "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
       "tutorial_strings": {
-        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "ضع قرصًا لحصر أقراص الخصم وقلبها. يُتجاوز الدور تلقائيًا عند غياب الحركات. عند عجز الطرفين يفوز صاحب الأقراص الأكثر."
+        "Place a disc to bracket and flip opposing discs. Turns pass automatically when no move exists. When neither player can move, most discs wins.": "ضع قرصًا لحصر أقراص الخصم وقلبها. يُتجاوز الدور تلقائيًا عند غياب الحركات. عند عجز الطرفين يفوز صاحب الأقراص الأكثر.",
+        "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours.": "إنهاء مع المزيد من الأقراص من اللون الخاص بك. نقل قانوني بين قوسين تعارض الأقراص بين القرص الجديد واحد من يدكم.",
+        "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.": "ضع قرصًا بحيث يقع قرص متعارض بين اثنين من الأقراص. القرص بين قوسين ينقلب على الفور.",
+        "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.": "الخصم يجعل قوس من تلقاء نفسها. يمكن تغيير الألوان مرة أخرى ، وبالتالي فإن الرصاص مؤقت.",
+        "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.": "بناء قوس آخر من الموقف الجديد. ابحث على طول الصفوف والأعمدة والأقطار عن الأقراص التي يمكنك قلبها في خطوة واحدة."
       },
       "client_strings": {
         "title": "ريفيرسي",
@@ -2078,5 +2106,30 @@
         "score": "{a} : {b}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish with more discs of your color. A legal move brackets opposing discs between the new disc and one of yours."
+      },
+      {
+        "text": "Place a disc so that an opposing disc lies between two of yours. The bracketed disc flips immediately.",
+        "move": {
+          "cell": 26
+        }
+      },
+      {
+        "text": "The opponent makes a bracket of their own. The colors can change back, so the lead is temporary.",
+        "move": {
+          "cell": 18
+        }
+      },
+      {
+        "text": "Build another bracket from the new position. Look along rows, columns and diagonals for discs you can flip in one move.",
+        "move": {
+          "cell": 19
+        }
+      }
+    ]
   }
 }

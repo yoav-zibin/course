@@ -1,0 +1,74 @@
+{
+  "game_id": "1916785e-bb93-4745-bddc-e05fb99aa465",
+  "name": "War (Declarative)",
+  "server_code_sha256": "8e0a0426aae6e9a15806713d2b31a299c40c7869a4676daca6d7e7eefca9ea69",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the full deck by revealing higher cards than the opponent. A tie starts a war, putting more cards into the shared pile."
+      },
+      {
+        "text": "Player 1 · Flip top card. The first player reveals the top card. Nothing is resolved until the other player’s card is visible. Cards stay hidden until both flip.",
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "text": "Player 2 · Flip top card. Flip the opposing top card and compare ranks. The higher card wins the pair, while a tie triggers war. P1 takes the pile.",
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "text": "Player 1 · Flip top card. Flip a card when it is your turn.",
+        "move": {
+          "flip": true
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Win the full deck by revealing higher cards than the opponent. A tie starts a war, putting more cards into the shared pile.": "اربح المجموعة الكاملة من خلال الكشف عن بطاقات أعلى من الخصم. التعادل يبدأ الحرب ، ووضع المزيد من البطاقات في كومة مشتركة.",
+      "Player 1 · Flip top card. The first player reveals the top card. Nothing is resolved until the other player’s card is visible. Cards stay hidden until both flip.": "اللاعب 1 · اقلب البطاقة العليا. اللاعب الأول يكشف عن البطاقة العليا. لا يتم حل أي شيء حتى تكون بطاقة اللاعب الآخر مرئية. تبقى البطاقات مخفية حتى يلعب الاثنان.",
+      "Player 2 · Flip top card. Flip the opposing top card and compare ranks. The higher card wins the pair, while a tie triggers war. P1 takes the pile.": "اللاعب 2 · اقلب البطاقة العليا. اقلب البطاقة العلوية المعارضة وقارن الرتب. تفوز البطاقة الأعلى بالزوج ، بينما تؤدي التعادل إلى الحرب. P1 يأخذ الكومة.",
+      "Player 1 · Flip top card. Flip a card when it is your turn.": "اللاعب 1 · اقلب البطاقة العليا. Flip a card when it is your turn."
+    },
+    "de": {
+      "Win the full deck by revealing higher cards than the opponent. A tie starts a war, putting more cards into the shared pile.": "Gewinnen Sie das volle Spiel, indem Sie höhere Karten als der Gegner aufdecken. Eine Krawatte beginnt einen Krieg, indem mehr Karten in den gemeinsamen Stapel gelegt werden.",
+      "Player 1 · Flip top card. The first player reveals the top card. Nothing is resolved until the other player’s card is visible. Cards stay hidden until both flip.": "Spieler 1 · Oberste Karte aufdecken. Der erste Spieler zeigt die oberste Karte. Nichts wird aufgelöst, bis die andere Karte sichtbar ist. Karten bleiben verdeckt, bis beide legen.",
+      "Player 2 · Flip top card. Flip the opposing top card and compare ranks. The higher card wins the pair, while a tie triggers war. P1 takes the pile.": "Spieler 2 · Oberste Karte aufdecken. Drehen Sie die gegnerische oberste Karte und vergleichen Sie die Ränge. Je höher die Karte das Paar gewinnt, während eine Krawatte Krieg auslöst. P1 nimmt den Stapel.",
+      "Player 1 · Flip top card. Flip a card when it is your turn.": "Spieler 1 · Oberste Karte aufdecken. Flip a card when it is your turn."
+    },
+    "es": {
+      "Win the full deck by revealing higher cards than the opponent. A tie starts a war, putting more cards into the shared pile.": "Ganar la baraja completa revelando cartas más altas que el oponente. Un empate comienza una guerra, poniendo más cartas en el montón compartido.",
+      "Player 1 · Flip top card. The first player reveals the top card. Nothing is resolved until the other player’s card is visible. Cards stay hidden until both flip.": "Jugador 1 · Voltear la primera carta. El primer jugador revela la carta de arriba. Nada se resuelve hasta que la carta del otro jugador es visible. Se ocultan hasta que ambos las volteen.",
+      "Player 2 · Flip top card. Flip the opposing top card and compare ranks. The higher card wins the pair, while a tie triggers war. P1 takes the pile.": "Jugador 2 · Voltear la primera carta. La carta superior gana el par, mientras que un empate desencadena la guerra. P1 gana el bote.",
+      "Player 1 · Flip top card. Flip a card when it is your turn.": "Jugador 1 · Voltear la primera carta. Flip a card when it is your turn."
+    },
+    "fr": {
+      "Win the full deck by revealing higher cards than the opponent. A tie starts a war, putting more cards into the shared pile.": "Gagnez le jeu complet en révélant des cartes plus élevées que l'adversaire. Une cravate commence une guerre, mettant plus de cartes dans la pile partagée.",
+      "Player 1 · Flip top card. The first player reveals the top card. Nothing is resolved until the other player’s card is visible. Cards stay hidden until both flip.": "Joueur 1 · Retourner la carte du dessus. Le premier joueur révèle la carte supérieure. Rien n'est résolu jusqu'à ce que l'autre carte du joueur soit visible. Les cartes restent cachées jusqu’aux deux poses.",
+      "Player 2 · Flip top card. Flip the opposing top card and compare ranks. The higher card wins the pair, while a tie triggers war. P1 takes the pile.": "Joueur 2 · Retourner la carte du dessus. Dépliez la carte supérieure adverse et comparez les rangs. La carte supérieure gagne la paire, tandis qu'une cravate déclenche la guerre. P1 remporte la pile.",
+      "Player 1 · Flip top card. Flip a card when it is your turn.": "Joueur 1 · Retourner la carte du dessus. Flip a card when it is your turn."
+    },
+    "hi": {
+      "Win the full deck by revealing higher cards than the opponent. A tie starts a war, putting more cards into the shared pile.": "विरोधी से ज़्यादा बड़े कार्ड प्रकट करके पूरा डेक जीतने के लिए. एक टाई शुरू होती है, और साझा ढेर में ज़्यादा कार्ड डाल देती है.",
+      "Player 1 · Flip top card. The first player reveals the top card. Nothing is resolved until the other player’s card is visible. Cards stay hidden until both flip.": "खिलाड़ी 1 · ऊपरी पत्ता पलटें. पहले खिलाड़ी ने ऊपरी कार्ड को प्रकट किया है. जब तक कि अन्य खिलाड़ी का कार्ड दिखाई न दे, कुछ हल नहीं होता. दोनों के खेलने पर पत्ते खुलेंगे।",
+      "Player 2 · Flip top card. Flip the opposing top card and compare ranks. The higher card wins the pair, while a tie triggers war. P1 takes the pile.": "खिलाड़ी 2 · ऊपरी पत्ता पलटें. विरोधी शीर्ष कार्ड को पलटें और उसकी तुलना एक से की. उच्च कार्ड जोड़ा जीतता है, जबकि एक टाई युद्ध को ट्रिगर करता है. P1 ने ढेर जीता।",
+      "Player 1 · Flip top card. Flip a card when it is your turn.": "खिलाड़ी 1 · ऊपरी पत्ता पलटें. Flip a card when it is your turn."
+    },
+    "pt": {
+      "Win the full deck by revealing higher cards than the opponent. A tie starts a war, putting more cards into the shared pile.": "Ganhe o baralho inteiro revelando cartas mais altas do que o oponente. Um empate começa uma guerra, colocando mais cartas na pilha compartilhada.",
+      "Player 1 · Flip top card. The first player reveals the top card. Nothing is resolved until the other player’s card is visible. Cards stay hidden until both flip.": "Jogador 1 · Virar a carta do topo. O primeiro jogador revela a carta superior. Nada é resolvido até que o outro jogador é visível. As cartas ficam ocultas até ambos jogarem.",
+      "Player 2 · Flip top card. Flip the opposing top card and compare ranks. The higher card wins the pair, while a tie triggers war. P1 takes the pile.": "Jogador 2 · Virar a carta do topo. Vire a carta de topo oposta e compare as filas. A carta mais alta ganha o par, enquanto um empate desencadeia a guerra. P1 leva a pilha.",
+      "Player 1 · Flip top card. Flip a card when it is your turn.": "Jogador 1 · Virar a carta do topo. Flip a card when it is your turn."
+    },
+    "zh": {
+      "Win the full deck by revealing higher cards than the opponent. A tie starts a war, putting more cards into the shared pile.": "领带引发一场战争,把更多的牌放入共享的堆积中。",
+      "Player 1 · Flip top card. The first player reveals the top card. Nothing is resolved until the other player’s card is visible. Cards stay hidden until both flip.": "玩家 1 · 翻开顶牌. 第一个玩家会披露顶级牌。 在其他玩家的牌可见之前, 任何问题都不会解决 。 双方出牌后才会亮牌。",
+      "Player 2 · Flip top card. Flip the opposing top card and compare ranks. The higher card wins the pair, while a tie triggers war. P1 takes the pile.": "玩家 2 · 翻开顶牌. 翻转对对对的顶级牌,比较排名。高牌赢得对对,领带触发战争。 P1 收走桌面牌。",
+      "Player 1 · Flip top card. Flip a card when it is your turn.": "玩家 1 · 翻开顶牌. Flip a card when it is your turn."
+    }
+  }
+}

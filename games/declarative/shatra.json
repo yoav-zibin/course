@@ -3293,7 +3293,11 @@
       "game_logic_rules": "Das Brett mit 62 Feldern hat zwei Festungen mit Tor und einen Graben. Elfenbein beginnt. Setze eine Reserve auf ein freies Feld deiner Hälfte abseits der Mittelachse. Der Biy geht einen Schritt in jede Richtung und kann vom Tor aus eingesetzt werden. Batyr, Tura und Yalkyn ziehen wie Dame, Turm und Läufer. Batyr und Tura dürfen gerade über die freie Mittelachse hinausziehen. Eine Reserve, die in der eigenen Festung schlägt, wird im nächsten Zug eingesetzt, wenn Platz ist. Shatras ziehen auf der eigenen Hälfte gerade ein oder zwei Felder vor und am Graben auch diagonal vor. Jenseits des Grabens gehen sie ein Feld vorwärts, schräg vorwärts oder seitwärts. Shatra und Biy überspringen einen benachbarten Gegner in jeder Richtung. Langstreckenfiguren springen entlang ihrer Linien über den ersten Gegner auf ein freies Feld dahinter. Geschlagene Steine blockieren bis zum Ende der Folge. Shatras schlagen in der eigenen Festung nicht. Kann eine andere Figur als der Biy schlagen, muss eine längste Folge mit derselben Figur gespielt werden. Kann nur der Biy schlagen, ist ein ruhiger Zug erlaubt. Eine geräumte Festung ist wieder zugänglich; der Biy darf jederzeit hinein. Auf der letzten Reihe wird eine Shatra zu einem verfügbaren geschlagenen Batyr, Tura oder Yalkyn und setzt die Schlagfolge fort. Ohne verfügbare Figur wartet sie dort oder zieht seitwärts. Schlage den gegnerischen Biy oder blockiere alle seine legalen Züge. Zwei einzelne Biys, dreifache Wiederholung oder 60 umkehrbare Züge ergeben Remis.",
       "game_ui_rules": "Wähle eine markierte Figur und ein helles Ziel. Goldringe zeigen Sprünge. Schlage mit derselben Figur weiter. Die Linie markiert den letzten Zug. Über die Figurenhilfe kannst du die Züge vergleichen.",
       "tutorial_strings": {
-        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "Setze Reserven auf deiner Hälfte ein oder ziehe eine Figur. Wenn eine Nicht-Biy-Figur schlagen kann, wähle eine längste Folge. Schlage den gegnerischen Biy oder blockiere alle gegnerischen Züge."
+        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "Setze Reserven auf deiner Hälfte ein oder ziehe eine Figur. Wenn eine Nicht-Biy-Figur schlagen kann, wähle eine längste Folge. Schlage den gegnerischen Biy oder blockiere alle gegnerischen Züge.",
+        "Capture the opposing Biy or block all its side’s moves.": "Schlage den gegnerischen Biy oder blockiere alle gegnerischen Züge.",
+        "Player 1 · Yalkyn, square 56 → Move to 37. Advance the Yalkyn to reach more of the board. Check all available capture routes before settling on a quiet advance.": "Spieler 1 · Yalkyn, Feld 56 → Nach 37 ziehen. Vorrücken der Yalkyn, um mehr von der Platine zu erreichen. Überprüfen Sie alle verfügbaren Fangrouten, bevor Sie sich auf einem ruhigen Vormarsch.",
+        "Player 2 · Yalkyn, square 7 → Move to 29. The opposing Yalkyn also develops. When a jump becomes available, compare possible chains before choosing the route.": "Spieler 2 · Yalkyn, Feld 7 → Nach 29 ziehen. Auch der Gegenspieler Yalkyn entwickelt sich. Wenn ein Sprung verfügbar wird, vergleichen Sie mögliche Ketten, bevor Sie die Route wählen.",
+        "Player 1 · Yalkyn, square 37 → Jump to 21. If a regular piece can jump, take a longest chain.": "Spieler 1 · Yalkyn, Feld 37 → Nach 21 springen. Wenn eine Nicht-Biy-Figur schlagen kann, wähle eine längste Folge."
       },
       "client_strings": {
         "title": "Shatra",
@@ -3340,7 +3344,11 @@
       "game_logic_rules": "El tablero tiene 62 casillas, dos fortalezas con puerta y un foso. Abre Marfil. Puedes desplegar una reserva en tu mitad, fuera de la vía central. El biy se mueve una casilla en cualquier dirección y puede salir directamente desde su puerta. Batyr, tura e yalkyn se mueven como dama, torre y alfil. Batyr y tura pueden salir por la vía central libre. Una reserva que capture dentro de su fortaleza debe desplegarse en el siguiente turno si hay sitio. En su mitad, la shatra avanza recto una o dos casillas, y en el foso también en diagonal hacia delante. Al cruzar el foso avanza una casilla recta, diagonal o lateral. Shatra y biy saltan sobre un rival adyacente en cualquier dirección. Las piezas de largo alcance saltan al primer rival en su línea y aterrizan en una casilla vacía posterior. Las piezas capturadas bloquean hasta finalizar la cadena. Las shatras no capturan en su propia fortaleza. Si una pieza distinta del biy puede capturar, elige una cadena máxima y complétala con esa pieza. Si solo el biy puede capturar, se permite una jugada tranquila. La fortaleza vacía vuelve a estar abierta; el biy entra libremente. Una shatra que llega al fondo se cambia por un batyr, tura o yalkyn propio capturado si está disponible, sin interrumpir su cadena. Si no, espera o se mueve de lado. Ganas al capturar el biy o bloquear todas las jugadas rivales. Dos biys solos, triple repetición o sesenta jugadas reversibles dan tablas.",
       "game_ui_rules": "Elige una pieza marcada y un destino brillante. Los aros dorados son saltos. Continúa con la misma pieza. La línea marca el último movimiento. Abre la guía para comparar movimientos.",
       "tutorial_strings": {
-        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "Despliega reservas en tu mitad o mueve una pieza. Si una pieza que no sea el biy puede saltar, haz una cadena máxima. Captura el biy rival o bloquea sus jugadas."
+        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "Despliega reservas en tu mitad o mueve una pieza. Si una pieza que no sea el biy puede saltar, haz una cadena máxima. Captura el biy rival o bloquea sus jugadas.",
+        "Capture the opposing Biy or block all its side’s moves.": "Captura el biy rival o bloquea sus jugadas.",
+        "Player 1 · Yalkyn, square 56 → Move to 37. Advance the Yalkyn to reach more of the board. Check all available capture routes before settling on a quiet advance.": "Jugador 1 · Yalkyn, casilla 56 → Mover a 37. Avance el Yalkyn para llegar a más de la tabla. Compruebe todas las rutas de captura disponibles antes de establecerse en un avance tranquilo.",
+        "Player 2 · Yalkyn, square 7 → Move to 29. The opposing Yalkyn also develops. When a jump becomes available, compare possible chains before choosing the route.": "Jugador 2 · Yalkyn, casilla 7 → Mover a 29. El Yalkyn opuesto también se desarrolla. Cuando un salto se encuentra disponible, comparar posibles cadenas antes de elegir la ruta.",
+        "Player 1 · Yalkyn, square 37 → Jump to 21. If a regular piece can jump, take a longest chain.": "Jugador 1 · Yalkyn, casilla 37 → Saltar a 21. Si una pieza que no sea el biy puede saltar, haz una cadena máxima."
       },
       "client_strings": {
         "title": "Shatra",
@@ -3387,7 +3395,11 @@
       "game_logic_rules": "Le plateau de 62 cases comprend deux forts, deux portes et un fossé. Ivoire commence. Déployez une réserve sur une case libre de votre moitié hors de l’axe central. Le biy avance d’une case dans toute direction et peut se déployer depuis sa porte. Batyr, tura et yalkyn se déplacent comme dame, tour et fou. Batyr et tura peuvent sortir par l’axe central dégagé. Une réserve qui prend dans son fort doit se déployer au tour suivant si possible. La shatra avance d’une ou deux cases dans son camp et peut aussi avancer en diagonale au fossé. Au-delà du fossé elle va d’une case droit devant, en biais ou de côté. Shatra et biy sautent un ennemi voisin. Une pièce à longue portée saute le premier ennemi de sa ligne et se pose sur une case libre derrière. Les pièces prises bloquent jusqu’à la fin de la rafle. Une shatra ne prend pas dans son propre fort. Si une pièce autre que le biy peut prendre, jouez une rafle maximale avec cette pièce. Si seul le biy peut prendre, un coup simple est permis. Le fort vidé est ouvert; le biy entre librement. La shatra arrivée au fond choisit une pièce capturée disponible, batyr, tura ou yalkyn, et poursuit sa rafle. Sinon elle attend ou se déplace de côté. Prenez le biy adverse ou privez son camp de tout coup. Deux biys seuls, triple répétition ou soixante coups réversibles donnent la nulle.",
       "game_ui_rules": "Choisissez une pièce marquée et une destination brillante. Les anneaux dorés signalent les sauts. Poursuivez avec la même pièce. Le trait montre le dernier coup. Le guide compare les déplacements.",
       "tutorial_strings": {
-        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "Déployez une réserve ou déplacez une pièce. Si une pièce autre que le biy peut sauter, choisissez une rafle maximale. Prenez le biy rival ou bloquez tous ses coups."
+        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "Déployez une réserve ou déplacez une pièce. Si une pièce autre que le biy peut sauter, choisissez une rafle maximale. Prenez le biy rival ou bloquez tous ses coups.",
+        "Capture the opposing Biy or block all its side’s moves.": "Prenez le biy rival ou bloquez tous ses coups.",
+        "Player 1 · Yalkyn, square 56 → Move to 37. Advance the Yalkyn to reach more of the board. Check all available capture routes before settling on a quiet advance.": "Joueur 1 · Yalkyn, case 56 → Aller en 37. Avancez le Yalkyn pour atteindre plus de la planche. Vérifiez toutes les routes de capture disponibles avant de vous installer sur une avance tranquille.",
+        "Player 2 · Yalkyn, square 7 → Move to 29. The opposing Yalkyn also develops. When a jump becomes available, compare possible chains before choosing the route.": "Joueur 2 · Yalkyn, case 7 → Aller en 29. Le Yalkyn adverse se développe également. Lorsqu'un saut devient disponible, comparez les chaînes possibles avant de choisir le parcours.",
+        "Player 1 · Yalkyn, square 37 → Jump to 21. If a regular piece can jump, take a longest chain.": "Joueur 1 · Yalkyn, case 37 → Sauter en 21. Si une pièce autre que le biy peut sauter, choisissez une rafle maximale."
       },
       "client_strings": {
         "title": "Shatra",
@@ -3434,7 +3446,11 @@
       "game_logic_rules": "O tabuleiro de 62 casas tem dois fortes, dois portões e um fosso. Marfim começa. Coloque uma reserva numa casa vazia da sua metade fora do eixo central. O biy anda uma casa em qualquer direção e pode ser colocado a partir do portão. Batyr, tura e yalkyn movem-se como dama, torre e bispo. Batyr e tura podem sair pela via central livre. Uma reserva que capture no forte deve ser colocada no próximo turno se houver espaço. Na própria metade a shatra anda uma ou duas casas em frente, e junto ao fosso também pode ir em diagonal para a frente. Depois do fosso ela anda uma casa para a frente, na diagonal à frente ou de lado. Shatra e biy saltam rivais vizinhos em qualquer direção. Peças de longo alcance saltam o primeiro rival em sua linha e caem numa casa livre atrás dele. Peças capturadas bloqueiam até terminar a sequência. A shatra não captura no próprio forte. Se outra peça além do biy puder capturar, escolha uma sequência máxima e continue com a mesma peça. Se só o biy puder capturar, uma jogada simples é permitida. O forte vazio reabre; o biy entra livremente. Ao chegar ao fundo, a shatra vira um batyr, tura ou yalkyn próprio capturado disponível e continua a sequência. Se nenhum estiver disponível, espera ou anda de lado. Capture o biy rival ou bloqueie todas as suas opções para vencer. Dois biys sozinhos, repetição tripla ou sessenta jogadas reversíveis dão empate.",
       "game_ui_rules": "Escolha uma peça marcada e um destino brilhante. Anéis dourados indicam saltos. Continue com a mesma peça. A linha mostra a última jogada. Compare os movimentos no guia.",
       "tutorial_strings": {
-        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "Coloque uma reserva na sua metade ou mova uma peça. Se uma peça além do biy puder saltar, faça uma sequência máxima. Capture o biy rival ou bloqueie suas jogadas."
+        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "Coloque uma reserva na sua metade ou mova uma peça. Se uma peça além do biy puder saltar, faça uma sequência máxima. Capture o biy rival ou bloqueie suas jogadas.",
+        "Capture the opposing Biy or block all its side’s moves.": "Capture o biy rival ou bloqueie suas jogadas.",
+        "Player 1 · Yalkyn, square 56 → Move to 37. Advance the Yalkyn to reach more of the board. Check all available capture routes before settling on a quiet advance.": "Jogador 1 · Yalkyn, casa 56 → Mover para 37. Avance o Yalkyn para alcançar mais do quadro. Verifique todas as rotas de captura disponíveis antes de se estabelecer em um avanço silencioso.",
+        "Player 2 · Yalkyn, square 7 → Move to 29. The opposing Yalkyn also develops. When a jump becomes available, compare possible chains before choosing the route.": "Jogador 2 · Yalkyn, casa 7 → Mover para 29. O Yalkyn oposto também se desenvolve. Quando um salto se torna disponível, compare as possíveis cadeias antes de escolher a rota.",
+        "Player 1 · Yalkyn, square 37 → Jump to 21. If a regular piece can jump, take a longest chain.": "Jogador 1 · Yalkyn, casa 37 → Saltar para 21. Se uma peça além do biy puder saltar, faça uma sequência máxima."
       },
       "client_strings": {
         "title": "Shatra",
@@ -3481,7 +3497,11 @@
       "game_logic_rules": "62 格棋盘由带门的两座堡垒与中间的壕沟组成。象牙方先走。可将预备棋子放在己方半场空格，避开中央道路。比伊可向任意方向走一格，也能从城门直接布阵。巴特尔、图拉和雅尔肯分别按国际象棋后、车、象走；巴特尔和图拉可沿空着的中央道路出堡。在堡内吃子的预备棋子在下回合有空位时必须出堡。沙特拉在己方半场直进一或两格，到壕沟边也可斜前走。过沟后可直前、斜前或侧走一格。沙特拉和比伊可向任意方向跳过相邻敌棋。长程棋子越过本方向首枚敌棋，落在其后任一空格。被吃棋子到连吃结束前仍阻挡再次跳过。沙特拉不能在己方堡内吃子。比伊之外的棋子能吃时，须用同一棋子完成最长路线。只有比伊能吃时可选择普通走法。堡垒清空后可返回；比伊可自行进入。沙特拉抵达对方底线时，可升变为己方已被吃的巴特尔、图拉或雅尔肯，并继续连吃。无可升变时等待或横移。吃掉敌方比伊或封死敌方所有走法即胜。仅余两个比伊、三次重复或六十个可逆回合则和棋。",
       "game_ui_rules": "选有标记的棋子，再选亮起的落点。金圈表示跳吃。用同一棋子继续跳吃。线条标记上一步。打开指南比较棋子走法。",
       "tutorial_strings": {
-        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "在己方半场布置预备棋子或走棋。除比伊外有棋能跳吃时，选择最长路线。吃掉敌方比伊或封死敌方所有走法即可获胜。"
+        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "在己方半场布置预备棋子或走棋。除比伊外有棋能跳吃时，选择最长路线。吃掉敌方比伊或封死敌方所有走法即可获胜。",
+        "Capture the opposing Biy or block all its side’s moves.": "吃掉敌方比伊或封死敌方所有走法即可获胜。",
+        "Player 1 · Yalkyn, square 56 → Move to 37. Advance the Yalkyn to reach more of the board. Check all available capture routes before settling on a quiet advance.": "玩家 1 · 雅尔肯在第56格 → 走至第37格. 检查所有可用的抓获路线,然后安静地在前方安顿下来。",
+        "Player 2 · Yalkyn, square 7 → Move to 29. The opposing Yalkyn also develops. When a jump becomes available, compare possible chains before choosing the route.": "玩家 2 · 雅尔肯在第7格 → 走至第29格. 反面的雅尔克yn也正在发展。 当跳跃出现时,在选择路线之前,比较可能的链条。",
+        "Player 1 · Yalkyn, square 37 → Jump to 21. If a regular piece can jump, take a longest chain.": "玩家 1 · 雅尔肯在第37格 → 跳至第21格. 除比伊外有棋能跳吃时，选择最长路线。"
       },
       "client_strings": {
         "title": "沙特拉",
@@ -3528,7 +3548,11 @@
       "game_logic_rules": "बासठ खानों के पट में दो किले, दो द्वार और एक खाई है। हाथीदाँत पहले चलता है। आरक्षित गोटी केंद्रीय मार्ग से हटकर अपने आधे के खाली खाने में रखें। बिय हर दिशा में एक खाना चलता और द्वार से उतर सकता है। बातिर, तुरा और याल्किन क्रमशः रानी, हाथी और ऊँट की तरह चलते हैं। बातिर और तुरा खुले केंद्रीय रास्ते से निकल सकते हैं। किले में काटने वाली आरक्षित गोटी को अगले मोड़ पर जगह होने पर उतारना है। शात्रा अपनी ओर एक या दो खाने सीधे आगे चलता है; खाई पर तिरछा आगे भी चल सकता है। खाई पार कर एक खाना सीधा आगे, तिरछा आगे या बगल जाता है। शात्रा और बिय किसी भी दिशा में पास की विरोधी गोटी पर कूदते हैं। दूर चलने वाली गोटी अपनी दिशा की पहली विरोधी गोटी पर कूदकर उसके आगे खाली खाने में उतरती है। कटी गोटियाँ शृंखला पूरी होने तक रास्ता रोकती हैं। अपने किले में शात्रा नहीं काट सकता। बिय के अलावा कोई काट सके तो सबसे लंबी शृंखला उसी गोटी से पूरी करें। केवल बिय काट सके तो साधारण चाल भी चल सकते हैं। खाली किला खुलता है; बिय स्वतंत्र रूप से घुसता है। अंतिम पंक्ति पर शात्रा कोई उपलब्ध कटा बातिर, तुरा या याल्किन बनकर शृंखला जारी रखता है। गोटी उपलब्ध नहीं तो ठहरता या बगल जाता है। विरोधी बिय काटें या उसकी सारी चालें रोकें। केवल दो बिय, तीन बार वही स्थिति, या साठ उलट सकने वाली चालों पर बराबरी है।",
       "game_ui_rules": "चिह्नित गोटी और चमकता खाना चुनें। सुनहरा घेरा छलाँग है। उसी गोटी से शृंखला जारी रखें। रेखा पिछली चाल है। गोटियों की चालें मार्गदर्शिका में देखें।",
       "tutorial_strings": {
-        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "अपने आधे में आरक्षित गोटी उतारें या कोई गोटी चलें। बिय के अलावा कोई कूद सके तो सबसे लंबी शृंखला लें। विरोधी बिय काटें या उसकी सभी चालें रोकें।"
+        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "अपने आधे में आरक्षित गोटी उतारें या कोई गोटी चलें। बिय के अलावा कोई कूद सके तो सबसे लंबी शृंखला लें। विरोधी बिय काटें या उसकी सभी चालें रोकें।",
+        "Capture the opposing Biy or block all its side’s moves.": "विरोधी बिय काटें या उसकी सभी चालें रोकें।",
+        "Player 1 · Yalkyn, square 56 → Move to 37. Advance the Yalkyn to reach more of the board. Check all available capture routes before settling on a quiet advance.": "खिलाड़ी 1 · याल्किन, खाना 56 → 37 पर जाएँ. इस तरह की आयतों को समझने के लिए एक उदाहरण लीजिए ।",
+        "Player 2 · Yalkyn, square 7 → Move to 29. The opposing Yalkyn also develops. When a jump becomes available, compare possible chains before choosing the route.": "खिलाड़ी 2 · याल्किन, खाना 7 → 29 पर जाएँ. जब कभी कूद पड़ता है, तो रास्ते में आने से पहले संभावित जंजीरों की तुलना कीजिए ।",
+        "Player 1 · Yalkyn, square 37 → Jump to 21. If a regular piece can jump, take a longest chain.": "खिलाड़ी 1 · याल्किन, खाना 37 → 21 पर कूदें. बिय के अलावा कोई कूद सके तो सबसे लंबी शृंखला लें।"
       },
       "client_strings": {
         "title": "शात्रा",
@@ -3575,7 +3599,11 @@
       "game_logic_rules": "في اللوح 62 خانة وحصنان وبوابتان وخندق. يبدأ العاجي. أنزل الاحتياط في خانة خالية من نصفك خارج الطريق الأوسط. يتحرك البي خانة في كل اتجاه ويستطيع النزول من بوابته مباشرة. يتحرك الباتير والتورا واليالكين كالوزير والقلعة والفيل. يخرج الباتير والتورا عبر الطريق الأوسط الخالي. الاحتياط الذي يأسر داخل حصنه ينزل في دوره التالي إن توفرت خانة. تتحرك الشاترا خانة أو خانتين إلى الأمام في نصفها، وقطرياً إلى الأمام عند الخندق. بعد الخندق تتقدم خانة أو تميل قطرياً إلى الأمام أو تتحرك جانباً. تقفز الشاترا والبي فوق خصم مجاور في أي اتجاه. تقفز القطعة الطويلة فوق أول خصم على خطها إلى خانة خالية وراءه. تسد القطع المأسورة الطريق حتى نهاية السلسلة. لا تأسر الشاترا داخل حصنها. إذا أمكن لغير البي الأسر، اختر أطول سلسلة وأكملها بالقطعة نفسها. إذا كان البي وحده قادراً على الأسر، تجوز حركة عادية. يعود الحصن الخالي مفتوحاً، ويدخله البي بحرية. في الصف الأخير تترقى الشاترا إلى باتير أو تورا أو يالكين أسير متاح، وتواصل السلسلة. عند غياب قطعة متاحة تنتظر أو تتحرك جانباً. الفوز بأسر البي المنافس أو سد كل حركاته. التعادل عند بقاء البيّين وحدهما أو التكرار ثلاث مرات أو ستين نقلة قابلة للرجوع.",
       "game_ui_rules": "اختر قطعة مميزة ووجهة مضيئة. الحلقات الذهبية تعني القفز. أكمل السلسلة بالقطعة نفسها. الخط يرسم آخر حركة. قارن الحركات في دليل القطع.",
       "tutorial_strings": {
-        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "أنزل احتياطاً في نصفك أو حرك قطعة. إذا استطاعت قطعة غير البي القفز فاختر أطول سلسلة. أسر البي الخصم أو امنع جميع حركاته."
+        "Deploy reserves on your half or move a field piece. If a regular piece can jump, take a longest chain. Capture the opposing Biy or block all its side’s moves.": "أنزل احتياطاً في نصفك أو حرك قطعة. إذا استطاعت قطعة غير البي القفز فاختر أطول سلسلة. أسر البي الخصم أو امنع جميع حركاته.",
+        "Capture the opposing Biy or block all its side’s moves.": "أسر البي الخصم أو امنع جميع حركاته.",
+        "Player 1 · Yalkyn, square 56 → Move to 37. Advance the Yalkyn to reach more of the board. Check all available capture routes before settling on a quiet advance.": "اللاعب 1 · يالكين، الخانة 56 → تحرك إلى 37. تقدم يالكن للوصول إلى المزيد من اللوحة. تحقق من جميع طرق الالتقاط المتاحة قبل الاستقرار على تقدم هادئ.",
+        "Player 2 · Yalkyn, square 7 → Move to 29. The opposing Yalkyn also develops. When a jump becomes available, compare possible chains before choosing the route.": "اللاعب 2 · يالكين، الخانة 7 → تحرك إلى 29. يطور يالكن المعارض أيضًا. عندما تصبح القفزة متاحة ، قارن السلاسل المحتملة قبل اختيار الطريق.",
+        "Player 1 · Yalkyn, square 37 → Jump to 21. If a regular piece can jump, take a longest chain.": "اللاعب 1 · يالكين، الخانة 37 → اقفز إلى 21. إذا استطاعت قطعة غير البي القفز فاختر أطول سلسلة."
       },
       "client_strings": {
         "title": "شاترا",
@@ -3616,5 +3644,39 @@
         "promote_or_move": "اختر مربعًا أو رقِّ القطعة"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture the opposing Biy or block all its side’s moves."
+      },
+      {
+        "text": "Player 1 · Yalkyn, square 56 → Move to 37. Advance the Yalkyn to reach more of the board. Check all available capture routes before settling on a quiet advance.",
+        "move": {
+          "from": 56,
+          "to": 37,
+          "take": 0,
+          "promote": ""
+        }
+      },
+      {
+        "text": "Player 2 · Yalkyn, square 7 → Move to 29. The opposing Yalkyn also develops. When a jump becomes available, compare possible chains before choosing the route.",
+        "move": {
+          "from": 7,
+          "to": 29,
+          "take": 0,
+          "promote": ""
+        }
+      },
+      {
+        "text": "Player 1 · Yalkyn, square 37 → Jump to 21. If a regular piece can jump, take a longest chain.",
+        "move": {
+          "from": 37,
+          "to": 21,
+          "take": 29,
+          "promote": ""
+        }
+      }
+    ]
   }
 }

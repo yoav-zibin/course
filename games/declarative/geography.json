@@ -1671,7 +1671,11 @@
       "game_logic_rules": "اختر مكاناً جديداً يبدأ بآخر حرف من المكان السابق. مرر إذا تعذرت الإجابة. يفوز آخر لاعب.",
       "game_ui_rules": "اختر مكاناً جديداً يبدأ بآخر حرف من المكان السابق. مرر إذا تعذرت الإجابة. يفوز آخر لاعب.",
       "tutorial_strings": {
-        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "اختر مكاناً جديداً يبدأ بآخر حرف من المكان السابق. مرر إذا تعذرت الإجابة. يفوز آخر لاعب."
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "اختر مكاناً جديداً يبدأ بآخر حرف من المكان السابق. مرر إذا تعذرت الإجابة. يفوز آخر لاعب.",
+        "Stay in play by naming an unused place beginning with the previous place's final letter.": "البقاء في اللعب عن طريق تسمية مكان غير مستخدم بدءا من الرسالة النهائية للمكان السابق.",
+        "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "اللاعب 1 · Tokyo\nطوكيو توفر المركز الأول. O النهائي لها يحدد الأولي المقبل.",
+        "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "اللاعب 2 · Osaka\nتبدأ أوساكا بـ O وتترك A للاعب التالي.",
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "اللاعب 1 · Athens\nأثينا يتبع أوساكا وينتهي في S. مكان اسمه بالفعل لا يمكن استخدامها مرة أخرى."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1721,7 +1725,11 @@
       "game_logic_rules": "Wähle einen neuen Ort mit dem letzten Buchstaben des vorherigen Ortes. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt.",
       "game_ui_rules": "Wähle einen neuen Ort mit dem letzten Buchstaben des vorherigen Ortes. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt.",
       "tutorial_strings": {
-        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Wähle einen neuen Ort mit dem letzten Buchstaben des vorherigen Ortes. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt."
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Wähle einen neuen Ort mit dem letzten Buchstaben des vorherigen Ortes. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt.",
+        "Stay in play by naming an unused place beginning with the previous place's final letter.": "Bleiben Sie im Spiel, indem Sie einen ungenutzten Platz, beginnend mit dem letzten Brief des vorherigen Platzes.",
+        "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "Spieler 1 · Tokyo\nTokio liefert den ersten Platz. Sein letztes O bestimmt die nächste Initiale.",
+        "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "Spieler 2 · Osaka\nOsaka beginnt mit O und verlässt A für den nächsten Spieler.",
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Spieler 1 · Athens\nAthen folgt Osaka und endet in S. Ein bereits genannter Ort kann nicht wieder benutzt werden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1771,7 +1779,11 @@
       "game_logic_rules": "Elige un lugar nuevo que empiece con la última letra del anterior. Pasa si no puedes. Gana el último jugador.",
       "game_ui_rules": "Elige un lugar nuevo que empiece con la última letra del anterior. Pasa si no puedes. Gana el último jugador.",
       "tutorial_strings": {
-        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Elige un lugar nuevo que empiece con la última letra del anterior. Pasa si no puedes. Gana el último jugador."
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Elige un lugar nuevo que empiece con la última letra del anterior. Pasa si no puedes. Gana el último jugador.",
+        "Stay in play by naming an unused place beginning with the previous place's final letter.": "Manténgase en el juego nombrando un lugar no utilizado comenzando con la carta final del lugar anterior.",
+        "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "Jugador 1 · Tokyo\nTokio suministra el primer lugar. Su O final determina la siguiente inicial.",
+        "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "Jugador 2 · Osaka\nOsaka comienza con O y deja A para el siguiente jugador.",
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Jugador 1 · Athens\nAtenas sigue a Osaka y termina en S. Un lugar ya nombrado no puede ser utilizado de nuevo."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1821,7 +1833,11 @@
       "game_logic_rules": "Choisissez un lieu inédit commençant par la dernière lettre du précédent. Passez si bloqué. Le dernier gagne.",
       "game_ui_rules": "Choisissez un lieu inédit commençant par la dernière lettre du précédent. Passez si bloqué. Le dernier gagne.",
       "tutorial_strings": {
-        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Choisissez un lieu inédit commençant par la dernière lettre du précédent. Passez si bloqué. Le dernier gagne."
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Choisissez un lieu inédit commençant par la dernière lettre du précédent. Passez si bloqué. Le dernier gagne.",
+        "Stay in play by naming an unused place beginning with the previous place's final letter.": "Restez en jeu en nommant un endroit inutilisé à partir de la dernière lettre de la place précédente.",
+        "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "Joueur 1 · Tokyo\nTokyo fournit la première place. Son O final détermine la prochaine initiale.",
+        "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "Joueur 2 · Osaka\nOsaka commence avec O et laisse A pour le prochain joueur.",
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Joueur 1 · Athens\nAthènes suit Osaka et se termine dans S. Un endroit déjà nommé ne peut pas être utilisé à nouveau."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1871,7 +1887,11 @@
       "game_logic_rules": "पिछले स्थान के अंतिम अक्षर से शुरू होने वाला नया स्थान चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।",
       "game_ui_rules": "पिछले स्थान के अंतिम अक्षर से शुरू होने वाला नया स्थान चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।",
       "tutorial_strings": {
-        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "पिछले स्थान के अंतिम अक्षर से शुरू होने वाला नया स्थान चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।"
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "पिछले स्थान के अंतिम अक्षर से शुरू होने वाला नया स्थान चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।",
+        "Stay in play by naming an unused place beginning with the previous place's final letter.": "पिछले स्थान के अंतिम पत्र से शुरू होने वाले एक अप्रयुक्त स्थान को नामित करके खेल में रहें।",
+        "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "खिलाड़ी 1 · Tokyo\nटोक्यो पहले स्थान पर पहुंचता है। इसके अंतिम O अगले प्रारंभ को निर्धारित करता है।",
+        "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "खिलाड़ी 2 · Osaka\nओसाका O के साथ शुरू होता है और अगले खिलाड़ी के लिए A छोड़ देता है।",
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "खिलाड़ी 1 · Athens\nएथेंस ओसाका का अनुसरण करता है और एस में समाप्त होता है। पहले से ही नामित स्थान को फिर से उपयोग नहीं किया जा सकता है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1921,7 +1941,11 @@
       "game_logic_rules": "Escolhe um lugar novo que comece com a última letra do anterior. Passa se não conseguires. Vence quem ficar.",
       "game_ui_rules": "Escolhe um lugar novo que comece com a última letra do anterior. Passa se não conseguires. Vence quem ficar.",
       "tutorial_strings": {
-        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Escolhe um lugar novo que comece com a última letra do anterior. Passa se não conseguires. Vence quem ficar."
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "Escolhe um lugar novo que comece com a última letra do anterior. Passa se não conseguires. Vence quem ficar.",
+        "Stay in play by naming an unused place beginning with the previous place's final letter.": "Fique em jogo nomeando um lugar não utilizado começando com a letra final do lugar anterior.",
+        "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "Jogador 1 · Tokyo\nTóquio fornece o primeiro lugar. O seu final O determina a próxima inicial.",
+        "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "Jogador 2 · Osaka\nOsaka começa com O e deixa A para o próximo jogador.",
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "Jogador 1 · Athens\nAtenas segue Osaka e termina em S. Um lugar já nomeado não pode ser usado novamente."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1971,7 +1995,11 @@
       "game_logic_rules": "选择未用过的地名，首字母须和上一个地名的末字母相同。跳过即出局，最后留下的人获胜。",
       "game_ui_rules": "选择未用过的地名，首字母须和上一个地名的末字母相同。跳过即出局，最后留下的人获胜。",
       "tutorial_strings": {
-        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "选择未用过的地名，首字母须和上一个地名的末字母相同。跳过即出局，最后留下的人获胜。"
+        "Choose an unused place starting with the last letter of the previous place. Pass if stuck. Last player remaining wins.": "选择未用过的地名，首字母须和上一个地名的末字母相同。跳过即出局，最后留下的人获胜。",
+        "Stay in play by naming an unused place beginning with the previous place's final letter.": "继续玩耍,命名一个未使用的地方,从上一个地方的最后一封信开始。",
+        "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.": "玩家 1 · Tokyo\n东京供应第一其最终O决定下一个初始数。",
+        "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.": "玩家 2 · Osaka\n大阪从O开始,离开A 下一个球员。",
+        "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.": "玩家 1 · Athens\n雅典大阪后,最后在S. ,一个已经命名的地方 不能再使用。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2108,5 +2136,31 @@
       "height": 413
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-geography"
+  "game_addition_request_id_and_secret": "unpublished-example-geography",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Stay in play by naming an unused place beginning with the previous place's final letter.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Tokyo\nTokyo supplies the first place. Its final O determines the next initial.",
+        "move": {
+          "word": "Tokyo"
+        }
+      },
+      {
+        "text": "Player 2 · Osaka\nOsaka begins with O and leaves A for the next player.",
+        "move": {
+          "word": "Osaka"
+        }
+      },
+      {
+        "text": "Player 1 · Athens\nAthens follows Osaka and ends in S. A place already named cannot be used again.",
+        "move": {
+          "word": "Athens"
+        }
+      }
+    ]
+  }
 }

@@ -1,0 +1,83 @@
+{
+  "game_id": "66859bb0-89fa-408f-aed3-3aab01eacb6a",
+  "name": "Dominion: Prosperity",
+  "server_code_sha256": "f6a24c3e58a5b766c9cf6d93df031b796e35e4320cb3e09fa7e584446e0633d6",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Build a deck with enough buying power to acquire victory cards. Highest victory score at the end wins."
+      },
+      {
+        "text": "Play the hand's treasures. Their coins are available for this turn's purchase.",
+        "move": {
+          "type": "treasures",
+          "card": -1,
+          "cards": "",
+          "mode": 0
+        }
+      },
+      {
+        "text": "Buy a Silver for three. Silver produces more coins than Copper when it comes back into hand, making expensive cards easier to afford.",
+        "move": {
+          "type": "buy",
+          "card": 1,
+          "cards": "",
+          "mode": 0
+        }
+      },
+      {
+        "text": "End the turn. Discarded purchases will enter the draw pile when the deck is reshuffled.",
+        "move": {
+          "type": "end",
+          "card": 0,
+          "cards": "",
+          "mode": 0
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Build a deck with enough buying power to acquire victory cards. Highest victory score at the end wins.": "بناء سطح السفينة مع ما يكفي من القوة الشرائية للحصول على بطاقات النصر. أعلى درجة النصر في نهاية يفوز.",
+      "Play the hand's treasures. Their coins are available for this turn's purchase.": "العب كنوز اليد. عملاتهم المعدنية متاحة للشراء من هذا الدور.",
+      "Buy a Silver for three. Silver produces more coins than Copper when it comes back into hand, making expensive cards easier to afford.": "اشتري الفضة مقابل ثلاثة. الفضة تنتج عملات معدنية أكثر من النحاس عندما تعود إلى متناول اليد ، مما يجعل البطاقات باهظة الثمن أسهل في تحملها.",
+      "End the turn. Discarded purchases will enter the draw pile when the deck is reshuffled.": "أنهي الدور. ستدخل المشتريات المهملة كومة السحب عند تعديل سطح السفينة."
+    },
+    "de": {
+      "Build a deck with enough buying power to acquire victory cards. Highest victory score at the end wins.": "Baue ein Deck mit genügend Kaufkraft, um Siegkarten zu erwerben. Höchste Siegpunktzahl am Ende gewinnt.",
+      "Play the hand's treasures. Their coins are available for this turn's purchase.": "Spielen Sie die Schätze der Hand. Ihre Münzen sind für diesen Turn Kauf erhältlich.",
+      "Buy a Silver for three. Silver produces more coins than Copper when it comes back into hand, making expensive cards easier to afford.": "Kaufen Sie ein Silber für drei. Silber produziert mehr Münzen als Kupfer, wenn es wieder in die Hand kommt, so dass teure Karten einfacher zu leisten.",
+      "End the turn. Discarded purchases will enter the draw pile when the deck is reshuffled.": "Beenden Sie den Spielzug. Verschwundene Käufe werden den Ziehungsstapel eingeben, wenn das Deck neu gemischt wird."
+    },
+    "es": {
+      "Build a deck with enough buying power to acquire victory cards. Highest victory score at the end wins.": "Construye una baraja con suficiente poder adquisitivo para adquirir cartas de victoria. Mayor puntuación de victoria al final gana.",
+      "Play the hand's treasures. Their coins are available for this turn's purchase.": "Juega los tesoros de la mano. Sus monedas están disponibles para la compra de este turno.",
+      "Buy a Silver for three. Silver produces more coins than Copper when it comes back into hand, making expensive cards easier to afford.": "Comprar una plata para tres. La plata produce más monedas que el cobre cuando vuelve a la mano, haciendo tarjetas caras más fáciles de pagar.",
+      "End the turn. Discarded purchases will enter the draw pile when the deck is reshuffled.": "Finalizar el turno. Las compras desechadas entrarán en el montón de sorteo cuando la baraja se reorganice."
+    },
+    "fr": {
+      "Build a deck with enough buying power to acquire victory cards. Highest victory score at the end wins.": "Construire un jeu avec assez de pouvoir d'achat pour acquérir des cartes de victoire. Le score de victoire le plus élevé à la fin gagne.",
+      "Play the hand's treasures. Their coins are available for this turn's purchase.": "Jouez les trésors de la main. Leurs pièces sont disponibles pour l'achat de ce tour.",
+      "Buy a Silver for three. Silver produces more coins than Copper when it comes back into hand, making expensive cards easier to afford.": "Achetez un argent pour trois. Argent produit plus de pièces que le cuivre quand il revient en main, rendant les cartes coûteuses plus faciles à se permettre.",
+      "End the turn. Discarded purchases will enter the draw pile when the deck is reshuffled.": "Finissez le virage. Les achats refusés entreront dans la pile de tirage lorsque le pont est remanié."
+    },
+    "hi": {
+      "Build a deck with enough buying power to acquire victory cards. Highest victory score at the end wins.": "जीतने के लिये पर्याप्त खरीदने की शक्ति के साथ डेक बनाएँ. सबसे अधिक विजय अंक अंत में प्राप्त करें.",
+      "Play the hand's treasures. Their coins are available for this turn's purchase.": "हाथ के ख़ज़ाने निकाल ले, और उनके सिक्के इस बारी की मोल लेने के लिये उपलब्ध हैं।",
+      "Buy a Silver for three. Silver produces more coins than Copper when it comes back into hand, making expensive cards easier to afford.": "अगर चाँदी की एक थैली को तीन रुपए से ज़्यादा कीमती चीज़ों से तैयार किया जाए, तो वह भी ईंटों से ज़्यादा सिक्के लाती है ।",
+      "End the turn. Discarded purchases will enter the draw pile when the deck is reshuffled.": "बारी ख़त्म. निकाले गए खरीदे तब वे ढेर भर देंगे जब डेक फिर से बंद हो जाएगा."
+    },
+    "pt": {
+      "Build a deck with enough buying power to acquire victory cards. Highest victory score at the end wins.": "Construir um baralho com poder de compra suficiente para adquirir cartões de vitória. Maior pontuação de vitória no final ganha.",
+      "Play the hand's treasures. Their coins are available for this turn's purchase.": "Jogue os tesouros da mão. As moedas estão disponíveis para a compra deste turno.",
+      "Buy a Silver for three. Silver produces more coins than Copper when it comes back into hand, making expensive cards easier to afford.": "Compre uma Prata para três. Prata produz mais moedas do que cobre quando volta à mão, tornando cartões caros mais fácil de pagar.",
+      "End the turn. Discarded purchases will enter the draw pile when the deck is reshuffled.": "Terminar a volta. As compras descartadas irão entrar na pilha de empate quando o deck for remodelado."
+    },
+    "zh": {
+      "Build a deck with enough buying power to acquire victory cards. Highest victory score at the end wins.": "建立一个有足够购买力的甲板以获得胜利卡。 最高胜利得分最终获胜。",
+      "Play the hand's treasures. Their coins are available for this turn's purchase.": "玩手的宝藏,他们有硬币可以买",
+      "Buy a Silver for three. Silver produces more coins than Copper when it comes back into hand, making expensive cards easier to afford.": "银币比铜币能赚得更多 使得贵卡更容易买得起",
+      "End the turn. Discarded purchases will enter the draw pile when the deck is reshuffled.": "转弯结束。 丢弃的购买将在牌盘重新整整后进入绘图堆 。"
+    }
+  }
+}

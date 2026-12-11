@@ -1021,7 +1021,11 @@
       "game_ui_rules": "في دورك، اضغط على حرف لم يُختر بعد لتخمينه في الكلمة الإنجليزية المخفية. تشير علامة الصح إلى تخمين صحيح ويظهر الحرف في كل مواضعه. تشير علامة الخطأ إلى تخمين خاطئ وتضيف علامة إلى عدّادك. تفوز إذا كشفت آخر حرف مخفي أو إذا وصل خصمك إلى ستة تخمينات خاطئة. تظهر الإجابة وسبب انتهاء المباراة على اللوحة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "تناوبا على تخمين الحروف. للفوز، اكشف آخر حرف مخفي أو انتظر حتى يخطئ خصمك ست مرات."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "تناوبا على تخمين الحروف. للفوز، اكشف آخر حرف مخفي أو انتظر حتى يخطئ خصمك ست مرات.",
+        "Find the final missing letter or keep going until the other player makes six wrong guesses.": "ابحث عن الحرف المفقود النهائي أو استمر حتى يقوم اللاعب الآخر بإجراء ستة تخمينات خاطئة.",
+        "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "جرب E ، حرف العلة المشترك. هذه المرة لا يظهر E ، وملكة جمال التهم ضد اللاعب الذي حاول ذلك.",
+        "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "يحاول الخصم T لاختبار حرف ساكن متكرر. كما أنه يخطئ ، لذلك فإن كلا اللاعبين الآن لديهما ملكة جمال خاصة بهم.",
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "A. A يظهر في الكلمة المخفية، وإعطاء كلا اللاعبين موقف أنها يمكن أن بناء التخمينات القادمة حولها."
       },
       "client_strings": {
         "guess_letter": "خمّن الحرف {letter}",
@@ -1050,7 +1054,11 @@
       "game_ui_rules": "Wähle in deinem Zug einen noch nicht verwendeten Buchstaben für das versteckte englische Wort. Ein Häkchen zeigt einen Treffer und füllt alle passenden Lücken. Ein Kreuz zeigt einen Fehlversuch und erhöht deinen eigenen Zähler. Du gewinnst, wenn du die letzte Lücke füllst oder dein Gegenüber sechs Fehlversuche erreicht. Das Wort und der Grund für das Spielende erscheinen auf dem Spielfeld.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Ratet abwechselnd Buchstaben. Gewinne, indem du den letzten Buchstaben aufdeckst oder dein Gegenüber sechsmal falsch rät."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Ratet abwechselnd Buchstaben. Gewinne, indem du den letzten Buchstaben aufdeckst oder dein Gegenüber sechsmal falsch rät.",
+        "Find the final missing letter or keep going until the other player makes six wrong guesses.": "Finde den letzten fehlenden Brief oder mach weiter, bis der andere Spieler sechs falsche Vermutungen macht.",
+        "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "Versuchen Sie es mit E, einem gemeinsamen Vokal. Diesmal erscheint kein E, und die Miss zählt gegen den Spieler, der es versucht hat.",
+        "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "Der Gegner versucht T, einen häufigen Konsonanten zu testen. Es verpasst auch, so dass die beiden Spieler nun jeder eine eigene Misses haben.",
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Versuchen Sie A. Ein A erscheint im versteckten Wort, geben beiden Spielern eine Position, die sie ihre nächsten Vermutungen um bauen können."
       },
       "client_strings": {
         "guess_letter": "Buchstabe {letter} raten",
@@ -1079,7 +1087,11 @@
       "game_ui_rules": "En tu turno, toca una letra sin usar para buscarla en la palabra oculta en inglés. Una marca de verificación indica un acierto y rellena todos los espacios correspondientes. Una cruz indica un fallo y suma una marca a tu contador. Ganas si revelas la última letra oculta o si tu rival llega a seis fallos. En el tablero aparecen la respuesta y el motivo del final de la partida.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Turnaos para adivinar letras. Gana quien revele la última letra oculta o cuyo rival falle seis veces."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Turnaos para adivinar letras. Gana quien revele la última letra oculta o cuyo rival falle seis veces.",
+        "Find the final missing letter or keep going until the other player makes six wrong guesses.": "Encuentra la última letra que falta o sigue hasta que el otro jugador haga seis conjeturas equivocadas.",
+        "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "Prueba E, una vocal común. Esta vez no aparece E, y la falta cuenta contra el jugador que lo intentó.",
+        "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "El oponente intenta probar una consonante frecuente. También falla, por lo que los dos jugadores ahora tienen una falta de los suyos.",
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Prueba A. Una A aparece en la palabra oculta, dando a ambos jugadores una posición que pueden construir sus próximas suposiciones alrededor."
       },
       "client_strings": {
         "guess_letter": "Adivinar la letra {letter}",
@@ -1108,7 +1120,11 @@
       "game_ui_rules": "À votre tour, touchez une lettre inutilisée pour la chercher dans le mot anglais caché. Une coche indique une bonne réponse et remplit toutes les cases correspondantes. Une croix indique une erreur et ajoute une marque à votre compteur. Vous gagnez si vous révélez la dernière lettre cachée ou si votre adversaire fait six erreurs. Le plateau indique la réponse et la raison de la fin de la partie.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Devinez les lettres à tour de rôle. Gagnez en révélant la dernière lettre ou quand votre adversaire fait six erreurs."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Devinez les lettres à tour de rôle. Gagnez en révélant la dernière lettre ou quand votre adversaire fait six erreurs.",
+        "Find the final missing letter or keep going until the other player makes six wrong guesses.": "Trouvez la dernière lettre manquante ou continuez jusqu'à ce que l'autre joueur fasse six fausses devinettes.",
+        "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "Essayez E, une voyelle commune. Cette fois, pas d'E apparaît, et la miss compte contre le joueur qui l'a essayé.",
+        "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "L'adversaire essaie de tester un consonne fréquent. Il manque aussi, donc les deux joueurs ont chacun une perte de leur propre.",
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Essayez A. Un A apparaît dans le mot caché, donnant aux deux joueurs une position qu'ils peuvent construire leurs prochaines hypothèses autour."
       },
       "client_strings": {
         "guess_letter": "Deviner la lettre {letter}",
@@ -1137,7 +1153,11 @@
       "game_ui_rules": "अपनी बारी में छिपे हुए अंग्रेज़ी शब्द का अनुमान लगाने के लिए ऐसा अक्षर चुनें जो पहले नहीं चुना गया हो। सही अक्षर पर सही का निशान आता है और उसकी सभी जगहें भर जाती हैं। गलत अक्षर पर क्रॉस आता है और आपके अपने खाते में एक गलती जुड़ती है। आखिरी खाली जगह भरने पर या प्रतिद्वंद्वी के छह गलत अनुमान लगाने पर आप जीतते हैं। बोर्ड पर उत्तर और खेल खत्म होने का कारण दिखता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "बारी-बारी से अक्षर का अनुमान लगाएँ। आखिरी छिपा अक्षर खोलें या दूसरे खिलाड़ी के छह गलत अनुमानों पर जीतें।"
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "बारी-बारी से अक्षर का अनुमान लगाएँ। आखिरी छिपा अक्षर खोलें या दूसरे खिलाड़ी के छह गलत अनुमानों पर जीतें।",
+        "Find the final missing letter or keep going until the other player makes six wrong guesses.": "आखिरी लापता अक्षर ढूंढें या चलते रहें जब तक कि अन्य खिलाड़ी छः गलत अनुमान नहीं लगा देता.",
+        "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "ई. ए.",
+        "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "विरोधी बार - बार एक ऐसी चीज़ की जाँच करने की कोशिश करता है जिससे वह हमेशा के लिए बच सकता है ।",
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "एक गुप्त शब्द में प्रकट होता है, जो दोनों खिलाड़ियों को एक स्थान देता है जो उनके अगली अनुमानों को बनाता है ।"
       },
       "client_strings": {
         "guess_letter": "अक्षर {letter} का अनुमान लगाएँ",
@@ -1166,7 +1186,11 @@
       "game_ui_rules": "Na sua vez, toque numa letra ainda não usada para procurá-la na palavra escondida em inglês. Um visto indica um acerto e preenche todos os espaços correspondentes. Uma cruz indica um erro e acrescenta uma marca ao seu contador. Você vence se revelar a última letra escondida ou se o adversário chegar a seis erros. O tabuleiro mostra a resposta e o motivo do fim da partida.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Adivinhem letras à vez. Ganha quem revelar a última letra oculta ou quando o adversário errar seis vezes."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Adivinhem letras à vez. Ganha quem revelar a última letra oculta ou quando o adversário errar seis vezes.",
+        "Find the final missing letter or keep going until the other player makes six wrong guesses.": "Encontre a última carta faltante ou continue até que o outro jogador faça seis adivinhações erradas.",
+        "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "Tente E, uma vogal comum. Desta vez não aparece E, e a falta conta contra o jogador que tentou.",
+        "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "O adversário tenta T para testar uma consonante frequente. Também falha, então os dois jogadores agora têm uma falta de cada um deles.",
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "Tente A. Um A aparece na palavra escondida, dando a ambos os jogadores uma posição que eles podem construir seus próximos palpites ao redor."
       },
       "client_strings": {
         "guess_letter": "Adivinhar a letra {letter}",
@@ -1195,7 +1219,11 @@
       "game_ui_rules": "轮到你时，点击一个尚未猜过的字母，猜出隐藏的英文单词。对勾表示猜中，字母会填入所有对应的空格。叉号表示猜错，你自己的计数会增加一格。填上最后一个空格，或对手累计猜错六次，你就获胜。棋盘会显示答案和对局结束的原因。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "轮流猜字母。揭开最后一个隐藏字母，或等对手猜错六次，即可获胜。"
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "轮流猜字母。揭开最后一个隐藏字母，或等对手猜错六次，即可获胜。",
+        "Find the final missing letter or keep going until the other player makes six wrong guesses.": "找到最后一封丢失的信件,或者继续走 直到其他玩家做出六个错误的猜测。",
+        "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.": "试试E,一个共同的元音。这次没有E出现, 和错数数 与尝试过它的人。",
+        "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.": "对手试图测试T 来测试一个常见的音调。它也错过了, 所以现在两个球员都有一个自己的音调。",
+        "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.": "A. 隐藏词中的A出现, 给两个玩家一个位置, 他们可以建立下一个猜想。"
       },
       "client_strings": {
         "guess_letter": "猜字母 {letter}",
@@ -1343,5 +1371,30 @@
     "ui_code": "const WORDS = {\"guess_letter\": \"Guess letter {letter}\", \"letter_hit\": \"{letter} is in the word.\", \"letter_miss\": \"{letter} is a miss.\", \"over\": \"The match is over.\", \"pick_letter\": \"Your turn · choose a letter\", \"player_line_you\": \"{name} — you\", \"replay\": \"Viewing move {index} of {total} · read only\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_single_lowercase_letter\": \"send a single lowercase letter\", \"server_that_letter_was_already_guessed\": \"that letter was already guessed\", \"server_the_game_is_over\": \"the game is over\", \"six_misses\": \"{name} reached six misses.\", \"title\": \"Hangman\", \"turn_name\": \"Turn: {name}\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"word_solved\": \"The word was solved.\"};\n\nconst ALPHABET = 'abcdefghijklmnopqrstuvwxyz';\nconst MISS_LIMIT = 6;\n\nfunction fitName(name) {\n  let width = 0;\n  let shown = '';\n  for (const letter of name || '') {\n    width += letter.codePointAt(0) > 0x2ff ? 2 : 1;\n    if (width > 20) return shown + '…';\n    shown += letter;\n  }\n  return shown;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const turn = state.turn_of_player_indices?.[0];\n    const finished = Boolean(view.over || state.status === 'over');\n    const active = !finished && state.status === 'ongoing' && !state.replay &&\n      turn != null && state.acting_for_player_index === turn;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, field) => args[field] ?? token);\n    const scene = {pieces: [], labels: []};\n    const ink = '#fff3dd';\n    const gold = '#f7d58a';\n    const green = '#b7eccf';\n    const red = '#ffc1b2';\n    const name = seat => fitName(state.players?.[seat]?.name);\n    const label = (id, text, x, y, font_size, color = ink) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, details = {}) =>\n      scene.pieces.push({id, board: 'main', type, position: {x, y}, actions: [], ...details});\n\n    label('title', t('title'), 14, 9, 22);\n    if (!view.revealed) {\n      label('status', t(finished ? 'over' : 'waiting_platform'), 14, 37, 16);\n      return {scene};\n    }\n\n    const winner = name(view.winner);\n    const status = finished ? (winner ? t('wins', {name: winner}) : t('over')) :\n      active ? t('pick_letter') : name(turn) ? t('turn_name', {name: name(turn)}) : t('waiting_platform');\n    label('status', status, 14, 37, 16, active ? gold : ink);\n\n    const word = Array.from(view.word || view.revealed);\n    word.forEach((letter, index) => {\n      const x = 178 + (index - (word.length - 1) / 2) * 33;\n      const hidden = letter === '_';\n      piece('letter_' + index, hidden ? 'blank' : 'revealed', x, 84, {text: hidden ? '–' : letter.toUpperCase()});\n    });\n\n    const guessed = view.guessed || [];\n    const last = guessed[guessed.length - 1];\n    const hit = letter => view.revealed.includes(letter);\n    const misses = Array.isArray(view.wrong) ? view.wrong : [0, 0];\n    if (finished && view.word) {\n      const exhausted = misses.findIndex(count => count >= MISS_LIMIT);\n      label('feedback', exhausted >= 0 ? t('six_misses', {name: name(exhausted)}) : t('word_solved'),\n        14, 108, 15, exhausted >= 0 ? red : green);\n    } else if (last) {\n      label('feedback', t(hit(last) ? 'letter_hit' : 'letter_miss', {letter: last.toUpperCase()}),\n        14, 108, 15, hit(last) ? green : red);\n    }\n\n    misses.forEach((count, seat) => {\n      const y = 138 + seat * 26;\n      const onTurn = !finished && seat === turn;\n      if (onTurn) piece('turn_marker', 'turn_marker', 17, y + 9);\n      const player = seat === state.my_player_index ? t('player_line_you', {name: name(seat)}) : name(seat);\n      label('player_' + seat, player, 27, y, 12, onTurn ? gold : ink);\n      label('misses_' + seat, count + '/' + MISS_LIMIT, 186, y, 14, count ? red : ink);\n      for (let i = 0; i < MISS_LIMIT; i++) {\n        piece('miss_' + seat + '_' + i, i < count ? 'miss' : 'pip', 228 + 20 * i, y + 9);\n      }\n    });\n\n    let makeMove;\n    for (const [index, letter] of Array.from(ALPHABET).entries()) {\n      const id = 'guess_' + letter;\n      const key = letter.toUpperCase();\n      const used = guessed.includes(letter);\n      const playable = active && !used;\n      const type = used ? (hit(letter) ? 'hit_key' : 'miss_key') : playable ? 'key' : 'inactive_key';\n      const text = used ? key + (hit(letter) ? '✓' : '×') : key;\n      const accessible = used ? t(hit(letter) ? 'letter_hit' : 'letter_miss', {letter: key}) :\n        playable ? t('guess_letter', {letter: key}) : key;\n      piece(id, type, 28 + index % 7 * 50, 211 + Math.floor(index / 7) * 44, {\n        text, aria_label: accessible, actions: playable ? ['tap'] : [],\n      });\n      if (playable && message.event?.type === 'tap' && message.event.id === id) makeMove = {guessLetter: letter};\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-hangman",
-  "hidden_alternative_names": []
+  "hidden_alternative_names": [],
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Find the final missing letter or keep going until the other player makes six wrong guesses."
+      },
+      {
+        "text": "Try E, a common vowel. This time no E appears, and the miss counts against the player who tried it.",
+        "move": {
+          "guessLetter": "e"
+        }
+      },
+      {
+        "text": "The opponent tries T to test a frequent consonant. It also misses, so the two players now each have a miss of their own.",
+        "move": {
+          "guessLetter": "t"
+        }
+      },
+      {
+        "text": "Try A. An A appears in the hidden word, giving both players a position they can build their next guesses around.",
+        "move": {
+          "guessLetter": "a"
+        }
+      }
+    ]
+  }
 }

@@ -4468,7 +4468,11 @@
       "game_ui_rules": "اختر قطعة عليها علامة أولًا. ثم اضغط على مربع مقصد عليه علامة أو اسحب القطعة المختارة إليه. اختر قطعة جديدة عند ترقية البيدق. تُظهر الرقعة النقلة الأخيرة والملك المهدد بالكش.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج الشبكة يضع شبكة من كتل 2 في 2 على اللوحة, ولا تُحتسب الحركة إلا إذا عبرت خطًا واحدًا على الأقل من الشبكة. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
+        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج الشبكة يضع شبكة من كتل 2 في 2 على اللوحة, ولا تُحتسب الحركة إلا إذا عبرت خطًا واحدًا على الأقل من الشبكة. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+        "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "كش ملك الخصم كل حركة قانونية يجب أن تعبر على الأقل واحدة من الحدود السميكة بين كتلتين من كتلتين",
+        "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "تقدم البيدق الإلكتروني من e2 إلى e4. خطوته المكونة من مربعين تعبر حدودًا سميكة وتطالب بالمركز.",
+        "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "الأسود يتحرك د-الثعبان من d7 إلى d5. البيادق المركزية اثنين الآن تهدد بعضها البعض عبر حدود كتلة.",
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "التقاط من e4 إلى d5. يعمل التقاط البيدق القطري هنا لأن الوجهة في كتلة مختلفة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4517,7 +4521,11 @@
       "game_ui_rules": "Wähle eine markierte Figur. Tippe dann auf ein markiertes Zielfeld oder ziehe die gewählte Figur dorthin. Wähle bei der Bauernumwandlung eine neue Figur. Das Brett markiert den letzten Zug und den König im Schach.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "Gitterschach legt ein Gitter aus 2-mal-2-Blöcken über das Brett, und ein Zug zählt nur, wenn er mindestens eine Gitterlinie überquert. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
+        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "Gitterschach legt ein Gitter aus 2-mal-2-Blöcken über das Brett, und ein Zug zählt nur, wenn er mindestens eine Gitterlinie überquert. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+        "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "Jeder legale Zug muss mindestens eine der dicken Grenzen zwischen zwei durch zwei Blöcke überschreiten.",
+        "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "Vorrücken der E-Pähne von e2 auf e4. Sein zweieckiger Schritt überquert eine dicke Grenze und beansprucht die Mitte.",
+        "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "Schwarz bewegt die d-Pfand von d7 auf d5. Die beiden zentralen Pfanden bedrohen sich nun gegenseitig über eine Blockgrenze.",
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Ein diagonaler Pfandfang funktioniert hier, weil das Ziel in einem anderen Block liegt."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4566,7 +4574,11 @@
       "game_ui_rules": "Elige una pieza marcada. Luego toca un destino marcado o arrastra la pieza seleccionada hasta allí. Elige una pieza nueva al coronar. El tablero marca la última jugada y el rey en jaque.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez de rejilla superpone una cuadrícula de bloques de 2 por 2 en el tablero, y un movimiento solo vale si cruza al menos una línea de la rejilla. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
+        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez de rejilla superpone una cuadrícula de bloques de 2 por 2 en el tablero, y un movimiento solo vale si cruza al menos una línea de la rejilla. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+        "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "Cada movimiento legal debe cruzar al menos uno de los límites gruesos entre dos por dos bloques.",
+        "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "Avance el bostezo electrónico de e2 a e4. Su paso de dos cuadrados cruza un límite grueso y reclama el centro.",
+        "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "El negro mueve el plumón de d7 a d5. Los dos peones centrales ahora se amenazan entre sí a través de un límite de bloques.",
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Captura de e4 a d5. Una captura diagonal de peón funciona aquí porque el destino está en un bloque diferente."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4615,7 +4627,11 @@
       "game_ui_rules": "Choisissez une pièce marquée. Puis touchez une destination marquée ou glissez-y la pièce sélectionnée. Choisissez une nouvelle pièce à la promotion. Le plateau signale le dernier coup et le roi en échec.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs de grille superposent une grille de blocs de 2 sur 2 sur le plateau, et un coup ne compte que s'il traverse au moins une ligne de la grille. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
+        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs de grille superposent une grille de blocs de 2 sur 2 sur le plateau, et un coup ne compte que s'il traverse au moins une ligne de la grille. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+        "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "Vérifiez le roi adverse. Chaque mouvement légal doit franchir au moins une des frontières épaisses entre deux blocs.",
+        "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "Avancez le pion électronique de e2 à e4. Son pas de deux carrés franchit une frontière épaisse et revendique le centre.",
+        "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "Le noir déplace le pion d de 7 à d5. Les deux pions centraux se menacent maintenant l'un l'autre à travers une limite de bloc.",
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Capture de e4 à d5. Une capture diagonale du pion fonctionne ici parce que la destination est dans un bloc différent."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4664,7 +4680,11 @@
       "game_ui_rules": "पहले निशान वाला मोहरा चुनें। फिर निशान वाला खाना दबाएँ या चुना हुआ मोहरा वहाँ खींचें। प्यादे की पदोन्नति पर नया मोहरा चुनें। बोर्ड पिछली चाल और शह में पड़े राजा को दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "ग्रिड शतरंज बोर्ड पर 2 गुणा 2 ब्लॉकों की ग्रिड बिछाता है, और कोई चाल तभी मान्य है जब वह कम से कम एक ग्रिड रेखा पार करे। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "ग्रिड शतरंज बोर्ड पर 2 गुणा 2 ब्लॉकों की ग्रिड बिछाता है, और कोई चाल तभी मान्य है जब वह कम से कम एक ग्रिड रेखा पार करे। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "विरोधी राजा की जाँच करें. हर कानूनी चाल दो ब्लॉक के बीच में से कम एक मोटी सीमाओं को पार करना चाहिए.",
+        "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "E2 से ई4 तक ई-पल को उन्नत. इसके दो-ल-स्क चरण एक मोटी सीमा पार और केंद्र दावा करता है.",
+        "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "D7 से D-ple को काला खिसकाता है. दो मध्य पैदल अब एक दूसरे को ब्लॉक सीमा के पार धमकी देता है.",
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "D4 से D5 तक कैप्चर. एक आयतन आड़ा कैप्चर करता है क्योंकि गंतव्य गंतव्य एक अलग ब्लॉक में है."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4713,7 +4733,11 @@
       "game_ui_rules": "Escolha uma peça marcada. Depois, toque num destino marcado ou arraste a peça selecionada até lá. Escolha uma nova peça quando um peão for promovido. O tabuleiro marca o último lance e o rei em xeque.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez de grelha sobrepõe uma grelha de blocos de 2 por 2 ao tabuleiro, e uma jogada só conta se atravessar pelo menos uma linha da grelha. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
+        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez de grelha sobrepõe uma grelha de blocos de 2 por 2 ao tabuleiro, e uma jogada só conta se atravessar pelo menos uma linha da grelha. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+        "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "Cada movimento legal deve atravessar pelo menos um dos limites entre dois blocos.",
+        "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "Avance o e-pawn de e2 para e4. Seu passo de dois quadrados cruza um limite espesso e reivindica o centro.",
+        "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "Preto move o peão d de d7 para d5. Os dois peões centrais agora ameaçam-se um ao outro através de um limite de bloco.",
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "Captura de e4 para d5. Uma captura diagonal de peões funciona aqui porque o destino está em um bloco diferente."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4762,7 +4786,11 @@
       "game_ui_rules": "先选择有标记的棋子，再点击有标记的目标格，或将选中的棋子拖过去。兵升变时选择新棋子。棋盘会标出上一步和被将军的王。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "网格棋在棋盘上叠加 2 乘 2 的方块网格,一步棋只有跨越至少一条网格线才算数。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "Grid chess overlays a grid of 2 by 2 blocks on the board, and a move only counts if it crosses at least one grid line. Two players command full armies on an 8 by 8 board of alternating squares.": "网格棋在棋盘上叠加 2 乘 2 的方块网格,一步棋只有跨越至少一条网格线才算数。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks.": "每一个合法行动都必须跨越两两两街区之间的 最深的边界",
+        "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.": "将电子手关从e2推进到e4。它的两平方步跨过一个厚厚的边界,并占据中心。",
+        "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.": "黑手党把D7的D-bawn移动到d5。 这两只中央棋子现在相互威胁,越过一个街区边界。",
+        "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.": "从 e4 捕获到 d5. 一种对角当当量捕获在这里起作用, 因为目的地在不同的街区。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -4805,5 +4833,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-grid_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-grid_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king. Every legal move must cross at least one of the thick boundaries between two-by-two blocks."
+      },
+      {
+        "text": "Advance the e-pawn from e2 to e4. Its two-square step crosses a thick boundary and claims the center.",
+        "move": {
+          "from": 12,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black moves the d-pawn from d7 to d5. The two central pawns now threaten each other across a block boundary.",
+        "move": {
+          "from": 51,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Capture from e4 to d5. A diagonal pawn capture works here because the destination is in a different block.",
+        "move": {
+          "from": 28,
+          "to": 35,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

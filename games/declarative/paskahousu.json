@@ -1365,7 +1365,11 @@
       "game_logic_rules": "العب بطاقات من رتبة واحدة مساوية أو أعلى، أو اسحب وجرب أو خذ الكومة. الاثنان أعلى رتبة. العشرة والآس وأربع بطاقات متساوية قد تزيل الكومة. أكمل إلى خمس بطاقات. يخسر آخر من يبقى معه بطاقات. بعد 200 دور تعادل.",
       "game_ui_rules": "العب بطاقات من رتبة واحدة مساوية أو أعلى، أو اسحب وجرب أو خذ الكومة. الاثنان أعلى رتبة. العشرة والآس وأربع بطاقات متساوية قد تزيل الكومة. أكمل إلى خمس بطاقات. يخسر آخر من يبقى معه بطاقات. بعد 200 دور تعادل.",
       "tutorial_strings": {
-        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "العب بطاقات من رتبة واحدة مساوية أو أعلى، أو اسحب وجرب أو خذ الكومة. الاثنان أعلى رتبة. العشرة والآس وأربع بطاقات متساوية قد تزيل الكومة. أكمل إلى خمس بطاقات. يخسر آخر من يبقى معه بطاقات. بعد 200 دور تعادل."
+        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "العب بطاقات من رتبة واحدة مساوية أو أعلى، أو اسحب وجرب أو خذ الكومة. الاثنان أعلى رتبة. العشرة والآس وأربع بطاقات متساوية قد تزيل الكومة. أكمل إلى خمس بطاقات. يخسر آخر من يبقى معه بطاقات. بعد 200 دور تعادل.",
+        "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "غض يدك عن طريق لعب صفوف متساوية أو أقوى. تجنب إجبارهم على جمع كومة.",
+        "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "اللاعب 1 · 6♠ → العب المختار (1)\nالعب البستوني الستة كبطاقة واحدة ، مع الاحتفاظ ببطاقات أعلى في وقت لاحق.",
+        "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "اللاعب 2 · 6♥ → العب المختار (1)\nستة من قلوب مباريات القيمة على رأس ويبقي كومة في اللعب.",
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "اللاعب 1 · اسحب وجرّب\nارسم وجرب البطاقة العلوية. هذا يعطي فرصة أخرى للعب عندما تقدم اليد إجابة سيئة."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1418,7 +1422,11 @@
       "game_logic_rules": "Spiele gleich hohe oder höhere Karten eines Rangs, ziehe eine Karte oder nimm den Stapel. Zweien sind am höchsten. Zehnen, Asse oder vier gleiche Karten können den Stapel räumen. Ziehe auf fünf nach. Wer zuletzt Karten hat, verliert. Nach 200 Zügen ist es unentschieden.",
       "game_ui_rules": "Spiele gleich hohe oder höhere Karten eines Rangs, ziehe eine Karte oder nimm den Stapel. Zweien sind am höchsten. Zehnen, Asse oder vier gleiche Karten können den Stapel räumen. Ziehe auf fünf nach. Wer zuletzt Karten hat, verliert. Nach 200 Zügen ist es unentschieden.",
       "tutorial_strings": {
-        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "Spiele gleich hohe oder höhere Karten eines Rangs, ziehe eine Karte oder nimm den Stapel. Zweien sind am höchsten. Zehnen, Asse oder vier gleiche Karten können den Stapel räumen. Ziehe auf fünf nach. Wer zuletzt Karten hat, verliert. Nach 200 Zügen ist es unentschieden."
+        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "Spiele gleich hohe oder höhere Karten eines Rangs, ziehe eine Karte oder nimm den Stapel. Zweien sind am höchsten. Zehnen, Asse oder vier gleiche Karten können den Stapel räumen. Ziehe auf fünf nach. Wer zuletzt Karten hat, verliert. Nach 200 Zügen ist es unentschieden.",
+        "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "Verstecke deine Hand, indem du gleiche oder stärkere Ränge spielst. Vermeide, gezwungen zu werden, den Stapel zu sammeln.",
+        "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "Spieler 1 · 6♠ → Auswahl spielen (1)\nSpielen Sie die Pik-Sechs als eine einzige Karte, wobei höhere Karten für später.",
+        "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "Spieler 2 · 6♥ → Auswahl spielen (1)\nDie Herz-Sechs stimmen mit dem Wert oben überein und halten den Stapel im Spiel.",
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Spieler 1 · Ziehen und versuchen\nZiehen und versuchen Sie die oberste Karte. Dies gibt eine weitere Chance zu spielen, wenn die Hand bietet eine schlechte Antwort."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1471,7 +1479,11 @@
       "game_logic_rules": "Juega cartas iguales o superiores de un valor, roba e intenta jugar, o recoge la pila. Dos es el valor mayor. Diez, as o cuatro iguales pueden limpiar la pila. Repón hasta cinco. Pierde el último con cartas. Tras 200 turnos hay empate.",
       "game_ui_rules": "Juega cartas iguales o superiores de un valor, roba e intenta jugar, o recoge la pila. Dos es el valor mayor. Diez, as o cuatro iguales pueden limpiar la pila. Repón hasta cinco. Pierde el último con cartas. Tras 200 turnos hay empate.",
       "tutorial_strings": {
-        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "Juega cartas iguales o superiores de un valor, roba e intenta jugar, o recoge la pila. Dos es el valor mayor. Diez, as o cuatro iguales pueden limpiar la pila. Repón hasta cinco. Pierde el último con cartas. Tras 200 turnos hay empate."
+        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "Juega cartas iguales o superiores de un valor, roba e intenta jugar, o recoge la pila. Dos es el valor mayor. Diez, as o cuatro iguales pueden limpiar la pila. Repón hasta cinco. Pierde el último con cartas. Tras 200 turnos hay empate.",
+        "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "Desliza tu mano jugando a filas iguales o más fuertes. Evita ser forzado a recoger la pila.",
+        "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "Jugador 1 · 6♠ → Jugar selección (1)\nJuega el seis de picas como una carta, manteniendo cartas más altas para más tarde.",
+        "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "Jugador 2 · 6♥ → Jugar selección (1)\nEl seis de corazones coincide con el valor en la parte superior y mantiene la pila en juego.",
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Jugador 1 · Robar e intentar\nDibuja y prueba la carta de arriba. Esto da otra oportunidad de jugar cuando la mano ofrece una respuesta pobre."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1524,7 +1536,11 @@
       "game_logic_rules": "Jouez une ou plusieurs cartes de même rang au moins égal, piochez pour essayer ou prenez la pile. Le deux est le plus fort. Dix, as ou quatre cartes identiques peuvent vider la pile. Complétez à cinq. Le dernier avec des cartes perd. Après 200 tours, égalité.",
       "game_ui_rules": "Jouez une ou plusieurs cartes de même rang au moins égal, piochez pour essayer ou prenez la pile. Le deux est le plus fort. Dix, as ou quatre cartes identiques peuvent vider la pile. Complétez à cinq. Le dernier avec des cartes perd. Après 200 tours, égalité.",
       "tutorial_strings": {
-        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "Jouez une ou plusieurs cartes de même rang au moins égal, piochez pour essayer ou prenez la pile. Le deux est le plus fort. Dix, as ou quatre cartes identiques peuvent vider la pile. Complétez à cinq. Le dernier avec des cartes perd. Après 200 tours, égalité."
+        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "Jouez une ou plusieurs cartes de même rang au moins égal, piochez pour essayer ou prenez la pile. Le deux est le plus fort. Dix, as ou quatre cartes identiques peuvent vider la pile. Complétez à cinq. Le dernier avec des cartes perd. Après 200 tours, égalité.",
+        "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "Couvrez votre main en jouant des rangs égaux ou plus forts. Évitez d'être forcé de recueillir la pile.",
+        "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "Joueur 1 · 6♠ → Jouer la sélection (1)\nJouer le six de piques comme une carte unique, en conservant des cartes plus élevées pour plus tard.",
+        "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "Joueur 2 · 6♥ → Jouer la sélection (1)\nLe six de cœurs correspond à la valeur sur le dessus et maintient la pile en jeu.",
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Joueur 1 · Piocher et tenter\nDessinez et essayez la carte supérieure. Cela donne une autre chance de jouer lorsque la main offre une réponse médiocre."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1577,7 +1593,11 @@
       "game_logic_rules": "समान या बड़े अंक के एक ही अंक वाले पत्ते खेलें, एक पत्ता खींचकर आज़माएँ या ढेर लें। दो सबसे बड़ा है। दस, इक्का या चार समान पत्ते ढेर हटा सकते हैं। पाँच तक भरें। आखिरी पत्तों वाला हारता है। 200 बारियों पर बराबरी।",
       "game_ui_rules": "समान या बड़े अंक के एक ही अंक वाले पत्ते खेलें, एक पत्ता खींचकर आज़माएँ या ढेर लें। दो सबसे बड़ा है। दस, इक्का या चार समान पत्ते ढेर हटा सकते हैं। पाँच तक भरें। आखिरी पत्तों वाला हारता है। 200 बारियों पर बराबरी।",
       "tutorial_strings": {
-        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "समान या बड़े अंक के एक ही अंक वाले पत्ते खेलें, एक पत्ता खींचकर आज़माएँ या ढेर लें। दो सबसे बड़ा है। दस, इक्का या चार समान पत्ते ढेर हटा सकते हैं। पाँच तक भरें। आखिरी पत्तों वाला हारता है। 200 बारियों पर बराबरी।"
+        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "समान या बड़े अंक के एक ही अंक वाले पत्ते खेलें, एक पत्ता खींचकर आज़माएँ या ढेर लें। दो सबसे बड़ा है। दस, इक्का या चार समान पत्ते ढेर हटा सकते हैं। पाँच तक भरें। आखिरी पत्तों वाला हारता है। 200 बारियों पर बराबरी।",
+        "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "अपने हाथ को बराबर या मजबूत रैंकों में खेलकर फेंक दें। पैकेज को इकट्ठा करने के लिए मजबूर होने से बचें।",
+        "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "खिलाड़ी 1 · 6♠ → चयन खेलें (1)\nएक कार्ड के रूप में छह स्पाइड्स खेलें, बाद में उच्च कार्ड रखें।",
+        "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "खिलाड़ी 2 · 6♥ → चयन खेलें (1)\nछह दिल शीर्ष पर मूल्य से मेल खाते हैं और गेंद को खेल में रखते हैं।",
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "खिलाड़ी 1 · पत्ता खींचकर आज़माएँ\nचलो और शीर्ष कार्ड की कोशिश करें। यह खेलने का एक और मौका देता है जब हाथ एक खराब जवाब प्रदान करता है।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1630,7 +1650,11 @@
       "game_logic_rules": "Joga cartas do mesmo valor, igual ou superior, compra para tentar jogar ou recolhe a pilha. Dois é o maior. Dez, ás ou quatro iguais podem limpar a pilha. Repõe até cinco. Perde o último com cartas. Após 200 turnos há empate.",
       "game_ui_rules": "Joga cartas do mesmo valor, igual ou superior, compra para tentar jogar ou recolhe a pilha. Dois é o maior. Dez, ás ou quatro iguais podem limpar a pilha. Repõe até cinco. Perde o último com cartas. Após 200 turnos há empate.",
       "tutorial_strings": {
-        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "Joga cartas do mesmo valor, igual ou superior, compra para tentar jogar ou recolhe a pilha. Dois é o maior. Dez, ás ou quatro iguais podem limpar a pilha. Repõe até cinco. Perde o último com cartas. Após 200 turnos há empate."
+        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "Joga cartas do mesmo valor, igual ou superior, compra para tentar jogar ou recolhe a pilha. Dois é o maior. Dez, ás ou quatro iguais podem limpar a pilha. Repõe até cinco. Perde o último com cartas. Após 200 turnos há empate.",
+        "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "Recolher a mão jogando igual ou mais forte. Evite ser forçado a recolher a pilha.",
+        "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "Jogador 1 · 6♠ → Jogar seleção (1)\nJogue o seis de espadas como uma única carta, mantendo cartas mais altas para mais tarde.",
+        "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "Jogador 2 · 6♥ → Jogar seleção (1)\nO seis de corações combina com o valor no topo e mantém a pilha em jogo.",
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "Jogador 1 · Comprar e tentar\nDesenhe e tente a carta superior. Isto dá outra chance de jogar quando a mão oferece uma resposta ruim."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1683,7 +1707,11 @@
       "game_logic_rules": "打出不低于顶牌的同点数牌，或摸一张尝试出牌，或收走整堆。2 最大。10、A 或四张同点数牌可以清堆。有牌库时补到五张。最后留牌的人输。200 回合后平局。",
       "game_ui_rules": "打出不低于顶牌的同点数牌，或摸一张尝试出牌，或收走整堆。2 最大。10、A 或四张同点数牌可以清堆。有牌库时补到五张。最后留牌的人输。200 回合后平局。",
       "tutorial_strings": {
-        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "打出不低于顶牌的同点数牌，或摸一张尝试出牌，或收走整堆。2 最大。10、A 或四张同点数牌可以清堆。有牌库时补到五张。最后留牌的人输。200 回合后平局。"
+        "Play equal or higher cards of one rank, draw and try the top card, or pick up the pile. Twos are highest. Tens, aces and four matching cards can clear the pile. Refill to five while stock lasts. The last player holding cards loses. After 200 turns, the game is a draw.": "打出不低于顶牌的同点数牌，或摸一张尝试出牌，或收走整堆。2 最大。10、A 或四张同点数牌可以清堆。有牌库时补到五张。最后留牌的人输。200 回合后平局。",
+        "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.": "以平等或更强的实力举起手来。避免被迫收集堆积物。",
+        "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.": "玩家 1 · 6♠ → 打出所选牌（1）\n黑桃 6 以单张牌的形式播放,以后再保留更高的牌。",
+        "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.": "玩家 2 · 6♥ → 打出所选牌（1）\n红桃 6 与上面的值相符,使堆叠在游戏中。",
+        "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.": "玩家 1 · 抽牌试出\n绘制并尝试顶级卡。 这样会给手回答不方便时再提供一个播放机会 。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1843,5 +1871,35 @@
       "height": 526,
       "camera_controls": true
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Shed your hand by playing equal or stronger ranks. Avoid being forced to collect the pile.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · 6♠ → Play selected (1)\nPlay the six of spades as a single card, keeping higher cards for later.",
+        "move": {
+          "cards": [
+            43
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · 6♥ → Play selected (1)\nThe six of hearts matches the value on top and keeps the pile in play.",
+        "move": {
+          "cards": [
+            30
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Draw and try\nDraw and try the top card. This gives another chance to play when the hand offers a poor answer.",
+        "move": {
+          "draw": true
+        }
+      }
+    ]
   }
 }

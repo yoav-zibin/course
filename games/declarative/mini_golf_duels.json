@@ -3348,7 +3348,11 @@
       "game_logic_rules": "Apunta y elige la fuerza en cinco campos. La arena frena, el hielo conserva el movimiento y los portales redirigen. Gana la menor suma. Máximo ocho golpes por hoyo y jugador.",
       "game_ui_rules": "En tu turno, alinea la bola con la flecha, elige la fuerza y pulsa Golpear. Apuntar al hoyo restablece la dirección. Cada jugador tiene hasta ocho golpes por hoyo. Gana el menor total tras cinco hoyos.",
       "tutorial_strings": {
-        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Apunta y elige la fuerza en cinco campos. La arena frena, el hielo conserva el movimiento y los portales redirigen. Gana la menor suma. Máximo ocho golpes por hoyo y jugador."
+        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Apunta y elige la fuerza en cinco campos. La arena frena, el hielo conserva el movimiento y los portales redirigen. Gana la menor suma. Máximo ocho golpes por hoyo y jugador.",
+        "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "Finalizar los cursos en menos golpes. Apuntar y la potencia determinar dónde se detiene la bola.",
+        "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "Jugador 1\nUtilice un tiro poderoso casi derecho adelante. La distancia importa más mientras que el agujero está lejos.",
+        "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "Jugador 2\nEl oponente también apunta hacia el curso. Compare donde las bolas se detienen después de que el terreno los afecta.",
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Jugador 1\nGire hacia el agujero y reduzca la potencia. Un enfoque más corto es más fácil de controlar que otro largo impulso."
       },
       "client_strings": {
         "wins": "Gana {name}",
@@ -3382,7 +3386,11 @@
       "game_logic_rules": "Visez et réglez la puissance sur cinq parcours. Le sable ralentit, la glace prolonge le mouvement et les portails redirigent. Le plus petit total gagne. Huit coups maximum par trou et joueur.",
       "game_ui_rules": "À ton tour, vise avec la flèche, règle la force, puis appuie sur Jouer. Viser le trou réinitialise la direction. Chaque joueur a droit à huit coups par trou. Le plus petit total après cinq trous gagne.",
       "tutorial_strings": {
-        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Visez et réglez la puissance sur cinq parcours. Le sable ralentit, la glace prolonge le mouvement et les portails redirigent. Le plus petit total gagne. Huit coups maximum par trou et joueur."
+        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Visez et réglez la puissance sur cinq parcours. Le sable ralentit, la glace prolonge le mouvement et les portails redirigent. Le plus petit total gagne. Huit coups maximum par trou et joueur.",
+        "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "Terminer les parcours en moins de coups. But et puissance déterminer où la balle s'arrête.",
+        "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "Joueur 1\nUtilisez un tir puissant presque tout droit. La distance compte le plus alors que le trou est loin.",
+        "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "Joueur 2\nL'adversaire vise également le parcours. Comparez où les balles s'arrêtent après le terrain les affecte.",
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Joueur 1\nTourner vers le trou et réduire la puissance. Une approche plus courte est plus facile à contrôler qu'un autre long entraînement."
       },
       "client_strings": {
         "wins": "{name} gagne",
@@ -3416,7 +3424,11 @@
       "game_logic_rules": "Ziele und wähle die Schlagkraft auf fünf Bahnen. Sand bremst, Eis hält den Ball in Bewegung, Portale lenken um. Die niedrigste Summe gewinnt. Höchstens acht Schläge je Bahn und Person.",
       "game_ui_rules": "Wenn du am Zug bist, ziele mit dem Pfeil, wähle die Stärke und putte. Auf das Loch zielen richtet die Linie neu aus. Pro Bahn hat jeder Spieler bis zu acht Schläge. Nach fünf Bahnen gewinnt die niedrigste Schlagzahl.",
       "tutorial_strings": {
-        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Ziele und wähle die Schlagkraft auf fünf Bahnen. Sand bremst, Eis hält den Ball in Bewegung, Portale lenken um. Die niedrigste Summe gewinnt. Höchstens acht Schläge je Bahn und Person."
+        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Ziele und wähle die Schlagkraft auf fünf Bahnen. Sand bremst, Eis hält den Ball in Bewegung, Portale lenken um. Die niedrigste Summe gewinnt. Höchstens acht Schläge je Bahn und Person.",
+        "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "Beenden Sie die Kurse in weniger Strichen. Ziel und Leistung bestimmen, wo der Ball stoppt.",
+        "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "Spieler 1\nVerwenden Sie einen starken Schuss fast geradeaus. Distanz zählt am meisten, während das Loch weit weg ist.",
+        "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "Spieler 2\nDer Gegner zielt auch den Kurs ab. Vergleichen Sie, wo die Bälle nach dem Gelände stoppen.",
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Spieler 1\nDrehen Sie sich in Richtung Loch und reduzieren Sie die Leistung. Eine kürzere Annäherung ist einfacher zu kontrollieren als eine andere lange Fahrt."
       },
       "client_strings": {
         "wins": "{name} gewinnt",
@@ -3450,7 +3462,11 @@
       "game_logic_rules": "Mire e ajuste a força em cinco percursos. A areia freia, o gelo prolonga o movimento e os portais desviam a bola. Vence o menor total. Máximo de oito tacadas por buraco e jogador.",
       "game_ui_rules": "Na sua vez, mire com a seta, escolha a força e toque em Tacar. Mirar no buraco redefine a direção. Cada jogador tem até oito tacadas por buraco. Vence o menor total após cinco buracos.",
       "tutorial_strings": {
-        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Mire e ajuste a força em cinco percursos. A areia freia, o gelo prolonga o movimento e os portais desviam a bola. Vence o menor total. Máximo de oito tacadas por buraco e jogador."
+        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Mire e ajuste a força em cinco percursos. A areia freia, o gelo prolonga o movimento e os portais desviam a bola. Vence o menor total. Máximo de oito tacadas por buraco e jogador.",
+        "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "Termine os cursos em menos golpes. Mire e poder determinar onde a bola para.",
+        "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "Jogador 1\nUse um tiro poderoso quase em frente. A distância importa mais enquanto o buraco está longe.",
+        "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "Jogador 2\nO oponente também aponta para baixo o curso. Compare onde as bolas param depois que o terreno os afeta.",
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "Jogador 1\nVire para o buraco e reduza a potência. Uma aproximação mais curta é mais fácil de controlar do que outra unidade longa."
       },
       "client_strings": {
         "wins": "{name} vence",
@@ -3484,7 +3500,11 @@
       "game_logic_rules": "在五条球道上瞄准并调节力度。沙地减速，冰面延长滑行，传送门可改变路线。累计杆数最低者获胜。每人每洞最多计八杆。",
       "game_ui_rules": "轮到你时，用箭头瞄准，选择力度，然后点击推杆。瞄准球洞可重置方向。每位玩家每洞最多打八杆。五洞结束后，总杆数较少者获胜。",
       "tutorial_strings": {
-        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "在五条球道上瞄准并调节力度。沙地减速，冰面延长滑行，传送门可改变路线。累计杆数最低者获胜。每人每洞最多计八杆。"
+        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "在五条球道上瞄准并调节力度。沙地减速，冰面延长滑行，传送门可改变路线。累计杆数最低者获胜。每人每洞最多计八杆。",
+        "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "完成课程的中风减少。瞄准和能量决定球停在哪里",
+        "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "玩家 1\n使用一个强大的射击 几乎直走。距离最重要,但洞很远。",
+        "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "玩家 2\n对手也向下瞄准相比于球在地形影响后停止的球。",
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "玩家 1\n转向洞洞并减少电能。 较短的距离比另一长的航道更容易控制。"
       },
       "client_strings": {
         "wins": "{name} 获胜",
@@ -3518,7 +3538,11 @@
       "game_logic_rules": "पाँच कोर्स पर निशाना लगाएँ और ताकत चुनें। रेत गेंद धीमी करती है, बर्फ़ गति बनाए रखती है और पोर्टल दिशा बदलते हैं। सबसे कम कुल स्ट्रोक जीतते हैं। प्रति होल आठ स्ट्रोक की सीमा है।",
       "game_ui_rules": "अपनी बारी में तीर से निशाना लगाएँ, ताकत चुनें और पुट दबाएँ। होल पर निशाना लगाने वाला बटन दिशा रीसेट करता है। हर खिलाड़ी को हर होल पर अधिकतम आठ स्ट्रोक मिलते हैं। पाँच होल के बाद सबसे कम कुल स्ट्रोक वाला खिलाड़ी जीतता है।",
       "tutorial_strings": {
-        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "पाँच कोर्स पर निशाना लगाएँ और ताकत चुनें। रेत गेंद धीमी करती है, बर्फ़ गति बनाए रखती है और पोर्टल दिशा बदलते हैं। सबसे कम कुल स्ट्रोक जीतते हैं। प्रति होल आठ स्ट्रोक की सीमा है।"
+        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "पाँच कोर्स पर निशाना लगाएँ और ताकत चुनें। रेत गेंद धीमी करती है, बर्फ़ गति बनाए रखती है और पोर्टल दिशा बदलते हैं। सबसे कम कुल स्ट्रोक जीतते हैं। प्रति होल आठ स्ट्रोक की सीमा है।",
+        "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "कक्षाओं को कम धड़कनों में समाप्त करें। ताकत और शक्ति यह निर्धारित करती है कि गेंद कहां रुकती है।",
+        "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "खिलाड़ी 1\nएक शक्तिशाली शॉट का उपयोग करें, लगभग सीधे आगे। दूरी ज्यादातर महत्वपूर्ण है जबकि छेद दूर है।",
+        "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "खिलाड़ी 2\nविरोधी भी मार्ग को खत्म कर रहे हैं। तुलना करें जहां गेंदें उन्हें प्रभावित करने के बाद रुकती हैं।",
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "खिलाड़ी 1\nछेद की ओर मुड़ें और शक्ति को कम करें। एक छोटा दृष्टिकोण किसी अन्य लंबी ड्राइव की तुलना में नियंत्रित करना आसान है।"
       },
       "client_strings": {
         "wins": "{name} जीते",
@@ -3552,7 +3576,11 @@
       "game_logic_rules": "صوّب واختر القوة في خمسة مسارات. تبطئ الرمال الكرة، ويواصل الجليد حركتها، وتغيّر البوابات اتجاهها. يفوز صاحب أقل مجموع. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة.",
       "game_ui_rules": "في دورك، صوب بالسهم واختر القوة ثم اضغط على التسديد. يعيد التصويب نحو الحفرة ضبط الاتجاه. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة. يفوز صاحب أقل مجموع بعد خمس حفر.",
       "tutorial_strings": {
-        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "صوّب واختر القوة في خمسة مسارات. تبطئ الرمال الكرة، ويواصل الجليد حركتها، وتغيّر البوابات اتجاهها. يفوز صاحب أقل مجموع. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة."
+        "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "صوّب واختر القوة في خمسة مسارات. تبطئ الرمال الكرة، ويواصل الجليد حركتها، وتغيّر البوابات اتجاهها. يفوز صاحب أقل مجموع. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة.",
+        "Finish the courses in fewer strokes. Aim and power determine where the ball stops.": "إنهاء الدورات في عدد أقل من السكتات الدماغية. الهدف والسلطة تحديد أين تتوقف الكرة.",
+        "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.": "اللاعب 1\nاستخدم طلقة قوية للأمام مباشرة تقريبًا. المسافة أكثر أهمية بينما الثقب بعيد.",
+        "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.": "اللاعب 2\nالخصم يهدف أيضا أسفل الدورة. قارن حيث تتوقف الكرات بعد التضاريس يؤثر عليها.",
+        "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.": "اللاعب 1\nاستدر نحو الفتحة وقلل الطاقة. من الأسهل التحكم في النهج الأقصر من القيادة الطويلة الأخرى."
       },
       "client_strings": {
         "wins": "فاز {name}",
@@ -3580,5 +3608,34 @@
         "capped": "بلغ {name} حد {strokes} ضربات في الحفرة {hole}."
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish the courses in fewer strokes. Aim and power determine where the ball stops.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nUse a powerful shot almost straight ahead. Distance matters most while the hole is far away.",
+        "move": {
+          "angle": 356.9,
+          "power": 12
+        }
+      },
+      {
+        "text": "Player 2\nThe opponent also aims down the course. Compare where the balls stop after the terrain affects them.",
+        "move": {
+          "angle": 357,
+          "power": 12
+        }
+      },
+      {
+        "text": "Player 1\nTurn toward the hole and reduce the power. A shorter approach is easier to control than another long drive.",
+        "move": {
+          "angle": 50.6,
+          "power": 3.25
+        }
+      }
+    ]
   }
 }

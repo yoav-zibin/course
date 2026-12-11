@@ -179,7 +179,11 @@
       "tutorial_strings": {
         "2 to 6 players. On your turn tap a card in your hand, then an opponent: you ask for that rank, which you must hold. If they have any, you get them all and go again; otherwise you draw one card and the turn passes. Four of a rank form a quartet automatically. When all 13 quartets are made, the most wins.": "من 2 إلى 6 لاعبين. اضغط ورقة في يدك ثم منافسًا: تطلب تلك الرتبة التي تملكها. إن كان لديه منها يعطيك كلها وتلعب مجددًا، وإلا تسحب ورقة وينتقل الدور. أربع أوراق من رتبة تشكل رباعية تلقائيًا. عند اكتمال 13 رباعية يفوز صاحب العدد الأكبر.",
         "How to play": "كيفية اللعب",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "عند دورك اضغط شيئًا مميزًا أو استخدم زرًا. تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "عند دورك اضغط شيئًا مميزًا أو استخدم زرًا. تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
+        "Collect sets of four cards of one rank by asking other players for ranks you already hold.": "جمع مجموعات من أربع بطاقات من رتبة واحدة عن طريق طلب لاعبين آخرين لرتب كنت بالفعل عقد.",
+        "Player 1 · Select rank 6. Held: 2. → Ask P2 for rank 6.\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "اللاعب 1 · اختر الرتبة 6. في يدك 2. → اطلب أوراق الرتبة 6 من P2.\nاسأل الخصم عن رتبة في يدك. طلب ناجح يجعلك أقرب إلى مجموعة كاملة.",
+        "Player 2 · Select rank A. Held: 1. → Ask P1 for rank A.\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "اللاعب 2 · اختر الرتبة A. في يدك 1. → اطلب أوراق الرتبة A من P1.\nالطلب التالي يسعى إلى رتبة أخرى. تذكر ما يطلبه اللاعب ، لأن ذلك يكشف شيئًا عن يده.",
+        "Player 2 · Select rank A. Held: 3. → Ask P1 for rank A.\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "اللاعب 2 · اختر الرتبة A. في يدك 3. → اطلب أوراق الرتبة A من P1.\nاسأل مرة أخرى كما تتغير اليدين. يمكن وضع أربعة من نوع جانبا ككتاب مكتمل."
       }
     },
     "de": {
@@ -222,7 +226,11 @@
       "tutorial_strings": {
         "2 to 6 players. On your turn tap a card in your hand, then an opponent: you ask for that rank, which you must hold. If they have any, you get them all and go again; otherwise you draw one card and the turn passes. Four of a rank form a quartet automatically. When all 13 quartets are made, the most wins.": "2 bis 6 Spieler. Tippe auf eine Handkarte, dann auf einen Gegner: Du fragst nach diesem Wert, den du halten musst. Hat er welche, bekommst du alle und bist erneut dran; sonst ziehst du eine Karte. Vier gleiche bilden automatisch ein Quartett. Sind alle 13 gebildet, gewinnen die meisten.",
         "How to play": "So wird gespielt",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Wenn du dran bist, tippe auf etwas Markiertes oder eine Taste. Die Partie endet von selbst und der Sieger steht oben."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Wenn du dran bist, tippe auf etwas Markiertes oder eine Taste. Die Partie endet von selbst und der Sieger steht oben.",
+        "Collect sets of four cards of one rank by asking other players for ranks you already hold.": "Sammeln Sie Sätze von vier Karten eines Ranges, indem Sie andere Spieler um Ränge bitten, die Sie bereits halten.",
+        "Player 1 · Select rank 6. Held: 2. → Ask P2 for rank 6.\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "Spieler 1 · Wert 6 wählen. Auf der Hand: 2. → P2 nach Karten mit Wert 6 fragen.\nFragen Sie den Gegner nach einem Rang in Ihrer eigenen Hand. Eine erfolgreiche Anfrage bringt Sie näher an ein komplettes Set.",
+        "Player 2 · Select rank A. Held: 1. → Ask P1 for rank A.\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "Spieler 2 · Wert A wählen. Auf der Hand: 1. → P1 nach Karten mit Wert A fragen.\nDie nächste Anfrage sucht einen anderen Rang. Denken Sie daran, was ein Spieler verlangt, da das etwas über ihre Hand offenbart.",
+        "Player 2 · Select rank A. Held: 3. → Ask P1 for rank A.\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "Spieler 2 · Wert A wählen. Auf der Hand: 3. → P1 nach Karten mit Wert A fragen.\nFragen Sie wieder, wie die Hände ändern. Vier von einer Art kann als abgeschlossenes Buch beiseite gestellt werden."
       }
     },
     "es": {
@@ -265,7 +273,11 @@
       "tutorial_strings": {
         "2 to 6 players. On your turn tap a card in your hand, then an opponent: you ask for that rank, which you must hold. If they have any, you get them all and go again; otherwise you draw one card and the turn passes. Four of a rank form a quartet automatically. When all 13 quartets are made, the most wins.": "De 2 a 6 jugadores. Toca una carta de tu mano y luego un rival: pides ese número, que debes tener. Si tiene, te da todas y repites; si no, robas una y pasa el turno. Cuatro iguales forman un cuarteto automáticamente. Con los 13 hechos, gana quien tenga más.",
         "How to play": "Cómo jugar",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "En tu turno, toca algo resaltado o usa un botón. La partida termina sola y el ganador aparece arriba."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "En tu turno, toca algo resaltado o usa un botón. La partida termina sola y el ganador aparece arriba.",
+        "Collect sets of four cards of one rank by asking other players for ranks you already hold.": "Recoger juegos de cuatro cartas de un rango pidiendo a otros jugadores para las filas que ya tienen.",
+        "Player 1 · Select rank 6. Held: 2. → Ask P2 for rank 6.\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "Jugador 1 · Elige el valor 6. En mano: 2. → Pide a P2 cartas de valor 6.\nPídale al oponente un rango en su propia mano. Una solicitud exitosa le acerca a un conjunto completo.",
+        "Player 2 · Select rank A. Held: 1. → Ask P1 for rank A.\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "Jugador 2 · Elige el valor A. En mano: 1. → Pide a P1 cartas de valor A.\nLa siguiente petición busca otro rango. Recuerde lo que un jugador pide, ya que eso revela algo sobre su mano.",
+        "Player 2 · Select rank A. Held: 3. → Ask P1 for rank A.\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "Jugador 2 · Elige el valor A. En mano: 3. → Pide a P1 cartas de valor A.\nPregunta otra vez cuando las manos cambian. Cuatro de un tipo se puede reservar como un libro completado."
       }
     },
     "fr": {
@@ -308,7 +320,11 @@
       "tutorial_strings": {
         "2 to 6 players. On your turn tap a card in your hand, then an opponent: you ask for that rank, which you must hold. If they have any, you get them all and go again; otherwise you draw one card and the turn passes. Four of a rank form a quartet automatically. When all 13 quartets are made, the most wins.": "2 à 6 joueurs. Touchez une carte de votre main puis un adversaire : vous demandez ce rang, que vous détenez. S'il en a, il les donne toutes et vous rejouez ; sinon vous piochez et le tour passe. Quatre cartes d'un rang forment une famille. Quand les 13 sont faites, le plus grand nombre gagne.",
         "How to play": "Comment jouer",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "À votre tour, touchez un élément en surbrillance ou un bouton. La partie se termine seule et le gagnant s'affiche en haut."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "À votre tour, touchez un élément en surbrillance ou un bouton. La partie se termine seule et le gagnant s'affiche en haut.",
+        "Collect sets of four cards of one rank by asking other players for ranks you already hold.": "Recueillir des jeux de quatre cartes d'un rang en demandant aux autres joueurs de les classer déjà.",
+        "Player 1 · Select rank 6. Held: 2. → Ask P2 for rank 6.\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "Joueur 1 · Choisir la valeur 6. En main : 2. → Demander à P2 la valeur 6.\nDemandez à l'adversaire un rang dans votre propre main. Une demande réussie vous rapproche d'un ensemble complet.",
+        "Player 2 · Select rank A. Held: 1. → Ask P1 for rank A.\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "Joueur 2 · Choisir la valeur A. En main : 1. → Demander à P1 la valeur A.\nLa demande suivante cherche un autre rang. Rappelez-vous ce qu'un joueur demande, car cela révèle quelque chose sur leur main.",
+        "Player 2 · Select rank A. Held: 3. → Ask P1 for rank A.\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "Joueur 2 · Choisir la valeur A. En main : 3. → Demander à P1 la valeur A.\nDemandez encore quand les mains changent. Quatre d'une sorte peut être mis de côté comme un livre terminé."
       }
     },
     "hi": {
@@ -351,7 +367,11 @@
       "tutorial_strings": {
         "2 to 6 players. On your turn tap a card in your hand, then an opponent: you ask for that rank, which you must hold. If they have any, you get them all and go again; otherwise you draw one card and the turn passes. Four of a rank form a quartet automatically. When all 13 quartets are made, the most wins.": "2 से 6 खिलाड़ी। अपने हाथ का पत्ता दबाएँ, फिर विरोधी: आप वही रैंक माँगते हैं जो आपके पास है। उसके पास हो तो सब मिलते हैं और आप फिर खेलते हैं; नहीं तो एक पत्ता उठाएँ और बारी आगे जाती है। चार समान पत्ते अपने आप चौकड़ी बनते हैं। 13 चौकड़ियाँ पूरी होने पर सबसे ज़्यादा वाला जीतता है।",
         "How to play": "कैसे खेलें",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "आपकी बारी पर कोई चमकती चीज़ या बटन दबाएँ। खेल अपने आप खत्म होता है और विजेता ऊपर दिखता है।"
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "आपकी बारी पर कोई चमकती चीज़ या बटन दबाएँ। खेल अपने आप खत्म होता है और विजेता ऊपर दिखता है।",
+        "Collect sets of four cards of one rank by asking other players for ranks you already hold.": "एक रैंक के चार कार्ड सेट इकट्ठा करें और अन्य खिलाड़ियों को आपके पहले से ही रखे गए रैंकों के लिए पूछें।",
+        "Player 1 · Select rank 6. Held: 2. → Ask P2 for rank 6.\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "खिलाड़ी 1 · दर्जा 6 चुनें। हाथ में 2। → P2 से दर्जा 6 माँगें।\nअपने हाथ में एक रैंक के लिए प्रतिद्वंद्वी से पूछें। एक सफल अनुरोध आपको एक पूर्ण सेट के करीब लाता है।",
+        "Player 2 · Select rank A. Held: 1. → Ask P1 for rank A.\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "खिलाड़ी 2 · दर्जा A चुनें। हाथ में 1। → P1 से दर्जा A माँगें।\nअगली मांग एक और रैंक की तलाश में है। याद रखें कि एक खिलाड़ी क्या मांगता है, क्योंकि यह उनके हाथ के बारे में कुछ प्रकट करता है।",
+        "Player 2 · Select rank A. Held: 3. → Ask P1 for rank A.\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "खिलाड़ी 2 · दर्जा A चुनें। हाथ में 3। → P1 से दर्जा A माँगें।\nफिर से पूछें कि हाथ कैसे बदलते हैं। चार प्रकार की एक किताब को एक पूर्ण पुस्तक के रूप में अलग से रखा जा सकता है।"
       }
     },
     "pt": {
@@ -394,7 +414,11 @@
       "tutorial_strings": {
         "2 to 6 players. On your turn tap a card in your hand, then an opponent: you ask for that rank, which you must hold. If they have any, you get them all and go again; otherwise you draw one card and the turn passes. Four of a rank form a quartet automatically. When all 13 quartets are made, the most wins.": "De 2 a 6 jogadores. Toque numa carta da mão e num adversário: você pede esse valor, que precisa ter. Se ele tiver, entrega todas e você joga de novo; senão compra uma e a vez passa. Quatro iguais formam um quarteto. Com os 13 formados, vence quem tiver mais.",
         "How to play": "Como jogar",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Na sua vez, toque em algo destacado ou num botão. A partida termina sozinha e o vencedor aparece no topo."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Na sua vez, toque em algo destacado ou num botão. A partida termina sozinha e o vencedor aparece no topo.",
+        "Collect sets of four cards of one rank by asking other players for ranks you already hold.": "Colete conjuntos de quatro cartas de um ranking, pedindo outros jogadores para as filas que você já detém.",
+        "Player 1 · Select rank 6. Held: 2. → Ask P2 for rank 6.\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "Jogador 1 · Escolher valor 6. Na mão: 2. → Pedir a P2 cartas de valor 6.\nPeça ao oponente uma classificação em sua própria mão. Um pedido bem sucedido traz-lhe mais perto de um conjunto completo.",
+        "Player 2 · Select rank A. Held: 1. → Ask P1 for rank A.\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "Jogador 2 · Escolher valor A. Na mão: 1. → Pedir a P1 cartas de valor A.\nO próximo pedido procura outro ranking. Lembre-se do que um jogador pede, já que isso revela algo sobre a sua mão.",
+        "Player 2 · Select rank A. Held: 3. → Ask P1 for rank A.\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "Jogador 2 · Escolher valor A. Na mão: 3. → Pedir a P1 cartas de valor A.\nPergunta novamente, à medida que as mãos mudam. Quatro de um tipo podem ser reservados como um livro completo."
       }
     },
     "zh": {
@@ -437,7 +461,11 @@
       "tutorial_strings": {
         "2 to 6 players. On your turn tap a card in your hand, then an opponent: you ask for that rank, which you must hold. If they have any, you get them all and go again; otherwise you draw one card and the turn passes. Four of a rank form a quartet automatically. When all 13 quartets are made, the most wins.": "2到6人。点自己的一张手牌，再点一名对手：向其索要该点数（你必须持有）。对方若有则全部交给你并可再行动；否则你摸一张牌，回合结束。同点数四张自动成组。13组全部完成后组数最多者胜。",
         "How to play": "玩法",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "轮到你时，点击高亮内容或使用按钮。比赛自动结束，胜者显示在顶部。"
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "轮到你时，点击高亮内容或使用按钮。比赛自动结束，胜者显示在顶部。",
+        "Collect sets of four cards of one rank by asking other players for ranks you already hold.": "收集四张一等牌的牌, 要求其他玩家支持您已经掌握的牌。",
+        "Player 1 · Select rank 6. Held: 2. → Ask P2 for rank 6.\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "玩家 1 · 选择点数 6，手中有 2 张。 → 向 P2 索要点数 6 的牌。\n请求中请求您在自己的手中要求一个级别。 成功的请求会让您更接近完整组合 。",
+        "Player 2 · Select rank A. Held: 1. → Ask P1 for rank A.\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "玩家 2 · 选择点数 A，手中有 1 张。 → 向 P1 索要点数 A 的牌。\n下一个请求要另找一个级别。 记住玩家要什么, 因为那暴露了他们手上的东西 。",
+        "Player 2 · Select rank A. Held: 3. → Ask P1 for rank A.\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "玩家 2 · 选择点数 A，手中有 3 张。 → 向 P1 索要点数 A 的牌。\n随手变化再问一次。 一种4种可以作为完成的书留作一本。"
       }
     }
   },
@@ -3686,5 +3714,34 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect sets of four cards of one rank by asking other players for ranks you already hold.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select rank 6. Held: 2. → Ask P2 for rank 6.\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.",
+        "move": {
+          "seat": 1,
+          "rank": 6
+        }
+      },
+      {
+        "text": "Player 2 · Select rank A. Held: 1. → Ask P1 for rank A.\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.",
+        "move": {
+          "seat": 0,
+          "rank": 14
+        }
+      },
+      {
+        "text": "Player 2 · Select rank A. Held: 3. → Ask P1 for rank A.\nAsk again as the hands change. Four of a kind can be set aside as a completed book.",
+        "move": {
+          "seat": 0,
+          "rank": 14
+        }
+      }
+    ]
   }
 }

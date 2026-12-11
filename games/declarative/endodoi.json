@@ -2222,7 +2222,11 @@
         "Two rows of six holes, with four seeds in every hole — 48 seeds in all. There are no stores; captured seeds are counted beside the board.": "Dos filas de seis hoyos, con cuatro semillas en cada hoyo — 48 semillas en total. No hay almacenes; las semillas capturadas se cuentan junto al tablero.",
         "On your turn, pick one of your own holes and sow its seeds one by one into the following holes, counterclockwise around both rows.": "En tu turno, elige uno de tus hoyos y siembra sus semillas una a una en los siguientes hoyos, en sentido contrario a las agujas del reloj alrededor de ambas filas.",
         "If your last seed lands in a hole that already holds seeds, scoop that hole up and keep sowing. If it lands in an empty hole on your side, capture that seed and every seed in the hole directly opposite.": "Si tu última semilla cae en un hoyo que ya tiene semillas, recoge ese hoyo y sigue sembrando. Si cae en un hoyo vacío de tu lado, captura esa semilla y todas las semillas del hoyo directamente opuesto.",
-        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "El juego termina cuando un jugador se queda sin semillas que sembrar. El otro jugador captura todas las semillas que quedan en el tablero, y gana quien haya capturado más semillas."
+        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "El juego termina cuando un jugador se queda sin semillas que sembrar. El otro jugador captura todas las semillas que quedan en el tablero, y gana quien haya capturado más semillas.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "Siembra semillas alrededor de los hoyos y captura semillas del lado opuesto.",
+        "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Jugador 1 · Siembra 4 semillas del hoyo 3\nVacíe un hoyo y siembre sus semillas una por una. El hoyo de aterrizaje determina si la siembra continúa.",
+        "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Jugador 2 · Siembra 6 semillas del hoyo 3\nEl otro jugador elige un hoyo de partida diferente. Cuenta hacia delante antes de levantar las semillas para predecir dónde aterriza el último.",
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Jugador 1 · Siembra 8 semillas del hoyo 6\nSiembra de nuevo desde el tablero cambiado. Apunta a un aterrizaje que te permita recoger semillas a través de él."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2258,7 +2262,11 @@
         "Two rows of six holes, with four seeds in every hole — 48 seeds in all. There are no stores; captured seeds are counted beside the board.": "Deux rangées de six trous, avec quatre graines dans chaque trou — 48 graines au total. Il n'y a pas de réserves ; les graines capturées sont comptées à côté du plateau.",
         "On your turn, pick one of your own holes and sow its seeds one by one into the following holes, counterclockwise around both rows.": "À votre tour, choisissez un de vos trous et semez ses graines une par une dans les trous suivants, dans le sens inverse des aiguilles d'une montre autour des deux rangées.",
         "If your last seed lands in a hole that already holds seeds, scoop that hole up and keep sowing. If it lands in an empty hole on your side, capture that seed and every seed in the hole directly opposite.": "Si votre dernière graine tombe dans un trou qui contient déjà des graines, ramassez ce trou et continuez à semer. Si elle tombe dans un trou vide de votre côté, capturez cette graine et toutes les graines du trou directement opposé.",
-        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "La partie se termine quand un joueur n'a plus de graines à semer. L'autre joueur capture toutes les graines encore sur le plateau, et celui qui a capturé le plus de graines gagne."
+        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "La partie se termine quand un joueur n'a plus de graines à semer. L'autre joueur capture toutes les graines encore sur le plateau, et celui qui a capturé le plus de graines gagne.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "Semer les graines autour des fosses et capturer les graines du côté opposé.",
+        "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Joueur 1 · Semez les 4 graines de la case 3\nVidez une fosse et semez ses graines une par une. La fosse d'atterrissage détermine si les semis continuent.",
+        "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Joueur 2 · Semez les 6 graines de la case 3\nL'autre joueur choisit une fosse de départ différente. Comptez avant de lever les graines pour prédire où le dernier atterrit.",
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Joueur 1 · Semez les 8 graines de la case 6\nSemer à nouveau de la carte changée. Visez un atterrissage qui vous permet de recueillir des graines en face de lui."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2294,7 +2302,11 @@
         "Two rows of six holes, with four seeds in every hole — 48 seeds in all. There are no stores; captured seeds are counted beside the board.": "Zwei Reihen mit je sechs Mulden und vier Samen in jeder Mulde — insgesamt 48 Samen. Es gibt keine Speicher; eroberte Samen werden neben dem Brett gezählt.",
         "On your turn, pick one of your own holes and sow its seeds one by one into the following holes, counterclockwise around both rows.": "Wähle in deinem Zug eine deiner Mulden und säe ihre Samen einen nach dem anderen in die folgenden Mulden, gegen den Uhrzeigersinn um beide Reihen.",
         "If your last seed lands in a hole that already holds seeds, scoop that hole up and keep sowing. If it lands in an empty hole on your side, capture that seed and every seed in the hole directly opposite.": "Fällt dein letzter Same in eine Mulde, die bereits Samen enthält, nimm diese Mulde auf und säe weiter. Fällt er in eine leere Mulde auf deiner Seite, nimm diesen Samen und alle Samen der direkt gegenüberliegenden Mulde.",
-        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "Das Spiel endet, wenn ein Spieler keine Samen mehr zum Säen hat. Der andere Spieler nimmt alle Samen, die noch auf dem Brett sind, und wer die meisten Samen erobert hat, gewinnt."
+        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "Das Spiel endet, wenn ein Spieler keine Samen mehr zum Säen hat. Der andere Spieler nimmt alle Samen, die noch auf dem Brett sind, und wer die meisten Samen erobert hat, gewinnt.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "Samen um die Gruben säen und Samen von der gegenüberliegenden Seite einfangen.",
+        "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Spieler 1 · Säe 4 Samen aus Mulde 3\nLeeren Sie eine Grube und säen Sie ihre Samen eins nach dem anderen. Die Landegrube bestimmt, ob die Aussaat weitergeht.",
+        "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Spieler 2 · Säe 6 Samen aus Mulde 3\nDer andere Spieler wählt eine andere Startgrube. Zählt vorwärts, bevor er die Samen hebt, um vorherzusagen, wo der letzte landet.",
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Spieler 1 · Säe 8 Samen aus Mulde 6\nSäen Sie wieder vom veränderten Brett. Ziel für eine Landung, die Sie Samen über sie sammeln können."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2330,7 +2342,11 @@
         "Two rows of six holes, with four seeds in every hole — 48 seeds in all. There are no stores; captured seeds are counted beside the board.": "Duas fileiras de seis buracos, com quatro sementes em cada buraco — 48 sementes no total. Não há celeiros; as sementes capturadas são contadas ao lado do tabuleiro.",
         "On your turn, pick one of your own holes and sow its seeds one by one into the following holes, counterclockwise around both rows.": "Na sua vez, escolha um dos seus buracos e semeie suas sementes uma a uma nos buracos seguintes, em sentido anti-horário ao redor das duas fileiras.",
         "If your last seed lands in a hole that already holds seeds, scoop that hole up and keep sowing. If it lands in an empty hole on your side, capture that seed and every seed in the hole directly opposite.": "Se sua última semente cair em um buraco que já tem sementes, recolha esse buraco e continue semeando. Se cair em um buraco vazio do seu lado, capture essa semente e todas as sementes do buraco diretamente oposto.",
-        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "O jogo termina quando um jogador fica sem sementes para semear. O outro jogador captura todas as sementes que restam no tabuleiro, e vence quem capturou mais sementes."
+        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "O jogo termina quando um jogador fica sem sementes para semear. O outro jogador captura todas as sementes que restam no tabuleiro, e vence quem capturou mais sementes.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "Semeie sementes em torno dos poços e capture sementes do lado oposto.",
+        "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Jogador 1 · Semeie 4 sementes da casa 3\nEsvaziar um poço e semear as suas sementes um por um. O poço de pouso determina se a sementeira continua.",
+        "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Jogador 2 · Semeie 6 sementes da casa 3\nO outro jogador escolhe um poço de partida diferente. Contar para a frente antes de levantar as sementes para prever onde o último aterrissado.",
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Jogador 1 · Semeie 8 sementes da casa 6\nSemeie novamente da placa mudada. Aponte para uma aterragem que lhe permita recolher sementes ao longo dela."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2366,7 +2382,11 @@
         "Two rows of six holes, with four seeds in every hole — 48 seeds in all. There are no stores; captured seeds are counted beside the board.": "两排棋洞，每排六个，每个棋洞里有四粒种子——共 48 粒种子。没有仓库；捕获的种子在棋盘旁计数。",
         "On your turn, pick one of your own holes and sow its seeds one by one into the following holes, counterclockwise around both rows.": "轮到你时，选择自己的一个棋洞，把里面的种子一粒一粒沿逆时针方向播到两排后面的棋洞里。",
         "If your last seed lands in a hole that already holds seeds, scoop that hole up and keep sowing. If it lands in an empty hole on your side, capture that seed and every seed in the hole directly opposite.": "如果最后一粒种子落在一个有种子的棋洞里，就把那个棋洞的种子全部拿起来继续播。如果落进自己一边的一个空棋洞里，就把这粒种子连同正对面棋洞里的所有种子一起捕获。",
-        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "当一名玩家没有种子可播时，游戏结束。另一名玩家捕获棋盘上剩下的所有种子，捕获种子最多的人获胜。"
+        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "当一名玩家没有种子可播时，游戏结束。另一名玩家捕获棋盘上剩下的所有种子，捕获种子最多的人获胜。",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "围绕坑种种子,从对面种种子。",
+        "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "玩家 1 · 播下坑 3 中的 4 粒种子\n空洞的坑,一个一个地种种子。着陆坑决定播种是否继续。",
+        "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "玩家 2 · 播下坑 3 中的 6 粒种子\n另一个玩家选择不同的起始坑。 在拔出种子前先向前倒数, 以预测最后一个种子落到哪里 。",
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "玩家 1 · 播下坑 6 中的 8 粒种子\n又从换板上种了瞄准着陆 让你从那里收集种子"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2402,7 +2422,11 @@
         "Two rows of six holes, with four seeds in every hole — 48 seeds in all. There are no stores; captured seeds are counted beside the board.": "छह-छह गड्ढों की दो पंक्तियाँ, हर गड्ढे में चार बीज — कुल 48 बीज। कोई भंडार नहीं है; पकड़े गए बीज बोर्ड के पास गिने जाते हैं।",
         "On your turn, pick one of your own holes and sow its seeds one by one into the following holes, counterclockwise around both rows.": "अपनी बारी में अपने किसी एक गड्ढे को चुनें और उसके बीजों को एक-एक करके दोनों पंक्तियों के चारों ओर घड़ी की विपरीत दिशा में अगले गड्ढों में बोएँ।",
         "If your last seed lands in a hole that already holds seeds, scoop that hole up and keep sowing. If it lands in an empty hole on your side, capture that seed and every seed in the hole directly opposite.": "यदि आपका आखिरी बीज किसी ऐसे गड्ढे में गिरे जिसमें पहले से बीज हैं, तो उस गड्ढे को उठाकर बोना जारी रखें। यदि वह आपकी ओर के किसी खाली गड्ढे में गिरे, तो वह बीज और ठीक सामने वाले गड्ढे के सभी बीज पकड़ लें।",
-        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "खेल तब समाप्त होता है जब किसी खिलाड़ी के पास बोने के लिए बीज न बचें। दूसरा खिलाड़ी बोर्ड पर बचे सभी बीज पकड़ लेता है, और जिसने सबसे अधिक बीज पकड़े, वह जीतता है।"
+        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "खेल तब समाप्त होता है जब किसी खिलाड़ी के पास बोने के लिए बीज न बचें। दूसरा खिलाड़ी बोर्ड पर बचे सभी बीज पकड़ लेता है, और जिसने सबसे अधिक बीज पकड़े, वह जीतता है।",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "बीजों के चारों ओर सब्जियां उगाएं और विपरीत तरफ से सब्जियों को पकड़ें।",
+        "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "खिलाड़ी 1 · गड्ढे 3 के 4 बीज बोएँ\nएक कटोरे को खाली करें और अपने बीजों को एक-एक करके साफ करें। लैंडिंग पिट यह निर्धारित करता है कि क्या फसल जारी है या नहीं।",
+        "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "खिलाड़ी 2 · गड्ढे 3 के 6 बीज बोएँ\nदूसरे खिलाड़ी एक अलग प्रारंभिक पिट चुनता है। बीज उठाने से पहले आगे की गिनती करें और भविष्यवाणी करें कि अंतिम एक जमीन कहां है।",
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "खिलाड़ी 1 · गड्ढे 6 के 8 बीज बोएँ\nफिर से बदले हुए बोर्ड से बाहर निकलने के लिए। एक लैंडिंग के लिए तैयार करें जिससे आप उसमें से सब्जियों को इकट्ठा कर सकते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -2438,7 +2462,11 @@
         "Two rows of six holes, with four seeds in every hole — 48 seeds in all. There are no stores; captured seeds are counted beside the board.": "صفان من ست حفر، وأربع بذور في كل حفرة — 48 بذرة في المجموع. لا توجد مخازن؛ تُحسب البذور الملتقطة بجانب اللوح.",
         "On your turn, pick one of your own holes and sow its seeds one by one into the following holes, counterclockwise around both rows.": "في دورك، اختر إحدى حُفرك وازرع بذورها واحدة تلو الأخرى في الحفر التالية، عكس اتجاه عقارب الساعة حول كلا الصفين.",
         "If your last seed lands in a hole that already holds seeds, scoop that hole up and keep sowing. If it lands in an empty hole on your side, capture that seed and every seed in the hole directly opposite.": "إذا سقطت بذرتك الأخيرة في حفرة فيها بذور، فاجمع تلك الحفرة وواصل الزرع. وإذا سقطت في حفرة فارغة في جهتك، فخذ تلك البذرة وكل بذور الحفرة المقابلة لها مباشرة.",
-        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "تنتهي اللعبة عندما لا يتبقى لدى أحد اللاعبين بذور للزرع. يلتقط اللاعب الآخر كل البذور المتبقية على اللوح، ويفوز من التقط أكبر عدد من البذور."
+        "The game ends when a player has no seeds left to sow. The other player captures all the seeds still on the board, and whoever captured the most seeds wins.": "تنتهي اللعبة عندما لا يتبقى لدى أحد اللاعبين بذور للزرع. يلتقط اللاعب الآخر كل البذور المتبقية على اللوح، ويفوز من التقط أكبر عدد من البذور.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "زرع البذور حول الحفر والتقاط البذور من الجانب الآخر.",
+        "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "اللاعب 1 · ازرع 4 بذور من الحفرة 3\nافرغ حفرة وازرع بذورها واحدة تلو الأخرى. تحدد حفرة الهبوط ما إذا كان البذر مستمرًا.",
+        "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "اللاعب 2 · ازرع 6 بذور من الحفرة 3\nيختار اللاعب الآخر حفرة انطلاق مختلفة. عد إلى الأمام قبل رفع البذور للتنبؤ حيث آخر واحد يهبط.",
+        "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "اللاعب 1 · ازرع 8 بذور من الحفرة 6\nانثر مرة أخرى من اللوحة التي تم تغييرها. تهدف إلى الهبوط الذي يتيح لك جمع البذور عبر منه."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2465,5 +2493,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-endodoi"
+  "game_addition_request_id_and_secret": "unpublished-example-endodoi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Sow seeds around the pits and capture seeds from the opposite side.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Sow pit 3 with 4 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.",
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "text": "Player 2 · Sow pit 3 with 6 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.",
+        "move": {
+          "pit": 9
+        }
+      },
+      {
+        "text": "Player 1 · Sow pit 6 with 8 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.",
+        "move": {
+          "pit": 5
+        }
+      }
+    ]
+  }
 }

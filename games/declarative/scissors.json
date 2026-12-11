@@ -2075,7 +2075,10 @@
       "game_ui_rules": "من 2 إلى 4 لاعبين. يُختار عشوائيًا نمط مخفي من 3 أوضاع للمقص، كل منها مفتوح (O) أو متقاطع (X). في دورك تختار نمطًا لم يُجرَّب بعد. يُقال لك كم من مواضعه الثلاثة صحيح، ويرى الجميع كل محاولة. يفوز أول من يخمّن النمط بدقة.",
       "tutorial_strings": {
         "Crack the hidden open-or-crossed pattern: each guess tells you how many positions are right. First to crack it wins.": "اكسر النمط المخفي من مفتوح أو متقاطع: يخبرك كل تخمين بعدد المواضع الصحيحة. يفوز أول من يكسره.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "ابحث عن النمط السري قبل اللاعب الآخر من خلال مقارنة كل تخمين مع التعليقات.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "اختبار النمط الأول. تحسب النتيجة المواقف المطابقة دون إخبارك بالمواقف المتطابقة.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "تغيير نمط ومقارنة ردود الفعل. مباراة كاملة يكشف عن السر وينتهي اللعبة."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -2117,7 +2120,10 @@
       "game_ui_rules": "2 bis 4 Spieler. Ein verborgenes Muster aus 3 Scherenpositionen wird zufällig gewählt, jede entweder offen (O) oder gekreuzt (X). Wer am Zug ist, wählt ein noch nicht probiertes Muster. Es wird verraten, wie viele seiner 3 Positionen stimmen, und alle sehen jeden Versuch. Wer zuerst das genaue Muster errät, gewinnt.",
       "tutorial_strings": {
         "Crack the hidden open-or-crossed pattern: each guess tells you how many positions are right. First to crack it wins.": "Knacke das verborgene Muster aus offen oder gekreuzt: Jeder Tipp verrät, wie viele Positionen stimmen. Wer es zuerst knackt, gewinnt.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "Finde das geheime Muster vor dem anderen Spieler, indem du jede Vermutung mit dem Feedback vergleichst.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "Testen Sie das erste Muster. Das Ergebnis zählt passende Positionen, ohne Ihnen zu sagen, welche Positionen übereinstimmen.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "Ändern Sie das Muster und vergleichen Sie das Feedback. Ein vollständiges Spiel zeigt das Geheimnis und beendet das Spiel."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -2159,7 +2165,10 @@
       "game_ui_rules": "De 2 a 4 jugadores. Se elige al azar un patrón oculto de 3 posiciones de tijeras, cada una abierta (O) o cruzada (X). En tu turno eliges un patrón que no se haya probado. Se te dice cuántas de sus 3 posiciones son correctas, y todos ven cada intento. Gana el primero que adivine el patrón exacto.",
       "tutorial_strings": {
         "Crack the hidden open-or-crossed pattern: each guess tells you how many positions are right. First to crack it wins.": "Descifra el patrón oculto de abierto o cruzado: cada intento indica cuántas posiciones son correctas. Gana quien lo descifre primero.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "Encuentra el patrón secreto antes que el otro jugador comparando cada suposición con la retroalimentación.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "Prueba el primer patrón. El resultado cuenta las posiciones coincidentes sin indicarte qué posiciones coinciden.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "Cambia el patrón y compara la retroalimentación. Una coincidencia completa revela el secreto y termina el juego."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -2201,7 +2210,10 @@
       "game_ui_rules": "2 à 4 joueurs. Un motif caché de 3 positions de ciseaux est choisi au hasard, chacune ouverte (O) ou croisée (X). À votre tour, choisissez un motif pas encore essayé. On vous dit combien de ses 3 positions sont justes, et tout le monde voit chaque essai. Le premier à trouver le motif exact gagne.",
       "tutorial_strings": {
         "Crack the hidden open-or-crossed pattern: each guess tells you how many positions are right. First to crack it wins.": "Déchiffrez le motif caché ouvert ou croisé : chaque essai indique combien de positions sont justes. Le premier à le trouver gagne.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "Trouvez le motif secret avant l'autre joueur en comparant chaque devinette avec le feedback.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "Testez le premier motif. Le résultat compte des positions correspondantes sans vous dire quelles positions correspondent.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "Changez le motif et comparez les commentaires. Un match complet révèle le secret et termine le jeu."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -2243,7 +2255,10 @@
       "game_ui_rules": "2 से 4 खिलाड़ी। कैंची की 3 स्थितियों का एक छिपा पैटर्न संयोग से चुना जाता है, हर स्थिति या तो खुली (O) या क्रॉस (X)। अपनी बारी पर कोई ऐसा पैटर्न चुनें जो अभी आज़माया नहीं गया। आपको बताया जाता है कि उसकी 3 में से कितनी जगहें सही हैं, और हर प्रयास सबको दिखता है। सटीक पैटर्न सबसे पहले बताने वाला जीतता है।",
       "tutorial_strings": {
         "Crack the hidden open-or-crossed pattern: each guess tells you how many positions are right. First to crack it wins.": "छिपे खुले-या-क्रॉस पैटर्न को तोड़ें: हर अनुमान बताता है कि कितनी जगहें सही हैं। सबसे पहले तोड़ने वाला जीतता है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "अन्य खिलाड़ी द्वारा प्रश्नात्मक पैटर्न को किसी भी दीन की तुलना में ढूंढें",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "प्रथम पैटर्न जाँच. परिणाम ऐसे पदों को मिलाने के लिए जो स्तर मेल खाते हैं, बिना उचित संख्या के",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "पैटर्न बदलें तथा फ़ीडबैक की तुलना करें. पूरे जोड़ से भेद प्रकट होता है तथा खेल को समाप्त करता है."
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -2285,7 +2300,10 @@
       "game_ui_rules": "De 2 a 4 jogadores. Um padrão escondido de 3 posições de tesoura é escolhido ao acaso, cada uma aberta (O) ou cruzada (X). Na sua vez escolhe um padrão ainda não tentado. Diz-se quantas das 3 posições estão certas, e todos veem cada tentativa. Ganha o primeiro a acertar no padrão exato.",
       "tutorial_strings": {
         "Crack the hidden open-or-crossed pattern: each guess tells you how many positions are right. First to crack it wins.": "Decifre o padrão escondido de aberto ou cruzado: cada tentativa diz quantas posições estão certas. Ganha o primeiro a decifrá-lo.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "Encontre o padrão secreto antes do outro jogador comparando cada palpite com o feedback.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "Teste o primeiro padrão. O resultado conta as posições correspondentes sem lhe dizer quais posições correspondem.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "Mude o padrão e compare o feedback. Uma partida completa revela o segredo e termina o jogo."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -2327,7 +2345,10 @@
       "game_ui_rules": "2到4名玩家。随机选定一个隐藏的3位剪刀图案，每位要么张开（O）要么交叉（X）。轮到你时选择一个尚未试过的图案。系统会告诉你它的3个位置中有几个正确，每次尝试所有人都能看到。最先猜出准确图案的玩家获胜。",
       "tutorial_strings": {
         "Crack the hidden open-or-crossed pattern: each guess tells you how many positions are right. First to crack it wins.": "破解隐藏的“张开或交叉”图案：每次猜测都会告诉你有几个位置正确。最先破解的玩家获胜。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "将每个猜想和反馈进行比较, 从而在另一个玩家之前找到秘密模式 。",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "测试第一个模式。 结果会计算对应的位置, 而不告诉你哪个位置匹配 。",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "更改图案并比较反馈。 完全匹配会显示秘密, 结束游戏 。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -2363,5 +2384,24 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-scissors"
+  "game_addition_request_id_and_secret": "unpublished-example-scissors",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Find the secret pattern before the other player by comparing each guess with the feedback."
+      },
+      {
+        "text": "Test the first pattern. The result counts matching positions without telling you which positions matched.",
+        "move": {
+          "guess": 0
+        }
+      },
+      {
+        "text": "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.",
+        "move": {
+          "guess": 2
+        }
+      }
+    ]
+  }
 }

@@ -4771,7 +4771,11 @@
         "Complete 2003 Domaine for 2–4 players. Nine rotated 4×4 tiles form a 12×12 kingdom; the royal-city tile stays central. Shuffle each 15-card group separately, A above B above C above D; deal three hidden cards and seven ducats each. Place four castle/knight pairs each, or three at four players. Castles need empty meadow and same-colour Manhattan distance six, reduced to five only if impossible. Knights start beside them on meadow/forest, free. Two players then alternate four neutral pairs. Last placer starts.": "دومين2003 كاملة للاعبين2–4. تسع قطع4×4 مدوّرة تصنع12×12، وقطعة المدينة وسطًا. اخلط مجموعات15 منفصلة، A فوق B فوق C فوق D؛ ثلاث بطاقات سرية وسبعة دوكات لكل لاعب. ضع أربعة أزواج قلعة وفارس، أو ثلاثة مع أربعة لاعبين. القلعة على مرج خالٍ، ومسافة مانهاتن ست للون نفسه، خمس فقط إن تعذرت. فارس البداية بجوارها على مرج/غابة مجانًا. في الثنائي تُوضع بعدها أربعة أزواج محايدة بالتناوب. آخر واضع يبدأ.",
         "Drawing the last deck card starts closing. No more Chancery refills; everyone plays or sells remaining cards until all hands are empty, unless the King ends sooner. Then the highest positive ducat balance gains5VP, the second distinct positive balance3; ties all receive that rank, zero receives nothing. Most VP wins, ducats break ties, an exact tie shares victory. No artificial turn cap. Suggested play favours useful development and fresh deck draws.": "سحب آخر بطاقة يبدأ الختام. لا تجديد من الديوان؛ العب أو بع البقية حتى تفرغ الأيدي إلا إن أنهى الملك أولًا. أعلى رصيد موجب5 نقاط، وثاني قيمة موجبة مختلفة3؛ المتعادلون يأخذون رتبتهم والصفر لا شيء. أكثر نقاط يفوز، ثم الدوكات، والتطابق نصر مشترك. لا حد أدوار مصطنع. المقترحات تفضل تطويرًا مفيدًا وسحبًا جديدًا.",
         "Each button sells one card or pays it and performs its first action. On a two-symbol card choose one alternative. The rest of a multiple action is optional.": "كل زر يبيع بطاقة أو يدفع ثمنها وينفّذ فعلها الأول. في بطاقة الرمزين اختر بديلًا واحدًا. بقية الإجراء المتعدد اختيارية.",
-        "Rules and royal charter": "القواعد والميثاق الملكي"
+        "Rules and royal charter": "القواعد والميثاق الملكي",
+        "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "نقاط من الأراضي المغلقة في المجالات الخاصة بك. القلاع والفرسان والحدود تقرر المناطق التي تسيطر عليها.",
+        "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "ضع قلعة في A5 مع فارس بجانبها. هذا هو مرساة حول الحدود في وقت لاحق يمكن أن تحيط المجال.",
+        "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "الخصم يؤسس قلعة المجاورة والفارس. مجالاتهم المحتملة سوف تتنافس على المساحات المحيطة بها.",
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "ضع قلعة أخرى أبعد. تمنحك مواقع البدء المتعددة أكثر من فرصة لإحاطة أرض قيمة."
       },
       "client_strings": {
         "all_cards": "كل البطاقات",
@@ -4887,7 +4891,11 @@
         "Complete 2003 Domaine for 2–4 players. Nine rotated 4×4 tiles form a 12×12 kingdom; the royal-city tile stays central. Shuffle each 15-card group separately, A above B above C above D; deal three hidden cards and seven ducats each. Place four castle/knight pairs each, or three at four players. Castles need empty meadow and same-colour Manhattan distance six, reduced to five only if impossible. Knights start beside them on meadow/forest, free. Two players then alternate four neutral pairs. Last placer starts.": "Vollständiges Löwenherz2003 für2–4. Neun gedrehte4×4-Teile bilden12×12, Königsstadt in der Mitte. Je15 Karten getrennt mischen, A über B über C über D; je drei geheime Karten und sieben Dukaten. Vier Burg-Ritter-Paare, zu viert drei. Burg auf freier Wiese, eigener Manhattan-Abstand sechs, nur falls unmöglich fünf. Ritter kostenlos daneben auf Wiese/Wald. Zu zweit danach vier neutrale Paare abwechselnd. Letzter Setzer beginnt.",
         "Drawing the last deck card starts closing. No more Chancery refills; everyone plays or sells remaining cards until all hands are empty, unless the King ends sooner. Then the highest positive ducat balance gains5VP, the second distinct positive balance3; ties all receive that rank, zero receives nothing. Most VP wins, ducats break ties, an exact tie shares victory. No artificial turn cap. Suggested play favours useful development and fresh deck draws.": "Letzte Stapelkarte startet Schlussphase: kein Marktauffüllen mehr, Restkarten spielen/verkaufen bis Hände leer, falls König nicht früher endet. Höchster positiver Geldstand5SP, zweiter verschiedener positiver3; Gleichstände alle prämiert, Null nichts. Höchste SP, dann Dukaten, exakter Gleichstand geteilt. Kein Zuglimit. Vorschläge fördern sinnvolle Entwicklung und neue Stapelkarten.",
         "Each button sells one card or pays it and performs its first action. On a two-symbol card choose one alternative. The rest of a multiple action is optional.": "Jede Taste verkauft eine Karte oder bezahlt sie und führt die erste Aktion aus. Bei zwei Symbolen nur eine Alternative. Weitere Teilaktionen sind freiwillig.",
-        "Rules and royal charter": "Regeln und königliche Charta"
+        "Rules and royal charter": "Regeln und königliche Charta",
+        "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "Ergebnis aus Land in Ihrem Gebiet eingeschlossen. Schlösser, Ritter und Grenzen entscheiden, welche Bereiche Sie kontrollieren.",
+        "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "Legen Sie ein Schloss an der A5 mit einem Ritter daneben. Dies ist ein Anker, um den später Grenzen können eine Domäne umschließen.",
+        "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "Der Gegner errichtet ein benachbartes Schloss und Ritter. Ihre potenziellen Domänen werden über die umliegenden Räume konkurrieren.",
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Legen Sie ein anderes Schloss weiter weg. Mehrere Start-Sites geben Ihnen mehr als eine Gelegenheit, wertvolles Land zu umschließen."
       },
       "client_strings": {
         "all_cards": "Alle Karten",
@@ -5003,7 +5011,11 @@
         "Complete 2003 Domaine for 2–4 players. Nine rotated 4×4 tiles form a 12×12 kingdom; the royal-city tile stays central. Shuffle each 15-card group separately, A above B above C above D; deal three hidden cards and seven ducats each. Place four castle/knight pairs each, or three at four players. Castles need empty meadow and same-colour Manhattan distance six, reduced to five only if impossible. Knights start beside them on meadow/forest, free. Two players then alternate four neutral pairs. Last placer starts.": "Domaine completo de 2003 para 2–4. Nueve losetas giradas forman 12×12; ciudad real en el centro. Baraja cada grupo de 15, A sobre B sobre C sobre D; tres cartas ocultas y siete ducados por jugador. Coloca cuatro parejas castillo/caballero, tres con cuatro jugadores. Castillo en pradera libre, distancia seis del mismo color; cinco solo si imposible. Caballero vecino en pradera/bosque, gratis. Dos jugadores alternan después cuatro parejas neutrales. El último empieza.",
         "Drawing the last deck card starts closing. No more Chancery refills; everyone plays or sells remaining cards until all hands are empty, unless the King ends sooner. Then the highest positive ducat balance gains5VP, the second distinct positive balance3; ties all receive that rank, zero receives nothing. Most VP wins, ducats break ties, an exact tie shares victory. No artificial turn cap. Suggested play favours useful development and fresh deck draws.": "Robar la última carta inicia el cierre. Sin reponer de Cancillería; juega o vende hasta vaciar manos, salvo rey previo. Mayor saldo positivo gana5PV, segundo saldo positivo distinto3; empates reciben el rango y cero nada. Más PV gana, luego ducados, empate exacto comparte. Sin límite artificial de turnos. Sugerencias favorecen desarrollo útil y robar del mazo.",
         "Each button sells one card or pays it and performs its first action. On a two-symbol card choose one alternative. The rest of a multiple action is optional.": "Cada botón vende una carta o la paga y hace su primera acción. Con dos símbolos elige una alternativa. El resto de una acción múltiple es opcional.",
-        "Rules and royal charter": "Reglas y carta real"
+        "Rules and royal charter": "Reglas y carta real",
+        "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "Puntuación de la tierra encerrada en sus dominios. Castillos, caballeros y fronteras deciden qué áreas que controla.",
+        "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "Coloca un castillo en A5 con un caballero a su lado. Este es un ancla alrededor del cual más tarde los bordes pueden encerrar un dominio.",
+        "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "El oponente establece un castillo y un caballero vecinos. Sus dominios potenciales competirán sobre los espacios circundantes.",
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Coloca otro castillo más lejos. Múltiples sitios de partida le dan más de una oportunidad de encerrar tierras valiosas."
       },
       "client_strings": {
         "all_cards": "Todas las cartas",
@@ -5119,7 +5131,11 @@
         "Complete 2003 Domaine for 2–4 players. Nine rotated 4×4 tiles form a 12×12 kingdom; the royal-city tile stays central. Shuffle each 15-card group separately, A above B above C above D; deal three hidden cards and seven ducats each. Place four castle/knight pairs each, or three at four players. Castles need empty meadow and same-colour Manhattan distance six, reduced to five only if impossible. Knights start beside them on meadow/forest, free. Two players then alternate four neutral pairs. Last placer starts.": "Domaine 2003 complet pour 2–4. Neuf tuiles tournées forment 12×12 ; la cité reste au centre. Mélangez chaque groupe de15, A puis B puis C puis D ; trois cartes cachées et sept ducats chacun. Placez quatre couples château-chevalier, trois à quatre joueurs. Château sur prairie libre, distance six de même couleur, cinq seulement si impossible. Chevalier adjacent sur prairie/forêt, gratuit. À deux, alternez ensuite quatre couples neutres. Le dernier commence.",
         "Drawing the last deck card starts closing. No more Chancery refills; everyone plays or sells remaining cards until all hands are empty, unless the King ends sooner. Then the highest positive ducat balance gains5VP, the second distinct positive balance3; ties all receive that rank, zero receives nothing. Most VP wins, ducats break ties, an exact tie shares victory. No artificial turn cap. Suggested play favours useful development and fresh deck draws.": "La dernière carte piochée lance la fin : plus de recharge Chancellerie ; jouez/vendez jusqu'aux mains vides sauf roi avant. Plus grand solde positif :5PV, deuxième valeur positive distincte :3 ; égalités toutes primées, zéro rien. Plus de PV gagne, puis ducats, égalité exacte partagée. Aucun plafond de tours. Conseils favorisent développement utile et nouvelles pioches.",
         "Each button sells one card or pays it and performs its first action. On a two-symbol card choose one alternative. The rest of a multiple action is optional.": "Chaque bouton vend une carte ou la paie et réalise sa première action. Avec deux symboles, choisissez une seule option. Le reste d'une action multiple est facultatif.",
-        "Rules and royal charter": "Règles et charte royale"
+        "Rules and royal charter": "Règles et charte royale",
+        "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "Score sur des terres enfermées dans vos domaines. Les châteaux, les chevaliers et les frontières décident quelles zones vous contrôlez.",
+        "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "Placez un château à A5 avec un chevalier à côté. C'est une ancre autour de laquelle les frontières plus tard peuvent enfermer un domaine.",
+        "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "L'adversaire établit un château et un chevalier voisins. Leurs domaines potentiels seront en compétition sur les espaces environnants.",
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Placez un autre château plus loin. Plusieurs sites de départ vous donnent plus d'une occasion d'enfermer des terres précieuses."
       },
       "client_strings": {
         "all_cards": "Toutes les cartes",
@@ -5235,7 +5251,11 @@
         "Complete 2003 Domaine for 2–4 players. Nine rotated 4×4 tiles form a 12×12 kingdom; the royal-city tile stays central. Shuffle each 15-card group separately, A above B above C above D; deal three hidden cards and seven ducats each. Place four castle/knight pairs each, or three at four players. Castles need empty meadow and same-colour Manhattan distance six, reduced to five only if impossible. Knights start beside them on meadow/forest, free. Two players then alternate four neutral pairs. Last placer starts.": "पूरा2003 डोमेन,2–4 खिलाड़ी। नौ घूमे4×4 टुकड़े12×12 राज्य बनाते हैं; राजधानी टुकड़ा बीच में। हर15-पत्ता समूह अलग फेंटें, A ऊपर फिर B,C,D; हर खिलाड़ी को तीन गुप्त पत्ते और सात सिक्के। चार महल-घुड़सवार जोड़े, चार खिलाड़ियों में तीन। खाली घास पर महल; अपने रंग से मैनहैटन दूरी छह, असंभव हो तभी पाँच। पास घास/जंगल में शुरुआती घुड़सवार मुफ्त। दो खिलाड़ी फिर चार तटस्थ जोड़े बारी-बारी रखते हैं। अंतिम रखने वाला शुरू करे।",
         "Drawing the last deck card starts closing. No more Chancery refills; everyone plays or sells remaining cards until all hands are empty, unless the King ends sooner. Then the highest positive ducat balance gains5VP, the second distinct positive balance3; ties all receive that rank, zero receives nothing. Most VP wins, ducats break ties, an exact tie shares victory. No artificial turn cap. Suggested play favours useful development and fresh deck draws.": "गड्डी का अंतिम पत्ता खींचते ही अंतिम चरण। बाज़ार से भरना बंद; राजा पहले न समाप्त करे तो सब पत्ते खेलें/बेचें। फिर सबसे बड़े सकारात्मक धन पर5, दूसरी अलग सकारात्मक राशि पर3 अंक; बराबर वालों को समान पुरस्कार, शून्य को नहीं। अधिक अंक जीतें, फिर सिक्के, पूरी बराबरी साझा। कृत्रिम बारी सीमा नहीं। सुझाव उपयोगी विकास व नए गड्डी-पत्ते पसंद करते हैं।",
         "Each button sells one card or pays it and performs its first action. On a two-symbol card choose one alternative. The rest of a multiple action is optional.": "हर बटन एक पत्ता बेचता या उसका दाम चुकाकर पहली कार्रवाई करता है। दो चिह्न हों तो एक विकल्प। कई कार्रवाइयों का शेष भाग वैकल्पिक है।",
-        "Rules and royal charter": "नियम और राजपत्र"
+        "Rules and royal charter": "नियम और राजपत्र",
+        "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "आपके क्षेत्र में क्षेत्र के क्षेत्र . हम कर सकते हैं, घोड़े और सीमा तय करते हैं कि आप किन क्षेत्रों पर नियंत्रण रखते हैं.",
+        "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "एक घोड़े के साथ एक महल रखें. यह एक लंगर है जिसके चारों ओर किनारा बाद में एक डोमेन को हटा सकते हैं.",
+        "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "विरोधी पड़ोसी को एक महल और घोड़े की तरह खड़ा करता है ।",
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "एक और महल को आगे रखिए ।"
       },
       "client_strings": {
         "all_cards": "सभी पत्ते",
@@ -5351,7 +5371,11 @@
         "Complete 2003 Domaine for 2–4 players. Nine rotated 4×4 tiles form a 12×12 kingdom; the royal-city tile stays central. Shuffle each 15-card group separately, A above B above C above D; deal three hidden cards and seven ducats each. Place four castle/knight pairs each, or three at four players. Castles need empty meadow and same-colour Manhattan distance six, reduced to five only if impossible. Knights start beside them on meadow/forest, free. Two players then alternate four neutral pairs. Last placer starts.": "Domaine2003 completo para2–4. Nove peças giradas formam12×12; cidade real central. Embaralhe cada grupo de15, A sobre B sobre C sobre D; três cartas ocultas e sete ducados cada. Coloque quatro pares castelo/cavaleiro, três com quatro jogadores. Castelo em prado vazio, distância seis da mesma cor, cinco só se impossível. Cavaleiro vizinho em prado/floresta, grátis. Dois jogadores alternam depois quatro pares neutros. O último começa.",
         "Drawing the last deck card starts closing. No more Chancery refills; everyone plays or sells remaining cards until all hands are empty, unless the King ends sooner. Then the highest positive ducat balance gains5VP, the second distinct positive balance3; ties all receive that rank, zero receives nothing. Most VP wins, ducats break ties, an exact tie shares victory. No artificial turn cap. Suggested play favours useful development and fresh deck draws.": "Última carta comprada inicia o fim. Sem reposição da Chancelaria; jogue/venda até mãos vazias, salvo rei antes. Maior saldo positivo5PV, segundo saldo positivo distinto3; empates recebem o prêmio, zero nada. Mais PV vence, depois ducados, empate exato compartilha. Sem limite artificial de turnos. Sugestões favorecem desenvolvimento útil e cartas novas.",
         "Each button sells one card or pays it and performs its first action. On a two-symbol card choose one alternative. The rest of a multiple action is optional.": "Cada botão vende uma carta ou a paga e executa sua primeira ação. Com dois símbolos escolha uma alternativa. O resto de ação múltipla é opcional.",
-        "Rules and royal charter": "Regras e carta real"
+        "Rules and royal charter": "Regras e carta real",
+        "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "Pontuação de terra fechada em seus domínios. Castelos, cavaleiros e fronteiras decidir quais áreas você controla.",
+        "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "Coloque um castelo na A5 com um cavaleiro ao seu lado. Esta é uma âncora em torno da qual fronteiras posteriores podem encerrar um domínio.",
+        "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "O oponente estabelece um castelo e cavaleiro vizinhos. Seus domínios potenciais competirão sobre os espaços circundantes.",
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "Coloque outro castelo mais longe. Vários locais de partida dar-lhe mais de uma oportunidade de encerrar terra valiosa."
       },
       "client_strings": {
         "all_cards": "Todas as cartas",
@@ -5467,7 +5491,11 @@
         "Complete 2003 Domaine for 2–4 players. Nine rotated 4×4 tiles form a 12×12 kingdom; the royal-city tile stays central. Shuffle each 15-card group separately, A above B above C above D; deal three hidden cards and seven ducats each. Place four castle/knight pairs each, or three at four players. Castles need empty meadow and same-colour Manhattan distance six, reduced to five only if impossible. Knights start beside them on meadow/forest, free. Two players then alternate four neutral pairs. Last placer starts.": "完整2003版，2至4人。九块可旋转的4×4地块组成12×12地图，王城地块固定中央。每组15牌分别洗混，按A、B、C、D顺序叠放；每人3张暗牌及7钱。各放4组城堡加骑士，四人局各3组。城堡须在空草地，同色曼哈顿距离至少6，确实无位才降为5。相邻草地或森林放免费初始骑士。两人局再轮流放4组中立棋子。最后放置者先行动。",
         "Drawing the last deck card starts closing. No more Chancery refills; everyone plays or sells remaining cards until all hands are empty, unless the King ends sooner. Then the highest positive ducat balance gains5VP, the second distinct positive balance3; ties all receive that rank, zero receives nothing. Most VP wins, ducats break ties, an exact tie shares victory. No artificial turn cap. Suggested play favours useful development and fresh deck draws.": "抽走牌堆最后一张后进入收尾，不再从市场补牌。依次使用或出售剩余手牌，直到所有手牌耗尽，除非国王目标先结束。随后最高正余额得5分，第二种不同正余额得3分，并列者均得该奖励，零余额无奖励。总分最高胜，其次比钱，完全相同则共享胜利。不设人为回合上限。建议优先有效经营并从牌堆抽取新牌。",
         "Each button sells one card or pays it and performs its first action. On a two-symbol card choose one alternative. The rest of a multiple action is optional.": "每个按钮出售一牌，或付费使用它并执行第一步。双图标牌只选一种行动；多步行动余下部分可放弃。",
-        "Rules and royal charter": "规则与王国章程"
+        "Rules and royal charter": "规则与王国章程",
+        "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control.": "城堡、骑士和边界决定了你们控制的地区",
+        "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.": "城堡在A5旁边摆放骑士,这是一个锚,边界后面可以围着一个区域。",
+        "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.": "对手建立邻近城堡和骑士, 其潜在领域将争夺周围空间。",
+        "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.": "多个起点给你不止一个机会 来包围宝贵的土地"
       },
       "client_strings": {
         "all_cards": "全部手牌",
@@ -5953,5 +5981,30 @@
       "height": 854,
       "camera_controls": true
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score from land enclosed in your domains. Castles, knights and borders decide which areas you control."
+      },
+      {
+        "text": "Place a castle at A5 with a knight beside it. This is an anchor around which later borders can enclose a domain.",
+        "move": {
+          "choice": 59
+        }
+      },
+      {
+        "text": "The opponent establishes a neighboring castle and knight. Their potential domains will compete over the surrounding spaces.",
+        "move": {
+          "choice": 34
+        }
+      },
+      {
+        "text": "Place another castle farther away. Multiple starting sites give you more than one opportunity to enclose valuable land.",
+        "move": {
+          "choice": 109
+        }
+      }
+    ]
   }
 }

@@ -1199,7 +1199,11 @@
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "On a tie it is war: the tied cards stay, each player adds up to three face-down cards, and both flip again. Win by taking every card.": "عند التعادل تبدأ الحرب: تبقى الأوراق المتعادلة، ويضيف كل لاعب حتى ثلاث أوراق مقلوبة، ثم يقلب الاثنان مجددًا. افز بأخذ كل الأوراق.",
-        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "تُوزَّع الأوراق بالتساوي ووجهها لأسفل. يتناوب اللاعبون على قلب الورقة العليا، والورقة الأعلى تفوز بكل الأوراق على الطاولة."
+        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "تُوزَّع الأوراق بالتساوي ووجهها لأسفل. يتناوب اللاعبون على قلب الورقة العليا، والورقة الأعلى تفوز بكل الأوراق على الطاولة.",
+        "Win the opposing cards by taking comparisons. A tied comparison starts a war.": "اربح البطاقات المتعارضة من خلال إجراء المقارنات. المقارنة المقيدة تبدأ الحرب.",
+        "Turn over the first card. There is no choice of rank; its value becomes the target for the opposing card.": "تسليم البطاقة الأولى. لا يوجد خيار من رتبة؛ قيمته يصبح الهدف للبطاقة المعارضة.",
+        "Reveal the second card. The higher card earns the pile, while equal ranks would leave the cards at stake for a war.": "كشف البطاقة الثانية. البطاقة الأعلى تكسب الكومة ، في حين أن الرتب المتساوية ستترك البطاقات على المحك للحرب.",
+        "Begin the next comparison with a fresh card. Winning a pile changes the supply of cards for later turns.": "ابدأ المقارنة التالية مع بطاقة جديدة. الفوز كومة يغير العرض من البطاقات لدورات في وقت لاحق."
       },
       "client_strings": {
         "cards": "{count} ورقة",
@@ -1242,7 +1246,11 @@
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "On a tie it is war: the tied cards stay, each player adds up to three face-down cards, and both flip again. Win by taking every card.": "Bei Gleichstand ist Krieg: Die gleichen Karten bleiben liegen, jeder Spieler legt bis zu drei verdeckte Karten dazu, und beide decken erneut auf. Gewinnen Sie, indem Sie alle Karten erobern.",
-        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "Der Stapel wird gleichmäßig verdeckt verteilt. Die Spieler decken abwechselnd ihre oberste Karte auf, und die höhere Karte gewinnt alle Karten auf dem Tisch."
+        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "Der Stapel wird gleichmäßig verdeckt verteilt. Die Spieler decken abwechselnd ihre oberste Karte auf, und die höhere Karte gewinnt alle Karten auf dem Tisch.",
+        "Win the opposing cards by taking comparisons. A tied comparison starts a war.": "Gewinnen Sie die gegnerischen Karten durch Vergleiche. Ein gebundener Vergleich beginnt einen Krieg.",
+        "Turn over the first card. There is no choice of rank; its value becomes the target for the opposing card.": "Drehen Sie die erste Karte um. Es gibt keine Rangwahl; ihr Wert wird zum Ziel für die gegnerische Karte.",
+        "Reveal the second card. The higher card earns the pile, while equal ranks would leave the cards at stake for a war.": "Zeigt die zweite Karte. Je höher die Karte den Stapel erhält, während gleiche Ränge die Karten für einen Krieg auf dem Spiel lassen.",
+        "Begin the next comparison with a fresh card. Winning a pile changes the supply of cards for later turns.": "Beginnen Sie den nächsten Vergleich mit einer frischen Karte. Gewinnen eines Stapels ändert die Kartenversorgung für spätere Runden."
       },
       "client_strings": {
         "cards": "{count} Karten",
@@ -1285,7 +1293,11 @@
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "On a tie it is war: the tied cards stay, each player adds up to three face-down cards, and both flip again. Win by taking every card.": "En caso de empate es guerra: las cartas empatadas se quedan, cada jugador añade hasta tres cartas boca abajo y ambos revelan de nuevo. Gana quien se quede con todas las cartas.",
-        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "El mazo se reparte en partes iguales, boca abajo. Los jugadores se turnan para revelar su carta superior, y la carta más alta gana todas las cartas de la mesa."
+        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "El mazo se reparte en partes iguales, boca abajo. Los jugadores se turnan para revelar su carta superior, y la carta más alta gana todas las cartas de la mesa.",
+        "Win the opposing cards by taking comparisons. A tied comparison starts a war.": "Ganar las cartas opuestas tomando comparaciones. Una comparación empatada comienza una guerra.",
+        "Turn over the first card. There is no choice of rank; its value becomes the target for the opposing card.": "Da vuelta la primera carta. No hay elección de rango; su valor se convierte en el objetivo de la carta contraria.",
+        "Reveal the second card. The higher card earns the pile, while equal ranks would leave the cards at stake for a war.": "Revelar la segunda carta. La carta más alta gana el montón, mientras que rangos iguales dejarían las cartas en juego para una guerra.",
+        "Begin the next comparison with a fresh card. Winning a pile changes the supply of cards for later turns.": "Comience la siguiente comparación con una carta nueva. Ganar un montón cambia el suministro de cartas para turnos posteriores."
       },
       "client_strings": {
         "cards": "{count} cartas",
@@ -1328,7 +1340,11 @@
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "On a tie it is war: the tied cards stay, each player adds up to three face-down cards, and both flip again. Win by taking every card.": "En cas d'égalité, c'est la bataille : les cartes égales restent, chaque joueur ajoute jusqu'à trois cartes face cachée, puis les deux retournent à nouveau. Gagnez en prenant toutes les cartes.",
-        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "Le paquet est distribué également, face cachée. Les joueurs retournent à tour de rôle leur carte du dessus, et la carte la plus forte remporte toutes les cartes sur la table."
+        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "Le paquet est distribué également, face cachée. Les joueurs retournent à tour de rôle leur carte du dessus, et la carte la plus forte remporte toutes les cartes sur la table.",
+        "Win the opposing cards by taking comparisons. A tied comparison starts a war.": "Gagnez les cartes adverses en comparant. Une comparaison à égalité commence une guerre.",
+        "Turn over the first card. There is no choice of rank; its value becomes the target for the opposing card.": "Retourner la première carte. Il n'y a pas de choix de rang; sa valeur devient la cible de la carte adverse.",
+        "Reveal the second card. The higher card earns the pile, while equal ranks would leave the cards at stake for a war.": "Révèle la deuxième carte. La carte supérieure gagne la pile, tandis que des rangs égaux laisseraient les cartes en jeu pour une guerre.",
+        "Begin the next comparison with a fresh card. Winning a pile changes the supply of cards for later turns.": "Commencez la prochaine comparaison avec une carte fraîche. Gagner une pile change la fourniture de cartes pour les tours ultérieurs."
       },
       "client_strings": {
         "cards": "{count} cartes",
@@ -1371,7 +1387,11 @@
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "On a tie it is war: the tied cards stay, each player adds up to three face-down cards, and both flip again. Win by taking every card.": "बराबरी पर युद्ध होता है: बराबर पत्ते रहते हैं, हर खिलाड़ी तीन तक उल्टे पत्ते और रखता है, और दोनों फिर पलटते हैं। सारे पत्ते लेकर जीतें।",
-        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "ताश बराबर बाँटी जाती है, उल्टी रखकर। खिलाड़ी बारी-बारी से अपना सबसे ऊपर वाला पत्ता पलटते हैं, और बड़ा पत्ता मेज़ की सारी पत्तियाँ जीतता है।"
+        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "ताश बराबर बाँटी जाती है, उल्टी रखकर। खिलाड़ी बारी-बारी से अपना सबसे ऊपर वाला पत्ता पलटते हैं, और बड़ा पत्ता मेज़ की सारी पत्तियाँ जीतता है।",
+        "Win the opposing cards by taking comparisons. A tied comparison starts a war.": "तुलना करने के द्वारा विरोधी कार्ड जीतने की कोशिश कीजिए ।",
+        "Turn over the first card. There is no choice of rank; its value becomes the target for the opposing card.": "प्रथम कार्ड को पलटो. कोई सीमा नहीं; उसका मूल्य विरोधी कार्ड का लक्ष्य हो जाता है.",
+        "Reveal the second card. The higher card earns the pile, while equal ranks would leave the cards at stake for a war.": "दूसरी कार्ड को दिखा दीजिए ।",
+        "Begin the next comparison with a fresh card. Winning a pile changes the supply of cards for later turns.": "अगला वाक्य नया कार्ड के साथ शुरू कीजिए ।"
       },
       "client_strings": {
         "cards": "{count} पत्ते",
@@ -1414,7 +1434,11 @@
       "tutorial_strings": {
         "How to play": "Como jogar",
         "On a tie it is war: the tied cards stay, each player adds up to three face-down cards, and both flip again. Win by taking every card.": "Em caso de empate é guerra: as cartas empatadas ficam, cada jogador adiciona até três cartas viradas para baixo e ambos viram novamente. Vença ficando com todas as cartas.",
-        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "O baralho é distribuído igualmente, virado para baixo. Os jogadores se revezam virando sua carta do topo, e a carta mais alta ganha todas as cartas da mesa."
+        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "O baralho é distribuído igualmente, virado para baixo. Os jogadores se revezam virando sua carta do topo, e a carta mais alta ganha todas as cartas da mesa.",
+        "Win the opposing cards by taking comparisons. A tied comparison starts a war.": "Ganhar as cartas opostas fazendo comparações. Uma comparação empatada começa uma guerra.",
+        "Turn over the first card. There is no choice of rank; its value becomes the target for the opposing card.": "Vire a primeira carta. Não há escolha de classificação; o seu valor torna-se o alvo para a carta oposta.",
+        "Reveal the second card. The higher card earns the pile, while equal ranks would leave the cards at stake for a war.": "Revelar a segunda carta. A carta mais alta ganha a pilha, enquanto as fileiras iguais deixariam as cartas em jogo para uma guerra.",
+        "Begin the next comparison with a fresh card. Winning a pile changes the supply of cards for later turns.": "Comece a próxima comparação com uma carta nova. Ganhar uma pilha muda a oferta de cartas para as voltas posteriores."
       },
       "client_strings": {
         "cards": "{count} cartas",
@@ -1457,7 +1481,11 @@
       "tutorial_strings": {
         "How to play": "玩法",
         "On a tie it is war: the tied cards stay, each player adds up to three face-down cards, and both flip again. Win by taking every card.": "如果打平则进入战争：打平的牌留下，每位玩家再放最多三张面朝下的牌，然后双方再次翻牌。赢走所有牌即可获胜。",
-        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "牌均匀地分发，面朝下。玩家轮流翻开自己最上面的一张牌，较大的牌赢走桌上的所有牌。"
+        "The deck is dealt evenly, face down. Players take turns flipping their top card, and the higher card wins every card on the table.": "牌均匀地分发，面朝下。玩家轮流翻开自己最上面的一张牌，较大的牌赢走桌上的所有牌。",
+        "Win the opposing cards by taking comparisons. A tied comparison starts a war.": "对比一下就能赢对对对牌 绑定比对打就引发战争",
+        "Turn over the first card. There is no choice of rank; its value becomes the target for the opposing card.": "翻转第一个牌。 没有排名选择; 其值成为对立牌的目标 。",
+        "Reveal the second card. The higher card earns the pile, while equal ranks would leave the cards at stake for a war.": "第二张牌要翻出,高牌能赚到大牌,而同级的牌则会让牌处于战争的赌注之中。",
+        "Begin the next comparison with a fresh card. Winning a pile changes the supply of cards for later turns.": "开始与新牌进行下一轮比较。 赢一堆牌会改变以后转盘的卡片供应。"
       },
       "client_strings": {
         "cards": "{count} 张牌",
@@ -1584,5 +1612,30 @@
       "width": 392,
       "height": 294
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the opposing cards by taking comparisons. A tied comparison starts a war."
+      },
+      {
+        "text": "Turn over the first card. There is no choice of rank; its value becomes the target for the opposing card.",
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "text": "Reveal the second card. The higher card earns the pile, while equal ranks would leave the cards at stake for a war.",
+        "move": {
+          "type": "flip"
+        }
+      },
+      {
+        "text": "Begin the next comparison with a fresh card. Winning a pile changes the supply of cards for later turns.",
+        "move": {
+          "type": "flip"
+        }
+      }
+    ]
   }
 }

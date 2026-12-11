@@ -4032,7 +4032,11 @@
       "game_ui_rules": "ارمِ النرد للتنقل في المنزل. تظهر الأدلة في دفترك الخاص: × يستبعد إجابة و★ يحدد مكان الفتات. اختر طفلاً ووجبة ومكاناً ثم اضغط على اتّهام. الاتهام الخاطئ يخرجك من اللعبة.",
       "tutorial_strings": {
         "A wrong accusation ends your game — be sure before you speak.": "الاتهام الخاطئ ينهي لعبتك — تأكد قبل أن تتكلم.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Gather clues and solve the mystery before making an accusation.": "جمع القرائن وحل اللغز قبل توجيه الاتهام.",
+        "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "اللاعب 1 · ارمِ\nلفة للتحقيق. التحرك أولا يمكن أن تكشف عن أدلة دون خطر اتهام خاطئ.",
+        "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "اللاعب 2 · ارمِ\nالمحقق التالي أيضاً يتدحرج. تتبع أي الاحتمالات يستبعد كل دليل.",
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "اللاعب 1 · ارمِ\nأعد اللف مرة أخرى لمزيد من الأدلة. انتظر حتى تدعم القرائن المتبقية إجابة واحدة."
       },
       "client_strings": {
         "title": "المحقق الصغير",
@@ -4072,7 +4076,11 @@
       "game_ui_rules": "Würfle, um dich im Haus zu bewegen. Hinweise landen im geheimen Notizbuch: × schließt eine Antwort aus, ★ markiert den Ort mit Krümeln. Wähle Kind, Snack und Ort und tippe auf Beschuldigen. Ein falscher Tipp wirft dich raus.",
       "tutorial_strings": {
         "A wrong accusation ends your game — be sure before you speak.": "Eine falsche Anschuldigung beendet dein Spiel — sei sicher, bevor du sprichst.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Gather clues and solve the mystery before making an accusation.": "Sammeln Sie Hinweise und lösen Sie das Geheimnis, bevor Sie eine Anklage.",
+        "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "Spieler 1 · Würfeln\nRollt zur Untersuchung. Der Umzug kann Beweise offenbaren, ohne dass eine falsche Anschuldigung droht.",
+        "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "Spieler 2 · Würfeln\nDer nächste Ermittler rollt auch. Behalten Sie den Überblick, welche Möglichkeiten jeder Hinweis ausschließt.",
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Spieler 1 · Würfeln\nWirf noch mal nach weiteren Beweisen. Warten Sie, bis die restlichen Hinweise eine einzige Antwort unterstützen."
       },
       "client_strings": {
         "title": "Clue Jr.",
@@ -4112,7 +4120,11 @@
       "game_ui_rules": "Tira el dado para recorrer la casa. Las pistas marcan tu cuaderno privado: × descarta una respuesta y ★ señala el lugar con migas. Para acusar, elige quién, qué y dónde, y pulsa Acusar. Si fallas, quedas fuera.",
       "tutorial_strings": {
         "A wrong accusation ends your game — be sure before you speak.": "Una acusación equivocada termina tu partida — asegúrate antes de hablar.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Gather clues and solve the mystery before making an accusation.": "Reúne pistas y resuelve el misterio antes de hacer una acusación.",
+        "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "Jugador 1 · Tirar\nAdelante para investigar. En primer lugar, la mudanza puede revelar pruebas sin el riesgo de una acusación equivocada.",
+        "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "Jugador 2 · Tirar\nEl siguiente investigador también rueda. Mantenga un registro de las posibilidades que cada pista descarta.",
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Jugador 1 · Tirar\nVolvemos a rodar para más pruebas. Espera hasta que las pistas restantes apoyen una sola respuesta."
       },
       "client_strings": {
         "title": "Clue Jr.",
@@ -4152,7 +4164,11 @@
       "game_ui_rules": "Lance le dé pour avancer dans la maison. Les indices marquent ton carnet privé : × élimine une réponse et ★ indique le lieu avec des miettes. Pour accuser, choisis qui, quoi et où, puis appuie sur Accuser. Une erreur t’élimine.",
       "tutorial_strings": {
         "A wrong accusation ends your game — be sure before you speak.": "Une fausse accusation termine votre partie — soyez sûr avant de parler.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Gather clues and solve the mystery before making an accusation.": "Rassemblez des indices et résolvez le mystère avant de porter une accusation.",
+        "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "Joueur 1 · Lancer\nAllez enquêter. Le déménagement d'abord peut révéler des preuves sans risque de mauvaise accusation.",
+        "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "Joueur 2 · Lancer\nLe prochain enquêteur roule aussi. Gardez une trace des possibilités que chaque indice exclut.",
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Joueur 1 · Lancer\nEncore une fois pour plus de preuves. Attendez que les indices restants soutiennent une seule réponse."
       },
       "client_strings": {
         "title": "Clue Jr.",
@@ -4192,7 +4208,11 @@
       "game_ui_rules": "घर में आगे बढ़ने के लिए पासा फेंकें। सुराग आपकी निजी नोटबुक में दिखते हैं: × किसी जवाब को हटाता है और ★ टुकड़ों वाली जगह दिखाता है। बच्चा, नाश्ता और जगह चुनकर आरोप लगाएँ। गलत आरोप पर आप बाहर होंगे।",
       "tutorial_strings": {
         "A wrong accusation ends your game — be sure before you speak.": "गलत आरोप आपका खेल खत्म करता है — बोलने से पहले पक्का करें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Gather clues and solve the mystery before making an accusation.": "एक आरोप लगाने से पहले संकेतों को इकट्ठा करें और रहस्य को हल करें।",
+        "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "खिलाड़ी 1 · पासा फेंकें\nजांच करने के लिए रोल आगे बढ़ना पहले गलत आरोप के जोखिम के बिना सबूत प्रकट कर सकता है।",
+        "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "खिलाड़ी 2 · पासा फेंकें\nअगले शोधकर्ता भी रोल कर रहे हैं। ट्रैक करें कि कौन से संभावनाएं प्रत्येक सूत्र को बाहर निकालती हैं।",
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "खिलाड़ी 1 · पासा फेंकें\nऔर अधिक सबूत के लिए फिर से रोल करें। तब तक इंतजार करें जब तक कि शेष संकेत एक ही जवाब का समर्थन नहीं करते।"
       },
       "client_strings": {
         "title": "क्लू जूनियर",
@@ -4232,7 +4252,11 @@
       "game_ui_rules": "Lance o dado para andar pela casa. As pistas marcam seu caderno secreto: × elimina uma resposta e ★ indica o local com migalhas. Escolha quem, o quê e onde, e toque em Acusar. Se errar, você sai.",
       "tutorial_strings": {
         "A wrong accusation ends your game — be sure before you speak.": "Uma acusação errada termina o seu jogo — tenha a certeza antes de falar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Gather clues and solve the mystery before making an accusation.": "Reúna pistas e resolva o mistério antes de fazer uma acusação.",
+        "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "Jogador 1 · Rolar\n- Vamos investigar. Mover-se primeiro pode revelar provas sem o risco de uma acusação errada.",
+        "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "Jogador 2 · Rolar\nO próximo investigador também rola. Mantenha um controle de quais possibilidades cada pista exclui.",
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "Jogador 1 · Rolar\nRepita para mais provas. Espere até que as pistas restantes apoiem uma única resposta."
       },
       "client_strings": {
         "title": "Clue Jr.",
@@ -4272,7 +4296,11 @@
       "game_ui_rules": "掷骰子在房子里移动。房间线索会记在你的私密笔记里：× 表示排除，★ 标出找到碎屑的房间。选择一个孩子、一种点心和一个地点，再点指认。猜错就会出局。",
       "tutorial_strings": {
         "A wrong accusation ends your game — be sure before you speak.": "错误的指认会让你出局——开口前务必确定。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Gather clues and solve the mystery before making an accusation.": "收集线索,在指控之前解开谜团",
+        "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.": "玩家 1 · 掷骰\n开始调查首先移动可以披露证据,而不会有提出错误指控的风险。",
+        "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.": "玩家 2 · 掷骰\n下一位调查员也滚动。追踪每个线索都排除的可能性",
+        "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.": "玩家 1 · 掷骰\n再来找更多证据等待剩下的线索支持一个单一答案。"
       },
       "client_strings": {
         "title": "妙探小子",
@@ -4477,5 +4505,46 @@
     "motion": {
       "move_ms": 520
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Gather clues and solve the mystery before making an accusation.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll\nRoll to investigate. Moving first can reveal evidence without the risk of a wrong accusation.",
+        "move": {
+          "go": true,
+          "accuse": [
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Roll\nThe next investigator also rolls. Keep track of which possibilities each clue rules out.",
+        "move": {
+          "go": true,
+          "accuse": [
+            -1,
+            -1,
+            -1
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Roll\nRoll again for more evidence. Wait until the remaining clues support a single answer.",
+        "move": {
+          "go": true,
+          "accuse": [
+            -1,
+            -1,
+            -1
+          ]
+        }
+      }
+    ]
   }
 }

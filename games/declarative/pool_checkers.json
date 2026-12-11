@@ -3275,7 +3275,10 @@
       "game_ui_rules": "اختر قطعة مميزة ثم خانة وصول مميزة. إذا أمكن القفز مجدداً فاختر خانة أخرى للقطعة نفسها. تُلعب السلسلة كاملة بعد القفزة الأخيرة. تشير علامة المعيّن إلى الملك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير.",
+        "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "يتقدم لاعبان بقطعهما على الخانات الداكنة في لوحة 8 في 8، ويأسران بالقفز، حتى لا يبقى لدى طرف قطع أو حركات.",
+        "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "اللاعب 1 · حدد القطعة على c3 → انتقل إلى d4. تقدم رجل قطريا لاحتلال أرض أكثر فائدة. ترقية لاحقة يعطيها الوصول إلى ملك الطيران.",
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "اللاعب 2 · حدد القطعة على b6 → انتقل إلى a5. الرد يتطور من الجانب الآخر. نتطلع إلى الأمام لالتقاط القسري, بما في ذلك يقفز أن السفر إلى الوراء."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3310,7 +3313,10 @@
       "game_ui_rules": "Wähle einen markierten Stein und dann ein markiertes Zielfeld. Ist ein weiterer Sprung möglich, springe mit demselben Stein weiter. Die Zugfolge wird nach dem letzten Sprung gespielt. Eine Raute kennzeichnet eine Dame.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe.",
+        "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Zwei Spieler führen ihre Steine über die dunklen Felder eines 8-mal-8-Bretts und schlagen durch Springen, bis eine Seite keine Steine oder Züge mehr hat.",
+        "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "Spieler 1 · Figur auf c3 auswählen → Nach d4 ziehen. Vorrücken Sie einen Mann diagonal, um nützlicher Boden zu besetzen. Eine spätere Förderung gibt ihm die Reichweite eines fliegenden Königs.",
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Spieler 2 · Figur auf b6 auswählen → Nach a5 ziehen. Die Antwort entwickelt sich von der entgegengesetzten Seite. Schauen Sie nach obligatorischen Fangen, einschließlich Sprünge, die rückwärts reisen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3345,7 +3351,10 @@
       "game_ui_rules": "Elige una ficha marcada y luego una casilla marcada. Si hay otro salto, sigue eligiendo casillas con la misma ficha. La secuencia se juega al completar el último salto. Un rombo indica una dama.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila.",
+        "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Dos jugadores avanzan sus piezas por las casillas oscuras de un tablero de 8 por 8, capturando con saltos, hasta que un bando se queda sin piezas o sin movimientos.",
+        "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "Jugador 1 · Seleccionar pieza en c3 → Mover a d4. Avanzar a un hombre en diagonal para ocupar un terreno más útil. Una promoción posterior le da el alcance de un rey volador.",
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Jugador 2 · Seleccionar pieza en b6 → Mover a a5. La respuesta se desarrolla desde el lado opuesto. Mira hacia delante para las capturas obligatorias, incluyendo saltos que viajan hacia atrás."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3380,7 +3389,10 @@
       "game_ui_rules": "Sélectionnez une pièce marquée, puis une case marquée. Si une autre prise est possible, continuez avec la même pièce. La séquence est jouée après le dernier saut. Un losange indique une dame.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée.",
+        "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Deux joueurs font avancer leurs pièces sur les cases sombres d'un plateau de 8 sur 8, capturant par sauts, jusqu'à ce qu'un camp n'ait plus ni pièces ni coups.",
+        "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "Joueur 1 · Choisir la pièce en c3 → Déplacer en d4. Avancez un homme en diagonale pour occuper un terrain plus utile. Une promotion plus tard lui donne la portée d'un roi volant.",
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Joueur 2 · Choisir la pièce en b6 → Déplacer en a5. La réponse se développe du côté opposé. Regardez devant pour les captures obligatoires, y compris les sauts qui se déplacent en arrière."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3415,7 +3427,10 @@
       "game_ui_rules": "निशान लगी गोटी और फिर निशान लगा खाना चुनें। अगर एक और छलाँग संभव हो तो उसी गोटी के लिए अगला खाना चुनें। आखिरी छलाँग के बाद पूरी चाल खेली जाती है। हीरे का निशान राजा को दर्शाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।",
+        "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "दो खिलाड़ी 8 गुणा 8 बोर्ड के गहरे घरों पर अपने मोहरे आगे बढ़ाते हैं और छलांग लगाकर मारते हैं, जब तक एक दल के पास न मोहरे बचें न चाल।",
+        "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "खिलाड़ी 1 · c3 की गोटी चुनें → d4 पर चलें. एक आदमी को ज़्यादा उपयोगी भूमि पर पहुँचने के लिए बहुत तेज़ी से आगे बढ़ना पड़ता है ।",
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "खिलाड़ी 2 · b6 की गोटी चुनें → a5 पर चलें. इस सवाल का जवाब दूसरी तरफ से मिलता है ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3450,7 +3465,10 @@
       "game_ui_rules": "Selecione uma peça marcada e depois uma casa marcada. Se houver outro salto, continue escolhendo casas com a mesma peça. A sequência é jogada após o último salto. Um losango indica uma dama.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila.",
+        "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "Dois jogadores avançam as suas peças pelas casas escuras de um tabuleiro de 8 por 8, capturando com saltos, até um lado ficar sem peças ou sem jogadas.",
+        "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "Jogador 1 · Selecionar peça em c3 → Mover para d4. Avance um homem em diagonal para ocupar um terreno mais útil. Uma promoção posterior dá-lhe o alcance de um rei voador.",
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "Jogador 2 · Selecionar peça em b6 → Mover para a5. A resposta desenvolve-se do lado oposto. Olhe para a frente para capturas obrigatórias, incluindo saltos que viajam para trás."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3485,7 +3503,10 @@
       "game_ui_rules": "先选择有标记的棋子，再选择有标记的落点。如果还能继续跳吃，请用同一枚棋子选择下一个落点。最后一跳完成后会提交整步走法。菱形标记代表王棋。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。",
+        "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left.": "两名玩家在 8 乘 8 棋盘的深色格上推进棋子,通过跳跃吃子,直到一方无子可走或无路可走。",
+        "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.": "玩家 1 · 选择 c3 上的棋子 → 移到 d4. 之后升职 就能让飞行国王拥有",
+        "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.": "玩家 2 · 选择 b6 上的棋子 → 移到 a5. 答案是从相反的方面发展而来的。 展望未来, 强制捕获, 包括逆向跳跃。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3514,5 +3535,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-pool_checkers"
+  "game_addition_request_id_and_secret": "unpublished-example-pool_checkers",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Two players race their pieces across the dark squares of an 8 by 8 board, capturing by leaping, until one side has no pieces or no move left."
+      },
+      {
+        "text": "Player 1 · Select piece on c3 → Move to d4. Advance a man diagonally to occupy more useful ground. A later promotion gives it the reach of a flying king.",
+        "move": {
+          "path": [
+            42,
+            35
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on b6 → Move to a5. The reply develops from the opposite side. Look ahead for compulsory captures, including jumps that travel backward.",
+        "move": {
+          "path": [
+            17,
+            24
+          ]
+        }
+      }
+    ]
+  }
 }

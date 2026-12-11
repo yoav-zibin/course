@@ -1188,7 +1188,11 @@
       "game_logic_rules": "ابدأ بتركيبة فيها ثلاثة الماس. تغلب على آخر لعب بنفس عدد البطاقات أو مرر. العب مفردة أو زوجاً أو ثلاثية أو خمس بطاقات. بعد ثلاثة تمريرات يبدأ آخر لاعب مجدداً. يفوز أول من ينهي بطاقاته.",
       "game_ui_rules": "ابدأ بتركيبة فيها ثلاثة الماس. تغلب على آخر لعب بنفس عدد البطاقات أو مرر. العب مفردة أو زوجاً أو ثلاثية أو خمس بطاقات. بعد ثلاثة تمريرات يبدأ آخر لاعب مجدداً. يفوز أول من ينهي بطاقاته.",
       "tutorial_strings": {
-        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "ابدأ بتركيبة فيها ثلاثة الماس. تغلب على آخر لعب بنفس عدد البطاقات أو مرر. العب مفردة أو زوجاً أو ثلاثية أو خمس بطاقات. بعد ثلاثة تمريرات يبدأ آخر لاعب مجدداً. يفوز أول من ينهي بطاقاته."
+        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "ابدأ بتركيبة فيها ثلاثة الماس. تغلب على آخر لعب بنفس عدد البطاقات أو مرر. العب مفردة أو زوجاً أو ثلاثية أو خمس بطاقات. بعد ثلاثة تمريرات يبدأ آخر لاعب مجدداً. يفوز أول من ينهي بطاقاته.",
+        "The first player to empty their hand wins.": "يفوز أول من ينهي بطاقاته.",
+        "Player 2 · 3♦ → Play selected cards. The opening play must contain the three of diamonds. Playing it alone lets the player keep larger combinations for later.": "اللاعب 2 · 3♦ → العب البطاقات المحددة. يجب أن تحتوي اللعبة الافتتاحية على ثلاثة من الماس. يتيح اللعب بمفرده للاعب الاحتفاظ بمجموعات أكبر لوقت لاحق.",
+        "Player 3 · 3♥ → Play selected cards. A higher single beats a single; there is no need to spend a pair or a five-card hand.": "اللاعب 3 · 3♥ → العب البطاقات المحددة. أعلى واحد يدق واحد؛ ليست هناك حاجة لقضاء زوج أو يد من خمس بطاقات.",
+        "Player 4 · 4♥ → Play selected cards. Legal plays are singles, pairs, triples and five-card hands.": "اللاعب 4 · 4♥ → العب البطاقات المحددة. العب مفردة أو زوجاً أو ثلاثية أو خمس بطاقات."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1210,7 +1214,11 @@
       "game_logic_rules": "Eröffne mit einer Kombination mit der Karo-Drei. Überbiete mit gleicher Kartenzahl oder passe. Spiele Einzelkarten, Paare, Drillinge oder Fünferkombinationen. Nach drei Pässen eröffnet der letzte Spieler erneut. Wer zuerst keine Karten mehr hat, gewinnt.",
       "game_ui_rules": "Eröffne mit einer Kombination mit der Karo-Drei. Überbiete mit gleicher Kartenzahl oder passe. Spiele Einzelkarten, Paare, Drillinge oder Fünferkombinationen. Nach drei Pässen eröffnet der letzte Spieler erneut. Wer zuerst keine Karten mehr hat, gewinnt.",
       "tutorial_strings": {
-        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "Eröffne mit einer Kombination mit der Karo-Drei. Überbiete mit gleicher Kartenzahl oder passe. Spiele Einzelkarten, Paare, Drillinge oder Fünferkombinationen. Nach drei Pässen eröffnet der letzte Spieler erneut. Wer zuerst keine Karten mehr hat, gewinnt."
+        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "Eröffne mit einer Kombination mit der Karo-Drei. Überbiete mit gleicher Kartenzahl oder passe. Spiele Einzelkarten, Paare, Drillinge oder Fünferkombinationen. Nach drei Pässen eröffnet der letzte Spieler erneut. Wer zuerst keine Karten mehr hat, gewinnt.",
+        "The first player to empty their hand wins.": "Wer zuerst keine Karten mehr hat, gewinnt.",
+        "Player 2 · 3♦ → Play selected cards. The opening play must contain the three of diamonds. Playing it alone lets the player keep larger combinations for later.": "Spieler 2 · 3♦ → Ausgewählte Karten spielen. Das Eröffnungsspiel muss die drei Diamanten enthalten. Allein spielen lässt den Spieler größere Kombinationen für später behalten.",
+        "Player 3 · 3♥ → Play selected cards. A higher single beats a single; there is no need to spend a pair or a five-card hand.": "Spieler 3 · 3♥ → Ausgewählte Karten spielen. Eine höhere Einzelperson schlägt eine Einzelperson; es besteht keine Notwendigkeit, ein Paar oder eine Hand mit fünf Karten auszugeben.",
+        "Player 4 · 4♥ → Play selected cards. Legal plays are singles, pairs, triples and five-card hands.": "Spieler 4 · 4♥ → Ausgewählte Karten spielen. Spiele Einzelkarten, Paare, Drillinge oder Fünferkombinationen."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1232,7 +1240,11 @@
       "game_logic_rules": "Abre con una combinación que incluya el tres de diamantes. Supera la jugada con el mismo número de cartas o pasa. Juega una carta, pareja, trío o mano de cinco. Tras tres pases vuelve a abrir el último jugador. Gana quien se quede sin cartas.",
       "game_ui_rules": "Abre con una combinación que incluya el tres de diamantes. Supera la jugada con el mismo número de cartas o pasa. Juega una carta, pareja, trío o mano de cinco. Tras tres pases vuelve a abrir el último jugador. Gana quien se quede sin cartas.",
       "tutorial_strings": {
-        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "Abre con una combinación que incluya el tres de diamantes. Supera la jugada con el mismo número de cartas o pasa. Juega una carta, pareja, trío o mano de cinco. Tras tres pases vuelve a abrir el último jugador. Gana quien se quede sin cartas."
+        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "Abre con una combinación que incluya el tres de diamantes. Supera la jugada con el mismo número de cartas o pasa. Juega una carta, pareja, trío o mano de cinco. Tras tres pases vuelve a abrir el último jugador. Gana quien se quede sin cartas.",
+        "The first player to empty their hand wins.": "Gana quien se quede sin cartas.",
+        "Player 2 · 3♦ → Play selected cards. The opening play must contain the three of diamonds. Playing it alone lets the player keep larger combinations for later.": "Jugador 2 · 3♦ → Jugar cartas elegidas. El juego de apertura debe contener el tres de diamantes. Jugar solo permite que el jugador mantenga combinaciones más grandes para más tarde.",
+        "Player 3 · 3♥ → Play selected cards. A higher single beats a single; there is no need to spend a pair or a five-card hand.": "Jugador 3 · 3♥ → Jugar cartas elegidas. Un sencillo más alto late un sencillo; no hay necesidad de gastar un par o una mano de cinco cartas.",
+        "Player 4 · 4♥ → Play selected cards. Legal plays are singles, pairs, triples and five-card hands.": "Jugador 4 · 4♥ → Jugar cartas elegidas. Juega una carta, pareja, trío o mano de cinco."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1254,7 +1266,11 @@
       "game_logic_rules": "Ouvrez avec une combinaison contenant le trois de carreau. Battez la dernière combinaison avec le même nombre de cartes ou passez. Jouez une carte, une paire, un brelan ou cinq cartes. Après trois passes, le dernier joueur ouvre. Le premier sans cartes gagne.",
       "game_ui_rules": "Ouvrez avec une combinaison contenant le trois de carreau. Battez la dernière combinaison avec le même nombre de cartes ou passez. Jouez une carte, une paire, un brelan ou cinq cartes. Après trois passes, le dernier joueur ouvre. Le premier sans cartes gagne.",
       "tutorial_strings": {
-        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "Ouvrez avec une combinaison contenant le trois de carreau. Battez la dernière combinaison avec le même nombre de cartes ou passez. Jouez une carte, une paire, un brelan ou cinq cartes. Après trois passes, le dernier joueur ouvre. Le premier sans cartes gagne."
+        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "Ouvrez avec une combinaison contenant le trois de carreau. Battez la dernière combinaison avec le même nombre de cartes ou passez. Jouez une carte, une paire, un brelan ou cinq cartes. Après trois passes, le dernier joueur ouvre. Le premier sans cartes gagne.",
+        "The first player to empty their hand wins.": "Le premier sans cartes gagne.",
+        "Player 2 · 3♦ → Play selected cards. The opening play must contain the three of diamonds. Playing it alone lets the player keep larger combinations for later.": "Joueur 2 · 3♦ → Jouer les cartes choisies. Le jeu d'ouverture doit contenir les trois de diamants. Jouer seul permet au joueur de garder des combinaisons plus grandes pour plus tard.",
+        "Player 3 · 3♥ → Play selected cards. A higher single beats a single; there is no need to spend a pair or a five-card hand.": "Joueur 3 · 3♥ → Jouer les cartes choisies. Un simple plus haut bat un simple; il n'est pas nécessaire de dépenser une paire ou une main de cinq cartes.",
+        "Player 4 · 4♥ → Play selected cards. Legal plays are singles, pairs, triples and five-card hands.": "Joueur 4 · 4♥ → Jouer les cartes choisies. Jouez une carte, une paire, un brelan ou cinq cartes."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1276,7 +1292,11 @@
       "game_logic_rules": "हीरे के तीन वाले मेल से शुरू करें। उतने ही पत्तों का बड़ा मेल खेलें या पास करें। एक पत्ता, जोड़ी, तिकड़ी या पाँच पत्ते खेलें। तीन पास के बाद पिछला खिलाड़ी फिर शुरू करता है। जिसके पत्ते पहले खत्म हों, वह जीतता है।",
       "game_ui_rules": "हीरे के तीन वाले मेल से शुरू करें। उतने ही पत्तों का बड़ा मेल खेलें या पास करें। एक पत्ता, जोड़ी, तिकड़ी या पाँच पत्ते खेलें। तीन पास के बाद पिछला खिलाड़ी फिर शुरू करता है। जिसके पत्ते पहले खत्म हों, वह जीतता है।",
       "tutorial_strings": {
-        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "हीरे के तीन वाले मेल से शुरू करें। उतने ही पत्तों का बड़ा मेल खेलें या पास करें। एक पत्ता, जोड़ी, तिकड़ी या पाँच पत्ते खेलें। तीन पास के बाद पिछला खिलाड़ी फिर शुरू करता है। जिसके पत्ते पहले खत्म हों, वह जीतता है।"
+        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "हीरे के तीन वाले मेल से शुरू करें। उतने ही पत्तों का बड़ा मेल खेलें या पास करें। एक पत्ता, जोड़ी, तिकड़ी या पाँच पत्ते खेलें। तीन पास के बाद पिछला खिलाड़ी फिर शुरू करता है। जिसके पत्ते पहले खत्म हों, वह जीतता है।",
+        "The first player to empty their hand wins.": "जिसके पत्ते पहले खत्म हों, वह जीतता है।",
+        "Player 2 · 3♦ → Play selected cards. The opening play must contain the three of diamonds. Playing it alone lets the player keep larger combinations for later.": "खिलाड़ी 2 · 3♦ → चुने हुए पत्ते खेलें. खोलने के लिए खोलने वाली लड़ाई में ईंट की तिक्की होना चाहिए. इसे खेलने से खिलाड़ी को बाद के लिए बड़ा संयोजन बनाए रखने देता है.",
+        "Player 3 · 3♥ → Play selected cards. A higher single beats a single; there is no need to spend a pair or a five-card hand.": "खिलाड़ी 3 · 3♥ → चुने हुए पत्ते खेलें. उच्च एकल को एक एकल मारता है, एक जोड़े को या एक पांचकार्ड हाथ खर्च करने की आवश्यकता नहीं है.",
+        "Player 4 · 4♥ → Play selected cards. Legal plays are singles, pairs, triples and five-card hands.": "खिलाड़ी 4 · 4♥ → चुने हुए पत्ते खेलें. एक पत्ता, जोड़ी, तिकड़ी या पाँच पत्ते खेलें।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1298,7 +1318,11 @@
       "game_logic_rules": "Abre com uma combinação que inclua o três de ouros. Supera a última jogada com o mesmo número de cartas ou passa. Joga uma carta, par, trio ou mão de cinco. Após três passes, o último a jogar abre. Vence quem ficar sem cartas.",
       "game_ui_rules": "Abre com uma combinação que inclua o três de ouros. Supera a última jogada com o mesmo número de cartas ou passa. Joga uma carta, par, trio ou mão de cinco. Após três passes, o último a jogar abre. Vence quem ficar sem cartas.",
       "tutorial_strings": {
-        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "Abre com uma combinação que inclua o três de ouros. Supera a última jogada com o mesmo número de cartas ou passa. Joga uma carta, par, trio ou mão de cinco. Após três passes, o último a jogar abre. Vence quem ficar sem cartas."
+        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "Abre com uma combinação que inclua o três de ouros. Supera a última jogada com o mesmo número de cartas ou passa. Joga uma carta, par, trio ou mão de cinco. Após três passes, o último a jogar abre. Vence quem ficar sem cartas.",
+        "The first player to empty their hand wins.": "Vence quem ficar sem cartas.",
+        "Player 2 · 3♦ → Play selected cards. The opening play must contain the three of diamonds. Playing it alone lets the player keep larger combinations for later.": "Jogador 2 · 3♦ → Jogar cartas escolhidas. A primeira jogada deve conter o três de diamantes. Jogando sozinho deixa o jogador manter combinações maiores para mais tarde.",
+        "Player 3 · 3♥ → Play selected cards. A higher single beats a single; there is no need to spend a pair or a five-card hand.": "Jogador 3 · 3♥ → Jogar cartas escolhidas. Um único mais alto bate um único; não há necessidade de gastar um par ou uma mão de cinco cartas.",
+        "Player 4 · 4♥ → Play selected cards. Legal plays are singles, pairs, triples and five-card hands.": "Jogador 4 · 4♥ → Jogar cartas escolhidas. Joga uma carta, par, trio ou mão de cinco."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1320,7 +1344,11 @@
       "game_logic_rules": "首手必须包含方块 3。用同样张数的更大牌型压过上家，或跳过。可以出单张、对子、三张同点或五张组合。三人跳过后，最后出牌者重新领出。先出完牌的人获胜。",
       "game_ui_rules": "首手必须包含方块 3。用同样张数的更大牌型压过上家，或跳过。可以出单张、对子、三张同点或五张组合。三人跳过后，最后出牌者重新领出。先出完牌的人获胜。",
       "tutorial_strings": {
-        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "首手必须包含方块 3。用同样张数的更大牌型压过上家，或跳过。可以出单张、对子、三张同点或五张组合。三人跳过后，最后出牌者重新领出。先出完牌的人获胜。"
+        "Open with a combination containing the three of diamonds. Beat the last play with the same number of cards or pass. Legal plays are singles, pairs, triples and five-card hands. After three passes, the last player leads again. The first player to empty their hand wins.": "首手必须包含方块 3。用同样张数的更大牌型压过上家，或跳过。可以出单张、对子、三张同点或五张组合。三人跳过后，最后出牌者重新领出。先出完牌的人获胜。",
+        "The first player to empty their hand wins.": "先出完牌的人获胜。",
+        "Player 2 · 3♦ → Play selected cards. The opening play must contain the three of diamonds. Playing it alone lets the player keep larger combinations for later.": "玩家 2 · 3♦ → 打出所选牌. 开局游戏必须包含方块 3 。 单是播放它, 玩家以后就不用保留更大的组合了 。",
+        "Player 3 · 3♥ → Play selected cards. A higher single beats a single; there is no need to spend a pair or a five-card hand.": "玩家 3 · 3♥ → 打出所选牌. 高一单打一单;不需要花一对或一副五张牌手。",
+        "Player 4 · 4♥ → Play selected cards. Legal plays are singles, pairs, triples and five-card hands.": "玩家 4 · 4♥ → 打出所选牌. 可以出单张、对子、三张同点或五张组合。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1336,5 +1364,36 @@
         "polish_finished": "本局结束"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to empty their hand wins."
+      },
+      {
+        "text": "Player 2 · 3♦ → Play selected cards. The opening play must contain the three of diamonds. Playing it alone lets the player keep larger combinations for later.",
+        "move": {
+          "cards": [
+            14
+          ]
+        }
+      },
+      {
+        "text": "Player 3 · 3♥ → Play selected cards. A higher single beats a single; there is no need to spend a pair or a five-card hand.",
+        "move": {
+          "cards": [
+            27
+          ]
+        }
+      },
+      {
+        "text": "Player 4 · 4♥ → Play selected cards. Legal plays are singles, pairs, triples and five-card hands.",
+        "move": {
+          "cards": [
+            28
+          ]
+        }
+      }
+    ]
   }
 }

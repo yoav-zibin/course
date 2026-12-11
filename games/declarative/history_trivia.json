@@ -1768,7 +1768,11 @@
       "game_ui_rules": "في دورك، اكتب إجابة واختر «إرسال الإجابة». ستجد النقاط والإجابة الصحيحة أسفل السؤال.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "اقرأ السؤال في دورك واكتب الإجابة قبل أن يتفوق عليك منافسوك."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "اقرأ السؤال في دورك واكتب الإجابة قبل أن يتفوق عليك منافسوك.",
+        "Score ten points per correct answer. The player with the most points after the last question wins.": "سجل عشر نقاط لكل إجابة صحيحة. يفوز اللاعب الذي حصل على أكبر عدد من النقاط بعد السؤال الأخير.",
+        "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "اللاعب 1\nاسم ليوناردو دا فينشي كرسام الموناليزا. هذا يكسب عشر نقاط.",
+        "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "اللاعب 2\nأدخل 1947 للسنة حصلت الهند على استقلالها عن بريطانيا. كلا اللاعبين لديهم الآن عشر نقاط.",
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "اللاعب 1\nاسم أبراهام لينكولن رئيسا للولايات المتحدة خلال الحرب الأهلية. أول لاعب يقود عشرين إلى عشرة."
       },
       "client_strings": {
         "draw": "تنتهي المسابقة بالتعادل.",
@@ -1800,7 +1804,11 @@
       "game_ui_rules": "Gib in deinem Zug eine Antwort ein und wähle Antwort abgeben. Punktestand und richtige Antwort stehen unter der Frage.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "Lies die Frage in deinem Zug und tippe die Antwort, bevor deine Rivalen dich überholen."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "Lies die Frage in deinem Zug und tippe die Antwort, bevor deine Rivalen dich überholen.",
+        "Score ten points per correct answer. The player with the most points after the last question wins.": "Punkte zehn Punkte pro richtige Antwort. Der Spieler mit den meisten Punkten nach der letzten Frage gewinnt.",
+        "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "Spieler 1\nName Leonardo da Vinci als Maler der Mona Lisa. Dies verdient zehn Punkte.",
+        "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "Spieler 2\nEnter 1947 für das Jahr Indien erlangte Unabhängigkeit von Großbritannien. Beide Spieler haben jetzt zehn Punkte.",
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Spieler 1\nNennen Sie Abraham Lincoln als US-Präsident während des Bürgerkriegs. Der erste Spieler führt zwanzig bis zehn."
       },
       "client_strings": {
         "draw": "Das Quiz endet unentschieden.",
@@ -1832,7 +1840,11 @@
       "game_ui_rules": "En tu turno, escribe una respuesta y selecciona Enviar respuesta. Consulta la puntuación y la respuesta correcta debajo de la pregunta.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "Lee la pregunta en tu turno y escribe la respuesta antes de que tus rivales te superen."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "Lee la pregunta en tu turno y escribe la respuesta antes de que tus rivales te superen.",
+        "Score ten points per correct answer. The player with the most points after the last question wins.": "Anote diez puntos por respuesta correcta. El jugador con más puntos después de que la última pregunta gane.",
+        "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "Jugador 1\nNombra a Leonardo da Vinci como el pintor de la Mona Lisa. Esto gana diez puntos.",
+        "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "Jugador 2\nEntra en 1947 para el año en que India obtuvo la independencia de Gran Bretaña. Ambos jugadores ahora tienen diez puntos.",
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Jugador 1\nNombra a Abraham Lincoln como el presidente de los EE.UU. durante la Guerra Civil. El primer jugador lleva de veinte a diez."
       },
       "client_strings": {
         "draw": "El concurso termina en empate.",
@@ -1864,7 +1876,11 @@
       "game_ui_rules": "À votre tour, saisissez une réponse et sélectionnez Envoyer la réponse. Consultez le score et la bonne réponse sous la question.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "Lisez la question à votre tour et tapez la réponse avant que vos rivaux ne vous dépassent."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "Lisez la question à votre tour et tapez la réponse avant que vos rivaux ne vous dépassent.",
+        "Score ten points per correct answer. The player with the most points after the last question wins.": "Noter dix points par réponse correcte. Le joueur ayant le plus de points après la dernière question gagne.",
+        "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "Joueur 1\nNommer Leonardo da Vinci comme peintre de la Joconde. Cela gagne dix points.",
+        "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "Joueur 2\nEntré en 1947 pour l'année l'Inde a obtenu l'indépendance de la Grande-Bretagne. Les deux joueurs ont maintenant dix points.",
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Joueur 1\nNommer Abraham Lincoln comme président des États-Unis pendant la guerre civile. Le premier joueur mène vingt à dix."
       },
       "client_strings": {
         "draw": "Le quiz se termine à égalité.",
@@ -1896,7 +1912,11 @@
       "game_ui_rules": "अपनी बारी पर जवाब लिखें और “जवाब भेजें” चुनें। सवाल के नीचे अंक और सही जवाब देखें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "अपनी बारी पर सवाल पढ़ें और प्रतिद्वंद्वियों से आगे रहने के लिए जवाब लिखें।"
+        "Read the question on your turn and type the answer before your rivals outscore you.": "अपनी बारी पर सवाल पढ़ें और प्रतिद्वंद्वियों से आगे रहने के लिए जवाब लिखें।",
+        "Score ten points per correct answer. The player with the most points after the last question wins.": "सही जवाब के लिए 10 अंक प्राप्त करें। अंतिम प्रश्न के बाद सबसे अधिक अंक वाले खिलाड़ी जीतते हैं।",
+        "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "खिलाड़ी 1\nLeonardo da Vinci को मोना लिसा के चित्रकार के रूप में जाना जाता है। इससे दस अंक मिलते हैं।",
+        "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "खिलाड़ी 2\n1947 में भारत ने ब्रिटेन से स्वतंत्रता हासिल की। अब दोनों खिलाड़ियों के पास 10 अंक हैं।",
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "खिलाड़ी 1\nइब्राहीम लिंकोलन ने नागरिक युद्ध के दौरान अमेरिकी राष्ट्रपति के रूप में नाम दिया। पहला खिलाड़ी बीस से दस तक चलता है।"
       },
       "client_strings": {
         "draw": "क्विज़ बराबरी पर खत्म हुआ।",
@@ -1928,7 +1948,11 @@
       "game_ui_rules": "Na sua vez, digite uma resposta e selecione Enviar resposta. Confira a pontuação e a resposta correta abaixo da pergunta.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "Leia a pergunta na sua vez e digite a resposta antes que os rivais passem você."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "Leia a pergunta na sua vez e digite a resposta antes que os rivais passem você.",
+        "Score ten points per correct answer. The player with the most points after the last question wins.": "Pontuação de dez pontos por resposta correta. O jogador com mais pontos após a última pergunta ganha.",
+        "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "Jogador 1\nNomea Leonardo da Vinci como o pintor da Mona Lisa. Isso ganha dez pontos.",
+        "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "Jogador 2\nEntrar 1947 para o ano da Índia ganhou independência da Grã-Bretanha. Ambos os jogadores agora têm dez pontos.",
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "Jogador 1\nNomear Abraham Lincoln como o presidente dos EUA durante a Guerra Civil. O primeiro jogador leva vinte a dez."
       },
       "client_strings": {
         "draw": "O quiz termina empatado.",
@@ -1960,7 +1984,11 @@
       "game_ui_rules": "轮到你时，输入答案并选择“提交答案”。分数和正确答案显示在问题下方。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "在你的回合阅读题目并输入答案，别让对手超过你。"
+        "Read the question on your turn and type the answer before your rivals outscore you.": "在你的回合阅读题目并输入答案，别让对手超过你。",
+        "Score ten points per correct answer. The player with the most points after the last question wins.": "答案正确,得分十分。在最后一个问题后, 得分最多的玩家获胜 。",
+        "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.": "玩家 1\n将莱昂纳多·达芬奇 命名为蒙娜丽莎的画家赚了十分",
+        "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.": "玩家 2\n1947年印度从英国获得独立两个球员现在都有十分",
+        "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.": "玩家 1\n将亚伯拉罕·林肯命名为内战期间美国总统。第一个玩家领先20比10"
       },
       "client_strings": {
         "draw": "问答以平局结束。",
@@ -1986,5 +2014,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-history_trivia"
+  "game_addition_request_id_and_secret": "unpublished-example-history_trivia",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score ten points per correct answer. The player with the most points after the last question wins.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nName Leonardo da Vinci as the painter of the Mona Lisa. This earns ten points.",
+        "move": {
+          "answer": "Leonardo da Vinci"
+        }
+      },
+      {
+        "text": "Player 2\nEnter 1947 for the year India gained independence from Britain. Both players now have ten points.",
+        "move": {
+          "answer": "1947"
+        }
+      },
+      {
+        "text": "Player 1\nName Abraham Lincoln as the US president during the Civil War. The first player leads twenty to ten.",
+        "move": {
+          "answer": "Abraham Lincoln"
+        }
+      }
+    ]
+  }
 }

@@ -1108,7 +1108,11 @@
       "game_logic_rules": "يختار كل لاعب رمزًا من أربعة أرقام مختلفة لا يبدأ بصفر. تناوبا في تخمين رمز الخصم. الثور رقم صحيح في موضعه والبقرة رقم صحيح في موضع مختلف. تفوز بأربعة ثيران.",
       "game_ui_rules": "اضغط على أربعة أرقام مختلفة وابدأ برقم من 1 إلى 9. استخدم زر احذف رقمًا لتصحيح الرقم الأخير. اختم رمزك السري ثم تناوبا على إرسال التخمينات. يعرض الجدول عدد الثيران والأبقار لكل تخمين. الثور رقم صحيح في موضعه. البقرة رقم صحيح في موضع آخر. عند الحصول على أربعة ثيران تفوز وتُكشف الرموز. يمكنك أيضًا اختيار اكتب رمزًا ثم الضغط على Enter للمراجعة والتأكيد.",
       "tutorial_strings": {
-        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "يختار كل لاعب رمزًا من أربعة أرقام مختلفة لا يبدأ بصفر. تناوبا في تخمين رمز الخصم. الثور رقم صحيح في موضعه والبقرة رقم صحيح في موضع مختلف. تفوز بأربعة ثيران."
+        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "يختار كل لاعب رمزًا من أربعة أرقام مختلفة لا يبدأ بصفر. تناوبا في تخمين رمز الخصم. الثور رقم صحيح في موضعه والبقرة رقم صحيح في موضع مختلف. تفوز بأربعة ثيران.",
+        "Four bulls wins.": "تفوز بأربعة ثيران.",
+        "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "اللاعب 1. اختر أربعة أرقام مختلفة واحتفظ بها سرية. سيحاول لاعب آخر استنتاج التسلسل بأكمله.",
+        "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "اللاعب 2. يُغلق المنافس رمزًا تحت نفس القيود. لا يظهر أي رمز للاعب الآخر.",
+        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "اللاعب 1 · التخمين · 3467. الثور رقم صحيح في موضعه والبقرة رقم صحيح في موضع مختلف."
       },
       "client_strings": {
         "bulls": "ثيران",
@@ -1155,7 +1159,11 @@
       "game_logic_rules": "Jeder Spieler wählt einen vierstelligen Code aus verschiedenen Ziffern ohne führende Null. Erratet abwechselnd den gegnerischen Code. Ein Bulle steht für eine richtig platzierte Ziffer und eine Kuh für eine falsch platzierte. Vier Bullen gewinnen.",
       "game_ui_rules": "Tippe auf vier verschiedene Ziffern und beginne mit 1–9. Mit Ziffer löschen kannst du die letzte Ziffer korrigieren. Versiegle deinen geheimen Code und gebt dann abwechselnd Tipps ab. Die Tabelle zeigt die Bullen und Kühe jedes Tipps. Ein Bulle ist eine richtige Ziffer am richtigen Platz. Eine Kuh ist eine richtige Ziffer am falschen Platz. Vier Bullen bringen den Sieg und decken beide Codes auf. Alternativ kannst du Code eintippen wählen, mit Enter prüfen und dann bestätigen.",
       "tutorial_strings": {
-        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Jeder Spieler wählt einen vierstelligen Code aus verschiedenen Ziffern ohne führende Null. Erratet abwechselnd den gegnerischen Code. Ein Bulle steht für eine richtig platzierte Ziffer und eine Kuh für eine falsch platzierte. Vier Bullen gewinnen."
+        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Jeder Spieler wählt einen vierstelligen Code aus verschiedenen Ziffern ohne führende Null. Erratet abwechselnd den gegnerischen Code. Ein Bulle steht für eine richtig platzierte Ziffer und eine Kuh für eine falsch platzierte. Vier Bullen gewinnen.",
+        "Four bulls wins.": "Vier Bullen gewinnen.",
+        "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "Spieler 1. Wählen Sie vier verschiedene Ziffern und halten sie geheim. Ein anderer Spieler wird versuchen, die gesamte Sequenz zu ermitteln.",
+        "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "Spieler 2. Der Rivale versiegelt einen Code unter den gleichen Einschränkungen. Keiner wird dem anderen Spieler angezeigt.",
+        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "Spieler 1 · Tipp · 3467. Ein Bulle steht für eine richtig platzierte Ziffer und eine Kuh für eine falsch platzierte."
       },
       "client_strings": {
         "bulls": "Bullen",
@@ -1202,7 +1210,11 @@
       "game_logic_rules": "Cada jugador fija un código de cuatro dígitos distintos que no empieza por cero. Adivinad por turnos el código contrario. Un toro es una coincidencia exacta y una vaca un dígito en otra posición. Gana quien consiga cuatro toros.",
       "game_ui_rules": "Toca cuatro dígitos distintos, empezando por 1–9. Usa Borrar dígito para corregir el último. Sella tu código privado y luego turnaos para enviar intentos. La tabla muestra cada intento con sus toros y vacas. Un toro es un dígito en su posición. Una vaca es un dígito coincidente en otra posición. Cuatro toros dan la victoria y revelan ambos códigos. También puedes elegir Escribir código, pulsar Intro para revisar y confirmar.",
       "tutorial_strings": {
-        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Cada jugador fija un código de cuatro dígitos distintos que no empieza por cero. Adivinad por turnos el código contrario. Un toro es una coincidencia exacta y una vaca un dígito en otra posición. Gana quien consiga cuatro toros."
+        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Cada jugador fija un código de cuatro dígitos distintos que no empieza por cero. Adivinad por turnos el código contrario. Un toro es una coincidencia exacta y una vaca un dígito en otra posición. Gana quien consiga cuatro toros.",
+        "Four bulls wins.": "Gana quien consiga cuatro toros.",
+        "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "Jugador 1. Elija cuatro dígitos diferentes y mantenerlos en secreto. Otro jugador tratará de deducir toda la secuencia.",
+        "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "Jugador 2. El rival sella un código bajo las mismas restricciones. Ninguno de los códigos se muestra al otro jugador.",
+        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "Jugador 1 · Intento · 3467. Un toro es una coincidencia exacta y una vaca un dígito en otra posición."
       },
       "client_strings": {
         "bulls": "Toros",
@@ -1249,7 +1261,11 @@
       "game_logic_rules": "Chaque joueur choisit un code de quatre chiffres distincts sans zéro initial. Devinez le code adverse à tour de rôle. Un taureau est un chiffre bien placé et une vache un chiffre mal placé. Quatre taureaux gagnent.",
       "game_ui_rules": "Touchez quatre chiffres distincts, en commençant par 1–9. Utilisez Effacer pour corriger le dernier chiffre. Scellez votre code secret, puis proposez des codes à tour de rôle. Le tableau indique les taureaux et les vaches de chaque essai. Un taureau est un chiffre bien placé. Une vache est un chiffre présent mais mal placé. Quatre taureaux donnent la victoire et révèlent les deux codes. Vous pouvez aussi choisir Saisir un code, appuyer sur Entrée pour vérifier, puis confirmer.",
       "tutorial_strings": {
-        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Chaque joueur choisit un code de quatre chiffres distincts sans zéro initial. Devinez le code adverse à tour de rôle. Un taureau est un chiffre bien placé et une vache un chiffre mal placé. Quatre taureaux gagnent."
+        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Chaque joueur choisit un code de quatre chiffres distincts sans zéro initial. Devinez le code adverse à tour de rôle. Un taureau est un chiffre bien placé et une vache un chiffre mal placé. Quatre taureaux gagnent.",
+        "Four bulls wins.": "Quatre taureaux gagnent.",
+        "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "Joueur 1. Choisissez quatre chiffres différents et gardez-les secrets. Un autre joueur essaiera de déduire toute la séquence.",
+        "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "Joueur 2. Le rival scelle un code sous les mêmes restrictions. Aucun code n'est montré à l'autre joueur.",
+        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "Joueur 1 · Proposition · 3467. Un taureau est un chiffre bien placé et une vache un chiffre mal placé."
       },
       "client_strings": {
         "bulls": "Taureaux",
@@ -1296,7 +1312,11 @@
       "game_logic_rules": "हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।",
       "game_ui_rules": "चार अलग अंकों पर टैप करें और 1–9 से शुरू करें। अंतिम अंक सुधारने के लिए अंक मिटाएँ दबाएँ। अपना गोपनीय कोड बंद करें, फिर बारी-बारी से अनुमान भेजें। तालिका हर अनुमान के बैल और गाय दिखाती है। बैल सही स्थान पर सही अंक है। गाय अलग स्थान पर सही अंक है। चार बैल मिलने पर जीत होती है और दोनों कोड खुल जाते हैं। या कोड टाइप करें चुनें, Enter से जाँचें और फिर पुष्टि करें।",
       "tutorial_strings": {
-        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।"
+        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।",
+        "Four bulls wins.": "हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।",
+        "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "खिलाड़ी 1. चार अलग अंकों को चुनें तथा उन्हें गुप्त रखें. अन्य खिलाड़ी पूरे अनुक्रम को मिटाने की कोशिश करेंगे.",
+        "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "खिलाड़ी 2. एक ही प्रतिबंध के तहत विरोधी सील एक कोड दिखा रहे हैं. अन्य खिलाड़ी में कोई कोड नहीं दिखाई देता.",
+        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "खिलाड़ी 1 · अनुमान · 3467. हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।"
       },
       "client_strings": {
         "bulls": "बैल",
@@ -1343,7 +1363,11 @@
       "game_logic_rules": "Cada jogador escolhe um código com quatro dígitos distintos, sem zero inicial. Tentem adivinhar o código adversário por turnos. Um touro é um dígito na posição certa e uma vaca é um dígito em outra posição. Quatro touros vencem.",
       "game_ui_rules": "Toca em quatro algarismos diferentes, começando por 1–9. Usa Apagar dígito para corrigir o último algarismo. Sela o teu código secreto e depois enviem palpites à vez. A tabela mostra os touros e as vacas de cada palpite. Um touro é um algarismo na posição certa. Uma vaca é um algarismo correto noutra posição. Quatro touros dão a vitória e revelam ambos os códigos. Também podes escolher Escrever código, premir Enter para rever e confirmar.",
       "tutorial_strings": {
-        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Cada jogador escolhe um código com quatro dígitos distintos, sem zero inicial. Tentem adivinhar o código adversário por turnos. Um touro é um dígito na posição certa e uma vaca é um dígito em outra posição. Quatro touros vencem."
+        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Cada jogador escolhe um código com quatro dígitos distintos, sem zero inicial. Tentem adivinhar o código adversário por turnos. Um touro é um dígito na posição certa e uma vaca é um dígito em outra posição. Quatro touros vencem.",
+        "Four bulls wins.": "Quatro touros vencem.",
+        "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "Jogador 1. Escolha quatro dígitos diferentes e mantenha-os em segredo. Outro jogador irá tentar deduzir toda a sequência.",
+        "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "Jogador 2. O rival sela um código sob as mesmas restrições. Nenhum código é mostrado ao outro jogador.",
+        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "Jogador 1 · Palpite · 3467. Um touro é um dígito na posição certa e uma vaca é um dígito em outra posição."
       },
       "client_strings": {
         "bulls": "Touros",
@@ -1390,7 +1414,11 @@
       "game_logic_rules": "每位玩家设定一个四位密码，四个数字各不相同，首位不能是零。轮流猜对手的密码。数字和位置都对记一头公牛，数字正确但位置不同记一头母牛。猜中四头公牛即获胜。",
       "game_ui_rules": "依次点击四个不同的数字，首位须为 1–9。点“删除一位”可修改最后一位。锁定自己的秘密密码，然后轮流猜对手的密码。表格会显示每次猜测的公牛和母牛数量。公牛表示数字和位置均正确，母牛表示数字正确但位置不同。猜中四个公牛即获胜，双方的密码也将公开。也可选择“输入密码”，填写后按回车检查，再确认提交。",
       "tutorial_strings": {
-        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "每位玩家设定一个四位密码，四个数字各不相同，首位不能是零。轮流猜对手的密码。数字和位置都对记一头公牛，数字正确但位置不同记一头母牛。猜中四头公牛即获胜。"
+        "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "每位玩家设定一个四位密码，四个数字各不相同，首位不能是零。轮流猜对手的密码。数字和位置都对记一头公牛，数字正确但位置不同记一头母牛。猜中四头公牛即获胜。",
+        "Four bulls wins.": "猜中四头公牛即获胜。",
+        "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.": "玩家 1. 选择四个不同的位数, 并保守它们的秘密。 另一个玩家会尝试推导整个序列 。",
+        "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.": "玩家 2. 对手在相同的限制下密封代码。 无法向对方显示代码 。",
+        "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.": "玩家 1 · 猜测 · 3467. 数字和位置都对记一头公牛，数字正确但位置不同记一头母牛。"
       },
       "client_strings": {
         "bulls": "公牛",
@@ -1552,5 +1580,33 @@
       "width": 360,
       "height": 515
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Four bulls wins."
+      },
+      {
+        "text": "Player 1. Choose four different digits and keep them secret. Another player will try to deduce the whole sequence.",
+        "move": {
+          "kind": "set_secret",
+          "secret": "3467"
+        }
+      },
+      {
+        "text": "Player 2. The rival seals a code under the same restrictions. Neither code is shown to the other player.",
+        "move": {
+          "kind": "set_secret",
+          "secret": "3467"
+        }
+      },
+      {
+        "text": "Player 1 · Guess · 3467. A bull is an exact match, and a cow is a digit in a different position.",
+        "move": {
+          "kind": "guess",
+          "guess": "3467"
+        }
+      }
+    ]
   }
 }

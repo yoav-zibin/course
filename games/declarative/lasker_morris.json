@@ -2889,7 +2889,11 @@
         "How to play": "Cómo jugar",
         "Lasker Morris is Emanuel Lasker's ten-piece version of Nine Men's Morris, played on the same 24-point board. The board starts empty and the ivory player moves first.": "Lasker Morris es la versión de diez piezas del molino de nueve de Emanuel Lasker, jugada en el mismo tablero de 24 puntos. El tablero empieza vacío y el jugador de marfil mueve primero.",
         "On your turn, either place a piece from your hand on an empty point or move one of your pieces along a line to the next empty point — moving is allowed from the very first turn. Three of your pieces in a row form a mill and let you remove one opponent piece; a piece inside a mill is protected while another piece is free. With exactly three pieces left and none in hand, your pieces may fly to any empty point.": "En tu turno, coloca una pieza de tu mano en un punto vacío o mueve una de tus piezas por una línea hasta el siguiente punto vacío: mover está permitido desde el primer turno. Tres piezas tuyas en fila forman un molino y te permiten retirar una pieza rival; una pieza dentro de un molino está protegida mientras otra pieza esté libre. Con exactamente tres piezas y ninguna en mano, tus piezas pueden volar a cualquier punto vacío.",
-        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "Ganas si dejas a tu rival con solo dos piezas, o sin ningún movimiento legal. Si pasan 400 jugadas sin ganador, la partida es un empate."
+        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "Ganas si dejas a tu rival con solo dos piezas, o sin ningún movimiento legal. Si pasan 400 jugadas sin ganador, la partida es un empate.",
+        "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "Alinee tres piezas para hacer un molino y quitar una pieza contraria. Gana reduciendo o bloqueando al oponente.",
+        "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "Jugador 1 · Colocar en D2\nColocar en D2 para empezar a construir a lo largo de las líneas marcadas.",
+        "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "Jugador 2 · Colocar en D1\nEl oponente toma D1, vigilando un punto cercano antes de que se pueda formar un molino.",
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Jugador 1 · Colocar en F2\nColoque en F2 junto a la primera pieza. Mire a lo largo de esa línea para el tercer punto necesario para un molino."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -2971,7 +2975,11 @@
         "How to play": "Comment jouer",
         "Lasker Morris is Emanuel Lasker's ten-piece version of Nine Men's Morris, played on the same 24-point board. The board starts empty and the ivory player moves first.": "Lasker Morris est la version à dix pièces du méreau à neuf d'Emanuel Lasker, jouée sur le même plateau de 24 points. Le plateau commence vide et le joueur ivoire joue en premier.",
         "On your turn, either place a piece from your hand on an empty point or move one of your pieces along a line to the next empty point — moving is allowed from the very first turn. Three of your pieces in a row form a mill and let you remove one opponent piece; a piece inside a mill is protected while another piece is free. With exactly three pieces left and none in hand, your pieces may fly to any empty point.": "À votre tour, placez une pièce de votre main sur un point libre ou déplacez une de vos pièces le long d'une ligne jusqu'au point libre voisin — le déplacement est permis dès le premier tour. Trois de vos pièces alignées forment un moulin et vous permettent de retirer une pièce adverse ; une pièce dans un moulin est protégée tant qu'une autre pièce est libre. Avec exactement trois pièces restantes et aucune en main, vos pièces peuvent voler vers n'importe quel point libre.",
-        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "Vous gagnez en laissant votre adversaire avec seulement deux pièces, ou sans aucun coup légal. Si 400 coups passent sans vainqueur, la partie est nulle."
+        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "Vous gagnez en laissant votre adversaire avec seulement deux pièces, ou sans aucun coup légal. Si 400 coups passent sans vainqueur, la partie est nulle.",
+        "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "Disposer trois pièces pour faire un moulin et enlever une pièce adverse. Gagnez en réduisant ou en bloquant l'adversaire.",
+        "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "Joueur 1 · Poser en D2\nPlacez sur D2 pour commencer à construire le long des lignes marquées.",
+        "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "Joueur 2 · Poser en D1\nL'adversaire prend D1, en train de prendre un point à proximité avant qu'un moulin puisse se former.",
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Joueur 1 · Poser en F2\nPlacez sur F2 à côté de la première pièce. Regardez le long de cette ligne pour le troisième point nécessaire pour un moulin."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3053,7 +3061,11 @@
         "How to play": "So wird gespielt",
         "Lasker Morris is Emanuel Lasker's ten-piece version of Nine Men's Morris, played on the same 24-point board. The board starts empty and the ivory player moves first.": "Lasker Morris ist Emanuel Laskers Mühle-Variante mit zehn Steinen, gespielt auf demselben Brett mit 24 Punkten. Das Brett ist zu Beginn leer, und der Spieler mit den Elfenbein-Steinen zieht zuerst.",
         "On your turn, either place a piece from your hand on an empty point or move one of your pieces along a line to the next empty point — moving is allowed from the very first turn. Three of your pieces in a row form a mill and let you remove one opponent piece; a piece inside a mill is protected while another piece is free. With exactly three pieces left and none in hand, your pieces may fly to any empty point.": "Lege in deinem Zug entweder einen Stein aus deiner Hand auf einen freien Punkt oder ziehe einen deiner Steine entlang einer Linie auf den nächsten freien Punkt — Ziehen ist vom allerersten Zug an erlaubt. Drei deiner Steine in einer Reihe bilden eine Mühle und erlauben dir, einen gegnerischen Stein zu entfernen; ein Stein in einer Mühle ist geschützt, solange ein anderer Stein frei ist. Mit genau drei Steinen und keinem mehr auf der Hand dürfen deine Steine auf jeden freien Punkt fliegen.",
-        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "Du gewinnst, wenn dein Gegner nur noch zwei Steine hat oder keinen legalen Zug mehr. Vergehen 400 Züge ohne Sieger, ist das Spiel unentschieden."
+        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "Du gewinnst, wenn dein Gegner nur noch zwei Steine hat oder keinen legalen Zug mehr. Vergehen 400 Züge ohne Sieger, ist das Spiel unentschieden.",
+        "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "Drei Stücke aufreihen, um eine Mühle zu machen und ein gegnerisches Stück zu entfernen. Gewinnen Sie, indem Sie den Gegner reduzieren oder blockieren.",
+        "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "Spieler 1 · Auf D2 setzen\nPlatzieren Sie auf D2, um entlang der markierten Linien zu bauen.",
+        "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "Spieler 2 · Auf D1 setzen\nDer Gegner nimmt D1, indem er einen nahe gelegenen Punkt herausnimmt, bevor sich eine Mühle bilden kann.",
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Spieler 1 · Auf F2 setzen\nPlatzieren Sie auf F2 neben dem ersten Stück. Schauen Sie entlang dieser Linie für den dritten Punkt für eine Mühle benötigt."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3135,7 +3147,11 @@
         "How to play": "Como jogar",
         "Lasker Morris is Emanuel Lasker's ten-piece version of Nine Men's Morris, played on the same 24-point board. The board starts empty and the ivory player moves first.": "Lasker Morris é a versão de dez peças do moinho de nove de Emanuel Lasker, jogada no mesmo tabuleiro de 24 pontos. O tabuleiro começa vazio e o jogador de marfim joga primeiro.",
         "On your turn, either place a piece from your hand on an empty point or move one of your pieces along a line to the next empty point — moving is allowed from the very first turn. Three of your pieces in a row form a mill and let you remove one opponent piece; a piece inside a mill is protected while another piece is free. With exactly three pieces left and none in hand, your pieces may fly to any empty point.": "Na sua vez, coloque uma peça da mão em um ponto vazio ou mova uma de suas peças ao longo de uma linha até o próximo ponto vazio — mover é permitido desde o primeiro turno. Três peças suas em fila formam um moinho e permitem remover uma peça adversária; uma peça dentro de um moinho está protegida enquanto outra peça estiver livre. Com exatamente três peças restantes e nenhuma na mão, suas peças podem voar para qualquer ponto vazio.",
-        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "Você vence deixando o adversário com apenas duas peças, ou sem nenhum movimento legal. Se 400 jogadas passarem sem vencedor, o jogo é um empate."
+        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "Você vence deixando o adversário com apenas duas peças, ou sem nenhum movimento legal. Se 400 jogadas passarem sem vencedor, o jogo é um empate.",
+        "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "Alinhar três peças para fazer um moinho e remover uma peça oposta. Ganhar reduzindo ou bloqueando o adversário.",
+        "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "Jogador 1 · Colocar em D2\nColoque no D2 para começar a construir nas linhas marcadas.",
+        "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "Jogador 2 · Colocar em D1\nO oponente leva D1, vigiando um ponto próximo antes de um moinho pode se formar.",
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "Jogador 1 · Colocar em F2\nColoque no F2 ao lado da primeira peça. Olhe ao longo dessa linha para o terceiro ponto necessário para um moinho."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3217,7 +3233,11 @@
         "How to play": "玩法",
         "Lasker Morris is Emanuel Lasker's ten-piece version of Nine Men's Morris, played on the same 24-point board. The board starts empty and the ivory player moves first.": "拉斯克九子棋是埃马努埃尔·拉斯克设计的十子版本，使用同样的24点棋盘。开局时棋盘为空，白棋先行。",
         "On your turn, either place a piece from your hand on an empty point or move one of your pieces along a line to the next empty point — moving is allowed from the very first turn. Three of your pieces in a row form a mill and let you remove one opponent piece; a piece inside a mill is protected while another piece is free. With exactly three pieces left and none in hand, your pieces may fly to any empty point.": "轮到你时，把一枚手中的棋子放到空点上，或沿连线把你的一枚棋子移到相邻的空点——从第一步起就可以移动。三枚你的棋子连成一线即组成三连，你可以移走一枚对方棋子；只要还有其他棋子可取，三连中的棋子就受保护。当你只剩恰好三枚棋子且手中无棋时，你的棋子可以飞到任何空点。",
-        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "让对方只剩两枚棋子，或让对方无棋可走，你就获胜。如果400步后仍无胜者，则为平局。"
+        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "让对方只剩两枚棋子，或让对方无棋可走，你就获胜。如果400步后仍无胜者，则为平局。",
+        "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "排成三队,做一个磨坊,拿掉一个对立的碎片。通过缩小或阻断对手赢得胜利。",
+        "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "玩家 1 · 落在 D2\n将按标记线开始构建 。",
+        "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "玩家 2 · 落在 D1\n对手取D1,在磨坊形成前 拍下附近一个点",
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "玩家 1 · 落在 F2\n放在第一块F2旁边。 沿着这条线看一个磨坊需要的第三点。"
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3299,7 +3319,11 @@
         "How to play": "कैसे खेलें",
         "Lasker Morris is Emanuel Lasker's ten-piece version of Nine Men's Morris, played on the same 24-point board. The board starts empty and the ivory player moves first.": "लास्कर मॉरिस, इमैनुएल लास्कर का दस मोहरों वाला नौ-मोहरा मॉरिस संस्करण है, जो उसी 24-बिंदु बोर्ड पर खेला जाता है। बोर्ड खाली शुरू होता है और हाथीदांत रंग वाला खिलाड़ी पहले चलता है।",
         "On your turn, either place a piece from your hand on an empty point or move one of your pieces along a line to the next empty point — moving is allowed from the very first turn. Three of your pieces in a row form a mill and let you remove one opponent piece; a piece inside a mill is protected while another piece is free. With exactly three pieces left and none in hand, your pieces may fly to any empty point.": "अपनी बारी में, या तो अपने हाथ से एक मोहरा किसी खाली बिंदु पर रखें या अपने किसी मोहरे को रेखा के साथ अगले खाली बिंदु तक चलें — चलना पहले ही मोड़ से अनुमत है। आपकी तीन मोहरों की कतार एक मिल बनाती है और आपको प्रतिद्वंद्वी का एक मोहरा हटाने देती है; जब तक कोई दूसरा मोहरा मुक्त है, मिल के अंदर का मोहरा सुरक्षित रहता है। ठीक तीन मोहरे बचने और हाथ में कोई मोहरा न होने पर, आपके मोहरे किसी भी खाली बिंदु तक उड़ सकते हैं।",
-        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "आप तब जीतते हैं जब प्रतिद्वंद्वी के पास केवल दो मोहरे बचें, या कोई वैध चाल न बचे। यदि 400 चालों के बाद भी कोई विजेता न हो, तो खेल ड्रॉ होता है।"
+        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "आप तब जीतते हैं जब प्रतिद्वंद्वी के पास केवल दो मोहरे बचें, या कोई वैध चाल न बचे। यदि 400 चालों के बाद भी कोई विजेता न हो, तो खेल ड्रॉ होता है।",
+        "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "तीन टुकड़ों को लाइन करें ताकि एक मील बनाया जा सके और विपरीत टुकड़े को हटा दिया जा सके। विजेता को कम या अवरुद्ध करके जीतना।",
+        "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "खिलाड़ी 1 · D2 पर रखें\nD2 पर स्थान करें और चिह्नित लाइनों के साथ निर्माण शुरू करें।",
+        "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "खिलाड़ी 2 · D1 पर रखें\nविरोधी D1 लेता है, एक मील बनने से पहले निकटतम बिंदु को बाहर निकालता है।",
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "खिलाड़ी 1 · F2 पर रखें\nF2 पर पहला टुकड़ा के बगल में रखें। एक मील के लिए आवश्यक तीसरे बिंदु के लिए उस लाइन के साथ देखें।"
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3381,7 +3405,11 @@
         "How to play": "طريقة اللعب",
         "Lasker Morris is Emanuel Lasker's ten-piece version of Nine Men's Morris, played on the same 24-point board. The board starts empty and the ivory player moves first.": "لاسكر موريس هي نسخة إيمانويل لاسكر ذات القطع العشر من لعبة موريس التسع، وتُلعب على اللوحة نفسها ذات النقاط الأربع والعشرين. تبدأ اللوحة فارغة ويتحرك لاعب العاج أولًا.",
         "On your turn, either place a piece from your hand on an empty point or move one of your pieces along a line to the next empty point — moving is allowed from the very first turn. Three of your pieces in a row form a mill and let you remove one opponent piece; a piece inside a mill is protected while another piece is free. With exactly three pieces left and none in hand, your pieces may fly to any empty point.": "في دورك، إما أن تضع قطعة من يدك على نقطة فارغة أو تحرّك إحدى قطعك على طول خط إلى النقطة الفارغة التالية — التحريك مسموح من الدور الأول. ثلاث من قطعك في صف واحد تشكّل طاحونة وتتيح لك إزالة قطعة للخصم؛ والقطعة داخل الطاحونة محمية ما دامت قطعة أخرى حرة. عندما يتبقى لديك ثلاث قطع بالضبط ولا شيء في اليد، يمكن لقطعك أن تطير إلى أي نقطة فارغة.",
-        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "تفوز بترك خصمك بقطعتين فقط، أو دون أي حركة قانونية. إذا مرّت 400 حركة دون فائز، تنتهي اللعبة بالتعادل."
+        "You win by leaving your opponent with only two pieces, or with no legal move. If 400 moves pass with no winner, the game is a draw.": "تفوز بترك خصمك بقطعتين فقط، أو دون أي حركة قانونية. إذا مرّت 400 حركة دون فائز، تنتهي اللعبة بالتعادل.",
+        "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.": "اصطف ثلاث قطع لجعل مطحنة وإزالة قطعة معارضة. الفوز عن طريق الحد من أو منع الخصم.",
+        "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.": "اللاعب 1 · ضعها على D2\nمكان على D2 لبدء البناء على طول الخطوط ملحوظ.",
+        "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.": "اللاعب 2 · ضعها على D1\nالخصم يأخذ D1، ستاكينج خارج نقطة قريبة قبل مطحنة يمكن أن تشكل.",
+        "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.": "اللاعب 1 · ضعها على F2\nضع على F2 بجانب القطعة الأولى. انظر على طول هذا الخط للنقطة الثالثة اللازمة لطاحونة."
       },
       "client_strings": {
         "title": "Lasker Morris",
@@ -3643,5 +3671,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-lasker_morris"
+  "game_addition_request_id_and_secret": "unpublished-example-lasker_morris",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Line up three pieces to make a mill and remove an opposing piece. Win by reducing or blocking the opponent.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Place on D2\nPlace on D2 to start building along the marked lines.",
+        "move": {
+          "to": 13
+        }
+      },
+      {
+        "text": "Player 2 · Place on D1\nThe opponent takes D1, staking out a nearby point before a mill can form.",
+        "move": {
+          "to": 5
+        }
+      },
+      {
+        "text": "Player 1 · Place on F2\nPlace on F2 beside the first piece. Look along that line for the third point needed for a mill.",
+        "move": {
+          "to": 12
+        }
+      }
+    ]
+  }
 }

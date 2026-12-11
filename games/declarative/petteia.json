@@ -4902,7 +4902,11 @@
         "How to play": "Cómo jugar",
         "Eight ivory pieces line up on your home row; eight ebony pieces face them across an 8x8 board. Ivory moves first. Slide one piece any distance along its row or column — like a rook — over empty squares only.": "Ocho piezas de marfil se alinean en tu fila inicial; ocho piezas de ébano las enfrentan en un tablero de 8x8. Marfil mueve primero. Desliza una pieza cualquier distancia a lo largo de su fila o columna — como una torre — solo sobre casillas vacías.",
         "Capture by sandwiching: if your move leaves an enemy piece trapped between two of your pieces on a row or column, it is removed. Moving between two enemies is safe, the board's edge never traps, and one move can capture in several directions at once.": "Captura por sándwich: si tu movimiento deja una pieza enemiga atrapada entre dos de tus piezas en una fila o columna, se retira. Moverse entre dos enemigos es seguro, el borde del tablero nunca atrapa, y un solo movimiento puede capturar en varias direcciones a la vez.",
-        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "Gana reduciendo al enemigo a una sola pieza, capturando todas sus piezas o dejándolo sin ningún movimiento legal. Si pasan 400 movimientos sin ganador, la partida es un empate."
+        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "Gana reduciendo al enemigo a una sola pieza, capturando todas sus piezas o dejándolo sin ningún movimiento legal. Si pasan 400 movimientos sin ganador, la partida es un empate.",
+        "Win by reducing the enemy to one piece or leaving it without a move. Capture by trapping a piece between two of yours.": "Gana reduciendo al enemigo a una pieza o dejándolo sin moverlo. Captura atrapando una pieza entre dos de los tuyos.",
+        "Player 1 · Select piece at B1 → Move to B7\nSlide from B1 to B7 down the open file. A long slide can quickly reach behind an opposing formation.": "Jugador 1 · Seleccionar ficha en B1 → Mover a B7\nDeslice de B1 a B7 hacia abajo en el archivo abierto. Una diapositiva larga puede alcanzar rápidamente detrás de una formación opuesta.",
+        "Player 2 · Select piece at C8 → Move to C6\nThe opponent moves from C8 to C6. Check where another piece could complete a sandwich from the other side.": "Jugador 2 · Seleccionar ficha en C8 → Mover a C6\nEl oponente se mueve de C8 a C6. Compruebe donde otra pieza podría completar un sándwich del otro lado.",
+        "Player 1 · Select piece at B7 → Move to B5\nShift back along the B-file. Movement follows ranks and files, and capture depends on what the completed move encloses.": "Jugador 1 · Seleccionar ficha en B7 → Mover a B5\nDesplazarse a lo largo del archivo B. El movimiento sigue filas y archivos, y la captura depende de lo que el movimiento completado encierra."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4942,7 +4946,11 @@
         "How to play": "Comment jouer",
         "Eight ivory pieces line up on your home row; eight ebony pieces face them across an 8x8 board. Ivory moves first. Slide one piece any distance along its row or column — like a rook — over empty squares only.": "Huit pièces ivoire s'alignent sur votre rangée de départ ; huit pièces ébène leur font face sur un plateau de 8x8. Ivoire joue en premier. Faites glisser une pièce d'autant de cases que vous voulez le long de sa rangée ou de sa colonne — comme une tour — uniquement sur des cases vides.",
         "Capture by sandwiching: if your move leaves an enemy piece trapped between two of your pieces on a row or column, it is removed. Moving between two enemies is safe, the board's edge never traps, and one move can capture in several directions at once.": "Capturez par sandwich : si votre coup laisse une pièce ennemie prise entre deux de vos pièces sur une rangée ou une colonne, elle est retirée. Se placer entre deux ennemis est sans danger, le bord du plateau ne piège jamais, et un seul coup peut capturer dans plusieurs directions à la fois.",
-        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "Gagnez en réduisant l'adversaire à une seule pièce, en capturant toutes ses pièces ou en le laissant sans aucun coup légal. Si 400 coups passent sans vainqueur, la partie est nulle."
+        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "Gagnez en réduisant l'adversaire à une seule pièce, en capturant toutes ses pièces ou en le laissant sans aucun coup légal. Si 400 coups passent sans vainqueur, la partie est nulle.",
+        "Win by reducing the enemy to one piece or leaving it without a move. Capture by trapping a piece between two of yours.": "Gagnez en réduisant l'ennemi à une seule pièce ou en la laissant sans bouger. Capturez une pièce entre deux de vos pièces.",
+        "Player 1 · Select piece at B1 → Move to B7\nSlide from B1 to B7 down the open file. A long slide can quickly reach behind an opposing formation.": "Joueur 1 · Choisir le pion en B1 → Déplacer vers B7\nGlissez de B1 à B7 dans le fichier ouvert. Une longue diapositive peut rapidement atteindre derrière une formation adverse.",
+        "Player 2 · Select piece at C8 → Move to C6\nThe opponent moves from C8 to C6. Check where another piece could complete a sandwich from the other side.": "Joueur 2 · Choisir le pion en C8 → Déplacer vers C6\nL'adversaire passe de C8 à C6. Vérifiez où une autre pièce pourrait compléter un sandwich de l'autre côté.",
+        "Player 1 · Select piece at B7 → Move to B5\nShift back along the B-file. Movement follows ranks and files, and capture depends on what the completed move encloses.": "Joueur 1 · Choisir le pion en B7 → Déplacer vers B5\nReplacez-vous le long du fichier B. Le mouvement suit les rangs et les fichiers, et la capture dépend de ce que le mouvement complété contient."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4982,7 +4990,11 @@
         "How to play": "So wird gespielt",
         "Eight ivory pieces line up on your home row; eight ebony pieces face them across an 8x8 board. Ivory moves first. Slide one piece any distance along its row or column — like a rook — over empty squares only.": "Acht Elfenbeinfiguren stehen auf deiner Grundreihe; acht Ebenholzfiguren stehen ihnen auf einem 8x8-Brett gegenüber. Elfenbein zieht zuerst. Ziehe eine Figur beliebig weit entlang ihrer Reihe oder Spalte — wie ein Turm — nur über leere Felder.",
         "Capture by sandwiching: if your move leaves an enemy piece trapped between two of your pieces on a row or column, it is removed. Moving between two enemies is safe, the board's edge never traps, and one move can capture in several directions at once.": "Schlagen durch Einschließen: Lässt dein Zug eine feindliche Figur zwischen zwei deiner Figuren in einer Reihe oder Spalte gefangen, wird sie entfernt. Zwischen zwei Feinde zu ziehen ist sicher, der Brettrand fängt nie, und ein einziger Zug kann in mehrere Richtungen zugleich schlagen.",
-        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "Gewinne, indem du den Gegner auf eine einzige Figur reduzierst, alle seine Figuren schlägst oder ihn ohne legalen Zug zurücklässt. Vergehen 400 Züge ohne Sieger, endet das Spiel unentschieden."
+        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "Gewinne, indem du den Gegner auf eine einzige Figur reduzierst, alle seine Figuren schlägst oder ihn ohne legalen Zug zurücklässt. Vergehen 400 Züge ohne Sieger, endet das Spiel unentschieden.",
+        "Win by reducing the enemy to one piece or leaving it without a move. Capture by trapping a piece between two of yours.": "Gewinnen Sie, indem Sie den Feind auf ein Stück reduzieren oder es ohne einen Zug verlassen. Einfangen, indem Sie ein Stück zwischen zwei von Ihnen.",
+        "Player 1 · Select piece at B1 → Move to B7\nSlide from B1 to B7 down the open file. A long slide can quickly reach behind an opposing formation.": "Spieler 1 · Stein auf B1 auswählen → Nach B7 ziehen\nSchieben Sie von B1 nach B7 in die geöffnete Datei. Ein langer Schieber kann schnell hinter einer gegnerischen Formation greifen.",
+        "Player 2 · Select piece at C8 → Move to C6\nThe opponent moves from C8 to C6. Check where another piece could complete a sandwich from the other side.": "Spieler 2 · Stein auf C8 auswählen → Nach C6 ziehen\nDer Gegner bewegt sich von C8 nach C6. Prüfen Sie, wo ein anderes Stück ein Sandwich von der anderen Seite abschließen könnte.",
+        "Player 1 · Select piece at B7 → Move to B5\nShift back along the B-file. Movement follows ranks and files, and capture depends on what the completed move encloses.": "Spieler 1 · Stein auf B7 auswählen → Nach B5 ziehen\nVerschieben Sie zurück entlang der B-Datei. Bewegung folgt Reihen und Dateien, und die Erfassung hängt davon ab, was der abgeschlossene Umzug umschließt."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht am Zug",
@@ -5022,7 +5034,11 @@
         "How to play": "Como jogar",
         "Eight ivory pieces line up on your home row; eight ebony pieces face them across an 8x8 board. Ivory moves first. Slide one piece any distance along its row or column — like a rook — over empty squares only.": "Oito peças de marfim se alinham na sua fileira inicial; oito peças de ébano as enfrentam em um tabuleiro 8x8. O Marfim joga primeiro. Deslize uma peça qualquer distância ao longo de sua fileira ou coluna — como uma torre — apenas sobre casas vazias.",
         "Capture by sandwiching: if your move leaves an enemy piece trapped between two of your pieces on a row or column, it is removed. Moving between two enemies is safe, the board's edge never traps, and one move can capture in several directions at once.": "Capture por sanduíche: se o seu movimento deixar uma peça inimiga presa entre duas de suas peças em uma fileira ou coluna, ela é removida. Mover-se entre dois inimigos é seguro, a borda do tabuleiro nunca prende, e um único movimento pode capturar em várias direções ao mesmo tempo.",
-        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "Vença reduzindo o inimigo a uma única peça, capturando todas as suas peças ou deixando-o sem nenhum movimento legal. Se passarem 400 movimentos sem vencedor, o jogo é um empate."
+        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "Vença reduzindo o inimigo a uma única peça, capturando todas as suas peças ou deixando-o sem nenhum movimento legal. Se passarem 400 movimentos sem vencedor, o jogo é um empate.",
+        "Win by reducing the enemy to one piece or leaving it without a move. Capture by trapping a piece between two of yours.": "Ganhar reduzindo o inimigo a uma peça ou deixando-o sem um movimento. Capture por prender uma peça entre dois dos seus.",
+        "Player 1 · Select piece at B1 → Move to B7\nSlide from B1 to B7 down the open file. A long slide can quickly reach behind an opposing formation.": "Jogador 1 · Selecionar peça em B1 → Mover para B7\nDeslize de B1 para B7 para baixo do arquivo aberto. Um slide longo pode rapidamente alcançar atrás de uma formação oposta.",
+        "Player 2 · Select piece at C8 → Move to C6\nThe opponent moves from C8 to C6. Check where another piece could complete a sandwich from the other side.": "Jogador 2 · Selecionar peça em C8 → Mover para C6\nO oponente se move de C8 para C6. Verifique onde outra peça poderia completar uma sanduíche do outro lado.",
+        "Player 1 · Select piece at B7 → Move to B5\nShift back along the B-file. Movement follows ranks and files, and capture depends on what the completed move encloses.": "Jogador 1 · Selecionar peça em B7 → Mover para B5\nMude de volta ao longo do arquivo B. Movimento segue filas e arquivos, e captura depende do que o movimento completado envolve."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5062,7 +5078,11 @@
         "How to play": "玩法说明",
         "Eight ivory pieces line up on your home row; eight ebony pieces face them across an 8x8 board. Ivory moves first. Slide one piece any distance along its row or column — like a rook — over empty squares only.": "八枚象牙棋子排在你的底线；八枚乌木棋子在 8x8 棋盘对面与之对峙。象牙方先行。将一枚棋子沿其横行或纵列任意滑动——如同城堡——只能经过空格。",
         "Capture by sandwiching: if your move leaves an enemy piece trapped between two of your pieces on a row or column, it is removed. Moving between two enemies is safe, the board's edge never traps, and one move can capture in several directions at once.": "夹吃：如果你的一步让一枚敌子被夹在你的两枚棋子之间（同一横行或纵列），该敌子即被移除。主动走到两个敌子之间是安全的，棋盘边缘永远不能形成夹吃，一步可以在多个方向同时吃子。",
-        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "把对方减少到只剩一枚棋子、吃掉对方全部棋子，或让对方无合法步可走即可获胜。如果 400 步后仍无胜者，则为平局。"
+        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "把对方减少到只剩一枚棋子、吃掉对方全部棋子，或让对方无合法步可走即可获胜。如果 400 步后仍无胜者，则为平局。",
+        "Win by reducing the enemy to one piece or leaving it without a move. Capture by trapping a piece between two of yours.": "将敌人减为一分或不动就打赢。 将敌人击败, 将敌人击败。 将敌人击败, 将敌人击败。 抓捕敌人, 将敌人击败。",
+        "Player 1 · Select piece at B1 → Move to B7\nSlide from B1 to B7 down the open file. A long slide can quickly reach behind an opposing formation.": "玩家 1 · 选择 B1 的棋子 → 移到 B7\n从 B1 到 B7 向下滑动打开文件。 长幻灯片可以快速到达对立队形后面 。",
+        "Player 2 · Select piece at C8 → Move to C6\nThe opponent moves from C8 to C6. Check where another piece could complete a sandwich from the other side.": "玩家 2 · 选择 C8 的棋子 → 移到 C6\n对手从C8移动到C6检查另一块能从另一边 完成三明治的地方",
+        "Player 1 · Select piece at B7 → Move to B5\nShift back along the B-file. Movement follows ranks and files, and capture depends on what the completed move encloses.": "玩家 1 · 选择 B7 的棋子 → 移到 B5\n沿着 B 文件 向后移 。 移动依序和文件, 抓取取决于完成移动的附加件 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5102,7 +5122,11 @@
         "How to play": "कैसे खेलें",
         "Eight ivory pieces line up on your home row; eight ebony pieces face them across an 8x8 board. Ivory moves first. Slide one piece any distance along its row or column — like a rook — over empty squares only.": "आठ हाथीदांत मोहरे आपकी घरेलू पंक्ति में खड़े होते हैं; आठ आबनूस मोहरे 8x8 बोर्ड पर उनके सामने होते हैं. हाथीदांत पहले चलता है. किसी एक मोहरे को उसकी पंक्ति या स्तंभ के साथ कितनी भी दूरी तक सरकाएँ — हाथी की तरह — केवल खाली खानों पर.",
         "Capture by sandwiching: if your move leaves an enemy piece trapped between two of your pieces on a row or column, it is removed. Moving between two enemies is safe, the board's edge never traps, and one move can capture in several directions at once.": "सैंडविच द्वारा पकड़ें: यदि आपकी चाल से कोई शत्रु मोहरा एक पंक्ति या स्तंभ में आपके दो मोहरों के बीच फँस जाए, तो वह हटा दिया जाता है. दो शत्रुओं के बीच जाना सुरक्षित है, बोर्ड का किनारा कभी नहीं फँसाता, और एक ही चाल कई दिशाओं में एक साथ पकड़ सकती है.",
-        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "शत्रु को एक ही मोहरे तक घटाकर, उसके सभी मोहरे पकड़कर, या उसे बिना किसी वैध चाल के छोड़कर जीतें. यदि 400 चालों के बाद भी कोई विजेता न हो, तो खेल बराबरी पर समाप्त होता है."
+        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "शत्रु को एक ही मोहरे तक घटाकर, उसके सभी मोहरे पकड़कर, या उसे बिना किसी वैध चाल के छोड़कर जीतें. यदि 400 चालों के बाद भी कोई विजेता न हो, तो खेल बराबरी पर समाप्त होता है.",
+        "Win by reducing the enemy to one piece or leaving it without a move. Capture by trapping a piece between two of yours.": "शत्रु को एक टुकड़े में कम करके जीतना या इसे बिना किसी कदम के छोड़कर। एक टुकड़े को अपने दो के बीच पकड़कर पकड़ो।",
+        "Player 1 · Select piece at B1 → Move to B7\nSlide from B1 to B7 down the open file. A long slide can quickly reach behind an opposing formation.": "खिलाड़ी 1 · B1 की गोटी चुनें → B7 पर जाएँ\nB1 से B7 तक स्लाइड करें और खुले फ़ाइल को नीचे डालें। एक लंबी स्लाइड जल्दी से विपरीत गठन के पीछे पहुंच सकती है।",
+        "Player 2 · Select piece at C8 → Move to C6\nThe opponent moves from C8 to C6. Check where another piece could complete a sandwich from the other side.": "खिलाड़ी 2 · C8 की गोटी चुनें → C6 पर जाएँ\nप्रतिद्वंद्वी C8 से C6 तक चलता है। देखें कि दूसरा टुकड़ा दूसरी तरफ से एक सैंडविच को पूरा कर सकता है।",
+        "Player 1 · Select piece at B7 → Move to B5\nShift back along the B-file. Movement follows ranks and files, and capture depends on what the completed move encloses.": "खिलाड़ी 1 · B7 की गोटी चुनें → B5 पर जाएँ\nB फ़ाइल के साथ वापस जाने के लिए। आंदोलन रैंकों और फ़ाइलों का पालन करता है, और कैप्चर इस बात पर निर्भर करता है कि पूरा आंदोलन क्या बंद करता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "अभी आपकी बारी नहीं है",
@@ -5142,7 +5166,11 @@
         "How to play": "طريقة اللعب",
         "Eight ivory pieces line up on your home row; eight ebony pieces face them across an 8x8 board. Ivory moves first. Slide one piece any distance along its row or column — like a rook — over empty squares only.": "تقف ثماني قطع عاجية في صفك الأساسي؛ وتواجهها ثماني قطع أبنوسية على لوحة 8x8. يبدأ العاج أولًا. حرّك قطعة واحدة أي مسافة على طول صفها أو عمودها — مثل الرخ — فوق المربعات الفارغة فقط.",
         "Capture by sandwiching: if your move leaves an enemy piece trapped between two of your pieces on a row or column, it is removed. Moving between two enemies is safe, the board's edge never traps, and one move can capture in several directions at once.": "الأسر بالحصر: إذا تركت نقلتك قطعة عدو محصورة بين قطعتين من قطعك على صف أو عمود، تُزال من اللوحة. التحرك بين عدوين آمن، وحافة اللوحة لا تحصر أبدًا، ويمكن لنقلة واحدة أن تأسر في عدة اتجاهات في الوقت نفسه.",
-        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "افوز بتقليص العدو إلى قطعة واحدة، أو بأسر كل قطعه، أو بتركه دون أي نقلة قانونية. إذا مرت 400 نقلة دون فائز، تنتهي اللعبة بالتعادل."
+        "Win by reducing the enemy to a single piece, capturing every enemy piece, or leaving the enemy with no legal move. If 400 moves pass with no winner, the game is a draw.": "افوز بتقليص العدو إلى قطعة واحدة، أو بأسر كل قطعه، أو بتركه دون أي نقلة قانونية. إذا مرت 400 نقلة دون فائز، تنتهي اللعبة بالتعادل.",
+        "Win by reducing the enemy to one piece or leaving it without a move. Capture by trapping a piece between two of yours.": "اربح عن طريق تقليل العدو إلى قطعة واحدة أو تركه دون حركة. القبض عن طريق محاصرة قطعة بين اثنين من يدكم.",
+        "Player 1 · Select piece at B1 → Move to B7\nSlide from B1 to B7 down the open file. A long slide can quickly reach behind an opposing formation.": "اللاعب 1 · اختر القطعة في B1 → انقل إلى B7\nانزلق من B1 إلى B7 أسفل الملف المفتوح. يمكن أن تصل الشريحة الطويلة بسرعة خلف تشكيل متعارض.",
+        "Player 2 · Select piece at C8 → Move to C6\nThe opponent moves from C8 to C6. Check where another piece could complete a sandwich from the other side.": "اللاعب 2 · اختر القطعة في C8 → انقل إلى C6\nيتحرك الخصم من C8 إلى C6. تحقق من المكان الذي يمكن أن تكمل فيه قطعة أخرى شطيرة من الجانب الآخر.",
+        "Player 1 · Select piece at B7 → Move to B5\nShift back along the B-file. Movement follows ranks and files, and capture depends on what the completed move encloses.": "اللاعب 1 · اختر القطعة في B7 → انقل إلى B5\nالتحول مرة أخرى على طول الملف B. تتبع الحركة الرتب والملفات ، ويعتمد الالتقاط على ما ترفقه الحركة المكتملة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5174,5 +5202,34 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-petteia"
+  "game_addition_request_id_and_secret": "unpublished-example-petteia",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win by reducing the enemy to one piece or leaving it without a move. Capture by trapping a piece between two of yours.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select piece at B1 → Move to B7\nSlide from B1 to B7 down the open file. A long slide can quickly reach behind an opposing formation.",
+        "move": {
+          "from": 1,
+          "to": 49
+        }
+      },
+      {
+        "text": "Player 2 · Select piece at C8 → Move to C6\nThe opponent moves from C8 to C6. Check where another piece could complete a sandwich from the other side.",
+        "move": {
+          "from": 58,
+          "to": 42
+        }
+      },
+      {
+        "text": "Player 1 · Select piece at B7 → Move to B5\nShift back along the B-file. Movement follows ranks and files, and capture depends on what the completed move encloses.",
+        "move": {
+          "from": 49,
+          "to": 33
+        }
+      }
+    ]
+  }
 }

@@ -1327,7 +1327,10 @@
       "game_ui_rules": "اضغط على منطقة محددة لوضع وحدة احتياطية. عندما يتاح الهجوم، اختره واضغط على منطقة محددة تملكها ثم على منطقة للخصم تتصل بها. اضغط مجددًا على المنطقة المختارة لإلغاء الاختيار. ينهي التمرير دورك. بعد المعركة تميز الخريطة المسار وتعرض مجموع كل طرف. تعرض بلاطة المنطقة رقمها ونجومها ثم رقم مقعد المالك وعدد الوحدات.",
       "tutorial_strings": {
         "A simplified area-control version of Vinci: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من Vinci: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Player 1 placed at region 4. Stars make this region worth holding even with just one unit.": "وضع اللاعب 1 وحدة في المنطقة 4. تجعل النجوم السيطرة على هذه المنطقة مجدية ولو بوحدة واحدة.",
+        "Player 2 placed at region 8. Claiming an empty region adds its stars without risking a battle.": "وضع اللاعب 2 وحدة في المنطقة 8. احتلال منطقة فارغة يمنح نجومها من دون مخاطرة القتال.",
+        "Player 1 placed at region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "وضع اللاعب 1 وحدة في المنطقة 2. راقب الاحتياط. عندما يقلّ يصبح الحفاظ على هذه المناطق أهم من التوسع."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1384,7 +1387,10 @@
       "game_ui_rules": "Tippe auf ein markiertes Gebiet, um eine Einheit einzusetzen. Ist Angreifen verfügbar, wähle es und tippe zuerst auf ein eigenes markiertes Gebiet, dann auf ein verbundenes gegnerisches Gebiet. Tippe erneut auf das gewählte Gebiet, um abzubrechen. Passen beendet deinen Zug. Nach einem Kampf markiert die Karte die Route und zeigt beide Kampfwerte. Auf den Feldern stehen Gebietsnummer und Sterne über Spielernummer und Einheitenzahl.",
       "tutorial_strings": {
         "A simplified area-control version of Vinci: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von Vinci: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Player 1 placed at region 4. Stars make this region worth holding even with just one unit.": "Spieler 1 setzte in Gebiet 4 ein. Dank der Sterne lohnt es sich, diese Region schon mit einer einzigen Einheit zu halten.",
+        "Player 2 placed at region 8. Claiming an empty region adds its stars without risking a battle.": "Spieler 2 setzte in Gebiet 8 ein. Eine leere Region bringt ihre Sterne ohne Kampfrisiko.",
+        "Player 1 placed at region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Spieler 1 setzte in Gebiet 2 ein. Achte auf die Reserve. Wird sie knapp, ist das Halten dieser Regionen wichtiger als Expansion."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1441,7 +1447,10 @@
       "game_ui_rules": "Toca una región resaltada para colocar una unidad. Si puedes atacar, elige Atacar, toca una región propia resaltada y luego una región enemiga conectada. Vuelve a tocar la región seleccionada para cancelar. Pasar termina tu turno. Tras el combate, el mapa marca el recorrido y muestra los dos totales. Cada ficha indica el número de región y sus estrellas, y debajo el asiento del dueño y el número de unidades.",
       "tutorial_strings": {
         "A simplified area-control version of Vinci: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de Vinci: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Player 1 placed at region 4. Stars make this region worth holding even with just one unit.": "Jugador 1 colocó en la región 4. Las estrellas hacen que merezca la pena controlar esta región incluso con una sola unidad.",
+        "Player 2 placed at region 8. Claiming an empty region adds its stars without risking a battle.": "Jugador 2 colocó en la región 8. Ocupar una región vacía suma sus estrellas sin arriesgar una batalla.",
+        "Player 1 placed at region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Jugador 1 colocó en la región 2. Vigila la reserva. Cuando escasea, conservar estas regiones importa más que expandirse."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1498,7 +1507,10 @@
       "game_ui_rules": "Touchez une région encadrée pour placer une unité. Si Attaquer est disponible, choisissez cette action, touchez une de vos régions encadrées puis une région ennemie reliée. Retouchez la région choisie pour annuler. Passer termine votre tour. Après le combat, la carte marque le trajet et affiche les deux totaux. La tuile indique le numéro et les étoiles de la région, puis le numéro du propriétaire et le nombre d'unités.",
       "tutorial_strings": {
         "A simplified area-control version of Vinci: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de Vinci centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Player 1 placed at region 4. Stars make this region worth holding even with just one unit.": "Joueur 1 a placé dans la région 4. Les étoiles rendent cette région précieuse, même avec une seule unité.",
+        "Player 2 placed at region 8. Claiming an empty region adds its stars without risking a battle.": "Joueur 2 a placé dans la région 8. Occuper une région vide rapporte ses étoiles sans risquer une bataille.",
+        "Player 1 placed at region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Joueur 1 a placé dans la région 2. Surveillez la réserve. Quand elle s’épuise, mieux vaut tenir ces régions que s’étendre."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1555,7 +1567,10 @@
       "game_ui_rules": "आरक्षित इकाई रखने के लिए रेखांकित क्षेत्र पर टैप करें। हमला उपलब्ध हो तो उसे चुनें, फिर रेखांकित अपने क्षेत्र और उससे जुड़े शत्रु क्षेत्र पर टैप करें। चयन रद्द करने के लिए चुने हुए क्षेत्र पर फिर टैप करें। पास करने से बारी खत्म होती है। लड़ाई के बाद नक्शा रास्ता और दोनों पक्षों के कुल अंक दिखाता है। क्षेत्र पर ऊपर उसकी संख्या और सितारे, नीचे मालिक की सीट संख्या और इकाइयों की संख्या होती है।",
       "tutorial_strings": {
         "A simplified area-control version of Vinci: place units, attack neighbouring regions and hold the most valuable map.": "Vinci का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Player 1 placed at region 4. Stars make this region worth holding even with just one unit.": "खिलाड़ी 1 ने क्षेत्र 4 में इकाई रखी।. सितारों की वजह से एक ही इकाई से भी इस क्षेत्र पर कब्ज़ा रखना फ़ायदेमंद है।",
+        "Player 2 placed at region 8. Claiming an empty region adds its stars without risking a battle.": "खिलाड़ी 2 ने क्षेत्र 8 में इकाई रखी।. खाली क्षेत्र पर कब्ज़ा करने से बिना लड़ाई के उसके सितारे मिलते हैं।",
+        "Player 1 placed at region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "खिलाड़ी 1 ने क्षेत्र 2 में इकाई रखी।. रिज़र्व पर नज़र रखें। इसके घटने पर विस्तार से ज़्यादा ज़रूरी इन क्षेत्रों को बचाना है।"
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1612,7 +1627,10 @@
       "game_ui_rules": "Toque numa região destacada para colocar uma unidade. Quando Atacar estiver disponível, escolha essa opção e toque numa região sua destacada, depois numa região inimiga ligada. Toque novamente na região escolhida para cancelar. Passe para terminar a sua vez. Após o combate, o mapa marca o trajeto e mostra os dois totais. A ficha mostra o número e as estrelas da região, seguidos do número do jogador e da quantidade de unidades.",
       "tutorial_strings": {
         "A simplified area-control version of Vinci: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de Vinci: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Player 1 placed at region 4. Stars make this region worth holding even with just one unit.": "Jogador 1 colocou na região 4. As estrelas fazem valer a pena controlar esta região mesmo com uma só unidade.",
+        "Player 2 placed at region 8. Claiming an empty region adds its stars without risking a battle.": "Jogador 2 colocou na região 8. Ocupar uma região vazia rende suas estrelas sem arriscar uma batalha.",
+        "Player 1 placed at region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Jogador 1 colocou na região 2. Observe a reserva. Quando ela diminui, manter essas regiões importa mais que expandir."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1669,7 +1687,10 @@
       "game_ui_rules": "点击有边框的地区放置后备单位。可以进攻时，选择进攻，先点击有边框的己方地区，再点击相连的敌方地区。再次点击已选地区可取消。跳过会结束回合。战斗结束后，地图会标记路线并显示双方总值。地区牌上方显示编号和星级，下方显示所属座位编号和单位数量。",
       "tutorial_strings": {
         "A simplified area-control version of Vinci: place units, attack neighbouring regions and hold the most valuable map.": "Vinci的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Player 1 placed at region 4. Stars make this region worth holding even with just one unit.": "玩家 1 在地区 4 放置了单位。 有了星星，即使只驻扎一个单位，控制这片地区也很划算。",
+        "Player 2 placed at region 8. Claiming an empty region adds its stars without risking a battle.": "玩家 2 在地区 8 放置了单位。 占领无人区可以拿到星星，无须冒险交战。",
+        "Player 1 placed at region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "玩家 1 在地区 2 放置了单位。 留意后备单位。所剩不多时，守好这些地区比继续扩张更重要。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1720,5 +1741,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-vinci"
+  "game_addition_request_id_and_secret": "unpublished-example-vinci",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A simplified area-control version of Vinci: place units, attack neighbouring regions and hold the most valuable map."
+      },
+      {
+        "text": "Player 1 placed at region 4. Stars make this region worth holding even with just one unit.",
+        "move": {
+          "place": 3
+        }
+      },
+      {
+        "text": "Player 2 placed at region 8. Claiming an empty region adds its stars without risking a battle.",
+        "move": {
+          "place": 7
+        }
+      },
+      {
+        "text": "Player 1 placed at region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.",
+        "move": {
+          "place": 1
+        }
+      }
+    ]
+  }
 }

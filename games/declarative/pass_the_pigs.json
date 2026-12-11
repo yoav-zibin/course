@@ -1004,7 +1004,12 @@
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Roll both pigs. After a scoring toss, roll again or bank your turn points and pass. Bank 100 or more to win.": "ارمِ الخنزيرين. بعد رمية تسجّل نقاطًا، ارمِ مجددًا أو ادّخر نقاط الدور ومرّر. ادّخر 100 نقطة على الأقل لتفوز.",
-        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "يتسابق لاعبان إلى ادخار 100 نقطة. الجانبان المتماثلان يساويان نقطة واحدة. اجمع قيم الوضعيات المختلفة: الجانب 0، الظهر أو الوقوف 5، الخطم 10، الميل على الفك 15. زوج الظهر أو الوقوف يساوي 20، وزوج الخطم 40، وزوج الميل 60. في Pig Out (جانبان متعاكسان) تخسر نقاط الدور. في Oinker (تلامس) تخسر أيضًا النقاط المدخرة. في Piggyback (أحدهما فوق الآخر) تُقصى. تحاكي الرميات الرقمية الوضعيات والتلامس النادر."
+        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "يتسابق لاعبان إلى ادخار 100 نقطة. الجانبان المتماثلان يساويان نقطة واحدة. اجمع قيم الوضعيات المختلفة: الجانب 0، الظهر أو الوقوف 5، الخطم 10، الميل على الفك 15. زوج الظهر أو الوقوف يساوي 20، وزوج الخطم 40، وزوج الميل 60. في Pig Out (جانبان متعاكسان) تخسر نقاط الدور. في Oinker (تلامس) تخسر أيضًا النقاط المدخرة. في Piggyback (أحدهما فوق الآخر) تُقصى. تحاكي الرميات الرقمية الوضعيات والتلامس النادر.",
+        "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out.": "الوصول إلى مائة نقطة مصرفية. يمكن لكل إرم إضافة إلى منعطف غير مصرفي أو مسحه.",
+        "The first toss is a pig out. The turn passes without any points to bank.": "رمية الأولى هو خنزير خارج. يمر بدوره دون أي نقاط إلى البنك.",
+        "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "اللاعب التالي يبدأ بمجموع جديد. فقط النقاط من هذا المنعطف تتعرض لخنزير خارج.",
+        "Try another toss to improve the total before deciding whether to stop.": "حاول رمية أخرى لتحسين المجموع قبل أن تقرر ما إذا كنت ستتوقف.",
+        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "البنك بدوره الكلي. تبقى هذه النقاط على لوحة النتائج حتى لو انتهى بدوره في وقت لاحق في خنزير خارج."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1046,7 +1051,12 @@
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Roll both pigs. After a scoring toss, roll again or bank your turn points and pass. Bank 100 or more to win.": "Wirf beide Schweine. Nach einem Wurf mit Punkten wirfst du erneut oder sicherst die Zugpunkte und gibst weiter. Ab 100 gesicherten Punkten gewinnst du.",
-        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "Zwei Spieler versuchen zuerst 100 Punkte zu sichern. Gleiche Seiten zählen 1. Addiere verschiedene Lagen: Seite 0, Rücken oder Füße 5, Schnauze 10, Schräglage 15. Gleiche Rückenlagen oder Fußlagen zählen 20, zwei Schnauzenlagen 40 und zwei Schräglagen 60. Pig Out (verschiedene Seiten) kostet die Zugpunkte. Oinker (Berührung) löscht auch gesicherte Punkte. Piggyback bedeutet Ausscheiden. Die Würfe simulieren Lagen und seltene Berührungen."
+        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "Zwei Spieler versuchen zuerst 100 Punkte zu sichern. Gleiche Seiten zählen 1. Addiere verschiedene Lagen: Seite 0, Rücken oder Füße 5, Schnauze 10, Schräglage 15. Gleiche Rückenlagen oder Fußlagen zählen 20, zwei Schnauzenlagen 40 und zwei Schräglagen 60. Pig Out (verschiedene Seiten) kostet die Zugpunkte. Oinker (Berührung) löscht auch gesicherte Punkte. Piggyback bedeutet Ausscheiden. Die Würfe simulieren Lagen und seltene Berührungen.",
+        "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out.": "Erreiche hundert Bankpunkte. Jeder Wurf kann zu einer unbankierten Kurve hinzufügen oder sie auslöschen.",
+        "The first toss is a pig out. The turn passes without any points to bank.": "Der erste Wurf ist ein Schwein aus. Die Kurve geht ohne Punkte an die Bank.",
+        "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "Der nächste Spieler rollt, um eine neue Summe zu starten. Nur Punkte aus dieser Runde sind einem Schwein aus dem Spiel ausgesetzt.",
+        "Try another toss to improve the total before deciding whether to stop.": "Versuchen Sie einen anderen Wurf, um die Gesamtsumme zu verbessern, bevor Sie entscheiden, ob Sie aufhören.",
+        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "Die Punkte bleiben auf der Anzeigetafel, auch wenn eine spätere Runde in einem Schwein endet."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1088,7 +1098,12 @@
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Roll both pigs. After a scoring toss, roll again or bank your turn points and pass. Bank 100 or more to win.": "Lanza ambos cerdos. Si puntúas, vuelve a lanzar o guarda los puntos del turno y pasa. Guarda 100 o más para ganar.",
-        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "Dos jugadores compiten por guardar 100 puntos. Dos lados iguales valen 1. Suma las posturas distintas: lado 0, lomo o patas 5, hocico 10, apoyo lateral 15. Las parejas de lomo, patas, hocico y apoyo valen 20, 20, 40 y 60. Pig Out (lados opuestos) borra los puntos del turno. Oinker (contacto) borra también los guardados. Piggyback elimina. Los lanzamientos simulan posturas y contactos raros."
+        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "Dos jugadores compiten por guardar 100 puntos. Dos lados iguales valen 1. Suma las posturas distintas: lado 0, lomo o patas 5, hocico 10, apoyo lateral 15. Las parejas de lomo, patas, hocico y apoyo valen 20, 20, 40 y 60. Pig Out (lados opuestos) borra los puntos del turno. Oinker (contacto) borra también los guardados. Piggyback elimina. Los lanzamientos simulan posturas y contactos raros.",
+        "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out.": "Llegar a cien puntos bancarios. Cada lanzamiento puede añadir a un giro no bancario o eliminarlo.",
+        "The first toss is a pig out. The turn passes without any points to bank.": "El primer lanzamiento es un cerdo, el giro pasa sin ningún punto a un banco.",
+        "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "El siguiente jugador rueda para empezar un nuevo total. Sólo los puntos de este turno se exponen a un cerdo fuera.",
+        "Try another toss to improve the total before deciding whether to stop.": "Pruebe otro lanzamiento para mejorar el total antes de decidir si debe parar.",
+        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "Esos puntos permanecen en el marcador aunque un giro posterior termine en un cerdo."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1130,7 +1145,12 @@
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Roll both pigs. After a scoring toss, roll again or bank your turn points and pass. Bank 100 or more to win.": "Lancez les deux cochons. Après un lancer gagnant, relancez ou mettez les points du tour en banque et passez. Gardez au moins 100 points pour gagner.",
-        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "Deux joueurs visent 100 points en banque. Deux côtés identiques valent 1. Additionnez les poses différentes : côté 0, dos ou pattes 5, groin 10, appui sur la joue 15. Deux poses identiques valent 20 sur le dos ou les pattes, 40 sur le groin et 60 sur la joue. Pig Out (côtés opposés) annule les points du tour. Oinker (contact) efface aussi la banque. Piggyback élimine. Les lancers simulent les poses et les contacts rares."
+        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "Deux joueurs visent 100 points en banque. Deux côtés identiques valent 1. Additionnez les poses différentes : côté 0, dos ou pattes 5, groin 10, appui sur la joue 15. Deux poses identiques valent 20 sur le dos ou les pattes, 40 sur le groin et 60 sur la joue. Pig Out (côtés opposés) annule les points du tour. Oinker (contact) efface aussi la banque. Piggyback élimine. Les lancers simulent les poses et les contacts rares.",
+        "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out.": "Atteindre une centaine de points en banque. Chaque lancer peut ajouter à un tour non en banque ou l'effacer.",
+        "The first toss is a pig out. The turn passes without any points to bank.": "Le premier lancer est un porc dehors. Le tour passe sans aucun point à la banque.",
+        "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "Le prochain joueur se lance pour commencer un nouveau total. Seuls les points de ce tour sont exposés à un porc dehors.",
+        "Try another toss to improve the total before deciding whether to stop.": "Essayez un autre lancer pour améliorer le total avant de décider s'il faut arrêter.",
+        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "Faites le total du tour. Ces points restent sur le tableau d'affichage même si un tour ultérieur se termine par un porc."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1172,7 +1192,12 @@
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Roll both pigs. After a scoring toss, roll again or bank your turn points and pass. Bank 100 or more to win.": "दोनों सूअर उछालें। अंक मिलने पर फिर उछालें या बारी के अंक जमा करके बारी दें। जीतने के लिए कम से कम 100 अंक जमा करें।",
-        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "दो खिलाड़ी पहले 100 अंक जमा करने की होड़ में हैं। एक जैसी करवट का 1 अंक है। अलग मुद्राओं के अंक जोड़ें: करवट 0, पीठ या पैरों पर 5, थूथन पर 10, तिरछी मुद्रा 15। एक जैसी पीठ, पैर, थूथन और तिरछी मुद्राओं के क्रमशः 20, 20, 40 और 60 अंक हैं। Pig Out (उलटी करवटें) पर बारी के अंक जाते हैं। Oinker (छूने) पर जमा अंक भी मिटते हैं। Piggyback पर खिलाड़ी बाहर हो जाता है। खेल में मुद्राओं और दुर्लभ संपर्क का डिजिटल अनुकरण होता है।"
+        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "दो खिलाड़ी पहले 100 अंक जमा करने की होड़ में हैं। एक जैसी करवट का 1 अंक है। अलग मुद्राओं के अंक जोड़ें: करवट 0, पीठ या पैरों पर 5, थूथन पर 10, तिरछी मुद्रा 15। एक जैसी पीठ, पैर, थूथन और तिरछी मुद्राओं के क्रमशः 20, 20, 40 और 60 अंक हैं। Pig Out (उलटी करवटें) पर बारी के अंक जाते हैं। Oinker (छूने) पर जमा अंक भी मिटते हैं। Piggyback पर खिलाड़ी बाहर हो जाता है। खेल में मुद्राओं और दुर्लभ संपर्क का डिजिटल अनुकरण होता है।",
+        "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out.": "हर बच्चे एक अलग - अलग रास्ते पर जा सकता है या उसे पोंछ सकता है ।",
+        "The first toss is a pig out. The turn passes without any points to bank.": "पहला तो सूअर बाहर जाता है ।",
+        "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "अगला खिलाड़ी एक नए कुल को प्रारंभ करने के लिए चला जाता है. केवल इस मोड़ से संबंधित मुद्दे ही सूअर के सामने छिपे हुए हैं.",
+        "Try another toss to improve the total before deciding whether to stop.": "एक और तरीका है, पहले तय कीजिए कि क्या वह ठीक हो जाएगा ।",
+        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "फिर से शुरू कीजिए ।"
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1214,7 +1239,12 @@
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Roll both pigs. After a scoring toss, roll again or bank your turn points and pass. Bank 100 or more to win.": "Lance os dois porquinhos. Se pontuar, lance de novo ou guarde os pontos da vez e passe. Guarde pelo menos 100 para vencer.",
-        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "Dois jogadores disputam quem guarda 100 pontos primeiro. Lados iguais valem 1. Some as posições diferentes: lado 0, costas ou patas 5, focinho 10, inclinado 15. Pares de costas, patas, focinho e inclinado valem 20, 20, 40 e 60. Pig Out (lados opostos) apaga os pontos da vez. Oinker (contato) apaga também os guardados. Piggyback elimina. Os lançamentos simulam posições e contatos raros."
+        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "Dois jogadores disputam quem guarda 100 pontos primeiro. Lados iguais valem 1. Some as posições diferentes: lado 0, costas ou patas 5, focinho 10, inclinado 15. Pares de costas, patas, focinho e inclinado valem 20, 20, 40 e 60. Pig Out (lados opostos) apaga os pontos da vez. Oinker (contato) apaga também os guardados. Piggyback elimina. Os lançamentos simulam posições e contatos raros.",
+        "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out.": "Alcance cem pontos de banco. Cada lançamento pode adicionar a uma virada não bancária ou aniquilá-lo.",
+        "The first toss is a pig out. The turn passes without any points to bank.": "O primeiro é um porco, o giro passa sem pontos para o banco.",
+        "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "O próximo jogador rola para começar um total novo. Apenas pontos deste turno são expostos a um porco fora.",
+        "Try another toss to improve the total before deciding whether to stop.": "Tente outro lançamento para melhorar o total antes de decidir se parar.",
+        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "Os pontos permanecem no painel de avaliação, mesmo que uma virada posterior acabe num porco."
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1256,7 +1286,12 @@
       "tutorial_strings": {
         "How to play": "玩法",
         "Roll both pigs. After a scoring toss, roll again or bank your turn points and pass. Bank 100 or more to win.": "掷两只小猪。得分后可以再掷，或存下本轮得分并交棒。累计存入至少 100 分即可获胜。",
-        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "两名玩家争先存满 100 分。两只猪同侧朝上得 1 分。不同姿势相加：侧躺 0 分、仰躺或站立 5 分、拱鼻 10 分、斜撑 15 分。双仰躺、双站立、双拱鼻和双斜撑分别得 20、20、40 和 60 分。Pig Out（两只猪朝向相反的侧面）使本轮得分归零。Oinker（接触）还会清空已存分数。Piggyback（叠在一起）则出局。数码投掷模拟各种姿势及少见的接触。"
+        "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.": "两名玩家争先存满 100 分。两只猪同侧朝上得 1 分。不同姿势相加：侧躺 0 分、仰躺或站立 5 分、拱鼻 10 分、斜撑 15 分。双仰躺、双站立、双拱鼻和双斜撑分别得 20、20、40 和 60 分。Pig Out（两只猪朝向相反的侧面）使本轮得分归零。Oinker（接触）还会清空已存分数。Piggyback（叠在一起）则出局。数码投掷模拟各种姿势及少见的接触。",
+        "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out.": "达到100个银行分数。每个分数都可以增加一个未银行转弯或将其消灭。",
+        "The first toss is a pig out. The turn passes without any points to bank.": "头一击是猪出局 转弯时没有银行分数",
+        "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.": "下一个玩家滚动以开始新总计。 只有点点从此转向, 才会暴露在猪身上 。",
+        "Try another toss to improve the total before deciding whether to stop.": "尝试其他投币来改进总计, 然后再决定是否停止 。",
+        "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.": "转折总额。那些点留在记分牌上,即使稍后转折结束,猪也完蛋。"
       },
       "client_strings": {
         "title": "Pass the Pigs",
@@ -1291,5 +1326,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-pass_the_pigs"
+  "game_addition_request_id_and_secret": "unpublished-example-pass_the_pigs",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach one hundred banked points. Each toss can add to an unbanked turn or wipe it out."
+      },
+      {
+        "text": "The first toss is a pig out. The turn passes without any points to bank.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "The next player rolls to start a fresh total. Only points from this turn are exposed to a pig out.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Try another toss to improve the total before deciding whether to stop.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Bank the turn total. Those points stay on the scoreboard even if a later turn ends in a pig out.",
+        "move": {
+          "a": "bank"
+        }
+      }
+    ]
+  }
 }

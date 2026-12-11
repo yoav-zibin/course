@@ -4305,7 +4305,11 @@
       "game_ui_rules": "اضغط على قطعة معلّمة ثم على مربع وصول مميّز. اضغط على القطعة المحددة مرة أخرى لإلغاء تحديدها. عند وصول بيدق إلى الصف الأخير، اختر وزيرًا أو قلعة أو فيلًا أو حصانًا.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "يبدأ الأبيض بـ36 بيدقًا ومن دون ملك. يفوز الأبيض بكش مات لملك الأسود. يفوز الأسود بأسر كل قطع الأبيض، بما فيها البيادق التي ترقّت."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "يبدأ الأبيض بـ36 بيدقًا ومن دون ملك. يفوز الأبيض بكش مات لملك الأسود. يفوز الأسود بأسر كل قطع الأبيض، بما فيها البيادق التي ترقّت.",
+        "White wins by checkmating Black’s king.": "يفوز الأبيض بكش مات لملك الأسود.",
+        "Player 1 · Select piece on f5 → Move to f6. Advance a horde pawn to press into the royal army’s space. White wins by checkmating the black king.": "اللاعب 1 · حدد القطعة على f5 → انتقل إلى f6. تقدم بيدق حشد للضغط على الفضاء الجيش الملكي. الأبيض يفوز عن طريق التحقق من الملك الأسود.",
+        "Player 2 · Select piece on g8 → Move to f6. The knight removes that advanced pawn. Black needs to clear the entire horde, so each capture matters.": "اللاعب 2 · حدد القطعة على g8 → انتقل إلى f6. الفارس يزيل هذا البيدق المتقدم. يحتاج الأسود إلى مسح الحشد بأكمله ، لذلك كل التقاط يهم.",
+        "Player 1 · Select piece on g5 → Move to f6. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · حدد القطعة على g5 → انتقل إلى f6. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4343,7 +4347,11 @@
       "game_ui_rules": "Tippe auf eine markierte Figur und dann auf ein markiertes Zielfeld. Tippe erneut auf die gewählte Figur, um die Auswahl aufzuheben. Erreicht ein Bauer die letzte Reihe, wähle Dame, Turm, Läufer oder Springer.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Weiß beginnt mit 36 Bauern und ohne König. Weiß gewinnt, indem es den schwarzen König mattsetzt. Schwarz gewinnt, wenn es alle weißen Figuren einschließlich umgewandelter Bauern schlägt."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Weiß beginnt mit 36 Bauern und ohne König. Weiß gewinnt, indem es den schwarzen König mattsetzt. Schwarz gewinnt, wenn es alle weißen Figuren einschließlich umgewandelter Bauern schlägt.",
+        "White wins by checkmating Black’s king.": "Weiß gewinnt, indem es den schwarzen König mattsetzt.",
+        "Player 1 · Select piece on f5 → Move to f6. Advance a horde pawn to press into the royal army’s space. White wins by checkmating the black king.": "Spieler 1 · Figur auf f5 auswählen → Nach f6 ziehen. Vorrücken einer Horde Bauer in den königlichen Armee drücken . Weiß gewinnt durch die Prüfung der schwarzen König.",
+        "Player 2 · Select piece on g8 → Move to f6. The knight removes that advanced pawn. Black needs to clear the entire horde, so each capture matters.": "Spieler 2 · Figur auf g8 auswählen → Nach f6 ziehen. Der Ritter entfernt diese fortgeschrittene Bauer. Schwarz muss die gesamte Horde zu reinigen, so dass jeder Fang zählt.",
+        "Player 1 · Select piece on g5 → Move to f6. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Figur auf g5 auswählen → Nach f6 ziehen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4381,7 +4389,11 @@
       "game_ui_rules": "Toca una pieza marcada y luego una casilla resaltada. Vuelve a tocar la pieza elegida para desmarcarla. Al llegar con un peón a la última fila, elige dama, torre, alfil o caballo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Las blancas comienzan con 36 peones y sin rey. Las blancas ganan dando mate al rey negro. Las negras ganan capturando todas las piezas blancas, incluso los peones que hayan coronado."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Las blancas comienzan con 36 peones y sin rey. Las blancas ganan dando mate al rey negro. Las negras ganan capturando todas las piezas blancas, incluso los peones que hayan coronado.",
+        "White wins by checkmating Black’s king.": "Las blancas ganan dando mate al rey negro.",
+        "Player 1 · Select piece on f5 → Move to f6. Advance a horde pawn to press into the royal army’s space. White wins by checkmating the black king.": "Jugador 1 · Seleccionar pieza en f5 → Mover a f6. Avance un peón horda para presionar en el espacio del ejército real. Blanco gana por jaquemating el rey negro.",
+        "Player 2 · Select piece on g8 → Move to f6. The knight removes that advanced pawn. Black needs to clear the entire horde, so each capture matters.": "Jugador 2 · Seleccionar pieza en g8 → Mover a f6. El caballero quita ese peón avanzado. Negro necesita limpiar toda la horda, así que cada captura importa.",
+        "Player 1 · Select piece on g5 → Move to f6. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Seleccionar pieza en g5 → Mover a f6. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4419,7 +4431,11 @@
       "game_ui_rules": "Touchez une pièce marquée, puis une case en surbrillance. Touchez de nouveau la pièce sélectionnée pour annuler le choix. Lorsqu’un pion atteint la dernière rangée, choisissez une dame, une tour, un fou ou un cavalier.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Les Blancs commencent avec 36 pions et aucun roi. Ils gagnent en mettant le roi noir échec et mat. Les Noirs gagnent en prenant toutes les pièces blanches, y compris les pions promus."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "Les Blancs commencent avec 36 pions et aucun roi. Ils gagnent en mettant le roi noir échec et mat. Les Noirs gagnent en prenant toutes les pièces blanches, y compris les pions promus.",
+        "White wins by checkmating Black’s king.": "Ils gagnent en mettant le roi noir échec et mat.",
+        "Player 1 · Select piece on f5 → Move to f6. Advance a horde pawn to press into the royal army’s space. White wins by checkmating the black king.": "Joueur 1 · Choisir la pièce en f5 → Déplacer en f6. Avancez un pion horde pour presser dans l'espace de l'armée royale. Blanc gagne en cochant le roi noir.",
+        "Player 2 · Select piece on g8 → Move to f6. The knight removes that advanced pawn. Black needs to clear the entire horde, so each capture matters.": "Joueur 2 · Choisir la pièce en g8 → Déplacer en f6. Le chevalier enlève ce pion avancé. Le noir doit nettoyer toute la horde, donc chaque capture compte.",
+        "Player 1 · Select piece on g5 → Move to f6. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Choisir la pièce en g5 → Déplacer en f6. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4457,7 +4473,11 @@
       "game_ui_rules": "चिह्नित मोहरे पर और फिर चमकते हुए लक्ष्य खाने पर टैप करें। चयन हटाने के लिए चुने हुए मोहरे पर फिर टैप करें। प्यादा अंतिम पंक्ति पर पहुँचे, तो वज़ीर, हाथी, ऊँट या घोड़ा चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "सफ़ेद 36 प्यादों से शुरू करता है और उसके पास राजा नहीं है। वह काले राजा को मात देकर जीतता है। काला सफ़ेद के सभी मोहरे, पदोन्नत प्यादों समेत, मारकर जीतता है।"
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "सफ़ेद 36 प्यादों से शुरू करता है और उसके पास राजा नहीं है। वह काले राजा को मात देकर जीतता है। काला सफ़ेद के सभी मोहरे, पदोन्नत प्यादों समेत, मारकर जीतता है।",
+        "White wins by checkmating Black’s king.": "वह काले राजा को मात देकर जीतता है।",
+        "Player 1 · Select piece on f5 → Move to f6. Advance a horde pawn to press into the royal army’s space. White wins by checkmating the black king.": "खिलाड़ी 1 · f5 की गोटी चुनें → f6 पर चलें. शाही सेना के स्थान पर जाने के लिए एक पैदल पैदल जाकर दूसरी ओर ले जाएँ ।",
+        "Player 2 · Select piece on g8 → Move to f6. The knight removes that advanced pawn. Black needs to clear the entire horde, so each capture matters.": "खिलाड़ी 2 · g8 की गोटी चुनें → f6 पर चलें. यह जगह, एक बड़े पैदल के साथ ले जाती है ।",
+        "Player 1 · Select piece on g5 → Move to f6. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · g5 की गोटी चुनें → f6 पर चलें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4495,7 +4515,11 @@
       "game_ui_rules": "Toque numa peça marcada e depois numa casa destacada. Toque novamente na peça escolhida para desfazer a seleção. Quando um peão chegar à última fileira, escolha dama, torre, bispo ou cavalo.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "As brancas começam com 36 peões e sem rei. Vencem ao dar xeque-mate ao rei preto. As pretas vencem ao capturar todas as peças brancas, incluindo os peões promovidos."
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "As brancas começam com 36 peões e sem rei. Vencem ao dar xeque-mate ao rei preto. As pretas vencem ao capturar todas as peças brancas, incluindo os peões promovidos.",
+        "White wins by checkmating Black’s king.": "Vencem ao dar xeque-mate ao rei preto.",
+        "Player 1 · Select piece on f5 → Move to f6. Advance a horde pawn to press into the royal army’s space. White wins by checkmating the black king.": "Jogador 1 · Selecionar peça em f5 → Mover para f6. Avance um peão horda para pressionar no espaço do exército real. Branco ganha por chequemar o rei negro.",
+        "Player 2 · Select piece on g8 → Move to f6. The knight removes that advanced pawn. Black needs to clear the entire horde, so each capture matters.": "Jogador 2 · Selecionar peça em g8 → Mover para f6. O cavaleiro remove aquele peão avançado, o preto precisa de limpar toda a horda, por isso cada captura importa.",
+        "Player 1 · Select piece on g5 → Move to f6. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Selecionar peça em g5 → Mover para f6. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4533,7 +4557,11 @@
       "game_ui_rules": "先点按有标记的棋子，再点按高亮的目标格。再次点按已选棋子可取消选择。兵到达底线时，选择升变为后、车、象或马。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "白方开局有36个兵，没有王。白方将死黑王即获胜。黑方吃掉白方所有棋子（包括已升变的兵）即获胜。"
+        "White starts with 36 pawns and no king. White wins by checkmating Black’s king. Black wins by capturing every White piece, including any promoted pawns.": "白方开局有36个兵，没有王。白方将死黑王即获胜。黑方吃掉白方所有棋子（包括已升变的兵）即获胜。",
+        "White wins by checkmating Black’s king.": "白方将死黑王即获胜。",
+        "Player 1 · Select piece on f5 → Move to f6. Advance a horde pawn to press into the royal army’s space. White wins by checkmating the black king.": "玩家 1 · 选择 f5 上的棋子 → 移到 f6. 白党通过检查黑国王赢得了胜利。",
+        "Player 2 · Select piece on g8 → Move to f6. The knight removes that advanced pawn. Black needs to clear the entire horde, so each capture matters.": "玩家 2 · 选择 g8 上的棋子 → 移到 f6. 骑士要清除那个先进棋子 黑人要清除整个部落 所以每个抓捕都很重要",
+        "Player 1 · Select piece on g5 → Move to f6. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · 选择 g5 上的棋子 → 移到 f6. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4565,5 +4593,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-horde_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-horde_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "White wins by checkmating Black’s king."
+      },
+      {
+        "text": "Player 1 · Select piece on f5 → Move to f6. Advance a horde pawn to press into the royal army’s space. White wins by checkmating the black king.",
+        "move": {
+          "from": 37,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on g8 → Move to f6. The knight removes that advanced pawn. Black needs to clear the entire horde, so each capture matters.",
+        "move": {
+          "from": 62,
+          "to": 45,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on g5 → Move to f6. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
+        "move": {
+          "from": 38,
+          "to": 45,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

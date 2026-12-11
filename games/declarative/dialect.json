@@ -2659,7 +2659,12 @@
         "How to play": "كيفية اللعب",
         "Invent words for your shared language: everyone proposes a word card and the group votes for the best one.": "اخترعوا كلمات للغتكم المشتركة: يقترح كل لاعب بطاقة كلمة ويصوّت الجميع لأفضلها.",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "After 3 rounds the highest score wins; ties share the win.": "بعد 3 جولات تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
+        "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "اللاعب 1 · ★3. اختر بطاقة كلمة كاقتراح للغة المشتركة. تعتمد قيمتها على تصويت المجموعة.",
+        "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "اللاعب 2 · ●4. أرسل كلمة أخرى ممكنة. سوف تتنافس المقترحات عندما يصوت الجميع.",
+        "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "اللاعب 3 · ◆3. تمنح البطاقة الأكثر أصواتًا صاحبها نقطة (ويسجل كل أصحاب البطاقات المتعادلة).",
+        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "اللاعب 1 · A: ●4. تمنح البطاقة الأكثر أصواتًا صاحبها نقطة (ويسجل كل أصحاب البطاقات المتعادلة)."
       },
       "client_strings": {
         "hand_title": "بطاقات كلماتك",
@@ -2697,7 +2702,12 @@
         "How to play": "So wird gespielt",
         "Invent words for your shared language: everyone proposes a word card and the group votes for the best one.": "Erfindet Wörter für eure gemeinsame Sprache: Jeder schlägt eine Wortkarte vor, und die Gruppe wählt die beste.",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "After 3 rounds the highest score wins; ties share the win.": "Nach 3 Runden gewinnt die höchste Punktzahl; bei Gleichstand teilen sich die Spieler den Sieg.",
+        "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "Spieler 1 · ★3. Wählen Sie eine Wortkarte als Vorschlag für die gemeinsame Sprache. Ihr Wert hängt von der Abstimmung der Gruppe ab.",
+        "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "Spieler 2 · ●4. Die Vorschläge werden konkurrieren, wenn alle abstimmen.",
+        "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Spieler 3 · ◆3. Die Karte mit den meisten Stimmen bringt ihrem Besitzer 1 Punkt (alle Gleichplatzierten punkten).",
+        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Spieler 1 · A: ●4. Die Karte mit den meisten Stimmen bringt ihrem Besitzer 1 Punkt (alle Gleichplatzierten punkten)."
       },
       "client_strings": {
         "hand_title": "Deine Wortkarten",
@@ -2735,7 +2745,12 @@
         "How to play": "Cómo jugar",
         "Invent words for your shared language: everyone proposes a word card and the group votes for the best one.": "Inventad palabras para vuestra lengua compartida: todos proponen una carta de palabra y el grupo vota la mejor.",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "After 3 rounds the highest score wins; ties share the win.": "Tras 3 rondas gana la puntuación más alta; los empates comparten la victoria.",
+        "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "Jugador 1 · ★3. Elija una tarjeta de palabra como propuesta para el idioma compartido. Su valor depende del voto del grupo.",
+        "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "Jugador 2 · ●4. Presenta otra palabra posible: las propuestas competirán cuando todos voten.",
+        "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Jugador 3 · ◆3. La carta con más votos da 1 punto a su dueño (puntúan todos los empatados).",
+        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Jugador 1 · A: ●4. La carta con más votos da 1 punto a su dueño (puntúan todos los empatados)."
       },
       "client_strings": {
         "hand_title": "Tus cartas de palabra",
@@ -2773,7 +2788,12 @@
         "How to play": "Comment jouer",
         "Invent words for your shared language: everyone proposes a word card and the group votes for the best one.": "Inventez des mots pour votre langue commune : chacun propose une carte mot et le groupe vote pour la meilleure.",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "After 3 rounds the highest score wins; ties share the win.": "Après 3 manches, le meilleur score gagne ; les égalités partagent la victoire.",
+        "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "Joueur 1 · ★3. Choisissez une carte de mots comme proposition pour la langue partagée. Sa valeur dépend du vote du groupe.",
+        "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "Joueur 2 · ●4. Soumettre un autre mot possible. Les propositions seront en compétition lorsque tout le monde votera.",
+        "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Joueur 3 · ◆3. La carte la plus votée rapporte 1 point à son propriétaire (tous les ex æquo marquent).",
+        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Joueur 1 · A: ●4. La carte la plus votée rapporte 1 point à son propriétaire (tous les ex æquo marquent)."
       },
       "client_strings": {
         "hand_title": "Vos cartes mot",
@@ -2811,7 +2831,12 @@
         "How to play": "कैसे खेलें",
         "Invent words for your shared language: everyone proposes a word card and the group votes for the best one.": "अपनी साझा भाषा के लिए शब्द गढ़ें: हर कोई एक शब्द-पत्ता प्रस्तावित करता है और समूह सबसे अच्छे को वोट देता है।",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "After 3 rounds the highest score wins; ties share the win.": "3 राउंड के बाद सबसे ऊँचा अंक जीतता है; बराबरी पर जीत साझा होती है।",
+        "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "खिलाड़ी 1 · ★3. साझा भाषा के लिए एक शब्द कार्ड चुनें ।",
+        "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "खिलाड़ी 2 · ●4. एक और संभव शब्द प्रस्तुत करें ।",
+        "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "खिलाड़ी 3 · ◆3. सबसे ज़्यादा वोट वाला पत्ता अपने मालिक को 1 अंक देता है (बराबर वाले सभी मालिक अंक पाते हैं)।",
+        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "खिलाड़ी 1 · A: ●4. सबसे ज़्यादा वोट वाला पत्ता अपने मालिक को 1 अंक देता है (बराबर वाले सभी मालिक अंक पाते हैं)।"
       },
       "client_strings": {
         "hand_title": "आपके शब्द-पत्ते",
@@ -2849,7 +2874,12 @@
         "How to play": "Como jogar",
         "Invent words for your shared language: everyone proposes a word card and the group votes for the best one.": "Inventem palavras para a vossa língua partilhada: todos propõem uma carta de palavra e o grupo vota na melhor.",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "After 3 rounds the highest score wins; ties share the win.": "Após 3 rondas ganha a pontuação mais alta; os empates partilham a vitória.",
+        "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "Jogador 1 · ★3. Escolha um cartão de palavra como uma proposta para a língua compartilhada. Seu valor depende do voto do grupo.",
+        "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "Jogador 2 · ●4. Apresentar mais uma palavra possível. As propostas vão competir quando todos votarem.",
+        "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Jogador 3 · ◆3. A carta mais votada dá 1 ponto ao dono (todos os empatados pontuam).",
+        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "Jogador 1 · A: ●4. A carta mais votada dá 1 ponto ao dono (todos os empatados pontuam)."
       },
       "client_strings": {
         "hand_title": "As suas cartas de palavra",
@@ -2887,7 +2917,12 @@
         "How to play": "玩法",
         "Invent words for your shared language: everyone proposes a word card and the group votes for the best one.": "为你们共有的语言创造词语：每人提出一张词语牌，大家为最好的一张投票。",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "After 3 rounds the highest score wins; ties share the win.": "3轮后得分最高者获胜；平局时共同获胜。",
+        "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.": "玩家 1 · ★3. 选择一个字卡作为共享语言的推荐。 其价值取决于该组的投票。",
+        "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.": "玩家 2 · ●4. 提议在每个人投票时都会竞争。",
+        "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).": "玩家 3 · ◆3. 得票最多的牌为其主人得1分（并列的主人都得分）。",
+        "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).": "玩家 1 · A: ●4. 得票最多的牌为其主人得1分（并列的主人都得分）。"
       },
       "client_strings": {
         "hand_title": "你的词语牌",
@@ -2917,5 +2952,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dialect"
+  "game_addition_request_id_and_secret": "unpublished-example-dialect",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "After 3 rounds the highest score wins; ties share the win."
+      },
+      {
+        "text": "Player 1 · ★3. Choose a word card as a proposal for the shared language. Its value depends on the group’s vote.",
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "text": "Player 2 · ●4. Submit another possible word. The proposals will compete when everyone votes.",
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "text": "Player 3 · ◆3. The card with the most votes scores 1 point for its owner (every tied owner scores).",
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "text": "Player 1 · A: ●4. The card with the most votes scores 1 point for its owner (every tied owner scores).",
+        "move": {
+          "vote": 1
+        }
+      }
+    ]
+  }
 }

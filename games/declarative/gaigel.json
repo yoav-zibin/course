@@ -5345,7 +5345,11 @@
         "Five cards each from a double 48-card pack (ace, ten, king, queen, jack, seven — two copies of each). The next card is turned up for trump and lies under the stock.": "Cinco cartas para cada uno de una baraja doble de 48 cartas (as, diez, rey, reina, jota, siete — dos copias de cada una). La siguiente carta se voltea como triunfo y queda bajo el mazo.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser. The first to 101 points wins at once.": "Gana bazas para capturar cartas: los ases valen 11, los dieces 10, los reyes 4, las reinas 3, las jotas 2. Tras cada baza, el ganador roba primero una carta del mazo y luego el perdedor. El primero en llegar a 101 puntos gana al instante.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. You may also exchange the seven of trumps for the turned-up trump card, or close the stock — but a closer who does not reach 101 loses.": "Al salir, una vez que hayas ganado una baza, puedes declarar un rey y una reina del mismo palo: un matrimonio vale 20, o 40 en triunfo. También puedes cambiar el siete de triunfo por la carta de triunfo volteada, o cerrar el mazo — pero quien cierra y no llega a 101 pierde.",
-        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "En la primera baza no se puede jugar triunfo. Mientras quede mazo puedes jugar cualquier carta; cuando se acabe o se cierre, debes seguir el palo y superar la carta de salida si puedes, o jugar triunfo si no puedes seguir."
+        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "En la primera baza no se puede jugar triunfo. Mientras quede mazo puedes jugar cualquier carta; cuando se acabe o se cierre, debes seguir el palo y superar la carta de salida si puedes, o jugar triunfo si no puedes seguir.",
+        "The first to 101 points wins at once.": "El primero en llegar a 101 puntos gana al instante.",
+        "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "Jugador 1 · Jugar 7♣. Liderar un club bajo para disputar un truco sin arriesgar un as o diez. Esas cartas son valiosas cuando son capturadas.",
+        "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "Jugador 2 · Jugar 7♠. El jugador puede responder con otro palo. Compruebe si es triunfo para ver qué carta gana y quién gana primero. Ganó P1.",
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Jugador 1 · Pareja ♦ +40 → Jugar K♠. Al salir, una vez que hayas ganado una baza, puedes declarar un rey y una reina del mismo palo: un matrimonio vale 20, o 40 en triunfo."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5445,7 +5449,11 @@
         "Five cards each from a double 48-card pack (ace, ten, king, queen, jack, seven — two copies of each). The next card is turned up for trump and lies under the stock.": "Cinq cartes chacun dans un double jeu de 48 cartes (as, dix, roi, dame, valet, sept — deux exemplaires de chaque). La carte suivante est retournée pour l'atout et reste sous le talon.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser. The first to 101 points wins at once.": "Gagnez des levées pour capturer des cartes : les as valent 11, les dix 10, les rois 4, les dames 3, les valets 2. Après chaque levée, le gagnant pioche d'abord, puis le perdant. Le premier à 101 points gagne immédiatement.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. You may also exchange the seven of trumps for the turned-up trump card, or close the stock — but a closer who does not reach 101 loses.": "En entamant, après avoir gagné une levée, vous pouvez déclarer un roi et une dame de la même couleur : un mariage vaut 20, ou 40 à l'atout. Vous pouvez aussi échanger le sept d'atout contre la carte d'atout retournée, ou fermer le talon — mais qui ferme sans atteindre 101 perd.",
-        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "On ne peut pas jouer atout à la première levée. Tant qu'il reste du talon, vous pouvez jouer n'importe quelle carte ; une fois le talon épuisé ou fermé, vous devez fournir la couleur et battre la carte entamée si possible, ou couper si vous ne pouvez pas fournir."
+        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "On ne peut pas jouer atout à la première levée. Tant qu'il reste du talon, vous pouvez jouer n'importe quelle carte ; une fois le talon épuisé ou fermé, vous devez fournir la couleur et battre la carte entamée si possible, ou couper si vous ne pouvez pas fournir.",
+        "The first to 101 points wins at once.": "Le premier à 101 points gagne immédiatement.",
+        "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "Joueur 1 · Jouer 7♣. Dirigez un club à faible niveau pour contester un truc sans risquer un as ou dix. Ces cartes sont précieuses quand elles sont capturées.",
+        "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "Joueur 2 · Jouer 7♠. Le joueur peut répondre avec un autre costume. Vérifiez si c'est un atout pour voir quelle carte gagne et qui tire en premier. Pli à P1.",
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Joueur 1 · Couple ♦ +40 → Jouer K♠. En entamant, après avoir gagné une levée, vous pouvez déclarer un roi et une dame de la même couleur : un mariage vaut 20, ou 40 à l'atout."
       },
       "client_strings": {
         "cards_score": "Cartes : {mine} – {theirs}",
@@ -5545,7 +5553,11 @@
         "Five cards each from a double 48-card pack (ace, ten, king, queen, jack, seven — two copies of each). The next card is turned up for trump and lies under the stock.": "Jeder erhält fünf Karten aus einem doppelten Blatt mit 48 Karten (Ass, Zehn, König, Dame, Bube, Sieben — je zwei Exemplare). Die nächste Karte wird als Trumpf aufgeschlagen und liegt unter dem Stapel.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser. The first to 101 points wins at once.": "Gewinne Stiche, um Karten einzusammeln: Asse zählen 11, Zehnen 10, Könige 4, Damen 3, Buben 2. Nach jedem Stich zieht zuerst der Gewinner eine Karte vom Stapel, dann der Verlierer. Wer zuerst 101 Punkte erreicht, gewinnt sofort.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. You may also exchange the seven of trumps for the turned-up trump card, or close the stock — but a closer who does not reach 101 loses.": "Beim Ausspielen darfst du, sobald du einen Stich gewonnen hast, einen König und eine Dame derselben Farbe ansagen: Eine Hochzeit zählt 20, in Trumpf 40. Du kannst auch den Trumpf-Siebener gegen die aufgeschlagene Trumpfkarte tauschen oder den Stapel schließen — wer aber schließt und keine 101 erreicht, verliert.",
-        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "Zum ersten Stich darf kein Trumpf gespielt werden. Solange der Stapel reicht, darfst du jede Karte spielen; ist er aufgebraucht oder geschlossen, musst du Farbe bedienen und die angespielte Karte nach Möglichkeit übertreffen oder trumpfen, wenn du die Farbe nicht hast."
+        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "Zum ersten Stich darf kein Trumpf gespielt werden. Solange der Stapel reicht, darfst du jede Karte spielen; ist er aufgebraucht oder geschlossen, musst du Farbe bedienen und die angespielte Karte nach Möglichkeit übertreffen oder trumpfen, wenn du die Farbe nicht hast.",
+        "The first to 101 points wins at once.": "Wer zuerst 101 Punkte erreicht, gewinnt sofort.",
+        "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "Spieler 1 · 7♣ spielen. Führen Sie einen niedrigen Club, um einen Stich zu konkurrieren, ohne ein Ass oder zehn. Diese Karten sind wertvoll, wenn sie gefangen.",
+        "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "Spieler 2 · 7♠ spielen. Der Spieler kann mit einer anderen Farbe antworten. Prüfen Sie, ob es Trumpf ist, um zu sehen, welche Karte gewinnt und wer zuerst zieht. Stich an P1.",
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Spieler 1 · Paar ♦ +40 → K♠ spielen. Beim Ausspielen darfst du, sobald du einen Stich gewonnen hast, einen König und eine Dame derselben Farbe ansagen: Eine Hochzeit zählt 20, in Trumpf 40."
       },
       "client_strings": {
         "cards_score": "Karten: {mine} – {theirs}",
@@ -5645,7 +5657,11 @@
         "Five cards each from a double 48-card pack (ace, ten, king, queen, jack, seven — two copies of each). The next card is turned up for trump and lies under the stock.": "Cinco cartas para cada um de um baralho duplo de 48 cartas (ás, dez, rei, dama, valete, sete — duas cópias de cada). A carta seguinte é virada como trunfo e fica sob o monte.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser. The first to 101 points wins at once.": "Ganhe vazas para capturar cartas: ases valem 11, dez valem 10, reis 4, damas 3, valetes 2. Após cada vaza, o vencedor compra primeiro do monte e depois o perdedor. O primeiro a chegar a 101 pontos vence na hora.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. You may also exchange the seven of trumps for the turned-up trump card, or close the stock — but a closer who does not reach 101 loses.": "Ao sair, depois de ganhar uma vaza, você pode declarar um rei e uma dama do mesmo naipe: um casamento vale 20, ou 40 em trunfo. Você também pode trocar o sete de trunfo pela carta de trunfo virada, ou fechar o monte — mas quem fecha e não chega a 101 perde.",
-        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "Na primeira vaza não se pode jogar trunfo. Enquanto houver monte, você pode jogar qualquer carta; quando ele acabar ou for fechado, deve seguir o naipe e superar a carta de saída se puder, ou jogar trunfo se não puder seguir."
+        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "Na primeira vaza não se pode jogar trunfo. Enquanto houver monte, você pode jogar qualquer carta; quando ele acabar ou for fechado, deve seguir o naipe e superar a carta de saída se puder, ou jogar trunfo se não puder seguir.",
+        "The first to 101 points wins at once.": "O primeiro a chegar a 101 pontos vence na hora.",
+        "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "Jogador 1 · Jogar 7♣. Leve um clube baixo para disputar um truque sem arriscar um ás ou dez.",
+        "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "Jogador 2 · Jogar 7♠. O jogador pode responder com outro fato. Verifique se é trunfo para ver que carta ganha e quem empata primeiro. P1 levou a vaza.",
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "Jogador 1 · Par ♦ +40 → Jogar K♠. Ao sair, depois de ganhar uma vaza, você pode declarar um rei e uma dama do mesmo naipe: um casamento vale 20, ou 40 em trunfo."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5745,7 +5761,11 @@
         "Five cards each from a double 48-card pack (ace, ten, king, queen, jack, seven — two copies of each). The next card is turned up for trump and lies under the stock.": "每人发五张牌，牌组为双份48张（尖、十、国王、王后、杰克、七，每种两张）。下一张牌翻开作为主牌，放在牌堆下面。",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser. The first to 101 points wins at once.": "赢墩来俘获牌：尖值11分，十值10分，国王4分，王后3分，杰克2分。每墩之后，赢家先从牌堆摸牌，然后输家摸牌。先达到101分的人立即获胜。",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. You may also exchange the seven of trumps for the turned-up trump card, or close the stock — but a closer who does not reach 101 loses.": "领出时，只要你赢过一墩，就可以宣告同花色的国王和王后：婚配得20分，主花色婚配得40分。你也可以用主牌七交换翻开的主牌，或者封牌堆——但封牌堆者若没达到101分就输。",
-        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "第一墩不能出主牌。牌堆还有牌时可以任意出牌；牌堆摸完或封堆后，必须跟花色并尽量大过领出的牌，跟不了花色时必须出主牌。"
+        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "第一墩不能出主牌。牌堆还有牌时可以任意出牌；牌堆摸完或封堆后，必须跟花色并尽量大过领出的牌，跟不了花色时必须出主牌。",
+        "The first to 101 points wins at once.": "先达到101分的人立即获胜。",
+        "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "玩家 1 · 打出 7♣. 低级俱乐部领队在不冒A或A10风险的情况下 与骗局比赛。这些卡片在被俘时很值钱。",
+        "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "玩家 2 · 打出 7♠. 玩家可以用另一套西装回答。 检查一下看哪张牌赢谁先画谁先画谁先。 P1 赢得此墩.",
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "玩家 1 · 配对 ♦ +40 → 打出 K♠. 领出时，只要你赢过一墩，就可以宣告同花色的国王和王后：婚配得20分，主花色婚配得40分。"
       },
       "client_strings": {
         "cards_score": "牌分：{mine} – {theirs}",
@@ -5845,7 +5865,11 @@
         "Five cards each from a double 48-card pack (ace, ten, king, queen, jack, seven — two copies of each). The next card is turned up for trump and lies under the stock.": "दोहरी 48-कार्ड गड्डी से प्रत्येक को पाँच कार्ड (इक्का, दस, राजा, रानी, गुलाम, सात — प्रत्येक की दो प्रतियाँ)। अगला कार्ड ट्रम्प के लिए पलटा जाता है और तालोन के नीचे रहता है।",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser. The first to 101 points wins at once.": "कार्ड लेने के लिए चालें जीतें: इक्का 11, दस 10, राजा 4, रानी 3, गुलाम 2। हर चाल के बाद विजेता पहले तालोन से कार्ड लेता है, फिर हारने वाला। जो पहले 101 अंक पहुँचता है, वह तुरंत जीतता है।",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. You may also exchange the seven of trumps for the turned-up trump card, or close the stock — but a closer who does not reach 101 loses.": "शुरुआत करते समय, एक चाल जीतने के बाद, आप एक ही रंग के राजा और रानी की घोषणा कर सकते हैं: विवाह के 20 अंक, ट्रम्प में 40। आप ट्रम्प का सात पलटे हुए ट्रम्प कार्ड से बदल भी सकते हैं, या तालोन बंद कर सकते हैं — लेकिन जो बंद करता है और 101 तक नहीं पहुँचता, वह हारता है।",
-        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "पहली चाल में ट्रम्प नहीं खेला जा सकता। जब तक तालोन है, कोई भी कार्ड खेल सकते हैं; उसके समाप्त या बंद होने पर आपको उसी रंग का कार्ड खेलना होगा और हो सके तो चली गई कार्ड को हराना होगा, या रंग न हो तो ट्रम्प खेलना होगा।"
+        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "पहली चाल में ट्रम्प नहीं खेला जा सकता। जब तक तालोन है, कोई भी कार्ड खेल सकते हैं; उसके समाप्त या बंद होने पर आपको उसी रंग का कार्ड खेलना होगा और हो सके तो चली गई कार्ड को हराना होगा, या रंग न हो तो ट्रम्प खेलना होगा।",
+        "The first to 101 points wins at once.": "जो पहले 101 अंक पहुँचता है, वह तुरंत जीतता है।",
+        "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "खिलाड़ी 1 · 7♣ खेलें. एक कम क्लब को एक चाल जीतने के लिए नेतृत्व एक इक्का या दस को बिना जोखिम के. वे कार्ड मूल्यवान हैं जब जीत लिया.",
+        "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "खिलाड़ी 2 · 7♠ खेलें. खिलाड़ी को अन्य सूट के साथ जवाब दे सकता है. जाँचें कि कौन सा कार्ड जीता है और कौन सा पहले आकर्षित करता है. P1 ने बाज़ी जीती.",
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "खिलाड़ी 1 · जोड़ी ♦ +40 → K♠ खेलें. शुरुआत करते समय, एक चाल जीतने के बाद, आप एक ही रंग के राजा और रानी की घोषणा कर सकते हैं: विवाह के 20 अंक, ट्रम्प में 40।"
       },
       "client_strings": {
         "cards_score": "कार्ड: {mine} – {theirs}",
@@ -5945,7 +5969,11 @@
         "Five cards each from a double 48-card pack (ace, ten, king, queen, jack, seven — two copies of each). The next card is turned up for trump and lies under the stock.": "خمس بطاقات لكل لاعب من مجموعة مزدوجة من 48 بطاقة (آس، عشرة، ملك، ملكة، ولد، سبعة — نسختان من كل منها). تُقلب البطاقة التالية لتكون الرابح وتوضع تحت المخزون.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser. The first to 101 points wins at once.": "اربح الجولات لالتقاط البطاقات: الآس بـ11، والعشرة بـ10، والملك بـ4، والملكة بـ3، والولد بـ2. بعد كل جولة يسحب الفائز أولاً من المخزون ثم الخاسر. أول من يصل إلى 101 نقطة يفوز فوراً.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. You may also exchange the seven of trumps for the turned-up trump card, or close the stock — but a closer who does not reach 101 loses.": "عند بدء الجولة، وبعد أن تفوز بجولة، يمكنك إعلان ملك وملكة من نفس اللون: الزواج بـ20 نقطة، أو 40 في لون الرابح. يمكنك أيضاً استبدال سبعة الرابح ببطاقة الرابح المقلوبة، أو إغلاق المخزون — لكن من يغلق ولا يصل إلى 101 يخسر.",
-        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "لا يجوز لعب الرابح في الجولة الأولى. ما دام المخزون موجوداً يمكنك لعب أي بطاقة؛ وعند نفاده أو إغلاقه يجب اتباع اللون وتجاوز البطاقة المبدوء بها إن أمكن، أو لعب الرابح إن لم تستطع الاتباع."
+        "No trump may be played to the first trick. While the stock lasts you may play any card; once it is gone or closed, you must follow suit and beat the led card if you can, or trump if you cannot follow.": "لا يجوز لعب الرابح في الجولة الأولى. ما دام المخزون موجوداً يمكنك لعب أي بطاقة؛ وعند نفاده أو إغلاقه يجب اتباع اللون وتجاوز البطاقة المبدوء بها إن أمكن، أو لعب الرابح إن لم تستطع الاتباع.",
+        "The first to 101 points wins at once.": "أول من يصل إلى 101 نقطة يفوز فوراً.",
+        "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.": "اللاعب 1 · العب 7♣. يؤدي نادي منخفض لمنافسة خدعة دون المخاطرة الآس أو عشرة. هذه البطاقات ذات قيمة عند القبض عليها.",
+        "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.": "اللاعب 2 · العب 7♠. يمكن للاعب الإجابة ببدلة أخرى. تحقق مما إذا كان ترامب هو معرفة أي بطاقة يفوز ومن الذي يرسم أولاً. أخذها P1.",
+        "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.": "اللاعب 1 · زوج ♦ +40 → العب K♠. عند بدء الجولة، وبعد أن تفوز بجولة، يمكنك إعلان ملك وملكة من نفس اللون: الزواج بـ20 نقطة، أو 40 في لون الرابح."
       },
       "client_strings": {
         "cards_score": "البطاقات: {mine} – {theirs}",
@@ -6192,5 +6220,34 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first to 101 points wins at once."
+      },
+      {
+        "text": "Player 1 · Play 7♣. Lead a low club to contest a trick without risking an ace or ten. Those cards are valuable when captured.",
+        "move": {
+          "type": "play",
+          "card": "7C"
+        }
+      },
+      {
+        "text": "Player 2 · Play 7♠. The player can answer with another suit. Check whether it is trump to see which card wins and who draws first. P1 took it.",
+        "move": {
+          "type": "play",
+          "card": "7S"
+        }
+      },
+      {
+        "text": "Player 1 · Pair ♦ +40 → Play K♠. On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps.",
+        "move": {
+          "type": "play",
+          "marry": "D",
+          "card": "KS"
+        }
+      }
+    ]
   }
 }

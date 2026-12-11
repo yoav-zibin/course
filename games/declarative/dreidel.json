@@ -807,7 +807,11 @@
       "game_ui_rules": "لكل لاعب أربع قطع ويضع واحدة في الوسط. نون لا يفعل شيئًا؛ جيميل يأخذ الكل؛ هي يأخذ النصف بالتقريب لأعلى؛ شين يدفع واحدة. عند فراغ الوعاء يدفع الجميع مجددًا. من تنفد قطعه يخسر.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "لكل لاعب أربع قطع ويضع واحدة في الوسط. نون لا يفعل شيئًا؛ جيميل يأخذ الكل؛ هي يأخذ النصف بالتقريب لأعلى؛ شين يدفع واحدة. عند فراغ الوعاء يدفع الجميع مجددًا. من تنفد قطعه يخسر.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Collect chips from the shared pot and keep enough to stay in play.": "جمع رقائق من وعاء مشترك والحفاظ على ما يكفي للبقاء في اللعب.",
+        "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "اللاعب 1 · أدر الدريدل\nتدور لتحديد الإجراء. الوجه ، بدلاً من اختيار الحصة ، يقرر ما يحدث للوعاء.",
+        "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "اللاعب 2 · أدر الدريدل\nيدور اللاعب التالي مع الوعاء المحدث. تحقق مما إذا كانت النتيجة تدفع ، أو تأخذ رقائق أو تتركها بمفردها.",
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "اللاعب 1 · أدر الدريدل\nتدور مرة أخرى. وعاء كامل يجعل الوجه الفائز أكثر قيمة."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -838,7 +842,11 @@
       "game_ui_rules": "Jeder hat vier Chips und legt einen in die Mitte. Drehe: Nun tut nichts; Gimel nimmt alles; Hei die aufgerundete Hälfte; Schin zahlt einen. Bei leerem Topf zahlen alle erneut ein. Ohne Chips scheidet man aus.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "Jeder hat vier Chips und legt einen in die Mitte. Drehe: Nun tut nichts; Gimel nimmt alles; Hei die aufgerundete Hälfte; Schin zahlt einen. Bei leerem Topf zahlen alle erneut ein. Ohne Chips scheidet man aus.",
-        "How to play": "Spielanleitung"
+        "How to play": "Spielanleitung",
+        "Collect chips from the shared pot and keep enough to stay in play.": "Sammeln Sie Chips aus dem gemeinsamen Pot und halten Sie genug, um im Spiel zu bleiben.",
+        "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "Spieler 1 · Dreidel drehen\nDrehen, um die Aktion zu bestimmen. Das Gesicht, anstatt eine Wahl des Einsatzes, entscheidet, was mit dem Topf passiert.",
+        "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "Spieler 2 · Dreidel drehen\nDer nächste Spieler dreht mit dem aktualisierten Pot. Überprüfen Sie, ob das Ergebnis zahlt sich aus, nimmt Chips oder lässt sie allein.",
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Spieler 1 · Dreidel drehen\nDrehen Sie sich noch mal. Ein voller Topf macht ein gewinnendes Gesicht wertvoller."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -869,7 +877,11 @@
       "game_ui_rules": "Cada jugador tiene cuatro fichas y aporta una al centro. Gira por turnos: nun nada; gimel toma todo; hei la mitad redondeando arriba; shin paga una. Si el bote queda vacío, todos aportan una. Sin fichas quedas eliminado; gana el otro.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "Cada jugador tiene cuatro fichas y aporta una al centro. Gira por turnos: nun nada; gimel toma todo; hei la mitad redondeando arriba; shin paga una. Si el bote queda vacío, todos aportan una. Sin fichas quedas eliminado; gana el otro.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Collect chips from the shared pot and keep enough to stay in play.": "Recoger fichas de la olla compartida y mantener lo suficiente para permanecer en el juego.",
+        "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "Jugador 1 · Girar el dreidel\nGirar para determinar la acción. La cara, en lugar de una elección de estaca, decide lo que le pasa a la olla.",
+        "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "Jugador 2 · Girar el dreidel\nEl siguiente jugador gira con el bote actualizado. Compruebe si el resultado paga, toma fichas o los deja solos.",
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Jugador 1 · Girar el dreidel\nGira otra vez. Un bote lleno hace una cara ganadora más valiosa."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -900,7 +912,11 @@
       "game_ui_rules": "Chaque joueur a quatre jetons et en mise un au centre. Tournez : nun ne fait rien ; gimel prend tout ; hei prend la moitié arrondie au-dessus ; shin paie un. Pot vide : chacun remet un. Sans jetons, on est éliminé.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "Chaque joueur a quatre jetons et en mise un au centre. Tournez : nun ne fait rien ; gimel prend tout ; hei prend la moitié arrondie au-dessus ; shin paie un. Pot vide : chacun remet un. Sans jetons, on est éliminé.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Collect chips from the shared pot and keep enough to stay in play.": "Recueillir des jetons dans le pot partagé et garder assez pour rester en jeu.",
+        "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "Joueur 1 · Lancer la toupie\nTourner pour déterminer l'action. Le visage, plutôt qu'un choix de mise, décide ce qui arrive au pot.",
+        "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "Joueur 2 · Lancer la toupie\nLe prochain joueur tourne avec le pot mis à jour. Vérifiez si le résultat paie, prend des jetons ou les laisse seuls.",
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Joueur 1 · Lancer la toupie\nEncore un tour. Un pot complet rend un visage gagnant plus précieux."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -931,7 +947,11 @@
       "game_ui_rules": "हर खिलाड़ी के चार चिप हैं, एक बीच में रखें। बारी से घुमाएँ: नून कुछ नहीं, गिमेल पूरा पॉट, हेई आधा ऊपर पूर्णांक, शिन एक देता है। खाली पॉट पर सब फिर एक दें। बिना चिप वाला बाहर; दूसरा जीतता है।",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "हर खिलाड़ी के चार चिप हैं, एक बीच में रखें। बारी से घुमाएँ: नून कुछ नहीं, गिमेल पूरा पॉट, हेई आधा ऊपर पूर्णांक, शिन एक देता है। खाली पॉट पर सब फिर एक दें। बिना चिप वाला बाहर; दूसरा जीतता है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Collect chips from the shared pot and keep enough to stay in play.": "साझा कटोरे से चिप्स इकट्ठा करें और खेल में रहने के लिए पर्याप्त रखें।",
+        "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "खिलाड़ी 1 · ड्रेडल घुमाएँ\nकार्रवाई को निर्धारित करने के लिए स्पिन करें। चेहरा, स्टैक का चयन करने के बजाय, यह तय करता है कि कटोरे में क्या होता है।",
+        "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "खिलाड़ी 2 · ड्रेडल घुमाएँ\nअगला खिलाड़ी अपडेट किए गए कटोरे के साथ स्पिन करता है। जांचें कि क्या परिणाम भुगतान करता है, चिप्स लेता है या उन्हें अकेले छोड़ देता है।",
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "खिलाड़ी 1 · ड्रेडल घुमाएँ\nफिर से स्पिन एक पूर्ण कटोरा एक विजेता चेहरा अधिक मूल्यवान बनाता है।"
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -962,7 +982,11 @@
       "game_ui_rules": "Cada jogador tem quatro fichas e coloca uma no centro. Gire: nun nada; gimel pega tudo; hei metade arredondada para cima; shin paga uma. Pote vazio exige nova entrada. Sem fichas, o jogador é eliminado.",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "Cada jogador tem quatro fichas e coloca uma no centro. Gire: nun nada; gimel pega tudo; hei metade arredondada para cima; shin paga uma. Pote vazio exige nova entrada. Sem fichas, o jogador é eliminado.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Collect chips from the shared pot and keep enough to stay in play.": "Recolha fichas do pote compartilhado e manter o suficiente para permanecer em jogo.",
+        "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "Jogador 1 · Girar o dreidel\nGire para determinar a ação. O rosto, em vez de uma escolha de estaca, decide o que acontece com o pote.",
+        "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "Jogador 2 · Girar o dreidel\nO próximo jogador gira com o pote atualizado. Verifique se o resultado paga, toma fichas ou deixa-las sozinhas.",
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "Jogador 1 · Girar o dreidel\nGire novamente. Um pote cheio faz uma cara vencedora mais valioso."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -993,7 +1017,11 @@
       "game_ui_rules": "每人四枚筹码，先各放一枚到中央。轮流旋转：nun不动，gimel取走全部，hei取一半向上取整，shin放一枚。中央为空时各再放一枚。筹码用尽者出局，对手获胜。",
       "tutorial_strings": {
         "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.": "每人四枚筹码，先各放一枚到中央。轮流旋转：nun不动，gimel取走全部，hei取一半向上取整，shin放一枚。中央为空时各再放一枚。筹码用尽者出局，对手获胜。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Collect chips from the shared pot and keep enough to stay in play.": "收集共享锅里的薯片 并保持足够 继续玩耍。",
+        "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.": "玩家 1 · 转动陀螺\n旋转来确定动作 。脸,而不是选择赌注, 来决定锅的下场。",
+        "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.": "玩家 2 · 转动陀螺\n下一个玩家会与更新的锅旋转。 检查结果是否有利, 是否取用芯片或留下他们 。",
+        "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.": "玩家 1 · 转动陀螺\n再转一圈满锅能让赢的面孔更值钱"
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1018,5 +1046,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dreidel"
+  "game_addition_request_id_and_secret": "unpublished-example-dreidel",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect chips from the shared pot and keep enough to stay in play.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Spin dreidel\nSpin to determine the action. The face, rather than a choice of stake, decides what happens to the pot.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Player 2 · Spin dreidel\nThe next player spins with the updated pot. Check whether the result pays in, takes chips or leaves them alone.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Spin dreidel\nSpin again. A full pot makes a winning face more valuable.",
+        "move": {
+          "a": "roll"
+        }
+      }
+    ]
+  }
 }

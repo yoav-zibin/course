@@ -1408,7 +1408,17 @@
       "game_ui_rules": "أدخل كلمة واحدة واضغط على إدخال أو تم، ثم أرسل التلميح. تبقى تلميحات الجولتين على اللوحة. للتصويت اختر لاعبًا آخر وأكّد اختيارك. إذا كنت الجاسوس يمكنك في دور التصويت اختيار مكان وتأكيده. التخمين الخاطئ ينهي المباراة.",
       "tutorial_strings": {
         "Hint like an insider, vote like a detective, and never say the location out loud.": "لمّح كعارف، وصوّت كمحقق، ولا تقل المكان بصوت عالٍ أبدًا.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues.": "يريد المطلعون التعرف على الجاسوس. الجاسوس يريد أن يمتزج أو يستنتج الموقع السري من القرائن.",
+        "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "اللاعب 1 · “busy”. الجاسوس يقدم فكرة واسعة، مشغول، لأن الموقع غير معروف. فكرة غامضة أكثر أمانا ولكن قد تجذب الشكوك.",
+        "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "اللاعب 2 · “menu”. القائمة تشير إلى الموقع دون تسميته صراحة. المطلعين يريدون التعرف على بعضهم البعض دون مساعدة الجاسوس كثيرا.",
+        "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "اللاعب 3 · “table”. يعزز الجدول الإعداد المشترك ولكنه لا يزال يناسب أكثر من مكان واحد.",
+        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "اللاعب 1 · “queue”. قائمة الانتظار تعكس فكرة الحشد. لاحظ ما إذا كان الدليل يوضح المعرفة أو يكرر فقط ما تضمنه الآخرون.",
+        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "اللاعب 2 · “plate”. اللوحة أكثر تحديدا، لذلك يساعد المطلعين على التعرف على بعضهم البعض ولكن يضيق إمكانيات الجاسوس.",
+        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "اللاعب 3 · “service”. الخدمة تناسب نفس الموقع. المجموعة لديها الآن جولتين من القرائن للمقارنة.",
+        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "اللاعب 1 · صوّت لـ P2 → أكّد التصويت لـ P2. الجاسوس يصوت للاعب آخر لإبعاد الشك",
+        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "اللاعب 2 · صوّت لـ P1 → أكّد التصويت لـ P1. صوت من الداخل للاعب الذي بقيت خيوطه واسعة.",
+        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "اللاعب 3 · صوّت لـ P1 → أكّد التصويت لـ P1. التصويت الأخير يعطي الجاسوس الأغلبية. وقد أدت القرائن المجموعة إلى اللاعب الصحيح."
       },
       "client_strings": {
         "title": "سقوط الجاسوس",
@@ -1477,7 +1487,17 @@
       "game_ui_rules": "Gib ein Wort ein und drücke Eingabe oder Fertig. Sende dann den Hinweis. Auf dem Brett bleiben die Hinweise beider Runden sichtbar. Wähle zum Abstimmen eine andere Person und bestätige. Als Spion kannst du in deinem Abstimmungszug einen Ort wählen und bestätigen. Ein falscher Tipp beendet das Spiel.",
       "tutorial_strings": {
         "Hint like an insider, vote like a detective, and never say the location out loud.": "Deute an wie ein Eingeweihter, stimme ab wie ein Detektiv und sprich den Ort nie laut aus.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues.": "Die Insider wollen den Spion identifizieren, sich in den geheimen Ort einmischen oder ihn aus den Hinweisen ableiten.",
+        "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "Spieler 1 · “busy”. Der Spion bietet einen breiten Hinweis, beschäftigt, weil der Ort unbekannt ist. Ein vager Hinweis ist sicherer, kann aber Verdacht gewinnen.",
+        "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "Spieler 2 · “menu”. Menü schlägt den Ort vor, ohne ihn direkt zu nennen. Die Insider wollen einander erkennen, ohne dem Spion zu viel zu helfen.",
+        "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "Spieler 3 · “table”. Tabelle verstärkt die gemeinsame Einstellung, passt aber immer noch mehr als ein Platz.",
+        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "Spieler 1 · “queue”. Warteschlange hallt der Massenidee nach. Beachtet, ob ein Hinweis Wissen demonstriert oder einfach wiederholt, was andere angedeutet haben.",
+        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "Spieler 2 · “plate”. Die Platte ist spezifischer, so dass sie den Insidern hilft, sich gegenseitig zu identifizieren, aber die Möglichkeiten für den Spion beschränkt.",
+        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "Spieler 3 · “service”. Service passt an den gleichen Ort. Die Gruppe hat jetzt zwei Runden von Hinweisen zu vergleichen.",
+        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "Spieler 1 · Für P2 stimmen → Stimme für P2 bestätigen. Der Spion stimmt für einen anderen Spieler, um den Verdacht abzulenken.",
+        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "Spieler 2 · Für P1 stimmen → Stimme für P1 bestätigen. Ein Insider stimmt für den Spieler, dessen Hinweise breit geblieben sind.",
+        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "Spieler 3 · Für P1 stimmen → Stimme für P1 bestätigen. Die letzte Abstimmung gibt dem Spion eine Mehrheit. Die Hinweise haben die Gruppe zum richtigen Spieler geführt."
       },
       "client_strings": {
         "title": "Spyfall",
@@ -1546,7 +1566,17 @@
       "game_ui_rules": "Escribe una palabra y pulsa Intro o Listo. Después, envía tu pista. El tablero guarda las pistas de ambas rondas. Para votar, elige a otra persona y confirma. En tu turno de votación, si eres el espía, puedes elegir y confirmar un lugar. Si fallas, acaba la partida.",
       "tutorial_strings": {
         "Hint like an insider, vote like a detective, and never say the location out loud.": "Insinúa como un enterado, vota como un detective y nunca digas el lugar en voz alta.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues.": "Los informantes quieren identificar al espía, y el espía quiere mezclarse o deducir la ubicación secreta de las pistas.",
+        "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "Jugador 1 · “busy”. El espía ofrece una pista amplia, ocupado, porque la ubicación es desconocida. Una pista vaga es más segura, pero puede atraer sospechas.",
+        "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "Jugador 2 · “menu”. Menú sugiere la ubicación sin nombrarlo directamente. Los internos quieren reconocerse unos a otros sin ayudar al espía demasiado.",
+        "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "Jugador 3 · “table”. La tabla refuerza el ajuste compartido, pero todavía se ajusta a más de un lugar.",
+        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "Jugador 1 · “queue”. La cola se hace eco de la idea de la multitud. Observe si una pista demuestra conocimiento o simplemente repite lo que otros han implicado.",
+        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "Jugador 2 · “plate”. La placa es más específica, por lo que ayuda a los internos a identificarse entre sí pero reduce las posibilidades para el espía.",
+        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "Jugador 3 · “service”. El servicio encaja en la misma ubicación. El grupo ahora tiene dos rondas de pistas para comparar.",
+        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "Jugador 1 · Votar por P2 → Confirmar voto por P2. El espía vota por otro jugador para desviar sospechas.",
+        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "Jugador 2 · Votar por P1 → Confirmar voto por P1. Un interno vota por el jugador cuyas pistas se mantuvieron amplias.",
+        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "Jugador 3 · Votar por P1 → Confirmar voto por P1. El último voto da al espía una mayoría. Las pistas han llevado al grupo al jugador correcto."
       },
       "client_strings": {
         "title": "Spyfall",
@@ -1615,7 +1645,17 @@
       "game_ui_rules": "Saisissez un mot et appuyez sur Entrée ou Terminé. Envoyez ensuite votre indice. Le plateau conserve les indices des deux tours. Pour voter, choisissez une autre personne et confirmez. À votre tour de vote, si vous êtes l’espion, vous pouvez choisir et confirmer un lieu. Une erreur met fin à la partie.",
       "tutorial_strings": {
         "Hint like an insider, vote like a detective, and never say the location out loud.": "Insinuez en initié, votez en détective, et ne dites jamais le lieu à voix haute.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues.": "Les initiés veulent identifier l'espion. L'espion veut se fondre dans ou déduire l'emplacement secret des indices.",
+        "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "Joueur 1 · “busy”. L'espion offre un indice large, occupé, parce que l'emplacement est inconnu. Un indice vague est plus sûr, mais peut attirer la suspicion.",
+        "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "Joueur 2 · “menu”. Menu suggère l'emplacement sans le nommer clairement. Les initiés veulent se reconnaître les uns les autres sans trop aider l'espion.",
+        "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "Joueur 3 · “table”. La table renforce le cadre partagé mais convient toujours à plus d'un endroit.",
+        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "Joueur 1 · “queue”. La file d'attente fait écho à l'idée de foule. Notez si un indice démontre la connaissance ou se contente de répéter ce que d'autres ont laissé entendre.",
+        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "Joueur 2 · “plate”. La plaque est plus spécifique, donc elle aide les initiés à s'identifier les uns les autres mais réduit les possibilités pour l'espion.",
+        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "Joueur 3 · “service”. Le service est au même endroit. Le groupe a maintenant deux séries d'indices à comparer.",
+        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "Joueur 1 · Voter pour P2 → Confirmer le vote pour P2. L'espion vote pour un autre joueur pour détourner les soupçons.",
+        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "Joueur 2 · Voter pour P1 → Confirmer le vote pour P1. Un initié vote pour le joueur dont les indices restent larges.",
+        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "Joueur 3 · Voter pour P1 → Confirmer le vote pour P1. Le dernier vote donne à l'espion une majorité. Les indices ont conduit le groupe au bon joueur."
       },
       "client_strings": {
         "title": "Spyfall",
@@ -1684,7 +1724,17 @@
       "game_ui_rules": "एक शब्द लिखें और Enter या पूर्ण दबाएँ, फिर संकेत भेजें। दोनों दौर के संकेत बोर्ड पर रहते हैं। वोट देने के लिए किसी और खिलाड़ी को चुनें और पुष्टि करें। जासूस अपनी वोट की बारी में इसके बजाय जगह चुनकर पुष्टि कर सकता है। गलत अंदाज़े से खेल खत्म होता है।",
       "tutorial_strings": {
         "Hint like an insider, vote like a detective, and never say the location out loud.": "जानकार की तरह संकेत दें, जासूस की तरह वोट दें और जगह कभी ज़ोर से न कहें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues.": "जासूसों का पता लगाना चाहते हैं ।",
+        "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "खिलाड़ी 1 · “busy”. जासूस एक बड़े सुराग पेश करता है, क्योंकि स्थान अज्ञात है ।",
+        "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "खिलाड़ी 2 · “menu”. मेन्यू संकेत करता है कि बिना नामकरण के स्थान को स्पष्ट रूप से सूचित करें ।",
+        "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "खिलाड़ी 3 · “table”. लेकिन एक से ज़्यादा जगह पर, तालिका में एक - से - ज़्यादा मामले होते हैं ।",
+        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "खिलाड़ी 1 · “queue”. लोगों के विचार को दोहराना शुरू कीजिए ।",
+        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "खिलाड़ी 2 · “plate”. इसलिए यह अंदरूनी समझ में आता है, मगर जासूसों के लिए यह मुमकिन नहीं कि वे अपने अंदर की जाँच करें ।",
+        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "खिलाड़ी 3 · “service”. सेवा समान स्थान पर है. समूह अब संकेत के दो दौरों के है तुलना करने के लिए.",
+        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "खिलाड़ी 1 · P2 को वोट दें → P2 के लिए वोट पक्का करें. संदेहों को नज़रअंदाज़ करने के लिए एक अन्य खिलाड़ी के लिए जासूस वोट.",
+        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "खिलाड़ी 2 · P1 को वोट दें → P1 के लिए वोट पक्का करें. खिलाड़ी के लिए एक भीतरी वोट जिसके सुराग विस्तृत रहे.",
+        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "खिलाड़ी 3 · P1 को वोट दें → P1 के लिए वोट पक्का करें. अंतिम वोट जासूसों को ज्यादा बताता है. सुरागों ने सही खिलाड़ी के लिए समूह का नेतृत्व किया है."
       },
       "client_strings": {
         "title": "स्पायफॉल",
@@ -1753,7 +1803,17 @@
       "game_ui_rules": "Escreve uma palavra e carrega em Enter ou Concluído. Envia depois a tua dica. O tabuleiro guarda as dicas das duas rondas. Para votar, escolhe outra pessoa e confirma. Se fores o espião, podes escolher e confirmar um local na tua vez de votar. Um palpite errado termina o jogo.",
       "tutorial_strings": {
         "Hint like an insider, vote like a detective, and never say the location out loud.": "Dê dicas como um insider, vote como um detetive e nunca diga o local em voz alta.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues.": "Os intitulados querem identificar o espião, o espião quer misturar-se ou deduzir a localização secreta das pistas.",
+        "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "Jogador 1 · “busy”. O espião oferece uma ampla pista, ocupada, porque a localização é desconhecida. Uma pista vaga é mais segura, mas pode atrair suspeitas.",
+        "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "Jogador 2 · “menu”. Menu sugere a localização sem nomeá-lo totalmente. Os insiders querem reconhecer-se uns aos outros sem ajudar o espião demais.",
+        "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "Jogador 3 · “table”. A mesa reforça o ambiente compartilhado, mas ainda se encaixa em mais de um lugar.",
+        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "Jogador 1 · “queue”. A fila faz eco à ideia da multidão. Note se uma pista demonstra conhecimento ou simplesmente repete o que outros têm implicado.",
+        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "Jogador 2 · “plate”. A placa é mais específica, por isso ajuda os insiders a identificar-se uns aos outros, mas reduz as possibilidades para o espião.",
+        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "Jogador 3 · “service”. O serviço se encaixa no mesmo local. O grupo agora tem duas rodadas de pistas para comparar.",
+        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "Jogador 1 · Votar em P2 → Confirmar voto em P2. O espião vota em outro jogador para desviar a suspeita.",
+        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "Jogador 2 · Votar em P1 → Confirmar voto em P1. Um infiltrado vota pelo jogador cujas pistas permaneceram amplas.",
+        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "Jogador 3 · Votar em P1 → Confirmar voto em P1. A última votação dá ao espião a maioria, as pistas levaram o grupo ao jogador certo."
       },
       "client_strings": {
         "title": "Spyfall",
@@ -1822,7 +1882,17 @@
       "game_ui_rules": "输入一个词，按回车或点按完成，然后发送提示。两轮提示都会保留在桌面上。投票时选择另一名玩家并确认。如果你是间谍，可以在自己的投票回合选择并确认一个地点。猜错即结束游戏。",
       "tutorial_strings": {
         "Hint like an insider, vote like a detective, and never say the location out loud.": "像知情者一样给提示，像侦探一样投票，永远不要大声说出地点。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues.": "内幕想要查出间谍 间谍想混进秘密地点",
+        "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.": "玩家 1 · “busy”. 间谍提供了一条广泛的线索,忙碌,因为地点未知。一个模糊的线索更安全,但可能会引起怀疑。",
+        "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.": "玩家 2 · “menu”. 菜单建议地点,但不给它直命名。内幕者希望彼此认识,而不会给间谍带来太多帮助。",
+        "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.": "玩家 3 · “table”. 表加强了共同环境,但仍然符合一个以上的地方。",
+        "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.": "玩家 1 · “queue”. 提示显示一个线索是否显示知识, 或只是重复其他人的暗示。",
+        "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.": "玩家 2 · “plate”. 这张牌更具体, 有助于内幕人士识别对方, 但却缩小间谍的可能性。",
+        "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.": "玩家 3 · “service”. 服务处的位置和地点相同 现在小组有两轮线索要比较",
+        "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.": "玩家 1 · 投票给 P2 → 确认投票给 P2. 间谍投票给另一个玩家 转移怀疑",
+        "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.": "玩家 2 · 投票给 P1 → 确认投票给 P1. 内幕人士投票支持 线索一直很宽广的玩家",
+        "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.": "玩家 3 · 投票给 P1 → 确认投票给 P1. 上一轮投票让间谍占多数 线索已经将小组引向了正确的球员"
       },
       "client_strings": {
         "title": "间谍危机",
@@ -2007,5 +2077,66 @@
       "location_19": "Castle"
     },
     "ui_code": "const LOCATIONS = [\"Beach\", \"Casino\", \"Circus Tent\", \"School\", \"Hospital\", \"Restaurant\", \"Airport\", \"Museum\", \"Theater\", \"Zoo\", \"Bank\", \"Hotel\", \"Farm\", \"Space Station\", \"Pirate Ship\", \"Ski Resort\", \"Library\", \"Bakery\", \"Gym\", \"Castle\"];\nconst WORDS = {\"title\": \"Spyfall\", \"vote_line\": \"{name} voted for {target}\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"hint_round\": \"Hint round {n} of 2\", \"vote_phase\": \"Vote for the spy\", \"your_turn\": \"Your turn\", \"turn_name\": \"{name} to play\", \"your_location\": \"Your location: {loc}\", \"you_are_spy\": \"You are the spy\", \"hint_column\": \"Hint {n}\", \"votes\": \"Votes\", \"hint_prompt\": \"Give a clue without naming the place.\", \"spy_hint_prompt\": \"Give a clue that sounds plausible.\", \"hint_invalid\": \"Enter one word, up to 40 characters.\", \"placeholder_hint\": \"One-word hint\", \"submit_hint\": \"Send hint\", \"vote_prompt\": \"Choose another player to accuse.\", \"spy_vote_prompt\": \"Accuse a player or guess the location.\", \"vote_for\": \"Vote for {name}\", \"confirm_vote\": \"Confirm vote for {name}\", \"guess_heading\": \"Guess the location\", \"guess_prompt\": \"A wrong guess ends the game.\", \"places_page\": \"Locations {n} of 2\", \"back_to_vote\": \"Back to voting\", \"confirm_guess\": \"Guess {loc}\", \"round_over\": \"Game over\", \"spy_wins\": \"The spy wins\", \"group_wins\": \"The group wins\", \"spy_reveal\": \"Spy: {name}\", \"location_reveal\": \"Secret location: {loc}\", \"guess_right\": \"Correct guess: {loc}\", \"guess_wrong\": \"Wrong guess: {loc}\", \"caught_by_vote\": \"The spy had the most votes.\", \"vote_tied\": \"The leading vote was tied.\", \"wrong_suspect\": \"Another player had the most votes.\", \"location_0\": \"Beach\", \"location_1\": \"Casino\", \"location_2\": \"Circus Tent\", \"location_3\": \"School\", \"location_4\": \"Hospital\", \"location_5\": \"Restaurant\", \"location_6\": \"Airport\", \"location_7\": \"Museum\", \"location_8\": \"Theater\", \"location_9\": \"Zoo\", \"location_10\": \"Bank\", \"location_11\": \"Hotel\", \"location_12\": \"Farm\", \"location_13\": \"Space Station\", \"location_14\": \"Pirate Ship\", \"location_15\": \"Ski Resort\", \"location_16\": \"Library\", \"location_17\": \"Bakery\", \"location_18\": \"Gym\", \"location_19\": \"Castle\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => player.name);\n    const name = seat => {\n      const letters = Array.from(names[seat] ?? '');\n      return letters.length > 15 ? letters.slice(0, 14).join('') + '…' : letters.join('');\n    };\n    const place = location => {\n      const index = LOCATIONS.indexOf(location);\n      return index < 0 ? location : t('location_' + index);\n    };\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      view.your_seat === view.seat && state.acting_for_player_index === view.seat;\n    const hinting = view.phase === 'hint';\n    const options = active ? view.options : [];\n    const canGuess = active && !hinting && view.you_are_spy && view.text_entry;\n    const key = [state.match_id, state.move_count, view.your_seat, view.seat, view.phase].join(':');\n    const carry = active && key === previous?.key;\n    let draft = carry && hinting ? previous.draft : '';\n    let vote = carry ? previous.vote : null;\n    let guess = carry && canGuess ? previous.guess : null;\n    let page = carry && canGuess ? previous.page : null;\n    let move;\n\n    if (active && hinting && event?.type === 'change' && event.id === 'hint') {\n      draft = String(event.value).trim();\n    }\n    const validHint = /^\\S+$/u.test(draft) && Array.from(draft).length <= 40;\n    if (active && hinting && tap === 'submit_hint' && validHint) move = {hint: draft};\n    const pickedVote = options.find(option => tap === 'vote_' + option.vote);\n    if (pickedVote && page === null) vote = pickedVote.vote;\n    if (page === null && tap === 'confirm_vote') move = options.find(option => option.vote === vote);\n    if (canGuess) {\n      if (tap === 'open_guess') {\n        page = 0;\n        vote = null;\n      } else if (tap === 'back_to_vote') {\n        page = null;\n        guess = null;\n      } else if (page !== null) {\n        const picked = LOCATIONS.findIndex((_, index) => tap === 'place_' + index);\n        if (picked >= 0 && Math.floor(picked / 10) === page) guess = picked;\n        if (tap === 'other_places') page = 1 - page;\n        if (tap === 'confirm_guess' && guess !== null) move = {guess_location: LOCATIONS[guess]};\n      }\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const muted = '#c0d1de';\n    const accent = '#ffcf8d';\n    const label = (id, text, x, y, size = 21, color = '#f0f5fa', width = 416) => {\n      const units = Array.from(text).reduce((sum, char) => sum + (/^[\\x00-\\x7F]$/.test(char) ? 0.9 : 1.15), 0);\n      scene.labels.push({id, text, x, y, font_size: Math.min(size, width / Math.max(1, units)), color});\n    };\n    const piece = (id, type, x, y) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, actions: []});\n    const button = (id, text, disabled = false) =>\n      scene.controls.push({id, label: text, kind: 'button', disabled});\n\n    if (page !== null) {\n      label('phase', t('guess_heading'), 22, 12, 27);\n      label('status', t('guess_prompt'), 22, 47, 21, accent);\n      label('places_page', t('places_page', {n: page + 1}), 22, 77, 18, muted);\n      LOCATIONS.slice(page * 10, page * 10 + 10).forEach((location, offset) => {\n        const index = page * 10 + offset;\n        const x = 121 + offset % 2 * 218;\n        const y = 128 + Math.floor(offset / 2) * 64;\n        const id = 'place_' + index;\n        const caption = place(location);\n        piece('card_' + index, guess === index ? 'place_selected' : 'place', x, y);\n        label('location_' + index, (guess === index ? '✓ ' : '') + caption,\n          x - 91, y - 13, 21, '#f0f5fa', 182);\n        scene.targets.push({id, board: 'main', position: {x, y}, aria_label: caption,\n          hit_area: {x: -103, y: -26, width: 206, height: 52}, color: '#00000000'});\n      });\n      button('other_places', t('places_page', {n: 2 - page}));\n      button('back_to_vote', t('back_to_vote'));\n      if (guess !== null) button('confirm_guess', t('confirm_guess', {loc: place(LOCATIONS[guess])}));\n    } else {\n      const tally = names.map((_, seat) => view.votes.filter(ballot => ballot.vote === seat).length);\n      const last = view.votes[view.votes.length - 1];\n      const guessed = last?.guess !== undefined;\n      const high = Math.max(...tally);\n      const tied = tally.filter(count => count === high).length > 1;\n      const finished = view.over && view.spy !== null;\n      let feedback = '';\n\n      if (finished) {\n        label('phase', t(view.spy_won ? 'spy_wins' : 'group_wins'), 22, 12, 27);\n        label('status', t('spy_reveal', {name: name(view.spy)}), 22, 46, 22, accent);\n        label('role', t('location_reveal', {loc: place(view.location)}), 22, 77, 22);\n        feedback = guessed ? t(view.spy_won ? 'guess_right' : 'guess_wrong', {loc: place(last.guess)}) :\n          t(!view.spy_won ? 'caught_by_vote' : tied ? 'vote_tied' : 'wrong_suspect');\n      } else if (over) {\n        label('phase', t('round_over'), 22, 12, 27);\n      } else {\n        const phase = hinting ? t('hint_round', {n: 1 + Math.floor(view.hints.length / names.length)}) : t('vote_phase');\n        label('phase', phase, 22, 12, 27);\n        label('status', active ? t('your_turn') : t('turn_name', {name: name(view.seat)}), 22, 46, 22, accent);\n        if (view.your_seat >= 0) {\n          label('role', view.you_are_spy ? t('you_are_spy') : t('your_location', {loc: place(view.your_location)}), 22, 77, 22);\n        }\n        if (active && hinting) {\n          feedback = t(draft && !validHint ? 'hint_invalid' : view.you_are_spy ? 'spy_hint_prompt' : 'hint_prompt');\n        } else if (active && !hinting && vote === null) {\n          feedback = t(canGuess ? 'spy_vote_prompt' : 'vote_prompt');\n        }\n      }\n\n      label('first_hints', t('hint_column', {n: 1}), 26, 151, 18, muted, 190);\n      label('second_hints', t('hint_column', {n: 2}), 230, 151, 18, muted, 142);\n      if (!hinting) label('vote_column', t('votes'), 365, 151, 18, muted, 70);\n      for (let seat = 0; seat < names.length; seat++) {\n        const y = 203 + seat * 66;\n        const type = vote === seat ? 'chosen' : !over && seat === view.seat ? 'current' : 'row';\n        piece('seat_' + seat, type, 230, y);\n        const actor = !over && seat === view.seat ? '▶ ' : '';\n        label('name_' + seat, actor + (seat + 1) + ' · ' + name(seat), 26, y - 24, 20, '#f0f5fa', 334);\n        const hints = view.hints.filter(hint => hint.seat === seat);\n        for (let round = 0; round < 2; round++) {\n          const word = hints[round]?.word ?? '–';\n          const letters = Array.from(word);\n          const lines = letters.length <= 16 ? [word] :\n            [letters.slice(0, 14), letters.slice(14, 28), letters.slice(28)]\n              .filter(line => line.length).map(line => line.join(''));\n          lines.forEach((line, index) => label('hint_' + seat + '_' + round + '_' + index,\n            line, round === 0 ? 26 : 230, y - 5 + index * 14,\n            lines.length > 1 ? 15 : 20, hints[round] ? accent : muted, 190));\n        }\n        if (!hinting) label('tally_' + seat, String(tally[seat]), 398, y - 24, 20);\n      }\n      if (!hinting && last?.vote !== undefined && !finished) {\n        label('last_vote', t('vote_line', {name: name(last.seat), target: name(last.vote)}), 22, 442, 20, muted);\n      }\n      if (feedback) label('feedback', feedback, 22, 111, 20, draft && !validHint ? '#ffab9b' : muted);\n\n      if (active && hinting) {\n        scene.controls.push({id: 'hint', kind: 'text', label: t('placeholder_hint'), value: draft});\n        button('submit_hint', t('submit_hint'), !validHint);\n      }\n      for (const option of options) {\n        const caption = t('vote_for', {name: names[option.vote]});\n        button('vote_' + option.vote, (vote === option.vote ? '✓ ' : '') + caption);\n      }\n      if (vote !== null) button('confirm_vote', t('confirm_vote', {name: names[vote]}));\n      if (canGuess) button('open_guess', t('guess_heading'));\n    }\n    return {scene, local_state: {key, draft, vote, page, guess}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The insiders want to identify the spy. The spy wants to blend in or deduce the secret location from the clues."
+      },
+      {
+        "text": "Player 1 · “busy”. The spy offers a broad clue, busy, because the location is unknown. A vague clue is safer but may attract suspicion.",
+        "move": {
+          "hint": "busy"
+        }
+      },
+      {
+        "text": "Player 2 · “menu”. Menu suggests the location without naming it outright. The insiders want to recognize one another without helping the spy too much.",
+        "move": {
+          "hint": "menu"
+        }
+      },
+      {
+        "text": "Player 3 · “table”. Table reinforces the shared setting but still fits more than one place.",
+        "move": {
+          "hint": "table"
+        }
+      },
+      {
+        "text": "Player 1 · “queue”. Queue echoes the crowd idea. Notice whether a clue demonstrates knowledge or merely repeats what others have implied.",
+        "move": {
+          "hint": "queue"
+        }
+      },
+      {
+        "text": "Player 2 · “plate”. Plate is more specific, so it helps the insiders identify one another but narrows the possibilities for the spy.",
+        "move": {
+          "hint": "plate"
+        }
+      },
+      {
+        "text": "Player 3 · “service”. Service fits the same location. The group now has two rounds of clues to compare.",
+        "move": {
+          "hint": "service"
+        }
+      },
+      {
+        "text": "Player 1 · Vote for P2 → Confirm vote for P2. The spy votes for another player to deflect suspicion.",
+        "move": {
+          "vote": 1
+        }
+      },
+      {
+        "text": "Player 2 · Vote for P1 → Confirm vote for P1. An insider votes for the player whose clues stayed broad.",
+        "move": {
+          "vote": 0
+        }
+      },
+      {
+        "text": "Player 3 · Vote for P1 → Confirm vote for P1. The last vote gives the spy a majority. The clues have led the group to the correct player.",
+        "move": {
+          "vote": 0
+        }
+      }
+    ]
   }
 }

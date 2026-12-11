@@ -1203,7 +1203,10 @@
       "game_ui_rules": "اضغط على مربع مضيء لتلوينه.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "لوّن خانة فارغة بالتناوب في خريطة 5×5. لا يجوز أن تحمل خانتان متجاورتان بضلع لونك معًا. التلامس بالزوايا مسموح. من يعجز عن التلوين يخسر."
+        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "لوّن خانة فارغة بالتناوب في خريطة 5×5. لا يجوز أن تحمل خانتان متجاورتان بضلع لونك معًا. التلامس بالزوايا مسموح. من يعجز عن التلوين يخسر.",
+        "Color empty cells without touching your own color along an edge. Leave the other player without a legal cell.": "لون الخلايا الفارغة دون لمس اللون الخاص بك على طول الحافة. اترك اللاعب الآخر دون خلية قانونية.",
+        "Color B2. Coloring B2 takes that cell away from both players. Its edge neighbors can no longer take your color.": "لوّن B2. التلوين B2 يأخذ تلك الخلية بعيدا عن كلا اللاعبين. لا يمكن لجيران الحافة بعد الآن أخذ لونك.",
+        "Color C2. The opponent can still use C2 because the adjacent B2 belongs to the other color. Think about which cells each move leaves free.": "لوّن C2. لا يزال بإمكان الخصم استخدام C2 لأن B2 المجاور ينتمي إلى اللون الآخر. فكر في الخلايا التي تتركها كل حركة حرة."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -1233,7 +1236,10 @@
       "game_ui_rules": "Tippe auf ein helles Feld, um es zu färben.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
-        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Färbe abwechselnd ein leeres Feld der 5×5-Karte. Über eine Kante benachbarte Felder dürfen nicht beide deine Farbe haben. Eckkontakt ist erlaubt. Wer kein Feld färben kann, verliert."
+        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Färbe abwechselnd ein leeres Feld der 5×5-Karte. Über eine Kante benachbarte Felder dürfen nicht beide deine Farbe haben. Eckkontakt ist erlaubt. Wer kein Feld färben kann, verliert.",
+        "Color empty cells without touching your own color along an edge. Leave the other player without a legal cell.": "Farbe leere Zellen, ohne Ihre eigene Farbe entlang einer Kante. Lassen Sie den anderen Spieler ohne eine legale Zelle.",
+        "Color B2. Coloring B2 takes that cell away from both players. Its edge neighbors can no longer take your color.": "B2 färben. Die Färbung B2 nimmt diese Zelle von beiden Spielern weg. Seine Rand Nachbarn können nicht mehr Ihre Farbe nehmen.",
+        "Color C2. The opponent can still use C2 because the adjacent B2 belongs to the other color. Think about which cells each move leaves free.": "C2 färben. Der Gegner kann C2 noch verwenden, weil die angrenzende B2 zur anderen Farbe gehört. Denken Sie daran, welche Zellen sich jeweils bewegen, lässt frei."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -1263,7 +1269,10 @@
       "game_ui_rules": "Toca una casilla iluminada para pintarla.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Por turnos colorea una casilla vacía del mapa de 5×5. Dos casillas con un lado común no pueden tener tu mismo color. Pueden tocarse en las esquinas. Pierde quien no pueda colorear."
+        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Por turnos colorea una casilla vacía del mapa de 5×5. Dos casillas con un lado común no pueden tener tu mismo color. Pueden tocarse en las esquinas. Pierde quien no pueda colorear.",
+        "Color empty cells without touching your own color along an edge. Leave the other player without a legal cell.": "Colore las celdas vacías sin tocar su propio color a lo largo de un borde. Deje el otro jugador sin una celda legal.",
+        "Color B2. Coloring B2 takes that cell away from both players. Its edge neighbors can no longer take your color.": "Pintar B2. Colorear B2 toma esa celda lejos de ambos jugadores. Sus vecinos de borde ya no pueden tomar su color.",
+        "Color C2. The opponent can still use C2 because the adjacent B2 belongs to the other color. Think about which cells each move leaves free.": "Pintar C2. El oponente todavía puede usar C2 porque el adyacente B2 pertenece al otro color. Piense en qué celdas cada movimiento deja libre."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -1293,7 +1302,10 @@
       "game_ui_rules": "Touchez une case éclairée pour la colorer.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
-        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Coloriez à tour de rôle une case vide du plan 5×5. Deux cases partageant un bord ne peuvent pas être de votre couleur. Les coins peuvent se toucher. Sans coup légal, vous perdez."
+        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Coloriez à tour de rôle une case vide du plan 5×5. Deux cases partageant un bord ne peuvent pas être de votre couleur. Les coins peuvent se toucher. Sans coup légal, vous perdez.",
+        "Color empty cells without touching your own color along an edge. Leave the other player without a legal cell.": "Couleur des cellules vides sans toucher votre propre couleur le long d'un bord. Laissez l'autre joueur sans cellule légale.",
+        "Color B2. Coloring B2 takes that cell away from both players. Its edge neighbors can no longer take your color.": "Colorer B2. Coloriage B2 enlève cette cellule aux deux joueurs. Ses voisins de bord ne peuvent plus prendre votre couleur.",
+        "Color C2. The opponent can still use C2 because the adjacent B2 belongs to the other color. Think about which cells each move leaves free.": "Colorer C2. L'adversaire peut encore utiliser C2 parce que le B2 adjacent appartient à l'autre couleur. Pensez à quelles cellules chaque mouvement laisse libre."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -1323,7 +1335,10 @@
       "game_ui_rules": "रंग भरने के लिए चमकते खाने पर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "5×5 नक्शे का एक खाली खाना बारी-बारी रंगें। साझा किनारे वाले दोनों खाने आपके रंग के नहीं हो सकते। कोने छू सकते हैं। वैध खाना न मिले तो हारते हैं।"
+        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "5×5 नक्शे का एक खाली खाना बारी-बारी रंगें। साझा किनारे वाले दोनों खाने आपके रंग के नहीं हो सकते। कोने छू सकते हैं। वैध खाना न मिले तो हारते हैं।",
+        "Color empty cells without touching your own color along an edge. Leave the other player without a legal cell.": "रंग रिक्त कक्षों को किनारे के साथ अपने स्वयं के रंग को छूने के बिना रंग दें. अन्य खिलाड़ी को बिना वैध कक्ष के छोड़ें.",
+        "Color B2. Coloring B2 takes that cell away from both players. Its edge neighbors can no longer take your color.": "B2 में रंग भरें. B2 का रंग है कि दोनों खिलाड़ियों से दूर है. इसके किनारे के पड़ोसी अब अपना रंग नहीं उठा सकते.",
+        "Color C2. The opponent can still use C2 because the adjacent B2 belongs to the other color. Think about which cells each move leaves free.": "C2 में रंग भरें. विरोधी अभी भी सी२ का उपयोग कर सकते हैं क्योंकि साथ ही केक बी2 दूसरे रंग का होता है ।"
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -1353,7 +1368,10 @@
       "game_ui_rules": "Toque numa casa clara para colori-la.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Pinte uma casa vazia do mapa 5×5 por turno. Casas com uma borda em comum não podem ter a sua mesma cor. Contato pelos cantos é permitido. Sem jogada, você perde."
+        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Pinte uma casa vazia do mapa 5×5 por turno. Casas com uma borda em comum não podem ter a sua mesma cor. Contato pelos cantos é permitido. Sem jogada, você perde.",
+        "Color empty cells without touching your own color along an edge. Leave the other player without a legal cell.": "Cor de células vazias sem tocar sua própria cor ao longo de uma borda. Deixe o outro jogador sem uma célula legal.",
+        "Color B2. Coloring B2 takes that cell away from both players. Its edge neighbors can no longer take your color.": "Colorir B2. Colorir B2 tira essa célula de ambos os jogadores. Seus vizinhos de borda não podem mais tirar a sua cor.",
+        "Color C2. The opponent can still use C2 because the adjacent B2 belongs to the other color. Think about which cells each move leaves free.": "Colorir C2. O adversário ainda pode usar C2 porque o B2 adjacente pertence à outra cor. Pense em que células cada movimento deixa livre."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -1383,7 +1401,10 @@
       "game_ui_rules": "点击亮色方格为它着色。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "轮流为5×5地图中的一个空格涂上自己的颜色。共边格子不能同为己方颜色，角接触允许。无合法涂色位置的一方输。"
+        "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "轮流为5×5地图中的一个空格涂上自己的颜色。共边格子不能同为己方颜色，角接触允许。无合法涂色位置的一方输。",
+        "Color empty cells without touching your own color along an edge. Leave the other player without a legal cell.": "颜色空格, 无需在边缘上触动您自己的颜色。 将其他玩家留无合法的单元格 。",
+        "Color B2. Coloring B2 takes that cell away from both players. Its edge neighbors can no longer take your color.": "给 B2 着色. 颜色 B2 将单元格从两个玩家的两边移开。 其边缘邻居无法再使用您的颜色 。",
+        "Color C2. The opponent can still use C2 because the adjacent B2 belongs to the other color. Think about which cells each move leaves free.": "给 C2 着色. 对手仍然可以使用 C2, 因为相邻的 B2 属于其它颜色。 想想哪个单元格移动时空闲 。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -1407,5 +1428,28 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-col"
+  "game_addition_request_id_and_secret": "unpublished-example-col",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Color empty cells without touching your own color along an edge. Leave the other player without a legal cell."
+      },
+      {
+        "text": "Color B2. Coloring B2 takes that cell away from both players. Its edge neighbors can no longer take your color.",
+        "move": {
+          "a": -1,
+          "b": 6,
+          "c": 0
+        }
+      },
+      {
+        "text": "Color C2. The opponent can still use C2 because the adjacent B2 belongs to the other color. Think about which cells each move leaves free.",
+        "move": {
+          "a": -1,
+          "b": 7,
+          "c": 0
+        }
+      }
+    ]
+  }
 }

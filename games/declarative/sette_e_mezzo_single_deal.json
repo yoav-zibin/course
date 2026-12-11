@@ -2155,7 +2155,10 @@
       "game_ui_rules": "تظهر القيمة الحالية بجوار يدك. عندما يبرز صفك، اختر اسحب ورقة أو توقّف. عند النهاية تُكشف الأوراق الأولى للآخرين ويظهر الفائزون والمجاميع النهائية.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
-        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "العب توزيعة واحدة على 2–5 مقاعد باستخدام A–7 وJ وQ وK من الأنواع الأربعة. الآس بنقطة واحدة، والبطاقات المرقّمة بقيمتها، وكل بطاقة مصوّرة بنصف نقطة. يبدأ كل مقعد بورقة خاصة، وتبقى الأوراق المسحوبة بعدها مكشوفة. اسحب ورقة أخرى أو توقّف. عند بلوغ 7½ ينتهي دورك تلقائيًا، وإذا تجاوزتها تخسر يدك. المقعد الأخير للمصرف، ويلعب بعد المنافسين. إذا تجاوز جميع المنافسين الحد، يفوز المصرف فورًا. وإلا يفوز كل منافس باقٍ إذا تفوق على المصرف أو إذا تجاوز المصرف الحد. التعادل لصالح المصرف. لا رهان في هذه التوزيعة."
+        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "العب توزيعة واحدة على 2–5 مقاعد باستخدام A–7 وJ وQ وK من الأنواع الأربعة. الآس بنقطة واحدة، والبطاقات المرقّمة بقيمتها، وكل بطاقة مصوّرة بنصف نقطة. يبدأ كل مقعد بورقة خاصة، وتبقى الأوراق المسحوبة بعدها مكشوفة. اسحب ورقة أخرى أو توقّف. عند بلوغ 7½ ينتهي دورك تلقائيًا، وإذا تجاوزتها تخسر يدك. المقعد الأخير للمصرف، ويلعب بعد المنافسين. إذا تجاوز جميع المنافسين الحد، يفوز المصرف فورًا. وإلا يفوز كل منافس باقٍ إذا تفوق على المصرف أو إذا تجاوز المصرف الحد. التعادل لصالح المصرف. لا رهان في هذه التوزيعة.",
+        "Get as close to seven and a half as you can without exceeding it.": "الحصول على أقرب ما إلى سبعة ونصف كما يمكنك دون تجاوز ذلك.",
+        "Stand with the first hand. This freezes its total and avoids busting on the next card.": "الوقوف مع اليد الأولى. هذا يتجمد مجموع وتجنب خرق على البطاقة التالية.",
+        "The opponent also stands. With both totals fixed, the higher unbusted hand wins.": "الخصم يقف أيضا. مع كل من المجاميع الثابتة ، يفوز اليد العليا غير المقيدة."
       },
       "client_strings": {
         "server_illegal_move": "نقلة غير قانونية",
@@ -2192,7 +2195,10 @@
       "game_ui_rules": "Bei deiner Hand steht die aktuelle Summe. Sobald deine Zeile markiert ist, wähle Karte ziehen oder Halten. Die ersten Karten der anderen werden am Ende aufgedeckt. Dann siehst du die Gewinner und Endwerte.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
-        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "Spielt eine Runde mit 2–5 Plätzen und A–7, B, D und K in allen vier Farben. Asse zählen 1, Zahlenkarten ihren Wert und jede Bildkarte ½. Jeder Platz erhält zuerst eine verdeckte Karte. Gezogene Karten liegen offen. Ziehe weiter oder halte. Bei genau 7½ endet dein Zug automatisch; über 7½ hast du dich überkauft. Der letzte Platz ist die Bank und spielt nach den anderen. Haben sich alle Gegner überkauft, gewinnt die Bank sofort. Andernfalls gewinnt jeder verbliebene Gegner, der die Bank übertrifft oder dessen Bank sich überkauft. Gleichstände gewinnt die Bank. In dieser Runde gibt es keine Einsätze."
+        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "Spielt eine Runde mit 2–5 Plätzen und A–7, B, D und K in allen vier Farben. Asse zählen 1, Zahlenkarten ihren Wert und jede Bildkarte ½. Jeder Platz erhält zuerst eine verdeckte Karte. Gezogene Karten liegen offen. Ziehe weiter oder halte. Bei genau 7½ endet dein Zug automatisch; über 7½ hast du dich überkauft. Der letzte Platz ist die Bank und spielt nach den anderen. Haben sich alle Gegner überkauft, gewinnt die Bank sofort. Andernfalls gewinnt jeder verbliebene Gegner, der die Bank übertrifft oder dessen Bank sich überkauft. Gleichstände gewinnt die Bank. In dieser Runde gibt es keine Einsätze.",
+        "Get as close to seven and a half as you can without exceeding it.": "So nah wie siebeneinhalb wie möglich, ohne es zu überschreiten.",
+        "Stand with the first hand. This freezes its total and avoids busting on the next card.": "Steh mit der ersten Hand. Dies friert seine Gesamtsumme und vermeidet Büsten auf der nächsten Karte.",
+        "The opponent also stands. With both totals fixed, the higher unbusted hand wins.": "Der Gegner steht auch. Mit beiden Gesamtsummen fixiert, gewinnt die höhere unbusted Hand."
       },
       "client_strings": {
         "server_illegal_move": "ungültiger Zug",
@@ -2229,7 +2235,10 @@
       "game_ui_rules": "Tu mano muestra su total. Cuando se resalte tu fila, elige Robar una carta o Plantarse. Las cartas iniciales de los demás se revelan al final, junto con los ganadores y los totales.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "Se juega un reparto de 2 a 5 puestos con A–7, J, Q y K de los cuatro palos. El as vale 1, las cartas numéricas su valor y cada figura ½. Cada puesto empieza con una carta privada. Las cartas robadas quedan a la vista. Puedes robar otra carta o plantarte. Si llegas a 7½, tu turno acaba automáticamente; si superas 7½, te pasas y pierdes la mano. El último puesto es la banca y juega después de los demás. Si todos sus rivales se pasan, la banca gana de inmediato. En otro caso, gana cada rival que siga en juego si supera a la banca o esta se pasa. La banca gana los empates. Este reparto se juega sin apuestas."
+        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "Se juega un reparto de 2 a 5 puestos con A–7, J, Q y K de los cuatro palos. El as vale 1, las cartas numéricas su valor y cada figura ½. Cada puesto empieza con una carta privada. Las cartas robadas quedan a la vista. Puedes robar otra carta o plantarte. Si llegas a 7½, tu turno acaba automáticamente; si superas 7½, te pasas y pierdes la mano. El último puesto es la banca y juega después de los demás. Si todos sus rivales se pasan, la banca gana de inmediato. En otro caso, gana cada rival que siga en juego si supera a la banca o esta se pasa. La banca gana los empates. Este reparto se juega sin apuestas.",
+        "Get as close to seven and a half as you can without exceeding it.": "Acércate lo más posible a siete y medio sin excederlo.",
+        "Stand with the first hand. This freezes its total and avoids busting on the next card.": "Estar de pie con la primera mano. Esto congela su total y evita reventar en la siguiente tarjeta.",
+        "The opponent also stands. With both totals fixed, the higher unbusted hand wins.": "El oponente también se mantiene. Con ambos totales fijos, la mano más alta sin romper gana."
       },
       "client_strings": {
         "server_illegal_move": "jugada ilegal",
@@ -2266,7 +2275,10 @@
       "game_ui_rules": "Votre main affiche son total. Quand votre rangée est en surbrillance, choisissez Tirer une carte ou Rester. Les premières cartes des autres sont révélées à la fin, avec les gagnants et les totaux.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "Jouez une donne à 2–5 places avec les A–7, V, D et R des quatre couleurs. L’as vaut 1, les cartes numérotées valent leur rang et chaque figure vaut ½. Chaque place reçoit d’abord une carte privée. Les cartes tirées restent visibles. Tirez de nouveau ou restez. À 7½, votre tour se termine automatiquement. Au-delà, vous perdez la main. La dernière place tient la banque et joue après les autres. Si tous ses adversaires dépassent 7½, la banque gagne aussitôt. Sinon, chaque adversaire encore en jeu gagne s’il dépasse la banque ou si celle-ci dépasse 7½. La banque remporte les égalités. Cette donne se joue sans mise."
+        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "Jouez une donne à 2–5 places avec les A–7, V, D et R des quatre couleurs. L’as vaut 1, les cartes numérotées valent leur rang et chaque figure vaut ½. Chaque place reçoit d’abord une carte privée. Les cartes tirées restent visibles. Tirez de nouveau ou restez. À 7½, votre tour se termine automatiquement. Au-delà, vous perdez la main. La dernière place tient la banque et joue après les autres. Si tous ses adversaires dépassent 7½, la banque gagne aussitôt. Sinon, chaque adversaire encore en jeu gagne s’il dépasse la banque ou si celle-ci dépasse 7½. La banque remporte les égalités. Cette donne se joue sans mise.",
+        "Get as close to seven and a half as you can without exceeding it.": "Obtenez aussi près de sept et demi que vous pouvez sans l'excéder.",
+        "Stand with the first hand. This freezes its total and avoids busting on the next card.": "Tenez-vous à la première main. Cela fige son total et évite de se faire sauter sur la carte suivante.",
+        "The opponent also stands. With both totals fixed, the higher unbusted hand wins.": "L'adversaire se tient aussi. Avec les deux totaux fixés, la main la plus élevée sans busted gagne."
       },
       "client_strings": {
         "server_illegal_move": "coup illégal",
@@ -2303,7 +2315,10 @@
       "game_ui_rules": "आपके हाथ के साथ उसका मौजूदा योग दिखता है। अपनी पंक्ति चमकने पर एक पत्ता लें या रुकें। अंत में दूसरों के पहले पत्ते, विजेता और अंतिम योग दिखते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "चारों सूट के A–7, J, Q और K से 2–5 सीटों पर एक डील खेलें। इक्का 1, अंक वाले पत्ते अपने अंक और हर तस्वीर वाला पत्ता ½ का है। हर सीट को पहले एक निजी पत्ता मिलता है। उसके बाद लिए गए पत्ते खुले रहते हैं। दूसरा पत्ता लें या रुकें। 7½ पर बारी अपने आप समाप्त होती है। 7½ से ऊपर जाने पर हाथ हार जाता है। आखिरी सीट बैंकर की है, जिसकी बारी बाकी खिलाड़ियों के बाद आती है। अगर सभी चुनौती देने वाले सीमा पार कर जाएँ, तो बैंकर तुरंत जीतता है। वरना बाकी खिलाड़ियों में से जो बैंकर से आगे हों, या बैंकर के सीमा पार करने पर बचे हों, वे जीतते हैं। बराबरी बैंकर जीतता है। इस डील में दाँव नहीं हैं।"
+        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "चारों सूट के A–7, J, Q और K से 2–5 सीटों पर एक डील खेलें। इक्का 1, अंक वाले पत्ते अपने अंक और हर तस्वीर वाला पत्ता ½ का है। हर सीट को पहले एक निजी पत्ता मिलता है। उसके बाद लिए गए पत्ते खुले रहते हैं। दूसरा पत्ता लें या रुकें। 7½ पर बारी अपने आप समाप्त होती है। 7½ से ऊपर जाने पर हाथ हार जाता है। आखिरी सीट बैंकर की है, जिसकी बारी बाकी खिलाड़ियों के बाद आती है। अगर सभी चुनौती देने वाले सीमा पार कर जाएँ, तो बैंकर तुरंत जीतता है। वरना बाकी खिलाड़ियों में से जो बैंकर से आगे हों, या बैंकर के सीमा पार करने पर बचे हों, वे जीतते हैं। बराबरी बैंकर जीतता है। इस डील में दाँव नहीं हैं।",
+        "Get as close to seven and a half as you can without exceeding it.": "आप बहुत से बिना यह के के करीब सात और आधा के रूप में हो जाओ.",
+        "Stand with the first hand. This freezes its total and avoids busting on the next card.": "पहले हाथ से खड़े रहिए ।",
+        "The opponent also stands. With both totals fixed, the higher unbusted hand wins.": "दोनों ही दृढ़, उच्च अनियंबित हाथ जीतता है ।"
       },
       "client_strings": {
         "server_illegal_move": "अमान्य चाल",
@@ -2340,7 +2355,10 @@
       "game_ui_rules": "Sua mão mostra o total atual. Quando sua linha estiver destacada, escolha Comprar uma carta ou Parar. As primeiras cartas dos outros são reveladas no fim, junto com os vencedores e os totais.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "Jogue uma distribuição com 2–5 lugares e as cartas A–7, J, Q e K dos quatro naipes. O ás vale 1, as cartas numéricas valem seu número e cada figura vale ½. Cada lugar começa com uma carta privada. As cartas compradas ficam à vista. Compre outra carta ou pare. Ao chegar a 7½, sua vez termina automaticamente. Acima de 7½, você estoura. O último lugar é a banca e joga depois dos desafiantes. Se todos eles estourarem, a banca vence imediatamente. Caso contrário, cada desafiante que ainda estiver na disputa vence se superar a banca ou se ela estourar. A banca vence os empates. A partida não envolve apostas."
+        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "Jogue uma distribuição com 2–5 lugares e as cartas A–7, J, Q e K dos quatro naipes. O ás vale 1, as cartas numéricas valem seu número e cada figura vale ½. Cada lugar começa com uma carta privada. As cartas compradas ficam à vista. Compre outra carta ou pare. Ao chegar a 7½, sua vez termina automaticamente. Acima de 7½, você estoura. O último lugar é a banca e joga depois dos desafiantes. Se todos eles estourarem, a banca vence imediatamente. Caso contrário, cada desafiante que ainda estiver na disputa vence se superar a banca ou se ela estourar. A banca vence os empates. A partida não envolve apostas.",
+        "Get as close to seven and a half as you can without exceeding it.": "Chega o mais perto de sete e meio que puderes sem exceder.",
+        "Stand with the first hand. This freezes its total and avoids busting on the next card.": "Fique de pé com a primeira mão. Isto congela o seu total e evita quebrar no próximo cartão.",
+        "The opponent also stands. With both totals fixed, the higher unbusted hand wins.": "O oponente também está. Com ambos os totais fixos, a mão maior não consumida ganha."
       },
       "client_strings": {
         "server_illegal_move": "jogada ilegal",
@@ -2377,7 +2395,10 @@
       "game_ui_rules": "你的手牌旁显示当前点数。轮到你时，你的区域会高亮，请选择抽一张牌或停牌。结束时会揭开其他玩家的第一张牌，并标出获胜者和最终点数。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "2 至 5 个座位玩一手牌，使用四种花色的 A–7、J、Q 和 K。A 计 1 点，数字牌按牌面计点，每张人头牌计 ½ 点。每个座位先拿一张只有自己能看的牌，此后抽到的牌公开。你可以继续抽牌或停牌。达到 7½ 点时自动结束回合，超过 7½ 点则爆牌。最后一个座位是庄家，在其他玩家之后行动。如果其他玩家全部爆牌，庄家立即获胜。否则，仍在本局中的玩家只要点数高于庄家，或庄家爆牌，即可获胜。平局归庄家。本局没有下注。"
+        "Play one deal with 2–5 seats using A–7, J, Q and K in all four suits. Aces count 1, number cards count their rank, and every court counts ½. Each seat starts with a private card. Draws are face up. Draw again or stand. Reaching 7½ ends your turn automatically. Going over 7½ busts your hand. The last seat is the banker and plays after the challengers. If they all bust, the banker wins immediately. Otherwise each challenger still in play wins by beating the banker or if the banker busts. The banker wins ties. This deal has no wagering.": "2 至 5 个座位玩一手牌，使用四种花色的 A–7、J、Q 和 K。A 计 1 点，数字牌按牌面计点，每张人头牌计 ½ 点。每个座位先拿一张只有自己能看的牌，此后抽到的牌公开。你可以继续抽牌或停牌。达到 7½ 点时自动结束回合，超过 7½ 点则爆牌。最后一个座位是庄家，在其他玩家之后行动。如果其他玩家全部爆牌，庄家立即获胜。否则，仍在本局中的玩家只要点数高于庄家，或庄家爆牌，即可获胜。平局归庄家。本局没有下注。",
+        "Get as close to seven and a half as you can without exceeding it.": "尽量接近7个半 且不超出它",
+        "Stand with the first hand. This freezes its total and avoids busting on the next card.": "站在第一手,它冻结了它的总数, 避免了下一张卡片被打碎。",
+        "The opponent also stands. With both totals fixed, the higher unbusted hand wins.": "对手也站立,两个总数都固定了, 高手就赢了"
       },
       "client_strings": {
         "server_illegal_move": "无效操作",
@@ -2498,5 +2519,24 @@
       "height": 454
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-sette_e_mezzo_single_deal"
+  "game_addition_request_id_and_secret": "unpublished-example-sette_e_mezzo_single_deal",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get as close to seven and a half as you can without exceeding it."
+      },
+      {
+        "text": "Stand with the first hand. This freezes its total and avoids busting on the next card.",
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "text": "The opponent also stands. With both totals fixed, the higher unbusted hand wins.",
+        "move": {
+          "action": "stand"
+        }
+      }
+    ]
+  }
 }

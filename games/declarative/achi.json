@@ -1050,7 +1050,10 @@
       "game_ui_rules": "تُظهر اللوحة النقاط التسع وقطع كلا اللاعبين. في دورك، اضغط نقطة فارغة لوضع قطعة. للتحريك، اضغط إحدى قطعك ثم اضغط نقطة مميزة لتحريكها إليها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Place four pieces, then slide along the lines. First to align three in a row wins.": "ضع أربع قطع ثم حرّكها على الخطوط. أول من يصفّ ثلاثًا في صف يفوز."
+        "Place four pieces, then slide along the lines. First to align three in a row wins.": "ضع أربع قطع ثم حرّكها على الخطوط. أول من يصفّ ثلاثًا في صف يفوز.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "العب في الموضع 2. إطلب نقطة فارغة للبدء بالبناء نحو خط من ثلاثة. لاحظ أي نقاط أخرى تقع على نفس الخط المحدد.",
+        "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "العب في الموضع 1. يختار الخصم نقطة مختلفة. كل نقطة محتلة هي مكان أقل لخطك الخاص.",
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "العب في الموضع 9. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1088,7 +1091,10 @@
       "game_ui_rules": "Das Brett zeigt die 9 Punkte und die Steine beider Spieler. Tippe in deinem Zug auf einen freien Punkt, um einen Stein zu setzen. Zum Ziehen tippe auf einen deiner Steine und dann auf einen markierten Punkt, um ihn dorthin zu ziehen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Place four pieces, then slide along the lines. First to align three in a row wins.": "Setze vier Steine und verschiebe sie dann entlang der Linien. Wer zuerst drei in einer Reihe hat, gewinnt."
+        "Place four pieces, then slide along the lines. First to align three in a row wins.": "Setze vier Steine und verschiebe sie dann entlang der Linien. Wer zuerst drei in einer Reihe hat, gewinnt.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Auf Feld 2 spielen. Beanspruchen Sie einen leeren Punkt, um zu beginnen, in Richtung einer Linie von drei zu bauen.",
+        "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Auf Feld 1 spielen. Der Gegner wählt einen anderen Punkt. Jeder belegte Punkt ist ein weniger Platz für Ihre eigene Linie.",
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf Feld 9 spielen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1126,7 +1132,10 @@
       "game_ui_rules": "El tablero muestra los 9 puntos y las piezas de ambos jugadores. En tu turno, toca un punto vacío para colocar una pieza. Para deslizar, toca una de tus piezas y luego toca un punto destacado para deslizarla hasta allí.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Place four pieces, then slide along the lines. First to align three in a row wins.": "Coloca cuatro piezas y luego deslízalas por las líneas. Gana el primero que alinee tres en fila."
+        "Place four pieces, then slide along the lines. First to align three in a row wins.": "Coloca cuatro piezas y luego deslízalas por las líneas. Gana el primero que alinee tres en fila.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Juega en la posición 2. Reclamar un punto vacío para empezar a construir hacia una línea de tres. Observe que otros puntos se encuentran en la misma línea marcada.",
+        "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Juega en la posición 1. El oponente elige un punto diferente. Cada punto ocupado es un lugar menos para su propia línea.",
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Juega en la posición 9. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1164,7 +1173,10 @@
       "game_ui_rules": "Le plateau montre les 9 points et les pièces des deux joueurs. À votre tour, touchez un point libre pour placer une pièce. Pour faire glisser, touchez l'une de vos pièces, puis touchez un point en surbrillance pour l'y faire glisser.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Place four pieces, then slide along the lines. First to align three in a row wins.": "Placez quatre pièces, puis faites-les glisser le long des lignes. Le premier qui en aligne trois gagne."
+        "Place four pieces, then slide along the lines. First to align three in a row wins.": "Placez quatre pièces, puis faites-les glisser le long des lignes. Le premier qui en aligne trois gagne.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Jouer en position 2. Déclarez un point vide pour commencer à construire vers une ligne de trois. Notez quels autres points se trouvent sur la même ligne marquée.",
+        "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Jouer en position 1. L'adversaire choisit un point différent. Chaque point occupé est un endroit de moins pour votre propre ligne.",
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jouer en position 9. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1202,7 +1214,10 @@
       "game_ui_rules": "बोर्ड 9 बिंदु और दोनों खिलाड़ियों के मोहरे दिखाता है। अपनी बारी में, मोहरा रखने के लिए खाली बिंदु दबाएँ। सरकाने के लिए, अपने किसी मोहरे को दबाएँ, फिर किसी उजागर बिंदु को दबाकर उसे वहाँ सरकाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Place four pieces, then slide along the lines. First to align three in a row wins.": "चार मोहरे रखें, फिर उन्हें रेखाओं पर सरकाएँ। जो पहले तीन को एक पंक्ति में लाए, वही जीता।"
+        "Place four pieces, then slide along the lines. First to align three in a row wins.": "चार मोहरे रखें, फिर उन्हें रेखाओं पर सरकाएँ। जो पहले तीन को एक पंक्ति में लाए, वही जीता।",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "स्थान 2 पर खेलें. ध्यान दीजिए कि दूसरी बातें एक ही रेखा पर आधारित हैं ।",
+        "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "स्थान 1 पर खेलें. विरोधी एक अलग बिन्दु चुनता है. हर व्यस्त बिंदु आपके अपने लाइन के लिए कम जगह है.",
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "स्थान 9 पर खेलें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1240,7 +1255,10 @@
       "game_ui_rules": "O tabuleiro mostra os 9 pontos e as peças dos dois jogadores. Na sua vez, toque num ponto vazio para colocar uma peça. Para deslizar, toque numa das suas peças e depois num ponto destacado para a deslizar até lá.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Place four pieces, then slide along the lines. First to align three in a row wins.": "Coloque quatro peças e depois deslize-as pelas linhas. Vence o primeiro que alinhar três numa fila."
+        "Place four pieces, then slide along the lines. First to align three in a row wins.": "Coloque quatro peças e depois deslize-as pelas linhas. Vence o primeiro que alinhar três numa fila.",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Jogar na posição 2. Reclamar um ponto vazio para começar a construir em direção a uma linha de três. Note quais outros pontos estão na mesma linha marcada.",
+        "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Jogar na posição 1. O oponente escolhe um ponto diferente. Cada ponto ocupado é um lugar menos para a sua própria linha.",
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Jogar na posição 9. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1278,7 +1296,10 @@
       "game_ui_rules": "棋盘显示 9 个点和双方的棋子。轮到你时,点空点放棋子。要滑动,先点你的一枚棋子,再点高亮的点把它滑过去。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Place four pieces, then slide along the lines. First to align three in a row wins.": "放四枚棋子,然后沿线滑动。先把三子连成一线者胜。"
+        "Place four pieces, then slide along the lines. First to align three in a row wins.": "放四枚棋子,然后沿线滑动。先把三子连成一线者胜。",
+        "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "在位置 2 落子. 要求空点以开始向三线的线建起。 注意同一条标志线上还有其他点 。",
+        "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "在位置 1 落子. 对手选择不同的点。 每个占用点是您自己行的少一个位置 。",
+        "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "在位置 9 落子. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1310,5 +1331,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-achi"
+  "game_addition_request_id_and_secret": "unpublished-example-achi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Place four pieces, then slide along the lines. First to align three in a row wins."
+      },
+      {
+        "text": "Play at position 2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.",
+        "move": {
+          "place": 1
+        }
+      },
+      {
+        "text": "Play at position 1. The opponent chooses a different point. Every occupied point is one fewer place for your own line.",
+        "move": {
+          "place": 0
+        }
+      },
+      {
+        "text": "Play at position 9. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.",
+        "move": {
+          "place": 8
+        }
+      }
+    ]
+  }
 }

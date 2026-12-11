@@ -3998,7 +3998,11 @@
    "game_ui_rules": "اختر بطاقة وقطعة مميزتين بأي ترتيب، ثم اضغط على مربع قانوني أو اسحب القطعة المحددة إليه. تشير × إلى الأسر. يمثل الوسط الفاتح في رسم البطاقة القطعة، وتبين المربعات الداكنة وجهاتها. يتقدم الأحمر إلى الأعلى والأزرق إلى الأسفل. تحل بطاقة التبادل محل البطاقة المستخدمة. إذا لم تتوفر نقلة قانونية فمرّر باختيار بطاقة للتبادل. القطعتان الكبيرتان بعلامة الماسة هما المعلّمان. يحدد المربع الملوّن في كل صف خلفي معبد ذلك الجانب. تبين المربعات المحددة النقلة الأخيرة.",
    "short_description": "Onitama: مبارزة بين لاعبين من الأساتذة والتلاميذ على لوح ضريح 5x5. خمس بطاقات حركة تقرر كل خطوة؛ اسقط أستاذ الخصم أو صل إلى معبده لتفوز.",
    "tutorial_strings": {
-    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "حرّك قطعة بإحدى بطاقتيك، ثم بدّل تلك البطاقة بالبطاقة المحايدة. اسقط أستاذ الخصم، أو حرّك أستاذك إلى خانة معبده، لتفوز."
+    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "حرّك قطعة بإحدى بطاقتيك، ثم بدّل تلك البطاقة بالبطاقة المحايدة. اسقط أستاذ الخصم، أو حرّك أستاذك إلى خانة معبده، لتفوز.",
+    "Capture the opposing master or move your master onto the enemy temple. Your cards define every legal step.": "القبض على سيد المعارضة أو نقل سيدك على معبد العدو. بطاقاتك تحدد كل خطوة قانونية.",
+    "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "اللاعب 2 · بطاقة الأزرق، Boar → الأزرق، الأستاذ، الصف 1، العمود 3 → انتقل إلى الصف 2، العمود 3\nاستخدم الخنزير لتحريك سيد إلى الأمام. بطاقة تستخدم تدوير خارج ويصبح متاحا للجانب الآخر في وقت لاحق.",
+    "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "اللاعب 1 · بطاقة الأحمر، Monkey → الأحمر، الأستاذ، الصف 5، العمود 3 → انتقل إلى الصف 4، العمود 2\nالقرد يتحرك سيد معارضة قطريا. قراءة كل نمط من وجهة نظر لاعب تتحرك.",
+    "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "اللاعب 2 · بطاقة الأزرق، Frog → الأزرق، الأستاذ، الصف 2، العمود 3 → انتقل إلى الصف 3، العمود 4\nاستخدم الضفدع لتحريك السيد مرة أخرى. فكر في كل من الوجهة والبطاقة التي تتخلى عنها."
    }
   },
   "de": {
@@ -4057,7 +4061,11 @@
    "game_ui_rules": "Wähle eine markierte Karte und Figur in beliebiger Reihenfolge. Tippe dann ein erlaubtes Zielfeld an oder ziehe die Figur auf das Ziel. × markiert einen Schlag. Die helle Mitte im Kartendiagramm steht für die Figur, die dunklen Felder für mögliche Ziele. Rot zieht nach oben, Blau nach unten. Die Tauschkarte ersetzt die benutzte Karte. Ist kein Zug möglich, passe durch Abgeben einer Karte. Die großen Figuren mit Raute sind die Meister. Das farbige Feld jeder Grundreihe ist der Tempel. Umrandete Felder zeigen den letzten Zug.",
    "short_description": "Onitama: ein Zwei-Spieler-Duell von Meistern und Schülern auf einem 5x5-Schreinbrett. Fünf Bewegungskarten bestimmen jeden Schritt; schlage den gegnerischen Meister oder erreiche seinen Tempel, um zu gewinnen.",
    "tutorial_strings": {
-    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "Bewege eine Figur mit einer deiner beiden Karten und tausche diese Karte dann mit der neutralen Karte. Schlage den gegnerischen Meister oder ziehe deinen Meister auf sein Tempelfeld, um zu gewinnen."
+    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "Bewege eine Figur mit einer deiner beiden Karten und tausche diese Karte dann mit der neutralen Karte. Schlage den gegnerischen Meister oder ziehe deinen Meister auf sein Tempelfeld, um zu gewinnen.",
+    "Capture the opposing master or move your master onto the enemy temple. Your cards define every legal step.": "Ergreife den gegnerischen Meister oder schiebe deinen Meister auf den feindlichen Tempel. Deine Karten definieren jeden legalen Schritt.",
+    "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "Spieler 2 · Blau: Boar → Blau, Meister, Reihe 1, Spalte 3 → Auf Reihe 2, Spalte 3 ziehen\nMit Boar bewegen Sie den Master nach vorne. Die verwendete Karte rotiert aus und wird später auf der anderen Seite verfügbar.",
+    "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "Spieler 1 · Rot: Monkey → Rot, Meister, Reihe 5, Spalte 3 → Auf Reihe 4, Spalte 2 ziehen\nMonkey bewegt den gegnerischen Meister diagonal. Lesen Sie jedes Muster aus der Perspektive des bewegenden Spielers.",
+    "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "Spieler 2 · Blau: Frog → Blau, Meister, Reihe 2, Spalte 3 → Auf Reihe 3, Spalte 4 ziehen\nVerwenden Sie Frog, um den Meister wieder zu bewegen. Denken Sie an das Ziel und die Karte, die Sie weggeben."
    }
   },
   "es": {
@@ -4116,7 +4124,11 @@
    "game_ui_rules": "Elige una carta y una ficha resaltadas en cualquier orden. Después toca una casilla legal o arrastra la ficha hasta ella. × indica una captura. El centro claro del diagrama representa la ficha y las casillas oscuras indican sus destinos. Rojo avanza hacia arriba y Azul hacia abajo. La carta de cambio sustituye a la que uses. Si no hay jugada legal, pasa eligiendo una carta para intercambiar. Las fichas grandes con rombo son los maestros. La casilla teñida de cada fila de inicio indica el templo. Los bordes marcan la última jugada.",
    "short_description": "Onitama: un duelo de dos jugadores entre maestros y alumnos en un tablero santuario de 5x5. Cinco cartas de movimiento deciden cada paso; captura al maestro rival o llega a su templo para ganar.",
    "tutorial_strings": {
-    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "Mueve una pieza con una de tus dos cartas y luego intercambia esa carta con la carta neutral. Captura al maestro rival, o mueve tu maestro a su casilla templo, para ganar."
+    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "Mueve una pieza con una de tus dos cartas y luego intercambia esa carta con la carta neutral. Captura al maestro rival, o mueve tu maestro a su casilla templo, para ganar.",
+    "Capture the opposing master or move your master onto the enemy temple. Your cards define every legal step.": "Captura al maestro opuesto o mueve a tu maestro al templo enemigo. Tus cartas definen cada paso legal.",
+    "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "Jugador 2 · Carta de Azul: Boar → Azul, Maestro, fila 1, columna 3 → Mover a la fila 2, columna 3\nUtilice jabalí para mover el maestro hacia adelante. La tarjeta utilizada gira hacia fuera y se pone a disposición del otro lado más adelante.",
+    "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "Jugador 1 · Carta de Rojo: Monkey → Rojo, Maestro, fila 5, columna 3 → Mover a la fila 4, columna 2\nMonkey mueve el maestro contrario diagonalmente. Lea cada patrón desde la perspectiva del jugador en movimiento.",
+    "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "Jugador 2 · Carta de Azul: Frog → Azul, Maestro, fila 2, columna 3 → Mover a la fila 3, columna 4\nUtilice la rana para mover el maestro de nuevo. Piense en el destino y la tarjeta que está regalando."
    }
   },
   "fr": {
@@ -4175,7 +4187,11 @@
    "game_ui_rules": "Choisissez une carte et un pion surlignés dans l’ordre de votre choix, puis touchez une case autorisée ou glissez-y le pion sélectionné. × indique une capture. Le centre clair de chaque diagramme représente le pion et les cases foncées ses destinations. Rouge avance vers le haut et Bleu vers le bas. La carte d’échange remplace celle utilisée. Sans coup légal, choisissez une carte à échanger pour passer. Les grands pions à losange sont les maîtres. La case teintée de chaque rangée de départ indique le temple. Les contours indiquent le dernier coup.",
    "short_description": "Onitama : un duel de deux joueurs entre maîtres et élèves sur un plateau sanctuaire de 5x5. Cinq cartes de mouvement décident de chaque pas ; capturez le maître adverse ou atteignez son temple pour gagner.",
    "tutorial_strings": {
-    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "Déplacez une pièce avec l'une de vos deux cartes, puis échangez cette carte avec la carte neutre. Capturez le maître adverse, ou amenez votre maître sur sa case temple, pour gagner."
+    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "Déplacez une pièce avec l'une de vos deux cartes, puis échangez cette carte avec la carte neutre. Capturez le maître adverse, ou amenez votre maître sur sa case temple, pour gagner.",
+    "Capture the opposing master or move your master onto the enemy temple. Your cards define every legal step.": "Capturez le maître adverse ou déplacez votre maître sur le temple ennemi. Vos cartes définissent chaque étape légale.",
+    "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "Joueur 2 · Carte de Bleu : Boar → Bleu, Maître, ligne 1, colonne 3 → Aller à la rangée 2, colonne 3\nUtilisez le sanglier pour déplacer le maître vers l'avant. La carte utilisée tourne et devient disponible de l'autre côté plus tard.",
+    "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "Joueur 1 · Carte de Rouge : Monkey → Rouge, Maître, ligne 5, colonne 3 → Aller à la rangée 4, colonne 2\nLe singe déplace le maître adverse en diagonale. Lisez chaque motif dans la perspective du joueur en mouvement.",
+    "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "Joueur 2 · Carte de Bleu : Frog → Bleu, Maître, ligne 2, colonne 3 → Aller à la rangée 3, colonne 4\nUtilisez Frog pour déplacer le maître à nouveau. Pensez à la fois à la destination et à la carte que vous donnez."
    }
   },
   "hi": {
@@ -4234,7 +4250,11 @@
    "game_ui_rules": "चमकता कार्ड और मोहरा किसी भी क्रम में चुनें। फिर वैध खाने को दबाएँ या चुने हुए मोहरे को वहाँ खींचें। × बताता है कि वहाँ विरोधी मोहरा लिया जाएगा। कार्ड के चित्र में हल्का बीच वाला खाना मोहरे की जगह है और गहरे खाने उसके लक्ष्य हैं। लाल ऊपर और नीला नीचे बढ़ता है। इस्तेमाल हुए कार्ड की जगह बदलने वाला कार्ड आता है। कोई वैध चाल न हो तो कार्ड बदलकर बारी छोड़ें। बड़े हीरे वाले मोहरे गुरु हैं। पिछली पंक्ति में रंगीन खाना मंदिर है। रेखा वाले खाने पिछली चाल दिखाते हैं।",
    "short_description": "Onitama: 5x5 मंदिर बोर्ड पर गुरुओं और शिष्यों का दो-खिलाड़ी द्वंद्व। पाँच चाल कार्ड हर कदम तय करते हैं; प्रतिद्वंद्वी के गुरु को मारो या उसके मंदिर तक पहुँचो और जीत जाओ।",
    "tutorial_strings": {
-    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "अपने दो कार्डों में से किसी एक से कोई मोहरा चलाओ, फिर उस कार्ड को तटस्थ कार्ड से बदल दो। प्रतिद्वंद्वी के गुरु को मारो, या अपने गुरु को उसके मंदिर खाने पर ले जाओ, और जीत जाओ।"
+    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "अपने दो कार्डों में से किसी एक से कोई मोहरा चलाओ, फिर उस कार्ड को तटस्थ कार्ड से बदल दो। प्रतिद्वंद्वी के गुरु को मारो, या अपने गुरु को उसके मंदिर खाने पर ले जाओ, और जीत जाओ।",
+    "Capture the opposing master or move your master onto the enemy temple. Your cards define every legal step.": "विपरीत मास्टर को पकड़ो या अपने मास्टर को दुश्मन के मंदिर में स्थानांतरित करें। आपके कार्ड प्रत्येक कानूनी कदम को परिभाषित करते हैं।",
+    "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "खिलाड़ी 2 · नीला का कार्ड: Boar → नीला गुरु, पंक्ति 1, स्तंभ 3 → पंक्ति 2, स्तंभ 3 पर चलो\nमालिक को आगे बढ़ाने के लिए बोर का उपयोग करें। उपयोग किए गए कार्ड बाहर घूमता है और बाद में दूसरी तरफ उपलब्ध हो जाता है।",
+    "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "खिलाड़ी 1 · लाल का कार्ड: Monkey → लाल गुरु, पंक्ति 5, स्तंभ 3 → पंक्ति 4, स्तंभ 2 पर चलो\nमकड़ी विपरीत मास्टर को डायगॉनिक रूप से स्थानांतरित करती है। चलने वाले खिलाड़ी के दृष्टिकोण से प्रत्येक पैटर्न को पढ़ें।",
+    "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "खिलाड़ी 2 · नीला का कार्ड: Frog → नीला गुरु, पंक्ति 2, स्तंभ 3 → पंक्ति 3, स्तंभ 4 पर चलो\nमास्टर को फिर से स्थानांतरित करने के लिए फ्रॉग का उपयोग करें। दोनों के बारे में सोचें कि लक्ष्य और कार्ड आप दे रहे हैं।"
    }
   },
   "pt": {
@@ -4293,7 +4313,11 @@
    "game_ui_rules": "Escolha uma carta e uma peça destacadas em qualquer ordem, depois toque numa casa legal ou arraste a peça selecionada. × indica uma captura. O centro claro de cada diagrama representa a peça e as casas escuras indicam seus destinos. Vermelho avança para cima e Azul para baixo. A carta de troca substitui a carta usada. Sem jogada legal, passe escolhendo uma carta para trocar. As peças grandes com losango são os mestres. A casa colorida de cada fileira inicial é o templo. Os contornos mostram a última jogada.",
    "short_description": "Onitama: um duelo de dois jogadores entre mestres e alunos num tabuleiro santuário de 5x5. Cinco cartas de movimento decidem cada passo; capture o mestre rival ou alcance o templo dele para vencer.",
    "tutorial_strings": {
-    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "Mova uma peça com uma das suas duas cartas e depois troque essa carta com a carta neutra. Capture o mestre adversário, ou mova o seu mestre para a casa templo dele, para vencer."
+    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "Mova uma peça com uma das suas duas cartas e depois troque essa carta com a carta neutra. Capture o mestre adversário, ou mova o seu mestre para a casa templo dele, para vencer.",
+    "Capture the opposing master or move your master onto the enemy temple. Your cards define every legal step.": "Capture o mestre oposto ou mova o seu mestre para o templo inimigo. Seus cartões definem cada passo legal.",
+    "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "Jogador 2 · Carta de Azul: Boar → Azul, Mestre, linha 1, coluna 3 → Mover para a linha 2, coluna 3\nUse o javali para mover o mestre para a frente. O cartão usado gira para fora e fica disponível para o outro lado mais tarde.",
+    "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "Jogador 1 · Carta de Vermelho: Monkey → Vermelho, Mestre, linha 5, coluna 3 → Mover para a linha 4, coluna 2\nMacaco move o mestre oposto em diagonal. Leia cada padrão da perspectiva do jogador em movimento.",
+    "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "Jogador 2 · Carta de Azul: Frog → Azul, Mestre, linha 2, coluna 3 → Mover para a linha 3, coluna 4\nUse o sapo para mover o mestre novamente. Pense tanto no destino como no cartão que você está dando."
    }
   },
   "zh": {
@@ -4352,8 +4376,47 @@
    "game_ui_rules": "按任意顺序选择高亮的牌和棋子，然后点按合法格或将选中的棋子拖过去。×表示吃子。牌面示意图的浅色中心格代表棋子，深色格表示可走的位置。红方向上走，蓝方向下走。交换牌会替换你使用的牌。无合法走法时，选择一张牌进行交换并跳过回合。带菱形的大棋子是大师。双方底排的着色格是各自的神殿。方框标出上一步。",
    "short_description": "Onitama:在 5x5 神社棋盘上进行的双人师徒对决。五张移动牌决定每一步;吃掉对方的师父或到达对方的神殿即可获胜。",
    "tutorial_strings": {
-    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "用你的两张牌之一移动一枚棋子,然后将该牌与中立牌交换。吃掉对方的师父,或把你的师父移到对方的神殿格上,即可获胜。"
+    "Move a piece with one of your two cards, then swap that card with the neutral card. Capture the opponent's master, or move your master onto their temple square, to win.": "用你的两张牌之一移动一枚棋子,然后将该牌与中立牌交换。吃掉对方的师父,或把你的师父移到对方的神殿格上,即可获胜。",
+    "Capture the opposing master or move your master onto the enemy temple. Your cards define every legal step.": "抓取对手主 或将主 移到敌人的庙宇。 您的卡片决定了每一法律步骤 。",
+    "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "玩家 2 · 蓝方的牌：Boar → 蓝方师父，第1行第3列 → 移动到第 2 行第 3 列\n使用波尔将母版向前移动。 旧的卡片旋转, 稍后会向另一侧开放 。",
+    "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "玩家 1 · 红方的牌：Monkey → 红方师父，第5行第3列 → 移动到第 4 行第 2 列\n猴子从对立主对角方向移动。 从移动玩家的角度读取每个图案 。",
+    "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "玩家 2 · 蓝方的牌：Frog → 蓝方师父，第2行第3列 → 移动到第 3 行第 4 列\n利用青蛙再次移动主人。 想想你给的目的地和卡片。"
    }
   }
+ },
+ "walkthrough": {
+  "steps": [
+   {
+    "text": "Capture the opposing master or move your master onto the enemy temple. Your cards define every legal step.",
+    "move": null
+   },
+   {
+    "text": "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.",
+    "move": {
+     "type": "move",
+     "from": 2,
+     "to": 7,
+     "card": "boar"
+    }
+   },
+   {
+    "text": "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.",
+    "move": {
+     "type": "move",
+     "from": 22,
+     "to": 16,
+     "card": "monkey"
+    }
+   },
+   {
+    "text": "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.",
+    "move": {
+     "type": "move",
+     "from": 7,
+     "to": 13,
+     "card": "frog"
+    }
+   }
+  ]
  }
 }

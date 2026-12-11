@@ -3143,7 +3143,11 @@
       "game_logic_rules": "لاعبان وجولة واحدة. ابدأ دورك بسحب بطاقة من الرزمة أو أخذ كومة الرمي كاملة. ضع ثلاث بطاقات من الرتبة نفسها أو متتالية من النوع نفسه، مع بطاقة بديلة واحدة على الأكثر (٢ أو جوكر). أضف البطاقات المناسبة إلى مجموعاتك. ارمِ بطاقة لتمرير الدور. أفرغ يدك الأولى لتحصل على 11 بطاقة احتياطية. للفوز، أفرغ يدك الثانية بعد تكوين مجموعة من سبع بطاقات على الأقل. احتفظ ببطاقة بعد الرمي حتى تحقق ذلك. تنتهي الجولة بالتعادل عند محاولة السحب من رزمة فارغة أو بعد 100 إجراء.",
       "game_ui_rules": "لاعبان وجولة واحدة. ابدأ دورك بسحب بطاقة من الرزمة أو أخذ كومة الرمي كاملة. ضع ثلاث بطاقات من الرتبة نفسها أو متتالية من النوع نفسه، مع بطاقة بديلة واحدة على الأكثر (٢ أو جوكر). أضف البطاقات المناسبة إلى مجموعاتك. ارمِ بطاقة لتمرير الدور. أفرغ يدك الأولى لتحصل على 11 بطاقة احتياطية. للفوز، أفرغ يدك الثانية بعد تكوين مجموعة من سبع بطاقات على الأقل. احتفظ ببطاقة بعد الرمي حتى تحقق ذلك. تنتهي الجولة بالتعادل عند محاولة السحب من رزمة فارغة أو بعد 100 إجراء.",
       "tutorial_strings": {
-        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards."
+        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.",
+        "Score by laying groups and suited runs. A seven-card meld is a biriba.": "سجل من خلال وضع مجموعات وركض مناسب. مزيج من سبعة بطاقات هو biriba.",
+        "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "اللاعب 1 · اسحب من الرزمة\nارسم من المخزون للحصول على بطاقة مع ترك كومة التجاهل وحدها.",
+        "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "اللاعب 1 · اختر K♣ → اختر K♦ → اختر K♥ → ادمج K♣ K♦ K♥\nضع ثلاث بطاقات معًا كمزيج. يمكن تمديد البطاقات على الطاولة لاحقًا.",
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "اللاعب 1 · اختر 4♣ → اختر 4♣ → اختر 4♥ → ادمج 4♥ 4♣ 4♣\nاصنع مزيجًا آخر من اليد المتبقية. تفريغ يدك يفتح الوصول إلى الاحتياطي."
       },
       "client_strings": {
         "append": "أضف {card} إلى المجموعة {number}",
@@ -3191,7 +3195,11 @@
       "game_logic_rules": "Zwei Spieler, eine Runde. Ziehe zu Beginn eine Karte oder nimm die gesamte Ablage. Lege drei gleichrangige Karten oder eine Farbfolge mit höchstens einer wilden Karte (Zwei oder Joker) aus. Lege passende Karten an deine Kombinationen an. Wirf eine Karte ab, um den Zug zu beenden. Leere deine erste Hand, um deine Reserve mit 11 Karten aufzunehmen. Leere die zweite Hand mit einer Kombination aus mindestens sieben Karten, um zu gewinnen. Bis dahin behalte nach dem Abwurf eine Karte. Ein Ziehversuch bei leerem Stapel oder 100 Aktionen beenden das Spiel unentschieden.",
       "game_ui_rules": "Zwei Spieler, eine Runde. Ziehe zu Beginn eine Karte oder nimm die gesamte Ablage. Lege drei gleichrangige Karten oder eine Farbfolge mit höchstens einer wilden Karte (Zwei oder Joker) aus. Lege passende Karten an deine Kombinationen an. Wirf eine Karte ab, um den Zug zu beenden. Leere deine erste Hand, um deine Reserve mit 11 Karten aufzunehmen. Leere die zweite Hand mit einer Kombination aus mindestens sieben Karten, um zu gewinnen. Bis dahin behalte nach dem Abwurf eine Karte. Ein Ziehversuch bei leerem Stapel oder 100 Aktionen beenden das Spiel unentschieden.",
       "tutorial_strings": {
-        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards."
+        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.",
+        "Score by laying groups and suited runs. A seven-card meld is a biriba.": "Ergebnis durch Verlegen von Gruppen und passenden Lauf. Eine Sieben-Karten-Meldung ist eine Biriba.",
+        "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "Spieler 1 · Vom Stapel ziehen\nZiehen Sie aus dem Talon, um eine Karte zu gewinnen, während Sie den Ablagestapel alleine lassen.",
+        "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "Spieler 1 · K♣ auswählen → K♦ auswählen → K♥ auswählen → K♣ K♦ K♥ auslegen\nLegen Sie drei Karten als eine Meldung zusammen. Karten auf dem Tisch können später verlängert werden.",
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Spieler 1 · 4♣ auswählen → 4♣ auswählen → 4♥ auswählen → 4♥ 4♣ 4♣ auslegen\nEine weitere Meldung von der restlichen Hand. Leeren Ihrer Hand öffnet den Zugang zum Reserve."
       },
       "client_strings": {
         "append": "{card} an Gruppe {number} legen",
@@ -3239,7 +3247,11 @@
       "game_logic_rules": "Dos jugadores, un reparto. Empieza robando una carta del mazo o tomando toda la pila de descarte. Baja tres cartas del mismo valor o consecutivas del mismo palo, con un máximo de un comodín (un 2 o un joker). Añade cartas a tus combinaciones. Descarta una carta para pasar el turno. Vacía tu primera mano para tomar tu reserva de 11 cartas. Gana al quedarte sin cartas de la reserva con una combinación de al menos siete cartas. Hasta entonces, conserva una carta después de descartar. Robar de un mazo vacío o llegar a 100 acciones termina en empate.",
       "game_ui_rules": "Dos jugadores, un reparto. Empieza robando una carta del mazo o tomando toda la pila de descarte. Baja tres cartas del mismo valor o consecutivas del mismo palo, con un máximo de un comodín (un 2 o un joker). Añade cartas a tus combinaciones. Descarta una carta para pasar el turno. Vacía tu primera mano para tomar tu reserva de 11 cartas. Gana al quedarte sin cartas de la reserva con una combinación de al menos siete cartas. Hasta entonces, conserva una carta después de descartar. Robar de un mazo vacío o llegar a 100 acciones termina en empate.",
       "tutorial_strings": {
-        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards."
+        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.",
+        "Score by laying groups and suited runs. A seven-card meld is a biriba.": "Puntuación por grupos de colocación y carreras adecuadas. Una fusión de siete cartas es una biriba.",
+        "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "Jugador 1 · Robar del mazo\nSacar del montón para ganar una carta mientras se deja el montón de descartes solo.",
+        "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "Jugador 1 · Seleccionar K♣ → Seleccionar K♦ → Seleccionar K♥ → Combinar K♣ K♦ K♥\nColoca tres cartas juntas como una mezcla. Las cartas sobre la mesa se pueden extender más tarde.",
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Jugador 1 · Seleccionar 4♣ → Seleccionar 4♣ → Seleccionar 4♥ → Combinar 4♥ 4♣ 4♣\nHacer otra mezcla de la mano restante. Vaciando la mano se abre el acceso a la reserva."
       },
       "client_strings": {
         "append": "Añadir {card} al grupo {number}",
@@ -3287,7 +3299,11 @@
       "game_logic_rules": "Deux joueurs, une donne. Commencez en piochant une carte ou en prenant toute la défausse. Posez trois cartes de même rang ou consécutives de la même couleur, avec au plus un joker (un 2 ou un joker). Complétez vos combinaisons avec des cartes compatibles. Défaussez une carte pour passer la main. Videz votre première main pour prendre votre réserve de 11 cartes. Videz cette seconde main avec une combinaison d’au moins sept cartes pour gagner. Jusque-là, gardez une carte après la défausse. Une tentative de pioche à vide ou 100 actions entraînent une égalité.",
       "game_ui_rules": "Deux joueurs, une donne. Commencez en piochant une carte ou en prenant toute la défausse. Posez trois cartes de même rang ou consécutives de la même couleur, avec au plus un joker (un 2 ou un joker). Complétez vos combinaisons avec des cartes compatibles. Défaussez une carte pour passer la main. Videz votre première main pour prendre votre réserve de 11 cartes. Videz cette seconde main avec une combinaison d’au moins sept cartes pour gagner. Jusque-là, gardez une carte après la défausse. Une tentative de pioche à vide ou 100 actions entraînent une égalité.",
       "tutorial_strings": {
-        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards."
+        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.",
+        "Score by laying groups and suited runs. A seven-card meld is a biriba.": "Score en massoyant des groupes et des pistes adaptées. Une meld à sept cartes est une biriba.",
+        "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "Joueur 1 · Piocher une carte\nDessinez à partir du stock pour gagner une carte tout en laissant la pile de déchets seule.",
+        "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "Joueur 1 · Sélectionner K♣ → Sélectionner K♦ → Sélectionner K♥ → Combiner K♣ K♦ K♥\nPoser trois cartes ensemble comme une mélèze. Les cartes sur la table peuvent être prolongées plus tard.",
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Joueur 1 · Sélectionner 4♣ → Sélectionner 4♣ → Sélectionner 4♥ → Combiner 4♥ 4♣ 4♣\nFaites une autre fusion de la main restante. Vider votre main ouvre l'accès à la réserve."
       },
       "client_strings": {
         "append": "Ajouter {card} au groupe {number}",
@@ -3335,7 +3351,11 @@
       "game_logic_rules": "दो खिलाड़ी, एक बाज़ी। बारी की शुरुआत में गड्डी से एक पत्ता या छोड़े हुए सभी पत्ते लें। एक ही अंक के या एक ही सूट के क्रम में तीन पत्ते रखें। अधिकतम एक वाइल्ड पत्ता (2 या जोकर) लगा सकते हैं। अपने समूह में मेल खाते पत्ते जोड़ें। बारी समाप्त करने के लिए एक पत्ता छोड़ें। पहले हाथ के पत्ते खत्म करने पर 11 आरक्षित पत्ते मिलते हैं। जीतने के लिए दूसरा हाथ खाली करें और कम से कम सात पत्तों का एक समूह बनाएँ। तब तक पत्ता छोड़ने के बाद हाथ में एक पत्ता बचाएँ। खाली गड्डी से पत्ता लेने की कोशिश या 100 चालों पर बाज़ी बराबर रहती है।",
       "game_ui_rules": "दो खिलाड़ी, एक बाज़ी। बारी की शुरुआत में गड्डी से एक पत्ता या छोड़े हुए सभी पत्ते लें। एक ही अंक के या एक ही सूट के क्रम में तीन पत्ते रखें। अधिकतम एक वाइल्ड पत्ता (2 या जोकर) लगा सकते हैं। अपने समूह में मेल खाते पत्ते जोड़ें। बारी समाप्त करने के लिए एक पत्ता छोड़ें। पहले हाथ के पत्ते खत्म करने पर 11 आरक्षित पत्ते मिलते हैं। जीतने के लिए दूसरा हाथ खाली करें और कम से कम सात पत्तों का एक समूह बनाएँ। तब तक पत्ता छोड़ने के बाद हाथ में एक पत्ता बचाएँ। खाली गड्डी से पत्ता लेने की कोशिश या 100 चालों पर बाज़ी बराबर रहती है।",
       "tutorial_strings": {
-        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards."
+        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.",
+        "Score by laying groups and suited runs. A seven-card meld is a biriba.": "समूहों और अनुकूल दौड़ के माध्यम से स्कोर करें। एक सात-कार्ड मेडल एक Biriba है।",
+        "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "खिलाड़ी 1 · गड्डी से पत्ता लें\nएक कार्ड प्राप्त करने के लिए स्टॉक से बाहर निकलें, जबकि अकेले डिस्कार्ड बैल छोड़ दें।",
+        "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "खिलाड़ी 1 · K♣ चुनें → K♦ चुनें → K♥ चुनें → K♣ K♦ K♥ मिलाएँ\nतीन कार्ड एक साथ रखें, एक नोट के रूप में। टेबल पर कार्ड बाद में विस्तारित किया जा सकता है।",
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "खिलाड़ी 1 · 4♣ चुनें → 4♣ चुनें → 4♥ चुनें → 4♥ 4♣ 4♣ मिलाएँ\nबाकी हाथ से एक और संदेश बनाएं। अपने हाथों को खाली करना आरक्षण तक पहुंच खोलता है।"
       },
       "client_strings": {
         "append": "{card} समूह {number} में जोड़ें",
@@ -3383,7 +3403,11 @@
       "game_logic_rules": "Dois jogadores, uma rodada. Comece comprando uma carta do monte ou pegando toda a pilha de descarte. Baixe três cartas do mesmo valor ou consecutivas do mesmo naipe, com no máximo um curinga (um 2 ou um joker). Acrescente cartas aos seus jogos. Descarte uma carta para passar a vez. Esvazie a primeira mão para pegar a reserva de 11 cartas. Esvazie a segunda mão com um jogo de pelo menos sete cartas para vencer. Até lá, guarde uma carta depois de descartar. Tentar comprar com o monte vazio ou chegar a 100 ações termina em empate.",
       "game_ui_rules": "Dois jogadores, uma rodada. Comece comprando uma carta do monte ou pegando toda a pilha de descarte. Baixe três cartas do mesmo valor ou consecutivas do mesmo naipe, com no máximo um curinga (um 2 ou um joker). Acrescente cartas aos seus jogos. Descarte uma carta para passar a vez. Esvazie a primeira mão para pegar a reserva de 11 cartas. Esvazie a segunda mão com um jogo de pelo menos sete cartas para vencer. Até lá, guarde uma carta depois de descartar. Tentar comprar com o monte vazio ou chegar a 100 ações termina em empate.",
       "tutorial_strings": {
-        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards."
+        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.",
+        "Score by laying groups and suited runs. A seven-card meld is a biriba.": "Pontuação por grupos de colocação e corridas adequadas. Uma mistura de sete cartas é uma biriba.",
+        "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "Jogador 1 · Comprar do monte\nDesce da pilha para ganhar um cartão enquanto deixa a pilha de descarte sozinha.",
+        "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "Jogador 1 · Selecionar K♣ → Selecionar K♦ → Selecionar K♥ → Combinar K♣ K♦ K♥\nColoque três cartas juntas como uma mistura. As cartas na mesa podem ser estendidas mais tarde.",
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "Jogador 1 · Selecionar 4♣ → Selecionar 4♣ → Selecionar 4♥ → Combinar 4♥ 4♣ 4♣\nFaça outra mistura da mão restante. Esvaziando a mão abre o acesso à reserva."
       },
       "client_strings": {
         "append": "Juntar {card} ao grupo {number}",
@@ -3431,7 +3455,11 @@
       "game_logic_rules": "两名玩家，只玩一局。每回合先从牌库摸一张，或拿走整个弃牌堆。打出三张同点数的牌或同花顺子，最多可用一张百搭牌（2 或王牌）。你可以把合适的牌加到自己的牌组中。弃一张牌结束回合。用完第一手牌后，拿起 11 张备用牌。打空备用手牌且拥有一组至少七张牌的组合即可获胜。在此之前，弃牌后必须留一张牌。牌库空时选择摸牌或达到 100 次操作，本局为平局。",
       "game_ui_rules": "两名玩家，只玩一局。每回合先从牌库摸一张，或拿走整个弃牌堆。打出三张同点数的牌或同花顺子，最多可用一张百搭牌（2 或王牌）。你可以把合适的牌加到自己的牌组中。弃一张牌结束回合。用完第一手牌后，拿起 11 张备用牌。打空备用手牌且拥有一组至少七张牌的组合即可获胜。在此之前，弃牌后必须留一张牌。牌库空时选择摸牌或达到 100 次操作，本局为平局。",
       "tutorial_strings": {
-        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "双人单局变体。摸牌或取整堆弃牌。每组最多一张万能牌。清空首手后领取备用手牌，做成七张组合后才可出完。"
+        "Two-player single-deal variant. Draw or take the discard pile. Make sets and suited runs with at most one wild card. Empty your first hand to collect the reserve hand. To go out, make a meld of seven cards.": "双人单局变体。摸牌或取整堆弃牌。每组最多一张万能牌。清空首手后领取备用手牌，做成七张组合后才可出完。",
+        "Score by laying groups and suited runs. A seven-card meld is a biriba.": "分数,通过布置组和合适的跑步。7张卡片是二头蛇",
+        "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.": "玩家 1 · 从牌库摸牌\n利用这些股票来获取一张卡片,而留下丢弃堆。",
+        "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.": "玩家 1 · 选择 K♣ → 选择 K♦ → 选择 K♥ → 组合 K♣ K♦ K♥\n将三张牌合在一起作为焊接。桌上的牌可以稍后展期。",
+        "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.": "玩家 1 · 选择 4♣ → 选择 4♣ → 选择 4♥ → 组合 4♥ 4♣ 4♣\n左手再缝一个焊接。空手打开保留地的通道。"
       },
       "client_strings": {
         "append": "把 {card} 加入第 {number} 组",
@@ -3594,5 +3622,39 @@
       "width": 620
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-biriba"
+  "game_addition_request_id_and_secret": "unpublished-example-biriba",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score by laying groups and suited runs. A seven-card meld is a biriba.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Draw from stock\nDraw from the stock to gain a card while leaving the discard pile alone.",
+        "move": {
+          "draw": 0
+        }
+      },
+      {
+        "text": "Player 1 · Select K♣ → Select K♦ → Select K♥ → Meld K♣ K♦ K♥\nLay three cards together as a meld. Cards on the table can be extended later.",
+        "move": {
+          "cards": [
+            63,
+            76,
+            89
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Select 4♣ → Select 4♣ → Select 4♥ → Meld 4♥ 4♣ 4♣\nMake another meld from the remaining hand. Emptying your hand opens access to the reserve.",
+        "move": {
+          "cards": [
+            80,
+            54,
+            2
+          ]
+        }
+      }
+    ]
+  }
 }

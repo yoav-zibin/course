@@ -4427,7 +4427,12 @@
         "Three players, 12 cards each from a 36-card pack (6 to ace). The first deal is at no trump.": "Tres jugadores, 12 cartas cada uno de una baraja de 36 cartas (del 6 al as). La primera mano se juega sin triunfo.",
         "Set aside three cards face down as your bid: diamonds count 0, spades 1, hearts 2, clubs 3. Their total is the exact number of tricks you must win.": "Aparta tres cartas boca abajo como tu apuesta: los diamantes valen 0, las picas 1, los corazones 2 y los tréboles 3. Su total es el número exacto de bazas que debes ganar.",
         "Lead or follow suit if you can. The highest trump, or the highest card of the led suit, wins the trick. Later deals take their trump suit from how many players made their bid in the deal before.": "Abre o sigue el palo si puedes. La baza la gana el triunfo más alto o, si no hay triunfo, la carta más alta del palo de salida. Las manos siguientes toman su triunfo según cuántos jugadores cumplieron su apuesta en la mano anterior.",
-        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "Anota 1 punto por baza, más 30, 20 o 10 puntos de bonificación por cumplir tu apuesta exactamente. Se juegan tres manos; gana el total más alto."
+        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "Anota 1 punto por baza, más 30, 20 o 10 puntos de bonificación por cumplir tu apuesta exactamente. Se juegan tres manos; gana el total más alto.",
+        "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits.": "Predice exactamente cuántos trucos tomarás. Tres cartas reservadas secretamente codifican tu oferta a través de sus trajes.",
+        "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "Deja un gato y un seis de diamantes con un seis de tréboles. Los palos codifican el objetivo y estas cartas ya no están disponibles para jugar.",
+        "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "El segundo jugador elige un trío diferente. El objetivo es dejar una mano que realmente puede tomar su número codificado de trucos.",
+        "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "El último jugador reserva tres cartas. Con todas las ofertas comprometidas, las cartas restantes se convierten en las manos de juego.",
+        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "Liderar el as de clubes. Ganar es útil sólo si te mueve hacia tu oferta exacta, así que cuenta los trucos como caen."
       },
       "client_strings": {
         "bid_code": "Código de apuesta: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4505,7 +4510,12 @@
         "Three players, 12 cards each from a 36-card pack (6 to ace). The first deal is at no trump.": "Trois joueurs, 12 cartes chacun d'un jeu de 36 cartes (du 6 à l'as). La première donne se joue sans atout.",
         "Set aside three cards face down as your bid: diamonds count 0, spades 1, hearts 2, clubs 3. Their total is the exact number of tricks you must win.": "Mettez trois cartes face cachée de côté comme enchère : les carreaux valent 0, les piques 1, les cœurs 2 et les trèfles 3. Leur total est le nombre exact de plis que vous devez remporter.",
         "Lead or follow suit if you can. The highest trump, or the highest card of the led suit, wins the trick. Later deals take their trump suit from how many players made their bid in the deal before.": "Entamez ou fournissez la couleur si vous le pouvez. Le pli revient au plus fort atout ou, à défaut, à la plus forte carte de la couleur entamée. Les donnes suivantes tirent leur atout du nombre de joueurs ayant fait leur enchère à la donne précédente.",
-        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "Marquez 1 point par pli, plus 30, 20 ou 10 points de bonus pour avoir fait exactement votre enchère. Trois donnes sont jouées ; le total le plus élevé gagne."
+        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "Marquez 1 point par pli, plus 30, 20 ou 10 points de bonus pour avoir fait exactement votre enchère. Trois donnes sont jouées ; le total le plus élevé gagne.",
+        "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits.": "Prévoyez exactement combien de tours vous allez prendre. Trois cartes mises de côté secrètement encodez votre offre à travers leurs combinaisons.",
+        "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "Mettez de côté un jack et un six de diamants avec un six de clubs. Les costumes encodent la cible et ces cartes ne sont plus disponibles pour jouer.",
+        "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "Le deuxième joueur choisit un trio différent. Le but est de laisser une main qui peut réellement prendre son nombre de tours encodés.",
+        "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "Le dernier joueur met de côté trois cartes. Avec toutes les offres engagées, les cartes restantes deviennent les mains de jeu.",
+        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "Menez l'as des clubs. Gagner n'est utile que si elle vous pousse vers votre soumission exacte, donc comptez les tours comme ils tombent."
       },
       "client_strings": {
         "bid_code": "Code d'enchère : ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4583,7 +4593,12 @@
         "Three players, 12 cards each from a 36-card pack (6 to ace). The first deal is at no trump.": "Drei Spieler, je 12 Karten aus einem Blatt mit 36 Karten (6 bis Ass). Das erste Blatt wird ohne Trumpf gespielt.",
         "Set aside three cards face down as your bid: diamonds count 0, spades 1, hearts 2, clubs 3. Their total is the exact number of tricks you must win.": "Lege drei Karten verdeckt als dein Gebot beiseite: Karo zählt 0, Pik 1, Herz 2 und Kreuz 3. Ihre Summe ist die genaue Zahl der Stiche, die du gewinnen musst.",
         "Lead or follow suit if you can. The highest trump, or the highest card of the led suit, wins the trick. Later deals take their trump suit from how many players made their bid in the deal before.": "Spiele an oder bediene die Farbe, wenn du kannst. Den Stich gewinnt der höchste Trumpf oder, falls keiner gespielt wurde, die höchste Karte der angespielten Farbe. Spätere Blätter erhalten ihre Trumpffarbe danach, wie viele Spieler im vorherigen Blatt ihr Gebot erfüllt haben.",
-        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "Zähle 1 Punkt pro Stich plus 30, 20 oder 10 Bonuspunkte dafür, dass du dein Gebot genau erfüllt hast. Es werden drei Blätter gespielt; die höchste Summe gewinnt."
+        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "Zähle 1 Punkt pro Stich plus 30, 20 oder 10 Bonuspunkte dafür, dass du dein Gebot genau erfüllt hast. Es werden drei Blätter gespielt; die höchste Summe gewinnt.",
+        "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits.": "Voraussagen, wie viele Tricks Sie nehmen. Drei Karten beiseite heimlich codieren Ihr Gebot durch ihre Farben.",
+        "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "Legen Sie einen Buben und eine Karo-Sechs mit einer Kreuz-Sechs beiseite. Die Anzüge kodieren das Ziel und diese Karten sind nicht mehr verfügbar.",
+        "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "Der zweite Spieler wählt ein anderes Trio. Ziel ist es, eine Hand zu lassen, die tatsächlich seine codierte Anzahl von Tricks nehmen kann.",
+        "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "Der letzte Spieler legt drei Karten beiseite. Mit allen Geboten, die abgegeben werden, werden die restlichen Karten die Spielhände.",
+        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "Führen Sie das Ass der Vereine. Gewinnen ist nur hilfreich, wenn es Sie auf Ihr genaues Gebot bewegt, so zählen Sie die Tricks, wie sie fallen."
       },
       "client_strings": {
         "bid_code": "Gebotscode: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4661,7 +4676,12 @@
         "Three players, 12 cards each from a 36-card pack (6 to ace). The first deal is at no trump.": "Três jogadores, 12 cartas cada um de um baralho de 36 cartas (do 6 ao ás). A primeira mão é jogada sem trunfo.",
         "Set aside three cards face down as your bid: diamonds count 0, spades 1, hearts 2, clubs 3. Their total is the exact number of tricks you must win.": "Separe três cartas viradas para baixo como seu lance: ouros valem 0, espadas 1, copas 2 e paus 3. O total delas é o número exato de vazas que você deve vencer.",
         "Lead or follow suit if you can. The highest trump, or the highest card of the led suit, wins the trick. Later deals take their trump suit from how many players made their bid in the deal before.": "Abra ou siga o naipe se puder. A vaza é vencida pelo maior trunfo ou, se nenhum for jogado, pela maior carta do naipe de saída. As mãos seguintes tiram seu trunfo de quantos jogadores cumpriram seu lance na mão anterior.",
-        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "Marque 1 ponto por vaza, mais 30, 20 ou 10 pontos de bônus por cumprir seu lance exatamente. São jogadas três mãos; o maior total vence."
+        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "Marque 1 ponto por vaza, mais 30, 20 ou 10 pontos de bônus por cumprir seu lance exatamente. São jogadas três mãos; o maior total vence.",
+        "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits.": "Predizer exatamente quantos truques você vai aceitar. Três cartas reservadas secretamente codificar sua oferta através de seus fatos.",
+        "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "Coloque de lado um valete e um seis de diamantes com um seis de paus. Os fatos codificam o alvo e estas cartas não estão mais disponíveis para jogar.",
+        "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "O segundo jogador escolhe um trio diferente. O objetivo é deixar uma mão que pode realmente tomar seu número codificado de truques.",
+        "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "O último jogador reserva três cartas. Com todas as ofertas comprometidas, as cartas restantes tornam-se as mãos de jogo.",
+        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "Lider o ás de clubes. Ganhar é útil apenas se ele o move para a sua oferta exata, então conte os truques como eles caem."
       },
       "client_strings": {
         "bid_code": "Código de lance: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4739,7 +4759,12 @@
         "Three players, 12 cards each from a 36-card pack (6 to ace). The first deal is at no trump.": "三名玩家，每人从一副 36 张牌（6 到 A）中得到 12 张。第一局无主。",
         "Set aside three cards face down as your bid: diamonds count 0, spades 1, hearts 2, clubs 3. Their total is the exact number of tricks you must win.": "将三张牌面朝下放置作为你的叫牌：方块计 0，黑桃 1，红桃 2，梅花 3。它们的总和就是你必须赢得的墩数的确切数字。",
         "Lead or follow suit if you can. The highest trump, or the highest card of the led suit, wins the trick. Later deals take their trump suit from how many players made their bid in the deal before.": "领出或尽量跟牌。最大的主牌赢得该墩；若无人出主牌，则领出花色中最大的牌获胜。后续各局的主牌花色由上一局有多少名玩家达成叫牌决定。",
-        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "每赢一墩得 1 分，恰好达成叫牌另得 30、20 或 10 分奖励。共打三局，总分最高者获胜。"
+        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "每赢一墩得 1 分，恰好达成叫牌另得 30、20 或 10 分奖励。共打三局，总分最高者获胜。",
+        "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits.": "预测你将玩多少把戏。",
+        "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "设置一插六方块和六块钻石,加上六块梅花。这些西装编码了目标,这些卡牌不再可供玩。",
+        "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "第二个玩家选择不同的三重棋。 目标是让一只手能够实际接受其编码数的技巧。",
+        "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "最后一位玩家保留了三张牌。所有出价都已经落实,剩下的牌就成了玩牌的手。",
+        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "领导俱乐部 A。 赢球只有在你走向你的确切出价时才会有帮助, 所以数数他们跌落的技巧。"
       },
       "client_strings": {
         "bid_code": "叫牌代码：♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4817,7 +4842,12 @@
         "Three players, 12 cards each from a 36-card pack (6 to ace). The first deal is at no trump.": "तीन खिलाड़ी, 36 पत्तों की गड्डी (6 से इक्का) से हर एक को 12 पत्ते। पहली बाज़ी बिना तुरुप के खेली जाती है।",
         "Set aside three cards face down as your bid: diamonds count 0, spades 1, hearts 2, clubs 3. Their total is the exact number of tricks you must win.": "अपनी बोली के रूप में तीन पत्ते मुँह के बल अलग रखें: ईंट 0, हुकुम 1, पान 2 और चिड़ी 3 गिनी जाती है। उनका योग ही उन हाथों की ठीक-ठीक संख्या है जो आपको जीतने हैं।",
         "Lead or follow suit if you can. The highest trump, or the highest card of the led suit, wins the trick. Later deals take their trump suit from how many players made their bid in the deal before.": "चाल चलें या हो सके तो उसी रंग का पत्ता चलें। हाथ सबसे बड़े तुरुप से जीता जाता है, या यदि तुरुप न चला हो तो चले गए रंग के सबसे बड़े पत्ते से। बाद की बाज़ियों का तुरुप पिछली बाज़ी में बोली पूरी करने वाले खिलाड़ियों की संख्या से तय होता है।",
-        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "हर हाथ पर 1 अंक, और बोली ठीक-ठीक पूरी करने पर 30, 20 या 10 बोनस अंक। तीन बाज़ियाँ खेली जाती हैं; सबसे अधिक कुल अंक वाला जीतता है।"
+        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "हर हाथ पर 1 अंक, और बोली ठीक-ठीक पूरी करने पर 30, 20 या 10 बोनस अंक। तीन बाज़ियाँ खेली जाती हैं; सबसे अधिक कुल अंक वाला जीतता है।",
+        "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits.": "आप कितनी चाल ले जाएगा सीधे. तीन कार्ड अलग अलग सेट अपने सूट के माध्यम से अपने आदेश को बंद.",
+        "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "एक गुलाम और छः ईंट का छक्का क्लब के साथ एक स्थान तय करें. सूट असंपीडित करता है और ये पत्ते खेलने के लिए अब उपलब्ध नहीं हैं.",
+        "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "दूसरा खिलाड़ी एक भिन्न संख्या चुनता है. लक्ष्य है कि हाथ से जाने का लक्ष्य है कि वास्तव में इसके ढीले पड़ सकते हैं.",
+        "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "अंतिम खिलाड़ी तीन ताश के समूह को अलग करता है. सभी आदेशों के साथ शेष ताश का हाथ होता है.",
+        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "चिड़ी का इक्का ले लो. जीत तभी मददगार होगी अगर यह आपको अपने सटीक बोली की ओर ले जाए, तो चाल की गिनती करें जब वे गिर जाते हैं."
       },
       "client_strings": {
         "bid_code": "बोली कोड: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -4895,7 +4925,12 @@
         "Three players, 12 cards each from a 36-card pack (6 to ace). The first deal is at no trump.": "ثلاثة لاعبين، يحصل كل منهم على 12 ورقة من مجموعة من 36 ورقة (من 6 إلى الآس). تُلعب الجولة الأولى دون ورقة رابحة.",
         "Set aside three cards face down as your bid: diamonds count 0, spades 1, hearts 2, clubs 3. Their total is the exact number of tricks you must win.": "ضع ثلاث أوراق مقلوبة جانبًا كمزامنتك: الديناري يساوي 0، والبستوني 1، والهارت 2، والسباتي 3. مجموعها هو العدد الدقيق للأكلات التي يجب أن تفوز بها.",
         "Lead or follow suit if you can. The highest trump, or the highest card of the led suit, wins the trick. Later deals take their trump suit from how many players made their bid in the deal before.": "العب أولًا أو اتبع النوع إن استطعت. يفوز بالأكلة أكبر ورقة رابحة، أو إن لم تُوجد فأكبر ورقة من النوع الذي بدأ به اللعب. تأخذ الجولات التالية نوع ورقتها الرابحة من عدد اللاعبين الذين حققوا مزامنتهم في الجولة السابقة.",
-        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "احصل على نقطة واحدة لكل أكلة، بالإضافة إلى 30 أو 20 أو 10 نقاط مكافأة لتحقيق مزامنتك بالضبط. تُلعب ثلاث جولات؛ ويفوز صاحب أعلى مجموع."
+        "Score 1 point per trick, plus 30, 20 or 10 bonus points for hitting your bid exactly. Three deals are played; the highest total wins.": "احصل على نقطة واحدة لكل أكلة، بالإضافة إلى 30 أو 20 أو 10 نقاط مكافأة لتحقيق مزامنتك بالضبط. تُلعب ثلاث جولات؛ ويفوز صاحب أعلى مجموع.",
+        "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits.": "توقع بالضبط كم عدد الحيل التي ستتخذها. ثلاث بطاقات وضعت جانبا ترميز سرا محاولة من خلال الدعاوى الخاصة بهم.",
+        "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.": "ضع جانبا جاك وستة من الماس مع ستة من النوادي. تقوم البدلات بترميز الهدف وهذه البطاقات لم تعد متاحة للعب.",
+        "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.": "يختار اللاعب الثاني ثلاثيًا مختلفًا. الهدف هو ترك يد يمكنها في الواقع أن تأخذ عددًا مشفرًا من الحيل.",
+        "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.": "يضع اللاعب الأخير ثلاث بطاقات جانباً. مع جميع العطاءات الملتزم بها ، تصبح البطاقات المتبقية هي الأيدي التي تلعب.",
+        "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.": "قيادة الآس من الأندية. الفوز مفيد فقط إذا كان يتحرك لك نحو محاولة بالضبط، لذلك عد الحيل لأنها تقع."
       },
       "client_strings": {
         "bid_code": "رمز المزايدة: ♦ 0 · ♠ 1 · ♥ 2 · ♣ 3",
@@ -5088,5 +5123,48 @@
       "width": 560,
       "height": 714
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Predict exactly how many tricks you will take. Three cards set aside secretly encode your bid through their suits."
+      },
+      {
+        "text": "Set aside a jack and a six of diamonds with a six of clubs. The suits encode the target and these cards are no longer available to play.",
+        "move": {
+          "bid": [
+            "JD",
+            "6D",
+            "6C"
+          ]
+        }
+      },
+      {
+        "text": "The second player chooses a different trio. The goal is to leave a hand that can actually take its encoded number of tricks.",
+        "move": {
+          "bid": [
+            "AS",
+            "8S",
+            "AD"
+          ]
+        }
+      },
+      {
+        "text": "The last player sets aside three cards. With all bids committed, the remaining cards become the playing hands.",
+        "move": {
+          "bid": [
+            "6S",
+            "KD",
+            "QD"
+          ]
+        }
+      },
+      {
+        "text": "Lead the ace of clubs. Winning is helpful only if it moves you toward your exact bid, so count the tricks as they fall.",
+        "move": {
+          "card": "AC"
+        }
+      }
+    ]
   }
 }

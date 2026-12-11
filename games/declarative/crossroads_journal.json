@@ -107,7 +107,11 @@
       "game_logic_rules": "Avanza uno o dos lugares por el circuito y escribe qué encuentras. Un símbolo nuevo en tu diario vale dos puntos. Uno repetido vale un punto si es la segunda visita al lugar. Gana la mayor puntuación tras 15 entradas.",
       "game_ui_rules": "Escribe y elige",
       "tutorial_strings": {
-        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "Avanza uno o dos lugares por el circuito y escribe qué encuentras. Un símbolo nuevo en tu diario vale dos puntos. Uno repetido vale un punto si es la segunda visita al lugar. Gana la mayor puntuación tras 15 entradas."
+        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "Avanza uno o dos lugares por el circuito y escribe qué encuentras. Un símbolo nuevo en tu diario vale dos puntos. Uno repetido vale un punto si es la segunda visita al lugar. Gana la mayor puntuación tras 15 entradas.",
+        "Highest score after 15 entries wins.": "Gana la mayor puntuación tras 15 entradas.",
+        "Player 1 · 2 🌙 → ✧. Move the group one or two stops along the loop and write what you find there.": "Jugador 1 · 2 🌙 → ✧. Avanza uno o dos lugares por el circuito y escribe qué encuentras.",
+        "Player 2 · 3 🔥 → ✧. A symbol new to your own journal is worth two points.": "Jugador 2 · 3 🔥 → ✧. Un símbolo nuevo en tu diario vale dos puntos.",
+        "Player 1 · 4 🌙 → ✧. A repeat symbol earns one when you make that stop’s second visit.": "Jugador 1 · 4 🌙 → ✧. Uno repetido vale un punto si es la segunda visita al lugar."
       },
       "client_strings": {
         "entry": "Tu texto",
@@ -135,7 +139,11 @@
       "game_logic_rules": "Avancez d’une ou deux étapes sur le circuit et écrivez votre découverte. Un symbole inédit dans votre carnet vaut deux points. Un symbole répété vaut un point si le lieu est visité pour la deuxième fois. Le meilleur score après 15 entrées gagne.",
       "game_ui_rules": "Écrivez puis choisissez",
       "tutorial_strings": {
-        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "Avancez d’une ou deux étapes sur le circuit et écrivez votre découverte. Un symbole inédit dans votre carnet vaut deux points. Un symbole répété vaut un point si le lieu est visité pour la deuxième fois. Le meilleur score après 15 entrées gagne."
+        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "Avancez d’une ou deux étapes sur le circuit et écrivez votre découverte. Un symbole inédit dans votre carnet vaut deux points. Un symbole répété vaut un point si le lieu est visité pour la deuxième fois. Le meilleur score après 15 entrées gagne.",
+        "Highest score after 15 entries wins.": "Le meilleur score après 15 entrées gagne.",
+        "Player 1 · 2 🌙 → ✧. Move the group one or two stops along the loop and write what you find there.": "Joueur 1 · 2 🌙 → ✧. Avancez d’une ou deux étapes sur le circuit et écrivez votre découverte.",
+        "Player 2 · 3 🔥 → ✧. A symbol new to your own journal is worth two points.": "Joueur 2 · 3 🔥 → ✧. Un symbole inédit dans votre carnet vaut deux points.",
+        "Player 1 · 4 🌙 → ✧. A repeat symbol earns one when you make that stop’s second visit.": "Joueur 1 · 4 🌙 → ✧. Un symbole répété vaut un point si le lieu est visité pour la deuxième fois."
       },
       "client_strings": {
         "entry": "Votre texte",
@@ -163,7 +171,11 @@
       "game_logic_rules": "Ziehe ein oder zwei Stationen weiter und schreibe auf, was du findest. Ein neues Symbol im eigenen Tagebuch bringt zwei Punkte. Ein wiederholtes Symbol bringt einen Punkt, wenn dies der zweite Besuch am Ort ist. Höchstwert nach 15 Einträgen gewinnt.",
       "game_ui_rules": "Schreibe und wähle",
       "tutorial_strings": {
-        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "Ziehe ein oder zwei Stationen weiter und schreibe auf, was du findest. Ein neues Symbol im eigenen Tagebuch bringt zwei Punkte. Ein wiederholtes Symbol bringt einen Punkt, wenn dies der zweite Besuch am Ort ist. Höchstwert nach 15 Einträgen gewinnt."
+        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "Ziehe ein oder zwei Stationen weiter und schreibe auf, was du findest. Ein neues Symbol im eigenen Tagebuch bringt zwei Punkte. Ein wiederholtes Symbol bringt einen Punkt, wenn dies der zweite Besuch am Ort ist. Höchstwert nach 15 Einträgen gewinnt.",
+        "Highest score after 15 entries wins.": "Höchstwert nach 15 Einträgen gewinnt.",
+        "Player 1 · 2 🌙 → ✧. Move the group one or two stops along the loop and write what you find there.": "Spieler 1 · 2 🌙 → ✧. Ziehe ein oder zwei Stationen weiter und schreibe auf, was du findest.",
+        "Player 2 · 3 🔥 → ✧. A symbol new to your own journal is worth two points.": "Spieler 2 · 3 🔥 → ✧. Ein neues Symbol im eigenen Tagebuch bringt zwei Punkte.",
+        "Player 1 · 4 🌙 → ✧. A repeat symbol earns one when you make that stop’s second visit.": "Spieler 1 · 4 🌙 → ✧. Ein wiederholtes Symbol bringt einen Punkt, wenn dies der zweite Besuch am Ort ist."
       },
       "client_strings": {
         "entry": "Dein Text",
@@ -191,7 +203,11 @@
       "game_logic_rules": "Avance uma ou duas paragens no circuito e escreva o que encontrou. Um símbolo novo no seu diário vale dois pontos. Um repetido vale um ponto se for a segunda visita ao local. Maior pontuação após 15 relatos vence.",
       "game_ui_rules": "Escreva e escolha",
       "tutorial_strings": {
-        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "Avance uma ou duas paragens no circuito e escreva o que encontrou. Um símbolo novo no seu diário vale dois pontos. Um repetido vale um ponto se for a segunda visita ao local. Maior pontuação após 15 relatos vence."
+        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "Avance uma ou duas paragens no circuito e escreva o que encontrou. Um símbolo novo no seu diário vale dois pontos. Um repetido vale um ponto se for a segunda visita ao local. Maior pontuação após 15 relatos vence.",
+        "Highest score after 15 entries wins.": "Maior pontuação após 15 relatos vence.",
+        "Player 1 · 2 🌙 → ✧. Move the group one or two stops along the loop and write what you find there.": "Jogador 1 · 2 🌙 → ✧. Avance uma ou duas paragens no circuito e escreva o que encontrou.",
+        "Player 2 · 3 🔥 → ✧. A symbol new to your own journal is worth two points.": "Jogador 2 · 3 🔥 → ✧. Um símbolo novo no seu diário vale dois pontos.",
+        "Player 1 · 4 🌙 → ✧. A repeat symbol earns one when you make that stop’s second visit.": "Jogador 1 · 4 🌙 → ✧. Um repetido vale um ponto se for a segunda visita ao local."
       },
       "client_strings": {
         "entry": "O seu texto",
@@ -219,7 +235,11 @@
       "game_logic_rules": "在环路上前进一站或两站，写下发现。自己日志中首次见到的符号得两分。重复符号仅在该地点第二次到访时得一分。15次记录之后最高分获胜。",
       "game_ui_rules": "写完再选择",
       "tutorial_strings": {
-        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "在环路上前进一站或两站，写下发现。自己日志中首次见到的符号得两分。重复符号仅在该地点第二次到访时得一分。15次记录之后最高分获胜。"
+        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "在环路上前进一站或两站，写下发现。自己日志中首次见到的符号得两分。重复符号仅在该地点第二次到访时得一分。15次记录之后最高分获胜。",
+        "Highest score after 15 entries wins.": "15次记录之后最高分获胜。",
+        "Player 1 · 2 🌙 → ✧. Move the group one or two stops along the loop and write what you find there.": "玩家 1 · 2 🌙 → ✧. 在环路上前进一站或两站，写下发现。",
+        "Player 2 · 3 🔥 → ✧. A symbol new to your own journal is worth two points.": "玩家 2 · 3 🔥 → ✧. 自己日志中首次见到的符号得两分。",
+        "Player 1 · 4 🌙 → ✧. A repeat symbol earns one when you make that stop’s second visit.": "玩家 1 · 4 🌙 → ✧. 重复符号仅在该地点第二次到访时得一分。"
       },
       "client_strings": {
         "entry": "输入文字",
@@ -247,7 +267,11 @@
       "game_logic_rules": "चक्र में एक या दो पड़ाव आगे जाएँ और अपनी खोज लिखें। अपनी डायरी में नया चिह्न दो अंक देता है। पुराना चिह्न उस स्थान की दूसरी यात्रा पर एक अंक देता है। 15 प्रविष्टियों के बाद अधिक अंक वाला जीतता है।",
       "game_ui_rules": "लिखें, फिर चुनें",
       "tutorial_strings": {
-        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "चक्र में एक या दो पड़ाव आगे जाएँ और अपनी खोज लिखें। अपनी डायरी में नया चिह्न दो अंक देता है। पुराना चिह्न उस स्थान की दूसरी यात्रा पर एक अंक देता है। 15 प्रविष्टियों के बाद अधिक अंक वाला जीतता है।"
+        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "चक्र में एक या दो पड़ाव आगे जाएँ और अपनी खोज लिखें। अपनी डायरी में नया चिह्न दो अंक देता है। पुराना चिह्न उस स्थान की दूसरी यात्रा पर एक अंक देता है। 15 प्रविष्टियों के बाद अधिक अंक वाला जीतता है।",
+        "Highest score after 15 entries wins.": "15 प्रविष्टियों के बाद अधिक अंक वाला जीतता है।",
+        "Player 1 · 2 🌙 → ✧. Move the group one or two stops along the loop and write what you find there.": "खिलाड़ी 1 · 2 🌙 → ✧. चक्र में एक या दो पड़ाव आगे जाएँ और अपनी खोज लिखें।",
+        "Player 2 · 3 🔥 → ✧. A symbol new to your own journal is worth two points.": "खिलाड़ी 2 · 3 🔥 → ✧. अपनी डायरी में नया चिह्न दो अंक देता है।",
+        "Player 1 · 4 🌙 → ✧. A repeat symbol earns one when you make that stop’s second visit.": "खिलाड़ी 1 · 4 🌙 → ✧. पुराना चिह्न उस स्थान की दूसरी यात्रा पर एक अंक देता है।"
       },
       "client_strings": {
         "entry": "अपना पाठ",
@@ -275,7 +299,11 @@
       "game_logic_rules": "تقدم محطة أو محطتين واكتب ما وجدته. يمنح الرمز الجديد في يومياتك نقطتين. يمنح الرمز المكرر نقطة في الزيارة الثانية للمكان. يفوز أعلى مجموع بعد 15 تدوينة.",
       "game_ui_rules": "اكتب ثم اختر",
       "tutorial_strings": {
-        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "تقدم محطة أو محطتين واكتب ما وجدته. يمنح الرمز الجديد في يومياتك نقطتين. يمنح الرمز المكرر نقطة في الزيارة الثانية للمكان. يفوز أعلى مجموع بعد 15 تدوينة."
+        "Move the group one or two stops along the loop and write what you find there. A symbol new to your own journal is worth two points. A repeat symbol earns one when you make that stop’s second visit. Highest score after 15 entries wins.": "تقدم محطة أو محطتين واكتب ما وجدته. يمنح الرمز الجديد في يومياتك نقطتين. يمنح الرمز المكرر نقطة في الزيارة الثانية للمكان. يفوز أعلى مجموع بعد 15 تدوينة.",
+        "Highest score after 15 entries wins.": "يفوز أعلى مجموع بعد 15 تدوينة.",
+        "Player 1 · 2 🌙 → ✧. Move the group one or two stops along the loop and write what you find there.": "اللاعب 1 · 2 🌙 → ✧. تقدم محطة أو محطتين واكتب ما وجدته.",
+        "Player 2 · 3 🔥 → ✧. A symbol new to your own journal is worth two points.": "اللاعب 2 · 3 🔥 → ✧. يمنح الرمز الجديد في يومياتك نقطتين.",
+        "Player 1 · 4 🌙 → ✧. A repeat symbol earns one when you make that stop’s second visit.": "اللاعب 1 · 4 🌙 → ✧. يمنح الرمز المكرر نقطة في الزيارة الثانية للمكان."
       },
       "client_strings": {
         "entry": "نصك",
@@ -1588,5 +1616,33 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-crossroads_journal"
+  "game_addition_request_id_and_secret": "example-package-crossroads_journal",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Highest score after 15 entries wins."
+      },
+      {
+        "text": "Player 1 · 2 🌙 → ✧. Move the group one or two stops along the loop and write what you find there.",
+        "move": {
+          "index": 1,
+          "entry": "2 🌙 → ✧"
+        }
+      },
+      {
+        "text": "Player 2 · 3 🔥 → ✧. A symbol new to your own journal is worth two points.",
+        "move": {
+          "index": 2,
+          "entry": "3 🔥 → ✧"
+        }
+      },
+      {
+        "text": "Player 1 · 4 🌙 → ✧. A repeat symbol earns one when you make that stop’s second visit.",
+        "move": {
+          "index": 3,
+          "entry": "4 🌙 → ✧"
+        }
+      }
+    ]
+  }
 }

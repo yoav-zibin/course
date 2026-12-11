@@ -2101,7 +2101,11 @@
       "game_logic_rules": "Cuatro jugadores reciben ocho fichas. La banca abre con una ficha, pareja, trío o cuarteto válido. Los demás ponen el mismo número. Solo un conjunto más fuerte del mismo patrón gana boca arriba; se puede descartar cualquier ficha boca abajo. Gee Joon gana al salir. Quien no tiene columnas pierde la opción de ganar la última baza individual. Su ganador pasa a ser la banca y liquida los puntos según las columnas. Los intercambios con la banca valen el doble. Los cuartetos, Gee Joon y una última baza ganada con el Tres Pequeño pueden dar bonificaciones. Gana la mayor puntuación tras cuatro manos.",
       "game_ui_rules": "Selecciona fichas. Juega boca arriba para abrir o superar el patrón. Al seguir, puedes descartar boca abajo el número indicado. Consulta los puntos y las columnas en el marcador.",
       "tutorial_strings": {
-        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "Iguala el número de fichas de la salida. Juega boca arriba un conjunto más fuerte del mismo patrón o descarta boca abajo."
+        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "Iguala el número de fichas de la salida. Juega boca arriba un conjunto más fuerte del mismo patrón o descarta boca abajo.",
+        "Win the final trick and collect columns to improve your settlement at the end of the hand.": "Gana el truco final y recoger columnas para mejorar su liquidación al final de la mano.",
+        "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "Jugador 2 · Ficha 6–1 → Jugar boca arriba\nLidera el dominó seis-uno boca arriba como una sola baldosa. Los otros jugadores deben responder con una baldosa cada uno.",
+        "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "Jugador 3 · Ficha 5–5 → Jugar boca arriba\nJuega un doble cinco boca arriba para competir por el truco. Compruebe el rango de la ficha dentro de su grupo.",
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Jugador 4 · Ficha 3–1 → Jugar boca arriba\nRespuesta con el tres-uno. Tejas expuestas deben calificar contra el patrón principal."
       },
       "client_strings": {
         "title": "Tien Gow",
@@ -2146,7 +2150,11 @@
       "game_logic_rules": "Quatre joueurs reçoivent huit tuiles chacun. Le banquier entame d'une tuile, paire, tierce ou quarte valide. Les autres jouent le même nombre. Une combinaison plus forte de même type bat la précédente face visible. Toute tuile peut être défaussée face cachée. Gee Joon gagne à l'entame. Sans colonne, un joueur abandonne sa dernière tuile quand la dernière levée est simple. Le gagnant devient banquier et règle les points selon les colonnes. Les échanges avec le banquier doublent. Quarte, Gee Joon et Petit Trois en dernière levée peuvent donner des primes. Le meilleur score après quatre manches gagne.",
       "game_ui_rules": "Sélectionnez des tuiles. Jouez à découvert pour entamer ou battre le motif. Pour suivre, vous pouvez défausser le nombre demandé à couvert. Le tableau suit les points et les colonnes.",
       "tutorial_strings": {
-        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "Respectez le nombre de tuiles de l'entame. Jouez à découvert un ensemble plus fort du même type ou défaussez à couvert."
+        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "Respectez le nombre de tuiles de l'entame. Jouez à découvert un ensemble plus fort du même type ou défaussez à couvert.",
+        "Win the final trick and collect columns to improve your settlement at the end of the hand.": "Gagnez le dernier tour et collectez des colonnes pour améliorer votre règlement à la fin de la main.",
+        "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "Joueur 2 · Tuile 6–1 → Jouer à découvert\nDirigez le six-un domino face vers le haut en une seule tuile. Les autres joueurs doivent répondre avec une tuile chacun.",
+        "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "Joueur 3 · Tuile 5–5 → Jouer à découvert\nJouez un double cinq face-haut pour participer à l'astuce. Vérifiez le rang de la tuile dans son groupe.",
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Joueur 4 · Tuile 3–1 → Jouer à découvert\nRéponse avec les trois-un. Les tuiles exposées doivent être admissibles au modèle de tête."
       },
       "client_strings": {
         "title": "Tien Gow",
@@ -2191,7 +2199,11 @@
       "game_logic_rules": "Vier Spieler erhalten je acht Steine. Der Bankhalter spielt einen Einzelstein, ein Paar, einen Drilling oder einen Vierling aus. Die anderen legen gleich viele Steine. Nur eine stärkere Kombination desselben Musters sticht offen; beliebige passende Anzahlen dürfen verdeckt abgeworfen werden. Gee Joon gewinnt beim Ausspiel. Ohne Spalte verfällt der letzte Einzelstein. Wer den letzten Stich gewinnt, wird Bankhalter und rechnet nach Spalten ab. Zahlungen mit dem Bankhalter verdoppeln sich. Vierling, Gee Joon und die kleine Drei im letzten Stich können Zusatzpunkte bringen. Nach vier Händen gewinnt die höchste Punktzahl.",
       "game_ui_rules": "Wähle Steine aus. Spiele offen aus oder stich mit einem passenden Muster. Beim Folgen kannst du die geforderte Anzahl auch verdeckt abwerfen. Die Anzeige zeigt Punkte und Spalten.",
       "tutorial_strings": {
-        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "Lege so viele Steine wie ausgespielt. Spiele eine stärkere passende Kombination offen oder wirf verdeckt ab."
+        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "Lege so viele Steine wie ausgespielt. Spiele eine stärkere passende Kombination offen oder wirf verdeckt ab.",
+        "Win the final trick and collect columns to improve your settlement at the end of the hand.": "Gewinnen Sie den letzten Trick und sammeln Sie Spalten, um Ihre Siedlung am Ende der Hand zu verbessern.",
+        "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "Spieler 2 · Stein 6–1 → Offen spielen\nFühren Sie die sechs-ein Domino-Blick als eine einzige Fliese. Die anderen Spieler müssen mit jeweils einer Fliese beantworten.",
+        "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "Spieler 3 · Stein 5–5 → Offen spielen\nSpielen Sie eine offene Doppel-fünf, um für den Trick konkurrieren. Überprüfen Sie den Rang der Kachel in seiner Gruppe.",
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Spieler 4 · Stein 3–1 → Offen spielen\nAntwort mit dem Dreier. Exponierte Fliesen müssen sich gegen das Leitbild qualifizieren."
       },
       "client_strings": {
         "title": "Tien Gow",
@@ -2236,7 +2248,11 @@
       "game_logic_rules": "Quatro jogadores recebem oito peças. A banca abre com uma peça, par, trio ou quarteto válido. Os outros jogam a mesma quantidade. Só um conjunto mais forte do mesmo padrão vence à vista; qualquer peça pode ser descartada virada para baixo. Gee Joon vence quando abre. Quem não tem colunas perde a última vaza de uma peça. O vencedor assume a banca e acerta pontos pelas colunas. Trocas com a banca valem o dobro. Quartetos, Gee Joon e o Três Pequeno na última vaza podem render bônus. A maior pontuação após quatro mãos vence.",
       "game_ui_rules": "Selecione peças. Jogue à vista para abrir ou superar o padrão. Ao seguir, você também pode descartar a quantidade exigida virada para baixo. Consulte os pontos e as colunas no placar.",
       "tutorial_strings": {
-        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "Iguale a quantidade de peças da abertura. Jogue à vista um conjunto mais forte do mesmo padrão ou descarte virado para baixo."
+        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "Iguale a quantidade de peças da abertura. Jogue à vista um conjunto mais forte do mesmo padrão ou descarte virado para baixo.",
+        "Win the final trick and collect columns to improve your settlement at the end of the hand.": "Ganhe o truque final e colete colunas para melhorar seu acordo no final da mão.",
+        "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "Jogador 2 · Peça 6–1 → Jogar à vista\nLeve o seis-um domino face para cima como uma única telha. Os outros jogadores devem responder com uma telha cada.",
+        "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "Jogador 3 · Peça 5–5 → Jogar à vista\nJogue um duplo cinco face-up para competir pelo truque. Verifique a posição do azulejo dentro do seu grupo.",
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "Jogador 4 · Peça 3–1 → Jogar à vista\nResposta com o três-um. As telhas expostas devem se qualificar contra o padrão principal."
       },
       "client_strings": {
         "title": "Tien Gow",
@@ -2281,7 +2297,11 @@
       "game_logic_rules": "四名玩家各拿八张骨牌。庄家领出合法的单张、对子、三张或四张组合。其他人必须出同样张数。同类且更大的组合可以明出并压过对手，也可以盖出指定数量的任意牌。至尊对领出必胜。最后一墩若为单张，尚无牌柱的玩家只能盖牌。最后一墩的赢家成为下局庄家，并与各玩家按牌柱结算。涉及庄家的分数加倍。四张组合、至尊对及以小三赢最后一墩可获得加分。四局后总分最高者胜。",
       "game_ui_rules": "从手牌中选牌。领出合法组合或压过当前组合时可明出。跟牌时也可按指定张数盖牌。计分栏显示分数和牌柱。",
       "tutorial_strings": {
-        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "跟出与领牌相同的张数。可明出同类且更大的组合，或盖牌。"
+        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "跟出与领牌相同的张数。可明出同类且更大的组合，或盖牌。",
+        "Win the final trick and collect columns to improve your settlement at the end of the hand.": "赢得最后的把戏 收集柱子 改善你的定居 在手的尽头。",
+        "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "玩家 2 · 骨牌 6–1 → 明出\n领导六一多米诺的面孔 以一块瓷砖的形式出现其他球员必须各用一块瓷砖来回答",
+        "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "玩家 3 · 骨牌 5–5 → 明出\n玩一个双倍五的游戏来竞争这个把戏。 检查牌在它的组内的等级 。",
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "玩家 4 · 骨牌 3–1 → 明出\n回答3 -1的问题暴露的瓷砖必须符合主要模式。"
       },
       "client_strings": {
         "title": "天九",
@@ -2326,7 +2346,11 @@
       "game_logic_rules": "चार खिलाड़ियों को आठ-आठ टाइलें मिलती हैं। बैंकर एक टाइल या वैध जोड़ी, तिकड़ी या चौकड़ी से शुरू करता है। बाकी उतनी ही टाइलें चलाते हैं। उसी ढाँचे का मज़बूत समूह खुला रखकर जीता जा सकता है। उतनी ही टाइलें उलटी भी रख सकते हैं। जी जून की जोड़ी शुरुआत में अजेय है। बिना स्तंभ वाला खिलाड़ी आखिरी एक-टाइल बाज़ी छोड़ता है। आखिरी बाज़ी का विजेता अगला बैंकर बनता है और स्तंभों के अनुसार हिसाब करता है। बैंकर वाले लेनदेन दोगुने हैं। चौकड़ी, जी जून और आखिरी बाज़ी में छोटा तीन बोनस दे सकते हैं। चार हाथों के बाद सबसे अधिक अंक वाला जीतता है।",
       "game_ui_rules": "हाथ से टाइलें चुनें। सही शुरुआत या बड़ा मेल खुला खेलें। जवाब देते समय उतनी टाइलें उलटी भी रख सकते हैं। अंक और स्तंभ तालिका में दिखते हैं।",
       "tutorial_strings": {
-        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "शुरुआत के बराबर टाइलें रखें। उसी ढाँचे का बड़ा समूह खुला खेलें या टाइलें उलटी रखें।"
+        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "शुरुआत के बराबर टाइलें रखें। उसी ढाँचे का बड़ा समूह खुला खेलें या टाइलें उलटी रखें।",
+        "Win the final trick and collect columns to improve your settlement at the end of the hand.": "अंतिम चाल जीतें और हाथ के अंत में अपनी व्यवस्था में सुधार करने के लिए स्तंभों को इकट्ठा करें।",
+        "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "खिलाड़ी 2 · टाइल 6–1 → खुला खेलें\nछह-एक डोमिनो को एक ही ट्रिप के रूप में चेहरा उठाएं। अन्य खिलाड़ियों को प्रत्येक के साथ एक टुकड़े के साथ जवाब देना होगा।",
+        "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "खिलाड़ी 3 · टाइल 5–5 → खुला खेलें\nएक चेहरा-अप डबल पांच खेलने के लिए चाल के लिए प्रतिस्पर्धा। अपने समूह के भीतर टाइल की रैंकिंग देखें।",
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "खिलाड़ी 4 · टाइल 3–1 → खुला खेलें\nतीन-एक के साथ जवाब दें। प्रदर्शित टाइलों को प्रमुख पैटर्न के खिलाफ योग्य होना चाहिए।"
       },
       "client_strings": {
         "title": "तिएन गो",
@@ -2371,7 +2395,11 @@
       "game_logic_rules": "يتلقى كل لاعب ثماني قطع. يبدأ المصرِف بقطعة مفردة أو زوج أو ثلاثية أو رباعية صحيحة. يلعب الآخرون العدد نفسه. لا تتغلب المجموعة المكشوفة إلا على مجموعة أضعف من النمط نفسه. ويمكن طرح العدد المطلوب مقلوبًا. يفوز زوج جي جون عندما يبدأ اللّمة. من لا يملك أعمدة يطرح قطعته الأخيرة إذا كانت اللّمة من قطعة واحدة. يصبح فائز اللّمة الأخيرة المصرِف التالي ويحسب النقاط حسب الأعمدة. تتضاعف المعاملات مع المصرِف. قد تمنح الرباعية وجي جون والثلاثة الصغيرة في اللّمة الأخيرة مكافآت. يفوز أعلى مجموع بعد أربع جولات.",
       "game_ui_rules": "اختر قطعًا من يدك. العب مكشوفًا للبدء أو للتغلب على نمط مطابق. عند المتابعة، يمكنك طرح العدد المطلوب مقلوبًا. تعرض اللوحة النقاط والأعمدة.",
       "tutorial_strings": {
-        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "طابق عدد القطع في البداية. العب مجموعة أقوى من النمط نفسه مكشوفة أو اطرح القطع مقلوبة."
+        "Match the lead's tile count. Play a stronger matching set face up, or discard face down.": "طابق عدد القطع في البداية. العب مجموعة أقوى من النمط نفسه مكشوفة أو اطرح القطع مقلوبة.",
+        "Win the final trick and collect columns to improve your settlement at the end of the hand.": "اربح الخدعة النهائية وجمع الأعمدة لتحسين التسوية في نهاية اليد.",
+        "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.": "اللاعب 2 · قطعة 6–1 → العب مكشوفًا\nيؤدي ستة واحد الدومينو وجها حتى كبلاط واحد. يجب على اللاعبين الآخرين الإجابة مع بلاط واحد لكل منهما.",
+        "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.": "اللاعب 3 · قطعة 5–5 → العب مكشوفًا\nلعب الوجه حتى خمسة مزدوجة للتنافس على خدعة. تحقق من ترتيب البلاط داخل مجموعتها.",
+        "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.": "اللاعب 4 · قطعة 3–1 → العب مكشوفًا\nالإجابة مع ثلاثة واحد. البلاط المكشوف يجب أن يتأهل ضد نمط الرائدة."
       },
       "client_strings": {
         "title": "تيين غو",
@@ -2410,5 +2438,40 @@
         "follow_ready": "العب مكشوفة أو استبعدها"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the final trick and collect columns to improve your settlement at the end of the hand.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Domino 6–1 → Play face up\nLead the six-one domino face up as a single tile. The other players must answer with one tile each.",
+        "move": {
+          "tiles": [
+            19
+          ],
+          "covered": false
+        }
+      },
+      {
+        "text": "Player 3 · Domino 5–5 → Play face up\nPlay a face-up double five to compete for the trick. Check the tile's rank within its group.",
+        "move": {
+          "tiles": [
+            8
+          ],
+          "covered": false
+        }
+      },
+      {
+        "text": "Player 4 · Domino 3–1 → Play face up\nAnswer with the three-one. Exposed tiles must qualify against the leading pattern.",
+        "move": {
+          "tiles": [
+            6
+          ],
+          "covered": false
+        }
+      }
+    ]
   }
 }

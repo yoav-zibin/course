@@ -2942,7 +2942,10 @@
       "game_ui_rules": "اختر قطعة مميزة ثم مربعًا مميزًا. عند الأخذ، اتبع مربعات الهبوط المميزة. لا تظهر إلا المسارات التي تأخذ أكبر عدد من القطع.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Leap along ranks and files to capture, and crown a king on the far rank.": "اقفز على الصفوف والأعمدة للأسر، وتوّج ملكًا على الصف الأخير."
+        "Leap along ranks and files to capture, and crown a king on the far rank.": "اقفز على الصفوف والأعمدة للأسر، وتوّج ملكًا على الصف الأخير.",
+        "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "استخدم المربعات الـ64 وخطّط لمسار يأسر أكبر عدد من قطع الخصم لإزالتها أو حصارها.",
+        "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "اللاعب 1 · حدد القطعة على b3 → انتقل إلى c4. يتقدم الرجل قطريا نحو رتبة بعيدة، حيث يمكن أن يصبح ملكا.",
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "اللاعب 2 · حدد القطعة على g6 → انتقل إلى h5. الانتقال إلى الحافة يحد من الاتجاهات التي يمكن الاقتراب من هذا الرجل. ابحث في صفوف وملفات لالتقاط."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2980,7 +2983,10 @@
       "game_ui_rules": "Wähle einen markierten Stein und dann ein markiertes Feld. Folge beim Schlagen den markierten Landefeldern. Nur Folgen mit den meisten geschlagenen Steinen werden angeboten.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Leap along ranks and files to capture, and crown a king on the far rank.": "Springe entlang der Reihen und Linien zum Schlagen und kröne einen König auf der letzten Reihe."
+        "Leap along ranks and files to capture, and crown a king on the far rank.": "Springe entlang der Reihen und Linien zum Schlagen und kröne einen König auf der letzten Reihe.",
+        "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "Nutze alle 64 Felder und plane die längste Schlagfolge, um den Gegner zu schlagen oder zu blockieren.",
+        "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "Spieler 1 · Figur auf b3 auswählen → Nach c4 ziehen. Der Mann geht diagonal in Richtung des weit entfernten Ranges, wo er ein König werden kann.",
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Spieler 2 · Figur auf g6 auswählen → Nach h5 ziehen. Das Umziehen an die Kante begrenzt die Richtungen, aus denen dieser Mann angesprochen werden kann."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -3018,7 +3024,10 @@
       "game_ui_rules": "Elige una ficha marcada y luego una casilla marcada. Para capturar, sigue las casillas de aterrizaje. Solo se ofrecen las rutas con más capturas.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Leap along ranks and files to capture, and crown a king on the far rank.": "Salta por filas y columnas para capturar y corona una dama en la última fila."
+        "Leap along ranks and files to capture, and crown a king on the far rank.": "Salta por filas y columnas para capturar y corona una dama en la última fila.",
+        "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "Usa las 64 casillas y planea la secuencia de capturas más larga para eliminar o bloquear al rival.",
+        "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "Jugador 1 · Seleccionar pieza en b3 → Mover a c4. El hombre avanza diagonalmente hacia el rango lejano, donde puede convertirse en un rey.",
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Jugador 2 · Seleccionar pieza en g6 → Mover a h5. Mover al borde limita las direcciones desde las cuales este hombre puede ser abordado. Busque a lo largo de filas y archivos para capturas."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3056,7 +3065,10 @@
       "game_ui_rules": "Choisissez une pièce marquée, puis une case marquée. Pour une prise, suivez les cases d’arrivée en surbrillance. Seuls les parcours qui prennent le plus de pièces sont proposés.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Leap along ranks and files to capture, and crown a king on the far rank.": "Sautez le long des lignes et des colonnes pour capturer, et couronnez une dame sur la dernière rangée."
+        "Leap along ranks and files to capture, and crown a king on the far rank.": "Sautez le long des lignes et des colonnes pour capturer, et couronnez une dame sur la dernière rangée.",
+        "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "Utilisez les 64 cases et préparez la plus longue prise pour éliminer ou bloquer l’adversaire.",
+        "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "Joueur 1 · Choisir la pièce en b3 → Déplacer en c4. L'homme avance en diagonale vers le rang lointain, où il peut devenir roi.",
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Joueur 2 · Choisir la pièce en g6 → Déplacer en h5. Le déplacement vers le bord limite les directions d'où cet homme peut être approché. Regardez le long des rangs et des fichiers pour les captures."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -3094,7 +3106,10 @@
       "game_ui_rules": "चिह्नित गोटी चुनें, फिर चिह्नित खाना। गोटी मारते समय चिह्नित खानों पर उतरें। केवल सबसे ज़्यादा गोटियाँ मारने वाले रास्ते दिखते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Leap along ranks and files to capture, and crown a king on the far rank.": "मारने के लिए पंक्तियों और स्तंभों के साथ छलांग लगाएँ, और अंतिम पंक्ति पर राजा बनाएँ।"
+        "Leap along ranks and files to capture, and crown a king on the far rank.": "मारने के लिए पंक्तियों और स्तंभों के साथ छलांग लगाएँ, और अंतिम पंक्ति पर राजा बनाएँ।",
+        "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "सभी 64 खानों का उपयोग करें और विरोधी की गोटियाँ हटाने या रोकने के लिए सबसे लंबी पकड़-श्रृंखला बनाएँ।",
+        "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "खिलाड़ी 1 · b3 की गोटी चुनें → c4 पर चलें. वह आदमी दूर - दूर तक जाने की कोशिश करता है, जहाँ वह एक राजा बन सकता है ।",
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "खिलाड़ी 2 · g6 की गोटी चुनें → h5 पर चलें. यह आदमी जिस दिशा से जा सकता है, उसकी सीमाों में जाना ।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -3132,7 +3147,10 @@
       "game_ui_rules": "Escolha uma peça marcada e depois uma casa marcada. Para capturar, siga as casas de aterragem em destaque. Só são oferecidos os percursos que capturam mais peças.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Leap along ranks and files to capture, and crown a king on the far rank.": "Salte ao longo de filas e colunas para capturar e coroe um rei na última fila."
+        "Leap along ranks and files to capture, and crown a king on the far rank.": "Salte ao longo de filas e colunas para capturar e coroe um rei na última fila.",
+        "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "Use as 64 casas e planeje a sequência de capturas mais longa para eliminar ou bloquear o adversário.",
+        "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "Jogador 1 · Selecionar peça em b3 → Mover para c4. O homem avança diagonalmente para o alto nível, onde pode se tornar um rei.",
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "Jogador 2 · Selecionar peça em g6 → Mover para h5. Mover para a borda limita as direções a partir das quais este homem pode ser abordado. Olhe ao longo de filas e arquivos para capturas."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3170,7 +3188,10 @@
       "game_ui_rules": "先选择有标记的棋子，再选择有标记的格子。吃子时按高亮落点连续跳跃。游戏只提供吃子最多的路线。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Leap along ranks and files to capture, and crown a king on the far rank.": "沿横竖直线跳跃吃子,在底线升王。"
+        "Leap along ranks and files to capture, and crown a king on the far rank.": "沿横竖直线跳跃吃子,在底线升王。",
+        "Move across all 64 squares and plan the longest capture route to clear or block the opposing side.": "利用全部 64 个方格，规划吃子最多的路线，吃光或封锁对手的棋子。",
+        "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.": "玩家 1 · 选择 b3 上的棋子 → 移到 c4. 男人向远级进军 在那里他可以成为国王",
+        "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.": "玩家 2 · 选择 g6 上的棋子 → 移到 h5. 向边缘移动限制可以接近这个人的方向。 向各个军阶和文件看以抓捕他们 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -3202,5 +3223,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-armenian_draughts"
+  "game_addition_request_id_and_secret": "unpublished-example-armenian_draughts",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Move across all 64 squares and plan the longest capture route to clear or block the opposing side."
+      },
+      {
+        "text": "Player 1 · Select piece on b3 → Move to c4. The man advances diagonally toward the far rank, where it can become a king.",
+        "move": {
+          "path": [
+            41,
+            34
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on g6 → Move to h5. Moving to the edge limits the directions from which this man can be approached. Look along ranks and files for captures.",
+        "move": {
+          "path": [
+            22,
+            31
+          ]
+        }
+      }
+    ]
+  }
 }

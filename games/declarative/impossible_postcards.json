@@ -105,7 +105,11 @@
       "game_logic_rules": "Un jugador escribe una postal con un icono secreto. El siguiente escribe un señuelo sin ver la original. El tercero ve ambas mezcladas e intenta elegir la inspirada por el icono. Si acierta gana dos puntos. Si falla, los gana quien escribió el señuelo. Gana el mayor marcador tras 18 acciones.",
       "game_ui_rules": "Escribe hasta 72 caracteres, pulsa Intro o sal del campo y envía tu postal. Al leer, elige la postal inspirada en el icono. Tras seis rondas gana la mayor puntuación. Si hay igualdad en el primer puesto, hay empate.",
       "tutorial_strings": {
-        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "Un jugador escribe una postal con un icono secreto. El siguiente escribe un señuelo sin ver la original. El tercero ve ambas mezcladas e intenta elegir la inspirada por el icono. Si acierta gana dos puntos. Si falla, los gana quien escribió el señuelo. Gana el mayor marcador tras 18 acciones."
+        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "Un jugador escribe una postal con un icono secreto. El siguiente escribe un señuelo sin ver la original. El tercero ve ambas mezcladas e intenta elegir la inspirada por el icono. Si acierta gana dos puntos. Si falla, los gana quien escribió el señuelo. Gana el mayor marcador tras 18 acciones.",
+        "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "Escoge la postal real de un señuelo. Sólo su autor vio el icono secreto.",
+        "The author works the flame into the first postcard. It is evidence the reader can look for later.": "El autor trabaja la llama en la primera postal. Es evidencia que el lector puede buscar más adelante.",
+        "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "El escritor señuelo sólo ve el formato e imita. Coincidir con el estilo hace la elección más difícil.",
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "El lector elige la postal de la llama. Encontrar la entrada genuina gana dos puntos."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -135,7 +139,11 @@
       "game_logic_rules": "Une personne écrit une carte postale autour d’un symbole secret. La suivante écrit un leurre sans voir l’original. La troisième voit les deux cartes mélangées et cherche celle inspirée par le symbole. Un bon choix vaut deux points au lecteur, une erreur à l’auteur du leurre. Meilleur score après 18 actions.",
       "game_ui_rules": "Écrivez jusqu’à 72 caractères, appuyez sur Entrée ou quittez le champ, puis envoyez votre carte. En tant que lecteur, choisissez la carte inspirée du symbole. Après six manches, le meilleur score gagne. Les premiers à égalité font match nul.",
       "tutorial_strings": {
-        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "Une personne écrit une carte postale autour d’un symbole secret. La suivante écrit un leurre sans voir l’original. La troisième voit les deux cartes mélangées et cherche celle inspirée par le symbole. Un bon choix vaut deux points au lecteur, une erreur à l’auteur du leurre. Meilleur score après 18 actions."
+        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "Une personne écrit une carte postale autour d’un symbole secret. La suivante écrit un leurre sans voir l’original. La troisième voit les deux cartes mélangées et cherche celle inspirée par le symbole. Un bon choix vaut deux points au lecteur, une erreur à l’auteur du leurre. Meilleur score après 18 actions.",
+        "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "Choisissez la vraie carte postale d'un leurre. Seul son auteur a vu l'icône secrète.",
+        "The author works the flame into the first postcard. It is evidence the reader can look for later.": "L'auteur travaille la flamme dans la première carte postale. C'est une preuve que le lecteur peut chercher plus tard.",
+        "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "L'auteur de leurres ne voit que le format et l'imite. L'adéquation du style rend le choix plus difficile.",
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "Le lecteur choisit la carte postale de flamme. Trouver la vraie entrée gagne deux points."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -165,7 +173,11 @@
       "game_logic_rules": "Eine Person schreibt eine Postkarte zu einem geheimen Symbol. Die nächste schreibt eine Ablenkung, ohne das Original zu sehen. Die dritte wählt aus beiden Karten die zum Symbol passende. Bei einem Treffer erhält sie zwei Punkte, sonst der Autor der Ablenkung. Höchstwert nach 18 Aktionen gewinnt.",
       "game_ui_rules": "Schreibe bis zu 72 Zeichen. Drücke Enter oder verlasse das Feld und sende die Karte. Wähle beim Lesen die Karte, die zum Symbol passt. Nach sechs Runden gewinnt der höchste Punktestand. Gleichstand an der Spitze bedeutet ein Unentschieden.",
       "tutorial_strings": {
-        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "Eine Person schreibt eine Postkarte zu einem geheimen Symbol. Die nächste schreibt eine Ablenkung, ohne das Original zu sehen. Die dritte wählt aus beiden Karten die zum Symbol passende. Bei einem Treffer erhält sie zwei Punkte, sonst der Autor der Ablenkung. Höchstwert nach 18 Aktionen gewinnt."
+        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "Eine Person schreibt eine Postkarte zu einem geheimen Symbol. Die nächste schreibt eine Ablenkung, ohne das Original zu sehen. Die dritte wählt aus beiden Karten die zum Symbol passende. Bei einem Treffer erhält sie zwei Punkte, sonst der Autor der Ablenkung. Höchstwert nach 18 Aktionen gewinnt.",
+        "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "Wählen Sie die echte Postkarte aus einem Köder. Nur sein Autor sah die geheime Ikone.",
+        "The author works the flame into the first postcard. It is evidence the reader can look for later.": "Der Autor arbeitet die Flamme in die erste Postkarte. Es ist ein Beweis, dass der Leser später suchen kann.",
+        "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "Der Lockvogelschreiber sieht nur das Format und imitiert es. Passend zum Stil macht die Wahl schwieriger.",
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "Der Leser wählt die Flame Postkarte. Finden der echten Eintrag verdient zwei Punkte."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -195,7 +207,11 @@
       "game_logic_rules": "Uma pessoa escreve um cartão-postal baseado num símbolo secreto. A próxima escreve um engodo sem ver o original. A terceira vê os dois cartões misturados e escolhe o inspirado pelo símbolo. Se acertar, ganha dois pontos. Caso contrário, ganha quem escreveu o engodo. Maior pontuação após 18 ações vence.",
       "game_ui_rules": "Escreva até 72 caracteres, pressione Enter ou saia do campo e envie o cartão. Ao ler, escolha o cartão inspirado no ícone. Após seis rodadas, vence a maior pontuação. Se houver igualdade no primeiro lugar, a partida termina empatada.",
       "tutorial_strings": {
-        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "Uma pessoa escreve um cartão-postal baseado num símbolo secreto. A próxima escreve um engodo sem ver o original. A terceira vê os dois cartões misturados e escolhe o inspirado pelo símbolo. Se acertar, ganha dois pontos. Caso contrário, ganha quem escreveu o engodo. Maior pontuação após 18 ações vence."
+        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "Uma pessoa escreve um cartão-postal baseado num símbolo secreto. A próxima escreve um engodo sem ver o original. A terceira vê os dois cartões misturados e escolhe o inspirado pelo símbolo. Se acertar, ganha dois pontos. Caso contrário, ganha quem escreveu o engodo. Maior pontuação após 18 ações vence.",
+        "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "Escolha o verdadeiro postal de uma isca, só o seu autor viu o ícone secreto.",
+        "The author works the flame into the first postcard. It is evidence the reader can look for later.": "O autor trabalha a chama no primeiro cartão postal. É evidência que o leitor pode procurar mais tarde.",
+        "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "O escritor de isca só vê o formato e o imita. Combinar o estilo torna a escolha mais difícil.",
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "O leitor escolhe o cartão postal de chama. Encontrar a entrada genuína ganha dois pontos."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -225,7 +241,11 @@
       "game_logic_rules": "一人根据秘密符号写明信片。下一人看不到原文，写一张干扰卡。第三人看到打乱的两张卡，找出由符号启发的那张。猜中读者得两分，否则干扰卡作者得两分。18次行动后最高分获胜。",
       "game_ui_rules": "最多输入 72 个字符，按回车或离开输入框，再寄出明信片。阅读时，选出受图标启发的明信片。六轮后得分最高者获胜，最高分相同则为平局。",
       "tutorial_strings": {
-        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "一人根据秘密符号写明信片。下一人看不到原文，写一张干扰卡。第三人看到打乱的两张卡，找出由符号启发的那张。猜中读者得两分，否则干扰卡作者得两分。18次行动后最高分获胜。"
+        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "一人根据秘密符号写明信片。下一人看不到原文，写一张干扰卡。第三人看到打乱的两张卡，找出由符号启发的那张。猜中读者得两分，否则干扰卡作者得两分。18次行动后最高分获胜。",
+        "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "从诱饵中挑出真正的明信片 只有作者看到了秘密图标",
+        "The author works the flame into the first postcard. It is evidence the reader can look for later.": "提交人将火焰点到第一张明信片上,这是读者日后可以寻找的证据。",
+        "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "诱饵作家只看到格式并模仿格式。 匹配样式会让选择更难 。",
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "读者们选了明信片 找到真正的入口能赚两分"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -255,7 +275,11 @@
       "game_logic_rules": "एक खिलाड़ी गुप्त चिह्न पर पोस्टकार्ड लिखता है। अगला मूल को देखे बिना नकली कार्ड लिखता है। तीसरा दोनों को देखकर चिह्न से प्रेरित कार्ड चुनता है। सही चुनाव पर पाठक को दो अंक मिलते हैं, वरना नकली कार्ड के लेखक को। 18 चालों बाद अधिक अंक जीतते हैं।",
       "game_ui_rules": "72 अक्षरों तक लिखें। Enter दबाएँ या फ़ील्ड से बाहर जाएँ, फिर पोस्टकार्ड भेजें। पढ़ते समय चिह्न से प्रेरित कार्ड चुनें। छह दौर के बाद सबसे ज़्यादा अंक वाला जीतता है। पहले स्थान पर बराबरी होने पर खेल ड्रॉ होता है।",
       "tutorial_strings": {
-        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "एक खिलाड़ी गुप्त चिह्न पर पोस्टकार्ड लिखता है। अगला मूल को देखे बिना नकली कार्ड लिखता है। तीसरा दोनों को देखकर चिह्न से प्रेरित कार्ड चुनता है। सही चुनाव पर पाठक को दो अंक मिलते हैं, वरना नकली कार्ड के लेखक को। 18 चालों बाद अधिक अंक जीतते हैं।"
+        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "एक खिलाड़ी गुप्त चिह्न पर पोस्टकार्ड लिखता है। अगला मूल को देखे बिना नकली कार्ड लिखता है। तीसरा दोनों को देखकर चिह्न से प्रेरित कार्ड चुनता है। सही चुनाव पर पाठक को दो अंक मिलते हैं, वरना नकली कार्ड के लेखक को। 18 चालों बाद अधिक अंक जीतते हैं।",
+        "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "एक डिकोली से वास्तविक पोस्टकार्ड चुनें. केवल इसके लेखक ने गुप्त प्रतीक देखा.",
+        "The author works the flame into the first postcard. It is evidence the reader can look for later.": "लेखक पहली पोस्टकार्ड में लौ करता है. यह पाठक बाद में देख सकते हैं सबूत है.",
+        "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "इस तरह की बनावट से ही चुनाव ज़्यादा आसान होता है ।",
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "वह पाठक लौलू को दर्शाता है ।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -285,7 +309,11 @@
       "game_logic_rules": "يكتب لاعب بطاقة بريدية مستوحاة من رمز سري. يكتب التالي بطاقة تمويه دون رؤية الأصل. يرى الثالث البطاقتين مختلطتين ويختار البطاقة المستوحاة من الرمز. يمنح الاختيار الصحيح نقطتين للقارئ، والخاطئ نقطتين لكاتب التمويه. يفوز الأعلى بعد 18 إجراءً.",
       "game_ui_rules": "اكتب حتى 72 حرفًا، واضغط Enter أو غادر الحقل ثم أرسل البطاقة. عند القراءة، اختر البطاقة المستوحاة من الرمز. بعد ست جولات يفوز صاحب أعلى رصيد، وتساوي أعلى رصيد يعني التعادل.",
       "tutorial_strings": {
-        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "يكتب لاعب بطاقة بريدية مستوحاة من رمز سري. يكتب التالي بطاقة تمويه دون رؤية الأصل. يرى الثالث البطاقتين مختلطتين ويختار البطاقة المستوحاة من الرمز. يمنح الاختيار الصحيح نقطتين للقارئ، والخاطئ نقطتين لكاتب التمويه. يفوز الأعلى بعد 18 إجراءً."
+        "One player writes a postcard around a secret icon. The next writes a decoy without seeing the original. The third sees the two shuffled postcards and tries to identify the icon-inspired one. A correct choice earns two for the reader. A miss earns two for the decoy writer. Highest score after 18 actions wins.": "يكتب لاعب بطاقة بريدية مستوحاة من رمز سري. يكتب التالي بطاقة تمويه دون رؤية الأصل. يرى الثالث البطاقتين مختلطتين ويختار البطاقة المستوحاة من الرمز. يمنح الاختيار الصحيح نقطتين للقارئ، والخاطئ نقطتين لكاتب التمويه. يفوز الأعلى بعد 18 إجراءً.",
+        "Pick out the real postcard from a decoy. Only its author saw the secret icon.": "اختر البطاقة البريدية الحقيقية من شرك. فقط مؤلفها رأى الرمز السري.",
+        "The author works the flame into the first postcard. It is evidence the reader can look for later.": "المؤلف يعمل اللهب في أول بطاقة بريدية. إنه دليل يمكن للقارئ البحث عنه لاحقًا.",
+        "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.": "الكاتب شرك يرى فقط شكل ويقلد ذلك. مطابقة النمط يجعل الاختيار أكثر صعوبة.",
+        "The reader picks the flame postcard. Finding the genuine entry earns two points.": "القارئ يختار بطاقة بريدية لهب. العثور على دخول حقيقي يكسب نقطتين."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1379,5 +1407,32 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-impossible_postcards"
+  "game_addition_request_id_and_secret": "example-package-impossible_postcards",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Pick out the real postcard from a decoy. Only its author saw the secret icon."
+      },
+      {
+        "text": "The author works the flame into the first postcard. It is evidence the reader can look for later.",
+        "move": {
+          "index": 0,
+          "entry": "🔥 … ✉"
+        }
+      },
+      {
+        "text": "The decoy writer only sees the format and imitates it. Matching the style makes the choice harder.",
+        "move": {
+          "index": 0,
+          "entry": "✧ … ✉"
+        }
+      },
+      {
+        "text": "The reader picks the flame postcard. Finding the genuine entry earns two points.",
+        "move": {
+          "index": 0
+        }
+      }
+    ]
+  }
 }

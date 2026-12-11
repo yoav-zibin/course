@@ -2222,7 +2222,11 @@
       "game_ui_rules": "العب ورقة مميزة في دورك. تشير النجوم إلى أوراق الحكم: كل أوراق Q (Ober) وJ (Unter) والقلوب. اللاعبان المتقابلان شريكان. يجمع رصيد الفريق نقاط الأكلات التي فاز بها.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "عدّ الأوبرات والأونترات أولًا: فهي تفوق كل القلوب.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Schafkopf is Bavaria's beloved four-player game, where every Ober and Unter is a trump above the hearts.": "شافكوف هي لعبة بافاريا المحبوبة لأربعة لاعبين، حيث كل أوبر وأونتر حكم فوق القلوب.",
+        "Player 2 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 2 · العب 9♦. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة.",
+        "Player 3 · Play A♦. Count the Obers and Unters first: they outrank every heart.": "اللاعب 3 · العب A♦. عدّ الأوبرات والأونترات أولًا: فهي تفوق كل القلوب.",
+        "Player 4 · Play 8♦. Compare the totals after this play to see whether it paid off.": "اللاعب 4 · العب 8♦. قارن المجموعين بعد هذه اللعبة لترى ما حققته."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2258,7 +2262,11 @@
       "game_ui_rules": "Spiele in deinem Zug eine markierte Karte. Sterne kennzeichnen Trümpfe: alle Damen (Ober), Buben (Unter) und Herzen. Die Plätze gegenüber bilden ein Team. Der Spielstand zählt die Augen aus gewonnenen Stichen.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Zähle zuerst die Ober und Unter: Sie schlagen jedes Herz.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Schafkopf is Bavaria's beloved four-player game, where every Ober and Unter is a trump above the hearts.": "Schafkopf ist das beliebte bayerische Spiel zu viert, bei dem jeder Ober und Unter ein Trumpf über den Herzen ist.",
+        "Player 2 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 2 · 9♦ spielen. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich.",
+        "Player 3 · Play A♦. Count the Obers and Unters first: they outrank every heart.": "Spieler 3 · A♦ spielen. Zähle zuerst die Ober und Unter: Sie schlagen jedes Herz.",
+        "Player 4 · Play 8♦. Compare the totals after this play to see whether it paid off.": "Spieler 4 · 8♦ spielen. Vergleiche die Punktestände nach diesem Zug, um seinen Ertrag zu sehen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2294,7 +2302,11 @@
       "game_ui_rules": "Juega una carta resaltada en tu turno. Las estrellas marcan los triunfos: las reinas (Ober), las jotas (Unter) y los corazones. Los asientos opuestos son compañeros. El marcador suma los puntos de las bazas ganadas.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Cuenta primero los Ober y los Unter: superan a todos los corazones.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Schafkopf is Bavaria's beloved four-player game, where every Ober and Unter is a trump above the hearts.": "Schafkopf es el querido juego bávaro de cuatro jugadores, donde cada Ober y Unter es un triunfo por encima de los corazones.",
+        "Player 2 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 2 · Jugar 9♦. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza.",
+        "Player 3 · Play A♦. Count the Obers and Unters first: they outrank every heart.": "Jugador 3 · Jugar A♦. Cuenta primero los Ober y los Unter: superan a todos los corazones.",
+        "Player 4 · Play 8♦. Compare the totals after this play to see whether it paid off.": "Jugador 4 · Jugar 8♦. Compara los totales tras la jugada para ver si valió la pena."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2330,7 +2342,11 @@
       "game_ui_rules": "Jouez une carte en surbrillance à votre tour. Les étoiles indiquent les atouts : dames (Ober), valets (Unter) et cœurs. Les partenaires se font face. Le score des équipes cumule les points des plis remportés.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Comptez d'abord les Ober et les Unter : ils battent tous les cœurs.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Schafkopf is Bavaria's beloved four-player game, where every Ober and Unter is a trump above the hearts.": "Schafkopf est le jeu bavarois adoré à quatre joueurs, où chaque Ober et Unter est un atout au-dessus des cœurs.",
+        "Player 2 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 2 · Jouer 9♦. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit.",
+        "Player 3 · Play A♦. Count the Obers and Unters first: they outrank every heart.": "Joueur 3 · Jouer A♦. Comptez d'abord les Ober et les Unter : ils battent tous les cœurs.",
+        "Player 4 · Play 8♦. Compare the totals after this play to see whether it paid off.": "Joueur 4 · Jouer 8♦. Comparez les totaux après ce coup pour en mesurer le résultat."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2366,7 +2382,11 @@
       "game_ui_rules": "अपनी बारी में चमकता हुआ पत्ता खेलें। सितारे तुरुप दिखाते हैं: सभी रानियाँ (Ober), गुलाम (Unter) और पान। आमने-सामने बैठे खिलाड़ी साझेदार हैं। टीम का स्कोर जीती हुई चालों के अंकों का योग है।",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "पहले ओबर और उन्टर गिनें: वे हर दिल से बड़े हैं।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Schafkopf is Bavaria's beloved four-player game, where every Ober and Unter is a trump above the hearts.": "शाफ़कॉफ़ बवेरिया का प्रिय चार-खिलाड़ी खेल है, जहाँ हर ओबर और उन्टर दिलों के ऊपर का तुरुप है।",
+        "Player 2 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 2 · 9♦ खेलें. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।",
+        "Player 3 · Play A♦. Count the Obers and Unters first: they outrank every heart.": "खिलाड़ी 3 · A♦ खेलें. पहले ओबर और उन्टर गिनें: वे हर दिल से बड़े हैं।",
+        "Player 4 · Play 8♦. Compare the totals after this play to see whether it paid off.": "खिलाड़ी 4 · 8♦ खेलें. देखें कि इस चाल के बाद अंकों में कितना बदलाव आया।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2402,7 +2422,11 @@
       "game_ui_rules": "Jogue uma carta destacada na sua vez. As estrelas identificam os trunfos: damas (Ober), valetes (Unter) e copas. Os lugares opostos são parceiros. O placar soma os pontos das vazas ganhas.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Conte primeiro os Ober e os Unter: eles superam todas as copas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Schafkopf is Bavaria's beloved four-player game, where every Ober and Unter is a trump above the hearts.": "Schafkopf é o adorado jogo bávaro para quatro jogadores, onde cada Ober e Unter é um trunfo acima das copas.",
+        "Player 2 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 2 · Jogar 9♦. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa.",
+        "Player 3 · Play A♦. Count the Obers and Unters first: they outrank every heart.": "Jogador 3 · Jogar A♦. Conte primeiro os Ober e os Unter: eles superam todas as copas.",
+        "Player 4 · Play 8♦. Compare the totals after this play to see whether it paid off.": "Jogador 4 · Jogar 8♦. Compare os totais depois da jogada para ver o resultado."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2438,7 +2462,11 @@
       "game_ui_rules": "轮到你时，打出一张高亮牌。星号标记主牌：所有 Q（Ober）、J（Unter）和红桃。对座是搭档。队伍得分是已赢牌墩中的分值之和。",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "先数 Ober 和 Unter:它们大过每一张红桃。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Schafkopf is Bavaria's beloved four-player game, where every Ober and Unter is a trump above the hearts.": "羊头牌是巴伐利亚深受喜爱的四人游戏,每张 Ober 和 Unter 都是高于红桃的主牌。",
+        "Player 2 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 2 · 打出 9♦. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。",
+        "Player 3 · Play A♦. Count the Obers and Unters first: they outrank every heart.": "玩家 3 · 打出 A♦. 先数 Ober 和 Unter:它们大过每一张红桃。",
+        "Player 4 · Play 8♦. Compare the totals after this play to see whether it paid off.": "玩家 4 · 打出 8♦. 比较这一步之后的分数，看看这次选择有没有回报。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2468,5 +2496,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-schafkopf"
+  "game_addition_request_id_and_secret": "unpublished-example-schafkopf",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Schafkopf is Bavaria's beloved four-player game, where every Ober and Unter is a trump above the hearts."
+      },
+      {
+        "text": "Player 2 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
+        "move": {
+          "card": 26
+        }
+      },
+      {
+        "text": "Player 3 · Play A♦. Count the Obers and Unters first: they outrank every heart.",
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "text": "Player 4 · Play 8♦. Compare the totals after this play to see whether it paid off.",
+        "move": {
+          "card": 25
+        }
+      }
+    ]
+  }
 }

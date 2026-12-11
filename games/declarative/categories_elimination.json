@@ -1067,7 +1067,11 @@
       "game_logic_rules": "اختر كلمة جديدة توافق الموضوع والحرف الأول. مرر إذا تعذرت الإجابة. يفوز آخر لاعب.",
       "game_ui_rules": "تظهر الفئة والحرف الأول أعلى القائمة. في دورك، اضغط على كلمة إنجليزية غير مستخدمة أو اكتب واحدة من القائمة واختر «العب الكلمة». تخطّي الدور يُخرجك من اللعبة. عندما تفرغ القائمة، تخطَّ دورك. يفوز آخر لاعب يبقى في اللعبة.",
       "tutorial_strings": {
-        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "اختر كلمة جديدة توافق الموضوع والحرف الأول. مرر إذا تعذرت الإجابة. يفوز آخر لاعب."
+        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "اختر كلمة جديدة توافق الموضوع والحرف الأول. مرر إذا تعذرت الإجابة. يفوز آخر لاعب.",
+        "Stay in the game by finding an unused word that fits both the category and the required initial.": "البقاء في اللعبة من خلال العثور على كلمة غير مستخدمة تناسب كل من الفئة والبداية المطلوبة.",
+        "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "اللاعب 1 · ant\nلعب النمل. وهو حيوان ويبدأ مع المطلوب A.",
+        "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "اللاعب 2 · ape\nالقرد أيضا يناسب. إعادة استخدام النملة ستفشل لأن الكلمة يمكن أن تظهر مرة واحدة فقط.",
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "اللاعب 3 · aardvark\nAardvark يبقي السلسلة على قيد الحياة بينما يترك حيوان واحد أقل متاح."
       },
       "client_strings": {
         "title": "Categories (الإقصاء)",
@@ -1109,7 +1113,11 @@
       "game_logic_rules": "Wähle ein neues Wort zum Thema und Anfangsbuchstaben. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt.",
       "game_ui_rules": "Kategorie und Anfangsbuchstabe stehen über der Wortliste. Tippe ein unbenutztes englisches Wort an oder gib eines aus der Liste ein und wähle Wort spielen. Wenn du passt, scheidest du aus. Ist die Liste leer, passe. Wer zuletzt übrig bleibt, gewinnt.",
       "tutorial_strings": {
-        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "Wähle ein neues Wort zum Thema und Anfangsbuchstaben. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt."
+        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "Wähle ein neues Wort zum Thema und Anfangsbuchstaben. Passe, wenn du feststeckst. Wer übrig bleibt, gewinnt.",
+        "Stay in the game by finding an unused word that fits both the category and the required initial.": "Bleiben Sie im Spiel, indem Sie ein ungenutztes Wort, das sowohl die Kategorie und die erforderliche Initiale passt.",
+        "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "Spieler 1 · ant\nSpielen Ameise. Es ist ein Tier und beginnt mit dem erforderlichen A.",
+        "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "Spieler 2 · ape\nAuch Affe passt. Wiederverwertung Ameise würde scheitern, weil ein Wort nur einmal erscheinen kann.",
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Spieler 3 · aardvark\nAardvark hält die Kette am Leben, während ein Tier weniger verfügbar ist."
       },
       "client_strings": {
         "title": "Categories (Ausscheiden)",
@@ -1151,7 +1159,11 @@
       "game_logic_rules": "Elige una palabra nueva del tema y letra inicial. Pasa si no puedes. Gana el último jugador.",
       "game_ui_rules": "La categoría y la letra inicial aparecen encima de la lista. En tu turno, toca una palabra inglesa sin usar o escríbela y elige Jugar palabra. Pasar te elimina. Si la lista está vacía, pasa para resolver tu turno. Gana quien quede en juego.",
       "tutorial_strings": {
-        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "Elige una palabra nueva del tema y letra inicial. Pasa si no puedes. Gana el último jugador."
+        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "Elige una palabra nueva del tema y letra inicial. Pasa si no puedes. Gana el último jugador.",
+        "Stay in the game by finding an unused word that fits both the category and the required initial.": "Permanecer en el juego encontrando una palabra no utilizada que se ajuste tanto a la categoría como a la inicial requerida.",
+        "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "Jugador 1 · ant\nJuega a la hormiga. Es un animal y comienza con la A requerida.",
+        "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "Jugador 2 · ape\nSimio también encaja. Reutilizar hormiga fallaría porque una palabra puede aparecer una sola vez.",
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Jugador 3 · aardvark\nAardvark mantiene la cadena viva mientras deja un animal menos disponible."
       },
       "client_strings": {
         "title": "Categories (Eliminación)",
@@ -1193,7 +1205,11 @@
       "game_logic_rules": "Choisissez un mot inédit du thème et de la lettre. Passez si bloqué. Le dernier gagne.",
       "game_ui_rules": "La catégorie et l’initiale figurent au-dessus de la liste. À votre tour, touchez un mot anglais inutilisé ou saisissez-en un de la liste, puis choisissez Jouer le mot. Passer vous élimine. Si la liste est vide, passez votre tour. La dernière personne en jeu gagne.",
       "tutorial_strings": {
-        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "Choisissez un mot inédit du thème et de la lettre. Passez si bloqué. Le dernier gagne."
+        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "Choisissez un mot inédit du thème et de la lettre. Passez si bloqué. Le dernier gagne.",
+        "Stay in the game by finding an unused word that fits both the category and the required initial.": "Restez dans le jeu en trouvant un mot inutilisé qui correspond à la fois à la catégorie et à l'initiale requise.",
+        "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "Joueur 1 · ant\nJouer fourmis. C'est un animal et commence par le A requis.",
+        "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "Joueur 2 · ape\nApe s'adapte aussi. Réutiliser fourmi échouerait parce qu'un mot ne peut apparaître qu'une seule fois.",
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Joueur 3 · aardvark\nAardvark maintient la chaîne en vie tout en laissant un animal de moins disponible."
       },
       "client_strings": {
         "title": "Categories (Élimination)",
@@ -1235,7 +1251,11 @@
       "game_logic_rules": "विषय और शुरुआती अक्षर का नया शब्द चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।",
       "game_ui_rules": "श्रेणी और शुरुआती अक्षर शब्दों की सूची के ऊपर दिखते हैं। अपनी बारी में किसी अप्रयुक्त अंग्रेज़ी शब्द को चुनें, या सूची का शब्द लिखकर “शब्द खेलें” चुनें। बारी छोड़ने पर आप बाहर हो जाते हैं। सूची खाली हो तो बारी छोड़ दें। आख़िर तक बचने वाला खिलाड़ी जीतता है।",
       "tutorial_strings": {
-        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "विषय और शुरुआती अक्षर का नया शब्द चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।"
+        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "विषय और शुरुआती अक्षर का नया शब्द चुनें। अटकने पर पास करें। अंतिम खिलाड़ी जीतता है।",
+        "Stay in the game by finding an unused word that fits both the category and the required initial.": "खेल में रहें, एक अप्रयुक्त शब्द खोजकर जो श्रेणी और आवश्यक प्रारंभिक दोनों के अनुरूप है।",
+        "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "खिलाड़ी 1 · ant\nएंटी खेलना। यह एक जानवर है और आवश्यक ए के साथ शुरू होता है।",
+        "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "खिलाड़ी 2 · ape\nमछली भी ठीक है। पुन: एंट विफल हो जाएगा क्योंकि एक शब्द केवल एक बार दिखाई दे सकता है।",
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "खिलाड़ी 3 · aardvark\nAardvark श्रृंखला को जीवित रखता है, जबकि एक से कम एक जानवर उपलब्ध छोड़ देता है।"
       },
       "client_strings": {
         "title": "Categories (एलिमिनेशन)",
@@ -1277,7 +1297,11 @@
       "game_logic_rules": "Escolhe uma palavra nova do tema e letra inicial. Passa se não conseguires. Vence quem ficar.",
       "game_ui_rules": "A categoria e a letra inicial aparecem acima da lista. Na sua vez, toque em uma palavra em inglês ainda não usada ou digite uma da lista e selecione Jogar palavra. Passar elimina você. Se a lista estiver vazia, passe a vez. Vence quem ficar por último.",
       "tutorial_strings": {
-        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "Escolhe uma palavra nova do tema e letra inicial. Passa se não conseguires. Vence quem ficar."
+        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "Escolhe uma palavra nova do tema e letra inicial. Passa se não conseguires. Vence quem ficar.",
+        "Stay in the game by finding an unused word that fits both the category and the required initial.": "Fique no jogo encontrando uma palavra não utilizada que se encaixe tanto na categoria como na inicial necessária.",
+        "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "Jogador 1 · ant\nJogue formigas. É um animal e começa com o A necessário.",
+        "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "Jogador 2 · ape\nO macaco também se encaixa. Reutilizar formigas falharia porque uma palavra só pode aparecer uma vez.",
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "Jogador 3 · aardvark\nAardvark mantém a corrente viva enquanto deixa um animal a menos disponível."
       },
       "client_strings": {
         "title": "Categories (Eliminação)",
@@ -1319,7 +1343,11 @@
       "game_logic_rules": "选择符合主题和首字母且未用过的词。无法作答可跳过并出局，最后留下的人获胜。",
       "game_ui_rules": "词表上方显示类别和首字母。轮到你时，点击一个未使用的英语单词，或输入词表中的单词并选择“提交词语”。跳过即出局。词表为空时，跳过以结束回合。最后留在场上的玩家获胜。",
       "tutorial_strings": {
-        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "选择符合主题和首字母且未用过的词。无法作答可跳过并出局，最后留下的人获胜。"
+        "Choose an unused word matching the topic and initial letter. Pass if stuck. Last player remaining wins.": "选择符合主题和首字母且未用过的词。无法作答可跳过并出局，最后留下的人获胜。",
+        "Stay in the game by finding an unused word that fits both the category and the required initial.": "找到一个符合类别和所需初始性的未用单词, 留在游戏中 。",
+        "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.": "玩家 1 · ant\n玩蚁它是动物,从所需的A开始。",
+        "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.": "玩家 2 · ape\n猿也适合。 重新使用蚂蚁会失败, 因为一个单词只能出现一次 。",
+        "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.": "玩家 3 · aardvark\n亚德华克让链条活下来 留下少一个动物"
       },
       "client_strings": {
         "title": "Categories（淘汰赛）",
@@ -1439,5 +1467,31 @@
     },
     "ui_code": "const SOURCE_STRINGS = {\"board_draw\": \"Draw\", \"board_wins\": \"{name} wins\", \"check_word\": \"Check an English word\", \"choose_word\": \"Choose an English word · {n} left\", \"eliminate_me\": \"Pass and leave the round\", \"history_view\": \"Match history\", \"keep_playing\": \"Keep playing\", \"last_pass\": \"{name} passed and is out\", \"last_word\": \"{name} played {word}\", \"match_done\": \"Last player standing wins.\", \"no_words\": \"No words left. Pass to finish your turn.\", \"none_left\": \"No unused words left.\", \"out\": \"You’re out. Watch the remaining players.\", \"pass_out\": \"Pass and be eliminated\", \"pass_warning\": \"Passing takes you out of the match.\", \"roster_in\": \"{name} · In\", \"roster_out\": \"{name} · Out\", \"roster_turn\": \"{name} · Up now\", \"roster_winner\": \"{name} · Winner\", \"seat_name\": \"Player {n}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Categories (Elimination)\", \"topic_animals\": \"Animals\", \"topic_countries\": \"Countries\", \"topic_foods\": \"Foods\", \"topic_prompt\": \"{topic} · Starts with {letter}\", \"turn_name\": \"{name}’s turn\", \"word_submit\": \"Play word\", \"word_unknown\": \"This word is outside the list.\", \"word_used\": \"Already played: {word}\", \"words_left\": \"Unused words: {n}\"};\n\nconst TOPIC_KEYS = {Animals: 'topic_animals', Foods: 'topic_foods', Countries: 'topic_countries'};\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...SOURCE_STRINGS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const name = (seat, max = 25) => {\n      const value = state.players[seat]?.name || t('seat_name', {n: seat + 1});\n      const letters = Array.from(value);\n      return letters.length > max ? letters.slice(0, max - 1).join('') + '…' : value;\n    };\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff5e6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, label, disabled = false) =>\n      scene.controls.push({id, label, kind: 'button', disabled});\n    const winner = view.winners[0];\n    const over = winner != null || state.status === 'over';\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const key = view.seat + ':' + state.move_count;\n    const sameTurn = active && previous?.key === key;\n    let draft = sameTurn ? previous.draft ?? '' : '';\n    let confirming = sameTurn && previous.confirming === true;\n    const options = view.options;\n    let move;\n\n    if (active && event?.type === 'change' && event.id === 'word' && typeof event.value === 'string') {\n      draft = Array.from(event.value).slice(0, 60).join('');\n      confirming = false;\n    }\n    const normalize = word => word.trim().normalize('NFC').toLowerCase();\n    const entered = options.find(word => normalize(word) === normalize(draft));\n    const repeated = draft.trim() && view.used.find(word => normalize(word) === normalize(draft));\n    if (active && event?.type === 'tap') {\n      const option = options.find(word => 'word_' + word === event.id);\n      if (!confirming && option) move = {word: option};\n      if (!confirming && event.id === 'word_submit' && entered) move = {word: entered};\n      if (event.id === 'pass_cancel') confirming = false;\n      if (event.id === 'word_pass' && !confirming) {\n        if (options.length) confirming = true;\n        else move = {pass: true};\n      }\n      if (event.id === 'pass_confirm' && confirming) move = {pass: true};\n    }\n\n    label('status', winner != null ? t('board_wins', {name: name(winner)}) :\n      over ? t('board_draw') : t('turn_name', {name: name(view.seat)}), 18, 12, 24, '#b9f0d9');\n    const topicKey = TOPIC_KEYS[view.topic];\n    label('prompt', t('topic_prompt', {\n      topic: topicKey ? t(topicKey) : view.topic,\n      letter: view.letter.toUpperCase()\n    }), 18, 46, 30, '#ffe0a5');\n\n    const last = view.last;\n    if (last) {\n      label('last', last.word ? t('last_word', {name: name(last.seat, 20), word: last.word}) :\n        t('last_pass', {name: name(last.seat, 20)}), 18, 88, 19);\n    }\n    const hint = over ? t('match_done') :\n      state.replay ? t('history_view') :\n      !active && state.my_player_index != null && !view.alive.includes(state.my_player_index) ? t('out') :\n      confirming ? t('pass_warning') :\n      !options.length ? (active ? t('no_words') : t('none_left')) :\n      active && repeated ? t('word_used', {word: repeated}) :\n      active && draft.trim() && !entered ? t('word_unknown') :\n      active ? t('choose_word', {n: options.length}) : t('words_left', {n: options.length});\n    label('hint', hint, 18, 114, 20);\n\n    if (!over) {\n      options.forEach((word, i) => {\n        const canTap = active && !confirming;\n        scene.pieces.push({\n          id: 'word_' + word, type: canTap ? 'word_tile' : 'word_readonly', board: 'main',\n          position: {x: 83 + i % 3 * 147, y: 164 + Math.floor(i / 3) * 52},\n          text: word, aria_label: word, actions: canTap ? ['tap'] : [],\n        });\n      });\n    }\n    state.players.forEach((player, seat) => {\n      const stillIn = view.alive.includes(seat);\n      const statusKey = winner === seat ? 'roster_winner' :\n        !stillIn ? 'roster_out' : seat === view.seat && !over ? 'roster_turn' : 'roster_in';\n      label('seat_' + seat, t(statusKey, {name: name(seat, 13)}), 18 + (seat % 2) * 221,\n        358 + Math.floor(seat / 2) * 24, 18, stillIn ? '#c7f0e1' : '#e5c4b5');\n    });\n\n    if (active && confirming) {\n      button('pass_cancel', t('keep_playing'));\n      button('pass_confirm', t('eliminate_me'));\n    } else if (active) {\n      if (options.length) {\n        scene.controls.push({id: 'word', kind: 'text', label: t('check_word'), value: draft});\n        button('word_submit', t('word_submit'), !entered);\n      }\n      button('word_pass', t('pass_out'));\n    }\n    return {scene, local_state: {key, draft, confirming}, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const mode=\"categories\";const places=\"Tokyo Osaka Athens Seoul London Nairobi Istanbul Lima Amsterdam Madrid Dublin Nice Edinburgh Hamburg Geneva Ankara Adelaide Edmonton Naples Sydney York Kyoto Oita Austin New-York Kolkata Accra Algiers Stockholm Miami Indianapolis Singapore Essen Nagoya Alexandria Atlanta Astana Austin Nottingham\".split(\" \").map(w=>w.replace(\"-\",\" \"));const japanese=\"\\u308A\\u3093\\u3054 \\u3054\\u308A\\u3089 \\u3089\\u304F\\u3060 \\u3060\\u308B\\u307E \\u307E\\u308A \\u308A\\u3059 \\u3059\\u3044\\u304B \\u304B\\u3081 \\u3081\\u3060\\u304B \\u304B\\u3055 \\u3055\\u308B \\u308B\\u3059 \\u3059\\u305A\\u3081 \\u3081\\u304C\\u306D \\u306D\\u3053 \\u3053\\u307E \\u307E\\u304F\\u3089 \\u3089\\u3063\\u3071 \\u3071\\u3093\\u3060 \\u3060\\u3044\\u305A \\u305A\\u304B\\u3093 \\u304B\\u3048\\u308B \\u308B\\u308A \\u308A\\u307C\\u3093 \\u305F\\u306C\\u304D \\u304D\\u3064\\u306D \\u306D\\u305A\\u307F \\u307F\\u304B\\u3093 \\u3046\\u3055\\u304E \\u304E\\u3085\\u3046\\u306B\\u3085\\u3046 \\u3046\\u307E \\u307E\\u3081\".split(\" \");const topics=[[\"A\",\"Animals\",\"ant ape aardvark alligator albatross anchovy angelfish armadillo alpaca axolotl anaconda antelope\"],[\"B\",\"Foods\",\"bread butter banana blueberry broccoli beef bacon bagel brownie burrito barley beet\"],[\"C\",\"Countries\",\"Canada Chile China Colombia Cuba Cyprus Cambodia Cameroon Croatia Chad Czechia Comoros\"]];const key=s=>s.toLowerCase().trim();function choices(s){return[...new Set(s.pool)].filter(w=>!s.used.includes(w)&&(mode===\"categories\"||key(w).startsWith(s.letter)))}const game={viewFor(s){const{pool,...visible}=s;return{...visible,options:s.winners.length?[]:choices(s)}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};return tied(state.winners)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-categories_elimination"
+  "game_addition_request_id_and_secret": "unpublished-example-categories_elimination",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Stay in the game by finding an unused word that fits both the category and the required initial.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · ant\nPlay ant. It is an animal and starts with the required A.",
+        "move": {
+          "word": "ant"
+        }
+      },
+      {
+        "text": "Player 2 · ape\nApe also fits. Reusing ant would fail because a word can appear only once.",
+        "move": {
+          "word": "ape"
+        }
+      },
+      {
+        "text": "Player 3 · aardvark\nAardvark keeps the chain alive while leaving one fewer A animal available.",
+        "move": {
+          "word": "aardvark"
+        }
+      }
+    ]
+  }
 }

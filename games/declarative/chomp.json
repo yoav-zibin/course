@@ -1209,7 +1209,11 @@
       "game_ui_rules": "اضغط على مربع مضاء لتقضم. تشير علامة × إلى المربع المسموم.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Take the last safe bite to win.": "خذ آخر قضمة آمنة لتفوز."
+        "Take the last safe bite to win.": "خذ آخر قضمة آمنة لتفوز.",
+        "Leave only the poisoned top-left square to win. Each bite removes its square and everything below and to the right.": "اترك فقط مربع أعلى اليسار المسموم للفوز. كل لدغة يزيل مربعها وكل شيء أدناه وإلى اليمين.",
+        "Player 1 · Bite from G5\nBite the bottom-right corner. Just one square disappears because there are no squares beyond it.": "اللاعب 1 · اقضم بدءًا من G5\nعض الزاوية اليمنى السفلى. مربع واحد فقط يختفي لأنه لا توجد مربعات وراءه.",
+        "Player 2 · Bite from F5\nBite the next square along the bottom edge. Again only one safe square disappears.": "اللاعب 2 · اقضم بدءًا من F5\nعض المربع التالي على طول الحافة السفلية. مرة أخرى يختفي مربع آمن واحد فقط.",
+        "Player 1 · Bite from E5\nShorten the bottom edge once more. A bite nearer the top-left corner would remove a much larger rectangle.": "اللاعب 1 · اقضم بدءًا من E5\nتقصير الحافة السفلية مرة أخرى. لدغة أقرب الزاوية العلوية اليسرى من شأنه أن يزيل مستطيل أكبر بكثير."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1237,7 +1241,11 @@
       "game_ui_rules": "Tippe auf ein helles Feld, um abzubeißen. Das × markiert das Giftfeld.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Take the last safe bite to win.": "Mit dem letzten Biss ohne Gift gewinnst du."
+        "Take the last safe bite to win.": "Mit dem letzten Biss ohne Gift gewinnst du.",
+        "Leave only the poisoned top-left square to win. Each bite removes its square and everything below and to the right.": "Lassen Sie nur das vergiftete obere linke Quadrat zu gewinnen. Jeder Biss entfernt sein Quadrat und alles unten und rechts.",
+        "Player 1 · Bite from G5\nBite the bottom-right corner. Just one square disappears because there are no squares beyond it.": "Spieler 1 · Ab G5 abbeißen\nBeißen Sie die untere rechte Ecke. Nur ein Quadrat verschwindet, weil es keine Quadrate darüber gibt.",
+        "Player 2 · Bite from F5\nBite the next square along the bottom edge. Again only one safe square disappears.": "Spieler 2 · Ab F5 abbeißen\nBeißen Sie das nächste Quadrat entlang der unteren Kante. Wieder verschwindet nur ein sicheres Quadrat.",
+        "Player 1 · Bite from E5\nShorten the bottom edge once more. A bite nearer the top-left corner would remove a much larger rectangle.": "Spieler 1 · Ab E5 abbeißen\nVerkürzen Sie den unteren Rand noch einmal. Ein Biss näher an der linken oberen Ecke würde ein viel größeres Rechteck entfernen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1265,7 +1273,11 @@
       "game_ui_rules": "Toca una casilla iluminada para morder. La × marca la casilla envenenada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Take the last safe bite to win.": "Da el último mordisco seguro para ganar."
+        "Take the last safe bite to win.": "Da el último mordisco seguro para ganar.",
+        "Leave only the poisoned top-left square to win. Each bite removes its square and everything below and to the right.": "Deja solo el cuadrado envenenado de arriba a la izquierda para ganar. Cada mordida quita su cuadrado y todo lo que hay debajo y a la derecha.",
+        "Player 1 · Bite from G5\nBite the bottom-right corner. Just one square disappears because there are no squares beyond it.": "Jugador 1 · Morder desde G5\nMuerde la esquina inferior derecha. Sólo un cuadrado desaparece porque no hay cuadrados más allá de ella.",
+        "Player 2 · Bite from F5\nBite the next square along the bottom edge. Again only one safe square disappears.": "Jugador 2 · Morder desde F5\nMuerde el siguiente cuadrado a lo largo del borde inferior. De nuevo sólo un cuadrado seguro desaparece.",
+        "Player 1 · Bite from E5\nShorten the bottom edge once more. A bite nearer the top-left corner would remove a much larger rectangle.": "Jugador 1 · Morder desde E5\nAcortar el borde inferior una vez más. Un mordisco más cerca de la esquina superior izquierda eliminaría un rectángulo mucho más grande."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1293,7 +1305,11 @@
       "game_ui_rules": "Touchez une case éclairée pour mordre. La case empoisonnée porte un ×.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Take the last safe bite to win.": "Prenez la dernière bouchée sans poison pour gagner."
+        "Take the last safe bite to win.": "Prenez la dernière bouchée sans poison pour gagner.",
+        "Leave only the poisoned top-left square to win. Each bite removes its square and everything below and to the right.": "Laissez seulement la place du haut gauche empoisonnée pour gagner. Chaque morsure enlève sa place et tout en bas et à droite.",
+        "Player 1 · Bite from G5\nBite the bottom-right corner. Just one square disappears because there are no squares beyond it.": "Joueur 1 · Mordre à partir de G5\nMordre le coin inférieur droit. Un seul carré disparaît parce qu'il n'y a pas de carrés au-delà.",
+        "Player 2 · Bite from F5\nBite the next square along the bottom edge. Again only one safe square disappears.": "Joueur 2 · Mordre à partir de F5\nAbattez la place suivante le long du bord inférieur. Encore une fois, un seul carré sûr disparaît.",
+        "Player 1 · Bite from E5\nShorten the bottom edge once more. A bite nearer the top-left corner would remove a much larger rectangle.": "Joueur 1 · Mordre à partir de E5\nRaccourcir le bord inférieur une fois de plus. Une morsure plus près du coin supérieur gauche enlèverait un rectangle beaucoup plus grand."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1321,7 +1337,11 @@
       "game_ui_rules": "काटने के लिए किसी चमकते खाने पर टैप करें। × ज़हरीले खाने का निशान है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Take the last safe bite to win.": "जीतने के लिए आखिरी सुरक्षित टुकड़ा काटें।"
+        "Take the last safe bite to win.": "जीतने के लिए आखिरी सुरक्षित टुकड़ा काटें।",
+        "Leave only the poisoned top-left square to win. Each bite removes its square and everything below and to the right.": "जीतने के लिए केवल ऊपरी-बाएं वर्ग को जहर दें। प्रत्येक कट अपने वर्ग और सब कुछ नीचे और दाईं ओर हटा देता है।",
+        "Player 1 · Bite from G5\nBite the bottom-right corner. Just one square disappears because there are no squares beyond it.": "खिलाड़ी 1 · G5 से काटें\nनीचे दाहिने कोने का झटका। केवल एक वर्ग गायब हो जाता है क्योंकि इसके बाहर कोई वर्ग नहीं है।",
+        "Player 2 · Bite from F5\nBite the next square along the bottom edge. Again only one safe square disappears.": "खिलाड़ी 2 · F5 से काटें\nनीचे के किनारे के साथ अगले वर्ग को हिट करें। एक बार फिर से केवल एक सुरक्षित चौराहे गायब हो जाता है।",
+        "Player 1 · Bite from E5\nShorten the bottom edge once more. A bite nearer the top-left corner would remove a much larger rectangle.": "खिलाड़ी 1 · E5 से काटें\nनीचे की तरफ एक बार फिर से कटौती करें। ऊपरी बाएं कोने के करीब एक काटने से बहुत बड़ा रेटिंग को हटा दिया जाएगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1349,7 +1369,11 @@
       "game_ui_rules": "Toque numa casa iluminada para morder. O × marca a casa envenenada.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Take the last safe bite to win.": "Dê a última dentada segura para ganhar."
+        "Take the last safe bite to win.": "Dê a última dentada segura para ganhar.",
+        "Leave only the poisoned top-left square to win. Each bite removes its square and everything below and to the right.": "Deixe apenas o quadrado de cima-esquerda envenenado para ganhar. Cada mordida remove o seu quadrado e tudo abaixo e para a direita.",
+        "Player 1 · Bite from G5\nBite the bottom-right corner. Just one square disappears because there are no squares beyond it.": "Jogador 1 · Morder a partir de G5\nMorda o canto inferior direito. Apenas um quadrado desaparece porque não há quadrados além dele.",
+        "Player 2 · Bite from F5\nBite the next square along the bottom edge. Again only one safe square disappears.": "Jogador 2 · Morder a partir de F5\nMorda o próximo quadrado ao longo da borda inferior. Mais uma vez, apenas um quadrado seguro desaparece.",
+        "Player 1 · Bite from E5\nShorten the bottom edge once more. A bite nearer the top-left corner would remove a much larger rectangle.": "Jogador 1 · Morder a partir de E5\nEncurte a borda inferior mais uma vez. Uma mordida mais perto do canto superior esquerdo removeria um retângulo muito maior."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1377,7 +1401,11 @@
       "game_ui_rules": "点击亮起的格子咬一口。× 标记有毒格。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Take the last safe bite to win.": "吃掉最后一口安全的巧克力即可获胜。"
+        "Take the last safe bite to win.": "吃掉最后一口安全的巧克力即可获胜。",
+        "Leave only the poisoned top-left square to win. Each bite removes its square and everything below and to the right.": "只留下有毒左上角角以赢得胜利每咬一咬一咬,就会抹去它的正方形 和下面和右边的一切",
+        "Player 1 · Bite from G5\nBite the bottom-right corner. Just one square disappears because there are no squares beyond it.": "玩家 1 · 从 G5 咬下\n咬下右下角只有一个方块消失,因为那里没有方块。",
+        "Player 2 · Bite from F5\nBite the next square along the bottom edge. Again only one safe square disappears.": "玩家 2 · 从 F5 咬下\n咬下沿底边缘的下一个广场只有一个安全广场消失了",
+        "Player 1 · Bite from E5\nShorten the bottom edge once more. A bite nearer the top-left corner would remove a much larger rectangle.": "玩家 1 · 从 E5 咬下\n再一次缩短底边缘。 左上角附近咬一口, 就能消除更大的矩形。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1399,5 +1427,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-chomp"
+  "game_addition_request_id_and_secret": "unpublished-example-chomp",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Leave only the poisoned top-left square to win. Each bite removes its square and everything below and to the right.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Bite from G5\nBite the bottom-right corner. Just one square disappears because there are no squares beyond it.",
+        "move": {
+          "cell": 34
+        }
+      },
+      {
+        "text": "Player 2 · Bite from F5\nBite the next square along the bottom edge. Again only one safe square disappears.",
+        "move": {
+          "cell": 33
+        }
+      },
+      {
+        "text": "Player 1 · Bite from E5\nShorten the bottom edge once more. A bite nearer the top-left corner would remove a much larger rectangle.",
+        "move": {
+          "cell": 32
+        }
+      }
+    ]
+  }
 }

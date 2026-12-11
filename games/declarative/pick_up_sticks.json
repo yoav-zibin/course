@@ -993,7 +993,10 @@
         "How to play": "كيفية اللعب",
         "Lift sticks from the pile one by one; bank your points before the pile shifts. First to 20 points wins.": "ارفع العيدان من الكومة واحدًا تلو الآخر؛ احتفظ بنقاطك قبل أن تهتز الكومة. يفوز أول من يصل إلى 20 نقطة.",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "The first player to reach 20 banked points wins.": "يفوز أول من يصل إلى 20 نقطة محفوظة.",
+        "Player 1 · Roll. Lift another stick to start an unbanked total. Until points are banked, the pile can shift and wipe them out.": "اللاعب 1 · ارمِ. ارفع عصا أخرى لبدء إجمالي غير مصرفي. حتى يتم إيداع النقاط ، يمكن أن تتحول الكومة وتمسحها.",
+        "Player 1 · Roll. Lift again to chase more points. This is the moment to compare the extra reward with the option of banking safely.": "اللاعب 1 · ارمِ. ارفع مرة أخرى لمطاردة المزيد من النقاط. هذه هي اللحظة المناسبة لمقارنة المكافأة الإضافية مع خيار الخدمات المصرفية بأمان."
       },
       "client_strings": {
         "bank": "احتفظ",
@@ -1029,7 +1032,10 @@
         "How to play": "So wird gespielt",
         "Lift sticks from the pile one by one; bank your points before the pile shifts. First to 20 points wins.": "Hebe nacheinander Stäbchen vom Haufen; sichere deine Punkte, bevor der Haufen wackelt. Wer zuerst 20 Punkte hat, gewinnt.",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "The first player to reach 20 banked points wins.": "Wer zuerst 20 gesicherte Punkte hat, gewinnt.",
+        "Player 1 · Roll. Lift another stick to start an unbanked total. Until points are banked, the pile can shift and wipe them out.": "Spieler 1 · Würfeln. Heben Sie einen anderen Stock, um eine ungesättigte Summe zu starten. Bis Punkte gesponnen sind, kann der Stapel verschieben und sie auslöschen.",
+        "Player 1 · Roll. Lift again to chase more points. This is the moment to compare the extra reward with the option of banking safely.": "Spieler 1 · Würfeln. Heben Sie wieder, um mehr Punkte zu jagen. Dies ist der Moment, um die zusätzliche Belohnung mit der Option des sicheren Bankgeschäfts zu vergleichen."
       },
       "client_strings": {
         "bank": "Sichern",
@@ -1065,7 +1071,10 @@
         "How to play": "Cómo jugar",
         "Lift sticks from the pile one by one; bank your points before the pile shifts. First to 20 points wins.": "Levanta palillos del montón uno a uno; guarda tus puntos antes de que el montón se mueva. Gana el primero con 20 puntos.",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "The first player to reach 20 banked points wins.": "Gana el primero que llegue a 20 puntos guardados.",
+        "Player 1 · Roll. Lift another stick to start an unbanked total. Until points are banked, the pile can shift and wipe them out.": "Jugador 1 · Tirar. Levante otro palo para iniciar un total no bancario. Hasta que los puntos se bancos, la pila puede cambiar y eliminarlos.",
+        "Player 1 · Roll. Lift again to chase more points. This is the moment to compare the extra reward with the option of banking safely.": "Jugador 1 · Tirar. Levantar de nuevo para perseguir más puntos. Este es el momento de comparar la recompensa adicional con la opción de la banca con seguridad."
       },
       "client_strings": {
         "bank": "Guardar",
@@ -1101,7 +1110,10 @@
         "How to play": "Comment jouer",
         "Lift sticks from the pile one by one; bank your points before the pile shifts. First to 20 points wins.": "Soulevez les bâtonnets du tas un à un ; mettez vos points à l'abri avant que le tas bouge. Le premier à 20 points gagne.",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "The first player to reach 20 banked points wins.": "Le premier à atteindre 20 points gagne.",
+        "Player 1 · Roll. Lift another stick to start an unbanked total. Until points are banked, the pile can shift and wipe them out.": "Joueur 1 · Lancer. Soulevez un autre bâton pour commencer un total non bandé. Jusqu'à ce que les points soient bandés, la pile peut déplacer et les effacer.",
+        "Player 1 · Roll. Lift again to chase more points. This is the moment to compare the extra reward with the option of banking safely.": "Joueur 1 · Lancer. Remontez pour poursuivre plus de points. C'est le moment de comparer la récompense supplémentaire avec l'option de banquer en toute sécurité."
       },
       "client_strings": {
         "bank": "Encaisser",
@@ -1137,7 +1149,10 @@
         "How to play": "कैसे खेलें",
         "Lift sticks from the pile one by one; bank your points before the pile shifts. First to 20 points wins.": "ढेर से एक-एक छड़ी उठाएँ; ढेर हिलने से पहले अपने अंक जमा करें। 20 अंक पाने वाला पहला खिलाड़ी जीतता है।",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "The first player to reach 20 banked points wins.": "20 जमा अंक पाने वाला पहला खिलाड़ी जीतता है।",
+        "Player 1 · Roll. Lift another stick to start an unbanked total. Until points are banked, the pile can shift and wipe them out.": "खिलाड़ी 1 · पासा फेंकें. एक और लकड़ी की तरह एक - दूसरे को एक - दूसरे से अलग कीजिए ।",
+        "Player 1 · Roll. Lift again to chase more points. This is the moment to compare the extra reward with the option of banking safely.": "खिलाड़ी 1 · पासा फेंकें. अधिक बिन्दुओं का पीछा करने के लिए फिर से लिफ्ट. यह क्षण सुरक्षित बैंक के विकल्प के साथ अतिरिक्त पुरस्कार की तुलना करने के लिए है."
       },
       "client_strings": {
         "bank": "जमा करें",
@@ -1173,7 +1188,10 @@
         "How to play": "Como jogar",
         "Lift sticks from the pile one by one; bank your points before the pile shifts. First to 20 points wins.": "Levante varetas do monte uma a uma; guarde os pontos antes que o monte se mexa. Ganha o primeiro com 20 pontos.",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "The first player to reach 20 banked points wins.": "Ganha o primeiro a chegar aos 20 pontos guardados.",
+        "Player 1 · Roll. Lift another stick to start an unbanked total. Until points are banked, the pile can shift and wipe them out.": "Jogador 1 · Lançar. Levante outro pau para começar um total sem banco. Até pontos são bancos, a pilha pode mudar e aniquilá-los.",
+        "Player 1 · Roll. Lift again to chase more points. This is the moment to compare the extra reward with the option of banking safely.": "Jogador 1 · Lançar. Levante novamente para perseguir mais pontos. Este é o momento para comparar a recompensa extra com a opção de fazer o banco com segurança."
       },
       "client_strings": {
         "bank": "Guardar",
@@ -1209,7 +1227,10 @@
         "How to play": "玩法",
         "Lift sticks from the pile one by one; bank your points before the pile shifts. First to 20 points wins.": "从堆里一根根地拿起小棒；在棒堆晃动前存下分数。最先达到20分的玩家获胜。",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "The first player to reach 20 banked points wins.": "最先存够20分的玩家获胜。",
+        "Player 1 · Roll. Lift another stick to start an unbanked total. Until points are banked, the pile can shift and wipe them out.": "玩家 1 · 掷骰. 抬起另一根棍子来启动一个未存银行的总数。 在点数存到银行之前, 堆积可以转移并消灭它们 。",
+        "Player 1 · Roll. Lift again to chase more points. This is the moment to compare the extra reward with the option of banking safely.": "玩家 1 · 掷骰. 再一次开始追求更多观点。 现在是将额外奖励与安全银行选择相比较的时候了。"
       },
       "client_strings": {
         "bank": "存入",
@@ -1237,5 +1258,24 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-pick_up_sticks"
+  "game_addition_request_id_and_secret": "unpublished-example-pick_up_sticks",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to reach 20 banked points wins."
+      },
+      {
+        "text": "Player 1 · Roll. Lift another stick to start an unbanked total. Until points are banked, the pile can shift and wipe them out.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Roll. Lift again to chase more points. This is the moment to compare the extra reward with the option of banking safely.",
+        "move": {
+          "a": "roll"
+        }
+      }
+    ]
+  }
 }

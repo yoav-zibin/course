@@ -4352,7 +4352,12 @@
         "Five cards each from a 32-card pack ranking king, queen, jack, ace, 10, 9, 8, 7 — the ace sits below the jack. One card is turned up for trump and the rest form the talon. A match is three deals.": "Cinco cartas por jugador de una baraja de 32 que ordena rey, dama, jota, as, 10, 9, 8, 7: el as va por debajo de la jota. Una carta se descubre como triunfo y el resto forma el talón. Una partida son tres manos.",
         "First, the exchange: pass and sit the deal out, stick with your hand, or swap one to five cards with the talon. If your five dealt cards are all one suit you hold the mouche: stick, and the deal ends — you score 5 points and anyone who stayed in loses 5.": "Primero, el cambio: pasa y queda fuera de la mano, quédate con tus cartas o cambia de una a cinco cartas con el talón. Si tus cinco cartas repartidas son del mismo palo, tienes la mouche: quédate, y la mano termina — sumas 5 puntos y quien se haya quedado pierde 5.",
         "Then five tricks are played. The eldest leads; you must follow suit if you can, and if you cannot you must trump if you hold a trump. The highest trump, or the highest card of the led suit, wins the trick and leads next.": "Después se juegan cinco bazas. Sale el mayor; debes seguir el palo si puedes, y si no puedes, debes jugar un triunfo si lo tienes. Gana la baza el triunfo más alto, o la carta más alta del palo de salida, y quien la gana sale a la siguiente.",
-        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "Cada baza vale un punto, pero quien no gana ninguna baza pierde 5. Si tu rival pasa, te llevas la mano por 5 puntos. Tras tres manos gana el total más alto."
+        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "Cada baza vale un punto, pero quien no gana ninguna baza pierde 5. Si tu rival pasa, te llevas la mano por 5 puntos. Tras tres manos gana el total más alto.",
+        "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.": "Recoger trucos y evitar penalizaciones después de intercambiar cartas. Un color en el trato inicial gana a la vez.",
+        "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "Jugador 2 · Elegir 8♦ → Elegir 7♦ → Elegir 8♣ → Cambiar 3\nCambiar tres cartas bajas por una oportunidad en rangos más altos o triunfos.",
+        "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "Jugador 1 · Elegir A♠ → Elegir 9♦ → Cambiar 2\nEl oponente cambia dos, manteniendo el resto de la mano intacta.",
+        "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "Jugador 2 · Jugar 10♦\nLidera el diez de diamantes para poner el traje. Con sólo dos jugadores activos la respuesta resolverá este truco.",
+        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "Jugador 1 · Jugar Q♦\nLa reina de diamantes sigue. En este ranking los diez le gana a la reina y gana el truco."
       },
       "client_strings": {
         "current_trick_one": "Baza actual: {first}",
@@ -4452,7 +4457,12 @@
         "Five cards each from a 32-card pack ranking king, queen, jack, ace, 10, 9, 8, 7 — the ace sits below the jack. One card is turned up for trump and the rest form the talon. A match is three deals.": "Cinq cartes chacun d'un jeu de 32 cartes classées roi, dame, valet, as, 10, 9, 8, 7 — l'as passe sous le valet. Une carte est retournée pour l'atout et le reste forme le talon. Une partie compte trois manches.",
         "First, the exchange: pass and sit the deal out, stick with your hand, or swap one to five cards with the talon. If your five dealt cards are all one suit you hold the mouche: stick, and the deal ends — you score 5 points and anyone who stayed in loses 5.": "D'abord, l'échange : passez et quittez la manche, tenez-vous-en à votre main, ou échangez d'une à cinq cartes avec le talon. Si vos cinq cartes distribuées sont de la même couleur, vous avez la mouche : tenez-vous-en à votre main, et la manche se termine — vous marquez 5 points et quiconque est resté en perd 5.",
         "Then five tricks are played. The eldest leads; you must follow suit if you can, and if you cannot you must trump if you hold a trump. The highest trump, or the highest card of the led suit, wins the trick and leads next.": "On joue ensuite cinq plis. L'aîné entame ; vous devez fournir à la couleur si vous le pouvez, et sinon jouer un atout si vous en avez un. Le plus fort atout, ou la plus forte carte de la couleur demandée, gagne le pli et entame le suivant.",
-        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "Chaque pli vaut un point, mais un joueur sans aucun pli en perd 5. Si votre adversaire passe, vous prenez la manche pour 5 points. Après trois manches, le total le plus élevé gagne."
+        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "Chaque pli vaut un point, mais un joueur sans aucun pli en perd 5. Si votre adversaire passe, vous prenez la manche pour 5 points. Après trois manches, le total le plus élevé gagne.",
+        "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.": "Recueillir des astuces et éviter les pénalités après l'échange de cartes. Une chasse dans l'accord initial gagne à la fois.",
+        "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "Joueur 2 · Choisir 8♦ → Choisir 7♦ → Choisir 8♣ → Échanger 3\nÉchangez trois cartes basses pour une chance à des grades supérieurs ou des truffes.",
+        "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "Joueur 1 · Choisir A♠ → Choisir 9♦ → Échanger 2\nL'adversaire en échange deux, en maintenant le reste de la main intact.",
+        "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "Joueur 2 · Jouer 10♦\nMenez les dix diamants pour mettre le costume. Avec seulement deux joueurs actifs, la réponse réglera ce tour.",
+        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "Joueur 1 · Jouer Q♦\nLa reine des diamants suit. Dans ce classement les dix bat la reine et gagne le tour."
       },
       "client_strings": {
         "current_trick_one": "Pli en cours : {first}",
@@ -4552,7 +4562,12 @@
         "Five cards each from a 32-card pack ranking king, queen, jack, ace, 10, 9, 8, 7 — the ace sits below the jack. One card is turned up for trump and the rest form the talon. A match is three deals.": "Je fünf Karten aus einem 32er-Blatt in der Reihenfolge König, Dame, Bube, Ass, 10, 9, 8, 7 — das Ass steht unter dem Buben. Eine Karte wird als Trumpf aufgeschlagen, der Rest bildet den Talon. Eine Partie besteht aus drei Spielen.",
         "First, the exchange: pass and sit the deal out, stick with your hand, or swap one to five cards with the talon. If your five dealt cards are all one suit you hold the mouche: stick, and the deal ends — you score 5 points and anyone who stayed in loses 5.": "Zuerst der Tausch: Passe und steige aus dem Spiel aus, bleibe bei deiner Hand, oder tausche ein bis fünf Karten mit dem Talon. Sind deine fünf ausgeteilten Karten alle von einer Farbe, hast du die Mouche: Bleibe, und das Spiel endet — du erhältst 5 Punkte, und wer im Spiel geblieben ist, verliert 5.",
         "Then five tricks are played. The eldest leads; you must follow suit if you can, and if you cannot you must trump if you hold a trump. The highest trump, or the highest card of the led suit, wins the trick and leads next.": "Dann werden fünf Stiche gespielt. Die Vorhand spielt aus; du musst Farbe bekennen, wenn du kannst, und sonst Trumpf spielen, wenn du einen hast. Der höchste Trumpf oder die höchste Karte der ausgespielten Farbe gewinnt den Stich und spielt zum nächsten aus.",
-        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "Jeder Stich zählt einen Punkt, aber wer keinen Stich macht, verliert 5. Passt dein Gegner, nimmst du das Spiel für 5 Punkte. Nach drei Spielen gewinnt die höhere Summe."
+        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "Jeder Stich zählt einen Punkt, aber wer keinen Stich macht, verliert 5. Passt dein Gegner, nimmst du das Spiel für 5 Punkte. Nach drei Spielen gewinnt die höhere Summe.",
+        "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.": "Sammeln Sie Tricks und vermeiden Sie Strafen nach dem Kartentausch. Ein Flush im ursprünglichen Deal gewinnt auf einmal.",
+        "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "Spieler 2 · 8♦ auswählen → 7♦ auswählen → 8♣ auswählen → 3 tauschen\nTausche drei Karten für eine Chance auf höhere Ränge oder Trumpf.",
+        "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "Spieler 1 · A♠ auswählen → 9♦ auswählen → 2 tauschen\nDer Gegner tauscht zwei aus, wobei der Rest der Hand intakt bleibt.",
+        "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "Spieler 2 · 10♦ spielen\nFühren Sie die zehn Diamanten, um den Anzug. Mit nur zwei aktiven Spielern die Antwort wird diesen Trick zu regeln.",
+        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "Spieler 1 · Q♦ spielen\nDie Königin der Diamanten folgt. In dieser Rangliste schlagen die zehn die Königin und gewinnt den Trick."
       },
       "client_strings": {
         "current_trick_one": "Aktueller Stich: {first}",
@@ -4652,7 +4667,12 @@
         "Five cards each from a 32-card pack ranking king, queen, jack, ace, 10, 9, 8, 7 — the ace sits below the jack. One card is turned up for trump and the rest form the talon. A match is three deals.": "Cinco cartas para cada um de um baralho de 32 com a ordem rei, dama, valete, ás, 10, 9, 8, 7 — o ás fica abaixo do valete. Uma carta é virada como trunfo e o resto forma o talão. Uma partida tem três mãos.",
         "First, the exchange: pass and sit the deal out, stick with your hand, or swap one to five cards with the talon. If your five dealt cards are all one suit you hold the mouche: stick, and the deal ends — you score 5 points and anyone who stayed in loses 5.": "Primeiro, a troca: passe e fique fora da mão, fique com suas cartas ou troque de uma a cinco cartas com o talão. Se as suas cinco cartas forem todas do mesmo naipe, você tem a mouche: fique, e a mão termina — você soma 5 pontos e quem ficou perde 5.",
         "Then five tricks are played. The eldest leads; you must follow suit if you can, and if you cannot you must trump if you hold a trump. The highest trump, or the highest card of the led suit, wins the trick and leads next.": "Depois jogam-se cinco vazas. O mais velho sai; você deve seguir o naipe se puder e, se não puder, deve jogar um trunfo se tiver um. O maior trunfo, ou a maior carta do naipe da saída, vence a vaza e sai para a próxima.",
-        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "Cada vaza vale um ponto, mas quem não vence nenhuma perde 5. Se o adversário passar, você leva a mão por 5 pontos. Após três mãos, vence o maior total."
+        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "Cada vaza vale um ponto, mas quem não vence nenhuma perde 5. Se o adversário passar, você leva a mão por 5 pontos. Após três mãos, vence o maior total.",
+        "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.": "Recolha truques e evite penalidades após trocar cartas. Um flush no negócio inicial ganha de uma vez.",
+        "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "Jogador 2 · Selecionar 8♦ → Selecionar 7♦ → Selecionar 8♣ → Trocar 3\nTroque três cartas baixas por uma chance de mais altas ou trunfos.",
+        "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "Jogador 1 · Selecionar A♠ → Selecionar 9♦ → Trocar 2\nO oponente troca dois, mantendo o resto da mão intacta.",
+        "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "Jogador 2 · Jogar 10♦\nLeve o dez de diamantes para definir o fato. Com apenas dois jogadores ativos a resposta vai resolver este truque.",
+        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "Jogador 1 · Jogar Q♦\nA rainha de diamantes segue. Neste ranking os dez bate a rainha e ganha o truque."
       },
       "client_strings": {
         "current_trick_one": "Vaza atual: {first}",
@@ -4752,7 +4772,12 @@
         "Five cards each from a 32-card pack ranking king, queen, jack, ace, 10, 9, 8, 7 — the ace sits below the jack. One card is turned up for trump and the rest form the talon. A match is three deals.": "每人从 32 张牌中发 5 张，牌面大小顺序为 K、Q、J、A、10、9、8、7——A 在 J 之下。翻出一张作为主牌，其余构成牌堆。一场比赛共三局。",
         "First, the exchange: pass and sit the deal out, stick with your hand, or swap one to five cards with the talon. If your five dealt cards are all one suit you hold the mouche: stick, and the deal ends — you score 5 points and anyone who stayed in loses 5.": "先换牌：你可以跳过并退出这一局、停牌保留手牌，或与牌堆交换一至五张牌。如果发给你的五张牌全部同花，你就拿到了 mouche：停牌，这一局随即结束——你得 5 分，仍留在局中的玩家扣 5 分。",
         "Then five tricks are played. The eldest leads; you must follow suit if you can, and if you cannot you must trump if you hold a trump. The highest trump, or the highest card of the led suit, wins the trick and leads next.": "然后打五墩。由长者领出；你必须跟花色，若无法跟花色且持有主牌则必须出主牌。最大的主牌，或领出花色中最大的牌赢墩，并领出下一墩。",
-        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "每赢一墩得一分，但一墩未赢的玩家扣 5 分。如果对手跳过，你以 5 分拿下这一局。三局之后，总分更高者获胜。"
+        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "每赢一墩得一分，但一墩未赢的玩家扣 5 分。如果对手跳过，你以 5 分拿下这一局。三局之后，总分更高者获胜。",
+        "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.": "交换牌后收集花招并避免处罚。 最初的交易中, 冲锋相对会马上赢。",
+        "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "玩家 2 · 选择 8♦ → 选择 7♦ → 选择 8♣ → 换牌 3\n交换三张低卡 换上高阶或王牌的机会",
+        "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "玩家 1 · 选择 A♠ → 选择 9♦ → 换牌 2\n对手交换了两个 保持手部其余部分完整",
+        "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "玩家 2 · 打出 10♦\n引导钻石的十位来设置诉讼。 只有两个活跃的玩家, 回答会解决这个难题。",
+        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "玩家 1 · 打出 Q♦\n钻石王后跟着这十人胜过皇后 赢得了戏法"
       },
       "client_strings": {
         "current_trick_one": "当前墩：{first}",
@@ -4852,7 +4877,12 @@
         "Five cards each from a 32-card pack ranking king, queen, jack, ace, 10, 9, 8, 7 — the ace sits below the jack. One card is turned up for trump and the rest form the talon. A match is three deals.": "32 पत्तों के डेक से प्रत्येक खिलाड़ी को पाँच पत्ते मिलते हैं, क्रम है राजा, रानी, गुलाम, इक्का, 10, 9, 8, 7 — इक्का गुलाम से नीचे है। एक पत्ता तुरुप के रूप में पलटा जाता है और बाकी टैलन बनता है। एक मैच में तीन हाथ होते हैं।",
         "First, the exchange: pass and sit the deal out, stick with your hand, or swap one to five cards with the talon. If your five dealt cards are all one suit you hold the mouche: stick, and the deal ends — you score 5 points and anyone who stayed in loses 5.": "पहले अदला-बदली: पास करके हाथ से बाहर हो जाएँ, अपने पत्तों पर रुक जाएँ, या टैलन से एक से पाँच पत्ते बदल लें। यदि आपके पाँचों बाँटे गए पत्ते एक ही रंग के हैं तो आपके पास mouche है: रुक जाएँ, और हाथ समाप्त हो जाता है — आपको 5 अंक मिलते हैं और जो भी खेल में रहा उसे 5 अंक घटते हैं।",
         "Then five tricks are played. The eldest leads; you must follow suit if you can, and if you cannot you must trump if you hold a trump. The highest trump, or the highest card of the led suit, wins the trick and leads next.": "फिर पाँच चालें खेली जाती हैं। सबसे बड़ा खिलाड़ी शुरुआत करता है; जहाँ संभव हो रंग का पालन करें, और यदि न हो सके तो तुरुप हो तो तुरुप खेलें। सबसे बड़ा तुरुप, या चले गए रंग का सबसे बड़ा पत्ता चाल जीतता है और अगली चाल चलता है।",
-        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "प्रत्येक चाल का एक अंक है, लेकिन जो खिलाड़ी एक भी चाल न जीते उसे 5 अंक घटते हैं। यदि प्रतिद्वंद्वी पास करे, तो आप हाथ 5 अंकों से लेते हैं। तीन हाथों के बाद अधिक कुल अंक वाला जीतता है।"
+        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "प्रत्येक चाल का एक अंक है, लेकिन जो खिलाड़ी एक भी चाल न जीते उसे 5 अंक घटते हैं। यदि प्रतिद्वंद्वी पास करे, तो आप हाथ 5 अंकों से लेते हैं। तीन हाथों के बाद अधिक कुल अंक वाला जीतता है।",
+        "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.": "ट्रिक्स इकट्ठा करें और कार्ड का आदान-प्रदान करने के बाद दंड से बचें। प्रारंभिक समझौते में एक फ्लैश अचानक जीतता है।",
+        "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "खिलाड़ी 2 · 8♦ चुनें → 7♦ चुनें → 8♣ चुनें → 3 बदलें\nतीन कम कार्डों को उच्च रैंकों या ट्रिप्स पर एक मौका के लिए बदलें।",
+        "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "खिलाड़ी 1 · A♠ चुनें → 9♦ चुनें → 2 बदलें\nविरोधी दो का आदान-प्रदान करता है, बाकी हाथ अस्थिर रखता है।",
+        "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "खिलाड़ी 2 · 10♦ खेलें\nदस डायमंडों को पहनने के लिए ले लो। केवल दो सक्रिय खिलाड़ियों के साथ, जवाब इस चाल को ठीक करेगा।",
+        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "खिलाड़ी 1 · Q♦ खेलें\nडायमंड की रानी का अनुसरण इस रैंकिंग में, दस लोग रानी को मारते हैं और चाल जीतते हैं।"
       },
       "client_strings": {
         "current_trick_one": "वर्तमान चाल: {first}",
@@ -4952,7 +4982,12 @@
         "Five cards each from a 32-card pack ranking king, queen, jack, ace, 10, 9, 8, 7 — the ace sits below the jack. One card is turned up for trump and the rest form the talon. A match is three deals.": "خمس ورقات لكل لاعب من مجموعة من 32 ورقة مرتبة: الملك، الملكة، الولد، الآس، 10، 9، 8، 7 — الآس دون الولد. تُقلب ورقة واحدة كطرنيب والباقي يشكّل الكومة. تتكون المباراة من ثلاث جولات.",
         "First, the exchange: pass and sit the deal out, stick with your hand, or swap one to five cards with the talon. If your five dealt cards are all one suit you hold the mouche: stick, and the deal ends — you score 5 points and anyone who stayed in loses 5.": "أولًا التبديل: مرّر واخرج من الجولة، أو اثبت على ورقك، أو بدّل من ورقة إلى خمس ورقات مع الكومة. إذا كانت ورقاتك الخمس الموزعة كلها من نفس النقشة فلديك الـ«موش»: اثبت، وتنتهي الجولة — تسجل 5 نقاط ويخسر كل من بقي في اللعب 5 نقاط.",
         "Then five tricks are played. The eldest leads; you must follow suit if you can, and if you cannot you must trump if you hold a trump. The highest trump, or the highest card of the led suit, wins the trick and leads next.": "ثم تُ لعب خمس أكلات. يبدأ الأكبر؛ يجب أن تتبع النقشة إن استطعت، وإن لم تستطع وجب أن تلعب طرنيبًا إن كان لديك واحد. أعلى طرنيب، أو أعلى ورقة من النقشة المطلوبة، يفوز بالأكلة ويبدأ التالية.",
-        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "كل أكلة بنقطة، لكن من لا يفوز بأي أكلة يخسر 5. إذا مرّر خصمك، تأخذ الجولة مقابل 5 نقاط. بعد ثلاث جولات يفوز صاحب المجموع الأعلى."
+        "Each trick scores a point, but a player who wins no trick loses 5. If your opponent passes, you take the deal for 5 points. After three deals the higher total wins.": "كل أكلة بنقطة، لكن من لا يفوز بأي أكلة يخسر 5. إذا مرّر خصمك، تأخذ الجولة مقابل 5 نقاط. بعد ثلاث جولات يفوز صاحب المجموع الأعلى.",
+        "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.": "جمع الحيل وتجنب العقوبات بعد تبادل البطاقات. تدفق في الصفقة الأولية يفوز في وقت واحد.",
+        "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.": "اللاعب 2 · اختر 8♦ → اختر 7♦ → اختر 8♣ → بدّل 3\nتبادل ثلاث بطاقات منخفضة للحصول على فرصة في الرتب العليا أو ينسخ.",
+        "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.": "اللاعب 1 · اختر A♠ → اختر 9♦ → بدّل 2\nيتبادل الخصم اثنين ، مع الحفاظ على بقية اليد سليمة.",
+        "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.": "اللاعب 2 · العب 10♦\nقيادة عشرة من الماس لضبط الدعوى. مع اثنين فقط من اللاعبين النشطين الرد سوف تسوية هذه الخدعة.",
+        "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.": "اللاعب 1 · العب Q♦\nملكة الماس يتبع. في هذا الترتيب يدق عشرة الملكة ويفوز خدعة."
       },
       "client_strings": {
         "current_trick_one": "الأكلة الحالية: {first}",
@@ -5195,5 +5230,44 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect tricks and avoid penalties after exchanging cards. A flush in the initial deal wins at once.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Select 8♦ → Select 7♦ → Select 8♣ → Exchange 3\nExchange three low cards for a chance at higher ranks or trumps.",
+        "move": {
+          "discards": [
+            "8D",
+            "7D",
+            "8C"
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Select A♠ → Select 9♦ → Exchange 2\nThe opponent exchanges two, keeping the rest of the hand intact.",
+        "move": {
+          "discards": [
+            "AS",
+            "9D"
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Play 10♦\nLead the ten of diamonds to set the suit. With only two active players the reply will settle this trick.",
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "text": "Player 1 · Play Q♦\nThe queen of diamonds follows. In this ranking the ten beats the queen and wins the trick.",
+        "move": {
+          "card": "QD"
+        }
+      }
+    ]
   }
 }

@@ -1676,7 +1676,11 @@
       "game_ui_rules": "اختر كومة مميزة، ثم اضغط على الوجهة المحددة أو اسحب الكومة إليها. يشير العدد إلى ارتفاعها. يرمز المعين الأحمر إلى قطعة DVONN، حتى إذا كانت داخل كومة. تعرض الأعداد الملوّنة إجمالي القطع التي يتحكم فيها كل لاعب. يشير الخط الذهبي إلى آخر نقلة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Stay tethered to the red pieces, and strand the enemy.": "ابقَ مربوطاً بالقطع الحمراء، واعزل العدو."
+        "Stay tethered to the red pieces, and strand the enemy.": "ابقَ مربوطاً بالقطع الحمراء، واعزل العدو.",
+        "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "تحكم في أطول مجموع من المداخن المتصلة. تختفي كومة مقطوعة من كل قطعة حمراء.",
+        "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "اللاعب 1\nأرض على مساحة محتلة. تتحكم القطعة العلوية الآن في المكدس الناتج.",
+        "Player 2\nThe opponent lands on that stack and takes control from above.": "اللاعب 2\nيهبط الخصم على تلك الكومة ويسيطر من الأعلى.",
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "اللاعب 1\nتشكل كومة ثانية. ارتفاعه يغير مسافة حركته المستقبلية ، ويجب أن يبقى متصلاً باللون الأحمر."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1706,7 +1710,11 @@
       "game_ui_rules": "Wähle einen markierten Stapel und tippe auf ein markiertes Ziel oder ziehe ihn dorthin. Die Zahl zeigt seine Höhe. Eine rote Raute markiert einen DVONN-Stein, auch in einem Stapel. Die farbigen Summen zeigen, wie viele Steine jeder Spieler kontrolliert. Die goldene Linie markiert den letzten Zug.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Stay tethered to the red pieces, and strand the enemy.": "Bleibe an die roten Steine gebunden und schneide den Feind ab."
+        "Stay tethered to the red pieces, and strand the enemy.": "Bleibe an die roten Steine gebunden und schneide den Feind ab.",
+        "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "Kontrollieren Sie die höchste Summe der angeschlossenen Stapel. Ein Stapel abgeschnitten von jedem roten Stück verschwindet.",
+        "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Spieler 1\nLand auf einem belegten Raum. Das obere Stück steuert nun den resultierenden Stapel.",
+        "Player 2\nThe opponent lands on that stack and takes control from above.": "Spieler 2\nDer Gegner landet auf diesem Stapel und übernimmt die Kontrolle von oben.",
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Spieler 1\nFormieren Sie einen zweiten Stapel. Seine Höhe ändert seine zukünftige Bewegungsentfernung, und es muss mit Rot verbunden bleiben."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1736,7 +1744,11 @@
       "game_ui_rules": "Elige una pila resaltada y toca un destino marcado, o arrástrala hasta allí. El número indica su altura. Un rombo rojo señala una pieza DVONN, incluso dentro de una pila. Los totales de color indican cuántas piezas controla cada jugador. La línea dorada marca la última jugada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Stay tethered to the red pieces, and strand the enemy.": "Mantente atado a las piezas rojas, y aísla al enemigo."
+        "Stay tethered to the red pieces, and strand the enemy.": "Mantente atado a las piezas rojas, y aísla al enemigo.",
+        "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "Controla el total más alto de pilas conectadas. Desaparece una pila cortada de cada pieza roja.",
+        "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Jugador 1\nAterrizar en un espacio ocupado. La pieza superior ahora controla la pila resultante.",
+        "Player 2\nThe opponent lands on that stack and takes control from above.": "Jugador 2\nEl oponente aterriza en esa pila y toma el control desde arriba.",
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Jugador 1\nForma una segunda pila. Su altura cambia su distancia de movimiento futuro, y debe permanecer conectado al rojo."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1766,7 +1778,11 @@
       "game_ui_rules": "Choisissez une pile surlignée, puis touchez une destination marquée ou faites-y glisser la pile. Le nombre indique sa hauteur. Un losange rouge signale une pièce DVONN, même dans une pile. Les totaux colorés indiquent combien de pièces contrôle chaque joueur. Le trait doré marque le dernier coup.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Stay tethered to the red pieces, and strand the enemy.": "Restez amarré aux pièces rouges, et isolez l'ennemi."
+        "Stay tethered to the red pieces, and strand the enemy.": "Restez amarré aux pièces rouges, et isolez l'ennemi.",
+        "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "Contrôlez le plus grand total de piles connectées. Une pile coupée de chaque pièce rouge disparaît.",
+        "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Joueur 1\nAtterrissez sur un espace occupé. La pièce supérieure contrôle maintenant la pile résultante.",
+        "Player 2\nThe opponent lands on that stack and takes control from above.": "Joueur 2\nL'adversaire atterrit sur cette pile et prend le contrôle d'en haut.",
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Joueur 1\nFormer une deuxième pile. Sa hauteur change sa distance de mouvement future, et il doit rester connecté au rouge."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1796,7 +1812,11 @@
       "game_ui_rules": "हाइलाइट किया गया ढेर चुनें, फिर चिह्नित स्थान पर टैप करें या ढेर को वहाँ खींचें। अंक उसकी ऊँचाई बताता है। लाल हीरा DVONN गोटी को दिखाता है, ढेर के अंदर होने पर भी। रंगीन योग बताते हैं कि हर खिलाड़ी कितनी गोटियाँ नियंत्रित करता है। सुनहरी रेखा पिछली चाल दिखाती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Stay tethered to the red pieces, and strand the enemy.": "लाल गाँठों से बँधे रहें, और दुश्मn को अलग-थलग करें।"
+        "Stay tethered to the red pieces, and strand the enemy.": "लाल गाँठों से बँधे रहें, और दुश्मn को अलग-थलग करें।",
+        "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "कनेक्ट स्टैक की उच्चतम कुल नियंत्रण। हर लाल टुकड़े से एक स्टैक काट दिया जाता है।",
+        "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "खिलाड़ी 1\nजमीन पर एक कब्जे वाले स्थान पर। शीर्ष टुकड़ा अब परिणामस्वरूप स्टैक को नियंत्रित करता है।",
+        "Player 2\nThe opponent lands on that stack and takes control from above.": "खिलाड़ी 2\nविरोधी उस स्टैक पर उतरता है और ऊपर से नियंत्रण लेता है।",
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "खिलाड़ी 1\nएक दूसरा स्टैक बनाएं। इसकी ऊंचाई अपने भविष्य के आंदोलन की दूरी को बदलती है, और यह लाल से जुड़ा रहना चाहिए।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1826,7 +1846,11 @@
       "game_ui_rules": "Escolha uma pilha destacada e toque num destino marcado ou arraste-a até ele. O número indica a altura. Um losango vermelho marca uma peça DVONN, mesmo dentro de uma pilha. Os totais coloridos mostram quantas peças cada jogador controla. A linha dourada indica a última jogada.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Stay tethered to the red pieces, and strand the enemy.": "Mantenha-se ligado às peças vermelhas, e isole o inimigo."
+        "Stay tethered to the red pieces, and strand the enemy.": "Mantenha-se ligado às peças vermelhas, e isole o inimigo.",
+        "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "Controle o total mais alto de pilhas conectadas. Uma pilha cortada de cada peça vermelha desaparece.",
+        "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Jogador 1\nAterrissar num espaço ocupado. A peça superior agora controla a pilha resultante.",
+        "Player 2\nThe opponent lands on that stack and takes control from above.": "Jogador 2\nO adversário aterrissa nessa pilha e toma o controle de cima.",
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Jogador 1\nFormar uma segunda pilha. Sua altura muda sua distância de movimento futura, e deve permanecer conectado ao vermelho."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1856,7 +1880,11 @@
       "game_ui_rules": "选择高亮的棋叠，再点击标记的落点，或直接拖到该处。数字表示叠高。红色菱形表示红色 DVONN 棋子，也会标出叠内的红棋。彩色总数表示双方各自控制的棋子数量。金线标记上一步。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Stay tethered to the red pieces, and strand the enemy.": "紧系红色棋子，并让敌人失联。"
+        "Stay tethered to the red pieces, and strand the enemy.": "紧系红色棋子，并让敌人失联。",
+        "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.": "控制连接的堆叠的最高总数。所有的红色碎片都消失了",
+        "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "玩家 1\n土地在被占领空间上顶端的块现在控制着由此产生的堆叠 。",
+        "Player 2\nThe opponent lands on that stack and takes control from above.": "玩家 2\n对手在堆叠上降落 控制着上面",
+        "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "玩家 1\n第二堆。它的高度改变它未来的移动距离, 它必须保持与红色连接。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2205,5 +2233,37 @@
       "width": 386,
       "height": 466
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Control the tallest total of connected stacks. A stack cut off from every red piece disappears.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.",
+        "move": {
+          "from": 15,
+          "to": 22,
+          "pass": false
+        }
+      },
+      {
+        "text": "Player 2\nThe opponent lands on that stack and takes control from above.",
+        "move": {
+          "from": 16,
+          "to": 22,
+          "pass": false
+        }
+      },
+      {
+        "text": "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.",
+        "move": {
+          "from": 17,
+          "to": 24,
+          "pass": false
+        }
+      }
+    ]
   }
 }

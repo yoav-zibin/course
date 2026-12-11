@@ -1424,7 +1424,11 @@
       "game_logic_rules": "خمس رحلات. توزع بطاقة الكنز ياقوتها بالتساوي بين المستكشفين الباقين في الكهف. يبقى الفائض على الطريق ويقسم بين العائدين معا. من يعود وحده يأخذ أيضا جميع الآثار المكشوفة. قيمة كل أثر من الآثار الثلاثة الأولى التي تُجمع 5 نقاط، ثم يصبح كل أثر بقيمة 10. يضاف أثر جديد إلى الرزمة في كل رحلة. تُستبعد الآثار المتروكة على الطريق عند انتهاء الرحلة. ينهي الفخ الثاني من النوع نفسه الرحلة ويفقد من بقي في الكهف ياقوته غير المحفوظ. يفوز صاحب أعلى مجموع محفوظ بعد الرحلة الخامسة، ويتعادل أصحاب أعلى مجموع متساو.",
       "game_ui_rules": "اختر في دورك تابع الاستكشاف أو عُد إلى المخيم. تبقى الخيارات سرية حتى يختار الجميع في الكهف. تبقى نقاطك المحفوظة سرية حتى النهاية. ظهور فخ ثان يحمل الرقم نفسه ينهي الرحلة.",
       "tutorial_strings": {
-        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "في خمس رحلات اختر سراً العودة أو الاستكشاف. تحفظ العودة الياقوت وتقسم ياقوت الطريق. يأخذ العائد وحده الآثار. يفقد الفخ المتكرر الياقوت غير المحفوظ. يفوز أعلى مجموع."
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "في خمس رحلات اختر سراً العودة أو الاستكشاف. تحفظ العودة الياقوت وتقسم ياقوت الطريق. يأخذ العائد وحده الآثار. يفقد الفخ المتكرر الياقوت غير المحفوظ. يفوز أعلى مجموع.",
+        "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "أكثر من 5 بعثات يُمكن أن يختفي الياقوت الذي لا يزال في الكهف إذا تكرر الفخ",
+        "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "البقاء في الكهف على أمل أن البطاقة التالية تجلب المزيد من الكنز. يتم اتخاذ القرار دون رؤية خيارات اللاعبين الآخرين.",
+        "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "المستكشف الآخر يبقى أيضا. مغادرة الآن من شأنه أن يضمن نصيبهم ، ولكن من شأنه أن يتخلى عن أي كنز اكتشف في وقت لاحق.",
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "القرار الأخير يحل هذه الجولة من الاستكشاف. تتبع أنواع الفخاخ التي ظهرت بالفعل قبل اختيار البقاء مرة أخرى."
       },
       "client_strings": {
         "explore": "تابع الاستكشاف",
@@ -1461,7 +1465,11 @@
       "game_logic_rules": "Fünf Expeditionen. Schatzkarten teilen Rubine gleichmäßig unter den Personen auf, die noch in der Höhle sind. Übrige Rubine bleiben auf dem Weg und werden unter den gleichzeitig Zurückkehrenden aufgeteilt. Wer allein zurückkehrt, nimmt auch alle aufgedeckten Relikte mit. Die ersten drei geborgenen Relikte zählen je 5 Punkte, danach zählt jedes 10. Pro Expedition kommt ein neues Relikt in den Stapel. Zurückgelassene Relikte auf dem Weg werden am Expeditionsende entfernt. Die zweite Falle derselben Art beendet die Expedition und alle in der Höhle verlieren ihre ungesicherten Rubine. Nach fünf Expeditionen gewinnt die höchste gesicherte Punktzahl. Ein Gleichstand ist möglich.",
       "game_ui_rules": "Wähle in deinem Zug Weiter erkunden oder Zum Lager zurück. Die Wahl bleibt geheim, bis alle in der Höhle gewählt haben. Deine gesicherten Punkte bleiben bis zum Ende geheim. Die zweite Falle mit derselben Nummer beendet die Expedition.",
       "tutorial_strings": {
-        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Entscheide in fünf Expeditionen verdeckt, ob du gehst oder weitergehst. Beim Gehen sicherst du Rubine und teilst lose Rubine. Wer allein geht, nimmt Reliquien. Eine zweite gleiche Falle vernichtet ungesicherte Rubine. Die höchste Punktzahl gewinnt."
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Entscheide in fünf Expeditionen verdeckt, ob du gehst oder weitergehst. Beim Gehen sicherst du Rubine und teilst lose Rubine. Wer allein geht, nimmt Reliquien. Eine zweite gleiche Falle vernichtet ungesicherte Rubine. Die höchste Punktzahl gewinnt.",
+        "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "Über fünf Expeditionen die meisten Rubine. Rubine in der Höhle können verschwinden, wenn sich eine Falle wiederholt.",
+        "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "Bleib in der Höhle, in der Hoffnung, dass die nächste Karte mehr Schätze bringt. Die Entscheidung wird getroffen, ohne die Entscheidungen der anderen Spieler zu sehen.",
+        "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "Ein anderer Entdecker bleibt auch. Jetzt gehen würde ihren Anteil sichern, aber jeden Schatz später entdeckt aufgeben.",
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "Die letzte Entscheidung löst diese Runde der Exploration. Verfolgen Sie, welche Fallentypen bereits erschienen sind, bevor Sie sich für einen erneuten Aufenthalt entscheiden."
       },
       "client_strings": {
         "explore": "Weiter erkunden",
@@ -1498,7 +1506,11 @@
       "game_logic_rules": "Cinco expediciones. Cada carta de tesoro reparte sus rubíes por igual entre quienes siguen en la cueva. Los sobrantes quedan en el camino y se reparten entre quienes regresan juntos. Quien regresa solo recoge también todas las reliquias reveladas. Las tres primeras valen 5 puntos cada una y las siguientes, 10. Se añade una reliquia nueva al mazo en cada expedición. Las reliquias del camino sin reclamar se descartan al final de la expedición. Una segunda trampa del mismo tipo termina la expedición y quienes siguen dentro pierden sus rubíes sin guardar. Tras la quinta expedición gana la mayor puntuación guardada. Se admite el empate.",
       "game_ui_rules": "En tu turno, elige Explorar más o Volver al campamento. Las decisiones se mantienen ocultas hasta que todos en la cueva elijan. Tus puntos guardados son privados hasta el final. La segunda trampa con el mismo número termina la expedición.",
       "tutorial_strings": {
-        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "En cinco expediciones, elige en secreto salir o explorar. Salir guarda rubíes y reparte los sueltos. Quien sale solo toma las reliquias. Una trampa repetida elimina los rubíes sin guardar. Gana la puntuación mayor."
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "En cinco expediciones, elige en secreto salir o explorar. Salir guarda rubíes y reparte los sueltos. Quien sale solo toma las reliquias. Una trampa repetida elimina los rubíes sin guardar. Gana la puntuación mayor.",
+        "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "Banco de los rubíes más de cinco expediciones. Rubies todavía en la cueva puede desaparecer si una trampa se repite.",
+        "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "Quédate en la cueva esperando que la próxima carta traiga más tesoros. La decisión se toma sin ver las opciones de los otros jugadores.",
+        "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "Otro explorador se queda también. Ir ahora aseguraría su parte, pero renunciaría a cualquier tesoro descubierto más tarde.",
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "La última decisión resuelve esta ronda de exploración. Rastrear qué tipos de trampa ya han aparecido antes de elegir quedarse de nuevo."
       },
       "client_strings": {
         "explore": "Explorar más",
@@ -1535,7 +1547,11 @@
       "game_logic_rules": "Cinq expéditions. Une carte Trésor partage ses rubis à parts égales entre les explorateurs encore dans la grotte. Les rubis restants restent sur le chemin et sont partagés entre ceux qui rentrent ensemble. Qui rentre seul prend aussi toutes les reliques révélées. Les trois premières reliques récupérées valent 5 points chacune, les suivantes 10. Une nouvelle relique rejoint la pioche à chaque expédition. Les reliques non récupérées sur le chemin sont défaussées en fin d’expédition. Un deuxième piège du même type termine l’expédition et les explorateurs encore dans la grotte perdent leurs rubis non sécurisés. Le meilleur score après la cinquième expédition gagne. Les ex æquo partagent la première place.",
       "game_ui_rules": "À votre tour, choisissez Continuer ou Rentrer au camp. Les choix restent secrets jusqu’à ce que tous les joueurs dans la grotte aient choisi. Vos points en sécurité restent cachés jusqu’à la fin. Un deuxième piège portant le même numéro termine l’expédition.",
       "tutorial_strings": {
-        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Dans cinq expéditions, choisissez en secret de sortir ou d’explorer. Sortir met les rubis à l’abri et partage ceux du chemin. Un sortant seul prend les reliques. Un piège répété fait perdre les rubis non protégés. Le plus haut score gagne."
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Dans cinq expéditions, choisissez en secret de sortir ou d’explorer. Sortir met les rubis à l’abri et partage ceux du chemin. Un sortant seul prend les reliques. Un piège répété fait perdre les rubis non protégés. Le plus haut score gagne.",
+        "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "Les rubis qui se trouvent encore dans la grotte peuvent disparaître si un piège se répète.",
+        "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "Rester dans la grotte en espérant que la prochaine carte apporte plus de trésor. La décision est prise sans voir les choix des autres joueurs.",
+        "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "Un autre explorateur reste aussi. En partant maintenant, il s'assurerait de sa part, mais renoncerait à tout trésor découvert plus tard.",
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "La dernière décision résout cette série d'exploration. Tracez les types de pièges déjà apparu avant de choisir de rester à nouveau."
       },
       "client_strings": {
         "explore": "Continuer",
@@ -1572,7 +1588,11 @@
       "game_logic_rules": "पाँच अभियान होते हैं। खज़ाने के पत्ते के माणिक गुफा में मौजूद खोजियों में बराबर बँटते हैं। बचे माणिक रास्ते पर रहते हैं और साथ लौटने वालों में बँटते हैं। अकेले लौटने वाला सभी खुले अवशेष भी लेता है। पहले तीन लिए गए अवशेष 5 अंक के हैं, फिर हर अवशेष 10 अंक का है। हर अभियान में एक नया अवशेष गड्डी में आता है। अंत में रास्ते पर छूटे अवशेष हटा दिए जाते हैं। उसी तरह का दूसरा जाल अभियान समाप्त करता है और अंदर रह गए लोगों के असुरक्षित माणिक खो जाते हैं। पाँच अभियानों के बाद सबसे अधिक सुरक्षित अंक जीतते हैं। समान शीर्ष अंक पर बराबरी होती है।",
       "game_ui_rules": "अपनी बारी में आगे खोजें या शिविर लौटें चुनें। गुफा में मौजूद सभी के चुनने तक चुनाव गुप्त रहते हैं। आपके सुरक्षित अंक अंत तक निजी हैं। उसी नंबर का दूसरा जाल अभियान समाप्त कर देता है।",
       "tutorial_strings": {
-        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "पाँच अभियानों में गुप्त रूप से तय करें कि लौटना है या आगे बढ़ना है। लौटने पर रूबी जमा होते हैं और रास्ते के रूबी बँटते हैं। अकेला लौटने वाला अवशेष लेता है। दोहराया जाल बिना जमा रूबी मिटाता है। सबसे अधिक अंक जीतते हैं।"
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "पाँच अभियानों में गुप्त रूप से तय करें कि लौटना है या आगे बढ़ना है। लौटने पर रूबी जमा होते हैं और रास्ते के रूबी बँटते हैं। अकेला लौटने वाला अवशेष लेता है। दोहराया जाल बिना जमा रूबी मिटाता है। सबसे अधिक अंक जीतते हैं।",
+        "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "पाँच दफा से अधिक मूंगे के लिए सबसे प्रवाल को छोड़, गुफा में अब भी आग लगने लगती है, यदि एक जाल निकाला जाता है ।",
+        "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "गुफा में रहो अगली कार्ड के लिए और अधिक धन लाता है. निर्णय के बिना दूसरे खिलाड़ियों के चुनाव किए किया जाता है.",
+        "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "अब उनकी संपत्ति को छोड़ देना उनके लिए आसान होता, लेकिन बाद में खोज के किसी भी खज़ाने को त्याग देता ।",
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "पिछले निर्णय से यह पता चलता है कि यह गोल - गोल गोल है ।"
       },
       "client_strings": {
         "explore": "आगे खोजें",
@@ -1609,7 +1629,11 @@
       "game_logic_rules": "Cinco expedições. Cada carta de tesouro divide seus rubis igualmente entre quem ainda está na caverna. As sobras ficam na trilha e são divididas entre quem volta junto. Quem volta sozinho também recolhe todas as relíquias reveladas. As três primeiras recolhidas valem 5 pontos cada, e as seguintes valem 10. Uma nova relíquia entra no baralho por expedição. As relíquias deixadas na trilha são descartadas ao fim da expedição. Uma segunda armadilha do mesmo tipo encerra a expedição e quem ainda estiver na caverna perde os rubis não guardados. A maior pontuação guardada vence após cinco expedições. Pontuações máximas iguais empatam.",
       "game_ui_rules": "Na sua vez, escolha Explorar mais ou Voltar ao acampamento. As escolhas ficam ocultas até que todos na caverna decidam. Seus pontos guardados ficam em segredo até o fim. A segunda armadilha com o mesmo número encerra a expedição.",
       "tutorial_strings": {
-        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Em cinco expedições, decide em segredo sair ou explorar. Sair guarda rubis e divide os que ficaram no caminho. Quem sai sozinho leva relíquias. Uma armadilha repetida faz perder rubis não guardados. Vence a maior pontuação."
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "Em cinco expedições, decide em segredo sair ou explorar. Sair guarda rubis e divide os que ficaram no caminho. Quem sai sozinho leva relíquias. Uma armadilha repetida faz perder rubis não guardados. Vence a maior pontuação.",
+        "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "Banco os mais rubis sobre cinco expedições. Rubis ainda na caverna pode desaparecer se uma armadilha se repete.",
+        "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "Fique na caverna esperando que a próxima carta traga mais tesouro. A decisão é tomada sem ver as escolhas dos outros jogadores.",
+        "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "Outro explorador permanece também. Saindo agora iria garantir a sua parte, mas iria desistir de qualquer tesouro descoberto mais tarde.",
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "A última decisão resolve esta ronda de exploração. Rastrear quais tipos de armadilhas já apareceram antes de escolher ficar novamente."
       },
       "client_strings": {
         "explore": "Explorar mais",
@@ -1646,7 +1670,11 @@
       "game_logic_rules": "游戏共五场探险。宝藏牌上的红宝石平分给仍在洞内的探险者，余数留在路上，由同时返回的人平分。独自返回的人还会拿走所有已翻开的遗物。最先被取走的三件遗物各值 5 分，之后每件值 10 分。每场探险向牌堆加入一件新遗物。探险结束时，路上无人拿走的遗物被弃置。同类陷阱第二次出现会结束探险，洞内的人失去尚未存入的红宝石。五场之后，已存分数最高者获胜，同分者并列。",
       "game_ui_rules": "轮到你时，选择继续探索或返回营地。洞内所有人选好前，选择保密。已存入的分数在游戏结束时公开。第二张同号陷阱结束本场探险。",
       "tutorial_strings": {
-        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "五次探险中秘密选择撤离或继续。撤离存入红宝石并平分路上宝石。独自撤离可收走遗物。重复陷阱使未存入宝石丢失。总分最高者获胜。"
+        "In each of five expeditions, secretly decide whether to leave or explore. Leaving banks your rubies and shares loose rubies with other leavers. A lone leaver takes relics. A repeated trap ends the expedition and loses unbanked rubies. Highest banked score wins.": "五次探险中秘密选择撤离或继续。撤离存入红宝石并平分路上宝石。独自撤离可收走遗物。重复陷阱使未存入宝石丢失。总分最高者获胜。",
+        "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats.": "五个探险队中最红宝石的银行 洞穴里还有红宝石 如果陷阱重复 就会消失",
+        "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.": "留在洞穴里 希望下一张卡能带来更多的宝藏",
+        "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.": "另一位探险家也留下。现在离开会保证他们的份额,但以后会放弃任何发现宝藏。",
+        "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.": "最后决定解决了这一轮勘探。 选择再次停留之前, 已经出现过哪些陷阱类型 。"
       },
       "client_strings": {
         "explore": "继续探索",
@@ -1763,5 +1791,30 @@
       "width": 420,
       "height": 602
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bank the most rubies over five expeditions. Rubies still in the cave can vanish if a trap repeats."
+      },
+      {
+        "text": "Stay in the cave hoping the next card brings more treasure. The decision is made without seeing the other players' choices.",
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "text": "Another explorer stays too. Leaving now would secure their share, but would give up any treasure discovered later.",
+        "move": {
+          "leave": false
+        }
+      },
+      {
+        "text": "The last decision resolves this round of exploration. Track which trap types have already appeared before choosing to stay again.",
+        "move": {
+          "leave": false
+        }
+      }
+    ]
   }
 }

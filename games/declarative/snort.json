@@ -943,7 +943,11 @@
       "game_ui_rules": "اضغط على خانة فارغة مميزة لوضع قطعتك. يلعب الأزرق بالدوائر والأحمر بالمثلثات.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "اختر خانة فارغة لا تشارك حافة مع لون الخصم. يجوز تجاور لونك.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "ضع دون مجاورة لون الخصم واتركه بلا تحرك قانوني.",
+        "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "اللاعب 1 · ضع قطعة في B2. المطالبة مربع مفتوح لتحديد لونك. لم يعد من الممكن المطالبة بالجيران المتعامدين من قبل اللون المقابل.",
+        "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "اللاعب 2 · ضع قطعة في D2. مكان خارج حي الخصم المقيد. يمكن لكل وضع قانوني تقليص المنطقة التي لا يزال بإمكان المنافس استخدامها.",
+        "Player 1 · Place at C4. Choose an empty cell.": "اللاعب 1 · ضع قطعة في C4. اختر خانة فارغة لا تشارك حافة مع لون الخصم. يجوز تجاور لونك."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -972,7 +976,11 @@
       "game_ui_rules": "Tippe auf ein markiertes leeres Feld, um deinen Stein zu setzen. Blau spielt mit Kreisen und Rot mit Dreiecken.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Wähle ein leeres Feld ohne Kante zur gegnerischen Farbe. Eigene Farben dürfen benachbart sein.",
-        "How to play": "Spielanleitung"
+        "How to play": "Spielanleitung",
+        "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "Setze ohne Kontakt zur Gegenfarbe und lasse keinen gegnerischen Zug übrig.",
+        "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "Spieler 1 · Auf B2 setzen. Anspruch auf ein offenes Quadrat, um Ihre Farbe zu etablieren. Orthogonale Nachbarn können nicht mehr durch die gegnerische Farbe beansprucht werden.",
+        "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "Spieler 2 · Auf D2 setzen. Platz jenseits der Gegner eingeschränkt Nachbarschaft. Jede legale Platzierung kann schrumpfen das Gebiet, das der Rivale noch verwenden kann.",
+        "Player 1 · Place at C4. Choose an empty cell.": "Spieler 1 · Auf C4 setzen. Wähle ein leeres Feld ohne Kante zur gegnerischen Farbe. Eigene Farben dürfen benachbart sein."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -1001,7 +1009,11 @@
       "game_ui_rules": "Toca una casilla vacía resaltada para colocar tu ficha. El azul juega con círculos y el rojo con triángulos.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Elige una celda vacía sin compartir borde con el color rival. Sí puedes tocar tu propio color.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "Coloca piezas sin tocar el color rival y déjalo sin movimientos.",
+        "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "Jugador 1 · Colocar en B2. Reclama un cuadrado abierto para establecer tu color. Los vecinos ortogonales ya no pueden ser reclamados por el color opuesto.",
+        "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "Jugador 2 · Colocar en D2. Lugar más allá del barrio restringido del oponente. Cada ubicación legal puede reducir el área que el rival todavía puede utilizar.",
+        "Player 1 · Place at C4. Choose an empty cell.": "Jugador 1 · Colocar en C4. Elige una celda vacía sin compartir borde con el color rival. Sí puedes tocar tu propio color."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -1030,7 +1042,11 @@
       "game_ui_rules": "Touchez une case vide en surbrillance pour placer votre pièce. Les bleus jouent avec des cercles et les rouges avec des triangles.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Choisis une case vide sans bord commun avec la couleur adverse. Ta propre couleur peut être voisine.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "Pose sans toucher la couleur adverse et prive ton rival de coups.",
+        "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "Joueur 1 · Poser en B2. Réclamez un carré ouvert pour établir votre couleur. Les voisins orthogonaux ne peuvent plus être revendiqués par la couleur adverse.",
+        "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "Joueur 2 · Poser en D2. Place au-delà du quartier restreint de l'adversaire. Chaque placement légal peut réduire la zone que le rival peut encore utiliser.",
+        "Player 1 · Place at C4. Choose an empty cell.": "Joueur 1 · Poser en C4. Choisis une case vide sans bord commun avec la couleur adverse. Ta propre couleur peut être voisine."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -1059,7 +1075,11 @@
       "game_ui_rules": "अपना मोहरा रखने के लिए चमकते खाली खाने पर टैप करें। नीले के मोहरे गोल हैं और लाल के त्रिकोण।",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "खाली खाना चुनें। विरोधी रंग के साथ किनारा साझा न करें। अपने रंग के पड़ोसी मान्य हैं।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "विरोधी रंग से किनारा साझा किए बिना मोहरा रखें और उसकी चालें रोकें।",
+        "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "खिलाड़ी 1 · B2 पर रखें. अपने रंग को स्थापित करने के लिए खुले वर्ग की पुष्टि करें ।",
+        "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "खिलाड़ी 2 · D2 पर रखें. विरोधी के सीमित पड़ोस से बाहर स्थान ।",
+        "Player 1 · Place at C4. Choose an empty cell.": "खिलाड़ी 1 · C4 पर रखें. खाली खाना चुनें।"
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -1088,7 +1108,11 @@
       "game_ui_rules": "Toque numa casa vazia destacada para colocar a sua peça. O azul joga com círculos e o vermelho com triângulos.",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "Escolha uma casa vazia sem borda com a cor rival. Sua própria cor pode ser vizinha.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "Coloque sem tocar a cor rival e deixe o oponente sem jogadas.",
+        "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "Jogador 1 · Colocar em B2. Reclamar um quadrado aberto para estabelecer a sua cor. Vizinhos ortogonais não podem mais ser reivindicados pela cor oposta.",
+        "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "Jogador 2 · Colocar em D2. Lugar além do adversário bairro restrito. Cada colocação legal pode encolher a área que o rival ainda pode usar.",
+        "Player 1 · Place at C4. Choose an empty cell.": "Jogador 1 · Colocar em C4. Escolha uma casa vazia sem borda com a cor rival. Sua própria cor pode ser vizinha."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -1117,7 +1141,11 @@
       "game_ui_rules": "点击高亮的空格放置棋子。蓝方用圆形棋子，红方用三角形棋子。",
       "tutorial_strings": {
         "Choose an empty cell. Never touch your opponent’s color along an edge. Same-color neighbors are allowed.": "选择空格，不可与对手颜色共边；可以与自己的颜色相邻。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Place pieces without touching the opposing color; leave your rival with no legal move to win.": "放子时不可与对手颜色共边，让对手无棋可下即可获胜。",
+        "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.": "玩家 1 · 在 B2 落子. 要求开立方形以证实您的颜色。 正正统邻居不能再被对立的颜色所要求。",
+        "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.": "玩家 2 · 在 D2 落子. 位于对手限制的街区之外。 每一个合法位置都可以缩小对手仍然可以使用的地区。",
+        "Player 1 · Place at C4. Choose an empty cell.": "玩家 1 · 在 C4 落子. 选择空格，不可与对手颜色共边；可以与自己的颜色相邻。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -1140,5 +1168,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-snort"
+  "game_addition_request_id_and_secret": "unpublished-example-snort",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Place pieces without touching the opposing color; leave your rival with no legal move to win."
+      },
+      {
+        "text": "Player 1 · Place at B2. Claim an open square to establish your color. Orthogonal neighbors can no longer be claimed by the opposing color.",
+        "move": {
+          "cell": 6
+        }
+      },
+      {
+        "text": "Player 2 · Place at D2. Place beyond the opponent’s restricted neighborhood. Each legal placement can shrink the area the rival can still use.",
+        "move": {
+          "cell": 8
+        }
+      },
+      {
+        "text": "Player 1 · Place at C4. Choose an empty cell.",
+        "move": {
+          "cell": 17
+        }
+      }
+    ]
+  }
 }

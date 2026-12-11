@@ -3684,7 +3684,11 @@
         "Blindfolded, place pins on the donkey; after everyone has pinned twice the pin closest to the hidden spot wins.": "وأنت معصوب العينين ضع دبابيس على الحمار؛ وبعد أن يثبّت الجميع دبوسين يفوز الدبوس الأقرب إلى الموضع المخفي.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "ضع دبوسًا أقرب ما يمكن إلى موضع الذيل الخفي. يحصل كل لاعب على فرصتين.",
+        "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "اللاعب 1 · 11\nاختر بقعة مفتوحة للدبوس الأول. الهدف لا يزال مخفيا.",
+        "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "اللاعب 2 · 6\nيغطي الخصم جزءًا مختلفًا من اللوحة مع دبوسه الأول.",
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "اللاعب 1 · 12\nضع دبوسًا ثانيًا لتغطية إمكانية أخرى. يتم تحديد أقرب دبوس عند الكشف عن الهدف."
       },
       "client_strings": {
         "donkey_title": "الحمار: ضع دبوسًا",
@@ -3719,7 +3723,11 @@
         "Blindfolded, place pins on the donkey; after everyone has pinned twice the pin closest to the hidden spot wins.": "Setze mit verbundenen Augen Nadeln auf den Esel; nachdem jeder zweimal gesteckt hat, gewinnt die Nadel, die dem verborgenen Punkt am nächsten ist.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "Setzen Sie einen Pin so nah wie möglich an die versteckte Schwanzposition. Jeder Spieler bekommt zwei Chancen.",
+        "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "Spieler 1 · 11\nWählen Sie einen offenen Platz für den ersten Pin. Das Ziel ist noch versteckt.",
+        "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "Spieler 2 · 6\nDer Gegner deckt einen anderen Teil des Brettes mit seinem ersten Stift ab.",
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Spieler 1 · 12\nLegen Sie einen zweiten Pin, um eine andere Möglichkeit zu decken. Der nächste Pin wird entschieden, wenn das Ziel enthüllt wird."
       },
       "client_strings": {
         "donkey_title": "Esel: setze eine Nadel",
@@ -3754,7 +3762,11 @@
         "Blindfolded, place pins on the donkey; after everyone has pinned twice the pin closest to the hidden spot wins.": "Con los ojos vendados, coloca chinchetas en el burro; cuando todos han puesto dos, gana la más cercana al punto oculto.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "Ponga un pin lo más cerca posible de la posición oculta de la cola. Cada jugador tiene dos oportunidades.",
+        "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "Jugador 1 · 11\nElija un lugar abierto para el primer pin. El objetivo sigue oculto.",
+        "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "Jugador 2 · 6\nEl oponente cubre una parte diferente del tablero con su primer pin.",
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Jugador 1 · 12\nColoca un segundo pin para cubrir otra posibilidad. El pin más cercano se decide cuando se revela el objetivo."
       },
       "client_strings": {
         "donkey_title": "Burro: coloca una chincheta",
@@ -3789,7 +3801,11 @@
         "Blindfolded, place pins on the donkey; after everyone has pinned twice the pin closest to the hidden spot wins.": "Les yeux bandés, placez des épingles sur l'âne ; quand chacun en a mis deux, la plus proche du point caché gagne.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "Mettez une épingle aussi près que possible de la position cachée de la queue. Chaque joueur a deux chances.",
+        "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "Joueur 1 · 11\nChoisissez un endroit ouvert pour la première broche. La cible est encore cachée.",
+        "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "Joueur 2 · 6\nL'adversaire couvre une partie différente du plateau avec leur première épingle.",
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Joueur 1 · 12\nPlacez une deuxième broche pour couvrir une autre possibilité. La broche la plus proche est déterminée lorsque la cible est révélée."
       },
       "client_strings": {
         "donkey_title": "Âne : placez une épingle",
@@ -3824,7 +3840,11 @@
         "Blindfolded, place pins on the donkey; after everyone has pinned twice the pin closest to the hidden spot wins.": "आँखों पर पट्टी बाँधकर गधे पर पिन लगाएँ; सबके दो-दो पिन लगाने के बाद छिपी जगह के सबसे नज़दीक वाला पिन जीतता है।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "एक पिन को छिपे हुए कंधे की स्थिति के जितना संभव हो उतना करीब रखें। प्रत्येक खिलाड़ी को दो मौके मिलते हैं।",
+        "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "खिलाड़ी 1 · 11\nपहले पिन के लिए एक खुला स्थान चुनें। लक्ष्य अभी भी छिपा हुआ है।",
+        "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "खिलाड़ी 2 · 6\nविरोधी अपने पहले पिन के साथ बोर्ड का एक अलग हिस्सा कवर करता है।",
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "खिलाड़ी 1 · 12\nएक और संभावना को कवर करने के लिए दूसरा पिन रखें। निकटतम पिन तय किया जाता है जब लक्ष्य प्रकट होता है।"
       },
       "client_strings": {
         "donkey_title": "गधा: एक पिन लगाएँ",
@@ -3859,7 +3879,11 @@
         "Blindfolded, place pins on the donkey; after everyone has pinned twice the pin closest to the hidden spot wins.": "De olhos vendados, coloque alfinetes no burro; depois de todos terem posto dois, ganha o mais próximo do ponto escondido.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "Coloque um pino o mais perto possível da posição de cauda escondida. Cada jogador tem duas chances.",
+        "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "Jogador 1 · 11\nEscolha um local aberto para o primeiro pin. O alvo ainda está escondido.",
+        "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "Jogador 2 · 6\nO oponente cobre uma parte diferente do quadro com seu primeiro pin.",
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "Jogador 1 · 12\nColoque um segundo pino para cobrir outra possibilidade. O pino mais próximo é decidido quando o alvo é revelado."
       },
       "client_strings": {
         "donkey_title": "Burro: coloque um alfinete",
@@ -3894,7 +3918,11 @@
         "Blindfolded, place pins on the donkey; after everyone has pinned twice the pin closest to the hidden spot wins.": "蒙着眼睛在驴身上插图钉；每人插两次后，最接近隐藏位置的图钉获胜。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Put a pin as close as possible to the hidden tail position. Each player gets two chances.": "尽可能靠近隐藏的尾部位置每个球员都有两次机会",
+        "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.": "玩家 1 · 11\n为第一个针选择一个打开的位置。目标仍然隐藏着 。",
+        "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.": "玩家 2 · 6\n对手用第一个针头 覆盖板的另一部分",
+        "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.": "玩家 1 · 12\n设置第二个针以覆盖其他可能性。当目标被暴露时,将决定最近的针。"
       },
       "client_strings": {
         "donkey_title": "驴子：插一枚图钉",
@@ -3921,5 +3949,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-pin_the_tail_on_the_donkey"
+  "game_addition_request_id_and_secret": "unpublished-example-pin_the_tail_on_the_donkey",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Put a pin as close as possible to the hidden tail position. Each player gets two chances.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · 11\nChoose an open spot for the first pin. The target is still hidden.",
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "text": "Player 2 · 6\nThe opponent covers a different part of the board with their first pin.",
+        "move": {
+          "cell": 5
+        }
+      },
+      {
+        "text": "Player 1 · 12\nPlace a second pin to cover another possibility. The nearest pin is decided when the target is revealed.",
+        "move": {
+          "cell": 11
+        }
+      }
+    ]
+  }
 }

@@ -1073,7 +1073,11 @@
         "A dice-race version of Fall of Magic: roll, move your pieces along the track, bump rivals home and be first to finish.": "نسخة سباق نرد من Fall of Magic: ارمِ النرد وحرّك قطعك على المسار وأعد المنافسين إلى البداية وكن أول من ينهي.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "أحضر قطعك إلى المنزل قبل منافسيك. يمكن للهبوط في الوقت المناسب أن يعيد الخصم.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "اللاعب 1 · ارمِ\nلفة لمعرفة إلى أي مدى يمكن أن تتحرك عداء.",
+        "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "اللاعب 1 · P1\nاختيار عداء الأول وتطبيق رمي. مقارنة مساحة الهبوط مع مواقف القطع الأخرى.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "اللاعب 2 · ارمِ\nلفة للتحرك المقبل. المسافة الجديدة يمكن أن تتغير الذي عداء يستحق التقدم."
       },
       "client_strings": {
         "move_status": "حصلت على {die}: اختر قطعة لتحريكها.",
@@ -1111,7 +1115,11 @@
         "A dice-race version of Fall of Magic: roll, move your pieces along the track, bump rivals home and be first to finish.": "Eine Würfelrennen-Version von Fall of Magic: Würfle, ziehe deine Figuren über die Strecke, schicke Rivalen zurück und sei als Erster im Ziel.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Bringen Sie Ihre Stücke nach Hause vor Ihren Rivalen. Eine gut getimte Landung kann einen Gegner zurückschicken.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "Spieler 1 · Würfeln\nRoll, um zu lernen, wie weit ein Läufer sich bewegen kann.",
+        "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Spieler 1 · P1\nWählen Sie den ersten Läufer und wenden Sie den Wurf an. Vergleichen Sie seinen Landeplatz mit den Positionen der anderen Stücke.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Spieler 2 · Würfeln\nRoll für den nächsten Zug. Die neue Distanz kann ändern, welcher Läufer sich lohnt."
       },
       "client_strings": {
         "move_status": "Du hast {die} gewürfelt: wähle eine Figur.",
@@ -1149,7 +1157,11 @@
         "A dice-race version of Fall of Magic: roll, move your pieces along the track, bump rivals home and be first to finish.": "Una versión de carrera de dados de Fall of Magic: tira, mueve tus piezas por el camino, devuelve a los rivales a la salida y sé el primero en llegar.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Trae tus piezas a casa antes que tus rivales. Un aterrizaje bien programado puede enviar a un oponente de vuelta.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "Jugador 1 · Tirar\nRodar para aprender lo lejos que un corredor puede moverse.",
+        "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Jugador 1 · P1\nElija el primer corredor y aplique el tiro. Compare su espacio de aterrizaje con las posiciones de las otras piezas.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Jugador 2 · Tirar\nRodar para el siguiente movimiento. La nueva distancia puede cambiar qué corredor vale la pena avanzar."
       },
       "client_strings": {
         "move_status": "Sacaste {die}: elige una pieza para mover.",
@@ -1187,7 +1199,11 @@
         "A dice-race version of Fall of Magic: roll, move your pieces along the track, bump rivals home and be first to finish.": "Une version course de dés de Fall of Magic : lancez, avancez vos pions sur le parcours, renvoyez vos rivaux au départ et finissez le premier.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Ramène tes pièces à la maison avant tes rivaux. Un atterrissage bien planifié peut renvoyer un adversaire.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "Joueur 1 · Lancer\nRoulez pour apprendre jusqu'où un coureur peut aller.",
+        "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Joueur 1 · P1\nChoisissez le premier coureur et appliquez le lancer. Comparez son espace d'atterrissage avec les positions des autres pièces.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Joueur 2 · Lancer\nRoulez pour le prochain mouvement. La nouvelle distance peut changer quel coureur vaut la peine d'avancer."
       },
       "client_strings": {
         "move_status": "Vous avez fait {die} : choisissez un pion à déplacer.",
@@ -1225,7 +1241,11 @@
         "A dice-race version of Fall of Magic: roll, move your pieces along the track, bump rivals home and be first to finish.": "Fall of Magic का पासा-दौड़ संस्करण: पासा फेंकें, मोहरे मार्ग पर आगे बढ़ाएँ, प्रतिद्वंद्वियों को शुरुआत पर भेजें और सबसे पहले अंत तक पहुँचें।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "अपने प्रतिद्वंद्वियों के सामने अपने टुकड़ों को घर लाएं। एक अच्छी तरह से समय पर लैंडिंग एक विरोधी वापस भेज सकता है।",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "खिलाड़ी 1 · पासा फेंकें\nयह पता लगाने के लिए कि एक दौड़ने वाला कितनी दूर चल सकता है।",
+        "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "खिलाड़ी 1 · P1\nपहला रनर चुनें और फेंक को लागू करें। इसके लैंडिंग स्थान को अन्य टुकड़ों की स्थिति के साथ तुलना करें।",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "खिलाड़ी 2 · पासा फेंकें\nअगले कदम के लिए रोल। नई दूरी बदल सकती है कि कौन सा दौड़ने वाला आगे बढ़ने के लायक है।"
       },
       "client_strings": {
         "move_status": "आपने {die} फेंका: चलने के लिए मोहरा चुनें।",
@@ -1263,7 +1283,11 @@
         "A dice-race version of Fall of Magic: roll, move your pieces along the track, bump rivals home and be first to finish.": "Uma versão de corrida de dados de Fall of Magic: lance, mova as peças pelo percurso, mande os rivais de volta e seja o primeiro a terminar.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Tragam as vossas peças para casa antes dos vossos rivais. Um aterrissamento bem cronometrado pode enviar um oponente de volta.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "Jogador 1 · Lançar\nRole para aprender até onde um corredor pode se mover.",
+        "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Jogador 1 · P1\nEscolha o primeiro corredor e aplique o lançamento. Compare o seu espaço de aterragem com as posições das outras peças.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Jogador 2 · Lançar\nRole para o próximo movimento. A nova distância pode mudar qual corredor vale a pena avançar."
       },
       "client_strings": {
         "move_status": "Tirou {die}: escolha uma peça para mover.",
@@ -1301,7 +1325,11 @@
         "A dice-race version of Fall of Magic: roll, move your pieces along the track, bump rivals home and be first to finish.": "Fall of Magic的骰子竞速版：掷骰、沿赛道移动棋子、把对手撞回起点，最先到达终点。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "把你的碎片带回家 在对手面前及时降落可以让对手返回",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "玩家 1 · 掷骰\n滚动以学习跑者能移动多远",
+        "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "玩家 1 · P1\n选择第一个选手并应用投球。 比较其着陆空间与其他碎片的位置 。",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "玩家 2 · 掷骰\n下一步行动开始。 新的距离可以改变哪个跑者值得前进 。"
       },
       "client_strings": {
         "move_status": "你掷出了 {die}：选择要移动的棋子。",
@@ -1331,5 +1359,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-fall_of_magic"
+  "game_addition_request_id_and_secret": "unpublished-example-fall_of_magic",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll\nRoll to learn how far a runner can move.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Player 1 · P1\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.",
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "text": "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

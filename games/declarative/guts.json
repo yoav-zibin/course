@@ -152,7 +152,11 @@
       "game_ui_rules": "انظر إلى أوراقك الثلاث. في دورك، اختر البقاء للمنافسة أو الانسحاب من الجولة. تُكشف القرارات بعد اختيار الجميع. إذا بقي لاعبان أو أكثر، تُكشف أوراقهم. وإذا بقي لاعب واحد، يفوز دون عرض أوراقه للآخرين. وإذا انسحب الجميع أو تعادلت أفضل الأيدي، تنتهي الجولة بالتعادل.",
       "short_description": "انظر إلى بطاقاتك الثلاث واختر سراً البقاء أو الانسحاب. تفوز أفضل يد باقية.",
       "tutorial_strings": {
-        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "انظر إلى بطاقاتك الثلاث واختر سراً البقاء أو الانسحاب. تفوز أفضل يد باقية."
+        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "انظر إلى بطاقاتك الثلاث واختر سراً البقاء أو الانسحاب. تفوز أفضل يد باقية.",
+        "Decide in secret whether your three cards can beat the other hands that stay in.": "قرر سراً ما إذا كانت البطاقات الثلاث الخاصة بك يمكن أن تتغلب على الأيدي الأخرى التي تبقى فيها.",
+        "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "ابقَ للدخول إلى المواجهة. لا يمكن لليد التي تطوي أن تفوز ، حتى لو أظهر الجميع بطاقات أضعف.",
+        "The next player also stays. The choices are still secret, so each player judges only their own hand.": "يبقى اللاعب التالي أيضًا. الخيارات لا تزال سرية ، لذلك يحكم كل لاعب على يده فقط.",
+        "The last player folds. Only the two hands that stayed are compared for the win.": "اللاعب الأخير يطوي. فقط اليدين التي بقيت تتم مقارنة للفوز."
       }
     },
     "de": {
@@ -187,7 +191,11 @@
       "game_ui_rules": "Schau dir deine drei Karten an. Wenn du an der Reihe bist, bleibe im Spiel oder passe. Die Entscheidungen werden aufgedeckt, sobald alle gewählt haben. Bleiben mindestens zwei Personen, werden ihre Karten gezeigt. Wer allein bleibt, gewinnt, ohne den anderen seine Karten zu zeigen. Passen alle oder sind die besten Hände gleich stark, endet die Runde unentschieden.",
       "short_description": "Sieh deine drei Karten an und bleib verdeckt dabei oder passe. Das beste verbleibende Blatt gewinnt.",
       "tutorial_strings": {
-        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "Sieh deine drei Karten an und bleib verdeckt dabei oder passe. Das beste verbleibende Blatt gewinnt."
+        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "Sieh deine drei Karten an und bleib verdeckt dabei oder passe. Das beste verbleibende Blatt gewinnt.",
+        "Decide in secret whether your three cards can beat the other hands that stay in.": "Entscheide im Geheimen, ob deine drei Karten die anderen Hände schlagen können, die bleiben.",
+        "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "Bleiben Sie, um den Showdown zu betreten. Eine Hand, die Falten kann nicht gewinnen, auch wenn jeder andere zeigt schwächere Karten.",
+        "The next player also stays. The choices are still secret, so each player judges only their own hand.": "Der nächste Spieler bleibt auch. Die Auswahl ist immer noch geheim, so dass jeder Spieler nur seine eigene Hand beurteilt.",
+        "The last player folds. Only the two hands that stayed are compared for the win.": "Der letzte Spieler faltet sich. Nur die beiden Hände, die geblieben sind, werden für den Sieg verglichen."
       }
     },
     "es": {
@@ -222,7 +230,11 @@
       "game_ui_rules": "Mira tus tres cartas. Cuando te toque, elige Seguir para competir por la victoria o Retirarte para salir de la mano. Las decisiones se revelan al final. Si dos o más siguen, muestran sus cartas. Si solo uno sigue, gana sin mostrar su mano a los demás. Si todos se retiran o las mejores manos empatan, la mano termina en empate.",
       "short_description": "Mira tus tres cartas y decide en secreto seguir o retirarte. Gana la mejor mano restante.",
       "tutorial_strings": {
-        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "Mira tus tres cartas y decide en secreto seguir o retirarte. Gana la mejor mano restante."
+        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "Mira tus tres cartas y decide en secreto seguir o retirarte. Gana la mejor mano restante.",
+        "Decide in secret whether your three cards can beat the other hands that stay in.": "Decidir en secreto si sus tres cartas pueden vencer a las otras manos que permanecen adentro.",
+        "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "Quédate para entrar en el enfrentamiento. Una mano que se pliega no puede ganar, incluso si todos los demás muestran cartas más débiles.",
+        "The next player also stays. The choices are still secret, so each player judges only their own hand.": "El siguiente jugador también se queda. Las opciones siguen siendo secretas, por lo que cada jugador juzga sólo su propia mano.",
+        "The last player folds. Only the two hands that stayed are compared for the win.": "El último jugador se pliega. Sólo las dos manos que se quedaron se comparan para la victoria."
       }
     },
     "fr": {
@@ -257,7 +269,11 @@
       "game_ui_rules": "Regardez vos trois cartes. À votre tour, restez pour participer à l’abattage ou couchez-vous pour quitter la donne. Les choix sont révélés une fois que tout le monde a choisi. Si au moins deux personnes restent, elles montrent leurs cartes. La seule personne qui reste gagne sans montrer sa main aux autres. Si tout le monde se couche ou si les meilleures mains sont à égalité, la donne est nulle.",
       "short_description": "Regardez vos trois cartes et restez ou couchez-vous en secret. La meilleure main restante gagne.",
       "tutorial_strings": {
-        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "Regardez vos trois cartes et restez ou couchez-vous en secret. La meilleure main restante gagne."
+        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "Regardez vos trois cartes et restez ou couchez-vous en secret. La meilleure main restante gagne.",
+        "Decide in secret whether your three cards can beat the other hands that stay in.": "Décidez en secret si vos trois cartes peuvent battre les autres mains qui restent dans.",
+        "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "Restez pour entrer dans le showdown. Une main qui se replie ne peut pas gagner, même si tout le monde montre des cartes plus faibles.",
+        "The next player also stays. The choices are still secret, so each player judges only their own hand.": "Le prochain joueur reste aussi. Les choix sont toujours secrets, donc chaque joueur ne juge que sa propre main.",
+        "The last player folds. Only the two hands that stayed are compared for the win.": "Le dernier joueur se replie. Seuls les deux mains qui sont restés sont comparés pour la victoire."
       }
     },
     "hi": {
@@ -292,7 +308,11 @@
       "game_ui_rules": "अपने तीन पत्ते देखें। अपनी बारी पर मुकाबले में बने रहने के लिए खेलें या बाहर होने के लिए हाथ छोड़ें। सभी के चुनने के बाद फ़ैसले खुलते हैं। दो या ज़्यादा खिलाड़ी खेलें तो उनके पत्ते दिखते हैं। अकेला खेलने वाला अपने पत्ते दूसरों को दिखाए बिना जीतता है। अगर सभी हाथ छोड़ दें या सबसे अच्छे हाथ बराबर हों, तो बाज़ी बराबर रहती है।",
       "short_description": "अपने तीन पत्ते देखकर गुप्त रूप से रहें या छोड़ें। सबसे अच्छा बचा हाथ जीतता है।",
       "tutorial_strings": {
-        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "अपने तीन पत्ते देखकर गुप्त रूप से रहें या छोड़ें। सबसे अच्छा बचा हाथ जीतता है।"
+        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "अपने तीन पत्ते देखकर गुप्त रूप से रहें या छोड़ें। सबसे अच्छा बचा हाथ जीतता है।",
+        "Decide in secret whether your three cards can beat the other hands that stay in.": "गुप्त में निर्णय कीजिए कि आपके तीन कार्ड में रहने वाले दूसरे हाथ घायल कर सकते हैं या नहीं ।",
+        "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "ऍरोध में प्रवेश करने के लिए रुकिए ।",
+        "The next player also stays. The choices are still secret, so each player judges only their own hand.": "अगला खिलाड़ी भी रहता है. चुनाव अभी भी गुप्त हैं, इसलिए प्रत्येक खिलाड़ी न्याय केवल अपने ही हाथ में करता है.",
+        "The last player folds. Only the two hands that stayed are compared for the win.": "अंतिम खिलाड़ी बराबर नहीं हो सकता है. सिर्फ दो हाथ जो जीते."
       }
     },
     "pt": {
@@ -327,7 +347,11 @@
       "game_ui_rules": "Veja suas três cartas. Na sua vez, escolha Ficar para disputar a vitória ou Desistir para sair da rodada. As decisões são reveladas depois que todos escolhem. Se duas ou mais pessoas ficarem, suas cartas são mostradas. Se só uma ficar, ela vence sem mostrar a mão às demais. Se todos desistirem ou as melhores mãos empatarem, a rodada termina empatada.",
       "short_description": "Vê as três cartas e decide em segredo ficar ou desistir. Vence a melhor mão restante.",
       "tutorial_strings": {
-        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "Vê as três cartas e decide em segredo ficar ou desistir. Vence a melhor mão restante."
+        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "Vê as três cartas e decide em segredo ficar ou desistir. Vence a melhor mão restante.",
+        "Decide in secret whether your three cards can beat the other hands that stay in.": "Decidir em segredo se as suas três cartas podem bater nas outras mãos que permanecem.",
+        "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "Fique para entrar no confronto. Uma mão que se dobra não pode ganhar, mesmo que todos os outros mostram cartas mais fracas.",
+        "The next player also stays. The choices are still secret, so each player judges only their own hand.": "O próximo jogador também fica. As escolhas ainda são secretas, então cada jogador julga apenas a sua própria mão.",
+        "The last player folds. Only the two hands that stayed are compared for the win.": "O último jogador dobra. Apenas as duas mãos que ficaram são comparadas para a vitória."
       }
     },
     "zh": {
@@ -362,7 +386,11 @@
       "game_ui_rules": "查看你的三张牌。轮到你时，选择留局参加比牌，或选择弃牌退出本局。所有人都作出选择后，才公布各自的决定。两人或以上留局时，亮出留局玩家的手牌。只有一人留局时，该玩家直接获胜，无需向其他人亮牌。若所有人都弃牌，或最佳手牌并列，本局为平局。",
       "short_description": "查看三张牌，秘密选择继续或弃牌。剩余玩家中牌最大者获胜。",
       "tutorial_strings": {
-        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "查看三张牌，秘密选择继续或弃牌。剩余玩家中牌最大者获胜。"
+        "Three-card single-deal variant. Look at your hand and secretly stay or fold. The highest remaining hand wins. Three of a kind ranks above straight flush, flush, straight, pair and high card. If everyone folds, the deal is drawn.": "查看三张牌，秘密选择继续或弃牌。剩余玩家中牌最大者获胜。",
+        "Decide in secret whether your three cards can beat the other hands that stay in.": "秘密决定你的三张牌 能否打赢其他留守的手",
+        "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.": "保持到决胜状态。折叠的手不能赢,即使其他人显示的牌都比较弱。",
+        "The next player also stays. The choices are still secret, so each player judges only their own hand.": "下一个玩家也留下。 选择仍然是秘密的, 所以每个玩家只评判自己的手。",
+        "The last player folds. Only the two hands that stayed are compared for the win.": "最后一个玩家折叠。 只有留下的两只手才能比对赢家。"
       }
     }
   },
@@ -1072,5 +1100,30 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Decide in secret whether your three cards can beat the other hands that stay in."
+      },
+      {
+        "text": "Stay to enter the showdown. A hand that folds cannot win, even if everyone else shows weaker cards.",
+        "move": {
+          "stay": true
+        }
+      },
+      {
+        "text": "The next player also stays. The choices are still secret, so each player judges only their own hand.",
+        "move": {
+          "stay": true
+        }
+      },
+      {
+        "text": "The last player folds. Only the two hands that stayed are compared for the win.",
+        "move": {
+          "stay": false
+        }
+      }
+    ]
   }
 }

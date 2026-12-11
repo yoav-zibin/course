@@ -183,7 +183,10 @@
       "short_description": "سباق للاعبين يجمع ضربات الطاولة مع بداية التريكتراك بقطع مكدسة. أخرج قطعك الـ15 قبل خصمك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "انفق نردك، واضرب البلوتات، واجلب الجميع إلى البيت، واخرج أولًا."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "انفق نردك، واضرب البلوتات، واجلب الجميع إلى البيت، واخرج أولًا.",
+        "Be the first to bear off all 15 checkers.": "أخرج قطعك الـ15 قبل خصمك.",
+        "Player 1 · Select 1 → 1→3 [2]. Spend the two to bring one checker forward. Look for a second destination that leaves fewer lone checkers exposed.": "اللاعب 1 · اختر 1 → 1→3 [2]. قضاء اثنين لجلب مدقق واحد إلى الأمام. ابحث عن وجهة ثانية تترك عددًا أقل من المدققين المنفردين مكشوفين.",
+        "Player 1 · Select 1 → 1→2 [1]. Advance another checker with the one. Every die gives its own move rather than a single combined jump.": "اللاعب 1 · اختر 1 → 1→2 [1]. كلّ يموت يعطي حركته الخاصة بدلاً من قفزة واحدة مجتمعة"
       }
     },
     "de": {
@@ -220,7 +223,10 @@
       "short_description": "Ein Wettrennen für zwei mit Schlagen wie im Backgammon und der Stapelaufstellung des Trictrac. Wer zuerst alle 15 Steine auswürfelt, gewinnt.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Verbrauche deine Würfel, schlag Blots, bring alle nach Hause und würfle zuerst aus."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Verbrauche deine Würfel, schlag Blots, bring alle nach Hause und würfle zuerst aus.",
+        "Be the first to bear off all 15 checkers.": "Wer zuerst alle 15 Steine auswürfelt, gewinnt.",
+        "Player 1 · Select 1 → 1→3 [2]. Spend the two to bring one checker forward. Look for a second destination that leaves fewer lone checkers exposed.": "Spieler 1 · 1 auswählen → 1→3 [2]. Verbringen Sie die beiden, um einen Checker nach vorne zu bringen. Suchen Sie nach einem zweiten Ziel, das weniger einsame Checker ausgesetzt lässt.",
+        "Player 1 · Select 1 → 1→2 [1]. Advance another checker with the one. Every die gives its own move rather than a single combined jump.": "Spieler 1 · 1 auswählen → 1→2 [1]. Vorrücken Sie einen weiteren Checker mit dem einen. Jeder Stempel gibt seinen eigenen Zug anstatt einen einzigen kombinierten Sprung."
       }
     },
     "es": {
@@ -257,7 +263,10 @@
       "short_description": "Una carrera para dos con capturas de backgammon y la salida apilada del trictrac. Gana quien retire primero sus 15 fichas.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gasta tus dados, golpea los blots, trae a todos a casa y sé el primero en sacarlos."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gasta tus dados, golpea los blots, trae a todos a casa y sé el primero en sacarlos.",
+        "Be the first to bear off all 15 checkers.": "Gana quien retire primero sus 15 fichas.",
+        "Player 1 · Select 1 → 1→3 [2]. Spend the two to bring one checker forward. Look for a second destination that leaves fewer lone checkers exposed.": "Jugador 1 · Elegir 1 → 1→3 [2]. Gasta los dos para llevar una chequera hacia adelante. Busque un segundo destino que deje menos fichas solitarias expuestas.",
+        "Player 1 · Select 1 → 1→2 [1]. Advance another checker with the one. Every die gives its own move rather than a single combined jump.": "Jugador 1 · Elegir 1 → 1→2 [1]. Cada dado da su propio movimiento en lugar de un solo salto combinado."
       }
     },
     "fr": {
@@ -294,7 +303,10 @@
       "short_description": "Une course à deux avec les prises du backgammon et le départ empilé du trictrac. Sortez vos 15 dames en premier.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Dépensez vos dés, frappez les blots, ramenez tout le monde à la maison et sortez le premier."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Dépensez vos dés, frappez les blots, ramenez tout le monde à la maison et sortez le premier.",
+        "Be the first to bear off all 15 checkers.": "Sortez vos 15 dames en premier.",
+        "Player 1 · Select 1 → 1→3 [2]. Spend the two to bring one checker forward. Look for a second destination that leaves fewer lone checkers exposed.": "Joueur 1 · Sélectionner 1 → 1→3 [2]. Passez les deux pour faire avancer un vérificateur. Cherchez une deuxième destination qui laisse moins de vérificateurs seuls exposés.",
+        "Player 1 · Select 1 → 1→2 [1]. Advance another checker with the one. Every die gives its own move rather than a single combined jump.": "Joueur 1 · Sélectionner 1 → 1→2 [1]. Avancez un autre vérificateur avec celui-ci. Chaque mort donne son propre mouvement plutôt qu'un seul saut combiné."
       }
     },
     "hi": {
@@ -331,7 +343,10 @@
       "short_description": "दो खिलाड़ियों की दौड़, जिसमें बैकगैमौन की तरह गोटियाँ मारी जाती हैं और ट्रिकट्रैक की तरह ढेर से शुरुआत होती है। पहले सभी 15 गोटियाँ बाहर निकालें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "अपने पासे खर्च करें, ब्लॉट मारें, सबको घर लाएँ, और सबसे पहले बाहर निकालें।"
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "अपने पासे खर्च करें, ब्लॉट मारें, सबको घर लाएँ, और सबसे पहले बाहर निकालें।",
+        "Be the first to bear off all 15 checkers.": "पहले सभी 15 गोटियाँ बाहर निकालें।",
+        "Player 1 · Select 1 → 1→3 [2]. Spend the two to bring one checker forward. Look for a second destination that leaves fewer lone checkers exposed.": "खिलाड़ी 1 · 1 चुनें → 1→3 [2]. एक चेकर आगे लाने के लिए दो ख़र्च कीजिए ।",
+        "Player 1 · Select 1 → 1→2 [1]. Advance another checker with the one. Every die gives its own move rather than a single combined jump.": "खिलाड़ी 1 · 1 चुनें → 1→2 [1]. हर एक की मौत होती है, न कि एक ही बार कूदता है ।"
       }
     },
     "pt": {
@@ -368,7 +383,10 @@
       "short_description": "Uma corrida a dois com capturas de gamão e a saída empilhada do trictrac. Retire primeiro suas 15 peças.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gaste os seus dados, bata nos blots, traga todos para casa e retire-os primeiro."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gaste os seus dados, bata nos blots, traga todos para casa e retire-os primeiro.",
+        "Be the first to bear off all 15 checkers.": "Retire primeiro suas 15 peças.",
+        "Player 1 · Select 1 → 1→3 [2]. Spend the two to bring one checker forward. Look for a second destination that leaves fewer lone checkers exposed.": "Jogador 1 · Selecionar 1 → 1→3 [2]. Passe os dois para trazer um dama para a frente. Procure um segundo destino que deixa menos damas solitárias expostas.",
+        "Player 1 · Select 1 → 1→2 [1]. Advance another checker with the one. Every die gives its own move rather than a single combined jump.": "Jogador 1 · Selecionar 1 → 1→2 [1]. Avance outro dama com o um. Cada morre dá o seu próprio movimento em vez de um único salto combinado."
       }
     },
     "zh": {
@@ -405,7 +423,10 @@
       "short_description": "双人棋子竞速，采用西洋双陆棋的击打方式和 Trictrac 的叠棋开局。率先移出全部15枚棋子者获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "用掉骰子,打击弱点,把所有棋子带回家,并率先移出。"
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "用掉骰子,打击弱点,把所有棋子带回家,并率先移出。",
+        "Be the first to bear off all 15 checkers.": "率先移出全部15枚棋子者获胜。",
+        "Player 1 · Select 1 → 1→3 [2]. Spend the two to bring one checker forward. Look for a second destination that leaves fewer lone checkers exposed.": "玩家 1 · 选择1 → 1→3 [2]. 花2个钱把一个支票往前 寻找第二个目的地 留下较少的单人支票暴露",
+        "Player 1 · Select 1 → 1→2 [1]. Advance another checker with the one. Every die gives its own move rather than a single combined jump.": "玩家 1 · 选择1 → 1→2 [1]. 每一个死亡者都会自己行动,而不是一起跳一次。"
       }
     }
   },
@@ -3338,5 +3359,28 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be the first to bear off all 15 checkers."
+      },
+      {
+        "text": "Player 1 · Select 1 → 1→3 [2]. Spend the two to bring one checker forward. Look for a second destination that leaves fewer lone checkers exposed.",
+        "move": {
+          "from": 0,
+          "to": 2,
+          "die": 2
+        }
+      },
+      {
+        "text": "Player 1 · Select 1 → 1→2 [1]. Advance another checker with the one. Every die gives its own move rather than a single combined jump.",
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      }
+    ]
   }
 }

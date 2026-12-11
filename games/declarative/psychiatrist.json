@@ -2230,7 +2230,11 @@
       "game_ui_rules": "من 2 إلى 4 لاعبين، جولتان لكل لاعب. في كل جولة يكون لاعب هو الطبيب النفسي. يجيب اللاعبون الآخرون سرًا عن السؤال بخيارين بترتيب المقاعد. ثم يخمّن الطبيب أي خيار اختاره معظمهم. التخمين الصحيح (أو تعادل الأصوات) يمنح الطبيب نقطتين. بعد كل الجولات تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
       "tutorial_strings": {
         "Each round one player is the psychiatrist and must guess which answer most of the others gave.": "في كل جولة يكون لاعب هو الطبيب النفسي ويجب أن يخمّن الإجابة التي اختارها معظم الآخرين.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "يتناوب كطبيب نفسي ويتوقع إجابة الأغلبية للمجموعة. التنبؤ الصحيح يكسب نقطتين.",
+        "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "اللاعب 2 · كلب\nيختار المجيب سراً كلباً. يجب على الطبيب النفسي التنبؤ بهذه الإجابة دون رؤيتها.",
+        "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "اللاعب 1 · كلب\nالطبيب النفسي يخمن الكلب ويكسب نقطتين لمطابقة الاستجابة.",
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "اللاعب 1 · في مدينة كبيرة\nتبديل الأدوار. يختار المستجيب الجديد مدينة كبيرة ، وسيقوم اللاعب الآخر بالتنبؤ."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2303,7 +2307,11 @@
       "game_ui_rules": "2 bis 4 Spieler, 2 Runden pro Spieler. In jeder Runde ist ein Spieler der Psychiater. Die anderen beantworten die Frage mit zwei Optionen heimlich in der Reihenfolge der Plätze. Dann rät der Psychiater, welche Option die meisten gewählt haben. Ein richtiger Tipp (oder ein Gleichstand) bringt dem Psychiater 2 Punkte. Nach allen Runden gewinnt die höchste Punktzahl; bei Gleichstand teilen sich die Spieler den Sieg.",
       "tutorial_strings": {
         "Each round one player is the psychiatrist and must guess which answer most of the others gave.": "In jeder Runde ist ein Spieler der Psychiater und muss erraten, welche Antwort die meisten anderen gegeben haben.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "Wechseln Sie sich als Psychiater und sagen die Mehrheit der Gruppe Antwort. Eine richtige Vorhersage verdient zwei Punkte.",
+        "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "Spieler 2 · Einen Hund\nDer Befragte wählt heimlich einen Hund. Der Psychiater muss diese Antwort vorhersagen, ohne sie zu sehen.",
+        "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "Spieler 1 · Einen Hund\nDer Psychiater erraten einen Hund und verdient zwei Punkte für die entsprechende Antwort.",
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Spieler 1 · In einer Großstadt\nDie Rollen wechseln. Der neue Respondent wählt eine große Stadt, und der andere Spieler macht die Vorhersage."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2376,7 +2384,11 @@
       "game_ui_rules": "De 2 a 4 jugadores, 2 rondas por jugador. En cada ronda un jugador es el psiquiatra. Los demás responden en secreto a la pregunta de dos opciones, por orden de asiento. Después el psiquiatra adivina qué opción eligió la mayoría. Un acierto (o un empate) da 2 puntos al psiquiatra. Tras todas las rondas gana la puntuación más alta; los empates comparten la victoria.",
       "tutorial_strings": {
         "Each round one player is the psychiatrist and must guess which answer most of the others gave.": "En cada ronda un jugador es el psiquiatra y debe adivinar qué respuesta dio la mayoría de los demás.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "Tome turnos como psiquiatra y prediga la respuesta mayoritaria del grupo. Una predicción correcta gana dos puntos.",
+        "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "Jugador 2 · Un perro\nEl demandado elige en secreto un perro. El psiquiatra debe predecir esa respuesta sin verla.",
+        "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "Jugador 1 · Un perro\nEl psiquiatra adivina un perro y gana dos puntos por igualar la respuesta.",
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Jugador 1 · En una gran ciudad\nLos papeles cambian. El nuevo encuestado elige una gran ciudad, y el otro jugador hará la predicción."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2449,7 +2461,11 @@
       "game_ui_rules": "2 à 4 joueurs, 2 manches par joueur. À chaque manche, un joueur est le psychiatre. Les autres répondent en secret à la question à deux options, dans l'ordre des sièges. Puis le psychiatre devine l'option choisie par la majorité. Une bonne réponse (ou une égalité) rapporte 2 points au psychiatre. Après toutes les manches, le meilleur score gagne ; les égalités partagent la victoire.",
       "tutorial_strings": {
         "Each round one player is the psychiatrist and must guess which answer most of the others gave.": "À chaque manche, un joueur est le psychiatre et doit deviner la réponse donnée par la majorité des autres.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "Prenez tour à tour comme psychiatre et de prédire la réponse majoritaire du groupe. Une prédiction correcte gagne deux points.",
+        "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "Joueur 2 · Un chien\nLe répondant choisit secrètement un chien. Le psychiatre doit prédire cette réponse sans la voir.",
+        "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "Joueur 1 · Un chien\nLe psychiatre devine un chien et gagne deux points pour avoir assorti la réponse.",
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Joueur 1 · Dans une grande ville\nLes rôles changent. Le nouveau répondant choisit une grande ville, et l'autre joueur fera la prédiction."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2522,7 +2538,11 @@
       "game_ui_rules": "2 से 4 खिलाड़ी, हर खिलाड़ी के लिए 2 राउंड। हर राउंड में एक खिलाड़ी मनोचिकित्सक होता है। बाक़ी खिलाड़ी सीट के क्रम में गुप्त रूप से दो विकल्पों वाले प्रश्न का उत्तर देते हैं। फिर मनोचिकित्सक अनुमान लगाता है कि ज़्यादातर ने कौन-सा विकल्प चुना। सही अनुमान (या वोट बराबर) पर मनोचिकित्सक को 2 अंक मिलते हैं। सब राउंड के बाद सबसे ऊँचा अंक जीतता है; बराबरी पर जीत साझा होती है।",
       "tutorial_strings": {
         "Each round one player is the psychiatrist and must guess which answer most of the others gave.": "हर राउंड में एक खिलाड़ी मनोचिकित्सक होता है और उसे अनुमान लगाना होता है कि ज़्यादातर बाक़ी लोगों ने कौन-सा उत्तर दिया।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "मनोचिकित्सक के रूप में मोड़ लें और समूह की बहुमत प्रतिक्रिया का भविष्यवाणी करें। एक सही भविष्यवाणी दो अंक प्राप्त करती है।",
+        "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "खिलाड़ी 2 · कुत्ता\nउत्तरदाता गुप्त रूप से एक कुत्ते का चयन करता है। मनोचिकित्सक को यह जवाब देखने के बिना भविष्यवाणी करनी चाहिए।",
+        "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "खिलाड़ी 1 · कुत्ता\nमनोचिकित्सक एक कुत्ते की कल्पना करता है और प्रतिक्रिया को संरेखित करने के लिए दो अंक कमाता है।",
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "खिलाड़ी 1 · किसी बड़े शहर में\nभूमिकाएं बदलती हैं। नया उत्तरदाता एक बड़े शहर को पकड़ता है, और दूसरा खिलाड़ी भविष्यवाणी करेगा।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2595,7 +2615,11 @@
       "game_ui_rules": "De 2 a 4 jogadores, 2 rondas por jogador. Em cada ronda um jogador é o psiquiatra. Os outros respondem em segredo à pergunta de duas opções, pela ordem dos assentos. Depois o psiquiatra adivinha que opção a maioria escolheu. Um palpite certo (ou um empate) dá 2 pontos ao psiquiatra. Depois de todas as rondas ganha a pontuação mais alta; os empates partilham a vitória.",
       "tutorial_strings": {
         "Each round one player is the psychiatrist and must guess which answer most of the others gave.": "Em cada ronda um jogador é o psiquiatra e tem de adivinhar que resposta a maioria dos outros deu.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "Voltar como psiquiatra e prever a resposta maioritária do grupo. Uma previsão correta ganha dois pontos.",
+        "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "Jogador 2 · Um cão\nO respondente escolhe secretamente um cão. O psiquiatra deve prever essa resposta sem vê-la.",
+        "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "Jogador 1 · Um cão\nO psiquiatra adivinha um cão e ganha dois pontos por corresponder à resposta.",
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "Jogador 1 · Numa grande cidade\nOs papéis mudam. O novo respondente escolhe uma cidade grande, e o outro jogador vai fazer a previsão."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2668,7 +2692,11 @@
       "game_ui_rules": "2到4名玩家，每位玩家当两轮心理医生。每轮一名玩家当心理医生，其他玩家按座位顺序秘密回答两选项的问题。然后心理医生猜大多数人选了哪个选项。猜对（或票数相同）心理医生得2分。所有轮次结束后得分最高者获胜；平局时共同获胜。",
       "tutorial_strings": {
         "Each round one player is the psychiatrist and must guess which answer most of the others gave.": "每轮由一位玩家当心理医生，猜其他人大多数选了哪个答案。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.": "以心理医生的身份轮流,预测小组的多数回答。正确的预测可以得出两分。",
+        "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.": "玩家 2 · 狗\n被告秘密地选择了一只狗心理医生必须预测答案而不见",
+        "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.": "玩家 1 · 狗\n心理医生猜到狗 赚了两分 来匹配回应",
+        "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.": "玩家 1 · 在大城市\n角色转换。新的被调查者选择一个大城市, 而另一个玩家会做出预测。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2735,5 +2763,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-psychiatrist"
+  "game_addition_request_id_and_secret": "unpublished-example-psychiatrist",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Take turns as the psychiatrist and predict the group's majority answer. A correct prediction earns two points.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · A dog\nThe respondent secretly chooses a dog. The psychiatrist must predict that answer without seeing it.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 1 · A dog\nThe psychiatrist guesses a dog and earns two points for matching the response.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 1 · In a big city\nThe roles switch. The new respondent picks a big city, and the other player will make the prediction.",
+        "move": {
+          "pick": 0
+        }
+      }
+    ]
+  }
 }

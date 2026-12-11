@@ -851,7 +851,11 @@
       "game_logic_rules": "غيّر كل مركبة سرعة بمقدار واحد على الأكثر. ابق على المسار. أعد ضبط السرعة عند غياب حركة قانونية. يفوز أول من يعبر خط النهاية. بعد 120 دوراً يفوز من قطع المسافة الأطول.",
       "game_ui_rules": "اضغط على حلقة خضراء للتحرك. تظهر مركبتا السرعة: القيمة الموجبة تعني اليمين أو الأسفل. اختر حركة عبور خط النهاية عندما يكون ذلك ممكنًا. إذا انسد الطريق، عُد إلى وسط عمودك بسرعة صفر.",
       "tutorial_strings": {
-        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "غيّر كل مركبة سرعة بمقدار واحد على الأكثر. ابق على المسار. أعد ضبط السرعة عند غياب حركة قانونية. يفوز أول من يعبر خط النهاية. بعد 120 دوراً يفوز من قطع المسافة الأطول."
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "غيّر كل مركبة سرعة بمقدار واحد على الأكثر. ابق على المسار. أعد ضبط السرعة عند غياب حركة قانونية. يفوز أول من يعبر خط النهاية. بعد 120 دوراً يفوز من قطع المسافة الأطول.",
+        "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "عبور خط النهاية دون القيادة خارج المسار. خطوة تغير السرعة أولاً ، ثم تنتقل السيارة بهذه السرعة الجديدة.",
+        "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "تسارع أفقيا من الراحة. السيارة تقدم عمود واحد لأن سرعته الآن واحد.",
+        "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "الخصم يفعل الشيء نفسه في حارة لها. بطانة تصل المسائل المسار قبل إضافة المزيد من السرعة.",
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "تسارع مرة أخرى. السيارة الأولى الآن يسافر عمودين في منعطف واحد. الكبح أيضا يأخذ وقتا، لذلك نتطلع إلى الأمام إلى منحنى."
       },
       "client_strings": {
         "reset": "أعد ضبط السيارة",
@@ -881,7 +885,11 @@
       "game_logic_rules": "Ändere jede Geschwindigkeitskomponente um höchstens eins. Bleib auf der Strecke. Ohne gültigen Zug wird die Geschwindigkeit zurückgesetzt. Wer zuerst das Ziel erreicht, gewinnt. Nach 120 Zügen gewinnt das am weitesten gefahrene Auto.",
       "game_ui_rules": "Tippe zum Fahren auf einen grünen Ring. Beide Tempokomponenten werden angezeigt: Positive Werte bedeuten rechts oder unten. Wähle einen Zieleinlauf, wenn du die Linie überqueren kannst. Falls du feststeckst, setze das Auto ohne Tempo in die Spaltenmitte zurück.",
       "tutorial_strings": {
-        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Ändere jede Geschwindigkeitskomponente um höchstens eins. Bleib auf der Strecke. Ohne gültigen Zug wird die Geschwindigkeit zurückgesetzt. Wer zuerst das Ziel erreicht, gewinnt. Nach 120 Zügen gewinnt das am weitesten gefahrene Auto."
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Ändere jede Geschwindigkeitskomponente um höchstens eins. Bleib auf der Strecke. Ohne gültigen Zug wird die Geschwindigkeit zurückgesetzt. Wer zuerst das Ziel erreicht, gewinnt. Nach 120 Zügen gewinnt das am weitesten gefahrene Auto.",
+        "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "Überqueren Sie die Ziellinie, ohne von der Strecke zu fahren. Ein Zug ändert die Geschwindigkeit zuerst, dann fährt das Auto mit dieser neuen Geschwindigkeit.",
+        "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "Beschleunigung horizontal von der Ruhe. Das Auto vorrückt eine Säule, weil seine Geschwindigkeit ist jetzt eine.",
+        "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "Der Gegner tut das gleiche in seiner Spur. Einstellen des Pfades zählt, bevor mehr Geschwindigkeit.",
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Beschleunigen Sie wieder. Das erste Auto fährt nun zwei Säulen in einer einzigen Kurve; Bremsen dauert auch Zeit, so schauen Sie nach vorn zur Kurve."
       },
       "client_strings": {
         "reset": "Auto zurücksetzen",
@@ -911,7 +919,11 @@
       "game_logic_rules": "Cambia cada componente de la velocidad hasta uno por turno. Mantente en la pista. Si no hay jugadas, reinicia la velocidad. Gana quien cruza primero. Tras 120 turnos gana quien llegó más lejos.",
       "game_ui_rules": "Toca un círculo verde para moverte. Se muestran ambas componentes de la velocidad: un valor positivo indica derecha o abajo. Elige una maniobra de llegada cuando puedas cruzar la meta. Si te bloqueas, vuelve al centro de tu columna con velocidad cero.",
       "tutorial_strings": {
-        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Cambia cada componente de la velocidad hasta uno por turno. Mantente en la pista. Si no hay jugadas, reinicia la velocidad. Gana quien cruza primero. Tras 120 turnos gana quien llegó más lejos."
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Cambia cada componente de la velocidad hasta uno por turno. Mantente en la pista. Si no hay jugadas, reinicia la velocidad. Gana quien cruza primero. Tras 120 turnos gana quien llegó más lejos.",
+        "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "Cruza la línea de meta sin salir de la pista. Un movimiento cambia la velocidad primero, luego el coche viaja a esa nueva velocidad.",
+        "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "Acelere horizontalmente desde el descanso. El coche avanza una columna porque su velocidad es ahora una.",
+        "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "El oponente hace lo mismo en su carril. Forrar el camino importa antes de añadir más velocidad.",
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Acelere de nuevo. El primer coche viaja ahora dos columnas en un solo giro; frenar también toma tiempo, así que mire hacia adelante a la curva."
       },
       "client_strings": {
         "reset": "Recolocar coche",
@@ -941,7 +953,11 @@
       "game_logic_rules": "Changez chaque composante de vitesse d’au plus un. Restez sur la piste. Sans coup légal, remettez la vitesse à zéro. Le premier à franchir la ligne gagne. Après 120 tours, le plus avancé gagne.",
       "game_ui_rules": "Touchez un anneau vert pour avancer. Les deux composantes de la vitesse sont affichées : un nombre positif indique la droite ou le bas. Choisissez une option d’arrivée lorsque vous pouvez franchir la ligne. Si vous êtes bloqué, revenez au centre de votre colonne à vitesse nulle.",
       "tutorial_strings": {
-        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Changez chaque composante de vitesse d’au plus un. Restez sur la piste. Sans coup légal, remettez la vitesse à zéro. Le premier à franchir la ligne gagne. Après 120 tours, le plus avancé gagne."
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Changez chaque composante de vitesse d’au plus un. Restez sur la piste. Sans coup légal, remettez la vitesse à zéro. Le premier à franchir la ligne gagne. Après 120 tours, le plus avancé gagne.",
+        "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "Traversez la ligne d'arrivée sans sortir de la piste. Un mouvement change de vitesse d'abord, puis la voiture voyage à cette nouvelle vitesse.",
+        "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "Accélérer horizontalement du repos. La voiture avance une colonne parce que sa vitesse est maintenant une.",
+        "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "L'adversaire fait la même chose dans sa voie. L'enroulement du chemin compte avant d'ajouter plus de vitesse.",
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Accélérer encore. La première voiture voyage maintenant deux colonnes en un seul tour; le freinage prend aussi du temps, alors regardez vers l'avant au virage."
       },
       "client_strings": {
         "reset": "Replacer la voiture",
@@ -971,7 +987,11 @@
       "game_logic_rules": "हर बारी में वेग के प्रत्येक घटक को अधिकतम एक बदलें। ट्रैक पर रहें। वैध चाल न हो तो वेग रीसेट करें। पहले रेखा पार करने वाला जीतता है। 120 चालों के बाद सबसे आगे वाला जीतता है।",
       "game_ui_rules": "चलने के लिए हरे घेरे पर टैप करें। वेग के दोनों घटक दिखते हैं: धनात्मक मान का मतलब दाएँ या नीचे है। लाइन पार कर सकें तो फ़िनिश चाल चुनें। रास्ता बंद हो तो इसी स्तंभ के बीच में शून्य वेग से लौटें।",
       "tutorial_strings": {
-        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "हर बारी में वेग के प्रत्येक घटक को अधिकतम एक बदलें। ट्रैक पर रहें। वैध चाल न हो तो वेग रीसेट करें। पहले रेखा पार करने वाला जीतता है। 120 चालों के बाद सबसे आगे वाला जीतता है।"
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "हर बारी में वेग के प्रत्येक घटक को अधिकतम एक बदलें। ट्रैक पर रहें। वैध चाल न हो तो वेग रीसेट करें। पहले रेखा पार करने वाला जीतता है। 120 चालों के बाद सबसे आगे वाला जीतता है।",
+        "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "एक चाल की गति पहले, फिर कार उस नयी गति पर चलती है ।",
+        "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "कार ने एक स्तंभ को बढ़ाया क्योंकि इसकी गति अब एक ही है ।",
+        "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "विरोधी भी अपने रास्ते पर चलते हैं ।",
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "अब पहली कार दो स्तम्भ एक बारी में चलती है; बुआज को भी समय लगता है, सो सामने से आगे बढ़ते हुए देखिए ।"
       },
       "client_strings": {
         "reset": "गाड़ी रीसेट करें",
@@ -1001,7 +1021,11 @@
       "game_logic_rules": "Muda cada componente da velocidade em até um. Mantém-te na pista. Sem jogada legal, reinicia a velocidade. Vence quem cruza primeiro. Após 120 turnos vence quem avançou mais.",
       "game_ui_rules": "Toque num círculo verde para avançar. As duas componentes da velocidade são mostradas: um valor positivo indica direita ou baixo. Escolha uma jogada de chegada quando puder cruzar a meta. Se ficar bloqueado, volte ao centro da coluna com velocidade zero.",
       "tutorial_strings": {
-        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Muda cada componente da velocidade em até um. Mantém-te na pista. Sem jogada legal, reinicia a velocidade. Vence quem cruza primeiro. Após 120 turnos vence quem avançou mais."
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "Muda cada componente da velocidade em até um. Mantém-te na pista. Sem jogada legal, reinicia a velocidade. Vence quem cruza primeiro. Após 120 turnos vence quem avançou mais.",
+        "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "Cruzar a linha de chegada sem conduzir fora da pista. Um movimento muda de velocidade primeiro, depois o carro viaja a essa nova velocidade.",
+        "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "Acelere horizontalmente do descanso. O carro avança uma coluna porque a sua velocidade é agora uma.",
+        "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "O oponente faz o mesmo na sua pista. A revestimento do caminho importa antes de adicionar mais velocidade.",
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "Acelere novamente. O primeiro carro viaja agora duas colunas em uma única volta; a travagem também leva tempo, então olhe para a frente para a curva."
       },
       "client_strings": {
         "reset": "Reposicionar carro",
@@ -1031,7 +1055,11 @@
       "game_logic_rules": "每回合两个方向的速度分量最多各改变一格。保持在赛道内。无合法走法时重置速度。先过终点者获胜。120 回合后若无人完赛，行驶最远者获胜。",
       "game_ui_rules": "点按绿色圆环移动。界面显示两个速度分量，正值表示向右或向下。可以越过终点线时，选择冲线走法。无路可走时，重置到本列中央，速度归零。",
       "tutorial_strings": {
-        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "每回合两个方向的速度分量最多各改变一格。保持在赛道内。无合法走法时重置速度。先过终点者获胜。120 回合后若无人完赛，行驶最远者获胜。"
+        "Change each velocity component by at most one per turn. Stay within the track. If no move is legal, reset your velocity. First to cross the finish line wins. If nobody finishes in 120 turns, the farthest driver wins.": "每回合两个方向的速度分量最多各改变一格。保持在赛道内。无合法走法时重置速度。先过终点者获胜。120 回合后若无人完赛，行驶最远者获胜。",
+        "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed.": "移动先改变速度,然后汽车以新速度行驶",
+        "Accelerate horizontally from rest. The car advances one column because its speed is now one.": "汽车在休息时 水平加速 汽车向前推进一列 因为它的速度是现在的一列",
+        "The opponent does the same in its lane. Lining up the path matters before adding more speed.": "对手在车道上也这样做。 结束路径在增加速度之前很重要 。",
+        "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.": "第一辆车一转一转,两列行;制动也需要时间,所以向前看弯曲。"
       },
       "client_strings": {
         "reset": "重置赛车",
@@ -1240,5 +1268,33 @@
       "move_ms": 200
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-racetrack"
+  "game_addition_request_id_and_secret": "unpublished-example-racetrack",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Cross the finish line without driving off the track. A move changes speed first, then the car travels at that new speed."
+      },
+      {
+        "text": "Accelerate horizontally from rest. The car advances one column because its speed is now one.",
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      },
+      {
+        "text": "The opponent does the same in its lane. Lining up the path matters before adding more speed.",
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      },
+      {
+        "text": "Accelerate again. The first car now travels two columns in a single turn; braking also takes time, so look ahead to the bend.",
+        "move": {
+          "ax": 1,
+          "ay": 0
+        }
+      }
+    ]
+  }
 }

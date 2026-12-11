@@ -2985,7 +2985,11 @@
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "If you cannot or do not want to play, draw the top card of the stock and your turn ends. The first player to empty their hand wins.": "إذا لم تستطع اللعب أو لم ترغب فيه، اسحب الورقة العليا من الرزمة وينتهي دورك. أول لاعب يفرغ يده يفوز.",
-        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "في دورك، العب ورقة تطابق النوع الحالي أو قيمة الورقة العليا. يمكن لعب الثمانية دائمًا وتتيح لك إعلان النوع الجديد."
+        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "في دورك، العب ورقة تطابق النوع الحالي أو قيمة الورقة العليا. يمكن لعب الثمانية دائمًا وتتيح لك إعلان النوع الجديد.",
+        "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "كن أول من يفرغ يدك بمطابقة الرتبة أو البدلة. يمكن لثمانية تغيير البدلة النشطة.",
+        "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "اللاعب 1 · 8♠ → أعلن ♦\nالعب ثمانية من البستوني واسم الماس. ثمانية البرية يعطي السيطرة على الدعوى القادمة.",
+        "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "اللاعب 2 · 6♦\nالعب ستة من الماس لمتابعة الدعوى المعلنة.",
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "اللاعب 1 · 6♣\nستة من النوادي يطابق الرتبة بدلا من ذلك. التي تحول البدلة النشطة إلى النوادي."
       },
       "client_strings": {
         "blocked_win": "{name} يفوز باللعبة المحظورة بأوراق أقل.",
@@ -3059,7 +3063,11 @@
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "If you cannot or do not want to play, draw the top card of the stock and your turn ends. The first player to empty their hand wins.": "Wenn Sie nicht spielen können oder wollen, ziehen Sie die oberste Karte des Stapels und Ihr Zug endet. Wer zuerst seine Hand leert, gewinnt.",
-        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "Spielen Sie an Ihrem Zug eine Karte, die zur aktuellen Farbe oder zum Wert der obersten Karte passt. Eine Acht kann immer gespielt werden und lässt Sie die neue Farbe ansagen."
+        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "Spielen Sie an Ihrem Zug eine Karte, die zur aktuellen Farbe oder zum Wert der obersten Karte passt. Eine Acht kann immer gespielt werden und lässt Sie die neue Farbe ansagen.",
+        "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "Leeren Sie zuerst Ihre Hand durch passenden Rang oder Anzug. Eine Acht kann den aktiven Anzug ändern.",
+        "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "Spieler 1 · 8♠ → ♦ ansagen\nSpielen Sie die Pik-und Namensdiamanten. Eine wilde Acht gibt Kontrolle über den nächsten Anzug.",
+        "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "Spieler 2 · 6♦\nSpielen Sie die Diamanten sechs, um den erklärten Anzug zu folgen.",
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Spieler 1 · 6♣\nDie Vereins sechs passen stattdessen zum Rang. Das wechselt den aktiven Anzug in Vereine."
       },
       "client_strings": {
         "blocked_win": "{name} gewinnt das blockierte Spiel mit weniger Karten.",
@@ -3133,7 +3141,11 @@
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "If you cannot or do not want to play, draw the top card of the stock and your turn ends. The first player to empty their hand wins.": "Si no puedes o no quieres jugar, roba la carta superior del mazo y tu turno termina. Gana el primer jugador que se quede sin cartas.",
-        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "En tu turno, juega una carta que coincida con el palo actual o con el valor de la carta superior. Un ocho siempre se puede jugar y te permite declarar el nuevo palo."
+        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "En tu turno, juega una carta que coincida con el palo actual o con el valor de la carta superior. Un ocho siempre se puede jugar y te permite declarar el nuevo palo.",
+        "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "Sé el primero en vaciar tu mano haciendo coincidir rango o traje. Un ocho puede cambiar el traje activo.",
+        "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "Jugador 1 · 8♠ → Declarar ♦\nJuega el ocho de picas y nombra diamantes. Un ocho salvaje da control sobre el siguiente palo.",
+        "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "Jugador 2 · 6♦\nJuega el seis de diamantes para seguir el traje declarado.",
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Jugador 1 · 6♣\nEl seis de tréboles en su lugar coincide con el rango. Eso cambia el traje activo a palos."
       },
       "client_strings": {
         "blocked_win": "{name} gana la partida bloqueada con menos cartas.",
@@ -3207,7 +3219,11 @@
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "If you cannot or do not want to play, draw the top card of the stock and your turn ends. The first player to empty their hand wins.": "Si vous ne pouvez pas ou ne voulez pas jouer, piochez la carte du dessus de la pioche et votre tour se termine. Le premier joueur à vider sa main gagne.",
-        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "À votre tour, jouez une carte qui correspond à la couleur actuelle ou à la valeur de la carte du dessus. Un huit peut toujours être joué et vous permet de déclarer la nouvelle couleur."
+        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "À votre tour, jouez une carte qui correspond à la couleur actuelle ou à la valeur de la carte du dessus. Un huit peut toujours être joué et vous permet de déclarer la nouvelle couleur.",
+        "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "Soyez d'abord videz votre main en assortissant le grade ou le costume. Un huit peut changer le costume actif.",
+        "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "Joueur 1 · 8♠ → Déclarer ♦\nJouer le huit de piques et de nom diamants. Un huit sauvage donne le contrôle sur le costume suivant.",
+        "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "Joueur 2 · 6♦\nJouez les six diamants pour suivre le costume déclaré.",
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Joueur 1 · 6♣\nLes six clubs correspondent à la place. Ça change le costume actif en clubs."
       },
       "client_strings": {
         "blocked_win": "{name} gagne la partie bloquée avec moins de cartes.",
@@ -3281,7 +3297,11 @@
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "If you cannot or do not want to play, draw the top card of the stock and your turn ends. The first player to empty their hand wins.": "यदि आप नहीं खेल सकते या नहीं खेलना चाहते, तो गड्डी का सबसे ऊपर वाला पत्ता खींचें और आपकी बारी समाप्त होती है। जो खिलाड़ी सबसे पहले अपना हाथ खाली करता है वह जीतता है।",
-        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "अपनी बारी पर, ऐसा पत्ता खेलें जो वर्तमान रंग से या ऊपर वाले पत्ते के मान से मेल खाता हो। आठ हमेशा खेला जा सकता है और आपको नया रंग घोषित करने देता है।"
+        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "अपनी बारी पर, ऐसा पत्ता खेलें जो वर्तमान रंग से या ऊपर वाले पत्ते के मान से मेल खाता हो। आठ हमेशा खेला जा सकता है और आपको नया रंग घोषित करने देता है।",
+        "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "पहले अपने हाथ को रैंक या सूट के अनुरूप करके खाली करें। एक आठ सक्रिय पोशाक बदल सकते हैं।",
+        "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "खिलाड़ी 1 · 8♠ → ♦ घोषित करें\nआठ स्पाड और नाम हीरे खेलते हैं। एक जंगली आठ अगले कोट पर नियंत्रण देता है।",
+        "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "खिलाड़ी 2 · 6♦\nछह डायमंडों को खेलने के लिए घोषित सूट का पालन करें।",
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "खिलाड़ी 1 · 6♣\nइसके बजाय, छह क्लबों ने रैंक के साथ मैच किया। यह क्लबों के लिए सक्रिय अनुकूलन को बदल देता है।"
       },
       "client_strings": {
         "blocked_win": "{name} कम पत्तों के साथ अवरुद्ध खेल जीतता है।",
@@ -3355,7 +3375,11 @@
       "tutorial_strings": {
         "How to play": "Como jogar",
         "If you cannot or do not want to play, draw the top card of the stock and your turn ends. The first player to empty their hand wins.": "Se você não puder ou não quiser jogar, compre a carta do topo do monte e sua vez termina. O primeiro jogador a esvaziar a mão vence.",
-        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "Na sua vez, jogue uma carta que combine com o naipe atual ou com o valor da carta do topo. Um oito sempre pode ser jogado e permite declarar o novo naipe."
+        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "Na sua vez, jogue uma carta que combine com o naipe atual ou com o valor da carta do topo. Um oito sempre pode ser jogado e permite declarar o novo naipe.",
+        "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "Seja primeiro a esvaziar a mão combinando com o ranking ou o fato. Um oito pode mudar o fato ativo.",
+        "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "Jogador 1 · 8♠ → Declarar ♦\nJogue o oito de espadas e nome de diamantes. Um oito selvagem dá controle sobre o próximo fato.",
+        "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "Jogador 2 · 6♦\nJogue o seis de diamantes para seguir o fato declarado.",
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "Jogador 1 · 6♣\nOs seis de clubes coincidem com o ranking. Isso muda o fato ativo para paus."
       },
       "client_strings": {
         "blocked_win": "{name} vence o jogo bloqueado com menos cartas.",
@@ -3429,7 +3453,11 @@
       "tutorial_strings": {
         "How to play": "玩法",
         "If you cannot or do not want to play, draw the top card of the stock and your turn ends. The first player to empty their hand wins.": "如果你不能或不想出牌，就从牌堆顶摸一张牌，你的回合结束。第一个打空手牌的玩家获胜。",
-        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "轮到你时，打出一张与当前花色或顶牌点数相符的牌。8 随时可以打出，并可让你声明新的花色。"
+        "On your turn, play a card that matches the current suit or the top card's rank. An eight can always be played and lets you declare the new suit.": "轮到你时，打出一张与当前花色或顶牌点数相符的牌。8 随时可以打出，并可让你声明新的花色。",
+        "Be first to empty your hand by matching rank or suit. An eight can change the active suit.": "先用相配的军衔或西装来清空你的手八分可以改变现行西装",
+        "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.": "玩家 1 · 8♠ → 声明 ♦\n播放黑桃 8 和 方块名称 。 野形 8 控制了下一套西装 。",
+        "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.": "玩家 2 · 6♦\n播放钻石的六 跟随宣布的诉讼。",
+        "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.": "玩家 1 · 6♣\n梅花 6 与 级别相符。 将活动西装切换为梅花 。"
       },
       "client_strings": {
         "blocked_win": "{name} 以更少的手牌赢得僵局。",
@@ -3626,5 +3654,32 @@
       "draw_and_end": "Draw and end turn"
     },
     "ui_code": "const WORDS = {\"title\": \"Crazy Eights (Two Players)\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"blocked_win\": \"{name} wins the blocked game with fewer cards.\", \"draw\": \"It's a draw.\", \"over\": \"The match is over.\", \"played\": \"{name} played {card}.\", \"drew\": \"{name} drew a card.\", \"draw_button\": \"Draw a card\", \"choose_suit\": \"Choose a suit for the eight:\", \"suit_button\": \"Declare {suit}\", \"top_card\": \"Top card\", \"stock_count\": \"Stock: {count}\", \"current_suit\": \"Suit to match: {suit}\", \"cards\": \"{count} cards\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"server_send_a_play_or_draw_move\": \"send a play or draw move\", \"server_the_game_is_over\": \"the game is over\", \"server_not_your_turn\": \"not your turn\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_card_does_not_match\": \"that card does not match\", \"server_declare_a_suit_for_the_eight\": \"declare a suit for the eight\", \"server_only_an_eight_declares_a_suit\": \"only an eight declares a suit\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"shed_draw\": \"Draw\", \"shed_pile\": \"Play pile\", \"shed_empty\": \"The pile is empty\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_hand\": \"Your hand\", \"shed_previous\": \"Previous cards\", \"shed_next\": \"More cards\", \"shed_reset\": \"Clear selection\", \"shed_play\": \"Play selected ({count})\", \"shed_declare\": \"Choose {suit}\", \"shed_draw_card\": \"Draw\", \"shed_take\": \"Take the pile\", \"shed_pass\": \"Pass\", \"shed_ready\": \"Ready\", \"shed_place\": \"{name} · #{place}\", \"shed_demand\": \"Demand {rank}\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_swap\": \"Choose a hand card, then a row card\", \"shed_opening\": \"Lead with the 3♠\", \"blocked_tie\": \"Blocked game — equal hands. Draw.\", \"read_only\": \"Replay · read only\", \"one_card\": \"1 card\", \"stock_blocked\": \"No cards left to draw or recycle.\", \"opening_hint\": \"Opening card is on the table.\", \"declared_suit\": \"{name} played {card} and chose {suit}.\", \"no_match\": \"No matching card. Draw to end your turn.\", \"match_suit\": \"Match {suit} or play an 8.\", \"match_card\": \"Match {suit} or {rank}, or play an 8.\", \"hand_page\": \"Your hand · {page}/{total}\", \"end_blocked\": \"End blocked game\", \"draw_and_end\": \"Draw and end turn\"};\n\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst FACE_RANKS = {11: 'J', 12: 'Q', 13: 'K', 14: 'A'};\nconst PAGE_SIZE = 10;\nconst rank = card => FACE_RANKS[card.rank] ?? card.rank;\nconst face = card => rank(card) + SUITS[card.suit];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.type === 'ui_event' ? message.state_changed : message;\n    const tap = message.type === 'ui_event' && message.event.type === 'tap' ? message.event.id : null;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, args = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const name = i => Array.from(state.players[i]?.name ?? '').slice(0, 18).join('');\n    const turn = state.turn_of_player_indices?.[0] ?? v.turnSeat;\n    const over = state.status === 'over' || v.winner != null || v.draw;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      turn != null && state.acting_for_player_index === turn;\n    const hand = v.hand ?? [];\n    const options = active ? v.portable_options : [];\n    const plays = new Map();\n    for (const option of options) {\n      if (option.play == null) continue;\n      if (!plays.has(option.play)) plays.set(option.play, []);\n      plays.get(option.play).push(option);\n    }\n    const draw = options.find(option => option.draw);\n    const key = JSON.stringify([state.move_count, v.you, turn, !!state.replay]);\n    let {page, selected} = previous?.key === key ? previous : {page: 0, selected: null};\n    const lastPage = Math.max(0, Math.ceil(hand.length / PAGE_SIZE) - 1);\n    page = Math.min(page, lastPage);\n    if (!plays.has(selected)) selected = null;\n\n    let move;\n    if (tap === 'shed_previous' && selected == null) page = Math.max(0, page - 1);\n    if (tap === 'shed_next' && selected == null) page = Math.min(lastPage, page + 1);\n    if (tap === 'shed_reset') selected = null;\n    if (selected != null) {\n      const suit = /^suit_([0-3])$/.exec(tap ?? '');\n      if (suit) move = plays.get(selected).find(option => option.suit === Number(suit[1]));\n    } else {\n      const card = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n      if (card) {\n        const index = Number(card[1]);\n        const choices = plays.get(index);\n        if (choices && Math.floor(index / PAGE_SIZE) === page) {\n          if (choices.length === 1) move = choices[0];\n          else selected = index;\n        }\n      }\n      if (tap === 'draw_card') move = draw;\n    }\n    if (move) selected = null;\n\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, value, x, y, size, color = '#f9ecd9', width = 368) => {\n      const font_size = Math.min(size, Math.floor(width / (Math.max(1, Array.from(value).length) * 0.57)));\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    };\n    const button = (id, text) => scene.controls.push({id, label: text, kind: 'button'});\n    const card = (id, value, x, y, canPlay = false, chosen = false) => {\n      const position = {x, y};\n      const color = value.suit === 1 || value.suit === 2 ? 'red' : 'dark';\n      scene.pieces.push(\n        {id: 'edge_' + id, type: chosen ? 'selected' : canPlay ? 'available' : 'quiet', position, board: 'main', actions: []},\n        {id: 'face_' + id, type: color, position, board: 'main', text: face(value), actions: []},\n      );\n      if (canPlay) scene.targets.push({id, position, board: 'main', color: '#00000000',\n        aria_label: face(value), hit_area: {x: -33, y: -34, width: 66, height: 68}});\n    };\n\n    const outcome = v.winner != null ? t(v.blocked ? 'blocked_win' : 'wins', {name: name(v.winner)}) :\n      v.draw ? t(v.blocked ? 'blocked_tie' : 'draw') : t('over');\n    const status = over ? outcome : active ? t('shed_turn') : t('waiting_for', {names: name(turn)});\n    label('status', status, 16, 12, 23, '#f6cc80');\n    if (state.replay) label('read_only', t('read_only'), 16, 42, 16, '#b0d7ca');\n\n    const seats = v.you === 1 ? [1, 0] : [0, 1];\n    seats.forEach((seat, i) => {\n      const player = v.you === seat ? t('player_line_you', {name: name(seat)}) : name(seat);\n      const x = 16 + i * 192;\n      const color = !over && seat === turn ? '#f6cc80' : '#dce9e2';\n      label('player_' + seat, player, x, 66, 18, color, 174);\n      label('count_' + seat, t(v.counts[seat] === 1 ? 'one_card' : 'cards', {count: v.counts[seat]}), x, 88, 17, color, 174);\n    });\n\n    label('discard', t('top_card'), 22, 122, 17, '#f6cc80', 117);\n    card('discard', v.top, 59, 190);\n    label('suit', t('current_suit', {suit: SUITS[v.currentSuit]}), 114, 145, 21, '#f9ecd9', 265);\n    label('stock', t('stock_count', {count: v.stock}), 114, 177, 18, '#b0d7ca', 265);\n\n    const last = v.lastAction;\n    const feedback = v.blocked ? t('stock_blocked') :\n      !last ? t('opening_hint') : last.type === 'draw' ? t('drew', {name: name(last.seat)}) :\n      last.card.rank === 8 ? t('declared_suit', {name: name(last.seat), card: face(last.card), suit: SUITS[v.currentSuit]}) :\n      t('played', {name: name(last.seat), card: face(last.card)});\n    label('last_move', feedback, 16, 242, 17, '#dce9e2');\n\n    if (active) {\n      const hint = selected != null ? t('choose_suit') :\n        v.stock === 0 && v.discard === 1 && !plays.size ? t('stock_blocked') :\n        !plays.size ? t('no_match') :\n        v.top.rank === 8 ? t('match_suit', {suit: SUITS[v.currentSuit]}) :\n        t('match_card', {suit: SUITS[v.currentSuit], rank: rank(v.top)});\n      label('action', hint, 16, 269, 18, '#f6cc80');\n    }\n    if (hand.length) {\n      const handLabel = lastPage ? t('hand_page', {page: page + 1, total: lastPage + 1}) : t('shed_hand');\n      label('hand', handLabel, 16, 299, 17, '#b0d7ca');\n      hand.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).forEach((value, i) => {\n        const index = page * PAGE_SIZE + i;\n        card('shed_hand_' + index, value, 47 + (i % 5) * 76, 357 + Math.floor(i / 5) * 72,\n          selected == null && plays.has(index), selected === index);\n      });\n    }\n    if (selected == null) {\n      if (draw) button('draw_card', t(v.stock === 0 && v.discard === 1 ? 'end_blocked' : 'draw_and_end'));\n      if (page > 0) button('shed_previous', t('shed_previous'));\n      if (page < lastPage) button('shed_next', t('shed_next'));\n    } else {\n      for (const option of plays.get(selected)) {\n        button('suit_' + option.suit, t('suit_button', {suit: SUITS[option.suit]}));\n      }\n      button('shed_reset', t('shed_reset'));\n    }\n\n    return {scene, local_state: {key, page, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be first to empty your hand by matching rank or suit. An eight can change the active suit.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · 8♠ → Declare ♦\nPlay the eight of spades and name diamonds. A wild eight gives control over the next suit.",
+        "move": {
+          "play": 4,
+          "suit": 2
+        }
+      },
+      {
+        "text": "Player 2 · 6♦\nPlay the six of diamonds to follow the declared suit.",
+        "move": {
+          "play": 2
+        }
+      },
+      {
+        "text": "Player 1 · 6♣\nThe six of clubs matches the rank instead. That switches the active suit to clubs.",
+        "move": {
+          "play": 0
+        }
+      }
+    ]
   }
 }

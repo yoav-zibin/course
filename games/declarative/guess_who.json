@@ -974,7 +974,11 @@
       "tutorial_strings": {
         "Ask yes-or-no questions about the other player’s secret character, then guess their identity. A correct guess wins; an incorrect guess loses.": "Haz preguntas de sí o no sobre el personaje secreto del rival y después adivina su identidad. Un acierto gana; un error pierde.",
         "Choose a question or tap a character to make a guess. Your secret character stays private during play; question history is public.": "Elige una pregunta o toca un personaje para adivinar. Tu personaje secreto permanece privado durante la partida; el historial de preguntas es público.",
-        "Guess Who? (Declarative)": "Adivina quién (Declarativo)"
+        "Guess Who? (Declarative)": "Adivina quién (Declarativo)",
+        "Identify the opposing secret character by eliminating faces that contradict the answers.": "Identificar el personaje secreto opuesto eliminando caras que contradicen las respuestas.",
+        "Player 1 · Ask: Do they have brown eyes?\nAsk about brown eyes. The answer rules out every character with the opposite trait.": "Jugador 1 · Preguntar: ¿Tiene ojos marrones?\nPregunta por los ojos marrones. La respuesta descarta a todos los personajes con el rasgo opuesto.",
+        "Player 2 · Ask: Do they have brown eyes?\nThe other player asks the same question about a different secret face.": "Jugador 2 · Preguntar: ¿Tiene ojos marrones?\nEl otro jugador hace la misma pregunta sobre una cara secreta diferente.",
+        "Player 1 · Ask: Do they have long hair?\nAsk about long hair next. A new trait separates candidates that survived the first question.": "Jugador 1 · Preguntar: ¿Tiene pelo largo?\nPreguntar sobre el pelo largo siguiente. Un nuevo rasgo separa a los candidatos que sobrevivieron a la primera pregunta."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1065,7 +1069,11 @@
       "tutorial_strings": {
         "Ask yes-or-no questions about the other player’s secret character, then guess their identity. A correct guess wins; an incorrect guess loses.": "Posez des questions oui/non sur le personnage secret adverse puis devinez son identité. Une bonne réponse gagne ; une mauvaise perd.",
         "Choose a question or tap a character to make a guess. Your secret character stays private during play; question history is public.": "Choisissez une question ou touchez un personnage pour deviner. Votre personnage reste secret pendant la partie ; l’historique des questions est public.",
-        "Guess Who? (Declarative)": "Qui est-ce ? (Déclaratif)"
+        "Guess Who? (Declarative)": "Qui est-ce ? (Déclaratif)",
+        "Identify the opposing secret character by eliminating faces that contradict the answers.": "Identifier le caractère secret adverse en éliminant les visages qui contredisent les réponses.",
+        "Player 1 · Ask: Do they have brown eyes?\nAsk about brown eyes. The answer rules out every character with the opposite trait.": "Joueur 1 · Demander : A-t-il les yeux bruns ?\nDemandez des yeux bruns. La réponse exclut tous les personnages avec le trait opposé.",
+        "Player 2 · Ask: Do they have brown eyes?\nThe other player asks the same question about a different secret face.": "Joueur 2 · Demander : A-t-il les yeux bruns ?\nL'autre joueur pose la même question sur un autre visage secret.",
+        "Player 1 · Ask: Do they have long hair?\nAsk about long hair next. A new trait separates candidates that survived the first question.": "Joueur 1 · Demander : A-t-il les cheveux longs ?\nDemandez à propos des cheveux longs ensuite. Un nouveau trait sépare les candidats qui ont survécu à la première question."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -1156,7 +1164,11 @@
       "tutorial_strings": {
         "Ask yes-or-no questions about the other player’s secret character, then guess their identity. A correct guess wins; an incorrect guess loses.": "Stelle Ja-Nein-Fragen zur geheimen Figur des Gegners und rate dann ihre Identität. Ein richtiger Tipp gewinnt, ein falscher verliert.",
         "Choose a question or tap a character to make a guess. Your secret character stays private during play; question history is public.": "Wähle eine Frage oder tippe zum Raten auf eine Figur. Deine Figur bleibt während des Spiels geheim; der Fragenverlauf ist öffentlich.",
-        "Guess Who? (Declarative)": "Wer ist es? (Deklarativ)"
+        "Guess Who? (Declarative)": "Wer ist es? (Deklarativ)",
+        "Identify the opposing secret character by eliminating faces that contradict the answers.": "Identifizieren Sie den gegnerischen geheimen Charakter, indem Sie Gesichter beseitigen, die den Antworten widersprechen.",
+        "Player 1 · Ask: Do they have brown eyes?\nAsk about brown eyes. The answer rules out every character with the opposite trait.": "Spieler 1 · Fragen: Hat die Person braune Augen?\nFragen Sie nach braunen Augen. Die Antwort schließt jeden Charakter mit dem entgegengesetzten Merkmal aus.",
+        "Player 2 · Ask: Do they have brown eyes?\nThe other player asks the same question about a different secret face.": "Spieler 2 · Fragen: Hat die Person braune Augen?\nDer andere Spieler stellt die gleiche Frage über ein anderes geheimes Gesicht.",
+        "Player 1 · Ask: Do they have long hair?\nAsk about long hair next. A new trait separates candidates that survived the first question.": "Spieler 1 · Fragen: Hat die Person lange Haare?\nFragen Sie über lange Haare als nächstes. Ein neues Merkmal trennt Kandidaten, die die erste Frage überlebt haben."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -1247,7 +1259,11 @@
       "tutorial_strings": {
         "Ask yes-or-no questions about the other player’s secret character, then guess their identity. A correct guess wins; an incorrect guess loses.": "Faça perguntas de sim ou não sobre o personagem secreto rival e depois adivinhe sua identidade. Um acerto vence; um erro perde.",
         "Choose a question or tap a character to make a guess. Your secret character stays private during play; question history is public.": "Escolha uma pergunta ou toque num personagem para adivinhar. Seu personagem fica privado durante a partida; o histórico de perguntas é público.",
-        "Guess Who? (Declarative)": "Quem é? (Declarativo)"
+        "Guess Who? (Declarative)": "Quem é? (Declarativo)",
+        "Identify the opposing secret character by eliminating faces that contradict the answers.": "Identificar o caráter secreto oposto eliminando rostos que contradizem as respostas.",
+        "Player 1 · Ask: Do they have brown eyes?\nAsk about brown eyes. The answer rules out every character with the opposite trait.": "Jogador 1 · Perguntar: Tem olhos castanhos?\nPergunta sobre olhos castanhos. A resposta exclui todos os personagens com o traço oposto.",
+        "Player 2 · Ask: Do they have brown eyes?\nThe other player asks the same question about a different secret face.": "Jogador 2 · Perguntar: Tem olhos castanhos?\nO outro jogador faz a mesma pergunta sobre uma cara secreta diferente.",
+        "Player 1 · Ask: Do they have long hair?\nAsk about long hair next. A new trait separates candidates that survived the first question.": "Jogador 1 · Perguntar: Tem cabelo comprido?\nPergunte sobre cabelos longos a seguir. Um novo traço separa candidatos que sobreviveram à primeira pergunta."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1338,7 +1354,11 @@
       "tutorial_strings": {
         "Ask yes-or-no questions about the other player’s secret character, then guess their identity. A correct guess wins; an incorrect guess loses.": "对对手的秘密角色提出是非问题，然后猜测身份。猜对获胜，猜错失败。",
         "Choose a question or tap a character to make a guess. Your secret character stays private during play; question history is public.": "选择问题或点击角色来猜测。游戏期间自己的秘密角色保持私密；提问记录是公开的。",
-        "Guess Who? (Declarative)": "猜猜我是谁 (声明式)"
+        "Guess Who? (Declarative)": "猜猜我是谁 (声明式)",
+        "Identify the opposing secret character by eliminating faces that contradict the answers.": "消除与答案相矛盾的面孔,从而查明反面秘密特征。",
+        "Player 1 · Ask: Do they have brown eyes?\nAsk about brown eyes. The answer rules out every character with the opposite trait.": "玩家 1 · 提问：是棕眼睛吗？\n问棕色的眼睛。答案排除了每个有相反特征的人物",
+        "Player 2 · Ask: Do they have brown eyes?\nThe other player asks the same question about a different secret face.": "玩家 2 · 提问：是棕眼睛吗？\n另一个玩家对不同的秘密脸孔 也提出了同样的问题",
+        "Player 1 · Ask: Do they have long hair?\nAsk about long hair next. A new trait separates candidates that survived the first question.": "玩家 1 · 提问：是长发吗？\n下一个是长发问题。新的特征将候选人分开,他们从第一个问题中幸存下来。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -1429,7 +1449,11 @@
       "tutorial_strings": {
         "Ask yes-or-no questions about the other player’s secret character, then guess their identity. A correct guess wins; an incorrect guess loses.": "विरोधी के गोपनीय पात्र के बारे में हाँ या नहीं वाले प्रश्न पूछें, फिर पहचान का अनुमान लगाएँ। सही अनुमान से जीत और गलत से हार होती है।",
         "Choose a question or tap a character to make a guess. Your secret character stays private during play; question history is public.": "प्रश्न चुनें या अनुमान के लिए किसी पात्र पर टैप करें। खेल के दौरान आपका पात्र गोपनीय रहता है; प्रश्नों का इतिहास सार्वजनिक है।",
-        "Guess Who? (Declarative)": "कौन है? (घोषणात्मक)"
+        "Guess Who? (Declarative)": "कौन है? (घोषणात्मक)",
+        "Identify the opposing secret character by eliminating faces that contradict the answers.": "जवाबों के विपरीत चेहरे को खत्म करके विरोधी गुप्त चरित्र की पहचान करें।",
+        "Player 1 · Ask: Do they have brown eyes?\nAsk about brown eyes. The answer rules out every character with the opposite trait.": "खिलाड़ी 1 · पूछें: क्या आँखें भूरी हैं?\nकाले आंखों के बारे में पूछें। जवाब विपरीत विशेषता के साथ प्रत्येक चरित्र को निर्धारित करता है।",
+        "Player 2 · Ask: Do they have brown eyes?\nThe other player asks the same question about a different secret face.": "खिलाड़ी 2 · पूछें: क्या आँखें भूरी हैं?\nदूसरे खिलाड़ी एक अलग गुप्त चेहरे के बारे में एक ही सवाल पूछता है।",
+        "Player 1 · Ask: Do they have long hair?\nAsk about long hair next. A new trait separates candidates that survived the first question.": "खिलाड़ी 1 · पूछें: क्या बाल लंबे हैं?\nलंबे बालों के बारे में पूछें। एक नई विशेषता उन उम्मीदवारों को अलग करती है जिन्होंने पहले प्रश्न को जीवित रखा।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -1520,7 +1544,11 @@
       "tutorial_strings": {
         "Ask yes-or-no questions about the other player’s secret character, then guess their identity. A correct guess wins; an incorrect guess loses.": "اسأل أسئلة بنعم أو لا عن شخصية الخصم السرية ثم خمن هويتها. التخمين الصحيح يفوز والخاطئ يخسر.",
         "Choose a question or tap a character to make a guess. Your secret character stays private during play; question history is public.": "اختر سؤالًا أو اضغط شخصية للتخمين. تبقى شخصيتك سرية أثناء اللعب؛ سجل الأسئلة علني.",
-        "Guess Who? (Declarative)": "من أنا؟ (تصريحي)"
+        "Guess Who? (Declarative)": "من أنا؟ (تصريحي)",
+        "Identify the opposing secret character by eliminating faces that contradict the answers.": "تحديد الشخصية السرية المعارضة من خلال القضاء على الوجوه التي تتعارض مع الإجابات.",
+        "Player 1 · Ask: Do they have brown eyes?\nAsk about brown eyes. The answer rules out every character with the opposite trait.": "اللاعب 1 · اسأل: هل عيناها بنيتان؟\nاسأل عن العيون البنية. الجواب يستبعد كل حرف مع سمة عكسية.",
+        "Player 2 · Ask: Do they have brown eyes?\nThe other player asks the same question about a different secret face.": "اللاعب 2 · اسأل: هل عيناها بنيتان؟\nيسأل اللاعب الآخر نفس السؤال عن وجه سري مختلف.",
+        "Player 1 · Ask: Do they have long hair?\nAsk about long hair next. A new trait separates candidates that survived the first question.": "اللاعب 1 · اسأل: هل شعرها طويل؟\nاسأل عن الشعر الطويل التالي. سمة جديدة تفصل المرشحين الذين نجوا من السؤال الأول."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -2052,5 +2080,34 @@
         "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MiA3OCI+PHJlY3Qgd2lkdGg9IjgyIiBoZWlnaHQ9Ijc4IiByeD0iOCIgZmlsbD0iI2U4ZWRmNCIvPjxwYXRoIGQ9Ik0xOCAzMVExNyA5IDQxIDlRNjUgOSA2NCAzMVY2NkgxOFoiIGZpbGw9IiMyMDI0MmMiLz48ZWxsaXBzZSBjeD0iNDEiIGN5PSIzNSIgcng9IjE4IiByeT0iMjMiIGZpbGw9IiNlZmJiOTUiLz48cGF0aCBkPSJNMjMgMjdRMjEgMTAgNDEgMTBRNjEgMTAgNTkgMjdRNDUgMjYgMzkgMThRMzIgMjYgMjMgMjdaIiBmaWxsPSIjMjAyNDJjIi8+PGNpcmNsZSBjeD0iMzMiIGN5PSIzNCIgcj0iNCIgZmlsbD0iIzgwNTMzMSIvPjxjaXJjbGUgY3g9IjQ5IiBjeT0iMzQiIHI9IjQiIGZpbGw9IiM4MDUzMzEiLz48Y2lyY2xlIGN4PSIzMyIgY3k9IjM0IiByPSIxLjUiIGZpbGw9IiMxODIyMzIiLz48Y2lyY2xlIGN4PSI0OSIgY3k9IjM0IiByPSIxLjUiIGZpbGw9IiMxODIyMzIiLz48cGF0aCBkPSJNMzYgNDZRNDEgNTAgNDYgNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhjNGEzOSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTI0IDI4aDE3djEySDI0Wk00MyAyOGgxNXYxMkg0M1pNNDEgMzJoMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcyMDMzIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMjAgMThoNDJ2NUgyMFpNMjggM2gyNnYxNUgyOFoiIGZpbGw9IiM1Mjc1YWQiLz48dGV4dCB4PSI0MSIgeT0iNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMxNzIwMzMiPll1a2k8L3RleHQ+PC9zdmc+"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Identify the opposing secret character by eliminating faces that contradict the answers.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Ask: Do they have brown eyes?\nAsk about brown eyes. The answer rules out every character with the opposite trait.",
+        "move": {
+          "kind": "ask",
+          "q": 12
+        }
+      },
+      {
+        "text": "Player 2 · Ask: Do they have brown eyes?\nThe other player asks the same question about a different secret face.",
+        "move": {
+          "kind": "ask",
+          "q": 12
+        }
+      },
+      {
+        "text": "Player 1 · Ask: Do they have long hair?\nAsk about long hair next. A new trait separates candidates that survived the first question.",
+        "move": {
+          "kind": "ask",
+          "q": 9
+        }
+      }
+    ]
   }
 }

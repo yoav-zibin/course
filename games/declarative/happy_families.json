@@ -1577,7 +1577,11 @@
       "game_logic_rules": "اطلب من لاعب آخر بطاقة محددة من عائلة لديك. إن كانت لديه خذها واطلب مجدداً. وإلا ينتقل الدور. أربع بطاقات تكمل العائلة. يفوز من يجمع أكثر العائلات عند النهاية أو بعد 240 طلباً.",
       "game_ui_rules": "في دورك، اضغط على ورقة محددة بإطار من إحدى عائلاتك، ثم اختر اللاعب الذي ستطلبها منه. الرقم الأول يحدد العائلة والثاني يحدد العضو. الأوراق ذات الخلفية المصمتة في يدك بالفعل.",
       "tutorial_strings": {
-        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "اطلب من لاعب آخر بطاقة محددة من عائلة لديك. إن كانت لديه خذها واطلب مجدداً. وإلا ينتقل الدور. أربع بطاقات تكمل العائلة. يفوز من يجمع أكثر العائلات عند النهاية أو بعد 240 طلباً."
+        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "اطلب من لاعب آخر بطاقة محددة من عائلة لديك. إن كانت لديه خذها واطلب مجدداً. وإلا ينتقل الدور. أربع بطاقات تكمل العائلة. يفوز من يجمع أكثر العائلات عند النهاية أو بعد 240 طلباً.",
+        "Collect complete families by asking for particular cards that are missing from your sets.": "اجمع العائلات الكاملة عن طريق طلب بطاقات معينة مفقودة من مجموعاتك.",
+        "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "اللاعب 1 · اطلب 2·1 → اطلب 2·1 من P3\nاطلب بطاقة محددة من عائلة تحملها. اختر الخصم الذي تعتقد أنه يمتلكه.",
+        "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "اللاعب 1 · اطلب 2·2 → اطلب 2·2 من P2\nتقديم طلب آخر بناء على العائلة التي لا تزال قيد التحصيل. الطلب الناجح يحافظ على استمرار الدور.",
+        "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "اللاعب 1 · اطلب 5·1 → اطلب 5·1 من P2\nاطلب بطاقة في عائلة أخرى. تذكر الطلبات السابقة لتضييق أي يد قد تحتوي عليها."
       },
       "client_strings": {
         "ask": "اطلب {card} من {name}",
@@ -1609,7 +1613,11 @@
       "game_logic_rules": "Bitte einen Mitspieler um eine bestimmte Karte einer Familie, von der du eine Karte hast. Hat er sie, nimm sie und frage erneut. Sonst wechselt der Zug. Vier Karten bilden eine Familie. Die meisten Familien gewinnen am Ende oder nach 240 Fragen.",
       "game_ui_rules": "Tippe in deinem Zug auf eine umrandete Karte in einer deiner Familien und wähle dann, wen du fragst. Die erste Zahl bezeichnet die Familie, die zweite das Mitglied. Karten mit ausgefülltem Hintergrund hältst du bereits.",
       "tutorial_strings": {
-        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "Bitte einen Mitspieler um eine bestimmte Karte einer Familie, von der du eine Karte hast. Hat er sie, nimm sie und frage erneut. Sonst wechselt der Zug. Vier Karten bilden eine Familie. Die meisten Familien gewinnen am Ende oder nach 240 Fragen."
+        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "Bitte einen Mitspieler um eine bestimmte Karte einer Familie, von der du eine Karte hast. Hat er sie, nimm sie und frage erneut. Sonst wechselt der Zug. Vier Karten bilden eine Familie. Die meisten Familien gewinnen am Ende oder nach 240 Fragen.",
+        "Collect complete families by asking for particular cards that are missing from your sets.": "Sammeln Sie komplette Familien, indem Sie nach bestimmten Karten fragen, die von Ihren Sets fehlen.",
+        "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "Spieler 1 · 2·1 erfragen → Bitte P3 um 2·1\nFordern Sie eine bestimmte Karte von einer Familie, die Sie halten. Wählen Sie den Gegner, den Sie denken, dass es besitzt.",
+        "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "Spieler 1 · 2·2 erfragen → Bitte P2 um 2·2\nMachen Sie eine weitere Anfrage basierend auf der Familie noch gesammelt. Eine erfolgreiche Anfrage hält die Wendung in Gang.",
+        "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "Spieler 1 · 5·1 erfragen → Bitte P2 um 5·1\nBitte um eine Karte in einer anderen Familie. Denken Sie daran, frühere Anfragen zu verengen, welche Hand sie enthalten könnte."
       },
       "client_strings": {
         "ask": "Bitte {name} um {card}",
@@ -1641,7 +1649,11 @@
       "game_logic_rules": "Pide a otro jugador una carta concreta de una familia que tengas. Si la tiene, recíbela y pregunta de nuevo. Si no, pasa el turno. Cuatro cartas forman una familia. Gana quien reúne más al acabar o tras 240 peticiones.",
       "game_ui_rules": "En tu turno, toca una carta con borde de una de tus familias y elige a quién pedírsela. El primer número indica la familia y el segundo, su miembro. Las cartas con fondo sólido ya están en tu mano.",
       "tutorial_strings": {
-        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "Pide a otro jugador una carta concreta de una familia que tengas. Si la tiene, recíbela y pregunta de nuevo. Si no, pasa el turno. Cuatro cartas forman una familia. Gana quien reúne más al acabar o tras 240 peticiones."
+        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "Pide a otro jugador una carta concreta de una familia que tengas. Si la tiene, recíbela y pregunta de nuevo. Si no, pasa el turno. Cuatro cartas forman una familia. Gana quien reúne más al acabar o tras 240 peticiones.",
+        "Collect complete families by asking for particular cards that are missing from your sets.": "Recoge familias completas pidiendo cartas particulares que faltan en tus juegos.",
+        "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "Jugador 1 · Pedir 2·1 → Pide 2·1 a P3\nSolicita una carta específica de una familia que tienes. Elige al oponente que crees que es el dueño.",
+        "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "Jugador 1 · Pedir 2·2 → Pide 2·2 a P2\nHaga otra petición basada en la familia que aún se está recolectando. Una solicitud exitosa mantiene el turno en marcha.",
+        "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "Jugador 1 · Pedir 5·1 → Pide 5·1 a P2\nPida una tarjeta en otra familia. Recuerde las solicitudes anteriores para reducir la mano que podría contener."
       },
       "client_strings": {
         "ask": "Pide {card} a {name}",
@@ -1673,7 +1685,11 @@
       "game_logic_rules": "Demandez à un autre joueur une carte précise d’une famille que vous avez. S’il l’a, prenez-la et rejouez. Sinon, le tour passe. Quatre cartes forment une famille. Le plus de familles gagne à la fin ou après 240 demandes.",
       "game_ui_rules": "À votre tour, touchez une carte encadrée d’une de vos familles, puis choisissez à qui la demander. Le premier numéro indique la famille, le second son membre. Les cartes à fond plein sont dans votre main.",
       "tutorial_strings": {
-        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "Demandez à un autre joueur une carte précise d’une famille que vous avez. S’il l’a, prenez-la et rejouez. Sinon, le tour passe. Quatre cartes forment une famille. Le plus de familles gagne à la fin ou après 240 demandes."
+        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "Demandez à un autre joueur une carte précise d’une famille que vous avez. S’il l’a, prenez-la et rejouez. Sinon, le tour passe. Quatre cartes forment une famille. Le plus de familles gagne à la fin ou après 240 demandes.",
+        "Collect complete families by asking for particular cards that are missing from your sets.": "Recueillir des familles complètes en demandant des cartes particulières qui manquent à vos jeux.",
+        "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "Joueur 1 · Demander 2·1 → Demander 2·1 à P3\nDemandez une carte spécifique à une famille que vous tenez. Choisissez l'adversaire que vous pensez posséder.",
+        "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "Joueur 1 · Demander 2·2 → Demander 2·2 à P2\nFaites une autre demande en fonction de la famille qui est toujours recueillie. Une demande réussie maintient le virage.",
+        "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "Joueur 1 · Demander 5·1 → Demander 5·1 à P2\nDemandez une carte dans une autre famille. Rappelez-vous les demandes antérieures de restreindre la main qui pourrait contenir."
       },
       "client_strings": {
         "ask": "Demander {card} à {name}",
@@ -1705,7 +1721,11 @@
       "game_logic_rules": "किसी खिलाड़ी से अपने पास मौजूद परिवार का एक खास पत्ता माँगें। पत्ता मिले तो फिर पूछें। न मिले तो बारी आगे जाती है। चार पत्तों से परिवार बनता है। अंत में या 240 अनुरोधों पर सबसे अधिक परिवार जीतते हैं।",
       "game_ui_rules": "अपनी बारी पर अपने किसी परिवार में किनारे वाला पत्ता छुएँ, फिर चुनें कि किस खिलाड़ी से माँगना है। पहली संख्या परिवार और दूसरी उसके सदस्य को बताती है। ठोस रंग वाले पत्ते आपके हाथ में हैं।",
       "tutorial_strings": {
-        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "किसी खिलाड़ी से अपने पास मौजूद परिवार का एक खास पत्ता माँगें। पत्ता मिले तो फिर पूछें। न मिले तो बारी आगे जाती है। चार पत्तों से परिवार बनता है। अंत में या 240 अनुरोधों पर सबसे अधिक परिवार जीतते हैं।"
+        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "किसी खिलाड़ी से अपने पास मौजूद परिवार का एक खास पत्ता माँगें। पत्ता मिले तो फिर पूछें। न मिले तो बारी आगे जाती है। चार पत्तों से परिवार बनता है। अंत में या 240 अनुरोधों पर सबसे अधिक परिवार जीतते हैं।",
+        "Collect complete families by asking for particular cards that are missing from your sets.": "पूरे परिवारों को इकट्ठा करें, विशेष कार्ड के लिए पूछें जो आपके सेट से गायब हैं।",
+        "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "खिलाड़ी 1 · 2·1 माँगें → P3 से 2·1 माँगें\nएक परिवार से एक विशिष्ट कार्ड की मांग करें जिसे आप रखते हैं। उस विरोधी को चुनें जिसे आप सोचते हैं कि यह स्वामित्व में है।",
+        "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "खिलाड़ी 1 · 2·2 माँगें → P2 से 2·2 माँगें\nपरिवार के आधार पर एक और अनुरोध करें जो अभी भी इकट्ठा किया जा रहा है। एक सफल अनुरोध चल रहा है।",
+        "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "खिलाड़ी 1 · 5·1 माँगें → P2 से 5·1 माँगें\nएक और परिवार में कार्ड के लिए पूछें। याद रखें पहले अनुरोधों को संकीर्ण करने के लिए किस हाथ में इसे शामिल किया जा सकता है।"
       },
       "client_strings": {
         "ask": "{name} से {card} माँगें",
@@ -1737,7 +1757,11 @@
       "game_logic_rules": "Pede a outro jogador uma carta específica de uma família que tens. Se a tiver, recebe-a e pede de novo. Caso contrário passa a vez. Quatro cartas completam uma família. Vence quem tiver mais no fim ou após 240 pedidos.",
       "game_ui_rules": "Na sua vez, toque numa carta contornada de uma das suas famílias e escolha a quem pedi-la. O primeiro número indica a família e o segundo, o membro. As cartas com fundo sólido já estão na sua mão.",
       "tutorial_strings": {
-        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "Pede a outro jogador uma carta específica de uma família que tens. Se a tiver, recebe-a e pede de novo. Caso contrário passa a vez. Quatro cartas completam uma família. Vence quem tiver mais no fim ou após 240 pedidos."
+        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "Pede a outro jogador uma carta específica de uma família que tens. Se a tiver, recebe-a e pede de novo. Caso contrário passa a vez. Quatro cartas completam uma família. Vence quem tiver mais no fim ou após 240 pedidos.",
+        "Collect complete families by asking for particular cards that are missing from your sets.": "Colete famílias completas pedindo cartões particulares que estão faltando de seus sets.",
+        "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "Jogador 1 · Pedir 2·1 → Pede 2·1 a P3\nPeça um cartão específico de uma família que você tem. Escolha o adversário que você acha que é o dono.",
+        "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "Jogador 1 · Pedir 2·2 → Pede 2·2 a P2\nFaça outro pedido com base na família ainda sendo coletado. Um pedido bem sucedido mantém o turno em marcha.",
+        "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "Jogador 1 · Pedir 5·1 → Pede 5·1 a P2\nPeça um cartão em outra família. Lembre-se de pedidos anteriores para reduzir que mão pode contê-lo."
       },
       "client_strings": {
         "ask": "Pede {card} a {name}",
@@ -1769,7 +1793,11 @@
       "game_logic_rules": "向另一位玩家索要你已有系列中的一张指定牌。有牌就拿走并继续问，没有就顺时针换手。四张组成一组。集齐所有组或问满 240 次后，组数最多者获胜。",
       "game_ui_rules": "轮到你时，点按你已有的某个家族中带描边的牌，再选择向哪位玩家索取。第一个数字代表家族，第二个数字代表成员。实色底牌已在你的手中。",
       "tutorial_strings": {
-        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "向另一位玩家索要你已有系列中的一张指定牌。有牌就拿走并继续问，没有就顺时针换手。四张组成一组。集齐所有组或问满 240 次后，组数最多者获胜。"
+        "Ask another player for a specific card from a family you hold. If they have it, take it and ask again. If they do not, play passes clockwise. Four cards complete a family. Most families wins after all are completed or 240 requests.": "向另一位玩家索要你已有系列中的一张指定牌。有牌就拿走并继续问，没有就顺时针换手。四张组成一组。集齐所有组或问满 240 次后，组数最多者获胜。",
+        "Collect complete families by asking for particular cards that are missing from your sets.": "收集完整家庭, 要求您在组中丢失的卡片 。",
+        "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "玩家 1 · 索取 2·1 → 向 P3 要 2·1\n向您所持有的家庭申请特定卡。 选择您认为拥有的对手 。",
+        "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "玩家 1 · 索取 2·2 → 向 P2 要 2·2\n根据仍在收集的家庭再提出请求。成功的请求能维持转弯",
+        "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "玩家 1 · 索取 5·1 → 向 P2 要 5·1\n问另一个家庭要一张卡片记得以前曾要求缩小哪个手可能装有它"
       },
       "client_strings": {
         "ask": "向 {name} 要 {card}",
@@ -1893,5 +1921,34 @@
       "missing_card": "Missing: {card}"
     },
     "ui_code": "const WORDS = {\"ask\": \"Ask {name} for {card}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"your_cards\": \"Your cards\", \"request_card\": \"Request {card}\", \"your_turn\": \"Your turn\", \"turn\": \"{name}’s turn\", \"winner\": \"{name} wins\", \"board_draw\": \"Tie for first\", \"all_completed\": \"All families complete · Top score: {n}\", \"limit_reached\": \"240 requests reached · Top score: {n}\", \"score\": \"{sets} sets · {cards} cards\", \"last_request\": \"{actor} asked {target} for {card}\", \"family_completed\": \"Card received · Family complete\", \"card_received\": \"Card received\", \"card_missing\": \"Card unavailable · Turn passes\", \"pick_missing\": \"Tap an outlined card to request it\", \"pick_player\": \"Choose a player to ask for {card}\", \"family_groups\": \"Each group of four is a family\", \"empty_hand\": \"Your hand is empty\", \"held_card\": \"In hand: {card}\", \"missing_card\": \"Missing: {card}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed ?? message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const viewer = state.my_player_index;\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const shorten = (text, limit) => {\n      const chars = Array.from(text);\n      return chars.length <= limit ? text : chars.slice(0, limit - 1).join('') + '…';\n    };\n    const names = state.players.map(player => player.name);\n    const name = seat => shorten(names[seat], 12);\n    const cardName = card => (Math.floor(card / 4) + 1) + '·' + (card % 4 + 1);\n    const choices = active ? view.choices : [];\n    const requestable = new Set(choices.map(move => move.card));\n    const key = state.move_count + ':' + viewer;\n    let selected = key === previous?.key && requestable.has(previous.selected) ? previous.selected : null;\n    const pick = /^pick_(\\d+)$/.exec(event);\n    if (pick && requestable.has(Number(pick[1]))) {\n      const card = Number(pick[1]);\n      selected = selected === card ? null : card;\n    }\n\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff4df') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const gold = '#ffdb8b', muted = '#badbd2';\n    const best = Math.max(...view.scores);\n    if (over) {\n      label('status', view.winners.length === 1 ? t('winner', {name: name(view.winners[0])}) : t('board_draw'),\n        13, 9, 23, gold);\n      const completed = view.scores.reduce((sum, score) => sum + score, 0);\n      label('finish', t(completed === 11 ? 'all_completed' : 'limit_reached', {n: best}), 13, 41, 15);\n    } else {\n      label('status', active ? t('your_turn') : t('turn', {name: name(view.seat)}), 13, 12, 23, gold);\n    }\n\n    view.counts.forEach((count, i) => {\n      const x = 14 + (i % 3) * 123;\n      const y = 66 + Math.floor(i / 3) * 43;\n      const current = over ? view.winners.includes(i) : view.seat === i;\n      label('who_' + i, (current ? '◆ ' : '') + shorten(names[i], 9), x, y, 15, current ? gold : '#fff4df');\n      label('score_' + i, t('score', {sets: view.scores[i], cards: count}), x, y + 19, 13, muted);\n    });\n\n    const last = view.lastRequest;\n    if (last) {\n      label('request', t('last_request', {actor: name(last.actor), target: name(last.target),\n        card: cardName(last.card)}), 13, 154, 15);\n      label('feedback', t(last.completed ? 'family_completed' : last.received ? 'card_received' : 'card_missing'),\n        13, 174, 15, gold);\n    }\n\n    const held = new Set(view.hand);\n    const families = [...new Set(view.hand.map(card => Math.floor(card / 4)))].sort((a, b) => a - b);\n    if (families.length) {\n      label('hand', t('your_cards'), 13, 202, 17);\n      label('prompt', active ? t(selected === null ? 'pick_missing' : 'pick_player',\n        {card: selected === null ? '' : cardName(selected)}) : t('family_groups'), 13, 225, 15, muted);\n    } else if (!over && viewer != null) {\n      label('prompt', t('empty_hand'), 13, 215, 17, muted);\n    }\n\n    families.forEach((family, index) => {\n      const left = 34 + (index % 2) * 185;\n      const y = 269 + Math.floor(index / 2) * 44;\n      for (let member = 0; member < 4; member++) {\n        const card = family * 4 + member;\n        const hasCard = held.has(card);\n        const canAsk = requestable.has(card);\n        const text = cardName(card);\n        scene.pieces.push({id: (canAsk ? 'pick_' : 'card_') + card,\n          type: hasCard ? 'held' : selected === card ? 'chosen' : canAsk ? 'requestable' : 'missing',\n          board: 'table', position: {x: left + member * 42, y}, text,\n          actions: canAsk ? ['tap'] : [],\n          aria_label: t(hasCard ? 'held_card' : canAsk ? 'request_card' : 'missing_card', {card: text})});\n      }\n    });\n\n    let move;\n    if (selected !== null) {\n      for (const choice of choices) {\n        if (choice.card !== selected) continue;\n        const id = 'ask_' + choice.target;\n        scene.controls.push({id, kind: 'button',\n          label: t('ask', {name: names[choice.target], card: cardName(selected)})});\n        if (event === id) move = choice;\n      }\n    }\n    return {scene, local_state: {key, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect complete families by asking for particular cards that are missing from your sets.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.",
+        "move": {
+          "target": 2,
+          "card": 4
+        }
+      },
+      {
+        "text": "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.",
+        "move": {
+          "target": 1,
+          "card": 5
+        }
+      },
+      {
+        "text": "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.",
+        "move": {
+          "target": 1,
+          "card": 16
+        }
+      }
+    ]
   }
 }

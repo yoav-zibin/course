@@ -452,7 +452,12 @@
       "game_logic_rules": "Cuatro jugadores, nueve cartas por mano y un talón de seis. Las pujas Tres, Dos, Uno y Solo indican cuántas cartas toma el declarante. Todos intercambian cartas sin descartar honores ni reyes. El declarante normalmente llama al XX y quien lo tiene es su pareja secreta. Anuncia bonificaciones o dobla con Kontra. Asiste al palo o juega triunfo si estás fallo. Tras nueve bazas, el equipo declarante necesita 48 de 94 puntos. Se liquidan bonos y apuestas. Gana quien tenga más puntos tras cuatro repartos.",
       "game_ui_rules": "Descarta  cartas para quedarte con nueve. Anuncia bonos, dobla o pasa. Asiste al palo o juega triunfo si no tienes.",
       "tutorial_strings": {
-        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Puja por cartas del talón. Llama a un triunfo para encontrar pareja. Asiste al palo o juega triunfo si no tienes."
+        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Puja por cartas del talón. Llama a un triunfo para encontrar pareja. Asiste al palo o juega triunfo si no tienes.",
+        "Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Asiste al palo o juega triunfo si no tienes.",
+        "Start the auction with a contract that gives a chance to improve the hand through exchange.": "Comience la subasta con un contrato que le dé la oportunidad de mejorar la mano a través del intercambio.",
+        "Pass rather than take on a harder contract. This player may still influence the deal as a defender.": "Pase en lugar de asumir un contrato más difícil. Este jugador puede todavía influir en el trato como defensor.",
+        "The next pass leaves the opening bidder in contention. A higher bid would change who gets control of the exchange.": "La siguiente pasada deja al ofertante en contienda. Una oferta más alta cambiaría quién consigue el control del intercambio.",
+        "The last player raises instead of passing. This is a new contract decision, so watch who has the next right to respond.": "El último jugador se levanta en lugar de pasar. Esta es una nueva decisión de contrato, así que mira quién tiene el siguiente derecho a responder."
       },
       "client_strings": {
         "title": "Tarokk húngaro",
@@ -543,7 +548,12 @@
       "game_logic_rules": "Quatre joueurs reçoivent neuf cartes, six vont au talon. Les enchères Trois, Deux, Un et Solo fixent le nombre de cartes reçues par le déclarant. Tous échangent des cartes en gardant honneurs et rois. Le déclarant appelle normalement le XX et son détenteur devient son partenaire secret. Annoncez des primes ou doublez avec Kontra. Suivez la couleur, sinon coupez si possible. Après neuf plis, le camp du déclarant doit avoir 48 points sur 94. Comptabilisez primes et enjeux. Le meilleur total après quatre donnes gagne.",
       "game_ui_rules": "Écartez  cartes pour revenir à neuf. Annoncez un bonus, doublez ou passez. Suivez la couleur ou coupez à l’atout.",
       "tutorial_strings": {
-        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Enchérissez pour le talon. Appelez un atout pour trouver votre partenaire. Suivez la couleur ou coupez à l’atout."
+        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Enchérissez pour le talon. Appelez un atout pour trouver votre partenaire. Suivez la couleur ou coupez à l’atout.",
+        "Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Suivez la couleur ou coupez à l’atout.",
+        "Start the auction with a contract that gives a chance to improve the hand through exchange.": "Commencez l'enchère avec un contrat qui donne une chance d'améliorer la main par l'échange.",
+        "Pass rather than take on a harder contract. This player may still influence the deal as a defender.": "Passons plutôt que de prendre un contrat plus dur. Ce joueur peut encore influencer l'accord en tant que défenseur.",
+        "The next pass leaves the opening bidder in contention. A higher bid would change who gets control of the exchange.": "La prochaine passe laisse le soumissionnaire d'ouverture en litige. Une offre plus élevée changerait qui obtient le contrôle de l'échange.",
+        "The last player raises instead of passing. This is a new contract decision, so watch who has the next right to respond.": "Le dernier joueur soulève au lieu de passer. Il s'agit d'une nouvelle décision de contrat, donc regardez qui a le droit de répondre."
       },
       "client_strings": {
         "title": "Tarokk hongrois",
@@ -634,7 +644,12 @@
       "game_logic_rules": "Vier Spieler erhalten neun Karten, sechs bilden den Talon. Drei, Zwei, Eins und Solo bestimmen den Anteil des Ansagers. Alle tauschen Karten, aber behalten Könige und Honneurs. Der Ansager ruft meist den XX; dessen Besitzer ist sein geheimer Partner. Sagt Prämien an oder verdoppelt mit Kontra. Bedient die Farbe, sonst spielt Tarock. Nach neun Stichen braucht das Ansagerteam 48 von 94 Punkten. Einsätze und Prämien werden abgerechnet. Der höchste Stand nach vier Gaben gewinnt.",
       "game_ui_rules": "Lege  Karten ab und behalte neun. Sage Prämien an, kontriere oder passe. Bediene die Farbe oder stich mit Tarock.",
       "tutorial_strings": {
-        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Reize um den Talon. Rufe einen Tarock für die Partnersuche. Bediene die Farbe oder stich mit Tarock."
+        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Reize um den Talon. Rufe einen Tarock für die Partnersuche. Bediene die Farbe oder stich mit Tarock.",
+        "Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Bediene die Farbe oder stich mit Tarock.",
+        "Start the auction with a contract that gives a chance to improve the hand through exchange.": "Beginnen Sie die Auktion mit einem Vertrag, der eine Chance gibt, die Hand durch Austausch zu verbessern.",
+        "Pass rather than take on a harder contract. This player may still influence the deal as a defender.": "Pass statt auf einen härteren Vertrag. Dieser Spieler kann immer noch Einfluss auf den Deal als Verteidiger.",
+        "The next pass leaves the opening bidder in contention. A higher bid would change who gets control of the exchange.": "Der nächste Pass verlässt den Eröffnungsbieter in Streit. Ein höheres Gebot würde sich ändern, wer die Kontrolle über den Austausch bekommt.",
+        "The last player raises instead of passing. This is a new contract decision, so watch who has the next right to respond.": "Der letzte Spieler hebt sich, anstatt zu vergehen. Dies ist eine neue Vertragsentscheidung, also schauen Sie, wer das nächste Recht hat, zu antworten."
       },
       "client_strings": {
         "title": "Ungarisches Tarock",
@@ -725,7 +740,12 @@
       "game_logic_rules": "Quatro jogadores recebem nove cartas, com seis reservadas para o talão. Três, Dois, Um e Solo determinam quantas cartas o declarante recebe. Todos trocam cartas sem descartar honras ou reis. O declarante costuma chamar o XX, cujo titular é o parceiro secreto. Anuncie bônus ou dobre com Kontra. Siga o naipe; se estiver sem cartas dele, use trunfo. Após nove vazas, a equipe declarante precisa de 48 dos 94 pontos. Calcule bônus e apostas. Vence o maior total após quatro mãos.",
       "game_ui_rules": "Descarte  cartas para voltar a nove. Anuncie bônus, dobre ou passe. Siga o naipe ou use trunfo se não o tiver.",
       "tutorial_strings": {
-        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Licite por uma parte do talão. Peça um trunfo para formar parceria. Siga o naipe ou use trunfo se não o tiver."
+        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Licite por uma parte do talão. Peça um trunfo para formar parceria. Siga o naipe ou use trunfo se não o tiver.",
+        "Win 48 card points on the declaring team, and earn bonuses for special combinations.": "Siga o naipe ou use trunfo se não o tiver.",
+        "Start the auction with a contract that gives a chance to improve the hand through exchange.": "Comece o leilão com um contrato que dá a chance de melhorar a mão através da troca.",
+        "Pass rather than take on a harder contract. This player may still influence the deal as a defender.": "Passar em vez de assumir um contrato mais difícil. Este jogador ainda pode influenciar o negócio como um defensor.",
+        "The next pass leaves the opening bidder in contention. A higher bid would change who gets control of the exchange.": "O próximo passe deixa o licitante em disputa. Uma proposta mais alta mudaria quem recebe o controle da troca.",
+        "The last player raises instead of passing. This is a new contract decision, so watch who has the next right to respond.": "O último jogador levanta em vez de passar. Esta é uma nova decisão de contrato, então observe quem tem o próximo direito de responder."
       },
       "client_strings": {
         "title": "Tarokk húngaro",
@@ -816,7 +836,12 @@
       "game_logic_rules": "四人各发九张，另有六张底牌。叫牌分三张、两张、一张和独叫，决定庄家拿几张底牌。每人交换后须保留荣誉牌与国王。庄家通常叫 XX，持牌者成为秘密搭档。可宣布奖励或加倍。必须跟同花，没有则出王牌。九墩结束后，庄家方需得 94 分中的 48 分。结算叫牌与奖励后，四局总分最高者获胜。",
       "game_ui_rules": "弃掉  张，保留九张。 宣布奖励、加倍或过牌。 有同花须跟，无同花用王牌。",
       "tutorial_strings": {
-        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "叫牌争取底牌。 叫出王牌寻找搭档。 有同花须跟，无同花用王牌。"
+        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "叫牌争取底牌。 叫出王牌寻找搭档。 有同花须跟，无同花用王牌。",
+        "Win 48 card points on the declaring team, and earn bonuses for special combinations.": "有同花须跟，无同花用王牌。",
+        "Start the auction with a contract that gives a chance to improve the hand through exchange.": "拍卖开始时的合同 提供通过交换改善手势的机会",
+        "Pass rather than take on a harder contract. This player may still influence the deal as a defender.": "而不是签更强硬的合同,这个角色仍然可以影响协议的辩护人",
+        "The next pass leaves the opening bidder in contention. A higher bid would change who gets control of the exchange.": "下一张通行证让开盘投标人陷入争议。 更高的出价会改变谁能控制交易所。",
+        "The last player raises instead of passing. This is a new contract decision, so watch who has the next right to respond.": "最后的玩家提出而不是通过。 这是新的合同决定, 所以看谁有下一个回应权 。"
       },
       "client_strings": {
         "title": "匈牙利塔罗克",
@@ -907,7 +932,12 @@
       "game_logic_rules": "चार खिलाड़ियों को नौ पत्ते दें, छह तल में रखें। तीन, दो, एक और अकेला की बोली से तय होता है कि घोषक कितने पत्ते लेगा। राजा और मान वाले पत्ते त्याग नहीं सकते। घोषक आम तौर पर XX बुलाता है और उसका धारक गुप्त साथी बनता है। बोनस घोषित करें या कोंत्रा से दाँव बढ़ाएँ। उसी सूट का पत्ता दें, नहीं हो तो तुरुप दें। नौ बाज़ियों के बाद घोषक पक्ष को 94 में से 48 अंक चाहिए। चार बाँटों के बाद सबसे बड़ा कुल स्कोर जीतता है।",
       "game_ui_rules": "नौ पत्ते रखने के लिए  त्यागें। बोनस बोलें, दाँव दोगुना करें या पास करें। उसी सूट का पत्ता दें, वरना तुरुप दें।",
       "tutorial_strings": {
-        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "तल के पत्तों के लिए बोली लगाएँ। साथी के लिए एक तुरुप बुलाएँ। उसी सूट का पत्ता दें, वरना तुरुप दें।"
+        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "तल के पत्तों के लिए बोली लगाएँ। साथी के लिए एक तुरुप बुलाएँ। उसी सूट का पत्ता दें, वरना तुरुप दें।",
+        "Win 48 card points on the declaring team, and earn bonuses for special combinations.": "उसी सूट का पत्ता दें, वरना तुरुप दें।",
+        "Start the auction with a contract that gives a chance to improve the hand through exchange.": "एक सौदा के साथ सौदा के साथ सौदा शुरू कीजिए जो बदले में हाथ को सुधारने का अवसर देता है ।",
+        "Pass rather than take on a harder contract. This player may still influence the deal as a defender.": "इससे खिलाड़ी को भी बचाने के लिए तैयार रहना चाहिए ।",
+        "The next pass leaves the opening bidder in contention. A higher bid would change who gets control of the exchange.": "अगली बार बहस में शुरूआती बोली जानेवाली बटन को छोड़ दिया जाता है ।",
+        "The last player raises instead of passing. This is a new contract decision, so watch who has the next right to respond.": "अंतिम खिलाड़ी पास पास जाने के बजाय बड़ा हो जाता है. यह एक नया अनुबंध निर्णय है, इसलिए देखें कि कौन अगली बार प्रतिक्रिया दिखाने का अधिकार रखता है."
       },
       "client_strings": {
         "title": "हंगेरियन तारोक",
@@ -998,7 +1028,12 @@
       "game_logic_rules": "يأخذ كل من اللاعبين الأربعة تسع ورقات وتبقى ست في الرزمة. ثلاثة واثنان وواحد ومنفرد تحدد حصة المعلن. يتبادل الجميع الورقات دون طرح الملوك أو الرابحات الشرفية. ينادي المعلن عادة بالرابحة XX ويصبح حاملها شريكه السري. أعلن المكافآت أو ضاعف بالكونترا. اتبع الفئة وإلا العب رابحة إن أمكن. بعد تسع أكلات يحتاج فريق المعلن إلى 48 من 94 نقطة. تحسب المكافآت والرهانات، ويحقق الفوز أعلى مجموع بعد أربع توزيعات.",
       "game_ui_rules": "اطرح  للعودة إلى تسع ورقات. أعلن المكافآت أو ضاعف أو مرر. اتبع الفئة أو العب رابحة عند انعدامها.",
       "tutorial_strings": {
-        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "زايد على حصة من الرزمة. نادِ بورقة رابحة للعثور على شريك. اتبع الفئة أو العب رابحة عند انعدامها."
+        "Bid, exchange cards, and call a trump to find your hidden partner. Follow suit or, if you cannot, follow with a trump. Win 48 card points on the declaring team, and earn bonuses for special combinations.": "زايد على حصة من الرزمة. نادِ بورقة رابحة للعثور على شريك. اتبع الفئة أو العب رابحة عند انعدامها.",
+        "Win 48 card points on the declaring team, and earn bonuses for special combinations.": "اتبع الفئة أو العب رابحة عند انعدامها.",
+        "Start the auction with a contract that gives a chance to improve the hand through exchange.": "بدء المزاد مع العقد الذي يعطي فرصة لتحسين اليد من خلال التبادل.",
+        "Pass rather than take on a harder contract. This player may still influence the deal as a defender.": "تمرير بدلا من اتخاذ عقد أصعب. قد لا يزال هذا اللاعب يؤثر على الصفقة كمدافع.",
+        "The next pass leaves the opening bidder in contention. A higher bid would change who gets control of the exchange.": "الجواز التالي يترك مقدم العرض الافتتاحي في المنافسة. ومن شأن عرض أعلى تغيير من يحصل على السيطرة على البورصة.",
+        "The last player raises instead of passing. This is a new contract decision, so watch who has the next right to respond.": "يرفع اللاعب الأخير بدلاً من تمريره. هذا قرار عقد جديد ، لذا راقب من لديه الحق التالي في الرد."
       },
       "client_strings": {
         "title": "تاروك المجرية",
@@ -7035,6 +7070,41 @@
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"960\" height=\"540\" viewBox=\"0 0 960 540\"><rect width=\"960\" height=\"540\" fill=\"#242645\"/><path d=\"M480 32 908 270 480 508 52 270zM480 67 845 270 480 473 115 270z\" fill=\"none\" stroke=\"#686f9c\" stroke-width=\"2\"/><g transform=\"translate(257 171) rotate(-11 76 99) scale(1.52)\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"128\" rx=\"9\" fill=\"#ffe2a0\" stroke=\"#713b3f\" stroke-width=\"2\"/><g fill=\"#713b3f\"><path d=\"M50 25 56 43 75 48 60 59 62 78 50 66 38 78 40 59 25 48 44 43z\"/></g><text x=\"10\" y=\"26\" fill=\"#713b3f\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"24\">S</text><text x=\"88\" y=\"118\" fill=\"#713b3f\" text-anchor=\"end\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"20\">S</text></g><g transform=\"translate(404 171) rotate(0 76 99) scale(1.52)\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"128\" rx=\"9\" fill=\"#e3e3fd\" stroke=\"#302568\" stroke-width=\"2\"/><g fill=\"#302568\"><path d=\"M34 83 30 51 50 29 70 51 62 83z\" fill=\"none\" stroke=\"#302568\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"59\" r=\"10\"/><path d=\"M36 92h28\" stroke=\"#302568\" stroke-width=\"1.5\"/></g><text x=\"10\" y=\"26\" fill=\"#302568\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"24\">XX</text><text x=\"88\" y=\"118\" fill=\"#302568\" text-anchor=\"end\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"20\">XX</text></g><g transform=\"translate(551 171) rotate(11 76 99) scale(1.52)\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"128\" rx=\"9\" fill=\"#ffe2a0\" stroke=\"#713b3f\" stroke-width=\"2\"/><g fill=\"#713b3f\"><path d=\"M50 25 56 43 75 48 60 59 62 78 50 66 38 78 40 59 25 48 44 43z\"/></g><text x=\"10\" y=\"26\" fill=\"#713b3f\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"24\">XXI</text><text x=\"88\" y=\"118\" fill=\"#713b3f\" text-anchor=\"end\" font-family=\"Georgia,serif\" font-weight=\"bold\" font-size=\"20\">XXI</text></g></svg>"
           }
         ]
+      }
+    ]
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win 48 card points on the declaring team, and earn bonuses for special combinations."
+      },
+      {
+        "text": "Start the auction with a contract that gives a chance to improve the hand through exchange.",
+        "move": {
+          "type": "bid",
+          "value": 1
+        }
+      },
+      {
+        "text": "Pass rather than take on a harder contract. This player may still influence the deal as a defender.",
+        "move": {
+          "type": "pass",
+          "value": 0
+        }
+      },
+      {
+        "text": "The next pass leaves the opening bidder in contention. A higher bid would change who gets control of the exchange.",
+        "move": {
+          "type": "pass",
+          "value": 0
+        }
+      },
+      {
+        "text": "The last player raises instead of passing. This is a new contract decision, so watch who has the next right to respond.",
+        "move": {
+          "type": "bid",
+          "value": 2
+        }
       }
     ]
   }

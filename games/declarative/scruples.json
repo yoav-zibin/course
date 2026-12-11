@@ -2424,7 +2424,11 @@
       "game_ui_rules": "من 3 إلى 4 لاعبين، 6 جولات. تعرض كل جولة معضلة بإجابتين. يجيب اللاعبون بترتيب المقاعد وتبقى الإجابات مخفية حتى يجيب الجميع. ثم يكسب كل من وافق الأغلبية نقطة واحدة (وعند تعادل الأصوات يكسب الجميع نقطة). بعد 6 جولات تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
       "tutorial_strings": {
         "Face tricky choices in secret; the group's majority view decides who scores each round.": "واجه خيارات صعبة سرًا؛ ويقرر رأي الأغلبية من يكسب النقاط في كل جولة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "أجب عن كل معضلة في السر. اكسب نقطة عندما تتطابق إجابتك مع الأغلبية ، وتنتهي بأعلى درجة.",
+        "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "اللاعب 1 · كلب (1)\nاللاعب الأول يختار الكلب. لا يزال اللاعبون الآخرون لا يرون هذه الإجابة.",
+        "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "اللاعب 2 · كلب (1)\nاللاعب الثاني يختار الكلب بشكل مستقل أيضا. تنتظر عشرات حتى يتم التصويت.",
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "اللاعب 3 · كلب (1)\nالثالث يختار أيضا الكلب. الثلاثة هم في الأغلبية ، لذلك يحصل كل منهم على نقطة."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2495,7 +2499,11 @@
       "game_ui_rules": "3 oder 4 Spieler, 6 Runden. Jede Runde zeigt ein Dilemma mit zwei Antworten. Die Spieler antworten in der Reihenfolge der Plätze, die Antworten bleiben verdeckt, bis alle geantwortet haben. Dann erhält jeder, der mit der Mehrheit übereinstimmte, 1 Punkt (bei Gleichstand bekommen alle 1). Nach 6 Runden gewinnt die höchste Punktzahl; bei Gleichstand teilen sich die Spieler den Sieg.",
       "tutorial_strings": {
         "Face tricky choices in secret; the group's majority view decides who scores each round.": "Stelle dich heimlich kniffligen Entscheidungen; die Mehrheitsmeinung entscheidet, wer in jeder Runde punktet.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "Beantworten Sie jedes Dilemma im Geheimen. Verdienen Sie einen Punkt, wenn Ihre Antwort mit der Mehrheit übereinstimmt und mit der höchsten Punktzahl endet.",
+        "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "Spieler 1 · 1. Einen Hund\nDer erste Spieler wählt den Hund. Die anderen Spieler können diese Antwort noch nicht sehen.",
+        "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "Spieler 2 · 1. Einen Hund\nDer zweite Spieler wählt den Hund auch selbstständig. Die Punktzahlen warten, bis alle Stimmen bei sind.",
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Spieler 3 · 1. Einen Hund\nDer dritte wählt auch den Hund. Alle drei sind in der Mehrheit, so dass jeder einen Punkt erhält."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2566,7 +2574,11 @@
       "game_ui_rules": "3 o 4 jugadores, 6 rondas. Cada ronda muestra un dilema con dos respuestas. Los jugadores responden por orden de asiento con las respuestas ocultas hasta que todos han respondido. Después, todos los que coincidieron con la mayoría ganan 1 punto (si hay empate, todos ganan 1). Tras 6 rondas gana la puntuación más alta; los empates comparten la victoria.",
       "tutorial_strings": {
         "Face tricky choices in secret; the group's majority view decides who scores each round.": "Enfréntate a decisiones difíciles en secreto; la opinión de la mayoría decide quién puntúa en cada ronda.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "Contesta cada dilema en secreto. Gana un punto cuando tu respuesta coincida con la mayoría, y termina con la puntuación más alta.",
+        "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "Jugador 1 · 1. Un perro\nEl primer jugador elige al perro. Los otros jugadores todavía no pueden ver esa respuesta.",
+        "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "Jugador 2 · 1. Un perro\nEl segundo jugador elige independientemente al perro también. Las puntuaciones esperan hasta que todos los votos estén dentro.",
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Jugador 3 · 1. Un perro\nEl tercero también elige al perro. Los tres son en la mayoría, por lo que cada uno recibe un punto."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2637,7 +2649,11 @@
       "game_ui_rules": "3 ou 4 joueurs, 6 manches. Chaque manche présente un dilemme à deux réponses. Les joueurs répondent dans l'ordre des sièges, réponses cachées jusqu'à ce que tous aient répondu. Puis tous ceux qui étaient d'accord avec la majorité marquent 1 point (en cas d'égalité, tout le monde marque 1). Après 6 manches, le meilleur score gagne ; les égalités partagent la victoire.",
       "tutorial_strings": {
         "Face tricky choices in secret; the group's majority view decides who scores each round.": "Affrontez des choix délicats en secret ; l'avis de la majorité décide qui marque à chaque manche.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "Répondez à chaque dilemme en secret. Gagnez un point lorsque votre réponse correspond à la majorité et terminez par le score le plus élevé.",
+        "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "Joueur 1 · 1. Un chien\nLe premier joueur choisit le chien. Les autres joueurs ne voient toujours pas cette réponse.",
+        "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "Joueur 2 · 1. Un chien\nLe deuxième joueur choisit le chien de façon indépendante. Les scores attendent que tous les votes soient dans.",
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Joueur 3 · 1. Un chien\nLe troisième choisit aussi le chien. Les trois sont majoritaires, donc chacun reçoit un point."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2708,7 +2724,11 @@
       "game_ui_rules": "3 या 4 खिलाड़ी, 6 राउंड। हर राउंड में दो उत्तरों वाली दुविधा दिखती है। खिलाड़ी सीट के क्रम में उत्तर देते हैं और सबके उत्तर देने तक उत्तर छिपे रहते हैं। फिर बहुमत से सहमत हर खिलाड़ी को 1 अंक मिलता है (वोट बराबर हों तो सबको 1)। 6 राउंड के बाद सबसे ऊँचा अंक जीतता है; बराबरी पर जीत साझा होती है।",
       "tutorial_strings": {
         "Face tricky choices in secret; the group's majority view decides who scores each round.": "मुश्किल विकल्पों का गुप्त रूप से सामना करें; हर राउंड में बहुमत की राय तय करती है कि अंक किसे मिलेगा।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "प्रत्येक समस्या को गुप्त रूप से हल करें। एक बिंदु प्राप्त करें जब आपका जवाब बहुमत से मेल खाता है, और उच्चतम स्कोर के साथ समाप्त होता है।",
+        "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "खिलाड़ी 1 · 1. कुत्ता\nपहला खिलाड़ी कुत्ते को पकड़ता है। अन्य खिलाड़ी अभी भी इस जवाब को नहीं देख सकते हैं।",
+        "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "खिलाड़ी 2 · 1. कुत्ता\nदूसरा खिलाड़ी स्वतंत्र रूप से कुत्ते को भी चुनता है। सभी वोटों के आने तक इंतजार करें।",
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "खिलाड़ी 3 · 1. कुत्ता\nतीसरे कुत्ते को भी चुनता है। सभी तीन बहुमत में हैं, इसलिए प्रत्येक को एक अंक मिलता है।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2779,7 +2799,11 @@
       "game_ui_rules": "3 ou 4 jogadores, 6 rondas. Cada ronda mostra um dilema com duas respostas. Os jogadores respondem pela ordem dos assentos, com as respostas escondidas até todos responderem. Depois todos os que concordaram com a maioria marcam 1 ponto (em caso de empate, todos marcam 1). Após 6 rondas ganha a pontuação mais alta; os empates partilham a vitória.",
       "tutorial_strings": {
         "Face tricky choices in secret; the group's majority view decides who scores each round.": "Enfrente escolhas difíceis em segredo; a opinião da maioria decide quem pontua em cada ronda.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "Responda a cada dilema em segredo. Ganhe um ponto quando a sua resposta combina com a maioria, e termine com a pontuação mais alta.",
+        "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "Jogador 1 · 1. Um cão\nO primeiro jogador escolhe o cão. Os outros jogadores ainda não conseguem ver essa resposta.",
+        "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "Jogador 2 · 1. Um cão\nO segundo jogador independente escolhe o cão também. Pontuações esperar até todos os votos estão dentro.",
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "Jogador 3 · 1. Um cão\nO terceiro também escolhe o cão. Todos os três estão na maioria, por isso cada um recebe um ponto."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2850,7 +2874,11 @@
       "game_ui_rules": "3或4名玩家，共6轮。每轮出示一个有两个答案的两难问题。玩家按座位顺序依次回答，所有人答完之前答案保持隐藏。然后与多数意见一致的玩家各得1分（票数相同则所有人得1分）。6轮后得分最高者获胜；平局时共同获胜。",
       "tutorial_strings": {
         "Face tricky choices in secret; the group's majority view decides who scores each round.": "秘密面对两难选择；每轮由多数人的意见决定谁得分。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.": "秘密回答每一个难题。 当答案与大多数人匹配时, 得分应该达到一定的分数, 然后以最高分结束。",
+        "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.": "玩家 1 · 1. 狗\n第一位选手选狗其他球员仍然看不到答案。",
+        "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.": "玩家 2 · 1. 狗\n第二个玩家也独立选择狗。 计分单等所有选票都投进去后再进行。",
+        "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.": "玩家 3 · 1. 狗\n第三个人也选择狗。三人均为多数,所以每人得分。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2915,5 +2943,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-scruples"
+  "game_addition_request_id_and_secret": "unpublished-example-scruples",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Answer each dilemma in secret. Earn a point when your answer matches the majority, and finish with the highest score.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · 1. A dog\nThe first player picks the dog. The other players still cannot see that answer.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 2 · 1. A dog\nThe second player independently chooses the dog too. Scores wait until all votes are in.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 3 · 1. A dog\nThe third also chooses the dog. All three are in the majority, so each receives a point.",
+        "move": {
+          "pick": 0
+        }
+      }
+    ]
+  }
 }

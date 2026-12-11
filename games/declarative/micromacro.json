@@ -3474,7 +3474,11 @@
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "أجب عن السؤال بالنقر على موقع عندما تكون متأكدًا. ثلاث إجابات خاطئة تنهي القضية.",
         "How to play MicroMacro: Crime City": "كيفية لعب MicroMacro: مدينة الجريمة",
         "Search the city grid to find clues about the crime.": "ابحث في شبكة المدينة للعثور على أدلة حول الجريمة.",
-        "Solve all three questions before your searches run out to win.": "حل الأسئلة الثلاثة قبل نفاد عمليات البحث لتفوز."
+        "Solve all three questions before your searches run out to win.": "حل الأسئلة الثلاثة قبل نفاد عمليات البحث لتفوز.",
+        "Solve three questions about the crime before exhausting the search allowance.": "حل ثلاثة أسئلة حول الجريمة قبل استنفاد بدل البحث.",
+        "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "اللاعب 1 · الصف 2، العمود 2: لم يُبحث فيه\nابحث عن موقع لدليل. يضيق دليل الصف أو العمود حيث يمكن أن تكون الإجابة.",
+        "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "اللاعب 2 · الصف 2، العمود 3: لم يُبحث فيه\nابحث في المربع التالي لإضافة معلومات. قارن القرائن قبل تسمية الموقع.",
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "اللاعب 1 · الصف 2، العمود 4: لم يُبحث فيه\nابحث في مربع ثالث. تصبح الإجابة أكثر أمانًا عندما تشير أدلة الصف والعمود إلى نفس المكان."
       },
       "client_strings": {
         "case_failed": "فشلت القضية.",
@@ -3529,7 +3533,11 @@
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "Beantworte die Frage, indem du auf einen Ort tippst, wenn du dir sicher bist. Drei falsche Antworten beenden den Fall.",
         "How to play MicroMacro: Crime City": "So spielt man MicroMacro: Crime City",
         "Search the city grid to find clues about the crime.": "Durchsuche das Stadtraster, um Hinweise zum Verbrechen zu finden.",
-        "Solve all three questions before your searches run out to win.": "Löse alle drei Fragen, bevor deine Suchen aufgebraucht sind, um zu gewinnen."
+        "Solve all three questions before your searches run out to win.": "Löse alle drei Fragen, bevor deine Suchen aufgebraucht sind, um zu gewinnen.",
+        "Solve three questions about the crime before exhausting the search allowance.": "Lösen Sie drei Fragen über das Verbrechen, bevor Sie die Suchzulage erschöpfen.",
+        "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "Spieler 1 · Zeile 2, Spalte 2: nicht durchsucht\nSuchen Sie einen Ort nach einem Hinweis. Eine Zeile oder Spalte Hinweis verengt, wo eine Antwort sein kann.",
+        "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "Spieler 2 · Zeile 2, Spalte 3: nicht durchsucht\nSuchen Sie das nächste Quadrat, um Informationen hinzuzufügen. Vergleichen Sie die Hinweise, bevor Sie einen Standort benennen.",
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Spieler 1 · Zeile 2, Spalte 4: nicht durchsucht\nSuchen Sie ein drittes Quadrat. Eine Antwort wird sicherer, wenn die Zeilen- und Spaltenhinweise auf den gleichen Ort zeigen."
       },
       "client_strings": {
         "case_failed": "Fall gescheitert.",
@@ -3584,7 +3592,11 @@
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "Responde la pregunta tocando una ubicación cuando estés seguro. Tres respuestas incorrectas terminan el caso.",
         "How to play MicroMacro: Crime City": "Cómo jugar a MicroMacro: Ciudad del Crimen",
         "Search the city grid to find clues about the crime.": "Busca en la cuadrícula de la ciudad para encontrar pistas sobre el crimen.",
-        "Solve all three questions before your searches run out to win.": "Resuelve las tres preguntas antes de agotar las búsquedas para ganar."
+        "Solve all three questions before your searches run out to win.": "Resuelve las tres preguntas antes de agotar las búsquedas para ganar.",
+        "Solve three questions about the crime before exhausting the search allowance.": "Resuelva tres preguntas sobre el crimen antes de agotar el margen de búsqueda.",
+        "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "Jugador 1 · Fila 2, columna 2: sin buscar\nBusca una ubicación para una pista. Una pista de fila o columna se estrecha donde puede haber una respuesta.",
+        "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "Jugador 2 · Fila 2, columna 3: sin buscar\nBusca el siguiente cuadrado para añadir información. Compara las pistas antes de nombrar una ubicación.",
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Jugador 1 · Fila 2, columna 4: sin buscar\nBuscar un tercer cuadrado. Una respuesta se vuelve más segura cuando las pistas de fila y columna apuntan al mismo lugar."
       },
       "client_strings": {
         "case_failed": "Caso fallido.",
@@ -3639,7 +3651,11 @@
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "Répondez à la question en touchant un endroit quand vous êtes sûr. Trois mauvaises réponses mettent fin à l'affaire.",
         "How to play MicroMacro: Crime City": "Comment jouer à MicroMacro : Crime City",
         "Search the city grid to find clues about the crime.": "Fouillez la grille de la ville pour trouver des indices sur le crime.",
-        "Solve all three questions before your searches run out to win.": "Résolvez les trois questions avant d'épuiser vos fouilles pour gagner."
+        "Solve all three questions before your searches run out to win.": "Résolvez les trois questions avant d'épuiser vos fouilles pour gagner.",
+        "Solve three questions about the crime before exhausting the search allowance.": "Résoudre trois questions sur le crime avant d'épuiser l'indemnité de perquisition.",
+        "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "Joueur 1 · Ligne 2, colonne 2 : non fouillé\nRecherche d'un emplacement pour un indice. Un indice de ligne ou de colonne rétrécit où une réponse peut être.",
+        "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "Joueur 2 · Ligne 2, colonne 3 : non fouillé\nRecherchez le carré suivant pour ajouter des informations. Comparez les indices avant de nommer un emplacement.",
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Joueur 1 · Ligne 2, colonne 4 : non fouillé\nRecherche d'un troisième carré. Une réponse devient plus sûre lorsque les indices de ligne et de colonne pointent au même endroit."
       },
       "client_strings": {
         "case_failed": "Affaire ratée.",
@@ -3694,7 +3710,11 @@
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "जब आप निश्चित हों, तो किसी स्थान पर टैप करके प्रश्न का उत्तर दें। तीन गलत उत्तरों से मामला समाप्त हो जाता है।",
         "How to play MicroMacro: Crime City": "MicroMacro: क्राइम सिटी कैसे खेलें",
         "Search the city grid to find clues about the crime.": "अपराध के बारे में सुराग खोजने के लिए शहर के ग्रिड में खोजें।",
-        "Solve all three questions before your searches run out to win.": "जीतने के लिए अपनी खोजें समाप्त होने से पहले तीनों प्रश्न हल करें।"
+        "Solve all three questions before your searches run out to win.": "जीतने के लिए अपनी खोजें समाप्त होने से पहले तीनों प्रश्न हल करें।",
+        "Solve three questions about the crime before exhausting the search allowance.": "अपराध के बारे में तीन प्रश्नों को हल करें, इससे पहले कि आप खोज अनुदान को खत्म कर दें।",
+        "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "खिलाड़ी 1 · पंक्ति 2, स्तंभ 2: खोजा नहीं गया\nएक संकेत के लिए एक स्थान खोजें। एक पंक्ति या स्तंभ सूचकांक संकीर्ण है जहां जवाब हो सकता है।",
+        "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "खिलाड़ी 2 · पंक्ति 2, स्तंभ 3: खोजा नहीं गया\nजानकारी जोड़ने के लिए अगले वर्ग की तलाश करें। एक स्थान का नाम देने से पहले संकेतों की तुलना करें।",
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "खिलाड़ी 1 · पंक्ति 2, स्तंभ 4: खोजा नहीं गया\nएक तीसरे वर्ग की तलाश करें। एक जवाब सुरक्षित हो जाता है जब पंक्ति और स्तंभ संकेत एक ही स्थान पर इंगित करते हैं।"
       },
       "client_strings": {
         "case_failed": "मामला विफल रहा।",
@@ -3749,7 +3769,11 @@
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "Responda à pergunta tocando em um local quando tiver certeza. Três respostas erradas encerram o caso.",
         "How to play MicroMacro: Crime City": "Como jogar MicroMacro: Cidade do Crime",
         "Search the city grid to find clues about the crime.": "Busque na grade da cidade para encontrar pistas sobre o crime.",
-        "Solve all three questions before your searches run out to win.": "Resolva as três perguntas antes que as buscas acabem para vencer."
+        "Solve all three questions before your searches run out to win.": "Resolva as três perguntas antes que as buscas acabem para vencer.",
+        "Solve three questions about the crime before exhausting the search allowance.": "Resolva três perguntas sobre o crime antes de esgotar o subsídio de busca.",
+        "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "Jogador 1 · Linha 2, coluna 2: não buscado\nProcurar um local para uma pista. Uma pista de linha ou coluna estreita onde uma resposta pode ser.",
+        "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "Jogador 2 · Linha 2, coluna 3: não buscado\nProcurar no próximo quadrado para adicionar informações. Compare as pistas antes de nomear um local.",
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "Jogador 1 · Linha 2, coluna 4: não buscado\nPesquisar um terceiro quadrado. Uma resposta se torna mais segura quando as pistas de linha e coluna apontam para o mesmo lugar."
       },
       "client_strings": {
         "case_failed": "Caso fracassado.",
@@ -3804,7 +3828,11 @@
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "确定后，点击一个位置来回答问题。三次答错即告结案失败。",
         "How to play MicroMacro: Crime City": "如何玩 MicroMacro：罪案之城",
         "Search the city grid to find clues about the crime.": "搜索城市网格，寻找有关罪案的线索。",
-        "Solve all three questions before your searches run out to win.": "在搜索次数用完之前解开全部三个问题即可获胜。"
+        "Solve all three questions before your searches run out to win.": "在搜索次数用完之前解开全部三个问题即可获胜。",
+        "Solve three questions about the crime before exhausting the search allowance.": "在用尽搜索津贴之前先解决三个关于犯罪的问题。",
+        "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.": "玩家 1 · 第 2 行，第 2 列：未搜索\n搜索一个位置以查找线索。行或列线索缩小答案的大小。",
+        "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.": "玩家 2 · 第 2 行，第 3 列：未搜索\n搜索下一个方块添加信息。在命名位置前比较线索 。",
+        "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.": "玩家 1 · 第 2 行，第 4 列：未搜索\n搜索第三个方形。 当行和列线索指向同一地点时, 答案会更安全 。"
       },
       "client_strings": {
         "case_failed": "案件失败。",
@@ -4011,5 +4039,31 @@
       "block_position": "Row {row}, column {column}"
     },
     "ui_code": "const WORDS = {\"title\": \"MicroMacro: Crime City\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"case_solved\": \"Case solved! The team wins!\", \"case_failed\": \"Case failed.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"{name}\", \"mode_search\": \"Search\", \"mode_answer\": \"Answer\", \"strikes\": \"Strikes: {count} of 3\", \"searches_left\": \"Searches left: {count}\", \"current_question\": \"Question {number} of 3\", \"question_line\": \"Question {number}: row {row}, column {column}\", \"unknown\": \"?\", \"legend_unsearched\": \"Not searched\", \"legend_empty\": \"Nothing here\", \"legend_row_clue\": \"Row clue\", \"legend_col_clue\": \"Column clue\", \"legend_answer\": \"Crime scene\", \"cell_unsearched\": \"Row {row}, column {column}: not searched\", \"cell_empty\": \"Row {row}, column {column}: nothing here\", \"cell_row_clue\": \"Row {row}, column {column}: row clue for question {question}\", \"cell_col_clue\": \"Row {row}, column {column}: column clue for question {question}\", \"cell_answer\": \"Row {row}, column {column}: crime scene for question {question}\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_search_or_an_answer_from_0_to_24\": \"send a search or an answer from 0 to 24\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_location_was_already_searched\": \"that location was already searched\", \"wins\": \"{name} wins\", \"tie\": \"Draw\", \"answer_correct\": \"Correct · Row {row}, column {column}\", \"answer_wrong\": \"Strike · Row {row}, column {column}\", \"confirm_answer\": \"Confirm row {row}, column {column}\", \"failed_searches\": \"Case failed · No searches left\", \"failed_strikes\": \"Case failed · Three strikes\", \"prompt_answer\": \"Choose a block, then confirm your answer.\", \"prompt_search\": \"Tap an unsearched block to search.\", \"block_position\": \"Row {row}, column {column}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const turn = state.turn_of_player_indices?.[0];\n    const actor = state.acting_for_player_index;\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay && actor != null && actor === turn;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const tap = event?.type === 'tap' ? event.id : '';\n    const key = state.move_count + ':' + actor;\n    const local = active && previous?.key === key ? {...previous} : {key, mode: 'search', selected: null};\n    const scene = {pieces: [], targets: [], labels: []};\n    let move;\n\n    const label = (id, text, x, y, font_size = 20, color = '#fbebd3') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, props = {}) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, actions: [], ...props});\n    const target = (id, x, y, width, height, aria_label) =>\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n    const point = index => ({row: Math.floor(index / 5) + 1, column: index % 5 + 1});\n    const evidence = value => value < 0 ? -1 : Math.floor(value / 3);\n    const evidenceMark = value => ['≡', '⋮', '◆'][evidence(value)] + ' ' + (value % 3 + 1);\n    const cellText = (index, value) => t(\n      ['cell_row_clue', 'cell_col_clue', 'cell_answer', 'cell_empty'][evidence(value)] ?? 'cell_unsearched',\n      {...point(index), question: value % 3 + 1});\n\n    if (active) {\n      if (tap === 'mode_search' || tap === 'mode_answer') {\n        local.mode = tap === 'mode_search' ? 'search' : 'answer';\n        local.selected = null;\n      }\n      const picked = /^pick_(\\d+)$/.exec(tap);\n      if (picked) {\n        const location = Number(picked[1]);\n        if (location < view.grid.length) {\n          if (local.mode === 'answer') {\n            local.selected = local.selected === location ? null : location;\n          } else if (view.grid[location] < 0) {\n            move = {search: location};\n          }\n        }\n      }\n      if (tap === 'confirm' && local.mode === 'answer' && local.selected != null) {\n        move = {answer: local.selected};\n        local.selected = null;\n        local.mode = 'search';\n      }\n    }\n\n    const name = Array.from(state.players[turn]?.name ?? '').slice(0, 20).join('');\n    const terminal = view.winners.length ? 'case_solved' : view.strikes >= 3 ? 'failed_strikes' :\n      view.searchesLeft === 0 ? 'failed_searches' : 'case_failed';\n    const status = over ? t(terminal) : state.replay ? t('replay', state.replay) :\n      t(active ? 'your_move' : 'waiting_for', {name, names: name});\n    label('status', status, 18, 17, 24, '#ffe0a1');\n    if (!view.winners.length) {\n      label('question', t('current_question', {number: view.question + 1}), 18, 54, 19);\n    }\n    label('searches', t('searches_left', {count: view.searchesLeft}), 178, 54, 18);\n    label('strikes', t('strikes', {count: view.strikes}), 365, 54, 18);\n\n    if (active) {\n      for (const [mode, x] of [['search', 132], ['answer', 368]]) {\n        const id = 'mode_' + mode;\n        const text = t(id);\n        piece('button_' + mode, local.mode === mode ? 'current_mode' : 'other_mode', x, 104, {text});\n        target(id, x, 104, 224, 48, text);\n      }\n    }\n\n    const last = view.last_action;\n    if (last) {\n      const found = view.grid[last.location];\n      const feedback = last.kind === 'search'\n        ? t('block_position', point(last.location)) + ' · ' + (found === 9 ? t('legend_empty') : evidenceMark(found))\n        : t(last.kind === 'correct' ? 'answer_correct' : 'answer_wrong', point(last.location));\n      label('feedback', feedback, 18, active ? 141 : 101, 19, '#ffe0a1');\n    }\n\n    if (active && local.selected != null) {\n      const text = t('confirm_answer', point(local.selected));\n      piece('confirm_button', 'confirm', 250, 191, {text});\n      target('confirm', 250, 191, 464, 48, text);\n    } else if (active) {\n      label('prompt', t(local.mode === 'search' ? 'prompt_search' : 'prompt_answer'), 18, 179);\n    }\n\n    const [foundRow, foundCol] = view.clues[view.question] ?? [-1, -1];\n    for (let i = 0; i < 5; i++) {\n      label('column_' + i, String(i + 1), 74 + i * 92, 223, 17);\n      label('row_' + i, String(i + 1), 10, 274 + i * 90, 17);\n    }\n    for (const [index, value] of view.grid.entries()) {\n      const row = Math.floor(index / 5), column = index % 5;\n      const x = 80 + column * 92, y = 284 + row * 90;\n      const group = evidence(value);\n      const selectable = active && (local.mode === 'answer' || value < 0);\n      const leads = (foundRow >= 0 || foundCol >= 0) &&\n        (foundRow < 0 || foundRow === row) && (foundCol < 0 || foundCol === column);\n      const type = group >= 0 ? ['evidence_0', 'evidence_1', 'evidence_2', 'empty'][group] :\n        selectable ? (local.mode === 'answer' ? 'answer_tile' : 'search_tile') : 'idle_tile';\n      const aria_label = cellText(index, value);\n      const text = group >= 0 && group < 3 ? evidenceMark(value) :\n        group === 3 ? '·' : selectable ? '?' : '';\n      piece('cell_' + index, type, x, y, {text, aria_label, selected: local.selected === index});\n      if (leads) piece('lead_' + index, 'lead', x - 29, y - 29);\n      if (last?.location === index) piece('recent_' + index, 'recent', x + 29, y - 29);\n      if (selectable) target('pick_' + index, x, y, 88, 86, aria_label);\n    }\n\n    label('row_key', '≡  ' + t('legend_row_clue'), 18, 645, 18);\n    label('column_key', '⋮  ' + t('legend_col_clue'), 254, 645, 18);\n    label('scene_key', '◆  ' + t('legend_answer'), 18, 668, 18);\n    label('empty_key', '·  ' + t('legend_empty'), 254, 668, 18);\n    for (const [index, [row, column]] of view.clues.entries()) {\n      label('clue_' + index, t('question_line', {\n        number: index + 1, row: row >= 0 ? row + 1 : t('unknown'), column: column >= 0 ? column + 1 : t('unknown'),\n      }), 18, 697 + index * 26, 19, view.question === index ? '#ffe0a1' : '#e1e8eb');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Solve three questions about the crime before exhausting the search allowance.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Row 2, column 2: not searched\nSearch a location for a clue. A row or column clue narrows where an answer can be.",
+        "move": {
+          "search": 6
+        }
+      },
+      {
+        "text": "Player 2 · Row 2, column 3: not searched\nSearch the next square to add information. Compare the clues before naming a location.",
+        "move": {
+          "search": 7
+        }
+      },
+      {
+        "text": "Player 1 · Row 2, column 4: not searched\nSearch a third square. An answer becomes safer when the row and column clues point to the same place.",
+        "move": {
+          "search": 8
+        }
+      }
+    ]
   }
 }

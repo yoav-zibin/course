@@ -1286,7 +1286,11 @@
       "game_logic_rules": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور.",
       "game_ui_rules": "يُرمى النرد تلقائيًا. تتحرك القطع الذهبية من 1 إلى 24، والفيروزية من 24 إلى 1. اضغط على نقطة بإطار ذهبي أو على الحاجز، ثم على وجهة خضراء. يبيّن رقم الوجهة قيمة النرد المستخدمة. اضغط على زر التمرير إذا تعذرت كل النقلات.",
       "tutorial_strings": {
-        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور."
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور.",
+        "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور.",
+        "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "اللاعب 1 · اختر النقطة 1 → 1→3 [2]. قضاء اثنين لبدء المدقق على حلبة لها. نتطلع إلى الأمام لقطع معارضة التي يمكن أن تهبط على المدقق المكشوف.",
+        "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "اللاعب 1 · اختر النقطة 1 → 1→2 [1]. استخدم القالب الآخر لتحريك مدقق ثانٍ. يمكن أن تقدم العديد من لعبة الداما النشطة المزيد من الخيارات على لفة لاحقة.",
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "اللاعب 2 · اختر النقطة 8 → 8→3 [5]. بان سوغوروكو. استخدم كل نرد مرة حتى عند التساوي. أرسل قطعة الخصم المنفردة إلى الحاجز وأعد قطعك منه أولاً. تفوز بإيصال خمس عشرة قطعة إلى البيت أو إغلاق ست نقاط متتالية وقطعة للخصم على الحاجز. تعادل بعد 200 دور."
       },
       "client_strings": {
         "bar_word": "الحاجز",
@@ -1320,7 +1324,11 @@
       "game_logic_rules": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen.",
       "game_ui_rules": "Die Würfel werden automatisch geworfen. Gold zieht von 1 nach 24 und Türkis von 24 nach 1. Tippe auf einen goldumrandeten Punkt oder die Bar und dann auf ein grünes Zielfeld. Die Zahl am Ziel zeigt den verwendeten Würfel. Setze aus, wenn kein Zug möglich ist.",
       "tutorial_strings": {
-        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen."
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen.",
+        "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen.",
+        "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "Spieler 1 · Punkt 1 auswählen → 1→3 [2]. Verbringen Sie die beiden, um einen Checker auf seinem Kurs zu starten. Schauen Sie nach vorn nach gegnerischen Teilen, die auf einem exponierten Checker landen könnten.",
+        "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "Spieler 1 · Punkt 1 auswählen → 1→2 [1]. Verwenden Sie die andere sterben, um eine zweite Dame zu bewegen. Mehrere aktive Dame kann mehr Möglichkeiten auf einem späteren Roll bieten.",
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Spieler 2 · Punkt 8 auswählen → 8→3 [5]. Ban-Sugoroku. Nutze jeden Würfel einmal, auch beim Pasch. Schlage einzelne gegnerische Steine auf die Bar und setze eigene Steine von dort zuerst ein. Bringe alle fünfzehn heim oder sperre sechs Punkte in Folge bei einem Gegner auf der Bar. Remis nach 200 Zügen."
       },
       "client_strings": {
         "bar_word": "Bar",
@@ -1354,7 +1362,11 @@
       "game_logic_rules": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos.",
       "game_ui_rules": "Los dados se lanzan automáticamente. Las fichas doradas van del 1 al 24 y las turquesas del 24 al 1. Toca un punto con borde dorado o la barra y luego un destino verde. El número del destino indica el dado que usa. Si no hay jugadas legales, toca Pasar.",
       "tutorial_strings": {
-        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos."
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos.",
+        "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos.",
+        "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "Jugador 1 · Seleccionar punto 1 → 1→3 [2]. Gasta los dos para iniciar una verificación en su circuito. Mira hacia delante para piezas opuestas que podrían aterrizar en una verificación expuesta.",
+        "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "Jugador 1 · Seleccionar punto 1 → 1→2 [1]. Utilice el otro morir para mover un segundo chequeo. Varias fichas activas pueden ofrecer más opciones en un rollo posterior.",
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Jugador 2 · Seleccionar punto 8 → 8→3 [5]. Ban-sugoroku. Mueve tus fichas usando cada dado una vez, incluso dobles. Envía a la barra una ficha rival solitaria y reincorpora primero tus fichas de la barra. Gana llevando quince a casa o cerrando seis puntos seguidos con un rival en la barra. Tablas tras 200 turnos."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -1388,7 +1400,11 @@
       "game_logic_rules": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours.",
       "game_ui_rules": "Les dés sont lancés automatiquement. Les pions dorés vont de 1 vers 24 et les turquoises de 24 vers 1. Touchez un point au contour doré ou la barre, puis une destination verte. Le nombre indique le dé utilisé. Si aucun coup n'est possible, passez votre tour.",
       "tutorial_strings": {
-        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours."
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours.",
+        "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours.",
+        "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "Joueur 1 · Sélectionner le point 1 → 1→3 [2]. Dépensez les deux pour lancer un checker sur son circuit. Regardez devant pour les pièces adverses qui pourraient atterrir sur un checker exposé.",
+        "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "Joueur 1 · Sélectionner le point 1 → 1→2 [1]. Utilisez l'autre matrice pour déplacer un second vérificateur. Plusieurs vérificateurs actifs peuvent offrir plus de choix sur un rouleau ultérieur.",
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Joueur 2 · Sélectionner le point 8 → 8→3 [5]. Ban-sugoroku. Utilisez chaque dé une seule fois, même les doubles. Envoyez un pion adverse isolé sur la barre et rentrez vos pions barrés en priorité. Gagnez en ramenant les quinze pions ou en bloquant six points consécutifs avec un adversaire sur la barre. Nulle après 200 tours."
       },
       "client_strings": {
         "bar_word": "barre",
@@ -1422,7 +1438,11 @@
       "game_logic_rules": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।",
       "game_ui_rules": "पासे अपने आप फेंके जाते हैं। सुनहरी गोटियाँ 1 से 24 और फ़िरोज़ी गोटियाँ 24 से 1 की ओर चलती हैं। सुनहरी सीमा वाले बिंदु या बार पर टैप करें, फिर हरे गंतव्य पर। वहाँ का अंक इस्तेमाल होने वाला पासा दिखाता है। कोई वैध चाल न हो तो बारी छोड़ें।",
       "tutorial_strings": {
-        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।"
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।",
+        "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।",
+        "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "खिलाड़ी 1 · बिंदु 1 चुनें → 1→3 [2]. दो को एक चेकर की शुरूआत करने के लिए खर्च कीजिए ।",
+        "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "खिलाड़ी 1 · बिंदु 1 चुनें → 1→2 [1]. दूसरी जाँच को चलने के लिए अन्य मृत्यु का प्रयोग करें ।",
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "खिलाड़ी 2 · बिंदु 8 चुनें → 8→3 [5]. बान सुगोरोकू। हर पासे का एक बार उपयोग करें, समान अंक होने पर भी। अकेले विरोधी मोहरे को बार पर भेजें और अपने बार वाले मोहरे पहले लौटाएँ। सभी पंद्रह मोहरे घर पहुँचाएँ या विरोधी के बार पर रहते छह लगातार स्थान रोकें। 200 दौर के बाद बराबरी।"
       },
       "client_strings": {
         "bar_word": "बार",
@@ -1456,7 +1476,11 @@
       "game_logic_rules": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos.",
       "game_ui_rules": "Os dados são lançados automaticamente. As peças douradas vão de 1 a 24 e as turquesas de 24 a 1. Toque num ponto com contorno dourado ou na barra e depois num destino verde. O número mostra o dado usado. Se não houver jogada válida, toque em Passar.",
       "tutorial_strings": {
-        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos."
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos.",
+        "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos.",
+        "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "Jogador 1 · Selecionar ponto 1 → 1→3 [2]. Gaste os dois para iniciar um verificador em seu circuito. Olhe para a frente para peças opostas que poderiam aterrissar em um verificador exposto.",
+        "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "Jogador 1 · Selecionar ponto 1 → 1→2 [1]. Use o outro morrer para mover um segundo checker. Vários checkers ativos podem oferecer mais opções em um rolamento posterior.",
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "Jogador 2 · Selecionar ponto 8 → 8→3 [5]. Ban-sugoroku. Usa cada dado uma vez, mesmo em duplos. Manda uma peça adversária isolada para a barra e reentra primeiro com as peças da barra. Vence ao levar quinze peças para casa ou bloquear seis pontos seguidos com um rival na barra. Empate após 200 turnos."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -1490,7 +1514,11 @@
       "game_logic_rules": "盘双六。每枚骰子只用一次，即使掷出对子。落在对手单枚棋子处会把它打到栏上。栏上的棋子优先入场。十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。200 回合后和局。",
       "game_ui_rules": "骰子会自动掷出。金色棋子从第1点走向第24点，蓝绿色棋子反向行进。先点金边标出的点或栏，再点绿色落点。落点的数字表示使用的骰子点数。没有合法走法时，点按跳过。",
       "tutorial_strings": {
-        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "盘双六。每枚骰子只用一次，即使掷出对子。落在对手单枚棋子处会把它打到栏上。栏上的棋子优先入场。十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。200 回合后和局。"
+        "Ban-sugoroku. Move your pieces around the track using each die once, even on doubles. Land on a lone opponent piece to send it to the bar. Reenter barred pieces first. Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win. Draw after 200 turns.": "盘双六。每枚骰子只用一次，即使掷出对子。落在对手单枚棋子处会把它打到栏上。栏上的棋子优先入场。十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。200 回合后和局。",
+        "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win.": "十五枚棋子全到家，或对手在栏上时封住连续六格，即获胜。",
+        "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.": "玩家 1 · 选择第1点 → 1→3 [2]. 花两个人在电路上开一个检查器 向前看 可以看到对面的碎片",
+        "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.": "玩家 1 · 选择第1点 → 1→2 [1]. 使用另一个死来移动第二个复选器。 几个活动复选器可以在以后的滚动中提供更多选择 。",
+        "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.": "玩家 2 · 选择第8点 → 8→3 [5]. 落在对手单枚棋子处会把它打到栏上。"
       },
       "client_strings": {
         "bar_word": "栏",
@@ -1634,5 +1662,37 @@
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-sugoroku",
-  "hidden_alternative_names": []
+  "hidden_alternative_names": [],
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get all fifteen pieces home or block six consecutive points while your opponent is on the bar to win."
+      },
+      {
+        "text": "Player 1 · Select point 1 → 1→3 [2]. Spend the two to start a checker on its circuit. Look ahead for opposing pieces that could land on an exposed checker.",
+        "move": {
+          "from": 0,
+          "to": 2,
+          "die": 2
+        }
+      },
+      {
+        "text": "Player 1 · Select point 1 → 1→2 [1]. Use the other die to move a second checker. Several active checkers can offer more choices on a later roll.",
+        "move": {
+          "from": 0,
+          "to": 1,
+          "die": 1
+        }
+      },
+      {
+        "text": "Player 2 · Select point 8 → 8→3 [5]. Land on a lone opponent piece to send it to the bar.",
+        "move": {
+          "from": 7,
+          "to": 2,
+          "die": 5
+        }
+      }
+    ],
+    "vary_seed": true
+  }
 }

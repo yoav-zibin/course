@@ -1294,7 +1294,11 @@
       "game_ui_rules": "في دورك ارمِ ٣ أحجار نرد. احتفظ بها أو أعد رمي أقلها، وهو المميز، لإنهاء دورك. تعرض نتيجة الجولة كل رمية نهائية ومن حصل على نقطة. يفوز من يصل إلى ٤ نقاط أولًا، والحد الأقصى ١٢ جولة.",
       "tutorial_strings": {
         "A dice-duel version of Cookie Fu: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "نسخة مبارزة نرد من Cookie Fu: ارمِ النرد وأعد رمي أقل حجر واهزم يد كل منافس لتفوز بالجولات.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Beat the other player's dice total to win the round.": "تغلب على مجموع النرد للاعب الآخر للفوز بالجولة.",
+        "Roll three dice to set a starting total. The one is the weakest contributor.": "لفة ثلاثة الزهر لتعيين مجموع البداية. واحد هو أضعف مساهم.",
+        "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "لفة فقط يموت أدنى. النرد أقوى آمنة ويمكن للمرء أن يبقى فقط نفسه أو تحسين.",
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "يحصل الخصم على لفة جديدة ونفس الفرصة لتحسينها قبل مقارنة المجاميع."
       },
       "client_strings": {
         "over_wins": "فاز {name}!",
@@ -1330,7 +1334,11 @@
       "game_ui_rules": "Wenn du am Zug bist, wirf 3 Würfel. Behalte sie oder würfle den markierten niedrigsten Würfel erneut, um deinen Zug zu beenden. Das Rundenergebnis zeigt alle endgültigen Würfe und den Punktgewinn. Wer zuerst 4 Punkte hat, gewinnt. Es gibt höchstens 12 Runden.",
       "tutorial_strings": {
         "A dice-duel version of Cookie Fu: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Eine Würfelduell-Version von Cookie Fu: Würfle, würfle deinen niedrigsten Würfel neu und schlage jede gegnerische Hand, um Runden zu gewinnen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Beat the other player's dice total to win the round.": "Schlagen Sie die Würfel des anderen Spielers insgesamt, um die Runde zu gewinnen.",
+        "Roll three dice to set a starting total. The one is the weakest contributor.": "Rollen Sie drei Würfel, um eine Startsumme. Der eine ist der schwächste Beitrag.",
+        "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "Reroll nur die niedrigste sterben. Die stärkeren Würfel sind sicher und der eine kann nur die gleichen bleiben oder verbessern.",
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "Der Gegner bekommt eine frische Rolle und die gleiche Chance, sie zu verbessern, bevor die Gesamtwerte verglichen werden."
       },
       "client_strings": {
         "over_wins": "{name} gewinnt!",
@@ -1366,7 +1374,11 @@
       "game_ui_rules": "En tu turno, tira 3 dados. Consérvalos o vuelve a tirar el dado menor resaltado para terminar el turno. El resultado muestra todas las tiradas finales y quién puntuó. Gana quien llegue a 4 puntos, con un límite de 12 rondas.",
       "tutorial_strings": {
         "A dice-duel version of Cookie Fu: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Una versión de duelo de dados de Cookie Fu: tira, repite tu dado más bajo y supera la mano de cada rival para ganar rondas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Beat the other player's dice total to win the round.": "Batir el total de dados del otro jugador para ganar la ronda.",
+        "Roll three dice to set a starting total. The one is the weakest contributor.": "Tira tres dados para establecer un total inicial. El uno es el contribuyente más débil.",
+        "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "Rerolla sólo el dado más bajo. Los dados más fuertes son seguros y el uno sólo puede permanecer igual o mejorar.",
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "El oponente obtiene un nuevo rollo y la misma oportunidad de mejorarlo antes de que los totales se comparan."
       },
       "client_strings": {
         "over_wins": "¡{name} gana!",
@@ -1402,7 +1414,11 @@
       "game_ui_rules": "À votre tour, lancez 3 dés. Gardez-les ou relancez le plus petit dé, mis en évidence, pour terminer votre tour. Le bilan affiche chaque lancer final et le point marqué. Le premier à 4 points gagne, dans la limite de 12 manches.",
       "tutorial_strings": {
         "A dice-duel version of Cookie Fu: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Une version duel de dés de Cookie Fu : lancez, relancez votre dé le plus bas et battez la main de chaque rival pour gagner des manches.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Beat the other player's dice total to win the round.": "Battre le total des dés de l'autre joueur pour gagner la ronde.",
+        "Roll three dice to set a starting total. The one is the weakest contributor.": "Roulez trois dés pour définir un total de départ. Celui-ci est le contributeur le plus faible.",
+        "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "Reroller juste le plus bas mourir. Les dés plus forts sont sûrs et celui-ci ne peut rester que le même ou améliorer.",
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "L'adversaire obtient un nouveau rouleau et la même chance de l'améliorer avant que les totaux soient comparés."
       },
       "client_strings": {
         "over_wins": "{name} gagne !",
@@ -1438,7 +1454,11 @@
       "game_ui_rules": "अपनी बारी में 3 पासे फेंकें। बारी खत्म करने के लिए उन्हें रखें या हाइलाइट किया गया सबसे छोटा पासा फिर फेंकें। राउंड के नतीजे में सभी के अंतिम पासे और अंक पाने वाला खिलाड़ी दिखते हैं। पहले 4 अंक पाने वाला जीतता है। अधिकतम 12 राउंड होते हैं।",
       "tutorial_strings": {
         "A dice-duel version of Cookie Fu: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Cookie Fu का पासा-द्वंद्व संस्करण: पासे फेंकें, सबसे छोटा पासा दोबारा फेंकें और हर प्रतिद्वंद्वी के हाथ को हराकर राउंड जीतें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Beat the other player's dice total to win the round.": "अन्य खिलाड़ी के पाँसा फेंकने की कुल संख्या को खत्म करे.",
+        "Roll three dice to set a starting total. The one is the weakest contributor.": "कुल प्रारंभ करने के लिए तीन पाँसा फेंकें. एक है कमजोर सहयोग.",
+        "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "❍ पाँसे को दोबारा ठीक से कीजिए ।",
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "विरोधी एक नया रोल हो जाता है और कुल की तुलना में इससे पहले कि वह सुधार कर सके."
       },
       "client_strings": {
         "over_wins": "{name} जीता!",
@@ -1474,7 +1494,11 @@
       "game_ui_rules": "Na tua vez, lança 3 dados. Mantém-nos ou relança o dado mais baixo destacado para terminar a vez. O resultado da ronda mostra todos os lançamentos finais e quem pontuou. Ganha quem chegar primeiro a 4 pontos, com um limite de 12 rondas.",
       "tutorial_strings": {
         "A dice-duel version of Cookie Fu: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Uma versão de duelo de dados de Cookie Fu: lance, relance o dado mais baixo e vença a mão de cada rival para ganhar rondas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Beat the other player's dice total to win the round.": "Vence o total dos dados do outro jogador para ganhar a rodada.",
+        "Roll three dice to set a starting total. The one is the weakest contributor.": "Role três dados para definir um total inicial. O um é o contribuinte mais fraco.",
+        "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "Rerolar apenas o mais baixo morre. Os dados mais fortes são seguros e o único pode apenas permanecer o mesmo ou melhorar.",
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "O oponente recebe um novo rolo e a mesma chance de melhorá-lo antes dos totais são comparados."
       },
       "client_strings": {
         "over_wins": "{name} vence!",
@@ -1510,7 +1534,11 @@
       "game_ui_rules": "轮到你时掷3颗骰子。保留结果，或重掷高亮标出的最小骰子，即可结束回合。轮末会显示各玩家的最终骰点及得分者。先得4分者获胜，最多进行12轮。",
       "tutorial_strings": {
         "A dice-duel version of Cookie Fu: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Cookie Fu的骰子对决版：掷骰、重掷最小的骰子，击败每位对手的牌型赢得回合。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Beat the other player's dice total to win the round.": "打赢对手的骰子 赢得比赛",
+        "Roll three dice to set a starting total. The one is the weakest contributor.": "3号骰子设定起始总数。 是一个是最弱的捐献者。",
+        "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.": "死得最少 越强的骰子是安全的 越强的骰子只能保持原样或改善",
+        "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.": "对手得到新的卷子 并且有机会在比较总数之前 改进它"
       },
       "client_strings": {
         "over_wins": "{name} 获胜！",
@@ -1540,5 +1568,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-cookie_fu"
+  "game_addition_request_id_and_secret": "unpublished-example-cookie_fu",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Beat the other player's dice total to win the round."
+      },
+      {
+        "text": "Roll three dice to set a starting total. The one is the weakest contributor.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Reroll just the lowest die. The stronger dice are safe and the one can only stay the same or improve.",
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "text": "The opponent gets a fresh roll and the same chance to improve it before the totals are compared.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

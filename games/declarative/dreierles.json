@@ -1801,7 +1801,12 @@
       "game_logic_rules": "ثلاثة لاعبين وتوزيعة واحدة من 16 ورقة لكل لاعب. زايد مرة واحدة لسحب ثلاث ورقات أو ورقتين أو واحدة أو لا شيء من الرزمة المخفية ذات الست ورقات (Dreier أو Zweier أو Einer أو Solo). يجب أن تتجاوز المزايدة سابقتها. إذا مرّ الجميع يلعب المقعد الأول عقد Dreier. يستبعد المعلن عددًا مساويًا لما سحبه، بدءًا بأوراق الأنواع الأدنى من الملك. إذا نفدت، يمكن استبعاد أوراق الحكم العادية. الملوك وأوراق الحكم 1 و21 و22 محمية. يبدأ المعلن. اتبع النوع إن أمكن، وإلا فالعب الحكم إن أمكن. يفوز أعلى حكم بالأكلة، أو أعلى ورقة من نوع البداية إذا لم يُلعب حكم. يبدأ الفائز الأكلة التالية. مجموع قيم الأوراق 210 نقاط. تُحسب الأوراق المستبعدة للمعلن ويفوز بأكثر من 105 نقاط. تحصل جهة الدفاع على بقية الرزمة وتفوز معًا إذا حقق المعلن 105 نقاط أو أقل.",
       "game_ui_rules": "اختر مزايدة أو مرّر. تعرض الأزرار عدد الأوراق التي ستسحبها. المس ورقة مميزة عند الاستبعاد أو اللعب. تعرض الطاولة صاحب الدور والعقد ونقاط الطرفين والفائز بالأكلة السابقة.",
       "tutorial_strings": {
-        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points."
+        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.",
+        "Win the auction to play alone against the other two players. The soloist needs more than half the available card points.": "اربح المزاد للعب بمفردك ضد لاعبين آخرين. يحتاج عازف منفرد إلى أكثر من نصف نقاط البطاقة المتاحة.",
+        "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "اللاعب 1 · Dreier · اسحب 3. اختر العقد الذي يسمح للمعلن بسحب ثلاث بطاقات عمياء. أخذ هذه البطاقات يخلق قرار تجاهل لاحق.",
+        "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "اللاعب 2 · مرّر. تمرير بدلا من قبول عقد مع عدد أقل من البطاقات العمياء. يجب تحسين العرض الأعلى على العرض الحالي.",
+        "Player 3 · Pass. Higher bids draw fewer blind cards.": "اللاعب 3 · مرّر. المزايدة الأعلى تسحب أوراقًا أقل.",
+        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "اللاعب 1 · استبعد 3♥. استبعد أولًا أوراق النوع الأدنى من الملك."
       },
       "client_strings": {
         "all_pass": "مرّ الجميع. يلعب المقعد الأول عقد Dreier.",
@@ -1843,7 +1848,12 @@
       "game_logic_rules": "Drei Spieler, eine Geberunde mit je 16 Karten. Biete einmal und ziehe drei, zwei, eine oder keine der sechs Karten des Blinden (Dreier, Zweier, Einer oder Solo). Jedes Gebot muss höher sein als das vorige. Passen alle, spielt Platz 1 Dreier. Der Alleinspieler legt genauso viele Karten ab, wie er zieht, zuerst Farbkarten unter dem König. Erst wenn diese fehlen, darf er gewöhnliche Trümpfe ablegen. Könige und die Trümpfe 1, 21 und 22 sind geschützt. Der Alleinspieler spielt aus. Bediene die ausgespielte Farbe, sonst trumpfe, wenn möglich. Der höchste Trumpf sticht, sonst die höchste Karte der ausgespielten Farbe. Der Stichgewinner spielt aus. Die Kartenwerte ergeben zusammen 210 Punkte. Der Alleinspieler erhält seine abgelegten Karten und gewinnt mit mehr als 105 Punkten. Die Gegner erhalten den restlichen Blinden und gewinnen gemeinsam bei höchstens 105 Punkten des Alleinspielers.",
       "game_ui_rules": "Wähle ein Gebot oder passe. Die Gebote zeigen, wie viele Karten du ziehst. Tippe beim Ablegen oder Ausspielen auf eine markierte Karte. Der Tisch zeigt, wer am Zug ist, das Spiel, die Punkte beider Seiten und den Gewinner des letzten Stichs.",
       "tutorial_strings": {
-        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points."
+        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.",
+        "Win the auction to play alone against the other two players. The soloist needs more than half the available card points.": "Gewinnen Sie die Auktion, um allein gegen die beiden anderen Spieler zu spielen. Der Solist braucht mehr als die Hälfte der verfügbaren Kartenpunkte.",
+        "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "Spieler 1 · Dreier · 3 ziehen. Wählen Sie den Vertrag, der dem Alleinspieler drei Blindkarten ziehen lässt. Diese Karten zu nehmen, erzeugt eine spätere Abwurfentscheidung.",
+        "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "Spieler 2 · Passen. Übergeben Sie statt akzeptieren einen Vertrag mit weniger Blindkarten. Ein höheres Gebot muss auf das aktuelle Angebot zu verbessern.",
+        "Player 3 · Pass. Higher bids draw fewer blind cards.": "Spieler 3 · Passen. Höhere Gebote ziehen weniger Karten.",
+        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "Spieler 1 · 3♥ abwerfen. Lege zuerst Farbkarten unter dem König ab."
       },
       "client_strings": {
         "all_pass": "Alle passen. Platz 1 spielt Dreier.",
@@ -1885,7 +1895,12 @@
       "game_logic_rules": "Tres jugadores, una mano de 16 cartas por persona. Puja una vez para robar tres, dos, una o ninguna carta del pozo de seis (Dreier, Zweier, Einer o Solo). Cada puja debe superar la anterior. Si todos pasan, el primer puesto juega Dreier. El declarante descarta tantas cartas como roba, primero cartas de palo que no sean reyes. Solo puede descartar triunfos ordinarios si se le acaban esas cartas. Los reyes y los triunfos 1, 21 y 22 están protegidos. El declarante abre. Sigue el palo si puedes y, si no, juega triunfo si tienes. Gana el triunfo más alto o, si no hay, la carta más alta del palo de salida. Quien gana abre la baza siguiente. Las cartas suman 210 puntos. El declarante cuenta sus descartes y gana con más de 105 puntos. Los defensores cuentan el resto del pozo y ganan juntos si el declarante logra 105 puntos o menos.",
       "game_ui_rules": "Elige una puja o pasa. Los botones indican cuántas cartas robas. Al cambiar o jugar una carta, toca una carta marcada. La mesa muestra el turno, el contrato, los puntos de ambos bandos y quién ganó la última baza.",
       "tutorial_strings": {
-        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points."
+        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.",
+        "Win the auction to play alone against the other two players. The soloist needs more than half the available card points.": "Gana la subasta para jugar solo contra los otros dos jugadores. El solista necesita más de la mitad de los puntos de cartas disponibles.",
+        "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "Jugador 1 · Dreier · roba 3. Elija el contrato que permite al declarante sacar tres tarjetas ciegas. Tomar esas tarjetas crea una decisión de descarte posterior.",
+        "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "Jugador 2 · Pasar. Pase en lugar de aceptar un contrato con menos tarjetas ciegas. Una oferta más alta tiene que mejorar en la oferta actual.",
+        "Player 3 · Pass. Higher bids draw fewer blind cards.": "Jugador 3 · Pasar. Con una puja mayor se roban menos cartas.",
+        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "Jugador 1 · Descartar 3♥. Descarta primero cartas de palo bajo el rey."
       },
       "client_strings": {
         "all_pass": "Todos pasan. Empieza Dreier en el primer puesto.",
@@ -1927,7 +1942,12 @@
       "game_logic_rules": "Trois joueurs, une donne de 16 cartes chacun. Enchérissez une fois pour tirer trois, deux, une ou zéro carte du talon de six cartes (Dreier, Zweier, Einer ou Solo). Chaque enchère doit dépasser la précédente. Si tout le monde passe, le premier siège joue Dreier. Le preneur écarte autant de cartes qu’il en tire, en commençant par les cartes de couleur autres que les rois. Il peut écarter des atouts ordinaires seulement si ces cartes sont épuisées. Les rois et les atouts 1, 21 et 22 sont protégés. Le preneur entame. Fournissez la couleur si possible, sinon coupez si vous le pouvez. Le plus fort atout gagne le pli, sinon la plus forte carte de la couleur demandée. Le gagnant entame le pli suivant. Le total vaut 210 points. Le preneur compte son écart et gagne au-delà de 105 points. La défense compte le reste du talon et gagne ensemble si le preneur marque au plus 105 points.",
       "game_ui_rules": "Choisissez une enchère ou passez. Les boutons indiquent combien de cartes vous tirez. Touchez une carte marquée pour l’écarter ou la jouer. La table indique le tour, le contrat, les points des deux camps et le gagnant du dernier pli.",
       "tutorial_strings": {
-        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points."
+        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.",
+        "Win the auction to play alone against the other two players. The soloist needs more than half the available card points.": "Gagnez la vente aux enchères pour jouer seul contre les deux autres joueurs. Le soliste a besoin de plus de la moitié des points de carte disponibles.",
+        "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "Joueur 1 · Dreier · piochez 3. Choisissez le contrat qui permet au déclarant de dessiner trois cartes aveugles. Prendre ces cartes crée une décision de rejet ultérieure.",
+        "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "Joueur 2 · Passer. Passons plutôt qu'accepter un contrat avec moins de cartes aveugles. Une offre plus élevée doit améliorer l'offre actuelle.",
+        "Player 3 · Pass. Higher bids draw fewer blind cards.": "Joueur 3 · Passer. Une enchère plus haute donne moins de cartes.",
+        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "Joueur 1 · Écarter 3♥. Écartez d’abord les cartes de couleur sous le roi."
       },
       "client_strings": {
         "all_pass": "Tous passent. La première place joue Dreier.",
@@ -1969,7 +1989,12 @@
       "game_logic_rules": "तीन खिलाड़ी, एक डील, हर खिलाड़ी को 16 पत्ते। छह पत्तों के तल से तीन, दो, एक या शून्य पत्ते लेने के लिए एक बार बोली लगाएँ (Dreier, Zweier, Einer या Solo)। नई बोली पिछली से ऊँची होनी चाहिए। सबके पास करने पर पहली सीट Dreier खेलेगी। घोषक जितने पत्ते लेता है उतने छोड़ता है, पहले बादशाह से नीचे के सूट पत्ते। वे खत्म होने पर ही साधारण तुरुप छोड़े जा सकते हैं। बादशाह और तुरुप 1, 21 और 22 सुरक्षित हैं। घोषक पहले चलता है। हो सके तो वही सूट खेलें, वरना तुरुप हो तो उसे खेलें। सबसे ऊँचा तुरुप चाल जीतता है; तुरुप न हो तो पहले सूट का सबसे ऊँचा पत्ता जीतता है। जीतने वाला अगली चाल शुरू करता है। कुल 210 अंक हैं। छोड़े गए पत्ते घोषक के हैं और उसे जीतने के लिए 105 से ज़्यादा अंक चाहिए। बाकी तल रक्षकों के खाते में जाता है और घोषक के 105 या कम अंकों पर दोनों रक्षक जीतते हैं।",
       "game_ui_rules": "बोली चुनें या पास करें। बटन दिखाते हैं कि कितने पत्ते मिलेंगे। पत्ता छोड़ने या खेलने के लिए हाइलाइट किए गए पत्ते पर टैप करें। मेज़ पर बारी, करार, दोनों पक्षों के अंक और पिछली चाल का विजेता दिखता है।",
       "tutorial_strings": {
-        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points."
+        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.",
+        "Win the auction to play alone against the other two players. The soloist needs more than half the available card points.": "यह एक ऐसा कार्ड है जिसे “एक ही बार ” तैयार किया गया है ।",
+        "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "खिलाड़ी 1 · Dreier · 3 पत्ते लें. जो सौदा घोषित करनेवाला तीन अंधा कार्ड बनाता है उसे चुनें ।",
+        "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "खिलाड़ी 2 · पास. एक उच्च उपदेश को वर्तमान प्रस्ताव में सुधार करना पड़ता है ।",
+        "Player 3 · Pass. Higher bids draw fewer blind cards.": "खिलाड़ी 3 · पास. ऊँची बोली में तल से कम पत्ते मिलते हैं।",
+        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "खिलाड़ी 1 · 3♥ छोड़ें. पहले बादशाह से नीचे के सूट पत्ते छोड़ें।"
       },
       "client_strings": {
         "all_pass": "सबने पास किया। पहली सीट Dreier खेलेगी।",
@@ -2011,7 +2036,12 @@
       "game_logic_rules": "Três jogadores, uma mão de 16 cartas para cada um. Dê um lance para comprar três, duas, uma ou nenhuma carta da reserva de seis (Dreier, Zweier, Einer ou Solo). Cada lance deve superar o anterior. Se todos passarem, o primeiro lugar joga Dreier. O declarante descarta tantas cartas quantas comprar, primeiro cartas de naipe que não sejam reis. Só pode descartar trunfos comuns se essas cartas acabarem. Reis e trunfos 1, 21 e 22 são protegidos. O declarante abre. Siga o naipe se puder; caso contrário, jogue trunfo se tiver. O maior trunfo ganha a vaza ou, se não houver, a carta mais alta do naipe de saída. Quem vence abre a vaza seguinte. As cartas somam 210 pontos. O declarante conta os descartes e vence com mais de 105 pontos. Os defensores contam o resto da reserva e vencem juntos se o declarante fizer até 105 pontos.",
       "game_ui_rules": "Escolha um lance ou passe. Os botões indicam quantas cartas você compra. Para trocar ou jogar uma carta, toque numa carta marcada. A mesa mostra a vez, o contrato, os pontos dos dois lados e quem ganhou a última vaza.",
       "tutorial_strings": {
-        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points."
+        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.",
+        "Win the auction to play alone against the other two players. The soloist needs more than half the available card points.": "Ganhe o leilão para jogar sozinho contra os outros dois jogadores. O solista precisa de mais da metade dos pontos de cartas disponíveis.",
+        "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "Jogador 1 · Dreier · compre 3. Escolha o contrato que permite ao declarante desenhar três cartas cegas. Tomar essas cartas cria uma decisão de descarte posterior.",
+        "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "Jogador 2 · Passar. Passar em vez de aceitar um contrato com menos cartões cegos. Uma oferta mais alta tem que melhorar a oferta atual.",
+        "Player 3 · Pass. Higher bids draw fewer blind cards.": "Jogador 3 · Passar. Lances mais altos dão menos cartas.",
+        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "Jogador 1 · Descartar 3♥. Descarte primeiro cartas de naipe abaixo do rei."
       },
       "client_strings": {
         "all_pass": "Todos passam. O primeiro lugar joga Dreier.",
@@ -2053,7 +2083,12 @@
       "game_logic_rules": "三人打一局，每人 16 张牌。每人叫牌一次，从六张底牌中抽三张、两张、一张或零张（Dreier、Zweier、Einer 或 Solo）。叫牌必须高于前一次叫牌。若全员过牌，由首位按 Dreier 出战。庄家弃掉与抽取数相同的牌，优先弃低于国王的花色牌，用尽后才可弃普通主牌。国王及 1、21、22 号主牌不得弃。庄家首攻。有领出花色须跟花色，缺门且有主牌须打主牌。以最高主牌赢墩，无主牌则以领出花色的最高牌赢墩。赢墩者领出下一墩。全副牌共 210 分。庄家的弃牌计入其得分，超过 105 分即获胜。未用底牌计入防守方，庄家得分不超过 105 时两名防守者共同获胜。",
       "game_ui_rules": "选择叫牌或过牌。按钮显示抽取的牌数。换牌或出牌时，点击高亮的牌。牌桌显示当前行动者、定约、双方牌分和上一墩的赢家。",
       "tutorial_strings": {
-        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "单局。竞叫后从底牌取至多三张，再弃相同张数。跟花色，缺门时有主牌须打主。庄家取得过半牌分即获胜。"
+        "Single deal. Bid to take up to three cards from the blind and discard the same number. Follow suit or trump when void. The declarer needs more than half the card points.": "单局。竞叫后从底牌取至多三张，再弃相同张数。跟花色，缺门时有主牌须打主。庄家取得过半牌分即获胜。",
+        "Win the auction to play alone against the other two players. The soloist needs more than half the available card points.": "独唱者需要一半以上的卡点",
+        "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.": "玩家 1 · Dreier · 抽 3 张. 选择让声明者绘制三张盲卡的合同。 拿走这些盲卡后, 就会做出放弃决定 。",
+        "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.": "玩家 2 · 跳过. 超过合同的牌数,不能少发盲人卡,而接受合同,要改进目前的报价,要出价要高一些。",
+        "Player 3 · Pass. Higher bids draw fewer blind cards.": "玩家 3 · 跳过. 叫牌越高，抽取的底牌越少。",
+        "Player 1 · Discard 3♥. Discard suit cards below kings first.": "玩家 1 · 弃掉 3♥. 优先弃低于国王的花色牌。"
       },
       "client_strings": {
         "all_pass": "全员过牌。首位按 Dreier 出战。",
@@ -2090,5 +2125,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dreierles"
+  "game_addition_request_id_and_secret": "unpublished-example-dreierles",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the auction to play alone against the other two players. The soloist needs more than half the available card points."
+      },
+      {
+        "text": "Player 1 · Dreier · draw 3. Choose the contract that lets the declarer draw three blind cards. Taking those cards creates a later discard decision.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "text": "Player 2 · Pass. Pass rather than accepting a contract with fewer blind cards. A higher bid has to improve on the current offer.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 3 · Pass. Higher bids draw fewer blind cards.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 1 · Discard 3♥. Discard suit cards below kings first.",
+        "move": {
+          "discard": 17
+        }
+      }
+    ]
+  }
 }

@@ -1169,7 +1169,11 @@
       "game_logic_rules": "Siembra desde tus seis hoyos en sentido antihorario, saltando el almacén rival. Terminar en tu almacén da otro turno. Al terminar en un hoyo propio vacío, captura el opuesto. Si un lado queda vacío, recoge las semillas restantes. Gana la mayoría; a los 300 turnos se recoge y puntúa.",
       "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
       "tutorial_strings": {
-        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "Siembra desde tus seis hoyos en sentido antihorario, saltando el almacén rival. Terminar en tu almacén da otro turno. Al terminar en un hoyo propio vacío, captura el opuesto. Si un lado queda vacío, recoge las semillas restantes. Gana la mayoría; a los 300 turnos se recoge y puntúa."
+        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "Siembra desde tus seis hoyos en sentido antihorario, saltando el almacén rival. Terminar en tu almacén da otro turno. Al terminar en un hoyo propio vacío, captura el opuesto. Si un lado queda vacío, recoge las semillas restantes. Gana la mayoría; a los 300 turnos se recoge y puntúa.",
+        "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "Recoge más semillas en tu tienda. Cuenta desde un pozo antes de elegirlo para saber dónde aterrizará su semilla final.",
+        "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "Levanta las cuatro semillas del segundo hoyo y sembralas una por una. El hoyo vaciado y los vecinos más llenos muestran la ruta.",
+        "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "El oponente siembra por su lado. Se utiliza la misma ruta circular, pero cada jugador salta la tienda del otro jugador.",
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "El siguiente hoyo ahora contiene cinco semillas porque la siembra anterior añadió una. Recuérdela antes de predecir el punto de aterrizaje."
       },
       "client_strings": {
         "title": "Mancala (Kalah)",
@@ -1190,7 +1194,11 @@
       "game_logic_rules": "Semez depuis vos six trous dans le sens inverse des aiguilles, sans le grenier adverse. Finir dans votre grenier donne un tour. Finir dans un trou vide à vous capture le trou opposé. Videz les trous restants quand un côté est vide. La majorité gagne ; après 300 tours, ramassez et comptez.",
       "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
       "tutorial_strings": {
-        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "Semez depuis vos six trous dans le sens inverse des aiguilles, sans le grenier adverse. Finir dans votre grenier donne un tour. Finir dans un trou vide à vous capture le trou opposé. Videz les trous restants quand un côté est vide. La majorité gagne ; après 300 tours, ramassez et comptez."
+        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "Semez depuis vos six trous dans le sens inverse des aiguilles, sans le grenier adverse. Finir dans votre grenier donne un tour. Finir dans un trou vide à vous capture le trou opposé. Videz les trous restants quand un côté est vide. La majorité gagne ; après 300 tours, ramassez et comptez.",
+        "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "Recueillir plus de graines dans votre magasin. Comptez dans une fosse avant de le choisir afin que vous sachiez où sa graine finale atterrira.",
+        "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "Soulevez les quatre graines du deuxième puits et les semez une par une. Le puits vidé et les voisins plus pleins montrent le chemin.",
+        "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "L'adversaire se reproduit de son côté. Le même chemin circulaire est utilisé, mais chaque joueur saute le magasin de l'autre joueur.",
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "La fosse suivante contient maintenant cinq graines parce que le semis plus tôt en a ajouté une. Recomptez-la avant de prédire le lieu d'atterrissage."
       },
       "client_strings": {
         "title": "Mancala (Kalah)",
@@ -1211,7 +1219,11 @@
       "game_logic_rules": "Verteile aus deinen sechs Mulden gegen den Uhrzeigersinn und überspringe den gegnerischen Speicher. Im eigenen Speicher erhältst du einen weiteren Zug. Ende in einer eigenen leeren Mulde: fange die gegenüberliegenden Steine. Ist eine Seite leer, sammle den Rest. Die Mehrheit gewinnt; nach 300 Zügen wird abgerechnet.",
       "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
       "tutorial_strings": {
-        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "Verteile aus deinen sechs Mulden gegen den Uhrzeigersinn und überspringe den gegnerischen Speicher. Im eigenen Speicher erhältst du einen weiteren Zug. Ende in einer eigenen leeren Mulde: fange die gegenüberliegenden Steine. Ist eine Seite leer, sammle den Rest. Die Mehrheit gewinnt; nach 300 Zügen wird abgerechnet."
+        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "Verteile aus deinen sechs Mulden gegen den Uhrzeigersinn und überspringe den gegnerischen Speicher. Im eigenen Speicher erhältst du einen weiteren Zug. Ende in einer eigenen leeren Mulde: fange die gegenüberliegenden Steine. Ist eine Seite leer, sammle den Rest. Die Mehrheit gewinnt; nach 300 Zügen wird abgerechnet.",
+        "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "Sammle mehr Samen in deinem Laden. Zähle aus einer Grube, bevor du sie wählst, damit du weißt, wo ihr letzter Samen landet.",
+        "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "Heben Sie die vier Samen aus der zweiten Grube und säen Sie sie eins nach dem anderen. Die geleerte Grube und vollere Nachbarn zeigen die Route.",
+        "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "Der Gegner sät von seiner Seite. Der gleiche kreisförmige Weg wird verwendet, aber jeder Spieler überspringt den Speicher des anderen Spielers.",
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "Die nächste Grube enthält nun fünf Samen, weil die frühere Aussaat einen hinzugefügt hat. Zählen Sie sie vor der Vorhersage der Landestelle."
       },
       "client_strings": {
         "title": "Mancala (Kalah)",
@@ -1232,7 +1244,11 @@
       "game_logic_rules": "Semeie dos seus seis buracos no sentido anti-horário, pulando o depósito rival. Terminar no seu depósito dá outra vez. Termine num buraco seu vazio para capturar o oposto. Recolha o resto quando um lado esvaziar. Mais sementes vence; após 300 turnos, recolha e conte.",
       "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
       "tutorial_strings": {
-        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "Semeie dos seus seis buracos no sentido anti-horário, pulando o depósito rival. Terminar no seu depósito dá outra vez. Termine num buraco seu vazio para capturar o oposto. Recolha o resto quando um lado esvaziar. Mais sementes vence; após 300 turnos, recolha e conte."
+        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "Semeie dos seus seis buracos no sentido anti-horário, pulando o depósito rival. Terminar no seu depósito dá outra vez. Termine num buraco seu vazio para capturar o oposto. Recolha o resto quando um lado esvaziar. Mais sementes vence; após 300 turnos, recolha e conte.",
+        "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "Recolha mais sementes em sua loja. Conte de um poço antes de escolhê-lo para que você saiba onde a sua semente final vai pousar.",
+        "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "Levante as quatro sementes do segundo poço e semeá-las um por um. O poço esvaziado e os vizinhos mais cheios mostram o caminho.",
+        "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "O oponente semeia do seu lado. O mesmo caminho circular é usado, mas cada jogador pula a loja do outro jogador.",
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "O próximo poço agora contém cinco sementes porque a semeadura anterior adicionado uma. Recontar antes de prever o ponto de aterragem."
       },
       "client_strings": {
         "title": "Mancala (Kalah)",
@@ -1253,7 +1269,11 @@
       "game_logic_rules": "从己方六坑逆时针撒子，跳过对方仓库。最后一子落入己仓可再走。落入己方空坑时吃掉对面棋子。一侧空后收取余子。多者获胜；300回合后收子计分。",
       "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
       "tutorial_strings": {
-        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "从己方六坑逆时针撒子，跳过对方仓库。最后一子落入己仓可再走。落入己方空坑时吃掉对面棋子。一侧空后收取余子。多者获胜；300回合后收子计分。"
+        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "从己方六坑逆时针撒子，跳过对方仓库。最后一子落入己仓可再走。落入己方空坑时吃掉对面棋子。一侧空后收取余子。多者获胜；300回合后收子计分。",
+        "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "在你的商店里收集更多的种子。 在选择种子之前从坑中计数, 这样你就能知道最终种子会落到哪里。",
+        "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "将四个种子从第二个坑中拔出,一个一个地播种。 清空的坑和更宽阔的邻居们展示了道路。",
+        "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "对手从他们的侧边种出。 使用相同的圆形路径, 但每个玩家跳过对方的仓库 。",
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "下一个坑现在有五个种子,因为早先播种的种子增加了一个。在预测着陆点之前,再算一下。"
       },
       "client_strings": {
         "title": "卡拉棋",
@@ -1274,7 +1294,11 @@
       "game_logic_rules": "अपने छह गड्ढों से वामावर्त बीज बाँटें, विरोधी भंडार छोड़ें। अपने भंडार में अंत पर फिर खेलें। अपने खाली गड्ढे में अंत पर सामने के बीज लें। एक ओर खाली होने पर शेष बीज समेटें। अधिक बीज जीतते हैं; 300 बारी पर समेटकर गिनें।",
       "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
       "tutorial_strings": {
-        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "अपने छह गड्ढों से वामावर्त बीज बाँटें, विरोधी भंडार छोड़ें। अपने भंडार में अंत पर फिर खेलें। अपने खाली गड्ढे में अंत पर सामने के बीज लें। एक ओर खाली होने पर शेष बीज समेटें। अधिक बीज जीतते हैं; 300 बारी पर समेटकर गिनें।"
+        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "अपने छह गड्ढों से वामावर्त बीज बाँटें, विरोधी भंडार छोड़ें। अपने भंडार में अंत पर फिर खेलें। अपने खाली गड्ढे में अंत पर सामने के बीज लें। एक ओर खाली होने पर शेष बीज समेटें। अधिक बीज जीतते हैं; 300 बारी पर समेटकर गिनें।",
+        "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "उसे चुनने से पहले कि उसका आखिरी बीज कहाँ रहेगा, उस बारे में सोचिए ।",
+        "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "दूसरे गड़हे से चार बीज खोलकर एक ही में बो दो; खाली स्थान और अन्य पड़ोसी मार्ग दिखाते हैं।",
+        "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "विरोधी जो उनके पक्ष से निकलता है, वह बाह्य पथ उपयोग में आता है, परन्तु हर खिलाड़ी खिलाड़ी के लिए दूसरा खिलाड़ी चलता है.",
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "अगली मंज़िल अब पाँच बीज हैं, क्योंकि पहले बीज बोने से पहले एक औरत ने बोया था ।"
       },
       "client_strings": {
         "title": "मंकला",
@@ -1295,7 +1319,11 @@
       "game_logic_rules": "وزّع من حفرك الست عكس الساعة متجاوزًا مخزن الخصم. النهاية في مخزنك تمنح دورًا آخر. النهاية في حفرة لك فارغة تأسر المقابلة. اجمع الباقي عند فراغ جانب. الأكثر بذورًا يفوز؛ بعد 300 دور تُجمع وتُحسب.",
       "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
       "tutorial_strings": {
-        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "وزّع من حفرك الست عكس الساعة متجاوزًا مخزن الخصم. النهاية في مخزنك تمنح دورًا آخر. النهاية في حفرة لك فارغة تأسر المقابلة. اجمع الباقي عند فراغ جانب. الأكثر بذورًا يفوز؛ بعد 300 دور تُجمع وتُحسب."
+        "Sow from your six pits counterclockwise, skipping the opponent’s store. Finish in your store for another turn. Capture from the opposite pit when ending in your empty pit. Sweep remaining seeds when one side empties. Most seeds wins; at 300 turns sweep and score.": "وزّع من حفرك الست عكس الساعة متجاوزًا مخزن الخصم. النهاية في مخزنك تمنح دورًا آخر. النهاية في حفرة لك فارغة تأسر المقابلة. اجمع الباقي عند فراغ جانب. الأكثر بذورًا يفوز؛ بعد 300 دور تُجمع وتُحسب.",
+        "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land.": "جمع المزيد من البذور في متجرك. عد من حفرة قبل اختياره حتى تعرف أين ستهبط بذرته النهائية.",
+        "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.": "ارفع البذور الأربعة من الحفرة الثانية وزرعها واحدة تلو الأخرى. تظهر الحفرة الفارغة والجيران الأكثر اكتمالا الطريق.",
+        "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.": "الخصم يزرع من جانبهم. يتم استخدام نفس المسار الدائري ، ولكن كل لاعب يتخطى متجر اللاعب الآخر.",
+        "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.": "الحفرة التالية تحتوي الآن على خمس بذور لأن البذر السابق أضاف واحدة. أعد حسابها قبل التنبؤ بمكان الهبوط."
       },
       "client_strings": {
         "title": "منقلة",
@@ -1310,5 +1338,30 @@
         "score": "{a} : {b}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect more seeds in your store. Count from a pit before choosing it so you know where its final seed will land."
+      },
+      {
+        "text": "Lift the four seeds from the second pit and sow them one by one. The emptied pit and fuller neighbors show the route.",
+        "move": {
+          "pit": 1
+        }
+      },
+      {
+        "text": "The opponent sows from their side. The same circular path is used, but each player skips the other player's store.",
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "text": "The next pit now holds five seeds because the earlier sowing added one. Recount it before predicting the landing spot.",
+        "move": {
+          "pit": 2
+        }
+      }
+    ]
   }
 }

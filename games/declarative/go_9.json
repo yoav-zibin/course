@@ -4568,7 +4568,13 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "Las negras empiezan. Por turnos, coloca una piedra en una intersección vacía. Las piedras del mismo color se conectan por las líneas. Captura un grupo rival al ocupar su último punto vacío adyacente. Tras las capturas, tu grupo debe tener un punto vacío adyacente y la posición no puede repetirse. Tras dos pases seguidos, acordad los grupos muertos o reanudad el juego. Cada piedra viva vale un punto. Un grupo conectado de puntos vacíos solo cuenta como territorio si todas las piedras que lo bordean son de tu color. Cada punto vacío del grupo vale un punto. Las blancas reciben 7,5 puntos de compensación (komi).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Toca un círculo para colocar una piedra. Pasa cuando quieras puntuar. Dos pases abren el recuento. Toca una piedra para marcar o restaurar su grupo. Ambos deben aceptar la misma puntuación. Si hay dudas sobre un grupo, reanuda la partida y captúralo. La computadora reanuda la partida si marcas sus piedras como muertas."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Toca un círculo para colocar una piedra. Pasa cuando quieras puntuar. Dos pases abren el recuento. Toca una piedra para marcar o restaurar su grupo. Ambos deben aceptar la misma puntuación. Si hay dudas sobre un grupo, reanuda la partida y captúralo. La computadora reanuda la partida si marcas sus piedras como muertas.",
+        "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears.": "Rodea territorio y mantén vivos tus grupos de piedras. Un grupo queda capturado cuando pierde su última intersección vacía adyacente, llamada libertad.",
+        "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "Colocar en B8. El negro juega B8, una línea desde la esquina. Se lleva un posible punto de escape para cualquier piedra blanca a lo largo del borde superior.",
+        "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "Colocar en B9. Blanco intenta B9. El borde limita sus libertades a A9 y C9, ya que B8 ya está ocupado.",
+        "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "Colocar en C9. El blanco ahora tiene una sola libertad, A9. Esta amenaza de captura inmediata se llama atari.",
+        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "Colocar en A9. Blanco se extiende a A9 para conectar las dos piedras. Ahora comparten una última libertad en A8.",
+        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "Colocar en A8. Los rellenos negros A8. Ambas piedras blancas conectadas desaparecen juntas. Cuenta vecinos vacíos a lo largo de las líneas para ver por qué el espacio diagonal no pudo salvarlos."
       }
     },
     "fr": {
@@ -4625,7 +4631,13 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "Noir commence. À tour de rôle, posez une pierre sur une intersection libre. Les pierres de même couleur se relient le long des lignes. Capturez un groupe adverse en occupant sa dernière intersection libre adjacente. Après les captures, votre groupe doit garder une liberté et la position ne peut pas se répéter. Après deux passes, convenez des groupes morts ou reprenez la partie. Chaque pierre vivante vaut un point. Un groupe d’intersections libres reliées ne compte comme territoire que si toutes les pierres qui le bordent sont de votre couleur. Chaque intersection libre de ce groupe vaut un point. Blanc reçoit 7,5 points de compensation (komi).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Touchez un cercle pour poser une pierre. Passez quand vous êtes prêt à compter. Deux passes ouvrent le décompte. Touchez une pierre pour marquer ou rétablir son groupe. Les deux joueurs doivent accepter le même score. En cas de désaccord, reprenez le jeu et capturez le groupe. L’ordinateur reprend le jeu si vous marquez ses pierres comme mortes."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Touchez un cercle pour poser une pierre. Passez quand vous êtes prêt à compter. Deux passes ouvrent le décompte. Touchez une pierre pour marquer ou rétablir son groupe. Les deux joueurs doivent accepter le même score. En cas de désaccord, reprenez le jeu et capturez le groupe. L’ordinateur reprend le jeu si vous marquez ses pierres comme mortes.",
+        "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears.": "Entourez du territoire et gardez vos pierres en vie. Un groupe est capturé lorsqu’il perd sa dernière intersection voisine libre, qu’on appelle une liberté.",
+        "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "Jouer en B8. Black joue B8, une ligne dans le coin. Il enlève un point d'évasion possible pour toute pierre blanche le long du bord supérieur.",
+        "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "Jouer en B9. White tente B9. Le bord limite ses libertés à A9 et C9, puisque B8 est déjà occupé.",
+        "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "Jouer en C9. Black ferme C9. White n'a plus qu'une seule liberté, A9. Cette menace immédiate de capture est appelée atari.",
+        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "Jouer en A9. Le blanc s'étend jusqu'à l'A9 pour relier les deux pierres.",
+        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "Jouer en A8. Les deux pierres blanches reliées disparaissent ensemble. Comptez les voisins vides le long des lignes pour voir pourquoi l'espace diagonal ne pouvait pas les sauver."
       }
     },
     "de": {
@@ -4682,7 +4694,13 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "Schwarz beginnt. Setzt abwechselnd einen Stein auf einen freien Schnittpunkt. Gleichfarbige Steine sind entlang der Linien verbunden. Besetze die letzte benachbarte Freiheit einer gegnerischen Gruppe, um sie zu schlagen. Nach dem Schlagen muss deine Gruppe eine Freiheit haben und die Stellung darf sich nicht wiederholen. Einigt euch nach zwei Pässen auf tote Gruppen oder spielt weiter. Jeder lebende Stein zählt einen Punkt. Eine zusammenhängende Gruppe freier Punkte zählt nur dann als Gebiet, wenn alle angrenzenden Steine deine Farbe haben. Jeder freie Punkt darin zählt einen Punkt. Weiß erhält 7,5 Zusatzpunkte (Komi).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Tippe auf einen Ring, um einen Stein zu setzen. Passe, wenn du werten willst. Nach zwei Pässen beginnt die Wertung. Tippe auf einen Stein, um seine Gruppe zu markieren oder wiederherzustellen. Beide müssen dieselbe Wertung annehmen. Spielt bei Uneinigkeit weiter und fangt die Gruppe. Der Computer spielt weiter, wenn du seine Steine als tot markierst."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Tippe auf einen Ring, um einen Stein zu setzen. Passe, wenn du werten willst. Nach zwei Pässen beginnt die Wertung. Tippe auf einen Stein, um seine Gruppe zu markieren oder wiederherzustellen. Beide müssen dieselbe Wertung annehmen. Spielt bei Uneinigkeit weiter und fangt die Gruppe. Der Computer spielt weiter, wenn du seine Steine als tot markierst.",
+        "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears.": "Umschließe Gebiet und halte deine Steine am Leben. Eine Gruppe wird geschlagen, wenn sie ihren letzten freien Nachbarpunkt verliert, ihre letzte Freiheit.",
+        "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "Auf B8 setzen. Schwarz spielt B8, eine Linie in von der Ecke. Es nimmt einen möglichen Fluchtpunkt für jeden weißen Stein entlang der oberen Kante.",
+        "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "Auf B9 setzen. Weiß versucht B9. Der Rand begrenzt seine Freiheiten auf A9 und C9, da B8 bereits besetzt ist.",
+        "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "Auf C9 setzen. Schwarz schließt C9. Weiß hat jetzt nur noch eine Freiheit, A9. Diese unmittelbare Fangdrohung wird Atari genannt.",
+        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "Auf A9 setzen. Weiß erstreckt sich bis A9, um die beiden Steine zu verbinden. Sie teilen jetzt eine letzte Freiheit bei A8.",
+        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "Auf A8 setzen. Schwarz füllt A8. Beide miteinander verbundenen weißen Steine verschwinden zusammen. Zählen Sie leere Nachbarn entlang der Linien, um zu sehen, warum diagonalen Raum konnte sie nicht retten."
       }
     },
     "pt": {
@@ -4739,7 +4757,13 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "As pretas começam. Alternem a colocação de uma pedra em uma interseção livre. Pedras da mesma cor se ligam pelas linhas. Capture um grupo rival ocupando seu último ponto vazio adjacente. Após as capturas, seu grupo precisa ter um ponto vazio adjacente e a posição não pode se repetir. Após dois passes seguidos, concordem sobre os grupos mortos ou retomem o jogo. Cada pedra viva vale um ponto. Um grupo conectado de pontos vazios só conta como território se todas as pedras que o cercam forem da sua cor. Cada ponto vazio nesse grupo vale um ponto. As brancas recebem 7,5 pontos extras (komi).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Toque em um círculo para colocar uma pedra. Passe quando quiser contar os pontos. Dois passes iniciam a contagem. Toque em uma pedra para marcar ou restaurar seu grupo. Ambos precisam aceitar o mesmo placar. Se houver dúvida sobre um grupo, retome o jogo e capture-o no tabuleiro. O computador retoma a partida se você marcar as pedras dele como mortas."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Toque em um círculo para colocar uma pedra. Passe quando quiser contar os pontos. Dois passes iniciam a contagem. Toque em uma pedra para marcar ou restaurar seu grupo. Ambos precisam aceitar o mesmo placar. Se houver dúvida sobre um grupo, retome o jogo e capture-o no tabuleiro. O computador retoma a partida se você marcar as pedras dele como mortas.",
+        "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears.": "Cerque território e mantenha vivas suas pedras. Um grupo é capturado quando perde sua última interseção vizinha vazia, chamada de liberdade.",
+        "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "Jogar em B8. Preto joga B8, uma linha no canto. Ele tira um possível ponto de escape para qualquer pedra branca ao longo da borda superior.",
+        "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "Jogar em B9. Branco tenta B9. A borda limita suas liberdades para A9 e C9, uma vez que B8 já está ocupado.",
+        "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "Jogar em C9. Preto fecha C9. Branco agora tem apenas uma liberdade, A9. Esta ameaça de captura imediata é chamada atari.",
+        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "Jogar em A9. Branco estende-se para A9 para ligar as duas pedras. Agora compartilham uma última liberdade em A8.",
+        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "Jogar em A8. Preto preto preenche A8. Ambas pedras brancas conectadas desaparecem juntas. Contar vizinhos vazios ao longo das linhas para ver por que o espaço diagonal não poderia salvá-las."
       }
     },
     "zh": {
@@ -4796,7 +4820,13 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "黑先白后，轮流在空交叉点落子。沿线相邻的同色棋子连成一块，填掉对方棋块最后一口气即可提子。提子后，己方落子棋块必须有气，且不得重现先前的局面。连续两次停着后，双方确认死子或继续对局。每颗活子计一分。一片相连的空点只有在与它相邻的棋子都是己方棋子时，才算己方的地盘。地盘中的每个空点计一分。白方贴 7.5 分。",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "点击圆圈落子。准备数子时可以停一手。连续两次停一手后开始计分。点击棋子可标记或恢复整块棋。双方须同意同一结果。若有争议，请继续对弈，在棋盘上提掉该棋块。若你标记电脑的棋为死棋，电脑会继续对弈。"
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "点击圆圈落子。准备数子时可以停一手。连续两次停一手后开始计分。点击棋子可标记或恢复整块棋。双方须同意同一结果。若有争议，请继续对弈，在棋盘上提掉该棋块。若你标记电脑的棋为死棋，电脑会继续对弈。",
+        "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears.": "围出地盘，让自己的棋子存活。一块相连的棋子失去最后一口气，也就是最后一个紧邻的空交叉点时，就会被提走。",
+        "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "落子于 B8. 黑牌B8, 角落的一条线, 将上边缘任何白石的逃生点移走。",
+        "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "落子于 B9. 白试B9. 边缘限制其自由为A9和C9,因为B8已经有人占据。",
+        "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "落子于 C9. 黑黑C9. 白现在只有一个自由,A9. 即刻的抓捕威胁叫阿塔里",
+        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "落子于 A9. 白的延伸至 A9 连接两个石头, 现在他们在A8 拥有最后的自由。",
+        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "落子于 A8. 黑填黑填色 A8 。 连接的白色石头一起消失。 沿着线数空邻居, 了解对角空间为何无法拯救它们 。"
       }
     },
     "hi": {
@@ -4853,7 +4883,13 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "काले की पहली चाल है। बारी-बारी किसी खाली चौराहे पर गोटी रखें। एक रंग की गोटियाँ रेखाओं के साथ जुड़ती हैं। विरोधी समूह का आखिरी खाली पड़ोसी बिंदु भरकर उसे पकड़ें। पकड़ने के बाद आपके समूह का कोई पड़ोसी बिंदु खाली होना चाहिए और पुरानी स्थिति नहीं दोहराई जा सकती। लगातार दो पास के बाद मृत समूहों पर सहमति दें या खेल जारी रखें। हर जीवित गोटी का एक अंक है। जुड़े हुए खाली बिंदुओं का समूह तभी आपका क्षेत्र है, जब उसकी सीमा से लगी सभी गोटियाँ आपके रंग की हों। उस समूह के हर खाली बिंदु का एक अंक है। सफ़ेद को 7.5 अतिरिक्त अंक (कोमी) मिलते हैं।",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "गोटी रखने के लिए घेरे पर टैप करें। अंक गिनने के लिए तैयार हों तो पास करें। लगातार दो पास से गिनती शुरू होती है। पूरे समूह को मृत चिह्नित करने या वापस लाने के लिए उसकी गोटी पर टैप करें। दोनों खिलाड़ियों को एक ही स्कोर स्वीकार करना होगा। विवाद हो तो खेल जारी रखें और समूह को बोर्ड पर पकड़ें। कंप्यूटर की गोटियों को मृत चिह्नित करने पर वह खेल जारी रखता है।"
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "गोटी रखने के लिए घेरे पर टैप करें। अंक गिनने के लिए तैयार हों तो पास करें। लगातार दो पास से गिनती शुरू होती है। पूरे समूह को मृत चिह्नित करने या वापस लाने के लिए उसकी गोटी पर टैप करें। दोनों खिलाड़ियों को एक ही स्कोर स्वीकार करना होगा। विवाद हो तो खेल जारी रखें और समूह को बोर्ड पर पकड़ें। कंप्यूटर की गोटियों को मृत चिह्नित करने पर वह खेल जारी रखता है।",
+        "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears.": "इलाका घेरें और अपने पत्थरों को बचाएँ। जुड़े हुए पत्थरों के समूह के पास आखिरी खाली पड़ोसी बिंदु भी न बचे तो पूरा समूह पकड़ लिया जाता है।",
+        "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "B8 पर रखें. ब्लैक एवर्ट B8, कोने से एक लाइन. यह ऊपरी किनारे के साथ किसी भी सफेद पत्थर के लिए संभव भागने बिंदु ले जाता है.",
+        "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "B9 पर रखें. B9 और सी9 के लिए सीमा सीमा सीमा सीमा सीमा, क्योंकि B8 पहले ही व्यस्त है.",
+        "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "C9 पर रखें. ब्लैक बंद सी9. व्हाइट अब केवल एक ही स्वतंत्रता है, A9. यह तत्काल कैप्चर खतरा है जर को बुलाया जाता है.",
+        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "A9 पर रखें. अब वे A8 में एक अंतिम स्वतंत्रता का हिस्सा हैं.",
+        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "A8 पर रखें. ब्लैक ए8 में सफेद पत्थरों से जुड़े हुए दोनों ही टुकड़े एक - साथ गायब हो जाते हैं ।"
       }
     },
     "ar": {
@@ -4910,8 +4946,56 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "يبدأ الأسود. ضعوا بالتناوب حجرًا على تقاطع فارغ. تتصل أحجار اللون الواحد على امتداد الخطوط. لأسر مجموعة الخصم املأ آخر نقطة فارغة مجاورة لها. بعد الأسر يجب أن تبقى لمجموعتك نقطة مجاورة فارغة وألا يتكرر وضع سابق للوح. بعد تمريرين متتاليين اتفقوا على المجموعات الميتة أو استأنفوا اللعب. لكل حجر حي نقطة واحدة. تُحسب مجموعة متصلة من النقاط الفارغة ضمن منطقتك فقط إذا كانت كل الأحجار المحيطة بها من لونك. لكل نقطة فارغة في تلك المجموعة نقطة واحدة. يحصل الأبيض على 7.5 نقاط إضافية (كومي).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "اضغط على حلقة لوضع حجر. مرّر عندما تكون مستعدًا لحساب النقاط. يبدأ الحساب بعد تمريرين. اضغط على حجر لتحديد مجموعته كميتة أو إعادتها. يجب أن يقبل اللاعبان النتيجة نفسها. عند الخلاف استأنف اللعب وأسر المجموعة على اللوحة. يستأنف الحاسوب اللعب إذا حددت أحجاره كميتة."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "اضغط على حلقة لوضع حجر. مرّر عندما تكون مستعدًا لحساب النقاط. يبدأ الحساب بعد تمريرين. اضغط على حجر لتحديد مجموعته كميتة أو إعادتها. يجب أن يقبل اللاعبان النتيجة نفسها. عند الخلاف استأنف اللعب وأسر المجموعة على اللوحة. يستأنف الحاسوب اللعب إذا حددت أحجاره كميتة.",
+        "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears.": "أحط بالمناطق وحافظ على أحجارك. تُؤسر المجموعة عندما تفقد آخر نقطة فارغة مجاورة لها، وتُسمّى هذه النقطة حرية.",
+        "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.": "ضع عند B8. يلعب الأسود B8 ، سطر واحد من الزاوية. يأخذ بعيدا نقطة الهروب المحتملة لأي حجر أبيض على طول الحافة العليا.",
+        "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.": "ضع عند B9. الأبيض يحاول B9. الحد الأقصى لحافة الحريات إلى A9 و C9، منذ B8 المحتلة بالفعل.",
+        "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.": "ضع عند C9. الأسود يغلق C9. الأبيض الآن لديه حرية واحدة فقط ، A9. يسمى هذا التهديد الفوري للقبض على أتاري.",
+        "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.": "ضع عند A9. الأبيض يمتد إلى A9 لربط الحجرين. انهم الآن يشتركون في الحرية الأخيرة في A8.",
+        "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.": "ضع عند A8. الأسود يملأ A8. كلا الحجارة البيضاء المتصلة تختفي معا. عد الجيران فارغة على طول الخطوط لمعرفة لماذا الفضاء قطري لا يمكن حفظها."
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Surround territory and keep your stones alive. A group is captured when its last empty neighbor, called a liberty, disappears."
+      },
+      {
+        "text": "Place at B8. Black plays B8, one line in from the corner. It takes away a possible escape point for any white stone along the upper edge.",
+        "move": {
+          "action": "place",
+          "cell": 10
+        }
+      },
+      {
+        "text": "Place at B9. White tries B9. The edge limits its liberties to A9 and C9, since B8 is already occupied.",
+        "move": {
+          "action": "place",
+          "cell": 1
+        }
+      },
+      {
+        "text": "Place at C9. Black closes C9. White now has only one liberty, A9. This immediate capture threat is called atari.",
+        "move": {
+          "action": "place",
+          "cell": 2
+        }
+      },
+      {
+        "text": "Place at A9. White extends to A9 to connect the two stones. They now share one last liberty at A8.",
+        "move": {
+          "action": "place",
+          "cell": 0
+        }
+      },
+      {
+        "text": "Place at A8. Black fills A8. Both connected white stones disappear together. Count empty neighbors along the lines to see why diagonal space could not save them.",
+        "move": {
+          "action": "place",
+          "cell": 9
+        }
+      }
+    ]
   }
 }

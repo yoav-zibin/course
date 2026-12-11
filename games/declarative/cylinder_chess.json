@@ -4324,7 +4324,11 @@
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج الأسطوانة يلصق حافتي اللوحة اليسرى واليمنى معًا, لذا تستطيع القطع الالتفاف حول الجوانب. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج الأسطوانة يلصق حافتي اللوحة اليسرى واليمنى معًا, لذا تستطيع القطع الالتفاف حول الجوانب. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+        "Checkmate the opposing king. The right and left edges connect, so moves can cross the seam.": "كش ملك الملك المعارض. الحواف اليمنى واليسرى تتصل ، لذلك يمكن أن تتحرك عبر التماس.",
+        "Player 1 · Select piece on g1 → Move to h3\nWhite jumps the knight to h3, near the right edge. The adjacent file beyond h is a.": "اللاعب 1 · حدد القطعة على g1 → انتقل إلى h3\nالأبيض يقفز الفارس إلى h3 ، بالقرب من الحافة اليمنى. الملف المجاور وراء h هو a.",
+        "Player 2 · Select piece on a7 → Move to a6\nBlack advances the a-pawn. The a-file looks distant on a flat board but lies beside h on the cylinder.": "اللاعب 2 · حدد القطعة على a7 → انتقل إلى a6\nالأسود يتقدم على البيدق. يبدو الملف بعيدًا على لوحة مسطحة ولكنه يقع بجانب h على الأسطوانة.",
+        "Player 1 · Select piece on h3 → Move to a5\nThe knight jumps from h3 to a5 across the seam. It still travels two ranks and one file.": "اللاعب 1 · حدد القطعة على h3 → انتقل إلى a5\nالفارس يقفز من h3 إلى a5 عبر التماس. لا يزال يسافر صفين وملف واحد."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4365,7 +4369,11 @@
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "Zylinderschach klebt die linken und rechten Brettkanten zusammen, sodass Figuren um die Seiten herumziehen können. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "Zylinderschach klebt die linken und rechten Brettkanten zusammen, sodass Figuren um die Seiten herumziehen können. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+        "Checkmate the opposing king. The right and left edges connect, so moves can cross the seam.": "Schachmat den gegnerischen König. Die rechten und linken Kanten verbinden sich, so dass Bewegungen die Naht überqueren können.",
+        "Player 1 · Select piece on g1 → Move to h3\nWhite jumps the knight to h3, near the right edge. The adjacent file beyond h is a.": "Spieler 1 · Figur auf g1 auswählen → Nach h3 ziehen\nWeiß springt den Ritter zu h3, nahe dem rechten Rand. Die angrenzende Datei jenseits h ist a.",
+        "Player 2 · Select piece on a7 → Move to a6\nBlack advances the a-pawn. The a-file looks distant on a flat board but lies beside h on the cylinder.": "Spieler 2 · Figur auf a7 auswählen → Nach a6 ziehen\nSchwarz rückt die a-Pädchen. Die a-File sieht auf einem flachen Brett entfernt aus, liegt aber neben h auf dem Zylinder.",
+        "Player 1 · Select piece on h3 → Move to a5\nThe knight jumps from h3 to a5 across the seam. It still travels two ranks and one file.": "Spieler 1 · Figur auf h3 auswählen → Nach a5 ziehen\nDer Ritter springt von h3 auf a5 über die Naht. Er fährt immer noch zwei Ränge und eine Datei."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4406,7 +4414,11 @@
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez cilíndrico pega los bordes izquierdo y derecho del tablero, así que las piezas pueden rodear los lados. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez cilíndrico pega los bordes izquierdo y derecho del tablero, así que las piezas pueden rodear los lados. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+        "Checkmate the opposing king. The right and left edges connect, so moves can cross the seam.": "Jaque mate el rey contrario. Los bordes derecho e izquierdo se conectan, así que los movimientos pueden cruzar la costura.",
+        "Player 1 · Select piece on g1 → Move to h3\nWhite jumps the knight to h3, near the right edge. The adjacent file beyond h is a.": "Jugador 1 · Seleccionar pieza en g1 → Mover a h3\nBlanco salta el caballero a h3, cerca del borde derecho. La fila adyacente más allá de h es a.",
+        "Player 2 · Select piece on a7 → Move to a6\nBlack advances the a-pawn. The a-file looks distant on a flat board but lies beside h on the cylinder.": "Jugador 2 · Seleccionar pieza en a7 → Mover a a6\nEl negro avanza el bostezo. La a-file se ve distante en una tabla plana pero se encuentra junto a h en el cilindro.",
+        "Player 1 · Select piece on h3 → Move to a5\nThe knight jumps from h3 to a5 across the seam. It still travels two ranks and one file.": "Jugador 1 · Seleccionar pieza en h3 → Mover a a5\nEl caballero salta de h3 a a5 a través de la costura. Todavía viaja dos filas y un archivo."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4447,7 +4459,11 @@
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs cylindriques collent les bords gauche et droit du plateau, donc les pièces peuvent contourner les côtés. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs cylindriques collent les bords gauche et droit du plateau, donc les pièces peuvent contourner les côtés. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+        "Checkmate the opposing king. The right and left edges connect, so moves can cross the seam.": "Vérifiez le roi adverse. Les bords droit et gauche se connectent, donc les mouvements peuvent traverser la couture.",
+        "Player 1 · Select piece on g1 → Move to h3\nWhite jumps the knight to h3, near the right edge. The adjacent file beyond h is a.": "Joueur 1 · Choisir la pièce en g1 → Déplacer en h3\nLe blanc saute le chevalier à h3, près du bord droit. Le dossier adjacent au-delà h est a.",
+        "Player 2 · Select piece on a7 → Move to a6\nBlack advances the a-pawn. The a-file looks distant on a flat board but lies beside h on the cylinder.": "Joueur 2 · Choisir la pièce en a7 → Déplacer en a6\nLe noir avance le pion. Le dossier a semble lointain sur une planche plate mais se trouve à côté h sur le cylindre.",
+        "Player 1 · Select piece on h3 → Move to a5\nThe knight jumps from h3 to a5 across the seam. It still travels two ranks and one file.": "Joueur 1 · Choisir la pièce en h3 → Déplacer en a5\nLe chevalier saute de h3 à a5 à travers la couture. Il voyage encore deux rangs et un dossier."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4488,7 +4504,11 @@
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "सिलिंडर शतरंज बोर्ड के बाएँ और दाएँ किनारों को जोड़ देती है, इसलिए मोहरे किनारों के चारों ओर घूम सकते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "सिलिंडर शतरंज बोर्ड के बाएँ और दाएँ किनारों को जोड़ देती है, इसलिए मोहरे किनारों के चारों ओर घूम सकते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the opposing king. The right and left edges connect, so moves can cross the seam.": "विपरीत राजा की जांच करें। दाहिने और बाएं किनारों को जोड़ें, इसलिए आंदोलन सीम को पार कर सकते हैं।",
+        "Player 1 · Select piece on g1 → Move to h3\nWhite jumps the knight to h3, near the right edge. The adjacent file beyond h is a.": "खिलाड़ी 1 · g1 की गोटी चुनें → h3 पर चलें\nसफेद नायक को H3 पर कूदता है, दाहिने किनारे के पास। फ़ाइल H से परे है A।",
+        "Player 2 · Select piece on a7 → Move to a6\nBlack advances the a-pawn. The a-file looks distant on a flat board but lies beside h on the cylinder.": "खिलाड़ी 2 · a7 की गोटी चुनें → a6 पर चलें\nब्लैक ए-पाउन को आगे बढ़ाता है। A-फ़ाइल एक फ्लैट बोर्ड पर दूर दिखती है लेकिन सिलेंडर पर H के बगल में स्थित है।",
+        "Player 1 · Select piece on h3 → Move to a5\nThe knight jumps from h3 to a5 across the seam. It still travels two ranks and one file.": "खिलाड़ी 1 · h3 की गोटी चुनें → a5 पर चलें\nनायक समुद्र तट पर H3 से A5 तक कूदता है। यह अभी भी दो रैंकों और एक फ़ाइल की यात्रा करता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4529,7 +4549,11 @@
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez cilíndrico cola as bordas esquerda e direita do tabuleiro, por isso as peças podem contornar os lados. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez cilíndrico cola as bordas esquerda e direita do tabuleiro, por isso as peças podem contornar os lados. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+        "Checkmate the opposing king. The right and left edges connect, so moves can cross the seam.": "Chequema o rei oposto. As bordas direita e esquerda se conectam, para que os movimentos possam atravessar a costura.",
+        "Player 1 · Select piece on g1 → Move to h3\nWhite jumps the knight to h3, near the right edge. The adjacent file beyond h is a.": "Jogador 1 · Selecionar peça em g1 → Mover para h3\nBranco salta o cavaleiro para h3, perto da borda direita. O arquivo adjacente além de h é um.",
+        "Player 2 · Select piece on a7 → Move to a6\nBlack advances the a-pawn. The a-file looks distant on a flat board but lies beside h on the cylinder.": "Jogador 2 · Selecionar peça em a7 → Mover para a6\nPreto avança o a-pawn. O a-file parece distante em uma placa plana, mas fica ao lado de h no cilindro.",
+        "Player 1 · Select piece on h3 → Move to a5\nThe knight jumps from h3 to a5 across the seam. It still travels two ranks and one file.": "Jogador 1 · Selecionar peça em h3 → Mover para a5\nO cavaleiro salta de h3 para a5 através da costura. Ainda viaja duas fileiras e um arquivo."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4570,7 +4594,11 @@
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "圆柱棋将棋盘的左右边缘粘合在一起,因此棋子可以绕侧边移动。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "Cylinder chess glues the left and right edges of the board together, so pieces can wrap around the sides. Two players command full armies on an 8 by 8 board of alternating squares.": "圆柱棋将棋盘的左右边缘粘合在一起,因此棋子可以绕侧边移动。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the opposing king. The right and left edges connect, so moves can cross the seam.": "将对立的国王交还左右两边相连,移动可以穿过接缝。",
+        "Player 1 · Select piece on g1 → Move to h3\nWhite jumps the knight to h3, near the right edge. The adjacent file beyond h is a.": "玩家 1 · 选择 g1 上的棋子 → 移到 h3\n白色将骑士跳到h3, 靠近右边缘。 相邻的文件在h 之后是 A 。",
+        "Player 2 · Select piece on a7 → Move to a6\nBlack advances the a-pawn. The a-file looks distant on a flat board but lies beside h on the cylinder.": "玩家 2 · 选择 a7 上的棋子 → 移到 a6\n黑色推进了一只大虾。A文件在平板上看起来很遥远 但躺在圆柱的H旁边",
+        "Player 1 · Select piece on h3 → Move to a5\nThe knight jumps from h3 to a5 across the seam. It still travels two ranks and one file.": "玩家 1 · 选择 h3 上的棋子 → 移到 a5\n骑士从H3跳到A5跳过接缝它仍然行走两层和一档档案"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4605,5 +4633,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-cylinder_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-cylinder_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king. The right and left edges connect, so moves can cross the seam.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select piece on g1 → Move to h3\nWhite jumps the knight to h3, near the right edge. The adjacent file beyond h is a.",
+        "move": {
+          "from": 6,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on a7 → Move to a6\nBlack advances the a-pawn. The a-file looks distant on a flat board but lies beside h on the cylinder.",
+        "move": {
+          "from": 48,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on h3 → Move to a5\nThe knight jumps from h3 to a5 across the seam. It still travels two ranks and one file.",
+        "move": {
+          "from": 23,
+          "to": 32,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

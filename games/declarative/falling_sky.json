@@ -183,7 +183,9 @@
       "short_description": "نسخة مبسطة للتحكم في المناطق من Falling Sky: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
       "tutorial_strings": {
         "A simplified area-control version of Falling Sky: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من Falling Sky: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Player 1 · Place unit. Region 5, 3 stars, Empty. Deploy into an empty region with useful stars. Occupation earns points at the end if the region can be held. 7 pts · 5 in reserve.": "اللاعب 1 · وضع وحدة. المنطقة 5، 3 نجوم، خالية. نشر في منطقة فارغة مع نجوم مفيدة. الاحتلال يكسب نقاط في النهاية إذا كان يمكن عقد المنطقة. 7 نقطة · 5 في الاحتياط.",
+        "Player 2 · Place unit. Region 2, 2 stars, Empty. Claim another valuable region without rolling for combat. Reserves are limited, so new territory competes with reinforcing old positions. 5 pts · 5 in reserve.": "اللاعب 2 · وضع وحدة. المنطقة 2، 2 نجوم، خالية. المطالبة منطقة قيمة أخرى دون المتداول للقتال. الاحتياطيات محدودة، لذلك الأراضي الجديدة تتنافس مع تعزيز المواقع القديمة. 5 نقطة · 5 في الاحتياط."
       }
     },
     "de": {
@@ -236,7 +238,9 @@
       "short_description": "Eine vereinfachte Gebietskontroll-Version von Falling Sky: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
       "tutorial_strings": {
         "A simplified area-control version of Falling Sky: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von Falling Sky: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Player 1 · Place unit. Region 5, 3 stars, Empty. Deploy into an empty region with useful stars. Occupation earns points at the end if the region can be held. 7 pts · 5 in reserve.": "Spieler 1 · Einheit setzen. Gebiet 5, 3 Sterne, Leer. Einsatz in einer leeren Region mit nützlichen Sternen. Beruf verdient Punkte am Ende, wenn die Region gehalten werden kann. 7 Pkt. · 5 in Reserve.",
+        "Player 2 · Place unit. Region 2, 2 stars, Empty. Claim another valuable region without rolling for combat. Reserves are limited, so new territory competes with reinforcing old positions. 5 pts · 5 in reserve.": "Spieler 2 · Einheit setzen. Gebiet 2, 2 Sterne, Leer. Beantragen Sie eine weitere wertvolle Region, ohne für Kampf zu rollen. Reserven sind begrenzt, so dass neues Gebiet mit der Verstärkung der alten Positionen konkurrieren. 5 Pkt. · 5 in Reserve."
       }
     },
     "es": {
@@ -289,7 +293,9 @@
       "short_description": "Una versión simplificada de control de territorios de Falling Sky: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
       "tutorial_strings": {
         "A simplified area-control version of Falling Sky: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de Falling Sky: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Player 1 · Place unit. Region 5, 3 stars, Empty. Deploy into an empty region with useful stars. Occupation earns points at the end if the region can be held. 7 pts · 5 in reserve.": "Jugador 1 · Colocar unidad. Región 5, 3 estrellas, Vacía. Desplegarse en una región vacía con estrellas útiles. Ocupación gana puntos al final si la región puede ser sostenida. 7 pts · 5 en reserva.",
+        "Player 2 · Place unit. Region 2, 2 stars, Empty. Claim another valuable region without rolling for combat. Reserves are limited, so new territory competes with reinforcing old positions. 5 pts · 5 in reserve.": "Jugador 2 · Colocar unidad. Región 2, 2 estrellas, Vacía. Reclama otra región valiosa sin rodar para el combate. Las reservas son limitadas, por lo que el nuevo territorio compite con reforzar las viejas posiciones. 5 pts · 5 en reserva."
       }
     },
     "fr": {
@@ -342,7 +348,9 @@
       "short_description": "Une version simplifiée de Falling Sky centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
       "tutorial_strings": {
         "A simplified area-control version of Falling Sky: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de Falling Sky centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Player 1 · Place unit. Region 5, 3 stars, Empty. Deploy into an empty region with useful stars. Occupation earns points at the end if the region can be held. 7 pts · 5 in reserve.": "Joueur 1 · Placer une unité. Région 5, 3 étoiles, Vide. Déployez-vous dans une région vide avec des étoiles utiles. L'occupation gagne des points à la fin si la région peut être tenue. 7 pts · 5 en réserve.",
+        "Player 2 · Place unit. Region 2, 2 stars, Empty. Claim another valuable region without rolling for combat. Reserves are limited, so new territory competes with reinforcing old positions. 5 pts · 5 in reserve.": "Joueur 2 · Placer une unité. Région 2, 2 étoiles, Vide. Les réserves sont limitées, de sorte que le nouveau territoire rivalise avec le renforcement des anciennes positions. 5 pts · 5 en réserve."
       }
     },
     "hi": {
@@ -395,7 +403,9 @@
       "short_description": "Falling Sky का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
       "tutorial_strings": {
         "A simplified area-control version of Falling Sky: place units, attack neighbouring regions and hold the most valuable map.": "Falling Sky का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Player 1 · Place unit. Region 5, 3 stars, Empty. Deploy into an empty region with useful stars. Occupation earns points at the end if the region can be held. 7 pts · 5 in reserve.": "खिलाड़ी 1 · इकाई रखें। क्षेत्र 5, 3 सितारे, खाली. उपयोगी तारों के साथ एक खाली क्षेत्र में Dooooy. जादू लाभ परिणाम पर विचार करते हैं यदि क्षेत्र आयोजित किया जा सकता है. 7 अंक · 5 आरक्षित.",
+        "Player 2 · Place unit. Region 2, 2 stars, Empty. Claim another valuable region without rolling for combat. Reserves are limited, so new territory competes with reinforcing old positions. 5 pts · 5 in reserve.": "खिलाड़ी 2 · इकाई रखें। क्षेत्र 2, 2 सितारे, खाली. एक और मूल्यवान क्षेत्र पर विजय के लिए बिना दौड़ने के विचार कीजिए । 5 अंक · 5 आरक्षित."
       }
     },
     "pt": {
@@ -448,7 +458,9 @@
       "short_description": "Uma versão simplificada de controlo de territórios de Falling Sky: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
       "tutorial_strings": {
         "A simplified area-control version of Falling Sky: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de Falling Sky: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Player 1 · Place unit. Region 5, 3 stars, Empty. Deploy into an empty region with useful stars. Occupation earns points at the end if the region can be held. 7 pts · 5 in reserve.": "Jogador 1 · Colocar unidade. Região 5, 3 estrelas, Vazia. Deslocar em uma região vazia com estrelas úteis. A ocupação ganha pontos no final se a região pode ser mantida. 7 pts · 5 na reserva.",
+        "Player 2 · Place unit. Region 2, 2 stars, Empty. Claim another valuable region without rolling for combat. Reserves are limited, so new territory competes with reinforcing old positions. 5 pts · 5 in reserve.": "Jogador 2 · Colocar unidade. Região 2, 2 estrelas, Vazia. Reclamar outra região valiosa sem rolar para o combate. Reservas são limitadas, por isso o novo território compete com o reforço de posições antigas. 5 pts · 5 na reserva."
       }
     },
     "zh": {
@@ -501,7 +513,9 @@
       "short_description": "Falling Sky的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
       "tutorial_strings": {
         "A simplified area-control version of Falling Sky: place units, attack neighbouring regions and hold the most valuable map.": "Falling Sky的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Player 1 · Place unit. Region 5, 3 stars, Empty. Deploy into an empty region with useful stars. Occupation earns points at the end if the region can be held. 7 pts · 5 in reserve.": "玩家 1 · 放置单位。区域 5，3 星，空. 部署到空空区域, 带有有用的恒星。 如果能够保持区域, 职业在末端会获得点 。 7 分 · 5 个后备单位.",
+        "Player 2 · Place unit. Region 2, 2 stars, Empty. Claim another valuable region without rolling for combat. Reserves are limited, so new territory competes with reinforcing old positions. 5 pts · 5 in reserve.": "玩家 2 · 放置单位。区域 2，2 星，空. 保留地有限,因此新领土与巩固旧阵地竞争。 5 分 · 5 个后备单位."
       }
     }
   },
@@ -1686,5 +1700,24 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A simplified area-control version of Falling Sky: place units, attack neighbouring regions and hold the most valuable map."
+      },
+      {
+        "text": "Player 1 · Place unit. Region 5, 3 stars, Empty. Deploy into an empty region with useful stars. Occupation earns points at the end if the region can be held. 7 pts · 5 in reserve.",
+        "move": {
+          "place": 4
+        }
+      },
+      {
+        "text": "Player 2 · Place unit. Region 2, 2 stars, Empty. Claim another valuable region without rolling for combat. Reserves are limited, so new territory competes with reinforcing old positions. 5 pts · 5 in reserve.",
+        "move": {
+          "place": 1
+        }
+      }
+    ]
   }
 }

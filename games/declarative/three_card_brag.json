@@ -2374,7 +2374,10 @@
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "إذا تابع اللاعبان معًا، تُكشف اليدان وتربح أفضل يد براغ الرهان: البريال (ثلاث ورقات متماثلة) هو الأفضل، ثم الرننغ فلاش، ثم الرن، ثم الفلاش، ثم الزوج، وأخيرًا الورقة العالية.",
-        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "تُوزَّع عليك وعلى خصمك ثلاث ورقات لكل منكما. يتصرف اللاعب الأول أولًا: تابع لتبقى في اليد، أو انسحب لتسليم الرهان إلى خصمك."
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "تُوزَّع عليك وعلى خصمك ثلاث ورقات لكل منكما. يتصرف اللاعب الأول أولًا: تابع لتبقى في اليد، أو انسحب لتسليم الرهان إلى خصمك.",
+        "Win the pot with the stronger three-card hand or when the opponent folds.": "اربح الوعاء بيد أقوى من ثلاث أوراق أو عندما يطوي الخصم.",
+        "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "اللاعب 1 · متابعة\nدعوة للبقاء في اليد. الطي سوف يتنازل عن الوعاء على الفور.",
+        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "اللاعب 2 · متابعة\nيتصل اللاعب الآخر أيضًا ، لذلك تتم مقارنة الأيدي. مزيج أقوى من ثلاث بطاقات يأخذ وعاء."
       },
       "client_strings": {
         "call_button": "متابعة",
@@ -2417,7 +2420,10 @@
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "Gehen beide Spieler mit, werden beide Hände aufgedeckt und die bessere Brag-Hand gewinnt den Pot: Ein Drilling (drei gleiche Karten) ist am besten, dann ein Running Flush, eine Straße, ein Flush, ein Paar und schließlich eine hohe Karte.",
-        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Sie und Ihr Gegner erhalten je drei Karten. Der erste Spieler handelt zuerst: Gehen Sie mit, um in der Hand zu bleiben, oder passen Sie, um den Pot Ihrem Gegner zu überlassen."
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Sie und Ihr Gegner erhalten je drei Karten. Der erste Spieler handelt zuerst: Gehen Sie mit, um in der Hand zu bleiben, oder passen Sie, um den Pot Ihrem Gegner zu überlassen.",
+        "Win the pot with the stronger three-card hand or when the opponent folds.": "Gewinnen Sie den Pot mit der stärkeren Drei-Karten-Hand oder wenn der Gegner faltet.",
+        "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "Spieler 1 · Mitgehen\nRufen Sie an, um in der Hand zu bleiben. Falten würde den Topf sofort zugestehen.",
+        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "Spieler 2 · Mitgehen\nDer andere Spieler ruft auch an, so dass die Hände verglichen werden. Die stärkere Drei-Karten-Kombination nimmt den Pot."
       },
       "client_strings": {
         "call_button": "Mitgehen",
@@ -2460,7 +2466,10 @@
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "Si ambos jugadores igualan, se revelan ambas manos y la mejor mano de Brag gana el bote: un prial (trío) es lo mejor, luego una escalera de color, una escalera, color, pareja y por último carta alta.",
-        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "A ti y a tu oponente os reparten tres cartas a cada uno. El primer jugador actúa primero: iguala para quedarte en la mano, o retírate para entregar el bote a tu oponente."
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "A ti y a tu oponente os reparten tres cartas a cada uno. El primer jugador actúa primero: iguala para quedarte en la mano, o retírate para entregar el bote a tu oponente.",
+        "Win the pot with the stronger three-card hand or when the opponent folds.": "Ganar el bote con la mano más fuerte de tres cartas o cuando el oponente se pliega.",
+        "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "Jugador 1 · Igualar\nLlamar para permanecer en la mano. Doblando se concedería el bote inmediatamente.",
+        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "Jugador 2 · Igualar\nEl otro jugador también llama, por lo que las manos se comparan. La combinación de tres cartas más fuerte toma el bote."
       },
       "client_strings": {
         "call_button": "Igualar",
@@ -2503,7 +2512,10 @@
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "Si les deux joueurs suivent, les deux mains sont révélées et la meilleure main de Brag remporte le pot : un brelan (trois cartes identiques) est le meilleur, puis une suite couleur, une suite, une couleur, une paire, et enfin une carte haute.",
-        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Vous et votre adversaire recevez chacun trois cartes. Le premier joueur agit en premier : suivez pour rester dans la main, ou couchez-vous pour remettre le pot à votre adversaire."
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Vous et votre adversaire recevez chacun trois cartes. Le premier joueur agit en premier : suivez pour rester dans la main, ou couchez-vous pour remettre le pot à votre adversaire.",
+        "Win the pot with the stronger three-card hand or when the opponent folds.": "Gagnez le pot avec la main plus forte à trois cartes ou lorsque l'adversaire se replie.",
+        "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "Joueur 1 · Suivre\nAppel à rester dans la main. Pliage concéderait le pot immédiatement.",
+        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "Joueur 2 · Suivre\nL'autre joueur appelle aussi, donc les mains sont comparées. La combinaison plus forte de trois cartes prend le pot."
       },
       "client_strings": {
         "call_button": "Suivre",
@@ -2546,7 +2558,10 @@
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "यदि दोनों खिलाड़ी कॉल करते हैं, तो दोनों हाथ दिखाए जाते हैं और बेहतर ब्रैग हाथ पॉट जीतता है: प्रायल (तीन एक जैसे पत्ते) सबसे अच्छा है, फिर रनिंग फ़्लश, रन, फ़्लश, जोड़ी और अंत में हाई कार्ड।",
-        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "आपको और आपके प्रतिद्वंद्वी को तीन-तीन पत्ते दिए जाते हैं। पहला खिलाड़ी पहले कार्य करता है: हाथ में बने रहने के लिए कॉल करें, या पॉट प्रतिद्वंद्वी को सौंपने के लिए फ़ोल्ड करें।"
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "आपको और आपके प्रतिद्वंद्वी को तीन-तीन पत्ते दिए जाते हैं। पहला खिलाड़ी पहले कार्य करता है: हाथ में बने रहने के लिए कॉल करें, या पॉट प्रतिद्वंद्वी को सौंपने के लिए फ़ोल्ड करें।",
+        "Win the pot with the stronger three-card hand or when the opponent folds.": "कटोरे को मजबूत तीन-कार्ड हाथ से जीतें या जब विरोधी फ्लैट करता है।",
+        "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "खिलाड़ी 1 · कॉल\nहाथ में रहने के लिए बुलाओ। फ्लिंग तुरंत कटोरे को सौंप देगी।",
+        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "खिलाड़ी 2 · कॉल\nदूसरे खिलाड़ी भी कॉल करता है, इसलिए हाथों की तुलना की जाती है। मजबूत तीन-कार्ड संयोजन कटोरे लेता है।"
       },
       "client_strings": {
         "call_button": "कॉल",
@@ -2589,7 +2604,10 @@
       "tutorial_strings": {
         "How to play": "Como jogar",
         "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "Se ambos os jogadores pagarem, as duas mãos são reveladas e a melhor mão de Brag ganha o pote: uma trinca (três cartas iguais) é a melhor, depois uma sequência do mesmo naipe, uma sequência, um flush, um par e, por fim, carta alta.",
-        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Você e seu oponente recebem três cartas cada um. O primeiro jogador age primeiro: pague para ficar na mão, ou desista para entregar o pote ao oponente."
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "Você e seu oponente recebem três cartas cada um. O primeiro jogador age primeiro: pague para ficar na mão, ou desista para entregar o pote ao oponente.",
+        "Win the pot with the stronger three-card hand or when the opponent folds.": "Ganhe o pote com a mão mais forte de três cartas ou quando o adversário dobra.",
+        "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "Jogador 1 · Pagar\nChame para ficar na mão. Dobrar iria conceder o pote imediatamente.",
+        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "Jogador 2 · Pagar\nO outro jogador também chama, então as mãos são comparadas. A combinação de três cartas mais forte leva o pote."
       },
       "client_strings": {
         "call_button": "Pagar",
@@ -2632,7 +2650,10 @@
       "tutorial_strings": {
         "How to play": "玩法",
         "If both players call, both hands are revealed and the better Brag hand wins the pot: a prial (three of a kind) is best, then a running flush, a run, a flush, a pair, and finally high card.": "如果两名玩家都跟注，双方的牌都会亮出，更好的布拉格牌型赢得奖池：三条（三张相同的牌）最强，其次是同花顺、顺子、同花、对子，最后是高牌。",
-        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "你和对手各发三张牌。第一位玩家先行动：跟注以留在牌局中，或弃牌把奖池交给对手。"
+        "You and your opponent are each dealt three cards. The first player acts first: call to stay in the hand, or fold to hand the pot to your opponent.": "你和对手各发三张牌。第一位玩家先行动：跟注以留在牌局中，或弃牌把奖池交给对手。",
+        "Win the pot with the stronger three-card hand or when the opponent folds.": "用更强的三张牌手赢得球场 或者当对手折叠时",
+        "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.": "玩家 1 · 跟注\n打电话叫人留在手边折价会立刻让出锅",
+        "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.": "玩家 2 · 跟注\n其它玩家也打电话来, 手会比较。 更强的三张牌组合会把锅拿走 。"
       },
       "client_strings": {
         "call_button": "跟注",
@@ -2762,5 +2783,25 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-three_card_brag"
+  "game_addition_request_id_and_secret": "unpublished-example-three_card_brag",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the pot with the stronger three-card hand or when the opponent folds.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Call\nCall to stay in the hand. Folding would concede the pot immediately.",
+        "move": {
+          "action": "call"
+        }
+      },
+      {
+        "text": "Player 2 · Call\nThe other player also calls, so the hands are compared. The stronger three-card combination takes the pot.",
+        "move": {
+          "action": "call"
+        }
+      }
+    ]
+  }
 }

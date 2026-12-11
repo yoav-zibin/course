@@ -1820,7 +1820,10 @@
       "game_ui_rules": "2 to 4 لاعبين. على الطاولة 9 عنصرًا بـ 3 ألوان، قيمة كل منها من 1 إلى 4 نقاط. يتناوب اللاعبون على أخذ عنصر واحد حتى تنتهي العناصر. نتيجتك هي مجموع عناصرك مضافًا إليه 5 نقاط مكافأة عن كل لون تملكه كاملًا (3 عناصر). تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز. تُرفض أي حركة أخرى.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "نسخة اختيار من Take It Easy: خذ العناصر بالتناوب وأكمل مجموعات الألوان لتنال نقاط مكافأة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "خذ عنصرًا عالي القيمة للتسجيل على الفور. يبدأ لونه أيضًا مجموعة مكافآت محتملة.",
+        "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "يأخذ المنافس عنصرًا آخر عالي القيمة من نفس المجموعة. بمجرد أخذ هذا العنصر المحدد ، لم يعد متاحًا لك.",
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "خذ عنصرًا آخر وقارن لونه بما تحمله بالفعل. لا تزال القيمة المطبوعة الأصغر قيمة جديرة بالاهتمام إذا ساعدت في إكمال مجموعة."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -1853,7 +1856,10 @@
       "game_ui_rules": "2 to 4 Spieler. Auf dem Tisch liegen 9 Gegenstände in 3 Farben, jeder 1 bis 4 Punkte wert. Die Spieler nehmen reihum je einen Gegenstand, bis alle vergeben sind. Deine Punktzahl ist die Summe deiner Gegenstände plus 5 Bonuspunkte für jede Farbe, die du vollständig besitzt (3 Gegenstände). Die höchste Punktzahl gewinnt; bei Gleichstand teilen sich die Spieler den Sieg. Jeder andere Zug wird abgelehnt.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Eine Draft-Version von Take It Easy: Nimm reihum Gegenstände und vervollständige Farbsätze für Bonuspunkte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "Nehmen Sie einen hochwertigen Artikel, um sofort zu punkten. Seine Farbe startet auch eine mögliche Bonussammlung.",
+        "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "Der Rivale nimmt einen anderen hochwertigen Gegenstand aus dem gleichen Pool. Einmal genommen, ist dieser bestimmte Gegenstand nicht mehr für Sie verfügbar.",
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Nehmen Sie ein anderes Element und vergleichen Sie seine Farbe mit dem, was Sie bereits halten. Ein kleinerer gedruckter Wert kann sich noch lohnen, wenn es hilft, ein Set zu vervollständigen."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -1886,7 +1892,10 @@
       "game_ui_rules": "2 to 4 jugadores. Sobre la mesa hay 9 objetos de 3 colores, cada uno vale de 1 a 4 puntos. Los jugadores toman por turnos un objeto hasta que se acaben. Tu puntuación es la suma de tus objetos más 5 puntos de bonificación por cada color que tengas completo (3 objetos). Gana la puntuación más alta; los empates comparten la victoria. Cualquier otra jugada se rechaza.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Una versión de selección de Take It Easy: toma objetos por turnos y completa series de color para ganar bonificación.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "Tome un elemento de alto valor para anotar inmediatamente. Su color también comienza una posible colección de bonos.",
+        "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "El rival toma otro artículo de alto valor de la misma piscina. Una vez tomado, ese artículo en particular ya no está disponible para usted.",
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Tome otro elemento y compare su color con lo que ya tiene. Un valor impreso más pequeño puede seguir siendo útil si ayuda a completar un conjunto."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -1919,7 +1928,10 @@
       "game_ui_rules": "2 to 4 joueurs. 9 objets de 3 couleurs sont sur la table, chacun valant de 1 à 4 points. Les joueurs prennent à tour de rôle un objet jusqu'à ce qu'il n'en reste plus. Votre score est le total de vos objets plus 5 points de bonus pour chaque couleur que vous possédez en entier (3 objets). Le meilleur score gagne ; les égalités partagent la victoire. Tout autre coup est refusé.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Une version draft de Take It Easy : prenez des objets à tour de rôle et complétez des séries de couleurs pour des points bonus.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "Prenez un élément de haute valeur pour marquer immédiatement. Sa couleur commence également une collection de bonus possible.",
+        "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "Le rival prend un autre article de grande valeur de la même piscine. Une fois pris, cet article particulier n'est plus disponible pour vous.",
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Prenez un autre élément et comparez sa couleur avec ce que vous avez déjà. Une valeur imprimée plus petite peut encore être utile si elle aide à compléter un ensemble."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -1952,7 +1964,10 @@
       "game_ui_rules": "2 to 4 खिलाड़ी। मेज़ पर 3 रंगों की कुल 9 वस्तुएँ हैं, हर एक की क़ीमत 1 से 4 अंक है। खिलाड़ी बारी-बारी से एक वस्तु लेते हैं जब तक सब न ले ली जाएँ। आपका स्कोर आपकी वस्तुओं का कुल है और हर पूरे रंग (3 वस्तुएँ) पर 5 बोनस अंक मिलते हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है। कोई भी और चाल अस्वीकार कर दी जाती है।",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Take It Easy का ड्राफ़्ट संस्करण: बारी-बारी से वस्तुएँ लें और रंग के सेट पूरे करके बोनस अंक पाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "अधिकतम मूल्य- मूल्य वस्तु को तुरंत अंक करने के लिए लें. इसका रंग भी संभव बिस्कुट संग्रह शुरू होता है.",
+        "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "विरोधी एक ही पूल से एक और उच्च मूल्यक वस्तु लेता है. एक बार लिया, कि विशेष वस्तु अब आप के लिए उपलब्ध नहीं है.",
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "एक छोटे - से मुद्रित मूल्य तब भी लाभदायक हो सकता है जब यह एक सेट को पूरा करने में मदद करता है ।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1985,7 +2000,10 @@
       "game_ui_rules": "2 to 4 jogadores. Na mesa há 9 objetos de 3 cores, cada um vale de 1 a 4 pontos. Os jogadores tiram por turnos um objeto até acabarem. A sua pontuação é o total dos seus objetos mais 5 pontos de bónus por cada cor que tenha completa (3 objetos). Ganha a pontuação mais alta; os empates partilham a vitória. Qualquer outra jogada é rejeitada.",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Uma versão de seleção de Take It Easy: tome objetos por turnos e complete conjuntos de cor para ganhar bónus.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "Pegue um item de alto valor para marcar imediatamente. Sua cor também começa uma possível coleção de bônus.",
+        "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "O rival toma outro item de alto valor do mesmo pool. Uma vez tomado, esse item em particular não está mais disponível para você.",
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "Pegue outro item e compare a sua cor com o que você já segura. Um valor impresso menor ainda pode valer a pena se ele ajudar a completar um conjunto."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -2018,7 +2036,10 @@
       "game_ui_rules": "2 to 4名玩家。桌上有3种颜色共9件物品，每件价值1到4分。玩家轮流拿一件物品，直到全部拿完。你的得分是你拿到的物品总分，再加上每集齐一种颜色（3件）的5分奖励。得分最高者获胜；平局时共同获胜。任何其他操作都会被拒绝。",
       "tutorial_strings": {
         "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points.": "Take It Easy的轮选版：轮流拿取物品，集齐同色套装可获得奖励分。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Take a high-value item to score immediately. Its color also starts a possible bonus collection.": "立即拿高值项目计分。 其颜色也开始可能收藏奖金 。",
+        "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.": "对手从同一个游泳池中取出另一个高价值物品。 一旦拿下, 特定物品就不再可供您使用 。",
+        "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.": "取另一个项并将其颜色与您已经持有的颜色比较。 如果有助于完成一组, 较小的打印值仍然值 。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -2045,5 +2066,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-take_it_easy"
+  "game_addition_request_id_and_secret": "unpublished-example-take_it_easy",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A drafting version of Take It Easy: take items in turn and complete colour sets for bonus points."
+      },
+      {
+        "text": "Take a high-value item to score immediately. Its color also starts a possible bonus collection.",
+        "move": {
+          "take": 0
+        }
+      },
+      {
+        "text": "The rival takes another high-value item from the same pool. Once taken, that particular item is no longer available to you.",
+        "move": {
+          "take": 2
+        }
+      },
+      {
+        "text": "Take another item and compare its color with what you already hold. A smaller printed value can still be worthwhile if it helps complete a set.",
+        "move": {
+          "take": 5
+        }
+      }
+    ]
+  }
 }

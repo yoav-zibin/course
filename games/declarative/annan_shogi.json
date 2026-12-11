@@ -3256,7 +3256,12 @@
       "game_logic_rules": "تفوز بإماتة ملك الخصم أو حرمانه من أي نقلة قانونية. يبدأ بيدق كل عمود فيه رخ أو فيل متقدماً مربعاً عن وضعه في الشوغي. تستعير القطعة حركة القطعة الصديقة خلفها مباشرة حسب شكلها الأساسي أو المرقى. الترقية اختيارية للقطعة المؤهلة إذا بدأت أو أنهت نقلتها في الصفوف الثلاثة الأبعد. تعود القطع المأسورة إلى شكلها الأساسي ويمكن إسقاطها في مربعات فارغة قانونية حتى في الصف الأخير. يجوز للبيدق الانتقال إلى عمود فيه بيدق صديق، ولا يجوز إسقاطه في عمود فيه بيدق صديق غير مرقى. يحظر إسقاط بيدق يحقق كش مات على الفور. تتعادل المباراة عند تكرار الوضع نفسه أربع مرات مع الاحتياط والدور نفسيهما أو بلوغ 150 نقلة فردية.",
       "game_ui_rules": "حدد أو اسحب قطعة مميزة من اللوحة أو الاحتياط. اختر مربعاً مميزاً. عند ظهور الخيار اختر الترقية أو إبقاء الرتبة الحالية.",
       "tutorial_strings": {
-        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "العب الشوغي على رقعة تسعة في تسعة. القطعة التي خلفها مباشرة قطعة صديقة تتحرك مثلها. يمكن إسقاط القطع المأسورة لاحقاً. يفوز من يحقق مات أو يمنع جميع نقلات الخصم. التكرار أربع مرات أو 150 نقلة تعادل."
+        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "العب الشوغي على رقعة تسعة في تسعة. القطعة التي خلفها مباشرة قطعة صديقة تتحرك مثلها. يمكن إسقاط القطع المأسورة لاحقاً. يفوز من يحقق مات أو يمنع جميع نقلات الخصم. التكرار أربع مرات أو 150 نقلة تعادل.",
+        "Checkmate or leave your opponent without a legal move to win.": "يفوز من يحقق مات أو يمنع جميع نقلات الخصم.",
+        "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "اللاعب 1 · ‏P على a3 → انتقل إلى a4. تقدم البيدق لمسح مربع البداية وكسب غرفة على اليسار.",
+        "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "اللاعب 2 · ‏L على a9 → انتقل إلى a8. جلب لانس إلى الأمام على ملفها. انظر إلى القطعة التي خلف كل قطعة ودية على الفور لمعرفة التحركات التي تقترضها.",
+        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "اللاعب 1 · ‏P على c3 → انتقل إلى c4. القطعة التي خلفها مباشرة قطعة صديقة تتحرك مثلها.",
+        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "اللاعب 2 · ‏P على a7 → التقط على a4. يمكن إسقاط القطع المأسورة لاحقاً."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3296,7 +3301,12 @@
       "game_logic_rules": "Matt oder Zugunfähigkeit des Gegners gewinnt. Die Bauern auf den Turm- und Läuferspalten starten ein Feld weiter vorn als im Shogi. Eine Figur übernimmt die eigene Zugart der befreundeten Figur direkt dahinter, einschließlich ihrer Beförderung. Eine beförderbare Figur darf sich befördern, wenn ihr Zug in den drei entferntesten Reihen beginnt oder endet. Geschlagene Figuren kehren zur Grundform zurück und dürfen auf freie Felder eingesetzt werden, auch auf der letzten Reihe. Ein Bauer darf auf eine Spalte mit einem eigenen Bauern ziehen. Einsetzen darf man ihn dort nur, wenn kein unbeförderter eigener Bauer dort steht. Ein eingesetzter Bauer darf nicht sofort mattsetzen. Die vierte gleiche Stellung mit denselben Vorräten und derselben Zugseite oder 150 Halbzüge ergeben ein Remis.",
       "game_ui_rules": "Wähle oder ziehe eine markierte Figur auf dem Brett oder im Vorrat. Wähle ein markiertes Feld. Falls angeboten, entscheide über die Beförderung.",
       "tutorial_strings": {
-        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "Spiele Shogi auf 9 mal 9. Eine Figur mit eigener Figur direkt dahinter übernimmt deren Bewegung. Geschlagene Figuren dürfen eingesetzt werden. Matt oder keine gegnerischen Züge gewinnt. Vier Wiederholungen oder 150 Züge ergeben Remis."
+        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "Spiele Shogi auf 9 mal 9. Eine Figur mit eigener Figur direkt dahinter übernimmt deren Bewegung. Geschlagene Figuren dürfen eingesetzt werden. Matt oder keine gegnerischen Züge gewinnt. Vier Wiederholungen oder 150 Züge ergeben Remis.",
+        "Checkmate or leave your opponent without a legal move to win.": "Matt oder keine gegnerischen Züge gewinnt.",
+        "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "Spieler 1 · P auf a3 → Nach a4 ziehen. Vorrücken der Bauer, um seinen Startplatz zu löschen und Raum auf der linken Seite.",
+        "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "Spieler 2 · L auf a9 → Nach a8 ziehen. Bringen Sie die Lanze nach vorne auf seine Akte. Schauen Sie sich das Stück direkt hinter jedem freundlichen Stück zu sehen, welche bewegt es borgt.",
+        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "Spieler 1 · P auf c3 → Nach c4 ziehen. Eine Figur mit eigener Figur direkt dahinter übernimmt deren Bewegung.",
+        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "Spieler 2 · P auf a7 → Auf a4 schlagen. Geschlagene Figuren dürfen eingesetzt werden."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3336,7 +3346,12 @@
       "game_logic_rules": "Ganas al dar mate o dejar al rival sin jugadas legales. Los peones de las columnas de torre y alfil empiezan una casilla adelantados respecto al shogi. Una pieza adopta el movimiento propio de la pieza aliada justo detrás, incluida su promoción. Puedes promocionar una pieza apta si empieza o termina su jugada en las tres filas más lejanas. Las piezas capturadas vuelven a su forma básica y pueden colocarse en casillas vacías, incluso en la última fila. Un peón puede moverse a una columna con otro peón propio, pero no colocarse allí desde la reserva si el otro peón está sin promocionar. No se permite dar mate inmediato colocando un peón. Hay tablas si la misma posición, reservas y turno aparecen cuatro veces o tras 150 jugadas individuales.",
       "game_ui_rules": "Selecciona o arrastra una pieza marcada del tablero o de tu reserva. Elige una casilla resaltada. Si aparece la opción, elige si quieres promocionarla.",
       "tutorial_strings": {
-        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "Juega al shogi en 9 por 9. Una pieza con una aliada justo detrás adopta su movimiento. Las capturas pueden colocarse después. Gana el mate o dejar al rival sin jugada. Cuatro repeticiones o 150 jugadas son tablas."
+        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "Juega al shogi en 9 por 9. Una pieza con una aliada justo detrás adopta su movimiento. Las capturas pueden colocarse después. Gana el mate o dejar al rival sin jugada. Cuatro repeticiones o 150 jugadas son tablas.",
+        "Checkmate or leave your opponent without a legal move to win.": "Gana el mate o dejar al rival sin jugada.",
+        "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "Jugador 1 · P en a3 → Mover a a4. Avanzar el peón para limpiar su plaza de partida y ganar espacio a la izquierda.",
+        "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "Jugador 2 · L en a9 → Mover a a8. Lleva la lanza hacia adelante en su archivo. Mira la pieza inmediatamente detrás de cada pieza amistosa para ver qué movimientos toma prestada.",
+        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "Jugador 1 · P en c3 → Mover a c4. Una pieza con una aliada justo detrás adopta su movimiento.",
+        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "Jugador 2 · P en a7 → Capturar en a4. Las capturas pueden colocarse después."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3376,7 +3391,12 @@
       "game_logic_rules": "Gagnez en faisant mat ou en privant votre adversaire de coup légal. Les pions des colonnes de la tour et du fou commencent une case plus loin qu’au shogi. Une pièce emprunte le mouvement propre de la pièce alliée juste derrière elle, selon sa forme promue ou non. La promotion est facultative si une pièce apte commence ou termine son déplacement dans les trois rangées les plus éloignées. Une pièce prise revient à sa forme de base et peut être parachutée sur une case vide, même sur la dernière rangée. Un pion peut rejoindre une colonne avec un autre pion allié, mais ne peut y être parachuté si celui-ci est non promu. Le parachutage d’un pion ne peut donner mat immédiatement. La partie est nulle après quatre occurrences de la même position, réserves et trait compris, ou après 150 coups individuels.",
       "game_ui_rules": "Sélectionnez ou faites glisser une pièce marquée du plateau ou de votre réserve. Choisissez une case en surbrillance. Si proposé, choisissez de promouvoir la pièce ou de garder son rang.",
       "tutorial_strings": {
-        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "Jouez au shogi sur 9 par 9. Une pièce avec une alliée juste derrière adopte son mouvement. Les pièces prises peuvent être parachutées. Gagnez par mat ou faute de coup adverse. Quatre répétitions ou 150 coups donnent la nulle."
+        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "Jouez au shogi sur 9 par 9. Une pièce avec une alliée juste derrière adopte son mouvement. Les pièces prises peuvent être parachutées. Gagnez par mat ou faute de coup adverse. Quatre répétitions ou 150 coups donnent la nulle.",
+        "Checkmate or leave your opponent without a legal move to win.": "Gagnez par mat ou faute de coup adverse.",
+        "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "Joueur 1 · P en a3 → Déplacer en a4. Avancez le pion pour dégager sa place de départ et gagner de la place à gauche.",
+        "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "Joueur 2 · L en a9 → Déplacer en a8. Apportez la lance en avant sur son fichier. Regardez la pièce immédiatement derrière chaque pièce amicale pour voir qui bouge qu'elle emprunte.",
+        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "Joueur 1 · P en c3 → Déplacer en c4. Une pièce avec une alliée juste derrière adopte son mouvement.",
+        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "Joueur 2 · P en a7 → Prendre en a4. Les pièces prises peuvent être parachutées."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3416,7 +3436,12 @@
       "game_logic_rules": "मात देकर या प्रतिद्वंद्वी की सभी वैध चालें रोककर जीतें। रुख और ऊँट की फ़ाइलों के प्यादे सामान्य शोगी से एक खाना आगे शुरू होते हैं। गोटी सीधे पीछे की अपनी गोटी की मूल या पदोन्नत चाल अपनाती है। पात्र गोटी दूर की तीन पंक्तियों में चाल शुरू या खत्म करे तो पदोन्नति वैकल्पिक है। पकड़ी गई गोटियाँ मूल रूप में लौटती हैं और अंतिम पंक्ति सहित वैध खाली खाने में रखी जा सकती हैं। प्यादा अपनी गोटी वाले स्तंभ में चल सकता है, लेकिन उस स्तंभ में नया प्यादा नहीं रख सकते जहाँ अपना अपदोन्नत प्यादा पहले से है। प्यादा रखकर तुरंत मात देना मना है। बोर्ड, आरक्षित गोटियाँ और चाल की बारी चार बार समान हों या 150 चालें पूरी हों तो ड्रॉ होता है।",
       "game_ui_rules": "बोर्ड या आरक्षित गोटियों में से चिह्नित गोटी चुनें या खींचें। चमकता खाना चुनें। संकेत मिलने पर पदोन्नति चुनें या मौजूदा श्रेणी रखें।",
       "tutorial_strings": {
-        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "9 गुणा 9 पर शोगी खेलें। किसी मोहरे के ठीक पीछे मित्र मोहरा हो तो आगे वाला उसकी चाल चलता है। पकड़े मोहरे फिर रखें। मात या विरोधी की कोई कानूनी चाल न होने पर जीतें। चार दोहराव या 150 चाल पर बराबरी।"
+        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "9 गुणा 9 पर शोगी खेलें। किसी मोहरे के ठीक पीछे मित्र मोहरा हो तो आगे वाला उसकी चाल चलता है। पकड़े मोहरे फिर रखें। मात या विरोधी की कोई कानूनी चाल न होने पर जीतें। चार दोहराव या 150 चाल पर बराबरी।",
+        "Checkmate or leave your opponent without a legal move to win.": "मात या विरोधी की कोई कानूनी चाल न होने पर जीतें।",
+        "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "खिलाड़ी 1 · a3 पर P → a4 पर चलें. प्यादों को उसकी आरंभिक वर्ग को साफ करने के लिए उलटे खिसकाता है.",
+        "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "खिलाड़ी 2 · a9 पर L → a8 पर चलें. अपनी फ़ाइल पर Rance आगे भेजें. प्रति दोस्ताना टुकड़ा के पीछे एक टुकड़ा देखें जो यह ले जाता है.",
+        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "खिलाड़ी 1 · c3 पर P → c4 पर चलें. किसी मोहरे के ठीक पीछे मित्र मोहरा हो तो आगे वाला उसकी चाल चलता है।",
+        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "खिलाड़ी 2 · a7 पर P → a4 पर गोटी लें. पकड़े मोहरे फिर रखें।"
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3456,7 +3481,12 @@
       "game_logic_rules": "Vença com xeque-mate ou deixando o adversário sem jogada legal. Os peões das colunas da torre e do bispo começam uma casa mais à frente do que no shogi. Uma peça adota o movimento próprio da peça aliada logo atrás, na sua forma promovida ou básica. A promoção é opcional quando uma peça elegível começa ou termina o movimento nas três fileiras mais distantes. As peças capturadas voltam à forma básica e podem ser colocadas em casas vazias, mesmo na última fileira. Um peão pode mover-se para uma coluna com outro peão aliado, mas não pode ser colocado ali se o outro peão ainda não foi promovido. Colocar um peão não pode dar mate imediato. A partida empata após quatro ocorrências da mesma posição, reservas e lado a jogar, ou após 150 jogadas individuais.",
       "game_ui_rules": "Selecione ou arraste uma peça marcada do tabuleiro ou da reserva. Escolha uma casa destacada. Se aparecer a opção, escolha se quer promover a peça.",
       "tutorial_strings": {
-        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "Joga shogi em 9 por 9. Uma peça com uma aliada mesmo atrás adota o seu movimento. Podes largar peças capturadas. Ganha com mate ou sem lances adversários. Quatro repetições ou 150 lances empatam."
+        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "Joga shogi em 9 por 9. Uma peça com uma aliada mesmo atrás adota o seu movimento. Podes largar peças capturadas. Ganha com mate ou sem lances adversários. Quatro repetições ou 150 lances empatam.",
+        "Checkmate or leave your opponent without a legal move to win.": "Ganha com mate ou sem lances adversários.",
+        "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "Jogador 1 · P em a3 → Mover para a4. Avance o peão para limpar o seu quadrado de partida e ganhar espaço à esquerda.",
+        "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "Jogador 2 · L em a9 → Mover para a8. Traga a lança para a frente em seu arquivo. Olhe para a peça imediatamente atrás de cada peça amigável para ver quais movimentos empresta.",
+        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "Jogador 1 · P em c3 → Mover para c4. Uma peça com uma aliada mesmo atrás adota o seu movimento.",
+        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "Jogador 2 · P em a7 → Capturar em a4. Podes largar peças capturadas."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3496,7 +3526,12 @@
       "game_logic_rules": "将死对手或使对手无合法走法即可获胜。飞车和角行所在纵列的步兵比普通将棋向前一格开局。棋子采用身后紧邻的己方棋子的固有走法，包括其升变后的走法。可升变的棋子从最远三行出发或到达那里时可选择升变。被吃的棋子恢复原形，可打入任意符合规则的空格，包括最远一行。步兵可走到已有己方步兵的纵列，但不能打入已有己方未升变步兵的纵列。不得通过打入步兵立即将死对方。相同盘面、持驹和行棋方出现四次，或达到 150 个半回合，即为和棋。",
       "game_ui_rules": "在棋盘或持驹区选择或拖动有标记的棋子，然后选择高亮格。出现提示时选择升变或保持原状。",
       "tutorial_strings": {
-        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "在 9×9 棋盘上玩安南将棋。棋子正后方有己方棋子时，采用后方棋子的走法。吃到的棋子可以打入。将死对手或让对手无合法着法即可获胜。四次重复或 150 步和棋。"
+        "Play shogi on a nine by nine board. A piece directly in front of a friendly piece moves like that piece behind it. Capture pieces to drop them later. Checkmate or leave your opponent without a legal move to win. Fourfold repetition or 150 moves draws.": "在 9×9 棋盘上玩安南将棋。棋子正后方有己方棋子时，采用后方棋子的走法。吃到的棋子可以打入。将死对手或让对手无合法着法即可获胜。四次重复或 150 步和棋。",
+        "Checkmate or leave your opponent without a legal move to win.": "将死对手或让对手无合法着法即可获胜。",
+        "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "玩家 1 · a3 上的 P → 移到 a4. 将小卒先前推 清理起步方 左侧再腾出空间",
+        "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "玩家 2 · a9 上的 L → 移到 a8. 将长矛放在文件上。 看看每块友好的后边的一块, 看看它借到的是什么。",
+        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "玩家 1 · c3 上的 P → 移到 c4. 棋子正后方有己方棋子时，采用后方棋子的走法。",
+        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "玩家 2 · a7 上的 P → 在 a4 吃子. 吃到的棋子可以打入。"
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3531,5 +3566,48 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-annan_shogi"
+  "game_addition_request_id_and_secret": "unpublished-example-annan_shogi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate or leave your opponent without a legal move to win."
+      },
+      {
+        "text": "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.",
+        "move": {
+          "from": 54,
+          "to": 45,
+          "promote": false,
+          "drop": 0
+        }
+      },
+      {
+        "text": "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.",
+        "move": {
+          "from": 0,
+          "to": 9,
+          "promote": false,
+          "drop": 0
+        }
+      },
+      {
+        "text": "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.",
+        "move": {
+          "from": 56,
+          "to": 47,
+          "promote": false,
+          "drop": 0
+        }
+      },
+      {
+        "text": "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.",
+        "move": {
+          "from": 18,
+          "to": 45,
+          "promote": false,
+          "drop": 0
+        }
+      }
+    ]
+  }
 }

@@ -3814,7 +3814,11 @@
         "Each age lasts four turns per player. After three ages, leftover food and stone are worth 1 point per 5.": "يستمر كل عصر أربع أدوار لكل لاعب. بعد ثلاثة عصور، يساوي كل 5 طعام وحجر متبقٍ نقطة واحدة.",
         "How to play Through the Ages": "كيفية لعب Through the Ages",
         "Most points wins. A tie splits the pot.": "يفوز صاحب أكبر عدد من النقاط. التعادل يقسّم الرهان.",
-        "Take turns drafting a card from the row, gathering resources, or passing.": "تناوبوا على أخذ بطاقة من الصف، أو جمع الموارد، أو التخطي."
+        "Take turns drafting a card from the row, gathering resources, or passing.": "تناوبوا على أخذ بطاقة من الصف، أو جمع الموارد، أو التخطي.",
+        "Collect the most points over three ages by balancing food, stone and cards.": "جمع أكبر عدد من النقاط على مدى ثلاثة الأعمار عن طريق موازنة الطعام والحجر والبطاقات.",
+        "Take Granary. The resources spent buy an immediate three-point lead.": "خذ جرانيري، الموارد التي أنفقتها تشتري ثلاث نقاط مباشرة",
+        "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "الخصم يأخذ رئيس وأيضا يكسب ثلاث نقاط. أنواع بطاقات مختلفة يمكن مواكبة على لوحة النتائج.",
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "خذ مزرعة لمدة سنتين أخرى. قبل الشراء مرة أخرى ، قارن النقاط بالموارد التي ستحتاجها البطاقة التالية."
       },
       "client_strings": {
         "age_line": "العصر {age} من 3 · الدور {turn} من {turns}",
@@ -3880,7 +3884,11 @@
         "Each age lasts four turns per player. After three ages, leftover food and stone are worth 1 point per 5.": "Jedes Zeitalter dauert vier Züge pro Spieler. Nach drei Zeitaltern sind übrige Nahrung und Stein je 5 einen Punkt wert.",
         "How to play Through the Ages": "So spielt man Through the Ages",
         "Most points wins. A tie splits the pot.": "Die meisten Punkte gewinnen. Bei einem Unentschieden wird der Topf geteilt.",
-        "Take turns drafting a card from the row, gathering resources, or passing.": "Nehmt abwechselnd eine Karte aus der Reihe, sammelt Ressourcen oder passt."
+        "Take turns drafting a card from the row, gathering resources, or passing.": "Nehmt abwechselnd eine Karte aus der Reihe, sammelt Ressourcen oder passt.",
+        "Collect the most points over three ages by balancing food, stone and cards.": "Sammeln Sie die meisten Punkte über drei Altersgruppen durch Auswuchten von Lebensmitteln, Stein und Karten.",
+        "Take Granary. The resources spent buy an immediate three-point lead.": "Die Ressourcen, die ausgegeben wurden, kaufen eine direkte Drei-Punkte-Leitung.",
+        "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "Der Gegner nimmt Chief und gewinnt auch drei Punkte. Verschiedene Kartentypen können Schritt halten auf der Anzeigetafel.",
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Nehmen Sie Farm für zwei weitere. Bevor Sie wieder kaufen, vergleichen Sie die Punkte mit den Ressourcen, die die nächste Karte benötigen wird."
       },
       "client_strings": {
         "age_line": "Zeitalter {age} von 3 · Zug {turn} von {turns}",
@@ -3946,7 +3954,11 @@
         "Each age lasts four turns per player. After three ages, leftover food and stone are worth 1 point per 5.": "Cada era dura cuatro turnos por jugador. Tras tres eras, la comida y la piedra que sobren valen 1 punto por cada 5.",
         "How to play Through the Ages": "Cómo jugar a Through the Ages",
         "Most points wins. A tie splits the pot.": "Gana quien tenga más puntos. Un empate reparte el bote.",
-        "Take turns drafting a card from the row, gathering resources, or passing.": "Túrnense para tomar una carta de la fila, recolectar recursos o pasar."
+        "Take turns drafting a card from the row, gathering resources, or passing.": "Túrnense para tomar una carta de la fila, recolectar recursos o pasar.",
+        "Collect the most points over three ages by balancing food, stone and cards.": "Recoger la mayoría de los puntos de más de tres edades mediante el equilibrio de alimentos, piedra y tarjetas.",
+        "Take Granary. The resources spent buy an immediate three-point lead.": "Los recursos gastados compran una ventaja inmediata de tres puntos.",
+        "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "El oponente toma Jefe y también gana tres puntos. Diferentes tipos de cartas pueden mantener el ritmo en el marcador.",
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Tome Farm por dos más. Antes de comprar de nuevo, compare los puntos con los recursos que la próxima tarjeta necesitará."
       },
       "client_strings": {
         "age_line": "Era {age} de 3 · Turno {turn} de {turns}",
@@ -4012,7 +4024,11 @@
         "Each age lasts four turns per player. After three ages, leftover food and stone are worth 1 point per 5.": "Chaque âge dure quatre tours par joueur. Après trois âges, la nourriture et la pierre restantes valent 1 point pour 5.",
         "How to play Through the Ages": "Comment jouer à Through the Ages",
         "Most points wins. A tie splits the pot.": "Le plus de points gagne. Une égalité partage la cagnotte.",
-        "Take turns drafting a card from the row, gathering resources, or passing.": "Prenez à tour de rôle une carte de la rangée, récoltez des ressources ou passez."
+        "Take turns drafting a card from the row, gathering resources, or passing.": "Prenez à tour de rôle une carte de la rangée, récoltez des ressources ou passez.",
+        "Collect the most points over three ages by balancing food, stone and cards.": "Recueillir le plus de points sur trois ans en équilibrage de la nourriture, de la pierre et des cartes.",
+        "Take Granary. The resources spent buy an immediate three-point lead.": "Les ressources dépensées ont un avance immédiat de trois points.",
+        "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "L'adversaire prend Chef et gagne également trois points. Différents types de cartes peuvent garder le rythme sur le tableau de bord.",
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Prenez Farm pour deux autres. Avant d'acheter à nouveau, comparez les points avec les ressources dont la prochaine carte aura besoin."
       },
       "client_strings": {
         "age_line": "Âge {age} sur 3 · Tour {turn} sur {turns}",
@@ -4078,7 +4094,11 @@
         "Each age lasts four turns per player. After three ages, leftover food and stone are worth 1 point per 5.": "हर युग प्रति खिलाड़ी चार बारी चलता है। तीन युगों के बाद, बचे हुए हर 5 भोजन और पत्थर 1 अंक के बराबर होते हैं।",
         "How to play Through the Ages": "Through the Ages कैसे खेलें",
         "Most points wins. A tie splits the pot.": "सबसे ज़्यादा अंक वाला जीतता है। बराबरी पर पॉट बाँट दिया जाता है।",
-        "Take turns drafting a card from the row, gathering resources, or passing.": "बारी-बारी से पंक्ति से एक कार्ड लें, संसाधन जुटाएँ, या पास करें।"
+        "Take turns drafting a card from the row, gathering resources, or passing.": "बारी-बारी से पंक्ति से एक कार्ड लें, संसाधन जुटाएँ, या पास करें।",
+        "Collect the most points over three ages by balancing food, stone and cards.": "भोजन, पत्थर और कार्ड संतुलित करने के द्वारा सबसे तीन साल से अधिक समय तक इकट्ठा कीजिए ।",
+        "Take Granary. The resources spent buy an immediate three-point lead.": "ग्रेग्रिडा लो. जो साधन खर्च एक तत्काल तीन बिन्दु नेतृत्व खरीदते हैं.",
+        "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "विरोधी मुख्य को लेता है और तीन बिन्दु भी प्राप्त करता है. अलग कार्ड क़िस्मों को अंकबोर्ड पर क़दम रखे रख सकता है.",
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "फिर से खरीदने से पहले, अगले कार्ड के साधनों की तुलना कीजिए ।"
       },
       "client_strings": {
         "age_line": "युग {age} / 3 · बारी {turn} / {turns}",
@@ -4144,7 +4164,11 @@
         "Each age lasts four turns per player. After three ages, leftover food and stone are worth 1 point per 5.": "Cada era dura quatro turnos por jogador. Após três eras, comida e pedra restantes valem 1 ponto por cada 5.",
         "How to play Through the Ages": "Como jogar Through the Ages",
         "Most points wins. A tie splits the pot.": "Vence quem tiver mais pontos. Um empate divide o pote.",
-        "Take turns drafting a card from the row, gathering resources, or passing.": "Revezem-se pegando uma carta da fileira, coletando recursos ou passando."
+        "Take turns drafting a card from the row, gathering resources, or passing.": "Revezem-se pegando uma carta da fileira, coletando recursos ou passando.",
+        "Collect the most points over three ages by balancing food, stone and cards.": "Recolha a maioria dos pontos acima de três idades, equilibrando alimentos, pedra e cartões.",
+        "Take Granary. The resources spent buy an immediate three-point lead.": "Os recursos gastados compram uma pista de três pontos.",
+        "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "O oponente toma o Chefe e também ganha três pontos. Diferentes tipos de cartas podem manter o ritmo no painel de pontuação.",
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "Leve Farm para mais dois. Antes de comprar novamente, compare os pontos com os recursos que o próximo cartão vai precisar."
       },
       "client_strings": {
         "age_line": "Era {age} de 3 · Turno {turn} de {turns}",
@@ -4210,7 +4234,11 @@
         "Each age lasts four turns per player. After three ages, leftover food and stone are worth 1 point per 5.": "每个时代每位玩家进行四回合。三个时代结束后，每剩余 5 食物和石头值 1 分。",
         "How to play Through the Ages": "如何玩《Through the Ages》",
         "Most points wins. A tie splits the pot.": "分数最高者获胜。平局时平分奖池。",
-        "Take turns drafting a card from the row, gathering resources, or passing.": "轮流从卡牌行中拿取一张卡牌、收集资源或跳过。"
+        "Take turns drafting a card from the row, gathering resources, or passing.": "轮流从卡牌行中拿取一张卡牌、收集资源或跳过。",
+        "Collect the most points over three ages by balancing food, stone and cards.": "3个多世纪后,通过平衡食物、石头和卡片,收集最多的点数。",
+        "Take Granary. The resources spent buy an immediate three-point lead.": "花在Granary身上的资源 买到了一个三点的立即领先",
+        "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.": "对手取下头部,也得三分,不同的牌类可以跟得上记分牌",
+        "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.": "再买两个农场,再买一个,再比较下一张卡需要的资源。"
       },
       "client_strings": {
         "age_line": "第 {age} 时代，共 3 个时代 · 第 {turn} 回合，共 {turns} 回合",
@@ -4355,5 +4383,33 @@
       "width": 570,
       "height": 492
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect the most points over three ages by balancing food, stone and cards."
+      },
+      {
+        "text": "Take Granary. The resources spent buy an immediate three-point lead.",
+        "move": {
+          "action": "take",
+          "card": 2
+        }
+      },
+      {
+        "text": "The opponent takes Chief and also gains three points. Different card types can keep pace on the scoreboard.",
+        "move": {
+          "action": "take",
+          "card": 5
+        }
+      },
+      {
+        "text": "Take Farm for two more. Before buying again, compare the points with the resources the next card will need.",
+        "move": {
+          "action": "take",
+          "card": 0
+        }
+      }
+    ]
   }
 }

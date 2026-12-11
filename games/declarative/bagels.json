@@ -2513,7 +2513,11 @@
       "game_ui_rules": "في دورك اختر ثلاثة أرقام مختلفة (0–9)، ثم اضغط «خمّن». يمكن أن يبدأ الرمز بصفر. يظهر أحدث تلميح في أعلى سجل التخمينات العام.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "اختر ثلاثة أرقام مختلفة واضغط «خمّن». استفد من تلميحات Fermi وPico وBagels في تخمينات جميع اللاعبين."
+        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "اختر ثلاثة أرقام مختلفة واضغط «خمّن». استفد من تلميحات Fermi وPico وBagels في تخمينات جميع اللاعبين.",
+        "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "ابحث عن ثلاثة أرقام مخفية بالترتيب. فيرمي تعني الرقم الصحيح والموضع ، بينما تعني بيكو رقمًا صحيحًا في المكان الخطأ.",
+        "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "اللاعب 1\nحاول 269. واحد فيرمي وليس بيكو يعني بالضبط رقم واحد موجود ، بالفعل في موضعه الصحيح.",
+        "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "اللاعب 2\nاللاعب الآخر يكرر 269 ويحصل على نفس الدليل. تخمينات لا تغير السر المشترك.",
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "اللاعب 1\nحاول 215 للحفاظ على 2 واختبار رقمين جديدين. واحد فيرمي مرة أخرى يترك 2 في المركز الأول كتفسير معقول."
       },
       "client_strings": {
         "won": "لقد فك {name} الشفرة!",
@@ -2545,7 +2549,11 @@
       "game_ui_rules": "Wähle in deinem Zug drei verschiedene Ziffern (0–9) und dann Raten. Null darf vorne stehen. Der neueste Hinweis steht oben in der öffentlichen Liste.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "Wähle drei verschiedene Ziffern und dann Raten. Nutze die Fermi-, Pico- und Bagels-Hinweise aus allen Tipps."
+        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "Wähle drei verschiedene Ziffern und dann Raten. Nutze die Fermi-, Pico- und Bagels-Hinweise aus allen Tipps.",
+        "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "Finde drei versteckte Ziffern in der Reihenfolge. Fermi bedeutet richtige Ziffer und Position, während Pico eine richtige Ziffer an der falschen Stelle bedeutet.",
+        "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "Spieler 1\nVersuchen Sie 269. Ein Fermi und kein Pico bedeutet, dass genau eine Ziffer vorhanden ist, bereits in seiner richtigen Position.",
+        "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "Spieler 2\nDer andere Spieler wiederholt 269 und bekommt den gleichen Hinweis. Vermutungen ändern nicht das gemeinsame Geheimnis.",
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Spieler 1\nVersuchen Sie 215, die 2 zu halten und testen Sie zwei neue Ziffern. Eine Fermi wiederum verlässt 2 in der ersten Stelle als plausible Erklärung."
       },
       "client_strings": {
         "won": "{name} hat den Code geknackt!",
@@ -2577,7 +2585,11 @@
       "game_ui_rules": "En tu turno, elige tres dígitos distintos (0–9) y pulsa Adivinar. El cero puede ir primero. Lee la pista más reciente arriba en el historial público.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "Elige tres dígitos distintos y pulsa Adivinar. Usa las pistas Fermi, Pico y Bagels de los intentos de todos."
+        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "Elige tres dígitos distintos y pulsa Adivinar. Usa las pistas Fermi, Pico y Bagels de los intentos de todos.",
+        "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "Encontrar tres dígitos ocultos en orden. Fermi significa el dígito correcto y la posición, mientras que Pico significa un dígito correcto en el lugar equivocado.",
+        "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "Jugador 1\nPrueba 269. Un Fermi y ningún Pico significa exactamente que un dígito está presente, ya en su posición correcta.",
+        "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "Jugador 2\nEl otro jugador repite 269 y obtiene la misma pista. Supongo que no cambia el secreto compartido.",
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Jugador 1\nPrueba 215 para mantener el 2 y probar dos nuevos dígitos. Uno Fermi de nuevo deja 2 en el primer lugar como una explicación plausible."
       },
       "client_strings": {
         "won": "¡{name} descifró el código!",
@@ -2609,7 +2621,11 @@
       "game_ui_rules": "À votre tour, choisissez trois chiffres distincts (0–9), puis sélectionnez Deviner. Le zéro peut être en tête. L’indice le plus récent apparaît en haut de l’historique public.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "Choisissez trois chiffres distincts et sélectionnez Deviner. Utilisez les indices Fermi, Pico et Bagels des essais de tous."
+        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "Choisissez trois chiffres distincts et sélectionnez Deviner. Utilisez les indices Fermi, Pico et Bagels des essais de tous.",
+        "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "Trouver trois chiffres cachés dans l'ordre. Fermi signifie le chiffre et la position corrects, tandis que Pico signifie un chiffre correct au mauvais endroit.",
+        "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "Joueur 1\nEssayez 269. Un Fermi et aucun Pico signifie qu'un chiffre est présent, déjà dans sa position correcte.",
+        "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "Joueur 2\nL'autre joueur répète 269 et obtient le même indice. Devine ne pas changer le secret partagé.",
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Joueur 1\nEssayez 215 pour garder les 2 et tester deux nouveaux chiffres. Une Fermi laisse encore 2 au premier endroit comme une explication plausible."
       },
       "client_strings": {
         "won": "{name} a craqué le code !",
@@ -2641,7 +2657,11 @@
       "game_ui_rules": "अपनी बारी पर तीन अलग अंक (0–9) चुनें और अनुमान लगाएँ। पहला अंक शून्य हो सकता है। सार्वजनिक सूची में सबसे नया संकेत ऊपर है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "तीन अलग अंक चुनें और अनुमान लगाएँ। सभी खिलाड़ियों के अनुमानों से मिले Fermi, Pico और Bagels संकेतों का इस्तेमाल करें।"
+        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "तीन अलग अंक चुनें और अनुमान लगाएँ। सभी खिलाड़ियों के अनुमानों से मिले Fermi, Pico और Bagels संकेतों का इस्तेमाल करें।",
+        "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "3 गुप्त संख्याओं को क्रम में ढूंढें Fermi का मतलब सही संख्या और स्थिति है, जबकि Pico का मतलब गलत जगह पर सही संख्या है।",
+        "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "खिलाड़ी 1\n269 की कोशिश करें। एक फेरमी और कोई पिको का मतलब है कि वास्तव में एक डिजिटल मौजूद है, पहले से ही सही स्थिति में।",
+        "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "खिलाड़ी 2\nदूसरे खिलाड़ी 269 को दोहराता है और एक ही संकेत प्राप्त करता है। गवाह साझा रहस्य को नहीं बदलते हैं।",
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "खिलाड़ी 1\n215 को 2 रखने और दो नए संख्याओं का परीक्षण करने की कोशिश करें। एक फेरमी फिर से 2 को पहले स्थान पर छोड़ देता है, एक विश्वसनीय स्पष्टीकरण के रूप में।"
       },
       "client_strings": {
         "won": "{name} ने कोड तोड़ दिया!",
@@ -2673,7 +2693,11 @@
       "game_ui_rules": "Na sua vez, escolha três dígitos diferentes (0–9) e selecione Adivinhar. Zero pode vir primeiro. A pista mais recente fica no topo do histórico público.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "Escolha três dígitos diferentes e selecione Adivinhar. Use as pistas Fermi, Pico e Bagels dos palpites de todos."
+        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "Escolha três dígitos diferentes e selecione Adivinhar. Use as pistas Fermi, Pico e Bagels dos palpites de todos.",
+        "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "Encontre três dígitos escondidos em ordem. Fermi significa dígito correto e posição, enquanto Pico significa um dígito correto no lugar errado.",
+        "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "Jogador 1\nTente 269. Um Fermi e nenhum Pico significa exatamente um dígito está presente, já em sua posição correta.",
+        "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "Jogador 2\nO outro jogador repete 269 e recebe a mesma pista. Acho que não muda o segredo compartilhado.",
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "Jogador 1\nTente 215 para manter o 2 e testar dois novos dígitos. Um Fermi novamente deixa 2 no primeiro lugar como uma explicação plausível."
       },
       "client_strings": {
         "won": "{name} decifrou o código!",
@@ -2705,7 +2729,11 @@
       "game_ui_rules": "轮到你时，选择三个不同的数字（0–9），然后选择“猜测”。首位可以是 0。公开记录顶部显示最新线索。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "选择三个不同的数字，然后选择“猜测”。利用所有玩家猜测后得到的 Fermi、Pico 和 Bagels 线索。"
+        "Choose three different digits and select Guess. Use Fermi, Pico and Bagels clues from every player’s guesses.": "选择三个不同的数字，然后选择“猜测”。利用所有玩家猜测后得到的 Fermi、Pico 和 Bagels 线索。",
+        "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.": "查找三个隐藏的数字。 Fermi 意指正确的数字和位置,而 Pico 意指错误位置的正确数字 。",
+        "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.": "玩家 1\n269. 费米和皮科一分一秒 意味着一个数字就已经存在 已经处于正确位置",
+        "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.": "玩家 2\n另一个玩家重复了269个, 并得到了相同的线索。 猜测不会改变共享的秘密 。",
+        "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.": "玩家 1\n试215 保留2个数字,测试两个新数字。一个Fermi再次将2个留在第一站,作为合理解释。"
       },
       "client_strings": {
         "won": "{name} 破解了密码！",
@@ -2731,5 +2759,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-bagels"
+  "game_addition_request_id_and_secret": "unpublished-example-bagels",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Find three hidden digits in order. Fermi means correct digit and position, while Pico means a correct digit in the wrong place.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nTry 269. One Fermi and no Pico means exactly one digit is present, already in its correct position.",
+        "move": {
+          "guess": "269"
+        }
+      },
+      {
+        "text": "Player 2\nThe other player repeats 269 and gets the same clue. Guesses do not change the shared secret.",
+        "move": {
+          "guess": "269"
+        }
+      },
+      {
+        "text": "Player 1\nTry 215 to keep the 2 and test two new digits. One Fermi again leaves 2 in the first spot as a plausible explanation.",
+        "move": {
+          "guess": "215"
+        }
+      }
+    ]
+  }
 }

@@ -1475,7 +1475,11 @@
       "game_logic_rules": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط. في هذه النسخة يخسر كل من يتساوى في أعلى مجموع، إلا إذا تعادل اللاعبون الثلاثة فتكون النتيجة تعادلًا. تشكل أوراق الجاك نوعًا رابحًا مستقلًا بترتيب تنازلي ♣، ♠، ♥، ♦. ترتيب باقي الأوراق هو A، 10، K، Q، 9، 8، 7.",
       "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
-        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط."
+        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط.",
+        "Avoid the highest card-point total, unless you can take every trick for an outright win.": "تجنب أعلى مجموع نقاط بطاقة، إلا إذا كنت تستطيع أن تأخذ كل خدعة للفوز صريح.",
+        "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "اللاعب 1 · العب 7♦\nيؤدي الماس منخفضة للحفاظ على خدعة الأولى غير مكلفة.",
+        "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "اللاعب 2 · العب K♦\nيتبع ملك الماس حذوه ويهدد بجمع الخدعة.",
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "اللاعب 3 · العب 8♦\nالثمانية يبقون تحت الملك. بطاقة منخفضة يمكن تجنب أخذ النقاط بالفعل في الوسط."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1513,7 +1517,11 @@
       "game_logic_rules": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat. In dieser Variante verlieren bei Gleichstand alle mit der höchsten Augenzahl. Bei drei gleichen Augenzahlen endet das Spiel unentschieden. Buben bilden eine eigene Farbe und zählen absteigend ♣, ♠, ♥, ♦. Andere Karten zählen in der Reihenfolge A, 10, K, D, 9, 8, 7.",
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
-        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat."
+        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat.",
+        "Avoid the highest card-point total, unless you can take every trick for an outright win.": "Vermeiden Sie den höchsten Kartenpunkt insgesamt, es sei denn, Sie können jeden Stich für einen direkten Gewinn nehmen.",
+        "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "Spieler 1 · 7♦ spielen\nFühren Sie einen niedrigen Diamanten, um den ersten Trick kostengünstig zu halten.",
+        "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "Spieler 2 · K♦ spielen\nDer König der Diamanten folgt dem Anzug und droht, den Trick zu sammeln.",
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Spieler 3 · 8♦ spielen\nDie acht bleibt unter dem König. Eine niedrige Karte kann die Punkte schon in der Mitte vermeiden."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1551,7 +1559,11 @@
       "game_logic_rules": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos. En esta versión pierden todos los empatados en el total más alto. Si empatan los tres, la mano acaba en tablas. Las jotas forman un palo propio con orden descendente ♣, ♠, ♥, ♦. Las demás cartas se ordenan A, 10, K, Q, 9, 8, 7.",
       "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
-        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos."
+        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos.",
+        "Avoid the highest card-point total, unless you can take every trick for an outright win.": "Evite el máximo total de puntos de cartas, a menos que pueda tomar cada truco para una victoria absoluta.",
+        "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "Jugador 1 · Jugar 7♦\nLleva un diamante bajo para mantener el primer truco barato.",
+        "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "Jugador 2 · Jugar K♦\nEl rey de diamantes sigue el ejemplo y amenaza con recoger el truco.",
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Jugador 3 · Jugar 8♦\nLos ocho se quedan debajo del rey. Una carta baja puede evitar tomar los puntos ya en el medio."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1589,7 +1601,11 @@
       "game_logic_rules": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre. Dans cette version, les joueurs à égalité au total le plus élevé perdent. Si les trois sont à égalité, la donne est nulle. Les valets forment une couleur à part et se classent ♣, ♠, ♥, ♦ du plus fort au plus faible. Les autres cartes suivent l’ordre A, 10, R, D, 9, 8, 7.",
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
-        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre."
+        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre.",
+        "Avoid the highest card-point total, unless you can take every trick for an outright win.": "Évitez le plus haut nombre de points de carte, à moins que vous puissiez prendre chaque tour pour une victoire pure et simple.",
+        "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "Joueur 1 · Jouer 7♦\nMenez un diamant bas pour garder le premier tour peu coûteux.",
+        "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "Joueur 2 · Jouer K♦\nLe roi des diamants suit la même voie et menace de recueillir l'astuce.",
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Joueur 3 · Jouer 8♦\nLes huit restent en dessous du roi. Une carte basse peut éviter de prendre les points déjà au milieu."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1627,7 +1643,11 @@
       "game_logic_rules": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है। इस रूप में सर्वाधिक अंकों पर बराबर सभी खिलाड़ी हारते हैं। तीनों के अंक बराबर हों तो खेल बराबर है। जैक अलग ट्रम्प सूट बनाते हैं और उनका घटता क्रम ♣, ♠, ♥, ♦ है। बाकी पत्तों का क्रम A, 10, K, Q, 9, 8, 7 है।",
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
-        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है।"
+        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है।",
+        "Avoid the highest card-point total, unless you can take every trick for an outright win.": "सबसे अधिक कार्ड-पॉइंट कुल से बचें, जब तक कि आप एक उचित जीत के लिए हर चाल ले सकते हैं।",
+        "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "खिलाड़ी 1 · 7♦ खेलें\nपहली चाल को कम महंगा रखने के लिए एक कम हीरे ले लो।",
+        "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "खिलाड़ी 2 · K♦ खेलें\nडायमंड के राजा अनुसरण करता है और चाल को इकट्ठा करने की धमकी देता है।",
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "खिलाड़ी 3 · 8♦ खेलें\nआठ लोग राजा के नीचे रहते हैं। एक कम कार्ड पहले से ही मध्य में अंक लेने से बच सकता है।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1665,7 +1685,11 @@
       "game_logic_rules": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos. Nesta versão, todos os empatados no maior total perdem. Se os três empatarem, a mão fica empatada. Os valetes formam um naipe próprio em ordem decrescente ♣, ♠, ♥, ♦. As demais cartas seguem a ordem A, 10, K, Q, 9, 8, 7.",
       "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
-        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos."
+        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos.",
+        "Avoid the highest card-point total, unless you can take every trick for an outright win.": "Evite o total mais alto de pontos de cartas, a menos que você possa aceitar cada truque para uma vitória total.",
+        "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "Jogador 1 · Jogar 7♦\nLeve um diamante baixo para manter o primeiro truque barato.",
+        "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "Jogador 2 · Jogar K♦\nO rei dos diamantes segue o fato e ameaça recolher o truque.",
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "Jogador 3 · Jogar 8♦\nOs oito ficam abaixo do rei. Um cartão baixo pode evitar tomar os pontos já no meio."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1703,7 +1727,11 @@
       "game_logic_rules": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。 此版本中，并列最高分的人都落败。三人同分则为平局。J 单独构成王牌花色，从大到小为 ♣、♠、♥、♦。其他牌从大到小为 A、10、K、Q、9、8、7。",
       "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
-        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。"
+        "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。",
+        "Avoid the highest card-point total, unless you can take every trick for an outright win.": "避免最高卡点总数,除非你能为彻底胜利 采取所有手段。",
+        "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.": "玩家 1 · 打出 7♦\n带领低金刚钻石 以保持第一个花招便宜。",
+        "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.": "玩家 2 · 打出 K♦\n钻石王追着西装 威胁要收集诡计",
+        "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.": "玩家 3 · 打出 8♦\n国王下方的八人留下低卡可以避免在中间取分。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1736,5 +1764,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-ramsch"
+  "game_addition_request_id_and_secret": "unpublished-example-ramsch",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Avoid the highest card-point total, unless you can take every trick for an outright win.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Play 7♦\nLead a low diamond to keep the first trick inexpensive.",
+        "move": {
+          "card": 18
+        }
+      },
+      {
+        "text": "Player 2 · Play K♦\nThe king of diamonds follows suit and threatens to collect the trick.",
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "text": "Player 3 · Play 8♦\nThe eight stays below the king. A low card can avoid taking the points already in the middle.",
+        "move": {
+          "card": 19
+        }
+      }
+    ]
+  }
 }

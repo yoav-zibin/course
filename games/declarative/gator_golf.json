@@ -992,7 +992,10 @@
         "How to play": "كيفية اللعب",
         "Putt your ball along the green past the snapping gator; the first player to the hole wins.": "ادفع كرتك على العشب متجاوزًا التمساح الذي يعضّ؛ يفوز أول من يصل إلى الحفرة.",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "The first player to reach or pass the hole wins.": "يفوز أول من يصل إلى الحفرة أو يتجاوزها.",
+        "Player 1 · Putt 2 (25% bite). The two-space putt trades speed for a one-in-four chance of a bite. It is a middle ground between a safe short putt and a risky long one. P1 (you): 10.": "اللاعب 1 · ضربة 2 (عضة 25%). يتداول المضرب ذو الفضاءين بسرعة للحصول على فرصة واحدة من أربعة لدغة. إنها أرضية وسط بين المضرب القصير الآمن والمخاطرة الطويلة. P1 (أنت): 10.",
+        "Player 2 · Putt 2 (25% bite). The other player faces the same choice independently. The distance to the hole helps decide whether the extra risk is worth it. P2: 10.": "اللاعب 2 · ضربة 2 (عضة 25%). يواجه اللاعب الآخر نفس الاختيار بشكل مستقل. تساعد المسافة إلى الثقب في تحديد ما إذا كان الخطر الإضافي يستحق ذلك. P2: 10."
       },
       "client_strings": {
         "bitten": "عضّ التمساح!",
@@ -1030,7 +1033,10 @@
         "How to play": "So wird gespielt",
         "Putt your ball along the green past the snapping gator; the first player to the hole wins.": "Putte deinen Ball über das Grün am schnappenden Alligator vorbei; wer zuerst im Loch ist, gewinnt.",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "The first player to reach or pass the hole wins.": "Wer zuerst das Loch erreicht oder überschreitet, gewinnt.",
+        "Player 1 · Putt 2 (25% bite). The two-space putt trades speed for a one-in-four chance of a bite. It is a middle ground between a safe short putt and a risky long one. P1 (you): 10.": "Spieler 1 · Putt 2 (25 % Biss). Der Zwei-Raum-Putt tradet Geschwindigkeit für eine ein-in-vier Chance eines Bisses. Es ist ein Mittelweg zwischen einem sicheren kurzen Putt und einem riskanten langen. P1 (du): 10.",
+        "Player 2 · Putt 2 (25% bite). The other player faces the same choice independently. The distance to the hole helps decide whether the extra risk is worth it. P2: 10.": "Spieler 2 · Putt 2 (25 % Biss). Der andere Spieler steht unabhängig davon vor der gleichen Wahl. Der Abstand zum Loch hilft zu entscheiden, ob das zusätzliche Risiko es wert ist. P2: 10."
       },
       "client_strings": {
         "bitten": "Der Alligator hat zugebissen!",
@@ -1068,7 +1074,10 @@
         "How to play": "Cómo jugar",
         "Putt your ball along the green past the snapping gator; the first player to the hole wins.": "Golpea tu bola por el green pasando junto al caimán que muerde; gana el primero que llegue al hoyo.",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "The first player to reach or pass the hole wins.": "Gana el primero que llegue al hoyo o lo supere.",
+        "Player 1 · Putt 2 (25% bite). The two-space putt trades speed for a one-in-four chance of a bite. It is a middle ground between a safe short putt and a risky long one. P1 (you): 10.": "Jugador 1 · Golpe de 2 (25% mordida). El putt de dos espacios cambia la velocidad por una posibilidad de una mordida de uno en cuatro. Es un punto medio entre un putt corto seguro y uno largo arriesgado. P1 (tú): 10.",
+        "Player 2 · Putt 2 (25% bite). The other player faces the same choice independently. The distance to the hole helps decide whether the extra risk is worth it. P2: 10.": "Jugador 2 · Golpe de 2 (25% mordida). El otro jugador se enfrenta a la misma opción de forma independiente. La distancia al agujero ayuda a decidir si el riesgo adicional vale la pena. P2: 10."
       },
       "client_strings": {
         "bitten": "¡El caimán mordió!",
@@ -1106,7 +1115,10 @@
         "How to play": "Comment jouer",
         "Putt your ball along the green past the snapping gator; the first player to the hole wins.": "Faites rouler votre balle sur le green devant l'alligator qui mord ; le premier au trou gagne.",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "The first player to reach or pass the hole wins.": "Le premier à atteindre ou dépasser le trou gagne.",
+        "Player 1 · Putt 2 (25% bite). The two-space putt trades speed for a one-in-four chance of a bite. It is a middle ground between a safe short putt and a risky long one. P1 (you): 10.": "Joueur 1 · Putt de 2 (25 % morsure). Le putt bi-espace échange la vitesse pour une chance sur quatre d'une bouchée. C'est un terrain intermédiaire entre un putt court sûr et un long risqué. P1 (vous) : 10.",
+        "Player 2 · Putt 2 (25% bite). The other player faces the same choice independently. The distance to the hole helps decide whether the extra risk is worth it. P2: 10.": "Joueur 2 · Putt de 2 (25 % morsure). L'autre joueur fait face au même choix indépendamment. La distance jusqu'au trou aide à décider si le risque supplémentaire en vaut la peine. P2 : 10."
       },
       "client_strings": {
         "bitten": "L'alligator a mordu !",
@@ -1144,7 +1156,10 @@
         "How to play": "कैसे खेलें",
         "Putt your ball along the green past the snapping gator; the first player to the hole wins.": "अपनी गेंद को काटने वाले मगरमच्छ के पास से हरे मैदान पर खिसकाएँ; छेद तक सबसे पहले पहुँचने वाला जीतता है।",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "The first player to reach or pass the hole wins.": "छेद तक पहुँचने या उसे पार करने वाला पहला खिलाड़ी जीतता है।",
+        "Player 1 · Putt 2 (25% bite). The two-space putt trades speed for a one-in-four chance of a bite. It is a middle ground between a safe short putt and a risky long one. P1 (you): 10.": "खिलाड़ी 1 · पट 2 (25% काटना). दो स्पेस में एक काटने की एक चार संभावना के लिए व्यापार गति। यह एक सुरक्षित छोटे से बैग और एक जोखिम का समय के बीच एक बीच भूमि है। P1 (आप): 10.",
+        "Player 2 · Putt 2 (25% bite). The other player faces the same choice independently. The distance to the hole helps decide whether the extra risk is worth it. P2: 10.": "खिलाड़ी 2 · पट 2 (25% काटना). अन्य खिलाड़ी एक ही चुनाव के सामने स्वतंत्र रूप से एक ही चुनाव करते हैं । P2: 10."
       },
       "client_strings": {
         "bitten": "मगरमच्छ ने काट लिया!",
@@ -1182,7 +1197,10 @@
         "How to play": "Como jogar",
         "Putt your ball along the green past the snapping gator; the first player to the hole wins.": "Faça rolar a bola pelo green passando pelo jacaré que morde; ganha o primeiro a chegar ao buraco.",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "The first player to reach or pass the hole wins.": "Ganha o primeiro a chegar ao buraco ou a passá-lo.",
+        "Player 1 · Putt 2 (25% bite). The two-space putt trades speed for a one-in-four chance of a bite. It is a middle ground between a safe short putt and a risky long one. P1 (you): 10.": "Jogador 1 · Tacada de 2 (25% mordida). O putt de dois espaços negocia velocidade para uma chance de uma mordida em quatro. É um meio-termo entre um putt curto seguro e um longo arriscado. P1 (você): 10.",
+        "Player 2 · Putt 2 (25% bite). The other player faces the same choice independently. The distance to the hole helps decide whether the extra risk is worth it. P2: 10.": "Jogador 2 · Tacada de 2 (25% mordida). O outro jogador enfrenta a mesma escolha independentemente. A distância para o buraco ajuda a decidir se o risco extra vale a pena. P2: 10."
       },
       "client_strings": {
         "bitten": "O jacaré mordeu!",
@@ -1220,7 +1238,10 @@
         "How to play": "玩法",
         "Putt your ball along the green past the snapping gator; the first player to the hole wins.": "把球沿果岭推过会咬人的鳄鱼；最先进洞的玩家获胜。",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "The first player to reach or pass the hole wins.": "最先到达或越过洞口的玩家获胜。",
+        "Player 1 · Putt 2 (25% bite). The two-space putt trades speed for a one-in-four chance of a bite. It is a middle ground between a safe short putt and a risky long one. P1 (you): 10.": "玩家 1 · 推2格（25%被咬）. 两空格转换速度为一对一的咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一咬一 P1（你）：10.",
+        "Player 2 · Putt 2 (25% bite). The other player faces the same choice independently. The distance to the hole helps decide whether the extra risk is worth it. P2: 10.": "玩家 2 · 推2格（25%被咬）. 另一个玩家独立地面对相同的选择。 距离洞有助于决定额外风险是否值得。 P2：10."
       },
       "client_strings": {
         "bitten": "鳄鱼咬住了！",
@@ -1250,5 +1271,24 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-gator_golf"
+  "game_addition_request_id_and_secret": "unpublished-example-gator_golf",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to reach or pass the hole wins."
+      },
+      {
+        "text": "Player 1 · Putt 2 (25% bite). The two-space putt trades speed for a one-in-four chance of a bite. It is a middle ground between a safe short putt and a risky long one. P1 (you): 10.",
+        "move": {
+          "putt": 2
+        }
+      },
+      {
+        "text": "Player 2 · Putt 2 (25% bite). The other player faces the same choice independently. The distance to the hole helps decide whether the extra risk is worth it. P2: 10.",
+        "move": {
+          "putt": 2
+        }
+      }
+    ]
+  }
 }

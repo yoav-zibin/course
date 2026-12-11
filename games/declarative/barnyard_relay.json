@@ -139,7 +139,11 @@
       "game_logic_rules": "Revelad por turnos los siete símbolos de la granja. Cuando se oculte el camino, turnaos para tocar los símbolos en el orden original. Completad juntos el camino antes de cometer cuatro errores.",
       "game_ui_rules": "Revelad un símbolo por turno y memorizad la ruta numerada. Cuando se vean los siete, ocultad la ruta y empezad a recordar. Elegid por turnos el siguiente símbolo. Cada fallo gasta un intento y el equipo sigue en la misma posición. Un símbolo puede aparecer varias veces.",
       "tutorial_strings": {
-        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "Revelad por turnos los siete símbolos de la granja. Cuando se oculte el camino, turnaos para tocar los símbolos en el orden original. Completad juntos el camino antes de cometer cuatro errores."
+        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "Revelad por turnos los siete símbolos de la granja. Cuando se oculte el camino, turnaos para tocar los símbolos en el orden original. Completad juntos el camino antes de cometer cuatro errores.",
+        "Get the whole trail right together before making four mistakes.": "Completad juntos el camino antes de cometer cuatro errores.",
+        "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "Jugador 1 · Revelar el siguiente símbolo. Memorizar el primer símbolo junto con su posición. Recordar el conjunto por sí solo no resolverá el rastro. Revelados 1/7.",
+        "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "Jugador 2 · Revelar el siguiente símbolo. Agregue este símbolo después del primero en su secuencia mental. El grupo tendrá que reproducir ese orden una vez que el rastro esté oculto. Revelados 2/7.",
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Jugador 3 · Revelar el siguiente símbolo. Cuando se oculte el camino, turnaos para tocar los símbolos en el orden original."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -178,7 +182,11 @@
       "game_logic_rules": "Révélez à tour de rôle les sept symboles de la ferme. Une fois la piste cachée, touchez chacun un symbole dans l’ordre d’origine. Reconstituez le parcours ensemble avant quatre erreurs.",
       "game_ui_rules": "Révélez un symbole par tour et mémorisez la piste numérotée. Quand les sept sont visibles, cachez la piste et passez au rappel. Choisissez à tour de rôle le symbole suivant. Une erreur coûte un essai et l’équipe reste à la même position. Un symbole peut apparaître plusieurs fois.",
       "tutorial_strings": {
-        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "Révélez à tour de rôle les sept symboles de la ferme. Une fois la piste cachée, touchez chacun un symbole dans l’ordre d’origine. Reconstituez le parcours ensemble avant quatre erreurs."
+        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "Révélez à tour de rôle les sept symboles de la ferme. Une fois la piste cachée, touchez chacun un symbole dans l’ordre d’origine. Reconstituez le parcours ensemble avant quatre erreurs.",
+        "Get the whole trail right together before making four mistakes.": "Reconstituez le parcours ensemble avant quatre erreurs.",
+        "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "Joueur 1 · Révéler le symbole suivant. Mémoriser le premier symbole avec sa position. Se souvenir de l'ensemble seul ne résoudra pas le sentier. Révélés 1/7.",
+        "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "Joueur 2 · Révéler le symbole suivant. Ajouter ce symbole après le premier dans votre séquence mentale. Le groupe devra reproduire cet ordre une fois que le sentier sera caché. Révélés 2/7.",
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Joueur 3 · Révéler le symbole suivant. Une fois la piste cachée, touchez chacun un symbole dans l’ordre d’origine."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -217,7 +225,11 @@
       "game_logic_rules": "Deckt reihum die sieben Hofsymbole auf. Sobald die Spur verborgen ist, tippt ihr abwechselnd in der ursprünglichen Reihenfolge auf die Symbole. Schafft den ganzen Weg vor dem vierten Fehler.",
       "game_ui_rules": "Deckt pro Zug ein Symbol auf und merkt euch die nummerierte Spur. Wenn alle sieben sichtbar sind, verdeckt die Spur und beginnt mit der Wiederholung. Wählt reihum das nächste Symbol. Ein Fehler kostet einen Versuch und das Team bleibt an derselben Stelle. Ein Symbol kann mehrmals vorkommen.",
       "tutorial_strings": {
-        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "Deckt reihum die sieben Hofsymbole auf. Sobald die Spur verborgen ist, tippt ihr abwechselnd in der ursprünglichen Reihenfolge auf die Symbole. Schafft den ganzen Weg vor dem vierten Fehler."
+        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "Deckt reihum die sieben Hofsymbole auf. Sobald die Spur verborgen ist, tippt ihr abwechselnd in der ursprünglichen Reihenfolge auf die Symbole. Schafft den ganzen Weg vor dem vierten Fehler.",
+        "Get the whole trail right together before making four mistakes.": "Schafft den ganzen Weg vor dem vierten Fehler.",
+        "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "Spieler 1 · Nächstes Symbol aufdecken. Merken Sie sich das erste Symbol zusammen mit seiner Position. Das Andenken an das Set allein wird den Trail nicht lösen. Aufgedeckt 1/7.",
+        "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "Spieler 2 · Nächstes Symbol aufdecken. Fügen Sie dieses Symbol nach dem ersten in Ihrer geistigen Reihenfolge. Die Gruppe muss diese Reihenfolge nach dem Verstecken der Spur reproduzieren. Aufgedeckt 2/7.",
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Spieler 3 · Nächstes Symbol aufdecken. Sobald die Spur verborgen ist, tippt ihr abwechselnd in der ursprünglichen Reihenfolge auf die Symbole."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -256,7 +268,11 @@
       "game_logic_rules": "Revelem à vez os sete símbolos da quinta. Quando o percurso ficar escondido, toquem à vez nos símbolos pela ordem original. Completem o percurso juntos antes de quatro erros.",
       "game_ui_rules": "Revelem um símbolo por turno e memorizem o percurso numerado. Quando os sete estiverem visíveis, ocultem o percurso e comecem a recordar. Escolham à vez o símbolo seguinte. Um erro gasta uma tentativa e a equipa fica na mesma posição. Um símbolo pode aparecer várias vezes.",
       "tutorial_strings": {
-        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "Revelem à vez os sete símbolos da quinta. Quando o percurso ficar escondido, toquem à vez nos símbolos pela ordem original. Completem o percurso juntos antes de quatro erros."
+        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "Revelem à vez os sete símbolos da quinta. Quando o percurso ficar escondido, toquem à vez nos símbolos pela ordem original. Completem o percurso juntos antes de quatro erros.",
+        "Get the whole trail right together before making four mistakes.": "Completem o percurso juntos antes de quatro erros.",
+        "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "Jogador 1 · Revelar o próximo símbolo. Memorize o primeiro símbolo junto com a sua posição. Lembrar o conjunto sozinho não resolverá a trilha. Revelados 1/7.",
+        "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "Jogador 2 · Revelar o próximo símbolo. Adicione este símbolo depois do primeiro na sua sequência mental. O grupo terá de reproduzir essa ordem uma vez que a trilha está escondida. Revelados 2/7.",
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "Jogador 3 · Revelar o próximo símbolo. Quando o percurso ficar escondido, toquem à vez nos símbolos pela ordem original."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -295,7 +311,11 @@
       "game_logic_rules": "轮流揭示七个农场符号。路径隐藏后，按原顺序轮流点击符号。团队在犯四次错误之前复原整条路径即获胜。",
       "game_ui_rules": "每回合揭示一个符号，并按编号记住路线。七个符号都显示后，隐藏路线并开始复原。轮流选择下一个符号。选错会消耗一次机会，团队停在原位。同一符号可能出现多次。",
       "tutorial_strings": {
-        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "轮流揭示七个农场符号。路径隐藏后，按原顺序轮流点击符号。团队在犯四次错误之前复原整条路径即获胜。"
+        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "轮流揭示七个农场符号。路径隐藏后，按原顺序轮流点击符号。团队在犯四次错误之前复原整条路径即获胜。",
+        "Get the whole trail right together before making four mistakes.": "团队在犯四次错误之前复原整条路径即获胜。",
+        "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "玩家 1 · 揭示下一个符号. 记住第一个符号及其位置。 仅记住集无法解开线索 。 已揭示 1/7.",
+        "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "玩家 2 · 揭示下一个符号. 此符号将添加到您心理序列的第一个符号之后。 一旦线索隐藏, 组将不得不复制此顺序 。 已揭示 2/7.",
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "玩家 3 · 揭示下一个符号. 路径隐藏后，按原顺序轮流点击符号。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -334,7 +354,11 @@
       "game_logic_rules": "बारी-बारी से खेत के सात चिह्न खोलें। रास्ता छिपने पर मूल क्रम में एक-एक चिह्न टैप करें। चार गलतियों से पहले मिलकर पूरा रास्ता दोहराएँ।",
       "game_ui_rules": "हर बारी एक चिह्न दिखाएँ और अंक वाला क्रम याद करें। सातों दिखने पर क्रम छिपाएँ और उसे दोहराना शुरू करें। बारी-बारी से अगला चिह्न चुनें। गलत चुनाव में एक मौका जाता है और टीम उसी जगह रहती है। एक चिह्न कई बार आ सकता है।",
       "tutorial_strings": {
-        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "बारी-बारी से खेत के सात चिह्न खोलें। रास्ता छिपने पर मूल क्रम में एक-एक चिह्न टैप करें। चार गलतियों से पहले मिलकर पूरा रास्ता दोहराएँ।"
+        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "बारी-बारी से खेत के सात चिह्न खोलें। रास्ता छिपने पर मूल क्रम में एक-एक चिह्न टैप करें। चार गलतियों से पहले मिलकर पूरा रास्ता दोहराएँ।",
+        "Get the whole trail right together before making four mistakes.": "चार गलतियों से पहले मिलकर पूरा रास्ता दोहराएँ।",
+        "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "खिलाड़ी 1 · अगला चिह्न दिखाएँ. अकेले ही सेट को याद रखने से निशान को हल नहीं किया जाएगा । दिखे 1/7.",
+        "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "खिलाड़ी 2 · अगला चिह्न दिखाएँ. इस चिह्न को अपने मानसिक अनुक्रम में पहले के चिह्न के बाद जोड़ें. समूह को फिर से प्रारंभ करना होगा जब निशान छुपाया जाए. दिखे 2/7.",
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "खिलाड़ी 3 · अगला चिह्न दिखाएँ. रास्ता छिपने पर मूल क्रम में एक-एक चिह्न टैप करें।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -373,7 +397,11 @@
       "game_logic_rules": "اكشفوا بالتناوب رموز المزرعة السبعة. بعد إخفاء المسار، اضغطوا الرموز بالتناوب حسب ترتيبها الأصلي. أكملوا المسار معًا قبل ارتكاب أربعة أخطاء.",
       "game_ui_rules": "اكشفوا رمزًا واحدًا في كل دور واحفظوا المسار المرقّم. عندما تظهر الرموز السبعة، أخفوا المسار وابدؤوا الاستعادة. تناوبوا في اختيار الرمز التالي. يستهلك الخطأ فرصة ويبقى الفريق في الموضع نفسه. قد يظهر الرمز نفسه عدة مرات.",
       "tutorial_strings": {
-        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "اكشفوا بالتناوب رموز المزرعة السبعة. بعد إخفاء المسار، اضغطوا الرموز بالتناوب حسب ترتيبها الأصلي. أكملوا المسار معًا قبل ارتكاب أربعة أخطاء."
+        "Take turns revealing the seven farm symbols. Once the trail is hidden, pass the lead around and tap each symbol in the original order. Get the whole trail right together before making four mistakes.": "اكشفوا بالتناوب رموز المزرعة السبعة. بعد إخفاء المسار، اضغطوا الرموز بالتناوب حسب ترتيبها الأصلي. أكملوا المسار معًا قبل ارتكاب أربعة أخطاء.",
+        "Get the whole trail right together before making four mistakes.": "أكملوا المسار معًا قبل ارتكاب أربعة أخطاء.",
+        "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.": "اللاعب 1 · اكشف الرمز التالي. حفظ الرمز الأول جنبا إلى جنب مع موقفها. تذكر مجموعة وحدها لن يحل درب. المكشوفة 1/7.",
+        "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.": "اللاعب 2 · اكشف الرمز التالي. أضف هذا الرمز بعد الأول في تسلسلك العقلي. المجموعة سيكون عليها إعادة إنتاج هذا الترتيب بمجرد إخفاء المسار. المكشوفة 2/7.",
+        "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.": "اللاعب 3 · اكشف الرمز التالي. بعد إخفاء المسار، اضغطوا الرموز بالتناوب حسب ترتيبها الأصلي."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1653,5 +1681,30 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-barnyard_relay"
+  "game_addition_request_id_and_secret": "example-package-barnyard_relay",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get the whole trail right together before making four mistakes."
+      },
+      {
+        "text": "Player 1 · Reveal next symbol. Memorize the first symbol along with its position. Remembering the set alone will not solve the trail. Revealed 1/7.",
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "text": "Player 2 · Reveal next symbol. Add this symbol after the first in your mental sequence. The group will have to reproduce that order once the trail is hidden. Revealed 2/7.",
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "text": "Player 3 · Reveal next symbol. Once the trail is hidden, pass the lead around and tap each symbol in the original order.",
+        "move": {
+          "index": 0
+        }
+      }
+    ]
+  }
 }

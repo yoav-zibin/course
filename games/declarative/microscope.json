@@ -2667,7 +2667,11 @@
         "Build a shared history: place each event card in the right spot on the timeline. First to place all their cards wins.": "ابنِ تاريخًا مشتركًا: ضع كل بطاقة حدث في مكانها الصحيح على الخط الزمني. يفوز أول من يضع كل بطاقاته.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "First to place all their cards wins.": "يفوز أول من يضع كل بطاقاته.",
+        "Player 1. Place the event where its year belongs in the shared timeline. A correct placement brings the hand closer to empty.": "اللاعب 1. ضع الحدث حيث تنتمي السنة في الجدول الزمني المشترك. الموضع الصحيح يجعل اليد أقرب إلى الفراغ.",
+        "Player 2. Compare the new event with its neighbors. As the timeline fills, there are more boundaries a correct year must fit between.": "اللاعب 2. قارن الحدث الجديد مع جيرانه. مع ملء الجدول الزمني ، هناك المزيد من الحدود التي يجب أن تتناسب السنة الصحيحة بينها.",
+        "Player 1 · +. Event cards are numbered by year from 1 to 40, all different.": "اللاعب 1 · +. بطاقات الأحداث مرقمة بالسنوات من 1 إلى 40 وكلها مختلفة."
       },
       "client_strings": {
         "history_title": "الخط الزمني: اختر فجوة",
@@ -2702,7 +2706,11 @@
         "Build a shared history: place each event card in the right spot on the timeline. First to place all their cards wins.": "Baue eine gemeinsame Geschichte: Lege jede Ereigniskarte an die richtige Stelle der Zeitleiste. Wer zuerst alle Karten platziert hat, gewinnt.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "First to place all their cards wins.": "Wer zuerst alle Karten platziert hat, gewinnt.",
+        "Player 1. Place the event where its year belongs in the shared timeline. A correct placement brings the hand closer to empty.": "Spieler 1. Platzieren Sie das Ereignis, in dem sein Jahr in die gemeinsame Zeitlinie gehört. Eine korrekte Platzierung bringt die Hand näher an Leer.",
+        "Player 2. Compare the new event with its neighbors. As the timeline fills, there are more boundaries a correct year must fit between.": "Spieler 2. Vergleichen Sie das neue Ereignis mit seinen Nachbarn. Da die Zeitlinie füllt, gibt es mehr Grenzen, die ein richtiges Jahr passen muss.",
+        "Player 1 · +. Event cards are numbered by year from 1 to 40, all different.": "Spieler 1 · +. Die Ereigniskarten sind mit Jahren von 1 bis 40 nummeriert, alle verschieden."
       },
       "client_strings": {
         "history_title": "Zeitleiste: wähle eine Lücke",
@@ -2737,7 +2745,11 @@
         "Build a shared history: place each event card in the right spot on the timeline. First to place all their cards wins.": "Construye una historia compartida: coloca cada carta de suceso en su lugar de la línea de tiempo. Gana quien coloque antes todas sus cartas.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "First to place all their cards wins.": "Gana quien coloque antes todas sus cartas.",
+        "Player 1. Place the event where its year belongs in the shared timeline. A correct placement brings the hand closer to empty.": "Jugador 1. Coloca el evento donde su año pertenece en la línea de tiempo compartida. Una colocación correcta acerca la mano a vacío.",
+        "Player 2. Compare the new event with its neighbors. As the timeline fills, there are more boundaries a correct year must fit between.": "Jugador 2. Compare el nuevo evento con sus vecinos. A medida que la línea de tiempo se llena, hay más límites que un año correcto debe encajar entre.",
+        "Player 1 · +. Event cards are numbered by year from 1 to 40, all different.": "Jugador 1 · +. Las cartas de suceso están numeradas por año del 1 al 40, todas distintas."
       },
       "client_strings": {
         "history_title": "Línea de tiempo: elige un hueco",
@@ -2772,7 +2784,11 @@
         "Build a shared history: place each event card in the right spot on the timeline. First to place all their cards wins.": "Construisez une histoire commune : placez chaque carte d'événement au bon endroit de la frise. Le premier à placer toutes ses cartes gagne.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "First to place all their cards wins.": "Le premier à placer toutes ses cartes gagne.",
+        "Player 1. Place the event where its year belongs in the shared timeline. A correct placement brings the hand closer to empty.": "Joueur 1. Placez l'événement où son année appartient dans la chronologie partagée. Un placement correct rapproche la main de vide.",
+        "Player 2. Compare the new event with its neighbors. As the timeline fills, there are more boundaries a correct year must fit between.": "Joueur 2. Comparez le nouvel événement avec ses voisins. Comme la chronologie se remplit, il y a plus de limites une année correcte doit s'adapter entre.",
+        "Player 1 · +. Event cards are numbered by year from 1 to 40, all different.": "Joueur 1 · +. Les cartes d'événement sont numérotées par année de 1 à 40, toutes différentes."
       },
       "client_strings": {
         "history_title": "Frise : choisissez un intervalle",
@@ -2807,7 +2823,11 @@
         "Build a shared history: place each event card in the right spot on the timeline. First to place all their cards wins.": "साझा इतिहास बनाएँ: हर घटना-पत्ते को समयरेखा में सही जगह रखें। अपने सारे पत्ते सबसे पहले रखने वाला जीतता है।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "First to place all their cards wins.": "अपने सारे पत्ते सबसे पहले रखने वाला जीतता है।",
+        "Player 1. Place the event where its year belongs in the shared timeline. A correct placement brings the hand closer to empty.": "खिलाड़ी 1. घटना को रखें जहाँ उसका वर्ष सम्बद्ध है. सही जगह से हाथ खाली करने पर उसे खाली कर देता है.",
+        "Player 2. Compare the new event with its neighbors. As the timeline fills, there are more boundaries a correct year must fit between.": "खिलाड़ी 2. जैसे समय गुज़रता है, सही साल के लिए ज़्यादा सीमाएँ सही हैं ।",
+        "Player 1 · +. Event cards are numbered by year from 1 to 40, all different.": "खिलाड़ी 1 · +. घटना के पत्तों पर 1 से 40 तक वर्ष लिखे हैं, सब अलग।"
       },
       "client_strings": {
         "history_title": "समयरेखा: एक अंतराल चुनें",
@@ -2842,7 +2862,11 @@
         "Build a shared history: place each event card in the right spot on the timeline. First to place all their cards wins.": "Construa uma história partilhada: coloque cada carta de acontecimento no sítio certo da linha do tempo. Ganha quem colocar primeiro todas as cartas.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "First to place all their cards wins.": "Ganha quem colocar primeiro todas as cartas.",
+        "Player 1. Place the event where its year belongs in the shared timeline. A correct placement brings the hand closer to empty.": "Jogador 1. Coloque o evento onde seu ano pertence na linha de tempo compartilhada. Uma colocação correta traz a mão mais perto de vazio.",
+        "Player 2. Compare the new event with its neighbors. As the timeline fills, there are more boundaries a correct year must fit between.": "Jogador 2. Compare o novo evento com os seus vizinhos. À medida que a linha do tempo preenche, há mais limites que um ano correto deve caber entre.",
+        "Player 1 · +. Event cards are numbered by year from 1 to 40, all different.": "Jogador 1 · +. As cartas de acontecimento estão numeradas por ano de 1 a 40, todas diferentes."
       },
       "client_strings": {
         "history_title": "Linha do tempo: escolha um espaço",
@@ -2877,7 +2901,11 @@
         "Build a shared history: place each event card in the right spot on the timeline. First to place all their cards wins.": "共同构建一段历史：把每张事件牌放到时间线上的正确位置。最先放完所有牌的玩家获胜。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "First to place all their cards wins.": "最先放完所有牌的玩家获胜。",
+        "Player 1. Place the event where its year belongs in the shared timeline. A correct placement brings the hand closer to empty.": "玩家 1. 将年份属于事件的位置放在共享时间线中。 正确的位置使手更近空。",
+        "Player 2. Compare the new event with its neighbors. As the timeline fills, there are more boundaries a correct year must fit between.": "玩家 2. 将新事件与邻居比较。 随着时间的延长, 更多的界限必须适合正确的年份 。",
+        "Player 1 · +. Event cards are numbered by year from 1 to 40, all different.": "玩家 1 · +. 事件牌按年份编号1到40，互不相同。"
       },
       "client_strings": {
         "history_title": "时间线：选择一个空隙",
@@ -2904,5 +2932,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-microscope"
+  "game_addition_request_id_and_secret": "unpublished-example-microscope",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "First to place all their cards wins."
+      },
+      {
+        "text": "Player 1. Place the event where its year belongs in the shared timeline. A correct placement brings the hand closer to empty.",
+        "move": {
+          "slot": 0
+        }
+      },
+      {
+        "text": "Player 2. Compare the new event with its neighbors. As the timeline fills, there are more boundaries a correct year must fit between.",
+        "move": {
+          "slot": 1
+        }
+      },
+      {
+        "text": "Player 1 · +. Event cards are numbered by year from 1 to 40, all different.",
+        "move": {
+          "slot": 3
+        }
+      }
+    ]
+  }
 }

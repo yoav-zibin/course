@@ -2462,7 +2462,12 @@
       "game_ui_rules": "راجع أوراقك والورقة المكشوفة التي تحدد الحكم، ثم زايد بعدد الأكلات التي تتوقع الفوز بها من السبع. يرى آخر مزايد القيمة المحظورة. اضغط على ورقة مميزة للعبها. تعرض الطاولة مزايدة كل لاعب وأكلاته والفائز بآخر أكلة والنقاط النهائية.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "ناد أكلاتك بصدق، ثم العب لتجعل الرقم يتحقق.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer.": "جعل التنبؤ خدعة بالضبط الخاص بك. الفوز الحيل أكثر مما كنت محاولة يمكن أن يكلف المكافأة تماما كما بالتأكيد الفوز أقل.",
+        "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "قم بمحاولة ثلاث من الحيل السبع. عد الفائزين المحتملين في اليد بدلاً من مجرد الأمل في أخذ كل شيء.",
+        "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "اللاعب التالي يتوقع أيضا ثلاثة. هذه أهداف شخصية ، لذلك لا تلغي العروض المتطابقة بعضها البعض.",
+        "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "آخر لاعب يقدم عرضين. يريد الجدول الآن ثماني حيل في يد من سبعة تريك ، لذلك يجب أن تفوت محاولة واحدة على الأقل.",
+        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "قيادة الآس من القلوب في محاولة لبنك خدعة مبكرة نحو ثلاثة. تتبع كم أكثر اليد لا تزال بحاجة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2508,7 +2513,12 @@
       "game_ui_rules": "Prüfe deine Hand und die aufgedeckte Trumpfkarte. Biete, wie viele der sieben Stiche du gewinnen willst. Das letzte Gebot zeigt, welche Zahl gesperrt ist. Tippe zum Ausspielen auf eine markierte Karte. Am Tisch siehst du alle Gebote und gewonnenen Stiche, den Gewinner des letzten Stichs und die Endpunkte.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Sage deine Stiche ehrlich an und spiele dann so, dass die Zahl wahr wird.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer.": "Machen Sie Ihre genaue Trick Vorhersage. Gewinnen mehr Tricks als Sie bieten können den Bonus genauso sicher wie weniger gewinnen.",
+        "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "Drei der sieben Tricks geben. Zählen Sie wahrscheinlich Gewinner in der Hand, anstatt einfach nur zu hoffen, alles zu nehmen.",
+        "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "Der nächste Spieler sagt auch drei voraus. Dies sind persönliche Ziele, so dass identische Gebote nicht gegenseitig absagen.",
+        "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "Der letzte Spieler bietet zwei. Der Tisch will jetzt acht Stiche in einem siebenteiligen Blatt, also muss mindestens ein Gebot fehlen.",
+        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "Führen Sie das Herz-Ass zu versuchen, einen frühen Trick in Richtung drei Bank. Halten Sie den Überblick, wie viele mehr die Hand noch braucht."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2554,7 +2564,12 @@
       "game_ui_rules": "Mira tu mano y la carta que marca el triunfo. Puja por cuántas de las siete bazas esperas ganar. El último jugador ve qué puja está bloqueada. Toca una carta resaltada para jugarla. La mesa muestra las pujas, las bazas ganadas, quién ganó la última baza y los puntos finales.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Llama tus bazas con honestidad y luego juega para que el número se cumpla.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer.": "Hacer su predicción exacta del truco. Ganar más trucos de lo que usted puja puede costar el bono tan seguro como ganar menos.",
+        "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "Contar tres de los siete trucos. Contar los ganadores probables en la mano en lugar de simplemente esperar tomar todo.",
+        "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "El siguiente jugador también predice tres. Estos son objetivos personales, por lo que las ofertas idénticas no se cancelan entre sí.",
+        "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "El último jugador puja dos. La mesa ahora quiere ocho trucos en una mano de siete trucos, por lo que al menos una oferta debe fallar.",
+        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "Llevar el as de corazones para tratar de poner un truco temprano hacia tres. Realizar un seguimiento de cuántos más la mano todavía necesita."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2600,7 +2615,12 @@
       "game_ui_rules": "Regardez votre main et la carte retournée qui fixe l’atout, puis annoncez le nombre de plis que vous pensez gagner sur sept. Le dernier joueur voit l’annonce interdite. Touchez une carte en surbrillance pour la jouer. La table indique les annonces, les plis gagnés, le gagnant du dernier pli et les points finaux.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Annoncez vos plis honnêtement, puis jouez pour que le nombre se réalise.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer.": "Faites votre prédiction de tour exacte. Gagner plus de tours que vous offrez peut coûter le bonus tout aussi sûrement que gagner moins.",
+        "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "Faites trois des sept tours. Comptez les gagnants probables dans la main plutôt que simplement en espérant tout prendre.",
+        "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "Le joueur suivant en prévoit également trois. Ce sont des cibles personnelles, donc les offres identiques ne s'annulent pas.",
+        "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "Le dernier joueur offre deux. La table veut maintenant huit tours dans une main de sept points, donc au moins une offre doit manquer.",
+        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "Conduisez l'as de cœur à essayer de faire une première assymétrie vers trois. Gardez une trace de combien de plus la main a encore besoin."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2646,7 +2666,12 @@
       "game_ui_rules": "अपने पत्ते और तुरुप तय करने वाला खुला पत्ता देखें, फिर बोली लगाएँ कि सात में से कितनी चालें जीतेंगे। आखिरी बोली लगाने वाले को बंद बोली दिखती है। खेलने के लिए चमकते पत्ते पर टैप करें। मेज़ पर सभी की बोली, जीती हुई चालें, पिछली चाल का विजेता और अंतिम अंक दिखते हैं।",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "अपनी चालों की ईमानदारी से बोली लगाएँ, फिर उस संख्या को सच करने के लिए खेलें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer.": "आप जितना कहें उससे ज़्यादा चाल चलाना उतना ही मुश्‍किल हो सकता है जितना कि कम जीत हासिल करना ।",
+        "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "सातों चाल में से तीन को.",
+        "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "अगला खिलाड़ी तीन का भी अनुमान लगाता है ।",
+        "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "अंतिम खिलाड़ी दो. तालिका अब आठ चाल चाहता है सात रंगात्मक हाथ में, तो कम से कम एक आदेश याद रखना चाहिए.",
+        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "एक छोटी सी चाल को तीन की ओर एक प्रारंभ चाल करने की कोशिश करने के लिए हृदय के इक्का को ले जाएँ."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2692,7 +2717,12 @@
       "game_ui_rules": "Veja sua mão e a carta virada que define o trunfo. Dê um lance de quantas das sete vazas você espera ganhar. O último jogador vê qual lance está bloqueado. Toque numa carta destacada para jogá-la. A mesa mostra os lances, as vazas ganhas, quem ganhou a última vaza e a pontuação final.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Chame suas vazas com honestidade e depois jogue para o número se realizar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer.": "Faça a sua previsão exata truque. Ganhar mais truques do que você licitar pode custar o bônus tão certamente como ganhar menos.",
+        "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "Conte os vencedores prováveis na mão, em vez de simplesmente esperar levar tudo.",
+        "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "O próximo jogador também previu três. Estes são alvos pessoais, por isso as ofertas idênticas não cancelam um ao outro.",
+        "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "O último jogador oferece dois. A mesa agora quer oito truques em uma mão de sete truques, por isso pelo menos uma oferta deve falhar.",
+        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "Liderar o ás de corações para tentar banco um truque cedo para três. Mantenha o controle de quantos mais a mão ainda precisa."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2738,7 +2768,12 @@
       "game_ui_rules": "查看手牌和决定主牌花色的翻牌，然后预测自己会赢下七墩中的几墩。最后叫牌的玩家会看到禁叫数。点击高亮的牌即可打出。牌桌会显示各玩家的叫牌数、赢墩数、上一墩赢家和最终得分。",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "诚实地叫出你的墩数，然后努力让数字成真。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer.": "预测你的诡计。 赢得比你出价更多的诡计, 奖金的花费也会和赢得的少一样肯定。",
+        "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.": "赌上七招中的三招 算上手上的赢家 而不是光想夺回一切",
+        "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.": "下一个玩家还预测了三个。这是个人目标, 所以相同的标书不会互相取消 。",
+        "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.": "最后一个出价是2。现在的桌子要用7把手玩八把戏,所以至少要错过一个。",
+        "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.": "领导红心 A 尝试将早期的把戏向三键输入。 跟踪仍然需要多少手。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2891,5 +2926,36 @@
       "width": 396,
       "height": 561
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Make your exact trick prediction. Winning more tricks than you bid can cost the bonus just as surely as winning fewer."
+      },
+      {
+        "text": "Bid three of the seven tricks. Count probable winners in the hand rather than simply hoping to take everything.",
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "text": "The next player also predicts three. These are personal targets, so identical bids do not cancel each other.",
+        "move": {
+          "bid": 3
+        }
+      },
+      {
+        "text": "The last player bids two. The table now wants eight tricks in a seven-trick hand, so at least one bid must miss.",
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "text": "Lead the ace of hearts to try to bank an early trick toward three. Keep track of how many more the hand still needs.",
+        "move": {
+          "card": 38
+        }
+      }
+    ]
   }
 }

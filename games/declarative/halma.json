@@ -3951,7 +3951,11 @@
       "game_ui_rules": "اضغط على قطعة محددة بإطار. النقطة تعني خطوة تنهي دورك، والمعيّن يعني قفزة. واصل القفز بالقطعة نفسها أو اختر «إنهاء الدور» لتأكيد المسار. يمكنك التراجع عن آخر قفزة قبل التأكيد. املأ المخيم المميز بلون قطعتك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "اخطُ أو اقفز عبر اللوحة — فسلاسل القفز تحمل القطعة بعيداً في دور واحد."
+        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "اخطُ أو اقفز عبر اللوحة — فسلاسل القفز تحمل القطعة بعيداً في دور واحد.",
+        "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "نقل كل ما تبذلونه من القطع في الأراضي الوطن المعاكس. استخدام قطع أخرى كأحجار يخطو.",
+        "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "اللاعب 1 · حدد القطعة على j2 → اقفز إلى h4 → إنهاء الدور\nالقفز فوق مساحة محتلة إلى هبوط فارغ. قطعة قفز يبقى في مكانه.",
+        "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "اللاعب 2 · حدد القطعة على a10 → اقفز إلى c8 → إنهاء الدور\nالخصم أيضا يقفز من معسكر البداية. حفظ القطع قريبة يعطي العدائين في وقت لاحق المزيد من الحجارة يخطو.",
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "اللاعب 1\nحرك عداءً أبعد عبر اللوحة. ابحث دائمًا عن قفزة ثانية قبل إنهاء الحركة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -3984,7 +3988,11 @@
       "game_ui_rules": "Tippe auf einen umrandeten Stein. Ein Punkt steht für einen Schritt und beendet deinen Zug. Eine Raute steht für einen Sprung. Springe mit demselben Stein weiter oder bestätige den Weg mit „Zug beenden“. Vor der Bestätigung kannst du den letzten Sprung zurücknehmen. Fülle das Lager in deiner Steinfarbe.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "Schreite oder hüpfe über das Brett — Sprungketten tragen einen Stein in einem Zug sehr weit."
+        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "Schreite oder hüpfe über das Brett — Sprungketten tragen einen Stein in einem Zug sehr weit.",
+        "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "Verschieben Sie alle Ihre Stücke in das entgegengesetzte Heimatgebiet. Verwenden Sie andere Stücke als Trittsteine.",
+        "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Spieler 1 · Figur auf j2 auswählen → Springe nach h4 → Zug beenden\nSpringt über einen besetzten Raum zu einer leeren Landung. Das springende Stück bleibt an seinem Platz.",
+        "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Spieler 2 · Figur auf a10 auswählen → Springe nach c8 → Zug beenden\nDer Gegner springt auch aus dem Startlager. Die Nähe der Stücke gibt später Läufern mehr Trittsteine.",
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Spieler 1\nBewegen Sie einen Läufer weiter über das Brett. Suchen Sie immer nach einem zweiten Sprung, bevor Sie den Zug beenden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4017,7 +4025,11 @@
       "game_ui_rules": "Toca una ficha con borde. Un punto indica un paso y termina tu turno. Un rombo indica un salto. Sigue saltando con la misma ficha o elige «Terminar turno» para confirmar la ruta. Puedes deshacer el último salto antes de confirmar. Llena el campamento marcado con tu color.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "Avanza o salta por el tablero — las cadenas de saltos llevan una pieza muy lejos en un turno."
+        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "Avanza o salta por el tablero — las cadenas de saltos llevan una pieza muy lejos en un turno.",
+        "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "Mueva todas sus piezas al territorio de casa opuesto. Utilice otras piezas como piedras de paso.",
+        "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Jugador 1 · Seleccionar pieza en j2 → Saltar a h4 → Terminar turno\nSalta sobre un espacio ocupado a un aterrizaje vacío. La pieza saltada permanece en su lugar.",
+        "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Jugador 2 · Seleccionar pieza en a10 → Saltar a c8 → Terminar turno\nEl oponente también salta fuera del campo de partida. Mantener las piezas cerca da más corredores más piedras de paso.",
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Jugador 1\nMueve un corredor más lejos a través del tablero. Siempre busca un segundo salto antes de terminar el movimiento."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4050,7 +4062,11 @@
       "game_ui_rules": "Touchez un pion entouré. Un point indique un pas qui termine votre tour. Un losange indique un saut. Enchaînez les sauts avec le même pion ou choisissez « Terminer le tour » pour valider le trajet. Vous pouvez annuler le dernier saut avant de valider. Remplissez le camp marqué de la couleur de vos pions.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "Avancez ou sautez à travers le plateau — les chaînes de sauts portent une pièce très loin en un tour."
+        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "Avancez ou sautez à travers le plateau — les chaînes de sauts portent une pièce très loin en un tour.",
+        "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "Déplacez toutes vos pièces dans le territoire d'origine opposé. Utilisez d'autres pièces comme pierres de marche.",
+        "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Joueur 1 · Choisir la pièce en j2 → Sauter vers h4 → Terminer le tour\nSautez sur un espace occupé pour un atterrissage vide. L'élément sauté reste en place.",
+        "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Joueur 2 · Choisir la pièce en a10 → Sauter vers c8 → Terminer le tour\nL'adversaire saute également du camp de départ. Garder les pièces près donne plus de marches aux coureurs.",
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Joueur 1\nDéplacez un coureur plus loin dans le tableau. Cherchez toujours un deuxième saut avant de terminer le mouvement."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4083,7 +4099,11 @@
       "game_ui_rules": "घेरे वाले मोहरे पर टैप करें। बिंदु एक कदम है और उससे बारी खत्म होती है। हीरे का निशान छलांग है। उसी मोहरे से कूदते रहें या रास्ता पक्का करने के लिए «बारी समाप्त करें» चुनें। पुष्टि से पहले आखिरी छलांग वापस ले सकते हैं। अपने मोहरों के रंग से चिह्नित शिविर भरें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "बोर्ड के पार चलें या छलांग लगाएँ — छलांगों की शृंखला एक मोहरे को एक बारी में बहुत दूर ले जाती है।"
+        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "बोर्ड के पार चलें या छलांग लगाएँ — छलांगों की शृंखला एक मोहरे को एक बारी में बहुत दूर ले जाती है।",
+        "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "अपने सभी टुकड़ों को विपरीत घर के क्षेत्र में स्थानांतरित करें। अन्य टुकड़ों का उपयोग स्टेपिंग पत्थर के रूप में करें।",
+        "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "खिलाड़ी 1 · j2 की गोटी चुनें → h4 पर कूदें → बारी समाप्त करें\nएक खाली लैंडिंग के लिए एक कब्जे वाले स्थान पर कूदें। कूदने वाला टुकड़ा जगह पर है।",
+        "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "खिलाड़ी 2 · a10 की गोटी चुनें → c8 पर कूदें → बारी समाप्त करें\nविरोधी भी प्रारंभिक शिविर से बाहर निकलता है। टुकड़ों को करीब रखने से बाद के दौड़ने वालों को अधिक कदम-दर-कदम पत्थर मिलते हैं।",
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "खिलाड़ी 1\nएक चालक को बोर्ड के माध्यम से आगे बढ़ाएं। हमेशा कदम खत्म करने से पहले एक दूसरा कूदने की तलाश करें।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4116,7 +4136,11 @@
       "game_ui_rules": "Toque numa peça contornada. Um ponto indica um passo e termina a sua vez. Um losango indica um salto. Continue a saltar com a mesma peça ou escolha «Terminar a vez» para confirmar o percurso. Pode desfazer o último salto antes de confirmar. Encha o campo marcado com a cor das suas peças.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "Avance ou salte pelo tabuleiro — cadeias de saltos levam uma peça muito longe num turno."
+        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "Avance ou salte pelo tabuleiro — cadeias de saltos levam uma peça muito longe num turno.",
+        "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "Mova todas as suas peças para o território do lar oposto. Use outras peças como pedras de passo.",
+        "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Jogador 1 · Selecionar peça em j2 → Saltar para h4 → Terminar a vez\nSalta sobre um espaço ocupado para um aterrissamento vazio. A peça saltou permanece no lugar.",
+        "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Jogador 2 · Selecionar peça em a10 → Saltar para c8 → Terminar a vez\nO oponente também salta do acampamento inicial. Manter as peças perto dá corredores mais tarde pedras de passo.",
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Jogador 1\nMova um corredor mais longe do tabuleiro. Sempre procure por um segundo salto antes de terminar o movimento."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4149,7 +4173,11 @@
       "game_ui_rules": "点击带边框的棋子。圆点表示走一步，并立即结束回合。菱形表示跳跃。可用同一枚棋子继续跳跃，或选择“结束回合”确认路线。确认前可以撤销最后一跳。请填满与你棋子颜色相同的营地。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "在棋盘上走步或跳跃——连环跳能让一枚棋子一回合走很远。"
+        "Step or leapfrog across the board — chains of jumps carry a piece a long way in one turn.": "在棋盘上走步或跳跃——连环跳能让一枚棋子一回合走很远。",
+        "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.": "将你们所有的碎片 移到对面的本土用其他碎片作为踏脚石。",
+        "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "玩家 1 · 选择 j2 上的棋子 → 跳至h4 → 结束回合\n跳过一个空位跳到空着陆 。跳弹就位",
+        "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "玩家 2 · 选择 a10 上的棋子 → 跳至c8 → 结束回合\n对手也跳出营地紧紧地把碎片留着 让后来的跑者有更多踏脚石",
+        "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.": "玩家 1\n将一个跑者移动到横跨版面的更远处。在结束移动之前总是寻找第二次跳跃。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -4176,5 +4204,41 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-halma"
+  "game_addition_request_id_and_secret": "unpublished-example-halma",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Move all your pieces into the opposite home territory. Use other pieces as stepping stones.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select piece on j2 → Jump to h4 → End turn\nJump over an occupied space to an empty landing. The jumped piece stays in place.",
+        "move": {
+          "path": [
+            89,
+            67
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on a10 → Jump to c8 → End turn\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.",
+        "move": {
+          "path": [
+            0,
+            22
+          ]
+        }
+      },
+      {
+        "text": "Player 1\nMove a runner farther across the board. Always look for a second jump before ending the move.",
+        "move": {
+          "path": [
+            99,
+            77,
+            57
+          ]
+        }
+      }
+    ]
+  }
 }

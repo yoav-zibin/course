@@ -1042,7 +1042,11 @@
       "game_logic_rules": "يبدأ كل لاعب بـ26 ورقة مقلوبة. تناوبا على قلب الورقة العلوية. عند ظهور ولد أو بنت أو ملك أو آس، يدفع الخصم 1 أو 2 أو 3 أو 4 أوراق على الترتيب، واحدة تلو الأخرى. ظهور ولد أو بنت أو ملك أو آس جديد يلغي الدفع السابق وينقل الدفع إلى اللاعب الآخر. إذا اكتمل الدفع بأوراق رقمية، يضع آخر من طلب الدفع كومة الوسط أسفل رزمته ويقلب الورقة التالية. إذا وجب عليك قلب ورقة ولم تبق لديك أوراق، تخسر. تنتهي المباراة بالتعادل عند قلب الورقة رقم 500.",
       "game_ui_rules": "في دورك، اضغط على رزمتك المميزة أو على «اقلب الورقة العلوية». ادفع ورقة واحدة في كل مرة. تعرض الطاولة عدد الأوراق المتبقية للدفع ومن أخذ كومة الوسط.",
       "tutorial_strings": {
-        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل."
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل.",
+        "Collect the cards by winning challenges from jacks, queens, kings and aces.": "جمع البطاقات عن طريق الفوز التحديات من الرافعات والملكات والملوك والآسات.",
+        "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "اللاعب 1 · اقلب الورقة العلوية\nاقلب البطاقة العلوية على الكومة. البطاقات العادية تبني الجائزة دون بدء تحدي.",
+        "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "اللاعب 2 · اقلب الورقة العلوية\nالبطاقة التالية تنضم إلى الوعاء. لا يختار أي لاعب البطاقة التي سيكشف عنها.",
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "اللاعب 1 · اقلب الورقة العلوية\nاقلب مرة أخرى. راقب بطاقة الوجه التي تجبر اللاعب الآخر على دفع المزيد من البطاقات."
       },
       "client_strings": {
         "turn": "دور {name}",
@@ -1068,7 +1072,11 @@
       "game_logic_rules": "Beide beginnen mit 26 verdeckten Karten. Deckt abwechselnd die oberste Karte auf. Bei Bube, Dame, König oder Ass muss der andere Spieler 1, 2, 3 oder 4 Karten einzeln aufdecken. Jeder neue Bube, jede Dame, jeder König und jedes Ass hebt die alte Zahlung auf und verlangt eine neue vom anderen Spieler. Wird vollständig mit Zahlenkarten gezahlt, legt der letzte Fordernde den Stapel unter seine Karten und deckt als Nächstes auf. Wer aufdecken muss und keine Karte mehr hat, verliert. Nach der 500. aufgedeckten Karte endet das Spiel unentschieden.",
       "game_ui_rules": "Tippe am Zug auf deinen markierten Stapel oder auf Karte aufdecken. Zahle Karte für Karte. Die Anzeige zeigt, wie viele Karten noch fehlen und wer den Stapel genommen hat.",
       "tutorial_strings": {
-        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden."
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden.",
+        "Collect the cards by winning challenges from jacks, queens, kings and aces.": "Sammeln Sie die Karten, indem Sie Herausforderungen von Buben, Königen, Königen und Assen.",
+        "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "Spieler 1 · Karte aufdecken\nDrehen Sie die oberste Karte auf den Stapel. Gewöhnliche Karten bauen den Preis, ohne eine Herausforderung zu starten.",
+        "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "Spieler 2 · Karte aufdecken\nDie nächste oberste Karte schließt sich dem Pot an. Keiner Spieler wählt, welche Karte zu offenbaren ist.",
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Spieler 1 · Karte aufdecken\nUmdrehen. Achten Sie auf eine Gesichtskarte, die den anderen Spieler zwingt, mehr Karten zu bezahlen."
       },
       "client_strings": {
         "turn": "{name} ist am Zug",
@@ -1094,7 +1102,11 @@
       "game_logic_rules": "Cada jugador empieza con 26 cartas boca abajo. Por turnos, volteen la carta superior. Una jota, reina, rey o as exige al rival pagar 1, 2, 3 o 4 cartas. Se voltean de una en una. Si aparece otra jota, reina, rey o as, anula el pago anterior y el rival debe pagar el nuevo. Si se completa el pago con cartas numéricas, quien lanzó el último reto pone el montón debajo de su mazo y voltea la carta siguiente. Si te toca voltear y no tienes cartas, pierdes. Al voltear la carta número 500, la partida acaba en empate.",
       "game_ui_rules": "En tu turno, toca tu mazo resaltado o Voltear carta. Si debes cartas, voltéalas de una en una. La mesa indica cuántas faltan y quién se llevó el montón.",
       "tutorial_strings": {
-        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate."
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate.",
+        "Collect the cards by winning challenges from jacks, queens, kings and aces.": "Recoger las cartas ganando desafíos de jotas, reinas, reyes y ases.",
+        "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "Jugador 1 · Voltear carta\nGire la carta de la cima sobre el montón. Las cartas ordinarias construyen el premio sin empezar un desafío.",
+        "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "Jugador 2 · Voltear carta\nLa siguiente carta superior se une al bote. Ninguno de los jugadores elige qué carta revelar.",
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Jugador 1 · Voltear carta\nVoltear de nuevo. Observe una carta cara que obliga al otro jugador a pagar más cartas."
       },
       "client_strings": {
         "turn": "Turno de {name}",
@@ -1120,7 +1132,11 @@
       "game_logic_rules": "Chaque joueur commence avec 26 cartes face cachée. Chacun retourne à son tour la carte du dessus. Un valet, une dame, un roi ou un as oblige l’adversaire à payer 1, 2, 3 ou 4 cartes, une par une. Tout nouveau valet, dame, roi ou as annule le paiement précédent et en impose un nouveau à l’autre joueur. Si le paiement est effectué avec des cartes numériques, le dernier joueur à l’avoir réclamé ramasse le tas, le place sous sa pile et retourne la carte suivante. Si vous devez retourner une carte et que vous n’en avez plus, vous perdez. La 500e carte retournée donne un match nul.",
       "game_ui_rules": "À votre tour, touchez votre pile en surbrillance ou Retourner la carte. Payez une carte à la fois. La table indique le reste à payer et qui a pris le tas.",
       "tutorial_strings": {
-        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité."
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité.",
+        "Collect the cards by winning challenges from jacks, queens, kings and aces.": "Recueillir les cartes en gagnant des défis de Jacks, reines, rois et as.",
+        "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "Joueur 1 · Retourner la carte\nTournez la carte du haut sur la pile. Les cartes ordinaires construisent le prix sans commencer un défi.",
+        "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "Joueur 2 · Retourner la carte\nLa carte supérieure suivante rejoint le pot. Aucun joueur ne choisit quelle carte révéler.",
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Joueur 1 · Retourner la carte\nFlip encore. Surveillez une carte faciale qui force l'autre joueur à payer plus de cartes."
       },
       "client_strings": {
         "turn": "Au tour de {name}",
@@ -1146,7 +1162,11 @@
       "game_logic_rules": "दोनों खिलाड़ी 26 उलटे पत्तों से शुरू करते हैं। बारी-बारी से ऊपर का पत्ता पलटें। गुलाम, बेगम, बादशाह या इक्का आने पर दूसरे खिलाड़ी को क्रमशः 1, 2, 3 या 4 पत्ते एक-एक करके पलटने होते हैं। इनमें फिर से गुलाम, बेगम, बादशाह या इक्का आए तो पुराना भुगतान रद्द होता है और दूसरे खिलाड़ी को नया भुगतान करना होता है। अंक वाले पत्तों से भुगतान पूरा होने पर आखिरी चुनौती देने वाला बीच का ढेर अपने पत्तों के नीचे रखकर अगला पत्ता पलटता है। जब आपको पत्ता पलटना हो और आपके पास कोई पत्ता न हो, आप हार जाते हैं। 500वाँ पत्ता पलटने पर खेल बराबर होता है।",
       "game_ui_rules": "अपनी बारी में चमकते ढेर या ‘ऊपर का पत्ता पलटें’ पर टैप करें। देने के पत्ते एक-एक करके पलटें। मेज़ पर शेष भुगतान और ढेर लेने वाला खिलाड़ी दिखते हैं।",
       "tutorial_strings": {
-        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।"
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।",
+        "Collect the cards by winning challenges from jacks, queens, kings and aces.": "जैक, रानी, राजाओं और एसी से चुनौतियों को जीतकर कार्ड इकट्ठा करें।",
+        "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "खिलाड़ी 1 · ऊपर का पत्ता पलटें\nशीर्ष कार्ड को पैलेट पर घुमाएं। सामान्य कार्ड एक चुनौती शुरू किए बिना पुरस्कार बनाते हैं।",
+        "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "खिलाड़ी 2 · ऊपर का पत्ता पलटें\nअगला शीर्ष कार्ड कटोरे में शामिल है। कोई भी खिलाड़ी नहीं चुनता कि कौन सा कार्ड प्रकट करने के लिए है।",
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "खिलाड़ी 1 · ऊपर का पत्ता पलटें\nफिर से फ्लिप एक चेहरे कार्ड की जांच करें जो दूसरे खिलाड़ी को अधिक कार्ड का भुगतान करने के लिए मजबूर करता है।"
       },
       "client_strings": {
         "turn": "{name} की बारी",
@@ -1172,7 +1192,11 @@
       "game_logic_rules": "Cada jogador começa com 26 cartas viradas para baixo. Alternem-se a virar a carta do topo. Um valete, uma dama, um rei ou um ás obriga o adversário a pagar 1, 2, 3 ou 4 cartas, uma de cada vez. Outro valete, dama, rei ou ás anula o pagamento anterior e passa a cobrança ao outro jogador. Se o pagamento terminar com cartas numeradas, quem fez a última cobrança coloca o monte sob seu baralho e vira a próxima carta. Se precisar virar uma carta e não tiver nenhuma, você perde. A 500ª carta virada encerra a partida em empate.",
       "game_ui_rules": "Na sua vez, toque no baralho destacado ou em Virar carta. Pague uma carta por vez. A mesa mostra quantas faltam e quem levou o monte.",
       "tutorial_strings": {
-        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate."
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate.",
+        "Collect the cards by winning challenges from jacks, queens, kings and aces.": "Recolha as cartas ganhando desafios de valetes, rainhas, reis e ases.",
+        "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "Jogador 1 · Virar carta\nVire a carta superior para a pilha. As cartas comuns constroem o prêmio sem começar um desafio.",
+        "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "Jogador 2 · Virar carta\nA próxima carta superior junta-se ao pote. Nenhum jogador escolhe qual carta revelar.",
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "Jogador 1 · Virar carta\nVire novamente. Observe por uma carta de rosto que obrigue o outro jogador a pagar mais cartas."
       },
       "client_strings": {
         "turn": "Vez de {name}",
@@ -1198,7 +1222,11 @@
       "game_logic_rules": "每人从 26 张背面朝上的牌开始。轮流翻开顶牌。翻出 J、Q、K 或 A 时，对手须依次翻 1、2、3 或 4 张牌来支付。若翻出新的 J、Q、K 或 A，原支付立即取消，改由另一方支付。若用数字牌付足，最后发起挑战的人把中央牌堆放到自己牌叠底下，并翻下一张牌。轮到你翻牌却无牌可翻时，你输。翻出第 500 张牌后，本局以平局结束。",
       "game_ui_rules": "轮到你时，轻点高亮的牌叠或“翻开顶牌”。需要支付时逐张翻牌。牌桌会显示还需支付的张数和收走牌堆的人。",
       "tutorial_strings": {
-        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。"
+        "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。",
+        "Collect the cards by winning challenges from jacks, queens, kings and aces.": "赢得来自杰克、皇后、国王和王牌的挑战 来收集牌",
+        "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.": "玩家 1 · 翻开顶牌\n把牌顶翻到堆普通贺卡在建立奖项时没有引起挑战。",
+        "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.": "玩家 2 · 翻开顶牌\n下一张牌顶端的牌会加入锅。 玩家不会选择要显示哪张牌 。",
+        "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.": "玩家 1 · 翻开顶牌\n再翻转一次注意一张面牌 迫使对方支付更多卡。"
       },
       "client_strings": {
         "turn": "轮到 {name}",
@@ -1319,5 +1347,31 @@
       "board_finished": "Game over"
     },
     "ui_code": "const WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"turn\": \"{name}'s turn\", \"flip\": \"Flip top card\", \"cards\": \"Cards: {cards}\", \"pile\": \"Cards in pile: {cards}\", \"owe\": \"Cards to pay: {n}\", \"ordinary_turn\": \"Flip one card\", \"flipped\": \"Last flip: {name}\", \"collected\": \"{name} took the pile ({n})\", \"out_of_cards\": \"{name} has no card to flip\", \"cap_draw\": \"Draw after 500 flips\", \"ready\": \"Waiting to start\", \"opening\": \"No cards flipped yet\", \"board_wins\": \"{name} wins\", \"board_finished\": \"Game over\"};\n\nconst DECK_POSITIONS = [{x: 90, y: 162}, {x: 270, y: 162}];\nconst LAST_CARD_POSITION = {x: 180, y: 290};\nconst RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];\nconst SUITS = ['♣', '♦', '♥', '♠'];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const drawingSeat = view.seat;\n    const winner = view.winner;\n    const capped = view.moves === 500 && winner == null;\n    const over = state.status === 'over' || winner != null || capped;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const active = state.status === 'ongoing' && !over && !state.replay &&\n      viewer === drawingSeat && view.counts[drawingSeat] > 0 &&\n      (state.turn_of_player_indices ?? [drawingSeat]).includes(drawingSeat);\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : player.name;\n    });\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size = 18, color = '#f8efdb') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, attrs = {}) =>\n      scene.pieces.push({id, type, board: 'table', position, actions: [], ...attrs});\n\n    const status = winner != null ? t('board_wins', {name: names[winner]}) :\n      capped ? t('cap_draw') : over ? t('board_finished') :\n      state.status !== 'ongoing' ? t('ready') : t('turn', {name: names[drawingSeat]});\n    label('status', status, 18, 14, 23, '#ffe0a0');\n    if (winner != null) {\n      label('phase', t('out_of_cards', {name: names[1 - winner]}), 18, 48);\n    } else if (state.status === 'ongoing' && !over) {\n      label('phase', view.debt > 0 ? t('owe', {n: view.debt}) : t('ordinary_turn'), 18, 48);\n    }\n\n    view.counts.forEach((count, seat) => {\n      const left = seat * 180;\n      const hasTurn = state.status === 'ongoing' && seat === drawingSeat && !over;\n      const ink = hasTurn ? '#ffe0a0' : '#f8efdb';\n      label('seat_' + seat, names[seat], left + 18, 83, 17, ink);\n      label('count_' + seat, t('cards', {cards: count}), left + 18, 108, 16, '#b9dcd2');\n      piece('deck_' + seat, count === 0 ? 'empty' : hasTurn ? 'active_deck' : 'deck',\n        DECK_POSITIONS[seat], {\n          text: count ? '✦' : '–',\n          ...(active && hasTurn ? {actions: ['tap'], aria_label: t('flip')} : {}),\n        });\n    });\n\n    const last = view.lastFlip;\n    if (last) {\n      const suit = Math.floor(last.card / 13);\n      piece('card_' + last.card, suit === 1 || suit === 2 ? 'red' : 'face',\n        LAST_CARD_POSITION, {text: RANKS[last.card % 13] + SUITS[suit]});\n      label('last', t('flipped', {name: names[last.actor]}), 18, 212);\n      if (last.collected) {\n        label('collection', t('collected', {name: names[1 - last.actor], n: last.collected}), 18, 344);\n      }\n    } else {\n      label('last', t('opening'), 18, 212);\n    }\n    label('pile', t('pile', {cards: view.pileCount}), 18, 372, 16, '#b9dcd2');\n\n    if (active) scene.controls.push({id: 'flip', kind: 'button', label: t('flip')});\n    const event = message.event;\n    const tappedFlip = event?.type === 'tap' && (event.id === 'flip' || event.id === 'deck_' + drawingSeat);\n    return active && tappedFlip ? {scene, make_move: {flip: true}} : {scene};\n  },\n\n  getLastMoveAnimations(view) {\n    if (!view.lastFlip) return [];\n    const {card, actor} = view.lastFlip;\n    return [{\n      piece_id: 'card_' + card,\n      path: [\n        {board: 'table', position: DECK_POSITIONS[actor]},\n        {board: 'table', position: LAST_CARD_POSITION},\n      ],\n    }];\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect the cards by winning challenges from jacks, queens, kings and aces.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Flip top card\nTurn the top card onto the pile. Ordinary cards build the prize without starting a challenge.",
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "text": "Player 2 · Flip top card\nThe next top card joins the pot. Neither player chooses which card to reveal.",
+        "move": {
+          "flip": true
+        }
+      },
+      {
+        "text": "Player 1 · Flip top card\nFlip again. Watch for a face card that forces the other player to pay more cards.",
+        "move": {
+          "flip": true
+        }
+      }
+    ]
   }
 }

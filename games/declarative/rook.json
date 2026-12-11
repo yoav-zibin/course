@@ -1869,7 +1869,13 @@
       "game_logic_rules": "كل لاعبين متقابلين شريكان. تضم الرزمة 41 ورقة من 5 إلى 14 في أربعة أنواع ومعها طائر روك. يحصل كل لاعب على تسع أوراق ويوضع خمس في العش. زايد من 70 إلى 120 بفواصل خمس نقاط أو مرّر لهذه التوزيعة. إذا مرّ الثلاثة الأوائل فعلى الموزع المزايدة. يأخذ أعلى مزايد العش ويعيد أي خمس أوراق إليه ويختار الحكم. يبدأ اللاعب على يسار الموزع. اتبع النوع المفتوح إن أمكن. الطائر أعلى حكم ويمكن لعبه في أي دور. إذا بدأ الطائر الأكلة فاتبع بالحكم إن استطعت. يفوز أعلى حكم، أو أعلى ورقة من النوع المفتوح إذا غاب الحكم. يبدأ الفائز الأكلة التالية. قيمة الخمسة 5 نقاط، والعشرة والأربعة عشر 10، والطائر 20. تفوز الأكلة الأخيرة بالعش أيضاً. إذا أخفق الفريق المزايد خُصم منه مبلغ المزايدة، يسجل الفريق الآخر دائماً النقاط التي جمعها. ويسجل الفريق المزايد نقاطه التي جمعها إذا حقق مزايدته. عندما يبلغ فريق 300 يفوز صاحب المجموع الأعلى، ويستمر اللعب عند التعادل. بعد 30 توزيعة يفوز صاحب المجموع الأعلى أو تنتهي المباراة بالتعادل.",
       "game_ui_rules": "زايد أو مرّر. يأخذ أعلى مزايد العش، ويضغط على خمس أوراق لاستبعادها، ثم يختار الحكم. اضغط على ورقة ذات إطار للعبها. النجمة تمثل طائر روك.",
       "tutorial_strings": {
-        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "يجلس الشريكان متقابلين. زايد على العش وتخلص من خمس بطاقات واختر الحكم. اتبع النوع إن أمكن. بطاقة روك هي الأقوى. يأخذ الفائز باللفة الأخيرة العش. يخسر الفريق قيمة عرضه إذا أخفق. يفوز أول فريق يبلغ 300 أو صاحب أعلى رصيد بعد 30 جولة."
+        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "يجلس الشريكان متقابلين. زايد على العش وتخلص من خمس بطاقات واختر الحكم. اتبع النوع إن أمكن. بطاقة روك هي الأقوى. يأخذ الفائز باللفة الأخيرة العش. يخسر الفريق قيمة عرضه إذا أخفق. يفوز أول فريق يبلغ 300 أو صاحب أعلى رصيد بعد 30 جولة.",
+        "First team to 300 wins, or highest score after 30 deals.": "يفوز أول فريق يبلغ 300 أو صاحب أعلى رصيد بعد 30 جولة.",
+        "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "اللاعب 1 · مرّر. يترك التمرير العقد لمزايد آخر سيكون عليه الوفاء بمزايدته.",
+        "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "اللاعب 2 · زايد بـ 70. تتيح مزايدة افتتاحية متواضعة التنافس على العقد مع ترك المجال للأيدي الأقوى لرفع السعر.",
+        "Player 3 · Pass. A failed contract loses the bid.": "اللاعب 3 · مرّر. يخسر الفريق قيمة عرضه إذا أخفق.",
+        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "اللاعب 4 · مرّر. يجلس الشريكان متقابلين.",
+        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "اللاعب 2 · استبعد 7 من البستوني. زايد على العش وتخلص من خمس بطاقات واختر الحكم."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1914,7 +1920,13 @@
       "game_logic_rules": "Gegenübersitzende bilden ein Team. Das 41er-Blatt enthält die Werte 5 bis 14 in vier Farben und den Rook-Vogel. Jeder erhält neun Karten, fünf bilden das Nest. Biete 70 bis 120 in Fünferschritten oder passe für die Runde. Passen die ersten drei, muss der Geber bieten. Der Höchstbietende nimmt das Nest, legt beliebige fünf Karten zurück und wählt Trumpf. Links vom Geber wird ausgespielt. Bediene die angespielte Farbe, wenn möglich. Der Vogel zählt als Trumpf und darf immer gespielt werden. Wird er ausgespielt, muss nach Möglichkeit Trumpf bedient werden. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Wer sticht, spielt aus. Fünfen zählen 5, Zehnen und Vierzehnen 10, der Vogel 20 Punkte. Der letzte Stich gewinnt auch das Nest. Verfehlt das bietende Team sein Gebot, wird es ihm abgezogen. Das andere Team erhält immer seine erspielten Punkte. Das bietende Team erhält sie bei erfülltem Gebot ebenfalls. Sobald ein Team 300 erreicht, gewinnt der höhere Stand. Bei Gleichstand geht es weiter. Nach 30 Runden gewinnt der höhere Stand, bei Gleichstand endet die Partie unentschieden.",
       "game_ui_rules": "Biete oder passe. Der Höchstbietende nimmt das Nest, tippt fünf Karten zum Ablegen an und wählt Trumpf. Tippe eine umrandete Karte zum Spielen an. Der Stern ist der Rook-Vogel.",
       "tutorial_strings": {
-        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "Partner sitzen gegenüber. Biete für das Nest, lege fünf Karten ab und wähle Trumpf. Bediene die Farbe, wenn möglich. Der Rook ist am stärksten. Der letzte Stich erhält das Nest. Ein verfehlter Kontrakt kostet das Gebot. Es gewinnt das erste Team bei 300 oder der Höchststand nach 30 Runden."
+        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "Partner sitzen gegenüber. Biete für das Nest, lege fünf Karten ab und wähle Trumpf. Bediene die Farbe, wenn möglich. Der Rook ist am stärksten. Der letzte Stich erhält das Nest. Ein verfehlter Kontrakt kostet das Gebot. Es gewinnt das erste Team bei 300 oder der Höchststand nach 30 Runden.",
+        "First team to 300 wins, or highest score after 30 deals.": "Es gewinnt das erste Team bei 300 oder der Höchststand nach 30 Runden.",
+        "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Spieler 1 · Passen. Wer passt, überlässt den Kontrakt einem anderen Spieler, der sein Gebot erfüllen muss.",
+        "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Spieler 2 · 70 bieten. Ein niedriges Einstiegsgebot hält den Kontrakt erreichbar und lässt stärkeren Händen Raum zum Erhöhen.",
+        "Player 3 · Pass. A failed contract loses the bid.": "Spieler 3 · Passen. Ein verfehlter Kontrakt kostet das Gebot.",
+        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "Spieler 4 · Passen. Partner sitzen gegenüber.",
+        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "Spieler 2 · Pik 7 abwerfen. Biete für das Nest, lege fünf Karten ab und wähle Trumpf."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1959,7 +1971,13 @@
       "game_logic_rules": "Los asientos opuestos son compañeros. La baraja tiene 41 cartas: valores 5–14 de cuatro palos y el pájaro Rook. Cada jugador recibe nueve cartas y el nido, cinco. Puja de 70 a 120 en saltos de cinco o pasa por toda la mano. Si pasan los tres primeros, el repartidor debe pujar. Quien gana la puja toma el nido, devuelve cinco cartas cualesquiera y elige triunfo. Sale quien está a la izquierda del repartidor. Sigue el palo de salida si puedes. El pájaro cuenta como triunfo y puede jugarse en cualquier turno. Si sale el pájaro, sigue con triunfo si puedes. Gana el triunfo más alto o, si no hay, la carta más alta del palo de salida. Quien gana sale después. Los cincos valen 5, los dieces y catorces valen 10 y el pájaro vale 20. La última baza también gana el nido. Si el equipo de la puja no la cumple, resta su importe. El otro equipo siempre suma sus puntos capturados. El equipo de la puja también los suma si la cumple. Al llegar un equipo a 300 gana quien tenga más puntos. Si hay empate, se sigue jugando. Tras 30 manos gana el total más alto y el empate es definitivo.",
       "game_ui_rules": "Puja o pasa. Quien gana la puja toma el nido, toca cinco cartas para descartarlas y elige triunfo. Toca una carta resaltada para jugarla. La estrella es el pájaro Rook.",
       "tutorial_strings": {
-        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "Las parejas se sientan enfrente. Puja por el nido, descarta cinco cartas y elige triunfo. Sigue el palo si puedes. La carta Rook es la más fuerte. La última baza toma el nido. Un contrato fallido resta la puja. Gana el primero a 300 o quien más tenga tras 30 manos."
+        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "Las parejas se sientan enfrente. Puja por el nido, descarta cinco cartas y elige triunfo. Sigue el palo si puedes. La carta Rook es la más fuerte. La última baza toma el nido. Un contrato fallido resta la puja. Gana el primero a 300 o quien más tenga tras 30 manos.",
+        "First team to 300 wins, or highest score after 30 deals.": "Gana el primero a 300 o quien más tenga tras 30 manos.",
+        "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jugador 1 · Pasar. Pasar deja el contrato a otro postor, que tendrá que cumplir su oferta.",
+        "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Jugador 2 · Pujar 70. Una oferta inicial moderada permite aspirar al contrato sin impedir que suban las manos más fuertes.",
+        "Player 3 · Pass. A failed contract loses the bid.": "Jugador 3 · Pasar. Un contrato fallido resta la puja.",
+        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "Jugador 4 · Pasar. Las parejas se sientan enfrente.",
+        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "Jugador 2 · Descartar 7 de Picas. Puja por el nido, descarta cinco cartas y elige triunfo."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2004,7 +2022,13 @@
       "game_logic_rules": "Les joueurs opposés font équipe. Le jeu de 41 cartes contient les valeurs 5 à 14 dans quatre couleurs et l’oiseau Rook. Chaque joueur reçoit neuf cartes et le nid en contient cinq. Enchérissez de 70 à 120 par pas de cinq ou passez pour la donne. Si les trois premiers passent, le donneur doit enchérir. Le gagnant prend le nid, y défausse cinq cartes de son choix et choisit l’atout. Le joueur à gauche du donneur entame. Fournissez la couleur demandée si possible. L’oiseau compte comme atout et peut être joué à tout moment. S’il est joué en premier, fournissez un atout si possible. Le plus fort atout gagne, sinon la plus forte carte de la couleur demandée. Le gagnant entame le pli suivant. Les 5 valent 5, les 10 et les 14 valent 10 et l’oiseau vaut 20. Le dernier pli remporte aussi le nid. Si l’équipe qui a enchéri échoue, elle perd le montant de son contrat. L’autre équipe marque toujours ses points pris. L’équipe du contrat marque aussi les siens si elle réussit. Une fois 300 points atteints, le total le plus élevé l’emporte. En cas d’égalité, continuez. Après 30 donnes, le meilleur total gagne et une égalité donne un match nul.",
       "game_ui_rules": "Enchérissez ou passez. Le gagnant prend le nid, touche cinq cartes à écarter et choisit l’atout. Touchez une carte encadrée pour la jouer. L’étoile représente l’oiseau Rook.",
       "tutorial_strings": {
-        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "Les partenaires se font face. Enchérissez pour le nid, écartez cinq cartes et choisissez l’atout. Fournissez la couleur si possible. Le Rook est le plus fort. Le dernier pli prend le nid. Un contrat manqué coûte la mise. Le premier à 300 gagne, ou le meilleur score après 30 donnes."
+        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "Les partenaires se font face. Enchérissez pour le nid, écartez cinq cartes et choisissez l’atout. Fournissez la couleur si possible. Le Rook est le plus fort. Le dernier pli prend le nid. Un contrat manqué coûte la mise. Le premier à 300 gagne, ou le meilleur score après 30 donnes.",
+        "First team to 300 wins, or highest score after 30 deals.": "Le premier à 300 gagne, ou le meilleur score après 30 donnes.",
+        "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Joueur 1 · Passer. Passer laisse le contrat à un autre enchérisseur, qui devra tenir sa promesse.",
+        "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Joueur 2 · Enchère 70. Une première enchère modeste permet de viser le contrat sans empêcher les mains plus fortes de surenchérir.",
+        "Player 3 · Pass. A failed contract loses the bid.": "Joueur 3 · Passer. Un contrat manqué coûte la mise.",
+        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "Joueur 4 · Passer. Les partenaires se font face.",
+        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "Joueur 2 · Écarter 7 de Pique. Enchérissez pour le nid, écartez cinq cartes et choisissez l’atout."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2049,7 +2073,13 @@
       "game_logic_rules": "आमने-सामने बैठे खिलाड़ी साझेदार हैं। 41 पत्तों में चार सूट के 5 से 14 और रूक पक्षी हैं। हर खिलाड़ी को नौ पत्ते और नेस्ट को पाँच मिलते हैं। 70 से 120 तक पाँच के अंतर में बोली लगाएँ या इस बाँट के लिए पास करें। पहले तीन पास करें तो बाँटने वाले को बोली लगानी होगी। सबसे ऊँची बोली लगाने वाला नेस्ट उठाता है, कोई भी पाँच पत्ते वापस रखता है और तुरुप चुनता है। बाँटने वाले के बाएँ का खिलाड़ी पहली चाल चलता है। हो सके तो उसी सूट का पत्ता खेलें। पक्षी सबसे बड़ा तुरुप है और किसी भी बारी में खेला जा सकता है। अगर पक्षी पहले खेला जाए तो हो सके तो तुरुप खेलें। सबसे बड़ा तुरुप जीतता है, या पहले खेले गए सूट का सबसे बड़ा पत्ता। विजेता अगली चाल शुरू करता है। पाँच के 5 अंक, दस और चौदह के 10 अंक, और पक्षी के 20 अंक हैं। आखिरी चाल का विजेता नेस्ट भी लेता है। लक्ष्य पूरा न करने पर बोली लगाने वाली टीम की बोली घटती है। दूसरी टीम को हमेशा जीते हुए अंक मिलते हैं। बोली पूरी होने पर बोली लगाने वाली टीम को भी अपने जीते हुए अंक मिलते हैं। किसी टीम के 300 पर पहुँचने पर अधिक स्कोर वाली टीम जीतती है। बराबरी पर खेल जारी रहता है। 30 बाँट के बाद अधिक स्कोर जीतता है और बराबरी पर ड्रॉ होता है।",
       "game_ui_rules": "बोली लगाएँ या पास करें। सबसे ऊँची बोली लगाने वाला नेस्ट उठाता है, पाँच पत्ते हटाने के लिए उन पर टैप करता है और तुरुप चुनता है। घिरे हुए पत्ते पर टैप करके उसे खेलें। तारा रूक पक्षी है।",
       "tutorial_strings": {
-        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "साझेदार आमने-सामने बैठते हैं। घोंसले के लिए बोली लगाएँ, पाँच पत्ते छोड़ें और तुरुप चुनें। संभव हो तो उसी सूट का पत्ता खेलें। रूक सबसे शक्तिशाली है। अंतिम चाल घोंसला लेती है। बोली विफल होने पर बोली के अंक कटते हैं। 300 अंक या 30 दौर बाद अधिक अंक जीतते हैं।"
+        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "साझेदार आमने-सामने बैठते हैं। घोंसले के लिए बोली लगाएँ, पाँच पत्ते छोड़ें और तुरुप चुनें। संभव हो तो उसी सूट का पत्ता खेलें। रूक सबसे शक्तिशाली है। अंतिम चाल घोंसला लेती है। बोली विफल होने पर बोली के अंक कटते हैं। 300 अंक या 30 दौर बाद अधिक अंक जीतते हैं।",
+        "First team to 300 wins, or highest score after 30 deals.": "300 अंक या 30 दौर बाद अधिक अंक जीतते हैं।",
+        "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "खिलाड़ी 1 · पास. पास करने पर ठेका किसी और बोली लगाने वाले के पास रहता है, जिसे अपनी बोली पूरी करनी होगी।",
+        "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "खिलाड़ी 2 · 70 की बोली. कम शुरुआती बोली से ठेका मिल सकता है और मज़बूत हाथ वाले खिलाड़ी बोली बढ़ा सकते हैं।",
+        "Player 3 · Pass. A failed contract loses the bid.": "खिलाड़ी 3 · पास. बोली विफल होने पर बोली के अंक कटते हैं।",
+        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "खिलाड़ी 4 · पास. साझेदार आमने-सामने बैठते हैं।",
+        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "खिलाड़ी 2 · हुकुम का 7 छोड़ें. घोंसले के लिए बोली लगाएँ, पाँच पत्ते छोड़ें और तुरुप चुनें।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2094,7 +2124,13 @@
       "game_logic_rules": "Quem senta em frente faz dupla. As 41 cartas são os valores 5 a 14 de quatro naipes e o pássaro Rook. Cada pessoa recebe nove cartas e o ninho recebe cinco. Dê lances de 70 a 120 em múltiplos de cinco ou passe pela mão inteira. Se os três primeiros passarem, quem distribuiu deve dar um lance. Quem vence o leilão pega o ninho, devolve quaisquer cinco cartas e escolhe o trunfo. Quem está à esquerda do carteador sai. Siga o naipe da primeira carta se puder. O pássaro conta como trunfo e pode ser jogado em qualquer turno. Se ele sair primeiro, siga com trunfo se puder. Vence o maior trunfo ou, sem trunfo, a maior carta do naipe de saída. O vencedor inicia a próxima vaza. Cincos valem 5, dez e catorze valem 10 e o pássaro vale 20. A última vaza também leva o ninho. Se a dupla do lance não atingir o valor, perde o valor do lance. A outra dupla sempre ganha os pontos que capturou. A dupla do lance também ganha os seus quando cumpre o lance. Quando uma dupla chega a 300, vence o total maior. Se houver empate, o jogo continua. Após 30 mãos vence o total maior, com empate se forem iguais.",
       "game_ui_rules": "Dê um lance ou passe. Quem vence o leilão pega o ninho, toca em cinco cartas para descartá-las e escolhe o trunfo. Toque numa carta contornada para jogá-la. A estrela é o pássaro Rook.",
       "tutorial_strings": {
-        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "Parceiros sentam-se frente a frente. Licita pelo ninho, descarta cinco cartas e escolhe trunfo. Segue o naipe se puderes. A carta Rook é a mais forte. A última vaza leva o ninho. Um contrato falhado custa o valor da licitação. Vence a primeira equipa a 300 ou a melhor após 30 mãos."
+        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "Parceiros sentam-se frente a frente. Licita pelo ninho, descarta cinco cartas e escolhe trunfo. Segue o naipe se puderes. A carta Rook é a mais forte. A última vaza leva o ninho. Um contrato falhado custa o valor da licitação. Vence a primeira equipa a 300 ou a melhor após 30 mãos.",
+        "First team to 300 wins, or highest score after 30 deals.": "Vence a primeira equipa a 300 ou a melhor após 30 mãos.",
+        "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jogador 1 · Passar. Passar deixa o contrato para outro jogador, que terá de cumprir o lance.",
+        "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Jogador 2 · Licitar 70. Um lance inicial moderado deixa o contrato ao alcance e dá espaço para mãos fortes aumentarem.",
+        "Player 3 · Pass. A failed contract loses the bid.": "Jogador 3 · Passar. Um contrato falhado custa o valor da licitação.",
+        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "Jogador 4 · Passar. Parceiros sentam-se frente a frente.",
+        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "Jogador 2 · Descartar 7 de Espadas. Licita pelo ninho, descarta cinco cartas e escolhe trunfo."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2139,7 +2175,13 @@
       "game_logic_rules": "对坐的玩家是搭档。41 张牌包括四种花色的 5 至 14 和一张乌鸦牌。每人九张，牌窝五张。叫分为 70 至 120，每次按五分递增，也可退出本局竞叫。若前三人均退出，发牌者必须叫牌。最高叫分者拿起牌窝，任选五张放回并指定主牌花色。发牌者左侧的玩家领出。能跟领出的花色时必须跟牌。乌鸦牌是最大的主牌，任何轮次均可打出。若乌鸦领出，有主牌则必须跟主牌。最大的主牌获胜，否则由领出花色中最大的牌获胜。得墩者下次领出。5 计 5 分，10 和 14 计 10 分，乌鸦计 20 分。最后一墩还赢得牌窝。叫牌方若未达到叫分，则扣掉叫分，守方始终获得所赢的牌分，叫牌方只有完成合约才获得牌分。有队达到 300 分时，总分较高者获胜。同分时继续。30 局后总分高者胜，同分则和局。",
       "game_ui_rules": "叫牌或跳过。最高叫牌者拿起牌窝，点击五张牌弃掉，再选择主牌花色。点击有边框的牌出牌。星号代表乌鸦牌。",
       "tutorial_strings": {
-        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "对座搭档。竞叫赢取底牌，弃五张并定主花色。能跟花色必须跟。乌鸦牌最大。最后一墩收走底牌。未达合约扣除叫分。先到 300 分的队伍获胜，或打满 30 局后高分获胜。"
+        "In Kentucky Discard, opposite seats are partners. Bid for the nest, discard five cards and choose trump. Follow suit if possible. The Rook is the strongest card. The last trick captures the nest. A failed contract loses the bid. First team to 300 wins, or highest score after 30 deals.": "对座搭档。竞叫赢取底牌，弃五张并定主花色。能跟花色必须跟。乌鸦牌最大。最后一墩收走底牌。未达合约扣除叫分。先到 300 分的队伍获胜，或打满 30 局后高分获胜。",
+        "First team to 300 wins, or highest score after 30 deals.": "先到 300 分的队伍获胜，或打满 30 局后高分获胜。",
+        "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "玩家 1 · 跳过. 放弃叫牌，把合约交给别人，得标的人必须兑现自己的叫价。",
+        "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "玩家 2 · 叫牌 70. 从较低的叫价开始争取合约，有强牌的玩家仍可加叫。",
+        "Player 3 · Pass. A failed contract loses the bid.": "玩家 3 · 跳过. 未达合约扣除叫分。",
+        "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.": "玩家 4 · 跳过. 对座搭档。",
+        "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.": "玩家 2 · 弃掉 黑桃 7. 竞叫赢取底牌，弃五张并定主花色。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2308,5 +2350,42 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-rook"
+  "game_addition_request_id_and_secret": "unpublished-example-rook",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "First team to 300 wins, or highest score after 30 deals."
+      },
+      {
+        "text": "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 2 · Bid 70. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.",
+        "move": {
+          "bid": 70
+        }
+      },
+      {
+        "text": "Player 3 · Pass. A failed contract loses the bid.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 4 · Pass. In Kentucky Discard, opposite seats are partners.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 2 · Discard 7 of Spades. Bid for the nest, discard five cards and choose trump.",
+        "move": {
+          "discard": 44
+        }
+      }
+    ]
+  }
 }

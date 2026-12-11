@@ -2888,7 +2888,11 @@
         "Seven cards each, five deals. Suits do not matter — only the rank counts, ace high.": "Siete cartas por jugador, cinco manos. Los palos no importan: solo cuenta el valor, con el as como el más alto.",
         "Lead any card. Each following player must either play a card at least as high as the highest card in the trick, or give up their lowest card. If an ace is in the trick, only your lowest card may be played.": "Abre con cualquier carta. Cada jugador siguiente debe jugar una carta al menos tan alta como la más alta de la baza, o entregar su carta más baja. Si hay un as en la baza, solo puede jugarse la carta más baja.",
         "After five deals, the player with the fewest penalty points wins the match.": "Tras cinco manos, gana la partida el jugador con menos puntos de penalización.",
-        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "La carta más alta se lleva la baza —en caso de empate, la última jugada— y su jugador abre la siguiente. Quien se lleva la última baza de una mano anota puntos de penalización iguales al valor de esa carta. El as de salida gana la baza aunque la respuesta obligada sea otro as."
+        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "La carta más alta se lleva la baza —en caso de empate, la última jugada— y su jugador abre la siguiente. Quien se lleva la última baza de una mano anota puntos de penalización iguales al valor de esa carta. El as de salida gana la baza aunque la respuesta obligada sea otro as.",
+        "Avoid taking the last trick with a costly high card. Only rank matters here, not suit.": "Evite tomar el último truco con una tarjeta alta costosa. Sólo importa rango aquí, no traje.",
+        "Lead the king of spades. A high lead can force an opponent to spend a high card or give up their lowest.": "Liderar al rey de picas. Una ventaja alta puede obligar a un oponente a gastar una carta alta o renunciar a su más bajo.",
+        "The opponent plays the two of spades. Unable to head the king, they shed their lowest card instead.": "El oponente juega el dos de picas. Incapaz de encabezar al rey, en su lugar se despojan de su carta más baja.",
+        "Lead the ten of diamonds next. Winning early tricks can help rid your hand of dangerous high cards before the last trick.": "Liderar el diez de diamantes a continuación. Ganar trucos tempranos puede ayudar a deshacerse de su mano de cartas altas peligrosas antes del último truco."
       },
       "client_strings": {
         "server_an_ace_cannot_be_beaten": "un as no puede ser superado",
@@ -2930,7 +2934,11 @@
         "Seven cards each, five deals. Suits do not matter — only the rank counts, ace high.": "Sept cartes chacun, cinq donnes. Les couleurs ne comptent pas — seul le rang compte, l'as étant le plus fort.",
         "Lead any card. Each following player must either play a card at least as high as the highest card in the trick, or give up their lowest card. If an ace is in the trick, only your lowest card may be played.": "Ouvrez avec n'importe quelle carte. Chaque joueur suivant doit soit jouer une carte au moins aussi forte que la plus forte de la levée, soit abandonner sa carte la plus faible. Si un as est dans la levée, seule votre carte la plus faible peut être jouée.",
         "After five deals, the player with the fewest penalty points wins the match.": "Après cinq donnes, le joueur avec le moins de points de pénalité gagne la partie.",
-        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "La carte la plus forte remporte la levée — en cas d'égalité, la dernière jouée — et son joueur ouvre la levée suivante. Celui qui prend la dernière levée d'une donne marque des points de pénalité égaux à la valeur de cette carte. Un as d’entame remporte le pli même si la réponse forcée est un autre as."
+        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "La carte la plus forte remporte la levée — en cas d'égalité, la dernière jouée — et son joueur ouvre la levée suivante. Celui qui prend la dernière levée d'une donne marque des points de pénalité égaux à la valeur de cette carte. Un as d’entame remporte le pli même si la réponse forcée est un autre as.",
+        "Avoid taking the last trick with a costly high card. Only rank matters here, not suit.": "Évitez de prendre le dernier tour avec une carte haute coûteuse. Seulement le rang compte ici, pas le bon.",
+        "Lead the king of spades. A high lead can force an opponent to spend a high card or give up their lowest.": "Dirigez le roi des piques. Une avance élevée peut forcer un adversaire à dépenser une carte haute ou à abandonner leur plus bas.",
+        "The opponent plays the two of spades. Unable to head the king, they shed their lowest card instead.": "L'adversaire joue les deux de piques. Incapable de diriger le roi, ils perdent leur carte la plus basse à la place.",
+        "Lead the ten of diamonds next. Winning early tricks can help rid your hand of dangerous high cards before the last trick.": "Dirigez les dix diamants suivants. Gagner les premiers tours peut aider à débarrasser votre main de cartes dangereuses avant le dernier tour."
       },
       "client_strings": {
         "server_an_ace_cannot_be_beaten": "un as ne peut pas être battu",
@@ -2972,7 +2980,11 @@
         "Seven cards each, five deals. Suits do not matter — only the rank counts, ace high.": "Sieben Karten pro Spieler, fünf Spiele. Die Farben zählen nicht — nur der Rang zählt, das Ass ist am höchsten.",
         "Lead any card. Each following player must either play a card at least as high as the highest card in the trick, or give up their lowest card. If an ace is in the trick, only your lowest card may be played.": "Spiele eine beliebige Karte aus. Jeder folgende Spieler muss entweder eine Karte spielen, die mindestens so hoch ist wie die höchste Karte im Stich, oder seine niedrigste Karte abgeben. Ist ein Ass im Stich, darf nur die niedrigste Karte gespielt werden.",
         "After five deals, the player with the fewest penalty points wins the match.": "Nach fünf Spielen gewinnt der Spieler mit den wenigsten Strafpunkten die Partie.",
-        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "Die höchste Karte gewinnt den Stich — bei Gleichstand die zuletzt gespielte — und ihr Spieler spielt zum nächsten Stich aus. Wer den letzten Stich eines Spiels nimmt, bekommt Strafpunkte in Höhe dieser Karte. Ein ausgespieltes Ass gewinnt den Stich auch dann, wenn ein weiteres Ass zugegeben werden muss."
+        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "Die höchste Karte gewinnt den Stich — bei Gleichstand die zuletzt gespielte — und ihr Spieler spielt zum nächsten Stich aus. Wer den letzten Stich eines Spiels nimmt, bekommt Strafpunkte in Höhe dieser Karte. Ein ausgespieltes Ass gewinnt den Stich auch dann, wenn ein weiteres Ass zugegeben werden muss.",
+        "Avoid taking the last trick with a costly high card. Only rank matters here, not suit.": "Vermeiden Sie den letzten Stich mit einer teuren High Card. Hier spielt nur der Rang eine Rolle, nicht die Farbe.",
+        "Lead the king of spades. A high lead can force an opponent to spend a high card or give up their lowest.": "Führen Sie den König der Pik. Ein hoher Vorsprung kann einen Gegner zwingen, eine hohe Karte zu verbringen oder geben Sie ihre niedrigste.",
+        "The opponent plays the two of spades. Unable to head the king, they shed their lowest card instead.": "Der Gegner spielt die Pik-Zwei. Unfähig, den König zu führen, vergießen sie stattdessen ihre niedrigste Karte.",
+        "Lead the ten of diamonds next. Winning early tricks can help rid your hand of dangerous high cards before the last trick.": "Führen Sie die zehn Diamanten als nächstes. Gewinnen Sie frühen Tricks helfen, Ihre Hand von gefährlichen hohen Karten vor dem letzten Stich zu befreien."
       },
       "client_strings": {
         "server_an_ace_cannot_be_beaten": "ein Ass kann nicht geschlagen werden",
@@ -3014,7 +3026,11 @@
         "Seven cards each, five deals. Suits do not matter — only the rank counts, ace high.": "Sete cartas para cada um, cinco mãos. Os naipes não importam — só conta o valor, com o ás como o mais alto.",
         "Lead any card. Each following player must either play a card at least as high as the highest card in the trick, or give up their lowest card. If an ace is in the trick, only your lowest card may be played.": "Abra com qualquer carta. Cada jogador seguinte deve jogar uma carta pelo menos tão alta quanto a mais alta da vaza, ou entregar sua carta mais baixa. Se houver um ás na vaza, só pode ser jogada a sua carta mais baixa.",
         "After five deals, the player with the fewest penalty points wins the match.": "Após cinco mãos, o jogador com menos pontos de penalidade vence a partida.",
-        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "A carta mais alta leva a vaza — em caso de empate, a última jogada — e seu jogador abre a próxima vaza. Quem leva a última vaza de uma mão marca pontos de penalidade iguais ao valor dessa carta. O ás de saída ganha a vaza mesmo que a resposta obrigatória seja outro ás."
+        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "A carta mais alta leva a vaza — em caso de empate, a última jogada — e seu jogador abre a próxima vaza. Quem leva a última vaza de uma mão marca pontos de penalidade iguais ao valor dessa carta. O ás de saída ganha a vaza mesmo que a resposta obrigatória seja outro ás.",
+        "Avoid taking the last trick with a costly high card. Only rank matters here, not suit.": "Evite o último truque com um caro cartão alto. Só a classificação é importante aqui, não o fato.",
+        "Lead the king of spades. A high lead can force an opponent to spend a high card or give up their lowest.": "Conduz o rei de espadas. Uma liderança alta pode forçar um oponente a gastar um cartão alto ou desistir de seu mais baixo.",
+        "The opponent plays the two of spades. Unable to head the king, they shed their lowest card instead.": "O oponente joga o dois de espadas. Incapaz de liderar o rei, eles derramam a sua carta mais baixa em vez.",
+        "Lead the ten of diamonds next. Winning early tricks can help rid your hand of dangerous high cards before the last trick.": "Lider o dez de diamantes próximo. Vencer truques precoces pode ajudar a livrar sua mão de cartas altas perigosas antes do último truque."
       },
       "client_strings": {
         "server_an_ace_cannot_be_beaten": "um ás não pode ser vencido",
@@ -3056,7 +3072,11 @@
         "Seven cards each, five deals. Suits do not matter — only the rank counts, ace high.": "每人七张牌，共五局。花色无关紧要——只看点数，A 最大。",
         "Lead any card. Each following player must either play a card at least as high as the highest card in the trick, or give up their lowest card. If an ace is in the trick, only your lowest card may be played.": "任意首出一张牌。随后每位玩家必须打出一张不低于本墩最大牌的牌，或者交出自己最小的牌。如果本墩里有 A，就只能打出你最小的牌。",
         "After five deals, the player with the fewest penalty points wins the match.": "五局之后，罚分最少的玩家赢得比赛。",
-        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "最大的牌赢得这一墩——若并列最大，则以最后打出的为准——赢家首出下一墩。赢下一局最后一墩的玩家按该牌点数记罚分。 领出的 A 赢得此墩，即使对方只能跟出另一张 A。"
+        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "最大的牌赢得这一墩——若并列最大，则以最后打出的为准——赢家首出下一墩。赢下一局最后一墩的玩家按该牌点数记罚分。 领出的 A 赢得此墩，即使对方只能跟出另一张 A。",
+        "Avoid taking the last trick with a costly high card. Only rank matters here, not suit.": "避免最后玩高卡的最后一个把戏,这里只有等级问题,而不是西装。",
+        "Lead the king of spades. A high lead can force an opponent to spend a high card or give up their lowest.": "领导黑桃 K。 高领导可以迫使对手花费高卡或放弃最低的牌。",
+        "The opponent plays the two of spades. Unable to head the king, they shed their lowest card instead.": "对手玩黑桃 2 。 无法领导国王, 他们丢下最低的牌 。",
+        "Lead the ten of diamonds next. Winning early tricks can help rid your hand of dangerous high cards before the last trick.": "下一场是钻石十块的领先者 赢得早期的把戏能帮助你摆脱 危险高卡牌"
       },
       "client_strings": {
         "server_an_ace_cannot_be_beaten": "A 不能被打败",
@@ -3098,7 +3118,11 @@
         "Seven cards each, five deals. Suits do not matter — only the rank counts, ace high.": "प्रत्येक खिलाड़ी को सात पत्ते, कुल पाँच हाथ। रंग मायने नहीं रखते — केवल दर्जा मायने रखता है, इक्का सबसे बड़ा।",
         "Lead any card. Each following player must either play a card at least as high as the highest card in the trick, or give up their lowest card. If an ace is in the trick, only your lowest card may be played.": "कोई भी पत्ता चलें। प्रत्येक अगला खिलाड़ी या तो बाज़ी के सबसे बड़े पत्ते जितना या उससे बड़ा पत्ता खेले, या अपना सबसे छोटा पत्ता दे दे। यदि बाज़ी में इक्का हो, तो केवल आपका सबसे छोटा पत्ता खेला जा सकता है।",
         "After five deals, the player with the fewest penalty points wins the match.": "पाँच हाथों के बाद, सबसे कम दंड अंकों वाला खिलाड़ी खेल जीतता है।",
-        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "सबसे बड़ा पत्ता बाज़ी जीतता है — बराबरी पर आखिरी खेला गया पत्ता — और उसका खिलाड़ी अगली बाज़ी शुरू करता है। जो हाथ की आखिरी बाज़ी लेता है, उसे उस पत्ते के बराबर दंड अंक मिलते हैं। पहला इक्का बाज़ी जीतता है, भले ही जवाब में दूसरा इक्का खेलना पड़े।"
+        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "सबसे बड़ा पत्ता बाज़ी जीतता है — बराबरी पर आखिरी खेला गया पत्ता — और उसका खिलाड़ी अगली बाज़ी शुरू करता है। जो हाथ की आखिरी बाज़ी लेता है, उसे उस पत्ते के बराबर दंड अंक मिलते हैं। पहला इक्का बाज़ी जीतता है, भले ही जवाब में दूसरा इक्का खेलना पड़े।",
+        "Avoid taking the last trick with a costly high card. Only rank matters here, not suit.": "सिर्फ एक ही बात तय कीजिए, सूट नहीं ।",
+        "Lead the king of spades. A high lead can force an opponent to spend a high card or give up their lowest.": "एक उच्च नेतृत्व एक विरोधी को प्रबल कर सकता है कि वह एक उच्च कार्ड खर्च करे या अपने सबसे छोटे कार्ड छोड़ दे ।",
+        "The opponent plays the two of spades. Unable to head the king, they shed their lowest card instead.": "विरोधी एक - दूसरे के साथ खूब रिश्‍ता जोड़ता है ।",
+        "Lead the ten of diamonds next. Winning early tricks can help rid your hand of dangerous high cards before the last trick.": "ईंट का दस ले जाएँ. शुरू में चाल चलने से खतरनाक उच्च कार्डों को दूर करने में मदद मिलेगी अंतिम चाल से पहले."
       },
       "client_strings": {
         "server_an_ace_cannot_be_beaten": "इक्के को हराया नहीं जा सकता",
@@ -3140,7 +3164,11 @@
         "Seven cards each, five deals. Suits do not matter — only the rank counts, ace high.": "سبع بطاقات لكل لاعب، خمس جولات. الألوان لا تهم — المهم هو الرتبة فقط، والآس هو الأعلى.",
         "Lead any card. Each following player must either play a card at least as high as the highest card in the trick, or give up their lowest card. If an ace is in the trick, only your lowest card may be played.": "العب أي بطاقة. يجب على كل لاعب تالٍ أن يلعب بطاقة لا تقل عن أعلى بطاقة في الأكلة، أو أن يسلّم أدنى بطاقة لديه. إذا كان في الأكلة آس، فلا يمكن لعب سوى أدنى بطاقة لديك.",
         "After five deals, the player with the fewest penalty points wins the match.": "بعد خمس جولات، يفوز بالمباراة اللاعب صاحب أقل نقاط جزاء.",
-        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "أعلى بطاقة تأخذ الأكلة — وعند التعادل تأخذها آخر بطاقة لُعبت — وصاحبها يبدأ الأكلة التالية. من يأخذ الأكلة الأخيرة في الجولة يسجّل نقاط جزاء تساوي قيمة تلك البطاقة. الآس الذي تبدأ به الأكلة يفوز بها حتى لو كان الرد الإجباري آسًا آخر."
+        "The highest card takes the trick — the last one played wins a tie — and its player leads the next trick. Whoever takes the last trick of a deal scores penalty points equal to that card. A led ace holds the trick even if the forced reply is another ace.": "أعلى بطاقة تأخذ الأكلة — وعند التعادل تأخذها آخر بطاقة لُعبت — وصاحبها يبدأ الأكلة التالية. من يأخذ الأكلة الأخيرة في الجولة يسجّل نقاط جزاء تساوي قيمة تلك البطاقة. الآس الذي تبدأ به الأكلة يفوز بها حتى لو كان الرد الإجباري آسًا آخر.",
+        "Avoid taking the last trick with a costly high card. Only rank matters here, not suit.": "تجنب أخذ الخدعة الأخيرة مع بطاقة عالية مكلفة. ترتيب المسائل هنا فقط ، وليس دعوى.",
+        "Lead the king of spades. A high lead can force an opponent to spend a high card or give up their lowest.": "يؤدي ملك البستوني. يمكن أن يؤدي الرصاص عالية إجبار الخصم على إنفاق بطاقة عالية أو التخلي عن أدنى مستوى لها.",
+        "The opponent plays the two of spades. Unable to head the king, they shed their lowest card instead.": "الخصم يلعب اثنين من البستوني. غير قادر على رئاسة الملك ، فإنهم يتخلصون من أدنى بطاقة بدلاً من ذلك.",
+        "Lead the ten of diamonds next. Winning early tricks can help rid your hand of dangerous high cards before the last trick.": "قد عشرة من الماس التالي. الفوز في وقت مبكر الحيل يمكن أن تساعد في تخليص يدك من بطاقات عالية خطيرة قبل خدعة الماضي."
       },
       "client_strings": {
         "server_an_ace_cannot_be_beaten": "لا يمكن التغلب على الآس",
@@ -3173,5 +3201,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-cucumber"
+  "game_addition_request_id_and_secret": "unpublished-example-cucumber",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Avoid taking the last trick with a costly high card. Only rank matters here, not suit."
+      },
+      {
+        "text": "Lead the king of spades. A high lead can force an opponent to spend a high card or give up their lowest.",
+        "move": {
+          "card": "KS"
+        }
+      },
+      {
+        "text": "The opponent plays the two of spades. Unable to head the king, they shed their lowest card instead.",
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "text": "Lead the ten of diamonds next. Winning early tricks can help rid your hand of dangerous high cards before the last trick.",
+        "move": {
+          "card": "10D"
+        }
+      }
+    ]
+  }
 }

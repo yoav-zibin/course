@@ -888,7 +888,11 @@
       "game_ui_rules": "يبدأ الذهبي ثم يلعب الأزرق. اضغط على خانة سداسية مميزة لوضع حجر. تحدد نقطة آخر نقلة. صِل الحواف الذهبية الثلاث بمجموعة واحدة من أحجارك. تلامس كل زاوية حافتين. تُرسم حدود حول المجموعة الفائزة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "One chain, three sides — sprawl early, connect late.": "سلسلة واحدة وثلاثة جوانب — انتشر مبكراً، وصِل متأخراً."
+        "One chain, three sides — sprawl early, connect late.": "سلسلة واحدة وثلاثة جوانب — انتشر مبكراً، وصِل متأخراً.",
+        "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "انضم إلى جميع الجوانب الثلاثة لللوحة الثلاثية بسلسلة واحدة. لمس حافتين ليس سوى جزء من المهمة.",
+        "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "المطالبة عرافة الأولى كنقطة انطلاق. سلسلة يمكن أن تتفرع، لذلك لا تحتاج تشغيل مباشرة عبر المجلس.",
+        "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "يأخذ الخصم عرافة مجاورة. فإنه يمنع اتجاه واحد ولكن لا التقاط الحجر لعبت بالفعل.",
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "مد السلسلة الأولى إلى عرافة مجاورة أخرى. عندما ينمو نحو الجانبين ، اترك فرعًا محتملًا نحو الثالث."
       },
       "client_strings": {
         "cell_label": "الخلية {n}",
@@ -917,7 +921,11 @@
       "game_ui_rules": "Gold beginnt, dann ist Blau dran. Tippe auf ein markiertes Sechseck, um einen Stein zu setzen. Ein Punkt markiert den letzten Zug. Verbinde alle drei goldenen Seiten mit einer Gruppe deiner Steine. Jede Ecke berührt zwei Seiten. Die Siegergruppe ist umrandet.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "One chain, three sides — sprawl early, connect late.": "Eine Kette, drei Seiten — breite dich früh aus, verbinde spät."
+        "One chain, three sides — sprawl early, connect late.": "Eine Kette, drei Seiten — breite dich früh aus, verbinde spät.",
+        "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "Verbinden Sie alle drei Seiten des Dreiecks mit einer einzigen Kette. Berühren Sie zwei Kanten ist nur ein Teil der Aufgabe.",
+        "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "Die erste Hex als Ausgangspunkt. Eine Kette kann verzweigen, so dass sie nicht gerade über die gesamte Linie laufen muss.",
+        "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "Der Gegner nimmt einen benachbarten Hex. Er blockiert eine Richtung, fängt aber den bereits gespielten Stein nicht ein.",
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Die erste Kette in eine andere angrenzende Hex. Während sie zu zwei Seiten wächst, lassen Sie einen möglichen Zweig in Richtung der dritten."
       },
       "client_strings": {
         "cell_label": "Feld {n}",
@@ -946,7 +954,11 @@
       "game_ui_rules": "Empieza Dorado y sigue Azul. Toca un hexágono resaltado para colocar una ficha. Un punto marca la última jugada. Une los tres bordes dorados con un solo grupo de tus fichas. Cada esquina toca dos bordes. Se perfila el grupo ganador.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "One chain, three sides — sprawl early, connect late.": "Una cadena, tres lados — extiéndete pronto, conecta tarde."
+        "One chain, three sides — sprawl early, connect late.": "Una cadena, tres lados — extiéndete pronto, conecta tarde.",
+        "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "Unir los tres lados de la tabla triangular con una sola cadena. Tocar dos bordes es sólo parte de la tarea.",
+        "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "Reclama el primer hexadecimal como punto de partida. Una cadena puede ramificarse, por lo que no necesita correr directamente a través del tablero.",
+        "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "El oponente toma un hex vecino. Bloquea una dirección pero no captura la piedra ya jugada.",
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Extienda la primera cadena en otro hexágono adyacente. A medida que crece hacia dos lados, deje una posible rama hacia el tercero."
       },
       "client_strings": {
         "cell_label": "Celda {n}",
@@ -975,7 +987,11 @@
       "game_ui_rules": "Doré commence, puis Bleu joue. Touchez un hexagone en surbrillance pour poser une pierre. Un point marque le dernier coup. Reliez les trois bords dorés avec un seul groupe de vos pierres. Chaque coin touche deux bords. Le groupe gagnant est entouré.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "One chain, three sides — sprawl early, connect late.": "Une chaîne, trois côtés — étendez-vous tôt, connectez tard."
+        "One chain, three sides — sprawl early, connect late.": "Une chaîne, trois côtés — étendez-vous tôt, connectez tard.",
+        "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "Joindre les trois côtés de la planche triangulaire avec une seule chaîne. Toucher deux bords n'est qu'une partie de la tâche.",
+        "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "Une chaîne peut se brancher, donc elle n'a pas besoin de courir tout droit sur le tableau.",
+        "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "L'adversaire prend un hexagone voisin. Il bloque une direction mais ne capture pas la pierre déjà jouée.",
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Étendre la première chaîne dans un autre hexagone adjacent. Comme elle pousse vers deux côtés, laisser une branche possible vers le troisième."
       },
       "client_strings": {
         "cell_label": "Case {n}",
@@ -1004,7 +1020,11 @@
       "game_ui_rules": "पहले सुनहरी और फिर नीली गोटी की बारी है। गोटी रखने के लिए उभरा हुआ षट्कोण छुएँ। बिंदु पिछली चाल दिखाता है। अपनी गोटियों के एक जुड़े समूह से तीनों सुनहरे किनारे जोड़ें। हर कोना दो किनारों को छूता है। विजेता समूह की बाहरी रेखा दिखाई जाती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "One chain, three sides — sprawl early, connect late.": "एक शृंखला, तीन भुजाएँ — पहले फैलें, बाद में जोड़ें।"
+        "One chain, three sides — sprawl early, connect late.": "एक शृंखला, तीन भुजाएँ — पहले फैलें, बाद में जोड़ें।",
+        "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "दो किनारों को छूना कार्य का केवल एक हिस्सा है ।",
+        "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "शुरू के मुद्दे के रूप में पहले हेक्सर की जाँच कीजिए ।",
+        "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "विरोधी पड़ोसी को हेक्सिंग करता है ।",
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "पहले ज़ंजीर को एक और साथ केस्क में रखो ।"
       },
       "client_strings": {
         "cell_label": "खाना {n}",
@@ -1033,7 +1053,11 @@
       "game_ui_rules": "Dourado começa, depois joga Azul. Toque num hexágono destacado para colocar uma peça. Um ponto marca a última jogada. Ligue os três lados dourados com um único grupo das suas peças. Cada canto toca dois lados. O grupo vencedor fica contornado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "One chain, three sides — sprawl early, connect late.": "Uma cadeia, três lados — espalhe-se cedo, ligue tarde."
+        "One chain, three sides — sprawl early, connect late.": "Uma cadeia, três lados — espalhe-se cedo, ligue tarde.",
+        "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "Junte-se aos três lados da placa triangular com uma única cadeia. Tocar duas arestas é apenas parte da tarefa.",
+        "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "Reclamar o primeiro hexadecime como um ponto de partida. Uma cadeia pode ramificar, então não precisa correr diretamente através do tabuleiro.",
+        "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "O adversário toma um hexadeno vizinho. Bloqueia uma direção, mas não captura a pedra já jogada.",
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "Estenda a primeira corrente em outro hexadeno adjacente. À medida que cresce em direção a dois lados, deixe um possível ramo em direção ao terceiro."
       },
       "client_strings": {
         "cell_label": "Casa {n}",
@@ -1062,7 +1086,11 @@
       "game_ui_rules": "金方先下，然后轮到蓝方。点按高亮的六边格落子。圆点标出最近一次落子。用一组相连的己方棋子连通三条金色边。每个角格接触两条边。获胜的棋子组会以轮廓标出。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "One chain, three sides — sprawl early, connect late.": "一条链，三条边——先铺开，后连接。"
+        "One chain, three sides — sprawl early, connect late.": "一条链，三条边——先铺开，后连接。",
+        "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task.": "将三角板的所有三边都连成一个链条。 触摸两边只是任务的一部分。",
+        "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.": "将第一个十六进制作为起点。 链条可以分解, 所以它不需要直通所有。",
+        "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.": "对手取近邻的十六进制。 它阻断了一个方向, 但无法捕捉已经播放的石头 。",
+        "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.": "将第一个链条伸展到另一个邻近的螺旋。当它朝两边增长的时候,在第三个线条上留一个可能的分支。"
       },
       "client_strings": {
         "cell_label": "第 {n} 格",
@@ -1170,5 +1198,30 @@
     },
     "ui_code": "const CELLS = [{\"x\": 294.0, \"y\": 153}, {\"x\": 249.0, \"y\": 231}, {\"x\": 339.0, \"y\": 231}, {\"x\": 204.0, \"y\": 309}, {\"x\": 294.0, \"y\": 309}, {\"x\": 384.0, \"y\": 309}, {\"x\": 159.0, \"y\": 387}, {\"x\": 249.0, \"y\": 387}, {\"x\": 339.0, \"y\": 387}, {\"x\": 429.0, \"y\": 387}, {\"x\": 114.0, \"y\": 465}, {\"x\": 204.0, \"y\": 465}, {\"x\": 294.0, \"y\": 465}, {\"x\": 384.0, \"y\": 465}, {\"x\": 474.0, \"y\": 465}, {\"x\": 69.0, \"y\": 543}, {\"x\": 159.0, \"y\": 543}, {\"x\": 249.0, \"y\": 543}, {\"x\": 339.0, \"y\": 543}, {\"x\": 429.0, \"y\": 543}, {\"x\": 519.0, \"y\": 543}];\nconst HIT_HEX = [{\"x\": 43.30127018922194, \"y\": 24.999999999999996}, {\"x\": 3.061616997868383e-15, \"y\": 50.0}, {\"x\": -43.30127018922194, \"y\": 24.999999999999996}, {\"x\": -43.30127018922193, \"y\": -25.000000000000007}, {\"x\": -9.184850993605149e-15, \"y\": -50.0}, {\"x\": 43.30127018922192, \"y\": -25.00000000000002}];\nconst WORDS = {\"title\": \"Y\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"cell_label\": \"Cell {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"gold\": \"Gold\", \"blue\": \"Blue\", \"place\": \"Place a {color} stone\", \"goal\": \"Connect all three gold edges.\", \"placed\": \"Last move · {color}, cell {n}\", \"connected\": \"All three edges connected.\", \"ended\": \"Match ended.\", \"replay\": \"Move history\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const names = state.players || [];\n    const color = seat => text(seat === 0 ? 'gold' : 'blue');\n    const name = seat => names[seat]?.name || color(seat);\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat ?? 0;\n    const active = state.status === 'ongoing' && !state.replay && !view.over && state.acting_for_player_index === turn;\n    const options = new Map((active ? view.options || [] : []).map(move => [move.cell, move]));\n    const winning = new Set(view.connection || []);\n    const scene = {\n      labels: [], pieces: [], targets: [],\n      paths: [\n        {id: 'left_edge', points: [{x: 241, y: 153}, {x: 16, y: 543}], color: '#e8ba62', width: 5},\n        {id: 'right_edge', points: [{x: 347, y: 153}, {x: 572, y: 543}], color: '#e8ba62', width: 5},\n        {id: 'base_edge', points: [{x: 26, y: 605}, {x: 562, y: 605}], color: '#e8ba62', width: 5},\n      ],\n    };\n    const label = (id, value, y, font_size, ink = '#f2f6fa') =>\n      scene.labels.push({id, text: value, x: 20, y, font_size, color: ink});\n    const piece = (id, type, position) => scene.pieces.push({id, type, board: 'play', position, actions: []});\n\n    const won = Number.isInteger(view.winner) && view.winner >= 0;\n    const finished = view.over || state.status === 'over';\n    const status = won ? text('wins', {name: name(view.winner)})\n      : finished ? text(view.draw ? 'draw' : 'ended')\n      : state.replay ? text('replay')\n      : active ? text('place', {color: color(turn)}) : text('waiting_for', {name: name(turn)});\n    label('status', status, 14, 30);\n    const latest = view.cells?.[view.last];\n    if (won) label('goal', text('connected'), 53, 26, '#f4cd84');\n    else if (!finished) label('goal', text('goal'), 53, 26, '#f4cd84');\n    if (latest) label('last_move', text('placed', {color: color(latest - 1), n: view.last + 1}), 88, 24, '#cbd9e1');\n\n    let makeMove;\n    for (const [index, position] of CELLS.entries()) {\n      const stone = view.cells?.[index];\n      const move = options.get(index);\n      piece('tile_' + index, move ? 'legal' : 'tile', position);\n      if (winning.has(index)) piece('connected_' + index, 'connection', position);\n      if (stone) piece('stone_' + index, stone === 1 ? 'gold_stone' : 'blue_stone', position);\n      if (stone && index === view.last) piece('last_' + index, 'last', position);\n      if (!move) continue;\n      const id = 'at_' + index;\n      scene.targets.push({id, board: 'play', position, color: '#00000000',\n        aria_label: text('cell_label', {n: index + 1}), hit_shape: {kind: 'polygon', points: HIT_HEX}});\n      if (message.event?.type === 'tap' && message.event.id === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const CELLS=[[0,0],[0,1],[1,0],[0,2],[1,1],[2,0],[0,3],[1,2],[2,1],[3,0],[0,4],[1,3],[2,2],[3,1],[4,0],[0,5],[1,4],[2,3],[3,2],[4,1],[5,0]];const N=CELLS.length,BUDGET=N;const IDX={};CELLS.forEach((c,k)=>{IDX[c[0]+\",\"+c[1]]=k});const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function neighbors(idx){const[i,j]=CELLS[idx];const out=[];for(const[di,dj]of DIRS){const k=IDX[i+di+\",\"+(j+dj)];if(k!==void 0)out.push(k)}return out}function connectionOf(cells,seat){const mine=seat+1;const seen=new Set;for(let start=0;start<N;start++){if(cells[start]!==mine||seen.has(start))continue;const stack=[start];const component=[];const sides=new Set;seen.add(start);while(stack.length){const cur=stack.pop();component.push(cur);const[i,j]=CELLS[cur];if(i===0)sides.add(\"a\");if(j===0)sides.add(\"b\");if(i+j===5)sides.add(\"c\");for(const nb of neighbors(cur)){if(cells[nb]===mine&&!seen.has(nb)){seen.add(nb);stack.push(nb)}}}if(sides.size===3)return component.sort((a,b)=>a-b)}return[]}function legalMoves(state){if(state.over)return[];const moves=[];state.cells.forEach((v,i)=>{if(v===0)moves.push({cell:i})});return moves}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{cells:state.cells,seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,last:state.last??null,connection:state.winner===null?[]:connectionOf(state.cells,state.winner),plies_left:BUDGET-state.plies,options:legalMoves(state)}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-y"
+  "game_addition_request_id_and_secret": "unpublished-example-y",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Join all three sides of the triangular board with a single chain. Touching two edges is only part of the task."
+      },
+      {
+        "text": "Claim the first hex as a starting point. A chain can branch, so it need not run straight across the board.",
+        "move": {
+          "cell": 10
+        }
+      },
+      {
+        "text": "The opponent takes a neighboring hex. It blocks one direction but does not capture the stone already played.",
+        "move": {
+          "cell": 11
+        }
+      },
+      {
+        "text": "Extend the first chain into another adjacent hex. As it grows toward two sides, leave a possible branch toward the third.",
+        "move": {
+          "cell": 9
+        }
+      }
+    ]
+  }
 }

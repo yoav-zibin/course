@@ -1817,7 +1817,11 @@
       "game_ui_rules": "اضغط على مربع معلّم لإسقاط خرزة في أدنى مستوى فارغ من ذلك العمود. الإحداثيات المتطابقة في المستويات الأربعة تنتمي إلى عمود رأسي واحد.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "أربع طبقات 4×4: المواضع 1–16 في الأسفل ثم 17–32 و33–48 و49–64. ضع قطعة كل دور. أربع قطع على أي خط مستقيم في الفراغ تفوز؛ لوحة ممتلئة بلا فائز تعادل. توجد جاذبية: لا تملأ إلا أدنى خانة فارغة في كل عمود."
+        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "أربع طبقات 4×4: المواضع 1–16 في الأسفل ثم 17–32 و33–48 و49–64. ضع قطعة كل دور. أربع قطع على أي خط مستقيم في الفراغ تفوز؛ لوحة ممتلئة بلا فائز تعادل. توجد جاذبية: لا تملأ إلا أدنى خانة فارغة في كل عمود.",
+        "Four of your pieces in any straight row through space wins; a full board without a winner is a draw.": "أربع قطع على أي خط مستقيم في الفراغ تفوز؛ لوحة ممتلئة بلا فائز تعادل.",
+        "Player 1 · Drop at A2, level 1. Drop onto the bottom level first. The piece gives later moves support directly above it.": "اللاعب 1 · أسقط خرزة في A2، المستوى 1. إسقاط على المستوى السفلي أولا. قطعة يعطي في وقت لاحق التحركات الدعم مباشرة فوقه.",
+        "Player 2 · Drop at B2, level 1. A neighboring column also starts on level one. Look across the layers as well as along the board when planning a line of four.": "اللاعب 2 · أسقط خرزة في B2، المستوى 1. يبدأ العمود المجاور أيضًا في المستوى الأول. انظر عبر الطبقات وكذلك على طول اللوحة عند التخطيط لخط من أربعة.",
+        "Player 1 · Drop at C2, level 1. This reply takes a space away from the other player. Look for a way to build your own line while interrupting theirs.": "اللاعب 1 · أسقط خرزة في C2، المستوى 1. يحرم هذا الرد الخصم من موضع. ابحث عن وسيلة لبناء خطك مع قطع خطه."
       },
       "client_strings": {
         "blue": "الأزرق: اللاعب 2",
@@ -1878,7 +1882,11 @@
       "game_ui_rules": "Tippe auf ein markiertes Feld, um einen Stein auf die unterste freie Ebene der Säule zu setzen. Gleiche Koordinaten auf allen vier Ebenen gehören zur selben senkrechten Säule.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
-        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "Vier 4×4-Ebenen: 1–16 unten, dann 17–32, 33–48 und 49–64. Setze einen Stein pro Zug. Vier eigene auf einer geraden Raumlinie gewinnen; volles Brett ohne Sieger ist remis. Mit Schwerkraft: nur das unterste freie Feld jeder Säule ist erlaubt."
+        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "Vier 4×4-Ebenen: 1–16 unten, dann 17–32, 33–48 und 49–64. Setze einen Stein pro Zug. Vier eigene auf einer geraden Raumlinie gewinnen; volles Brett ohne Sieger ist remis. Mit Schwerkraft: nur das unterste freie Feld jeder Säule ist erlaubt.",
+        "Four of your pieces in any straight row through space wins; a full board without a winner is a draw.": "Vier eigene auf einer geraden Raumlinie gewinnen; volles Brett ohne Sieger ist remis.",
+        "Player 1 · Drop at A2, level 1. Drop onto the bottom level first. The piece gives later moves support directly above it.": "Spieler 1 · Bei A2 auf Ebene 1 setzen. Drop auf die untere Ebene zuerst. Das Stück gibt später bewegt Unterstützung direkt darüber.",
+        "Player 2 · Drop at B2, level 1. A neighboring column also starts on level one. Look across the layers as well as along the board when planning a line of four.": "Spieler 2 · Bei B2 auf Ebene 1 setzen. Eine Nachbarsäule beginnt auch auf Ebene eins. Schauen Sie über die Schichten sowie entlang des Brettes, wenn Sie eine Linie von vier planen.",
+        "Player 1 · Drop at C2, level 1. This reply takes a space away from the other player. Look for a way to build your own line while interrupting theirs.": "Spieler 1 · Bei C2 auf Ebene 1 setzen. Die Antwort nimmt dem Gegner ein Feld. Versuche eine eigene Linie aufzubauen und zugleich seine zu unterbrechen."
       },
       "client_strings": {
         "blue": "Blau: Spieler 2",
@@ -1939,7 +1947,11 @@
       "game_ui_rules": "Toca una casilla marcada para soltar una ficha en el nivel libre más bajo de esa columna. La misma coordenada en los cuatro niveles corresponde a una sola columna vertical.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "Juega en cuatro capas 4×4: 1–16 abajo, luego 17–32, 33–48 y 49–64. Coloca una pieza por turno. Cuatro propias en cualquier línea recta espacial ganan; tablero lleno sin ganador es empate. Hay gravedad: solo puedes ocupar el hueco más bajo de cada columna."
+        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "Juega en cuatro capas 4×4: 1–16 abajo, luego 17–32, 33–48 y 49–64. Coloca una pieza por turno. Cuatro propias en cualquier línea recta espacial ganan; tablero lleno sin ganador es empate. Hay gravedad: solo puedes ocupar el hueco más bajo de cada columna.",
+        "Four of your pieces in any straight row through space wins; a full board without a winner is a draw.": "Cuatro propias en cualquier línea recta espacial ganan; tablero lleno sin ganador es empate.",
+        "Player 1 · Drop at A2, level 1. Drop onto the bottom level first. The piece gives later moves support directly above it.": "Jugador 1 · Soltar en A2, nivel 1. Bajar al nivel inferior primero. La pieza da soporte para movimientos posteriores directamente encima de ella.",
+        "Player 2 · Drop at B2, level 1. A neighboring column also starts on level one. Look across the layers as well as along the board when planning a line of four.": "Jugador 2 · Soltar en B2, nivel 1. Una columna vecina también comienza en el nivel uno. Mira a través de las capas, así como a lo largo de la tabla cuando se planea una línea de cuatro.",
+        "Player 1 · Drop at C2, level 1. This reply takes a space away from the other player. Look for a way to build your own line while interrupting theirs.": "Jugador 1 · Soltar en C2, nivel 1. La respuesta ocupa un espacio que el rival ya no podrá usar. Intenta formar tu propia línea mientras interrumpes la suya."
       },
       "client_strings": {
         "blue": "Azul: jugador 2",
@@ -2000,7 +2012,11 @@
       "game_ui_rules": "Touchez une case marquée pour poser une bille au niveau libre le plus bas de la colonne. Une même coordonnée aux quatre niveaux désigne une seule colonne verticale.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
-        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "Quatre couches 4×4 : 1–16 en bas, puis 17–32, 33–48 et 49–64. Placez une pièce par tour. Quatre pièces sur une droite dans l’espace gagnent ; plateau plein sans gagnant : nul. Gravité : seule la case vide la plus basse de chaque colonne est jouable."
+        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "Quatre couches 4×4 : 1–16 en bas, puis 17–32, 33–48 et 49–64. Placez une pièce par tour. Quatre pièces sur une droite dans l’espace gagnent ; plateau plein sans gagnant : nul. Gravité : seule la case vide la plus basse de chaque colonne est jouable.",
+        "Four of your pieces in any straight row through space wins; a full board without a winner is a draw.": "Quatre pièces sur une droite dans l’espace gagnent ; plateau plein sans gagnant : nul.",
+        "Player 1 · Drop at A2, level 1. Drop onto the bottom level first. The piece gives later moves support directly above it.": "Joueur 1 · Poser en A2, niveau 1. Déposer en premier au niveau inférieur. La pièce donne plus tard le support directement au-dessus.",
+        "Player 2 · Drop at B2, level 1. A neighboring column also starts on level one. Look across the layers as well as along the board when planning a line of four.": "Joueur 2 · Poser en B2, niveau 1. Une colonne voisine commence également au niveau un. Regardez à travers les couches ainsi que le long du tableau lors de la planification d'une ligne de quatre.",
+        "Player 1 · Drop at C2, level 1. This reply takes a space away from the other player. Look for a way to build your own line while interrupting theirs.": "Joueur 1 · Poser en C2, niveau 1. Cette réponse prive l’adversaire d’une case. Cherchez à former votre ligne tout en interrompant la sienne."
       },
       "client_strings": {
         "blue": "Bleu : joueur 2",
@@ -2061,7 +2077,11 @@
       "game_ui_rules": "चिह्नित खाने पर टैप करें। गोटी उस खंभे के सबसे निचले खाली स्तर पर जाएगी। चारों स्तरों पर एक ही निर्देशांक के खाने एक ही खंभे में हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "चार 4×4 परतें हैं: 1–16 नीचे, फिर 17–32, 33–48, 49–64। हर बारी एक मोहरा रखें। अंतरिक्ष की किसी सीधी रेखा में अपने चार से जीतें; भरा बोर्ड बिना विजेता बराबर। गुरुत्व है: हर स्तंभ का सबसे निचला खाली घर ही भर सकते हैं।"
+        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "चार 4×4 परतें हैं: 1–16 नीचे, फिर 17–32, 33–48, 49–64। हर बारी एक मोहरा रखें। अंतरिक्ष की किसी सीधी रेखा में अपने चार से जीतें; भरा बोर्ड बिना विजेता बराबर। गुरुत्व है: हर स्तंभ का सबसे निचला खाली घर ही भर सकते हैं।",
+        "Four of your pieces in any straight row through space wins; a full board without a winner is a draw.": "अंतरिक्ष की किसी सीधी रेखा में अपने चार से जीतें; भरा बोर्ड बिना विजेता बराबर।",
+        "Player 1 · Drop at A2, level 1. Drop onto the bottom level first. The piece gives later moves support directly above it.": "खिलाड़ी 1 · गोटी डालें: A2, स्तर 1. पहले नीचे स्तर पर छोड़ा गया टुकड़ा बाद में इसके ऊपर के ऊपर समर्थन देता है.",
+        "Player 2 · Drop at B2, level 1. A neighboring column also starts on level one. Look across the layers as well as along the board when planning a line of four.": "खिलाड़ी 2 · गोटी डालें: B2, स्तर 1. एक पड़ोसी का स्तंभ भी एक स्तर पर शुरू होता है ।",
+        "Player 1 · Drop at C2, level 1. This reply takes a space away from the other player. Look for a way to build your own line while interrupting theirs.": "खिलाड़ी 1 · गोटी डालें: C2, स्तर 1. इस उत्तर से एक जगह विरोधी के लिए बंद हो जाती है। उसकी रेखा रोकते हुए अपनी रेखा बनाएँ।"
       },
       "client_strings": {
         "blue": "नीला: खिलाड़ी 2",
@@ -2122,7 +2142,11 @@
       "game_ui_rules": "Toque numa casa marcada para soltar uma peça no nível livre mais baixo dessa coluna. A mesma coordenada nos quatro níveis corresponde a uma só coluna vertical.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "Quatro camadas 4×4: 1–16 embaixo, depois 17–32, 33–48 e 49–64. Coloque uma peça por turno. Quatro suas em qualquer reta no espaço vencem; tabuleiro cheio sem vencedor empata. Há gravidade: só o espaço livre mais baixo de cada coluna pode ser ocupado."
+        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "Quatro camadas 4×4: 1–16 embaixo, depois 17–32, 33–48 e 49–64. Coloque uma peça por turno. Quatro suas em qualquer reta no espaço vencem; tabuleiro cheio sem vencedor empata. Há gravidade: só o espaço livre mais baixo de cada coluna pode ser ocupado.",
+        "Four of your pieces in any straight row through space wins; a full board without a winner is a draw.": "Quatro suas em qualquer reta no espaço vencem; tabuleiro cheio sem vencedor empata.",
+        "Player 1 · Drop at A2, level 1. Drop onto the bottom level first. The piece gives later moves support directly above it.": "Jogador 1 · Soltar em A2, nível 1. Baixe primeiro no nível inferior. A peça dá mais tarde move suporte diretamente acima dele.",
+        "Player 2 · Drop at B2, level 1. A neighboring column also starts on level one. Look across the layers as well as along the board when planning a line of four.": "Jogador 2 · Soltar em B2, nível 1. Uma coluna vizinha também começa no nível um. Olhe através das camadas, bem como ao longo da placa ao planejar uma linha de quatro.",
+        "Player 1 · Drop at C2, level 1. This reply takes a space away from the other player. Look for a way to build your own line while interrupting theirs.": "Jogador 1 · Soltar em C2, nível 1. A resposta tira uma casa do adversário. Procure formar sua linha enquanto interrompe a dele."
       },
       "client_strings": {
         "blue": "Azul: jogador 2",
@@ -2183,7 +2207,11 @@
       "game_ui_rules": "点击标记的格子，棋子将落到该竖列最低的空位。四层上坐标相同的格子属于同一竖列。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "棋盘有四层4×4格：1–16为底层，随后为17–32、33–48、49–64。每回合放一子。己方四子在空间中连成任一直线即获胜；满盘无人胜则平局。棋子受重力影响，只能填每列最低的空位。"
+        "Play on four 4×4 layers: positions 1–16 are the bottom layer, 17–32 the next, then 33–48 and 49–64. Place one piece per turn. Four of your pieces in any straight row through space wins; a full board without a winner is a draw. Pieces fall: only the lowest vacant cell in each vertical column may be filled.": "棋盘有四层4×4格：1–16为底层，随后为17–32、33–48、49–64。每回合放一子。己方四子在空间中连成任一直线即获胜；满盘无人胜则平局。棋子受重力影响，只能填每列最低的空位。",
+        "Four of your pieces in any straight row through space wins; a full board without a winner is a draw.": "己方四子在空间中连成任一直线即获胜；满盘无人胜则平局。",
+        "Player 1 · Drop at A2, level 1. Drop onto the bottom level first. The piece gives later moves support directly above it.": "玩家 1 · 落子到第 1 层 A2. 先往下方下方跳。 此元素会稍后将支持移到它上方 。",
+        "Player 2 · Drop at B2, level 1. A neighboring column also starts on level one. Look across the layers as well as along the board when planning a line of four.": "玩家 2 · 落子到第 1 层 B2. 相邻列也从第一级开始。 计划四行时, 查看各个层以及董事会的一行 。",
+        "Player 1 · Drop at C2, level 1. This reply takes a space away from the other player. Look for a way to build your own line while interrupting theirs.": "玩家 1 · 落子到第 1 层 C2. 这一步占去了对方可用的一个位置。试着一边截断对方的连线，一边建立自己的线。"
       },
       "client_strings": {
         "blue": "蓝色：玩家2",
@@ -2393,5 +2421,36 @@
       "width": 611
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-score_four"
+  "game_addition_request_id_and_secret": "unpublished-example-score_four",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Four of your pieces in any straight row through space wins; a full board without a winner is a draw."
+      },
+      {
+        "text": "Player 1 · Drop at A2, level 1. Drop onto the bottom level first. The piece gives later moves support directly above it.",
+        "move": {
+          "a": -1,
+          "b": 4,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 2 · Drop at B2, level 1. A neighboring column also starts on level one. Look across the layers as well as along the board when planning a line of four.",
+        "move": {
+          "a": -1,
+          "b": 5,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 1 · Drop at C2, level 1. This reply takes a space away from the other player. Look for a way to build your own line while interrupting theirs.",
+        "move": {
+          "a": -1,
+          "b": 6,
+          "c": 0
+        }
+      }
+    ]
+  }
 }

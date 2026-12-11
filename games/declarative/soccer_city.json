@@ -894,7 +894,10 @@
       "game_ui_rules": "في دورك، اختر محاولة بحسب فرصة نجاحها والنقاط التي تمنحها. تعرض لوحة النتائج مجموع كل لاعب ومحاولاته المتبقية ونتيجة آخر محاولة.",
       "tutorial_strings": {
         "A quick sports version of Soccer City: choose safe, normal or bold plays and score the most.": "نسخة رياضية سريعة من Soccer City: اختر لعبات آمنة أو عادية أو جريئة وسجّل أكثر.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "الانتهاء مع المزيد من النقاط. كل منعطف يقدم درجة صغيرة أكثر أمانا أو أكبر خطورة واحدة.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "اختيار اللعب الآمن. لديها أفضل فرصة للتسجيل ولكن يستحق نقطة واحدة فقط.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "يجيب الجانب الآخر مع اللعب الآمن أيضا. قارن المجاميع الجديدة قبل أن تقرر ما إذا كانت لعبة أكبر وأكثر خطورة تستحق أخذها."
       },
       "client_strings": {
         "match_title": "المباراة",
@@ -941,7 +944,10 @@
       "game_ui_rules": "Wähle in deinem Zug anhand der Erfolgschance und der Punkte einen Spielzug. Die Anzeigetafel zeigt beide Punktestände, die verbleibenden Spielzüge und das letzte Ergebnis.",
       "tutorial_strings": {
         "A quick sports version of Soccer City: choose safe, normal or bold plays and score the most.": "Eine schnelle Sportversion von Soccer City: Wähle sichere, normale oder wagemutige Spielzüge und punkte am meisten.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "Mit mehr Punkten beenden. Jeder Zug bietet eine sicherere kleine Punktzahl oder eine riskantere größere.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Wählen Sie das sichere Spiel. Es hat die beste Chance, zu punkten, aber ist nur einen Punkt wert.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "Die andere Seite antwortet auch mit einem sicheren Spiel. Vergleichen Sie die neuen Gesamtwerte, bevor Sie entscheiden, ob ein größeres, riskanteres Spiel wert ist."
       },
       "client_strings": {
         "match_title": "Spiel",
@@ -988,7 +994,10 @@
       "game_ui_rules": "En tu turno, elige una jugada según su probabilidad de éxito y sus puntos. El marcador muestra ambos totales, las jugadas que le quedan a cada jugador y el último resultado.",
       "tutorial_strings": {
         "A quick sports version of Soccer City: choose safe, normal or bold plays and score the most.": "Una versión deportiva rápida de Soccer City: elige jugadas seguras, normales o audaces y anota más.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "Termina con más puntos. Cada turno ofrece una puntuación más segura o una más arriesgada.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Elige el juego seguro. Tiene la mejor oportunidad de anotar, pero vale sólo un punto.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "La otra parte responde con un juego seguro también. Compare los nuevos totales antes de decidir si un juego más grande y arriesgado vale la pena."
       },
       "client_strings": {
         "match_title": "Partido",
@@ -1035,7 +1044,10 @@
       "game_ui_rules": "À votre tour, choisissez une action selon ses chances de réussite et ses points. Le tableau affiche les scores, les actions restantes de chaque joueur et le résultat de la dernière action.",
       "tutorial_strings": {
         "A quick sports version of Soccer City: choose safe, normal or bold plays and score the most.": "Une version sportive rapide de Soccer City : choisissez des actions prudentes, normales ou audacieuses et marquez le plus.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "Finissez avec plus de points. Chaque tour offre un score plus sûr ou un plus grand risque.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Choisissez le jeu sûr. Il a la meilleure chance de marquer, mais ne vaut qu'un point.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "L'autre côté répond aussi avec un jeu sûr. Comparez les nouveaux totaux avant de décider si un jeu plus grand et plus risqué vaut la peine d'être pris."
       },
       "client_strings": {
         "match_title": "Match",
@@ -1082,7 +1094,10 @@
       "game_ui_rules": "अपनी बारी में सफलता की संभावना और अंकों के आधार पर चाल चुनें। स्कोरबोर्ड पर दोनों के कुल अंक, बाकी चालें और पिछली चाल का नतीजा दिखता है।",
       "tutorial_strings": {
         "A quick sports version of Soccer City: choose safe, normal or bold plays and score the most.": "Soccer City का तेज़ खेल संस्करण: सुरक्षित, सामान्य या जोखिम भरी चालें चुनें और सबसे ज़्यादा अंक बनाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "और हर बार जब आप किसी से मिलते हैं तो आप उसे अपने साथ ले जाते हैं ।",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "सुरक्षित खेल चुनें. इसके पास कैंचिंग का सर्वोत्तम अवसर है लेकिन केवल एक ही बिंदु है.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "दूसरे पक्ष का जवाब एक सुरक्षित खेल के साथ भी है ।"
       },
       "client_strings": {
         "match_title": "मैच",
@@ -1129,7 +1144,10 @@
       "game_ui_rules": "Na sua vez, escolha uma jogada pela chance de sucesso e pelos pontos. O placar mostra os totais, quantas jogadas restam para cada jogador e o resultado da última jogada.",
       "tutorial_strings": {
         "A quick sports version of Soccer City: choose safe, normal or bold plays and score the most.": "Uma versão desportiva rápida de Soccer City: escolha jogadas seguras, normais ou ousadas e marque mais.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "Termine com mais pontos. Cada turno oferece uma pontuação pequena mais segura ou uma maior mais arriscada.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Escolha o jogo seguro. Tem a melhor chance de marcar, mas vale apenas um ponto.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "O outro lado responde com um jogo seguro também. Compare os novos totais antes de decidir se um jogo maior e mais arriscado vale a pena tomar."
       },
       "client_strings": {
         "match_title": "Jogo",
@@ -1176,7 +1194,10 @@
       "game_ui_rules": "轮到你时，根据成功率和得分选择打法。记分牌显示双方总分、各自的剩余次数和上一次行动的结果。",
       "tutorial_strings": {
         "A quick sports version of Soccer City: choose safe, normal or bold plays and score the most.": "Soccer City的快节奏体育版：选择稳妥、普通或大胆的打法，争取得分最多。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "以更多分数结束。 每一个转弯都会带来更安全的小分数或更大的风险。",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "选择安全游戏。 它有最好的得分机会, 但只值一分。",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "另一边的答案也是安全的。 比较新的总数后再决定一个更大的、 风险更大的游戏是否值得使用 。"
       },
       "client_strings": {
         "match_title": "比赛",
@@ -1217,5 +1238,24 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-soccer_city"
+  "game_addition_request_id_and_secret": "unpublished-example-soccer_city",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish with more points. Every turn offers a safer small score or a riskier larger one."
+      },
+      {
+        "text": "Choose the safe play. It has the best chance of scoring but is worth only one point.",
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "text": "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.",
+        "move": {
+          "play": 0
+        }
+      }
+    ]
+  }
 }

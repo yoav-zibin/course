@@ -1730,7 +1730,10 @@
         "How to play": "كيفية اللعب",
         "One player is secretly the killer and eliminates others with a wink; the rest try to accuse the right player.": "أحد اللاعبين هو القاتل سرًا ويُقصي الآخرين بغمزة؛ ويحاول الباقون اتهام اللاعب الصحيح.",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Player 1 · Wink at P2. The hidden killer winks at one player to remove a detective. The surviving detectives now have fewer suspects to consider.": "اللاعب 1 · اغمز للاعب 2. القاتل الخفي يغمز على لاعب واحد لإزالة المخبر. المحققون الباقين على قيد الحياة لديهم الآن عدد أقل من المشتبه بهم للنظر.",
+        "Player 3 · Wait. A detective waits instead of making an uncertain accusation. Waiting preserves the chance to accuse later but gives the killer another opportunity.": "اللاعب 3 · انتظر. المحقق ينتظر بدلا من تقديم اتهام غير مؤكد. الانتظار يحافظ على فرصة لاتهام في وقت لاحق ولكن يعطي القاتل فرصة أخرى.",
+        "Player 1 · Wink at P3. The killer wins when every detective is eliminated, or when the match reaches 40 moves without a catch.": "اللاعب 1 · اغمز للاعب 3. يفوز القاتل عندما يُقصى كل المحققين أو عندما تبلغ المباراة 40 حركة دون القبض عليه."
       },
       "client_strings": {
         "accuse_at": "اتهم اللاعب {seat}",
@@ -1772,7 +1775,10 @@
         "How to play": "So wird gespielt",
         "One player is secretly the killer and eliminates others with a wink; the rest try to accuse the right player.": "Ein Spieler ist heimlich der Mörder und schaltet andere mit einem Zwinkern aus; die übrigen versuchen, den richtigen zu beschuldigen.",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Player 1 · Wink at P2. The hidden killer winks at one player to remove a detective. The surviving detectives now have fewer suspects to consider.": "Spieler 1 · Zwinkern: S2. Der versteckte Mörder zwinkert bei einem Spieler, um einen Detective zu entfernen.",
+        "Player 3 · Wait. A detective waits instead of making an uncertain accusation. Waiting preserves the chance to accuse later but gives the killer another opportunity.": "Spieler 3 · Warten. Ein Detective wartet, anstatt eine unsichere Anschuldigung zu machen. Warten behält die Chance, später zu beschuldigen, aber gibt dem Mörder eine weitere Chance.",
+        "Player 1 · Wink at P3. The killer wins when every detective is eliminated, or when the match reaches 40 moves without a catch.": "Spieler 1 · Zwinkern: S3. Der Mörder gewinnt, wenn alle Detektive ausgeschieden sind oder die Partie 40 Züge ohne Fang erreicht."
       },
       "client_strings": {
         "accuse_at": "S{seat} beschuldigen",
@@ -1814,7 +1820,10 @@
         "How to play": "Cómo jugar",
         "One player is secretly the killer and eliminates others with a wink; the rest try to accuse the right player.": "Un jugador es el asesino en secreto y elimina a los demás con un guiño; el resto intenta acusar al jugador correcto.",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Player 1 · Wink at P2. The hidden killer winks at one player to remove a detective. The surviving detectives now have fewer suspects to consider.": "Jugador 1 · Guiñar a J2. El asesino oculto guiña a un jugador para eliminar a un detective.",
+        "Player 3 · Wait. A detective waits instead of making an uncertain accusation. Waiting preserves the chance to accuse later but gives the killer another opportunity.": "Jugador 3 · Esperar. Un detective espera en lugar de hacer una acusación incierta, y espera preserva la oportunidad de acusarlo más tarde, pero le da otra oportunidad al asesino.",
+        "Player 1 · Wink at P3. The killer wins when every detective is eliminated, or when the match reaches 40 moves without a catch.": "Jugador 1 · Guiñar a J3. El asesino gana cuando todos los detectives están eliminados o cuando la partida llega a 40 jugadas sin captura."
       },
       "client_strings": {
         "accuse_at": "Acusar a J{seat}",
@@ -1856,7 +1865,10 @@
         "How to play": "Comment jouer",
         "One player is secretly the killer and eliminates others with a wink; the rest try to accuse the right player.": "Un joueur est secrètement le tueur et élimine les autres d'un clin d'œil ; les autres essaient d'accuser le bon joueur.",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Player 1 · Wink at P2. The hidden killer winks at one player to remove a detective. The surviving detectives now have fewer suspects to consider.": "Joueur 1 · Cligner de l'œil à J2. Le tueur caché cligne un joueur pour enlever un détective.",
+        "Player 3 · Wait. A detective waits instead of making an uncertain accusation. Waiting preserves the chance to accuse later but gives the killer another opportunity.": "Joueur 3 · Attendre. Un détective attend au lieu de faire une accusation incertaine. L'attente conserve la chance d'accuser plus tard mais donne au tueur une autre opportunité.",
+        "Player 1 · Wink at P3. The killer wins when every detective is eliminated, or when the match reaches 40 moves without a catch.": "Joueur 1 · Cligner de l'œil à J3. Le tueur gagne quand tous les détectives sont éliminés, ou quand la partie atteint 40 coups sans arrestation."
       },
       "client_strings": {
         "accuse_at": "Accuser J{seat}",
@@ -1898,7 +1910,10 @@
         "How to play": "कैसे खेलें",
         "One player is secretly the killer and eliminates others with a wink; the rest try to accuse the right player.": "एक खिलाड़ी गुप्त रूप से हत्यारा है और आँख मारकर दूसरों को बाहर करता है; बाक़ी सही खिलाड़ी पर आरोप लगाने की कोशिश करते हैं।",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Player 1 · Wink at P2. The hidden killer winks at one player to remove a detective. The surviving detectives now have fewer suspects to consider.": "खिलाड़ी 1 · खिलाड़ी 2 को आँख मारें. एक खिलाड़ी के बीच छिपे हुए खून - खराबा, जासूसों को निकाल देने के लिए एक खिलाड़ी के हाथ में हाथ बँटाता है ।",
+        "Player 3 · Wait. A detective waits instead of making an uncertain accusation. Waiting preserves the chance to accuse later but gives the killer another opportunity.": "खिलाड़ी 3 · इंतज़ार करें. एक जासूस, बिना किसी शक के आरोप लगाने के बजाय इंतज़ार करता है ।",
+        "Player 1 · Wink at P3. The killer wins when every detective is eliminated, or when the match reaches 40 moves without a catch.": "खिलाड़ी 1 · खिलाड़ी 3 को आँख मारें. जब सभी जासूस बाहर हो जाएँ या खेल 40 चालों तक बिना पकड़े पहुँच जाए तो हत्यारा जीतता है।"
       },
       "client_strings": {
         "accuse_at": "खिलाड़ी {seat} पर आरोप लगाएँ",
@@ -1940,7 +1955,10 @@
         "How to play": "Como jogar",
         "One player is secretly the killer and eliminates others with a wink; the rest try to accuse the right player.": "Um jogador é secretamente o assassino e elimina os outros com uma piscadela; os restantes tentam acusar o jogador certo.",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Player 1 · Wink at P2. The hidden killer winks at one player to remove a detective. The surviving detectives now have fewer suspects to consider.": "Jogador 1 · Piscar o olho a J2. O assassino escondido pisca em um jogador para remover um detective, e os detectives sobreviventes têm agora menos suspeitos a considerar.",
+        "Player 3 · Wait. A detective waits instead of making an uncertain accusation. Waiting preserves the chance to accuse later but gives the killer another opportunity.": "Jogador 3 · Esperar. Um detective espera em vez de fazer uma acusação incerta, a espera preserva a oportunidade de acusar mais tarde, mas dá ao assassino outra oportunidade.",
+        "Player 1 · Wink at P3. The killer wins when every detective is eliminated, or when the match reaches 40 moves without a catch.": "Jogador 1 · Piscar o olho a J3. O assassino ganha quando todos os detetives estão eliminados ou quando a partida chega a 40 jogadas sem captura."
       },
       "client_strings": {
         "accuse_at": "Acusar J{seat}",
@@ -1982,7 +2000,10 @@
         "How to play": "玩法",
         "One player is secretly the killer and eliminates others with a wink; the rest try to accuse the right player.": "一名玩家秘密担任杀手，用眨眼淘汰其他人；其他人试图指认正确的玩家。",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Player 1 · Wink at P2. The hidden killer winks at one player to remove a detective. The surviving detectives now have fewer suspects to consider.": "玩家 1 · 向玩家2眨眼. 隐藏的杀手对一个玩家眨眼 来清除一个侦探 幸存的侦探现在有更少的嫌疑人需要考虑",
+        "Player 3 · Wait. A detective waits instead of making an uncertain accusation. Waiting preserves the chance to accuse later but gives the killer another opportunity.": "玩家 3 · 等待. 等待的机会保留了以后指控的机会,但又给了凶手一次机会。",
+        "Player 1 · Wink at P3. The killer wins when every detective is eliminated, or when the match reaches 40 moves without a catch.": "玩家 1 · 向玩家3眨眼. 当所有侦探都被淘汰，或比赛进行到40步仍未抓到杀手时，杀手获胜。"
       },
       "client_strings": {
         "accuse_at": "指认玩家{seat}",
@@ -2016,5 +2037,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-wink_murder"
+  "game_addition_request_id_and_secret": "unpublished-example-wink_murder",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "One player is secretly the killer and eliminates others with a wink; the rest try to accuse the right player."
+      },
+      {
+        "text": "Player 1 · Wink at P2. The hidden killer winks at one player to remove a detective. The surviving detectives now have fewer suspects to consider.",
+        "move": {
+          "wink": 1
+        }
+      },
+      {
+        "text": "Player 3 · Wait. A detective waits instead of making an uncertain accusation. Waiting preserves the chance to accuse later but gives the killer another opportunity.",
+        "move": {
+          "wait": 1
+        }
+      },
+      {
+        "text": "Player 1 · Wink at P3. The killer wins when every detective is eliminated, or when the match reaches 40 moves without a catch.",
+        "move": {
+          "wink": 2
+        }
+      }
+    ]
+  }
 }

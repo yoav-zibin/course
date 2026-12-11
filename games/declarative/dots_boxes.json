@@ -1596,7 +1596,13 @@
       "game_logic_rules": "Una cuadrícula de cinco por cinco puntos forma dieciséis cajas. Por turnos, cada jugador traza una línea entre dos puntos vecinos. Trazar el cuarto lado de una caja la reclama con tu color y te da otro turno. Cuando todas las cajas están reclamadas, gana quien tenga más.",
       "game_ui_rules": "Toca un lado resaltado para trazar esa línea. Las cajas completas se rellenan con el color de quien las cerró, y esa persona juega otra vez.",
       "tutorial_strings": {
-        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "Una cuadrícula de cinco por cinco puntos forma dieciséis cajas. Por turnos, cada jugador traza una línea entre dos puntos vecinos. Trazar el cuarto lado de una caja la reclama con tu color y te da otro turno. Cuando todas las cajas están reclamadas, gana quien tenga más."
+        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "Una cuadrícula de cinco por cinco puntos forma dieciséis cajas. Por turnos, cada jugador traza una línea entre dos puntos vecinos. Trazar el cuarto lado de una caja la reclama con tu color y te da otro turno. Cuando todas las cajas están reclamadas, gana quien tenga más.",
+        "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.": "Termina más cajas que tu oponente. El jugador que dibuja un cuarto lado reclama que la caja y se mueve de nuevo.",
+        "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "Jugador 1 · Lado 1\nDibuja el borde superior de la caja de esquina. Sus otros tres lados están todavía abiertos.",
+        "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "Jugador 2 · Lado 21\nAñadir el borde izquierdo. La caja de esquina ahora tiene dos lados.",
+        "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "Jugador 1 · Lado 5\nAñadir el borde inferior. Esto es un error porque deja el cuarto lado para el oponente.",
+        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "Jugador 2 · Lado 22\nDibuja el borde derecho para terminar la caja. El otro jugador dibujó dos de sus lados, pero el lado final decide la propiedad.",
+        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "Jugador 2 · Lado 2\nUtilice el giro adicional en la siguiente caja. Evite dejar otra caja de tres lados que el oponente puede terminar."
       },
       "client_strings": {
         "title": "Puntos y cajas",
@@ -1622,7 +1628,13 @@
       "game_logic_rules": "Une grille de cinq par cinq points forme seize carrés. À tour de rôle, chacun trace une ligne entre deux points voisins. Tracer le quatrième côté d'un carré le gagne dans votre couleur et vous redonne la main. Quand tous les carrés sont pris, celui qui en a le plus gagne.",
       "game_ui_rules": "Touchez un côté surligné pour tracer cette ligne. Les carrés fermés prennent la couleur de celui qui les a fermés, et il rejoue.",
       "tutorial_strings": {
-        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "Une grille de cinq par cinq points forme seize carrés. À tour de rôle, chacun trace une ligne entre deux points voisins. Tracer le quatrième côté d'un carré le gagne dans votre couleur et vous redonne la main. Quand tous les carrés sont pris, celui qui en a le plus gagne."
+        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "Une grille de cinq par cinq points forme seize carrés. À tour de rôle, chacun trace une ligne entre deux points voisins. Tracer le quatrième côté d'un carré le gagne dans votre couleur et vous redonne la main. Quand tous les carrés sont pris, celui qui en a le plus gagne.",
+        "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.": "Finissez plus de boîtes que votre adversaire. Le joueur qui dessine un quatrième côté prétend que la boîte et se déplace à nouveau.",
+        "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "Joueur 1 · Côté 1\nDessinez le bord supérieur de la boîte d'angle. Ses trois autres côtés sont encore ouverts.",
+        "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "Joueur 2 · Côté 21\nAjouter le bord gauche. La boîte d'angle a maintenant deux côtés.",
+        "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "Joueur 1 · Côté 5\nAjouter le bord inférieur. C'est une erreur car il laisse le quatrième côté pour l'adversaire.",
+        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "Joueur 2 · Côté 22\nDessinez le bord droit pour terminer la boîte. L'autre joueur a dessiné deux de ses côtés, mais le côté final décide de la propriété.",
+        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "Joueur 2 · Côté 2\nUtilisez le tour supplémentaire sur la prochaine boîte. Évitez de laisser une autre boîte à trois côtés que l'adversaire peut finir."
       },
       "client_strings": {
         "title": "Points et carrés",
@@ -1648,7 +1660,13 @@
       "game_logic_rules": "Ein Gitter aus fünf mal fünf Punkten ergibt sechzehn Kästchen. Abwechselnd zieht jede Person eine Linie zwischen zwei benachbarten Punkten. Wer die vierte Seite eines Kästchens zieht, erhält es in der eigenen Farbe und ist noch einmal dran. Sind alle Kästchen vergeben, gewinnt, wer mehr hat.",
       "game_ui_rules": "Tippe auf eine markierte Seite, um die Linie zu ziehen. Geschlossene Kästchen werden in der Farbe der Person gefüllt, die sie geschlossen hat; sie ist noch einmal dran.",
       "tutorial_strings": {
-        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "Ein Gitter aus fünf mal fünf Punkten ergibt sechzehn Kästchen. Abwechselnd zieht jede Person eine Linie zwischen zwei benachbarten Punkten. Wer die vierte Seite eines Kästchens zieht, erhält es in der eigenen Farbe und ist noch einmal dran. Sind alle Kästchen vergeben, gewinnt, wer mehr hat."
+        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "Ein Gitter aus fünf mal fünf Punkten ergibt sechzehn Kästchen. Abwechselnd zieht jede Person eine Linie zwischen zwei benachbarten Punkten. Wer die vierte Seite eines Kästchens zieht, erhält es in der eigenen Farbe und ist noch einmal dran. Sind alle Kästchen vergeben, gewinnt, wer mehr hat.",
+        "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.": "Beenden Sie mehr Boxen als Ihr Gegner. Der Spieler, der eine vierte Seite zieht, beansprucht diese Box und bewegt sich wieder.",
+        "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "Spieler 1 · Seite 1\nZeichne den oberen Rand der Eckbox. Seine anderen drei Seiten sind noch offen.",
+        "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "Spieler 2 · Seite 21\nFügen Sie die linke Kante. Die Ecke Box hat jetzt zwei Seiten.",
+        "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "Spieler 1 · Seite 5\nFügen Sie die untere Kante. Dies ist ein Fehler, weil es die vierte Seite für den Gegner verlässt.",
+        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "Spieler 2 · Seite 22\nZiehen Sie den rechten Rand, um die Box zu beenden. Der andere Spieler zog zwei seiner Seiten, aber die letzte Seite entscheidet über den Besitz.",
+        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "Spieler 2 · Seite 2\nVerwenden Sie die zusätzliche Drehung auf der nächsten Box. Vermeiden Sie, dass ein weiteres dreiseitige Box, die der Gegner beenden kann."
       },
       "client_strings": {
         "title": "Käsekästchen",
@@ -1674,7 +1692,13 @@
       "game_logic_rules": "Uma grade de cinco por cinco pontos forma dezesseis quadrados. Em turnos, cada jogador traça uma linha entre dois pontos vizinhos. Traçar o quarto lado de um quadrado o conquista na sua cor e dá outra jogada. Quando todos os quadrados forem conquistados, vence quem tiver mais.",
       "game_ui_rules": "Toque em um lado destacado para traçar a linha. Os quadrados fechados são preenchidos com a cor de quem os fechou, e essa pessoa joga de novo.",
       "tutorial_strings": {
-        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "Uma grade de cinco por cinco pontos forma dezesseis quadrados. Em turnos, cada jogador traça uma linha entre dois pontos vizinhos. Traçar o quarto lado de um quadrado o conquista na sua cor e dá outra jogada. Quando todos os quadrados forem conquistados, vence quem tiver mais."
+        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "Uma grade de cinco por cinco pontos forma dezesseis quadrados. Em turnos, cada jogador traça uma linha entre dois pontos vizinhos. Traçar o quarto lado de um quadrado o conquista na sua cor e dá outra jogada. Quando todos os quadrados forem conquistados, vence quem tiver mais.",
+        "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.": "Termine mais caixas do que o seu adversário. O jogador que desenhar um quarto lado reivindica que caixa e se move novamente.",
+        "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "Jogador 1 · Lado 1\nDesenhe a borda superior da caixa do canto. Os outros três lados ainda estão abertos.",
+        "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "Jogador 2 · Lado 21\nAdicione a borda esquerda. A caixa do canto agora tem dois lados.",
+        "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "Jogador 1 · Lado 5\nAdicione a borda inferior. Isto é um erro porque deixa o quarto lado para o adversário.",
+        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "Jogador 2 · Lado 22\nDesenhe a borda direita para terminar a caixa. O outro jogador desenhou dois de seus lados, mas o lado final decide a propriedade.",
+        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "Jogador 2 · Lado 2\nUse a opção extra na caixa seguinte. Evite deixar outra caixa de três lados que o adversário pode terminar."
       },
       "client_strings": {
         "title": "Pontinhos",
@@ -1700,7 +1724,13 @@
       "game_logic_rules": "5×5 的点阵形成十六个方格。双方轮流在相邻两点之间画一条线。画出方格的第四条边就能用自己的颜色占下该格，并再走一步。所有方格被占完后，占格多者获胜。",
       "game_ui_rules": "点击高亮的边即可画出这条线。封闭的方格会染上封口者的颜色，并由其再走一步。",
       "tutorial_strings": {
-        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "5×5 的点阵形成十六个方格。双方轮流在相邻两点之间画一条线。画出方格的第四条边就能用自己的颜色占下该格，并再走一步。所有方格被占完后，占格多者获胜。"
+        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "5×5 的点阵形成十六个方格。双方轮流在相邻两点之间画一条线。画出方格的第四条边就能用自己的颜色占下该格，并再走一步。所有方格被占完后，占格多者获胜。",
+        "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.": "完成的框比对手多。 画第四面的玩家会声明该框并再次移动 。",
+        "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "玩家 1 · 第 1 边\n绘制角框的顶边缘。 其它三边仍然打开 。",
+        "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "玩家 2 · 第 21 边\n添加左边缘。转角箱现在有两面",
+        "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "玩家 1 · 第 5 边\n添加底边缘。 这是一个错误, 因为它让对手的第四面 。",
+        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "玩家 2 · 第 22 边\n绘制右边缘以完成框。 另一个玩家绘制了两面, 但最后的一面决定了所有权 。",
+        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "玩家 2 · 第 2 边\n使用下个框的额外打开。 避免留下另一个三面框, 对手可以完成此框 。"
       },
       "client_strings": {
         "title": "点格棋",
@@ -1726,7 +1756,13 @@
       "game_logic_rules": "पाँच गुणा पाँच बिंदुओं की ग्रिड में सोलह खाने बनते हैं। खिलाड़ी बारी-बारी से दो पड़ोसी बिंदुओं के बीच एक रेखा खींचते हैं। किसी खाने की चौथी भुजा खींचने पर वह खाना आपके रंग में आपका हो जाता है और आपको एक और बारी मिलती है। सभी खाने भर जाने पर जिसके ज्यादा खाने हों वह जीतता है।",
       "game_ui_rules": "किसी चमकती भुजा को दबाकर वह रेखा खींचें। पूरे हुए खाने उसी के रंग में भर जाते हैं जिसने उन्हें बंद किया, और वही फिर से खेलता है।",
       "tutorial_strings": {
-        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "पाँच गुणा पाँच बिंदुओं की ग्रिड में सोलह खाने बनते हैं। खिलाड़ी बारी-बारी से दो पड़ोसी बिंदुओं के बीच एक रेखा खींचते हैं। किसी खाने की चौथी भुजा खींचने पर वह खाना आपके रंग में आपका हो जाता है और आपको एक और बारी मिलती है। सभी खाने भर जाने पर जिसके ज्यादा खाने हों वह जीतता है।"
+        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "पाँच गुणा पाँच बिंदुओं की ग्रिड में सोलह खाने बनते हैं। खिलाड़ी बारी-बारी से दो पड़ोसी बिंदुओं के बीच एक रेखा खींचते हैं। किसी खाने की चौथी भुजा खींचने पर वह खाना आपके रंग में आपका हो जाता है और आपको एक और बारी मिलती है। सभी खाने भर जाने पर जिसके ज्यादा खाने हों वह जीतता है।",
+        "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.": "अपने विरोधी की तुलना में अधिक बॉक्स खत्म करें। जो खिलाड़ी एक चौथा पक्ष खींचता है, वह दावा करता है कि यह बॉक्स है और फिर से आगे बढ़ता है।",
+        "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "खिलाड़ी 1 · भुजा 1\nकोने के बॉक्स के शीर्ष किनारे को खींचें। इसके अन्य तीन पक्ष अभी भी खुले हैं।",
+        "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "खिलाड़ी 2 · भुजा 21\nबाएं किनारे को जोड़ें। अब कोने के बॉक्स में दो तरफ हैं।",
+        "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "खिलाड़ी 1 · भुजा 5\nनीचे की तरफ जोड़ें। यह एक गलती है क्योंकि यह विरोधी के लिए चौथी तरफ छोड़ देता है।",
+        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "खिलाड़ी 2 · भुजा 22\nबॉक्स को खत्म करने के लिए दाहिने किनारे को हिलाएं। दूसरा खिलाड़ी अपने पक्षों में से दो को खींचता है, लेकिन अंतिम पक्ष स्वामित्व का फैसला करता है।",
+        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "खिलाड़ी 2 · भुजा 2\nअगले बॉक्स पर अतिरिक्त स्विच का उपयोग करें। एक और तीन-साइड बॉक्स छोड़ने से बचें जिसे विरोधी समाप्त कर सकता है।"
       },
       "client_strings": {
         "title": "डॉट्स एंड बॉक्सेस",
@@ -1752,7 +1788,13 @@
       "game_logic_rules": "تشكّل شبكة من خمس في خمس نقاط ستة عشر مربعًا. يتناوب اللاعبان على رسم خط بين نقطتين متجاورتين. رسم الضلع الرابع لمربع يمنحك المربع بلونك ويعطيك دورًا إضافيًا. عند اكتمال المربعات يفوز صاحب العدد الأكبر.",
       "game_ui_rules": "اضغط ضلعًا مميزًا لرسم الخط. تمتلئ المربعات المكتملة بلون من أغلقها، ويلعب هذا اللاعب مرة أخرى.",
       "tutorial_strings": {
-        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "تشكّل شبكة من خمس في خمس نقاط ستة عشر مربعًا. يتناوب اللاعبان على رسم خط بين نقطتين متجاورتين. رسم الضلع الرابع لمربع يمنحك المربع بلونك ويعطيك دورًا إضافيًا. عند اكتمال المربعات يفوز صاحب العدد الأكبر."
+        "A grid of five by five dots makes sixteen boxes. Players take turns drawing one line between two neighbouring dots. Drawing the fourth side of a box claims it in your colour and gives you another turn. When every box is claimed, the player with more boxes wins.": "تشكّل شبكة من خمس في خمس نقاط ستة عشر مربعًا. يتناوب اللاعبان على رسم خط بين نقطتين متجاورتين. رسم الضلع الرابع لمربع يمنحك المربع بلونك ويعطيك دورًا إضافيًا. عند اكتمال المربعات يفوز صاحب العدد الأكبر.",
+        "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.": "إنهاء صناديق أكثر من خصمك. اللاعب الذي يرسم الجانب الرابع يدعي أن مربع ويتحرك مرة أخرى.",
+        "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.": "اللاعب 1 · الضلع 1\nارسم الحافة العلوية لصندوق الزاوية. لا تزال جوانبها الثلاثة الأخرى مفتوحة.",
+        "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.": "اللاعب 2 · الضلع 21\nأضف الحافة اليسرى. صندوق الزاوية الآن له جانبان.",
+        "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.": "اللاعب 1 · الضلع 5\nأضف الحافة السفلية. هذا خطأ لأنه يترك الجانب الرابع للخصم.",
+        "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.": "اللاعب 2 · الضلع 22\nارسم الحافة اليمنى لإنهاء المربع. رسم اللاعب الآخر جانبين من جوانبها ، لكن الجانب الأخير يقرر الملكية.",
+        "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.": "اللاعب 2 · الضلع 2\nاستخدم الدور الإضافي في المربع التالي. تجنب ترك مربع آخر ثلاثي الجوانب يمكن للخصم الانتهاء منه."
       },
       "client_strings": {
         "title": "النقاط والمربعات",
@@ -1772,5 +1814,43 @@
         "score": "المربعات {a} : {b}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish more boxes than your opponent. The player who draws a fourth side claims that box and moves again.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Side 1\nDraw the top edge of the corner box. Its other three sides are still open.",
+        "move": {
+          "edge": 0
+        }
+      },
+      {
+        "text": "Player 2 · Side 21\nAdd the left edge. The corner box now has two sides.",
+        "move": {
+          "edge": 20
+        }
+      },
+      {
+        "text": "Player 1 · Side 5\nAdd the bottom edge. This is a mistake because it leaves the fourth side for the opponent.",
+        "move": {
+          "edge": 4
+        }
+      },
+      {
+        "text": "Player 2 · Side 22\nDraw the right edge to finish the box. The other player drew two of its sides, but the final side decides ownership.",
+        "move": {
+          "edge": 21
+        }
+      },
+      {
+        "text": "Player 2 · Side 2\nUse the extra turn on the next box. Avoid leaving another three-sided box that the opponent can finish.",
+        "move": {
+          "edge": 1
+        }
+      }
+    ]
   }
 }

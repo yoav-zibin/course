@@ -5931,7 +5931,15 @@
         "Five cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and the dealer takes it, holding six cards.": "Cinco cartas por jugador de una baraja española de 40 cartas (as, 3, rey, caballo, sota, 7, 6, 5, 4, 2). La siguiente carta se descubre para triunfo y el repartidor se la queda, con seis cartas.",
         "In turn, say play or pass. If only one player besides the dealer plays, the dealer must play too; if only the dealer plays, the next player defends the plate with six fresh cards. Players who play may throw away cards and draw replacements — the dealer draws one fewer.": "Por turno, di juego o paso. Si solo juega un jugador además del repartidor, este está obligado a jugar; si solo juega el repartidor, el jugador siguiente defiende la baceta con seis cartas nuevas. Quienes juegan pueden descartarse y robar reemplazos: el repartidor roba uno menos.",
         "Play five tricks with tute rules: follow suit and beat the winning card if you can; with none of the suit, trump, beating an earlier trump if you can. The trick winner leads next.": "Se disputan cinco bazas con las reglas del tute: seguir el palo y montar si se puede; sin cartas del palo, fallar, superando el triunfo anterior si se puede. Quien gana la baza abre la siguiente.",
-        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "Gana al menos dos bazas —tres para el repartidor cuando el triunfo descubierto es el as— para hacer julepe y anotar los puntos de las cartas que recogiste (as 11, tres 10, rey 4, caballo 3, sota 2). Si te quedas corto, pierdes 10 tantos. Gana quien tenga más tantos tras tres manos."
+        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "Gana al menos dos bazas —tres para el repartidor cuando el triunfo descubierto es el as— para hacer julepe y anotar los puntos de las cartas que recogiste (as 11, tres 10, rey 4, caballo 3, sota 2). Si te quedas corto, pierdes 10 tantos. Gana quien tenga más tantos tras tres manos.",
+        "Score the most over three deals. Enter a hand if you expect to take at least two tricks.": "Anota más de tres ofertas. Escribe una mano si esperas tomar al menos dos trucos.",
+        "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Jugador 2 · Juego\nElige jugar. Dos triunfos en la mano de apertura ofrecen la oportunidad de alcanzar el objetivo.",
+        "Player 3 · Play\nThe next player also enters to contest the pot.": "Jugador 3 · Juego\nEl siguiente jugador también entra para disputar el bote.",
+        "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Jugador 1 · Paso\nEl crupier pasa, dejando las dos manos activas para intercambiar y jugar.",
+        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "Jugador 2 · Elegir 6♠ → Robar 1\nIntercambia el bajo seis de picas mientras mantienes a la reina y ambos triunfos.",
+        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "Jugador 3 · Elegir 2♦ → Elegir 5♥ → Robar 2\nEl oponente intercambia dos cartas, buscando una mano más fuerte para tomar el truco.",
+        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "Jugador 2 · Jugar Q♠\nLidera a la reina de picas. El otro jugador debe seguir el ejemplo cuando sea posible.",
+        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "Jugador 3 · Jugar 2♣\nEl oponente juega el dos de tréboles. Los clubes son triunfadores, así que un pequeño triunfo puede vencer a la reina."
       },
       "client_strings": {
         "current_trick": "Baza actual: abre {name}",
@@ -6044,7 +6052,15 @@
         "Five cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and the dealer takes it, holding six cards.": "Cinq cartes chacun avec un jeu espagnol de 40 cartes (as, 3, roi, cavalier, valet, 7, 6, 5, 4, 2). La carte suivante est retournée pour l'atout et le donneur la prend : il a six cartes.",
         "In turn, say play or pass. If only one player besides the dealer plays, the dealer must play too; if only the dealer plays, the next player defends the plate with six fresh cards. Players who play may throw away cards and draw replacements — the dealer draws one fewer.": "À tour de rôle, dites jouer ou passer. Si un seul joueur en plus du donneur joue, le donneur doit jouer aussi ; si seul le donneur joue, le joueur suivant défend le plat avec six cartes neuves. Ceux qui jouent peuvent écarter et tirer des remplacements — le donneur en tire un de moins.",
         "Play five tricks with tute rules: follow suit and beat the winning card if you can; with none of the suit, trump, beating an earlier trump if you can. The trick winner leads next.": "Jouez cinq levées selon les règles du tute : suivre la couleur et battre la carte gagnante si possible ; sans carte de la couleur, couper en battant l'atout déjà joué si possible. Le gagnant de la levée ouvre la suivante.",
-        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "Remportez au moins deux levées — trois pour le donneur quand l'atout retourné est l'as — pour « faire julepe » et marquer les points des cartes ramassées (as 11, trois 10, roi 4, cavalier 3, valet 2). En dessous, vous perdez 10 points. Le plus haut total après trois mains gagne."
+        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "Remportez au moins deux levées — trois pour le donneur quand l'atout retourné est l'as — pour « faire julepe » et marquer les points des cartes ramassées (as 11, trois 10, roi 4, cavalier 3, valet 2). En dessous, vous perdez 10 points. Le plus haut total après trois mains gagne.",
+        "Score the most over three deals. Enter a hand if you expect to take at least two tricks.": "Scorez le plus sur trois offres. Entrez une main si vous prévoyez de prendre au moins deux tours.",
+        "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Joueur 2 · Je joue\nChoisissez de jouer. Deux atouts dans la main d'ouverture offrent une chance d'atteindre la cible.",
+        "Player 3 · Play\nThe next player also enters to contest the pot.": "Joueur 3 · Je joue\nLe prochain joueur entre également pour contester le pot.",
+        "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Joueur 1 · Je passe\nLe croupier passe, laissant les deux mains actives pour échanger et jouer.",
+        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "Joueur 2 · Choisir 6♠ → Piocher 1\nÉchangez le bas six de piques tout en gardant la reine et les deux truffes.",
+        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "Joueur 3 · Choisir 2♦ → Choisir 5♥ → Piocher 2\nL'adversaire échange deux cartes, cherchant une main plus forte à prendre des tours.",
+        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "Joueur 2 · Jouer Q♠\nDirigez la reine des piques. L'autre joueur doit suivre le même rythme lorsque c'est possible.",
+        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "Joueur 3 · Jouer 2♣\nL'adversaire joue les deux de clubs. Les clubs sont des truffes, donc un petit truffe peut battre la reine."
       },
       "client_strings": {
         "current_trick": "Levée en cours — ouverte par {name}",
@@ -6157,7 +6173,15 @@
         "Five cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and the dealer takes it, holding six cards.": "Fünf Karten pro Spieler aus einem spanischen 40-Karten-Blatt (Ass, 3, König, Reiter, Bube, 7, 6, 5, 4, 2). Die nächste Karte wird als Trumpf aufgedeckt und der Geber nimmt sie — er hält sechs Karten.",
         "In turn, say play or pass. If only one player besides the dealer plays, the dealer must play too; if only the dealer plays, the next player defends the plate with six fresh cards. Players who play may throw away cards and draw replacements — the dealer draws one fewer.": "Sage abwechselnd Spielen oder Passen. Spielt nur ein Spieler außer dem Geber, muss der Geber mitspielen; spielt nur der Geber, verteidigt der nächste Spieler den Teller mit sechs frischen Karten. Wer spielt, darf Karten abwerfen und Ersatz ziehen — der Geber zieht einen weniger.",
         "Play five tricks with tute rules: follow suit and beat the winning card if you can; with none of the suit, trump, beating an earlier trump if you can. The trick winner leads next.": "Fünf Stiche nach Tute-Regeln: Farbe bedienen und die führende Karte stechen, wenn möglich; wer die Farbe nicht hat, trumpft und sticht einen früheren Trumpf, wenn möglich. Der Stichgewinner spielt zum nächsten Stich aus.",
-        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "Gewinne mindestens zwei Stiche — drei für den Geber, wenn der aufgedeckte Trumpf das Ass ist — um Julepe zu machen und die Kartenpunkte deiner Stiche zu werten (Ass 11, Drei 10, König 4, Reiter 3, Bube 2). Wer darunter bleibt, verliert 10 Punkte. Die höchste Summe nach drei Händen gewinnt."
+        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "Gewinne mindestens zwei Stiche — drei für den Geber, wenn der aufgedeckte Trumpf das Ass ist — um Julepe zu machen und die Kartenpunkte deiner Stiche zu werten (Ass 11, Drei 10, König 4, Reiter 3, Bube 2). Wer darunter bleibt, verliert 10 Punkte. Die höchste Summe nach drei Händen gewinnt.",
+        "Score the most over three deals. Enter a hand if you expect to take at least two tricks.": "Begib die meisten über drei Angebote. Gib eine Hand ein, wenn du mindestens zwei Tricks erhoffst.",
+        "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Spieler 2 · Spielen\nWählen Sie zu spielen. Zwei Trumpfe in der öffnenden Hand bieten eine Chance, das Ziel zu erreichen.",
+        "Player 3 · Play\nThe next player also enters to contest the pot.": "Spieler 3 · Spielen\nDer nächste Spieler tritt auch ein, um den Pot zu bestreiten.",
+        "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Spieler 1 · Passen\nDer Dealer geht, so dass die beiden aktiven Hände zu tauschen und zu spielen.",
+        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "Spieler 2 · 6♠ auswählen → 1 ziehen\nTauschen Sie die niedrigen Pik-Sechs aus, während Sie die Königin und beide Trumpfe halten.",
+        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "Spieler 3 · 2♦ auswählen → 5♥ auswählen → 2 ziehen\nDer Gegner tauscht zwei Karten aus, um eine stärkere trick-take Hand zu suchen.",
+        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "Spieler 2 · Q♠ spielen\nFühren Sie die Pik-Königin. Der andere Spieler muss, wenn möglich, dem Spiel folgen.",
+        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "Spieler 3 · 2♣ spielen\nDer Gegner spielt die Kreuze. Clubs sind Trumpf, so dass ein kleiner Trumpf die Königin schlagen kann."
       },
       "client_strings": {
         "current_trick": "Aktueller Stich — ausgespielt von {name}",
@@ -6270,7 +6294,15 @@
         "Five cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and the dealer takes it, holding six cards.": "Cinco cartas por jogador, de um baralho espanhol de 40 cartas (ás, 3, rei, cavalo, valete, 7, 6, 5, 4, 2). A próxima carta é virada para trunfo e o distribuidor fica com ela, com seis cartas.",
         "In turn, say play or pass. If only one player besides the dealer plays, the dealer must play too; if only the dealer plays, the next player defends the plate with six fresh cards. Players who play may throw away cards and draw replacements — the dealer draws one fewer.": "Na sua vez, diga jogo ou passo. Se só mais um jogador além do distribuidor jogar, ele é obrigado a jogar; se só o distribuidor jogar, o jogador seguinte defende o prato com seis cartas novas. Quem joga pode descartar e comprar substitutas — o distribuidor compra uma a menos.",
         "Play five tricks with tute rules: follow suit and beat the winning card if you can; with none of the suit, trump, beating an earlier trump if you can. The trick winner leads next.": "Dispute cinco vazas com as regras do tute: seguir o naipe e superar a carta que vai ganhando se puder; sem cartas do naipe, jogar trunfo, superando o trunfo já jogado se puder. Quem vence a vaza abre a seguinte.",
-        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "Vença pelo menos duas vazas — três para o distribuidor quando o trunfo virado é o ás — para fazer julepe e marcar os pontos das cartas recolhidas (ás 11, três 10, rei 4, cavalo 3, valete 2). Quem ficar aquém perde 10 pontos. Vence quem tiver mais pontos após três mãos."
+        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "Vença pelo menos duas vazas — três para o distribuidor quando o trunfo virado é o ás — para fazer julepe e marcar os pontos das cartas recolhidas (ás 11, três 10, rei 4, cavalo 3, valete 2). Quem ficar aquém perde 10 pontos. Vence quem tiver mais pontos após três mãos.",
+        "Score the most over three deals. Enter a hand if you expect to take at least two tricks.": "Marcar mais sobre três ofertas. Introduza uma mão se você espera tomar pelo menos dois truques.",
+        "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Jogador 2 · Jogo\nEscolha jogar. Dois trunfos na mão de abertura oferecem uma chance de alcançar o alvo.",
+        "Player 3 · Play\nThe next player also enters to contest the pot.": "Jogador 3 · Jogo\nO próximo jogador também entra para competir com o pote.",
+        "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Jogador 1 · Passo\nO traficante passa, deixando as duas mãos ativas para trocar e jogar.",
+        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "Jogador 2 · Selecionar 6♠ → Comprar 1\nTroque o baixo seis de espadas enquanto mantém a rainha e ambos os trunfos.",
+        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "Jogador 3 · Selecionar 2♦ → Selecionar 5♥ → Comprar 2\nO oponente troca duas cartas, procurando uma mão mais forte.",
+        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "Jogador 2 · Jogar Q♠\nConduza a rainha de espadas. O outro jogador deve seguir o mesmo quando possível.",
+        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "Jogador 3 · Jogar 2♣\nO adversário joga os dois de clubes. Os clubes são trunfo, então um pequeno trunfo pode vencer a rainha."
       },
       "client_strings": {
         "current_trick": "Vaza atual — aberta por {name}",
@@ -6383,7 +6415,15 @@
         "Five cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and the dealer takes it, holding six cards.": "每人五张牌，使用西班牙 40 张牌组（A、3、K、骑士、J、7、6、5、4、2）。翻开下一张牌作为主牌，庄家将其拿走，手中有六张牌。",
         "In turn, say play or pass. If only one player besides the dealer plays, the dealer must play too; if only the dealer plays, the next player defends the plate with six fresh cards. Players who play may throw away cards and draw replacements — the dealer draws one fewer.": "轮流表态：打或过。如果除庄家外只有一名玩家参战，庄家必须参战；如果只有庄家参战，下一名玩家用六张新牌防守盘子。参战者可以扔牌并抽替换牌——庄家少抽一张。",
         "Play five tricks with tute rules: follow suit and beat the winning card if you can; with none of the suit, trump, beating an earlier trump if you can. The trick winner leads next.": "按 tute 规则打五墩：跟花色并能大过当前最大的牌时必须大过；没有该花色时出主牌，能大过已出的主牌时必须大过。赢墩者领出下一墩。",
-        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "至少赢两墩——翻开的主牌是 A 时庄家需要三墩——才算做出 julepe，并获得所赢墩的牌面分（A 11 分，3 十分，K 4 分，骑士 3 分，J 2 分）。墩数不足则扣 10 分。三手后总分最高者获胜。"
+        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "至少赢两墩——翻开的主牌是 A 时庄家需要三墩——才算做出 julepe，并获得所赢墩的牌面分（A 11 分，3 十分，K 4 分，骑士 3 分，J 2 分）。墩数不足则扣 10 分。三手后总分最高者获胜。",
+        "Score the most over three deals. Enter a hand if you expect to take at least two tricks.": "最多得分的三笔交易。 如果您想至少玩两招, 请输入手势 。",
+        "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "玩家 2 · 开打\n选择玩耍。开球手中两把王牌 提供了达到目标的机会。",
+        "Player 3 · Play\nThe next player also enters to contest the pot.": "玩家 3 · 开打\n下一个玩家也进入该游戏场,以参加比赛。",
+        "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "玩家 1 · 过牌\n交易商通过,让两只手交换和玩耍。",
+        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "玩家 2 · 选择 6♠ → 摸 1 张\n交换黑桃的低六 并保留女王和王牌",
+        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "玩家 3 · 选择 2♦ → 选择 5♥ → 摸 2 张\n对手交换两张牌 想要更厉害的把戏手",
+        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "玩家 2 · 打出 Q♠\n领导黑桃 Q。 其它玩家必须尽可能效仿 。",
+        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "玩家 3 · 打出 2♣\n对手玩梅花 2。俱乐部是王牌 所以小王牌可以打败女王"
       },
       "client_strings": {
         "current_trick": "当前墩——由 {name} 领出",
@@ -6496,7 +6536,15 @@
         "Five cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and the dealer takes it, holding six cards.": "स्पेनिश 40 पत्तों की गड्डी (इक्का, 3, बादशाह, घुड़सवार, गुलाम, 7, 6, 5, 4, 2) से प्रत्येक खिलाड़ी को पाँच पत्ते। अगला पत्ता तुरुप के लिए खोला जाता है और बाँटने वाला उसे लेता है — उसके पास छह पत्ते होते हैं।",
         "In turn, say play or pass. If only one player besides the dealer plays, the dealer must play too; if only the dealer plays, the next player defends the plate with six fresh cards. Players who play may throw away cards and draw replacements — the dealer draws one fewer.": "बारी-बारी से कहें: खेल या पास। यदि बाँटने वाले के अलावा केवल एक खिलाड़ी खेले, तो बाँटने वाले को भी खेलना होगा; यदि केवल बाँटने वाला खेले, तो अगला खिलाड़ी छह नए पत्तों से थाली की रक्षा करता है। खेलने वाले पत्ते फेंककर बदले उठा सकते हैं — बाँटने वाला एक कम उठाता है।",
         "Play five tricks with tute rules: follow suit and beat the winning card if you can; with none of the suit, trump, beating an earlier trump if you can. The trick winner leads next.": "टुटे के नियमों से पाँच बाज़ियाँ खेलें: उसी रंग का पत्ता खेलें और हो सके तो आगे चल रहे पत्ते को काटें; रंग न हो तो तुरुप खेलें, हो सके तो पहले खेले तुरुप को काटें। बाज़ी जीतने वाला अगली बाज़ी चलता है।",
-        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "कम से कम दो बाज़ियाँ जीतें — खुले तुरुप के इक्का होने पर बाँटने वाले को तीन — ताकि जुलेपे बने और आपकी बाज़ियों के पत्तों के अंक मिलें (इक्का 11, तीन 10, बादशाह 4, घुड़सवार 3, गुलाम 2)। कम रहने पर 10 अंक कटते हैं। तीन हाथों के बाद सबसे अधिक अंक वाला जीतता है।"
+        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "कम से कम दो बाज़ियाँ जीतें — खुले तुरुप के इक्का होने पर बाँटने वाले को तीन — ताकि जुलेपे बने और आपकी बाज़ियों के पत्तों के अंक मिलें (इक्का 11, तीन 10, बादशाह 4, घुड़सवार 3, गुलाम 2)। कम रहने पर 10 अंक कटते हैं। तीन हाथों के बाद सबसे अधिक अंक वाला जीतता है।",
+        "Score the most over three deals. Enter a hand if you expect to take at least two tricks.": "अधिकतम तीन से अधिक अंक प्राप्त करें। एक हाथ में प्रवेश करें यदि आप कम से कम दो ट्रिक्स लेने की उम्मीद करते हैं।",
+        "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "खिलाड़ी 2 · खेलूँगा\nखेलने का विकल्प। खुले हाथ में दो ट्रिप्स लक्ष्य तक पहुंचने का मौका प्रदान करते हैं।",
+        "Player 3 · Play\nThe next player also enters to contest the pot.": "खिलाड़ी 3 · खेलूँगा\nअगले खिलाड़ी भी बोतल के लिए प्रतिस्पर्धा करने के लिए प्रवेश करता है।",
+        "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "खिलाड़ी 1 · पास\nविक्रेता पारित होता है, दोनों सक्रिय हाथों को विनिमय और खेलने के लिए छोड़ देता है।",
+        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "खिलाड़ी 2 · 6♠ चुनें → 1 पत्ते लें\nछह स्पाइड्स के निचले छह को बदलकर, रानी और दोनों ट्रिप्स को पकड़ते हुए।",
+        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "खिलाड़ी 3 · 2♦ चुनें → 5♥ चुनें → 2 पत्ते लें\nविरोधी दो कार्डों का आदान-प्रदान करता है, एक मजबूत ट्रिक्स लेने वाला हाथ की तलाश में।",
+        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "खिलाड़ी 2 · Q♠ खेलें\nस्पाइड्स की रानी का नेतृत्व करें। दूसरे खिलाड़ी को जितना संभव हो उतना अनुसरण करना होगा।",
+        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "खिलाड़ी 3 · 2♣ खेलें\nविरोधी दो क्लबों के साथ खेलते हैं। क्लब ट्रम्प हैं, इसलिए एक छोटा ट्रम्प रानी को हरा सकता है।"
       },
       "client_strings": {
         "current_trick": "वर्तमान बाज़ी — {name} ने चली",
@@ -6609,7 +6657,15 @@
         "Five cards each from a 40-card Spanish pack (ace, 3, king, knight, jack, 7, 6, 5, 4, 2). The next card is turned up for trump and the dealer takes it, holding six cards.": "خمس بطاقات لكل لاعب من رزمة إسبانية من 40 بطاقة (آس، 3، ملك، فارس، جاك، 7، 6، 5، 4، 2). تُقلب البطاقة التالية للرابح ويأخذها الموزّع، فيصبح لديه ست بطاقات.",
         "In turn, say play or pass. If only one player besides the dealer plays, the dealer must play too; if only the dealer plays, the next player defends the plate with six fresh cards. Players who play may throw away cards and draw replacements — the dealer draws one fewer.": "بالتناوب، قل ألعب أو أمرّر. إذا لعب لاعب واحد فقط غير الموزّع، يجب على الموزّع أن يلعب أيضًا؛ وإذا لعب الموزّع وحده، يدافع اللاعب التالي عن الطبق بست بطاقات جديدة. من يلعب يمكنه رمي بطاقات وسحب بدائلها — والموزّع يسحب واحدة أقل.",
         "Play five tricks with tute rules: follow suit and beat the winning card if you can; with none of the suit, trump, beating an earlier trump if you can. The trick winner leads next.": "العب خمس جولات بقواعد توتي: اتبع اللون وتفوّق على البطاقة الفائزة إن استطعت؛ وإن لم يكن لديك من اللون، العب ورقة رابحة متفوقًا على الرابح السابق إن استطعت. فائز الجولة يبدأ التالية.",
-        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "اربح جولتين على الأقل — ثلاث للموزّع عندما تكون بطاقة الرابح المكشوفة هي الآس — لتحقق خوليبي وتسجّل نقاط بطاقات جولاتك (الآس 11، والثلاثة 10، والملك 4، والفارس 3، والجاك 2). ومن قصّر خسر 10 نقاط. صاحب أعلى مجموع بعد ثلاث جولات يفوز."
+        "Win at least two tricks — three for the dealer when the ace is turned up — to make julepe and score your captured card points (ace 11, three 10, king 4, knight 3, jack 2). Fall short and you lose 10 points. Most points after three deals wins.": "اربح جولتين على الأقل — ثلاث للموزّع عندما تكون بطاقة الرابح المكشوفة هي الآس — لتحقق خوليبي وتسجّل نقاط بطاقات جولاتك (الآس 11، والثلاثة 10، والملك 4، والفارس 3، والجاك 2). ومن قصّر خسر 10 نقاط. صاحب أعلى مجموع بعد ثلاث جولات يفوز.",
+        "Score the most over three deals. Enter a hand if you expect to take at least two tricks.": "سجل أكثر من ثلاث صفقات. أدخل يدًا إذا كنت تتوقع أن تأخذ حيلتين على الأقل.",
+        "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "اللاعب 2 · ألعب\nاختر اللعب. اثنين من الرابحة في اليد الافتتاحية توفر فرصة للوصول إلى الهدف.",
+        "Player 3 · Play\nThe next player also enters to contest the pot.": "اللاعب 3 · ألعب\nاللاعب التالي يدخل أيضا لمنافسة وعاء.",
+        "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "اللاعب 1 · أمرّر\nيمر التاجر ، تاركاً اليدين النشطتين للتبادل واللعب.",
+        "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.": "اللاعب 2 · اختر 6♠ → اسحب 1\nتبادل ستة البستوني منخفضة مع الحفاظ على الملكة وكلا ينسخ.",
+        "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.": "اللاعب 3 · اختر 2♦ → اختر 5♥ → اسحب 2\nيتبادل الخصم ورقتين ، ويسعى للحصول على يد أقوى في أخذ الخدعة.",
+        "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.": "اللاعب 2 · العب Q♠\nقيادة ملكة البستوني. يجب على اللاعب الآخر أن يحذو حذوها عندما يكون ذلك ممكنا.",
+        "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.": "اللاعب 3 · العب 2♣\nالخصم يلعب دور الناديين. الأندية رابحة ، لذلك يمكن لترامب صغير أن يهزم الملكة."
       },
       "client_strings": {
         "current_trick": "الجولة الحالية — بدأها {name}",
@@ -6889,5 +6945,60 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score the most over three deals. Enter a hand if you expect to take at least two tricks.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.",
+        "move": {
+          "play": true
+        }
+      },
+      {
+        "text": "Player 3 · Play\nThe next player also enters to contest the pot.",
+        "move": {
+          "play": true
+        }
+      },
+      {
+        "text": "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 2 · Select 6♠ → Draw 1\nExchange the low six of spades while keeping the queen and both trumps.",
+        "move": {
+          "discard": [
+            "6S"
+          ]
+        }
+      },
+      {
+        "text": "Player 3 · Select 2♦ → Select 5♥ → Draw 2\nThe opponent exchanges two cards, seeking a stronger trick-taking hand.",
+        "move": {
+          "discard": [
+            "2D",
+            "5H"
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Play Q♠\nLead the queen of spades. The other player must follow suit when possible.",
+        "move": {
+          "card": "QS"
+        }
+      },
+      {
+        "text": "Player 3 · Play 2♣\nThe opponent plays the two of clubs. Clubs are trump, so a small trump can beat the queen.",
+        "move": {
+          "card": "2C"
+        }
+      }
+    ]
   }
 }

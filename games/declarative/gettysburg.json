@@ -1659,7 +1659,11 @@
       "game_ui_rules": "اختر وحدة مميزة ثم اختر مربعًا عليه علامة. توضح العلامات نتيجة التحرك أو الهجوم. اختر الوحدة نفسها مرة أخرى لإلغاء الاختيار.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Gettysburg on a small board: step, attack and out-muscle your opponent.": "نسخة تكتيكية مبسطة من Gettysburg بجيشين على رقعة صغيرة: تقدم وهاجم وتفوق على خصمك.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "تنتهي المباراة عند فناء أحد الجيشين أو بعد 30 إجراءات؛ ثم يفوز الجيش ذو القوة الإجمالية الأكبر، وعند التساوي يتشارك الاثنان الفوز.",
+        "Player 1 · Select A3 at A1 → Move to A2. Advance a strength-three unit toward the enemy. A one-step move brings it closer without risking a battle yet.": "اللاعب 1 · اختر A3 في A1 → انتقل إلى A2. تقدم وحدة قوة ثلاثة نحو العدو. خطوة خطوة واحدة تقربها دون المخاطرة بمعركة حتى الآن.",
+        "Player 2 · Select B3 at A5 → Move to A4. The opposing unit advances along the same file. Watch its strength and the squares from which an attack becomes possible.": "اللاعب 2 · اختر B3 في A5 → انتقل إلى A4. تتقدم الوحدة المعارضة على طول نفس الملف. راقب قوتها والساحات التي يصبح الهجوم منها ممكنًا.",
+        "Player 1 · Select A3 at A2 → Move to A3. Armies with strengths 3, 2, 2 start on opposite edges of a 4 by 5 board.": "اللاعب 1 · اختر A3 في A2 → انتقل إلى A3. تبدأ جيشان بقوى 3, 2, 2 من حافتين متقابلتين لرقعة 4 في 5."
       },
       "client_strings": {
         "over_none": "انتهت المباراة.",
@@ -1703,7 +1707,11 @@
       "game_ui_rules": "Wähle eine hervorgehobene Einheit und dann ein markiertes Feld. Die Markierungen zeigen das Ergebnis einer Bewegung oder eines Angriffs. Wähle dieselbe Einheit erneut, um die Auswahl aufzuheben.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Gettysburg on a small board: step, attack and out-muscle your opponent.": "Eine vereinfachte Taktikversion von Gettysburg mit zwei Armeen auf einem kleinen Brett: ziehen, angreifen und den Gegner überwältigen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "Die Partie endet, wenn eine Armee ausgelöscht ist oder nach 30 Aktionen; dann gewinnt die Armee mit der größeren Gesamtstärke, bei Gleichstand teilen sich beide den Sieg.",
+        "Player 1 · Select A3 at A1 → Move to A2. Advance a strength-three unit toward the enemy. A one-step move brings it closer without risking a battle yet.": "Spieler 1 · A3 auf A1 wählen → Nach A2 ziehen. Vorrücken einer Kraft-drei Einheit auf den Feind. Ein Schritt bewegt bringt es näher, ohne eine Schlacht zu riskieren noch.",
+        "Player 2 · Select B3 at A5 → Move to A4. The opposing unit advances along the same file. Watch its strength and the squares from which an attack becomes possible.": "Spieler 2 · B3 auf A5 wählen → Nach A4 ziehen. Die gegnerische Einheit geht entlang der gleichen Datei. Beobachten Sie ihre Stärke und die Quadrate, von denen aus ein Angriff möglich wird.",
+        "Player 1 · Select A3 at A2 → Move to A3. Armies with strengths 3, 2, 2 start on opposite edges of a 4 by 5 board.": "Spieler 1 · A3 auf A2 wählen → Nach A3 ziehen. Armeen mit Stärken 3, 2, 2 starten an gegenüberliegenden Rändern eines Bretts von 4 mal 5."
       },
       "client_strings": {
         "over_none": "Die Partie ist beendet.",
@@ -1747,7 +1755,11 @@
       "game_ui_rules": "Selecciona una unidad resaltada y luego una casilla marcada. Las marcas anticipan el resultado del movimiento o del ataque. Vuelve a seleccionar la misma unidad para cancelar.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Gettysburg on a small board: step, attack and out-muscle your opponent.": "Una versión simplificada de Gettysburg de tácticas entre dos ejércitos en un tablero pequeño: avanza, ataca y supera a tu oponente.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "La partida termina cuando un ejército queda aniquilado o tras 30 acciones; entonces gana el ejército con mayor fuerza total, y si hay igualdad se comparte la victoria.",
+        "Player 1 · Select A3 at A1 → Move to A2. Advance a strength-three unit toward the enemy. A one-step move brings it closer without risking a battle yet.": "Jugador 1 · Elige A3 en A1 → Mover a A2. Avanzar una unidad de fuerza tres hacia el enemigo. Un movimiento de un paso lo acerca sin arriesgar una batalla todavía.",
+        "Player 2 · Select B3 at A5 → Move to A4. The opposing unit advances along the same file. Watch its strength and the squares from which an attack becomes possible.": "Jugador 2 · Elige B3 en A5 → Mover a A4. La unidad contraria avanza a lo largo del mismo archivo. Observe su fuerza y los cuadrados de los que un ataque se hace posible.",
+        "Player 1 · Select A3 at A2 → Move to A3. Armies with strengths 3, 2, 2 start on opposite edges of a 4 by 5 board.": "Jugador 1 · Elige A3 en A2 → Mover a A3. Dos ejércitos con fuerzas 3, 2, 2 empiezan en bordes opuestos de un tablero de 4 por 5."
       },
       "client_strings": {
         "over_none": "La partida terminó.",
@@ -1791,7 +1803,11 @@
       "game_ui_rules": "Sélectionnez une unité en surbrillance, puis une case marquée. Les marques indiquent le résultat du déplacement ou de l’attaque. Sélectionnez de nouveau la même unité pour annuler.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Gettysburg on a small board: step, attack and out-muscle your opponent.": "Une version simplifiée de Gettysburg avec deux armées sur un petit plateau : avancez, attaquez et dominez votre adversaire.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "La partie se termine quand une armée est anéantie ou après 30 actions ; l'armée de plus grande force totale gagne, et en cas d'égalité la victoire est partagée.",
+        "Player 1 · Select A3 at A1 → Move to A2. Advance a strength-three unit toward the enemy. A one-step move brings it closer without risking a battle yet.": "Joueur 1 · Choisir A3 en A1 → Aller en A2. Avancez une unité de trois forces vers l'ennemi. Un mouvement en une seule étape le rapproche sans risquer de batailler encore.",
+        "Player 2 · Select B3 at A5 → Move to A4. The opposing unit advances along the same file. Watch its strength and the squares from which an attack becomes possible.": "Joueur 2 · Choisir B3 en A5 → Aller en A4. L'unité adverse avance le long du même fichier. Regardez sa force et les carrés à partir desquels une attaque devient possible.",
+        "Player 1 · Select A3 at A2 → Move to A3. Armies with strengths 3, 2, 2 start on opposite edges of a 4 by 5 board.": "Joueur 1 · Choisir A3 en A2 → Aller en A3. Deux armées de forces 3, 2, 2 partent de bords opposés d'un plateau de 4 sur 5."
       },
       "client_strings": {
         "over_none": "La partie est terminée.",
@@ -1835,7 +1851,11 @@
       "game_ui_rules": "हाइलाइट की गई इकाई चुनें, फिर किसी चिह्नित खाने को चुनें। निशान चाल या हमले का नतीजा दिखाते हैं। चयन हटाने के लिए उसी इकाई को फिर चुनें।",
       "tutorial_strings": {
         "A simplified two-army tactics version of Gettysburg on a small board: step, attack and out-muscle your opponent.": "Gettysburg का छोटे बोर्ड पर दो सेनाओं वाला सरल रणनीतिक संस्करण: आगे बढ़ें, हमला करें और विरोधी को मात दें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "खेल तब ख़त्म होता है जब एक सेना मिट जाए या 30 कार्रवाइयों के बाद; तब ज़्यादा कुल ताक़त वाली सेना जीतती है और बराबर होने पर जीत साझा होती है।",
+        "Player 1 · Select A3 at A1 → Move to A2. Advance a strength-three unit toward the enemy. A one-step move brings it closer without risking a battle yet.": "खिलाड़ी 1 · A1 पर A3 चुनें → A2 पर जाएँ. दुश्मन की ओर एक शक्ति तीन इकाई आगे. एक कदम चाल यह अधिक के बिना एक लड़ाई के जोखिम के बिना अधिक करता है.",
+        "Player 2 · Select B3 at A5 → Move to A4. The opposing unit advances along the same file. Watch its strength and the squares from which an attack becomes possible.": "खिलाड़ी 2 · A5 पर B3 चुनें → A4 पर जाएँ. विरोधी इकाई एक ही फ़ाइल के साथ आगे बढ़ती है ।",
+        "Player 1 · Select A3 at A2 → Move to A3. Armies with strengths 3, 2, 2 start on opposite edges of a 4 by 5 board.": "खिलाड़ी 1 · A2 पर A3 चुनें → A3 पर जाएँ. 3, 2, 2 ताक़त वाली सेनाएँ 4 गुणा 5 बोर्ड के विपरीत किनारों से शुरू होती हैं।"
       },
       "client_strings": {
         "over_none": "खेल समाप्त हो गया।",
@@ -1879,7 +1899,11 @@
       "game_ui_rules": "Selecione uma unidade destacada e depois uma casa marcada. As marcas indicam o resultado do movimento ou do ataque. Selecione a mesma unidade novamente para cancelar.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Gettysburg on a small board: step, attack and out-muscle your opponent.": "Uma versão simplificada de Gettysburg com dois exércitos num tabuleiro pequeno: avance, ataque e supere o adversário.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "A partida termina quando um exército é aniquilado ou após 30 ações; então ganha o exército com maior força total, e em caso de igualdade a vitória é partilhada.",
+        "Player 1 · Select A3 at A1 → Move to A2. Advance a strength-three unit toward the enemy. A one-step move brings it closer without risking a battle yet.": "Jogador 1 · Escolher A3 em A1 → Mover para A2. Avance uma força-três unidade em direção ao inimigo. Um passo-a-de-segui-lo mais perto sem arriscar uma batalha ainda.",
+        "Player 2 · Select B3 at A5 → Move to A4. The opposing unit advances along the same file. Watch its strength and the squares from which an attack becomes possible.": "Jogador 2 · Escolher B3 em A5 → Mover para A4. A unidade oposta avança ao longo do mesmo arquivo. Observe a sua força e os quadrados a partir dos quais um ataque se torna possível.",
+        "Player 1 · Select A3 at A2 → Move to A3. Armies with strengths 3, 2, 2 start on opposite edges of a 4 by 5 board.": "Jogador 1 · Escolher A3 em A2 → Mover para A3. Dois exércitos com forças 3, 2, 2 começam em extremos opostos de um tabuleiro de 4 por 5."
       },
       "client_strings": {
         "over_none": "A partida terminou.",
@@ -1923,7 +1947,11 @@
       "game_ui_rules": "先选择高亮的单位，再选择标记的格子。标记会预告移动或攻击的结果。再次选择同一单位可取消选择。",
       "tutorial_strings": {
         "A simplified two-army tactics version of Gettysburg on a small board: step, attack and out-muscle your opponent.": "Gettysburg的简化双军战术版，在小棋盘上前进、进攻并压倒对手。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win.": "当一方军队被全歼或进行30次行动后比赛结束；总强度较大的军队获胜，总强度相等则共同获胜。",
+        "Player 1 · Select A3 at A1 → Move to A2. Advance a strength-three unit toward the enemy. A one-step move brings it closer without risking a battle yet.": "玩家 1 · 选择 A1 的 A3 → 移动到 A2. 向敌人推进三分队 一步一步一步就能接近敌人",
+        "Player 2 · Select B3 at A5 → Move to A4. The opposing unit advances along the same file. Watch its strength and the squares from which an attack becomes possible.": "玩家 2 · 选择 A5 的 B3 → 移动到 A4. 对方部队沿着同一文件前进 注意它的兵力和方形 以便发动攻击",
+        "Player 1 · Select A3 at A2 → Move to A3. Armies with strengths 3, 2, 2 start on opposite edges of a 4 by 5 board.": "玩家 1 · 选择 A2 的 A3 → 移动到 A3. 强度分别为3, 2, 2的两支军队从4×5棋盘的相对两边出发。"
       },
       "client_strings": {
         "over_none": "比赛已结束。",
@@ -1961,5 +1989,33 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-gettysburg"
+  "game_addition_request_id_and_secret": "unpublished-example-gettysburg",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The match ends when one army is wiped out or after 30 actions; then the army with the greater total strength wins, and equal totals share the win."
+      },
+      {
+        "text": "Player 1 · Select A3 at A1 → Move to A2. Advance a strength-three unit toward the enemy. A one-step move brings it closer without risking a battle yet.",
+        "move": {
+          "from": 16,
+          "to": 12
+        }
+      },
+      {
+        "text": "Player 2 · Select B3 at A5 → Move to A4. The opposing unit advances along the same file. Watch its strength and the squares from which an attack becomes possible.",
+        "move": {
+          "from": 0,
+          "to": 4
+        }
+      },
+      {
+        "text": "Player 1 · Select A3 at A2 → Move to A3. Armies with strengths 3, 2, 2 start on opposite edges of a 4 by 5 board.",
+        "move": {
+          "from": 12,
+          "to": 8
+        }
+      }
+    ]
+  }
 }

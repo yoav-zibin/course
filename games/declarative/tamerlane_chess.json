@@ -4230,7 +4230,11 @@
       "game_logic_rules": "Empieza Oro. El sah, la torre y el caballo se mueven como en ajedrez. El general da un paso diagonal y el visir uno recto. El elefante salta dos en diagonal, la máquina de guerra dos en recta y el camello tres y uno. El vigía se desliza al menos dos en diagonal. La jirafa pasa por una casilla diagonal vacía y sigue al menos tres en recta hacia fuera sin saltar. Cada peón avanza un paso y captura en diagonal hacia delante. Al fondo se convierte en su propia pieza. El peón del sah se hace príncipe. El peón de peones espera protegido la primera vez hasta que pueda reaparecer atacando dos rivales. La segunda vez regresa a la casilla original del peón del sah cuando esté libre. La tercera vez se convierte en rey adventicio. Los tres tipos reales se mueven igual. Con varios puedes perder algunos por captura; el último no puede quedar en jaque. Una vez el sah puede cambiarse por un oficial no real propio para esquivar un jaque o si no tiene otro movimiento legal. Entrar en la ciudadela enemiga con la pieza real de mayor rango fuerza tablas. Solo el rey adventicio entra en la propia ciudadela, donde es inmune. Gana por mate o ahogado. Triple repetición u 80 turnos reversibles dan tablas.",
       "game_ui_rules": "Toca una pieza marcada para ver sus destinos y su movimiento. Azul es un destino libre, ámbar una captura y la marca cuadrada un canje o un redespliegue. Las miniaturas identifican la promoción. Usa la guía o el zoom.",
       "tutorial_strings": {
-        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "Elige una pieza y una casilla legal. Da mate o ahoga a la última pieza real rival. Entra en la ciudadela rival con tu pieza real de mayor rango para empatar."
+        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "Elige una pieza y una casilla legal. Da mate o ahoga a la última pieza real rival. Entra en la ciudadela rival con tu pieza real de mayor rango para empatar.",
+        "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "Atrapar la última real del oponente o llegar a la ciudadela opuesta. Las diferentes piezas tienen diferentes patrones de movimiento.",
+        "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "Jugador 1 · Seleccionar Peón de Sah en f3 → Mover a f4\nAvancen el Shah empeñando un cuadrado. Los Peones necesitan un camino claro a sus filas de ascenso.",
+        "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "Jugador 2 · Seleccionar Peón de Sah en f8 → Mover a f7\nEl peón contrario Shah también avanza, disputando el mismo archivo.",
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Jugador 1 · Seleccionar Peón de Sah en f4 → Mover a f5\nAvance de nuevo. El camino de avance de un peón y sus opciones de captura diagonal son diferentes."
       },
       "client_strings": {
         "title": "Ajedrez de Tamerlán",
@@ -4302,7 +4306,11 @@
       "game_logic_rules": "Gold beginnt. Schah, Turm und Springer ziehen wie im Schach. Der General geht diagonal einen Schritt und der Wesir gerade einen. Der Elefant springt zwei diagonal, die Kriegsmaschine zwei gerade und das Kamel drei und eins. Der Späher zieht mindestens zwei diagonal. Die Giraffe zieht diagonal auf ein freies Feld und dann mindestens drei gerade nach außen, ohne zu springen. Bauern gehen ein Feld vor und schlagen schräg vorwärts. Auf der letzten Reihe werden sie ihre zugehörige Figur. Der Schahbauer wird Prinz. Der Bauernbauer wartet nach dem ersten Überqueren geschützt, bis er zwei Gegner zugleich angreifen kann. Nach dem zweiten Mal kehrt er auf das freie Startfeld des Schahbauern zurück oder wartet. Nach dem dritten Mal wird er Zusatzkönig. Alle Königsfiguren ziehen gleich. Bei mehreren dürfen einzelne geschlagen werden; der letzte König darf nicht im Schach stehen. Einmal kann der Schah bei Schach oder ohne anderen legalen Zug mit einem eigenen nicht königlichen Offizier tauschen. Der ranghöchste König erreicht durch Eintritt in die gegnerische Zitadelle ein Remis. Nur der Zusatzkönig betritt geschützt die eigene Zitadelle. Matt oder Patt gewinnt. Dreifache Wiederholung oder 80 umkehrbare Einzelzüge ergeben Remis.",
       "game_ui_rules": "Tippe auf eine markierte Figur und sieh ihre Ziele. Blau markiert freie Ziele, Gold zeigt Schlagzüge, ein Quadrat Tausch oder Wiedereinsetzen. Miniaturen zeigen die Umwandlung. Öffne die Figurenhilfe oder vergrößere das Brett.",
       "tutorial_strings": {
-        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "Wähle eine Figur und ein legales Feld. Setze den letzten gegnerischen König matt oder patt. Betritt mit deinem ranghöchsten König die gegnerische Zitadelle für ein Remis."
+        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "Wähle eine Figur und ein legales Feld. Setze den letzten gegnerischen König matt oder patt. Betritt mit deinem ranghöchsten König die gegnerische Zitadelle für ein Remis.",
+        "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "Fallen Sie die letzten königlichen oder erreichen Sie die gegnerische Zitadelle. Die verschiedenen Stücke haben unterschiedliche Bewegungsmuster.",
+        "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "Spieler 1 · Schah-Bauer auf f3 auswählen → Nach f4 ziehen\nVorrücken der Schah-Pfand ein Quadrat. Bauern brauchen einen klaren Weg zu ihrer Beförderung Reihen.",
+        "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "Spieler 2 · Schah-Bauer auf f8 auswählen → Nach f7 ziehen\nDer gegnerische Schah-Pfand bewegt sich auch vorwärts und bestreitet dieselbe Akte.",
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Spieler 1 · Schah-Bauer auf f4 auswählen → Nach f5 ziehen\nWieder vorrücken. Der Weg eines Bauern und seine diagonalen Aufnahmeoptionen sind unterschiedlich."
       },
       "client_strings": {
         "title": "Tamerlan-Schach",
@@ -4374,7 +4382,11 @@
       "game_logic_rules": "Or commence. Shah, tour et cavalier se déplacent comme aux échecs. Le général fait un pas diagonal, le vizir un pas droit. L’éléphant saute deux cases en diagonale, la machine deux en ligne droite et le chameau trois et une. L’éclaireur glisse de deux cases ou plus en diagonale. La girafe passe par une case diagonale vide puis avance d’au moins trois en ligne droite vers l’extérieur. Les pions avancent d’une case et prennent en diagonale. Au fond, ils deviennent leur propre pièce. Le pion du shah devient prince. Le pion des pions attend protégé à sa première arrivée jusqu’à pouvoir se redéployer en fourchette de deux ennemis. À sa deuxième arrivée il revient à la case initiale du pion du shah quand elle se libère. À sa troisième, il devient roi adventice. Les trois royaux se déplacent pareil. Avec plusieurs royaux on peut en perdre par capture; le dernier doit rester hors échec. Le shah peut échanger une fois sa place avec une pièce non royale et non pion en cas d’échec ou d’absence de coup. Le royal du plus haut rang obtient la nulle en entrant dans la citadelle adverse. Seul le roi adventice entre dans sa citadelle et y est protégé. Mat ou pat gagne. Triple répétition ou 80 demi-coups réversibles donnent la nulle.",
       "game_ui_rules": "Touchez une pièce marquée pour voir ses destinations. Bleu indique une case libre, ambre une prise et le carré un échange ou un redéploiement. Les miniatures indiquent la promotion. Utilisez le guide ou le zoom.",
       "tutorial_strings": {
-        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "Choisissez une pièce et une case légale. Faites mat ou pat au dernier royal adverse. Entrez dans la citadelle adverse avec votre royal de rang le plus élevé pour la nulle."
+        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "Choisissez une pièce et une case légale. Faites mat ou pat au dernier royal adverse. Entrez dans la citadelle adverse avec votre royal de rang le plus élevé pour la nulle.",
+        "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "Tracez le dernier royal de l'adversaire ou atteignez la citadelle adverse. Les différentes pièces ont des motifs de mouvement différents.",
+        "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "Joueur 1 · Sélectionner Pion de Shah en f3 → Aller en f4\nAvancez le pion Shah sur une place. Les pions ont besoin d'un chemin clair vers leurs rangs de promotion.",
+        "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "Joueur 2 · Sélectionner Pion de Shah en f8 → Aller en f7\nLe pion Shah adverse avance également, contestant le même dossier.",
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Joueur 1 · Sélectionner Pion de Shah en f4 → Aller en f5\nAvancez encore. Le chemin d'un pion vers l'avant et ses options de capture diagonale sont différents."
       },
       "client_strings": {
         "title": "Échecs de Tamerlan",
@@ -4446,7 +4458,11 @@
       "game_logic_rules": "Dourado começa. Xá, torre e cavalo movem-se como no xadrez. O general dá um passo diagonal, o vizir um reto. O elefante salta dois na diagonal, a máquina dois em linha e o camelo três e um. O batedor desliza pelo menos dois na diagonal. A girafa dá um passo diagonal vazio e segue no mínimo três em linha reta para fora. Peões vão uma casa para a frente e capturam na diagonal. Na última fila viram sua peça; o do xá torna-se príncipe. O peão dos peões fica protegido na primeira chegada até poder voltar atacando dois rivais. Na segunda regressa à casa inicial livre do peão do xá. Na terceira vira rei adventício. As três peças reais movem-se da mesma forma. Com várias, algumas podem ser capturadas. A última não pode ficar em xeque. Uma vez o xá pode trocar com uma peça própria não real que não seja peão, se estiver em xeque ou sem alternativa legal. A peça real de maior patente pode empatar entrando na cidadela rival. Só o rei adventício pode entrar na sua cidadela, onde fica protegido. Mate ou afogamento vence. Repetição tripla ou oitenta meios-lances reversíveis dá empate.",
       "game_ui_rules": "Toque numa peça marcada. Azul é destino livre, dourado é captura e a marca quadrada indica troca ou reposição. Miniaturas mostram a promoção de cada peão. Use o guia ou amplie o tabuleiro.",
       "tutorial_strings": {
-        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "Escolha uma peça e uma casa legal. Dê mate ou afogue a última peça real rival. Entre na cidadela rival com sua peça real de maior patente para empatar."
+        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "Escolha uma peça e uma casa legal. Dê mate ou afogue a última peça real rival. Entre na cidadela rival com sua peça real de maior patente para empatar.",
+        "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "Pressione a última real do oponente ou chegar à cidadela oposta. As diferentes peças têm diferentes padrões de movimento.",
+        "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "Jogador 1 · Selecionar Peão de Xá em f3 → Mover para f4\nAvancem o peão Shah um quadrado. Peões precisam de um caminho claro para as suas fileiras de promoção.",
+        "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "Jogador 2 · Selecionar Peão de Xá em f8 → Mover para f7\nO peão Shah também se move para a frente, contestando o mesmo arquivo.",
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "Jogador 1 · Selecionar Peão de Xá em f4 → Mover para f5\nAvance novamente. O caminho de um peão para a frente e as suas opções de captura diagonal são diferentes."
       },
       "client_strings": {
         "title": "Xadrez de Tamerlão",
@@ -4518,7 +4534,11 @@
       "game_logic_rules": "金方先行。王、车、马的走法与国际象棋相同。将军斜走一格，大臣直走一格。象斜跳两格，战车直跳两格，骆驼跳三加一格。斥候沿斜线至少走两格。长颈鹿先斜走一空格，再向外直走至少三格，全程不跳。兵直进一格、斜前吃子，到底线升变成对应棋子。王兵升为王子。兵中之兵第一次到底线时受保护，等能同时攻击两枚敌棋再部署。第二次到底线回到王兵的空初始格，若有棋则等待。第三次升为副王。三类王棋走法相同。有多名王棋时可被吃，最后一名不得留下受将局面。受将或无其他合法走法时，王可与本方一枚非王非兵棋子交换一次。最高位王棋进入敌方堡垒即和，只有副王可进入己方堡垒并受保护。将死或逼和即胜。三次重复或八十个可逆半回合判和。",
       "game_ui_rules": "点有标记的棋子查看落点。蓝色为空格，金色为吃子，方框为交换或重新布阵。小图案标出各兵的升变身份。可打开指南或使用缩放。",
       "tutorial_strings": {
-        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "选择棋子和合法格。将死或困住敌方最后的王棋。自己的最高位王棋进入敌方堡垒即可和棋。"
+        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "选择棋子和合法格。将死或困住敌方最后的王棋。自己的最高位王棋进入敌方堡垒即可和棋。",
+        "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "强奸对手的最后一位皇室 或到达对立城堡不同的碎片有不同的运动模式。",
+        "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "玩家 1 · 选择 f3 上的王兵 → 走到f4\n推进沙阿当兵的一广场养牛人需要一条通往晋升队伍的明确道路。",
+        "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "玩家 2 · 选择 f8 上的王兵 → 走到f7\n对方沙阿当子也向前推进 质疑同一案卷",
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "玩家 1 · 选择 f4 上的王兵 → 走到f5\n重提。当铺的前进路径和对角捕捉选项是不同的。"
       },
       "client_strings": {
         "title": "帖木儿象棋",
@@ -4590,7 +4610,11 @@
       "game_logic_rules": "स्वर्ण पक्ष पहले चलता है। शाह, हाथी और घोड़ा सामान्य शतरंज की तरह चलते हैं। सेनापति एक घर तिरछा, वज़ीर एक घर सीधा चलता है। फ़ील तिरछा दो, युद्ध यंत्र सीधा दो और ऊँट तीन और एक घर कूदता है। पहरेदार तिरछा कम से कम दो घर जाता है। जिराफ एक खाली घर तिरछा और फिर कम से कम तीन घर सीधे बाहर जाता है। प्यादे एक घर सीधे आगे बढ़ते और तिरछे आगे काटते हैं। अंत में अपने मोहरे में बदलते हैं; शाह का प्यादा राजकुमार बनता है। प्यादों का प्यादा पहली बार अंत में तब तक सुरक्षित रहता है जब तक वह दो विरोधियों पर एक साथ हमला करने वाले खाने में न उतर सके। दूसरी बार शाह के प्यादे के खाली शुरुआती घर में लौटता है। तीसरी बार नया राजा बनता है। तीनों राजसी मोहरे समान चलते हैं। कई हों तो काटे जा सकते हैं, अंतिम राजा को शह में नहीं छोड़ सकते। शाह शह से निकलने या अन्य चाल न होने पर एक बार किसी अपने गैर-राजसी अधिकारी से स्थान बदल सकता है। सर्वोच्च राजा शत्रु दुर्ग में जाए तो बराबरी। केवल नया राजा अपने दुर्ग में सुरक्षित जा सकता है। मात या गतिरोध से जीत होती है। तीन बार दोहराव या 80 उलट सकने वाली आधी चालों पर बराबरी होती है।",
       "game_ui_rules": "चिह्नित मोहरा छुएँ। नीला खाली खाना, सुनहरा काटना और चौकोर निशान अदला-बदली या पुनः उतरना दिखाता है। छोटा चित्र प्यादे की पदोन्नति बताता है। मार्गदर्शिका खोलें या पट बड़ा करें।",
       "tutorial_strings": {
-        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "मोहरा और वैध खाना चुनें। विरोधी के अंतिम राजा को मात या गतिरोध दें। बराबरी के लिए अपना सर्वोच्च राजा उसके दुर्ग में ले जाएँ।"
+        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "मोहरा और वैध खाना चुनें। विरोधी के अंतिम राजा को मात या गतिरोध दें। बराबरी के लिए अपना सर्वोच्च राजा उसके दुर्ग में ले जाएँ।",
+        "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "विरोधी के अंतिम रॉयल को पकड़ो या विपरीत सिटाडेल तक पहुंचें। विभिन्न टुकड़ों में अलग-अलग आंदोलन पैटर्न होते हैं।",
+        "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "खिलाड़ी 1 · f3 पर शाह का प्यादा चुनें → f4 पर चलें\nशह के सामने एक चौराहे का कवर किया गया है। Pawns को अपने प्रचार रैंकों के लिए एक स्पष्ट मार्ग की आवश्यकता है।",
+        "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "खिलाड़ी 2 · f8 पर शाह का प्यादा चुनें → f7 पर चलें\nविरोधी शह पाउंड भी आगे बढ़ता है, एक ही फ़ाइल का विरोध करता है।",
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "खिलाड़ी 1 · f4 पर शाह का प्यादा चुनें → f5 पर चलें\nफिर से आगे बढ़ें। एक पाउंड के आगे का मार्ग और इसके डायगॉनिक पकड़ विकल्प अलग हैं।"
       },
       "client_strings": {
         "title": "तैमूर की शतरंज",
@@ -4662,7 +4686,11 @@
       "game_logic_rules": "يبدأ الذهبي. يتحرك الشاه والقلعة والحصان كما في الشطرنج. يخطو القائد قطرياً والوزير باستقامة. يقفز الفيل خانتين قطرياً، وآلة الحرب خانتين باستقامة، والجمل ثلاثاً وواحدة. ينزلق الطليعي قطرياً خانتين على الأقل. تخطو الزرافة إلى خانة قطرية فارغة ثم تتابع باستقامة إلى الخارج ثلاث خانات على الأقل. يتقدم كل بيدق خانة ويأسر قطرياً. عند الطرف يترقى إلى قطعته، وبيدق الشاه يصير أميراً. عند أول وصول يبقى بيدق البيادق محمياً حتى يعاد نشره ليهدد خصمين. في الوصول الثاني يعود إلى موضع بيدق الشاه الأصلي عندما يخلو، وفي الثالث يصير ملكاً إضافياً. تتحرك القطع الملكية الثلاث بالطريقة نفسها. مع وجود أكثر من واحدة يجوز أسر بعضها، ولا يجوز تعريض الأخيرة للكش. يبدل الشاه مكانه مرة مع ضابط صديق غير ملكي عند الكش أو انعدام نقلة أخرى. دخول أعلى الملوك رتبة إلى حصن الخصم يحقق التعادل. وحده الملك الإضافي يدخل حصنه آمناً. المات أو الجمود فوز. التكرار ثلاثاً أو ثمانون نصف نقلة قابلة للعكس تعادل.",
       "game_ui_rules": "المس قطعة مميزة. الموضع الأزرق نقلة هادئة، والكهرماني أسر، والمربع تبديل أو إعادة نشر. ترمز الأشكال الصغيرة لترقيات البيادق. افتح الدليل أو كبّر الرقعة.",
       "tutorial_strings": {
-        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "اختر قطعة وخانة قانونية. حقق المات أو الجمود لآخر قطعة ملكية للخصم. أدخل أعلى ملوكك رتبة إلى حصن الخصم للتعادل."
+        "Select a piece and a legal square. Mate or stalemate your rival’s last royal. Enter the opposing citadel with your highest royal to draw.": "اختر قطعة وخانة قانونية. حقق المات أو الجمود لآخر قطعة ملكية للخصم. أدخل أعلى ملوكك رتبة إلى حصن الخصم للتعادل.",
+        "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.": "فخ آخر ملك الخصم أو الوصول إلى القلعة المعارضة. القطع المختلفة لها أنماط حركة مختلفة.",
+        "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.": "اللاعب 1 · اختر بيدق الشاه على f3 → تحرك إلى f4\nتقدم الشاه بيدق مربع واحد. البيادق بحاجة إلى مسار واضح لرتب ترقيتهم.",
+        "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.": "اللاعب 2 · اختر بيدق الشاه على f8 → تحرك إلى f7\nبيدق شاه الخصم يتحرك أيضا إلى الأمام، ويطعن في نفس الملف.",
+        "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.": "اللاعب 1 · اختر بيدق الشاه على f4 → تحرك إلى f5\nتقدم مرة أخرى. مسار البيدق إلى الأمام وخيارات التقاط قطري مختلفة."
       },
       "client_strings": {
         "title": "شطرنج تيمورلنك",
@@ -4728,5 +4756,37 @@
         "no_destination": "لا نقلة قانونية لهذه القطعة"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Trap the opponent's last royal or reach the opposing citadel. The different pieces have different movement patterns.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select Shah pawn on f3 → Move to f4\nAdvance the Shah pawn one square. Pawns need a clear path to their promotion ranks.",
+        "move": {
+          "from": 82,
+          "to": 71,
+          "kind": "move"
+        }
+      },
+      {
+        "text": "Player 2 · Select Shah pawn on f8 → Move to f7\nThe opposing Shah pawn also moves forward, contesting the same file.",
+        "move": {
+          "from": 27,
+          "to": 38,
+          "kind": "move"
+        }
+      },
+      {
+        "text": "Player 1 · Select Shah pawn on f4 → Move to f5\nAdvance again. A pawn's forward path and its diagonal capture options are different.",
+        "move": {
+          "from": 71,
+          "to": 60,
+          "kind": "move"
+        }
+      }
+    ]
   }
 }

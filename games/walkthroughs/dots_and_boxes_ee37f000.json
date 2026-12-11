@@ -1,0 +1,111 @@
+{
+  "game_id": "ee37f000-e93c-4454-ae5b-32bc0d215ab0",
+  "name": "Dots and Boxes",
+  "server_code_sha256": "d0ed221c2060996153585c84a94ff73129bb250bdc96cbf094dafcedf75da7c4",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Complete squares by drawing lines; most claimed boxes wins.",
+        "move": null
+      },
+      {
+        "text": "Draw the top edge of the upper-left box. A single edge claims no box, so play passes.",
+        "move": {
+          "axis": "h",
+          "r": 0,
+          "c": 0
+        }
+      },
+      {
+        "text": "Draw the left edge of that same box. Two edges are still missing and neither player owns the box yet.",
+        "move": {
+          "axis": "v",
+          "r": 0,
+          "c": 0
+        }
+      },
+      {
+        "text": "Add the bottom edge. This leaves a third side, a chance for the opponent to score.",
+        "move": {
+          "axis": "h",
+          "r": 1,
+          "c": 0
+        }
+      },
+      {
+        "text": "Close the right edge to claim the box. The player who draws the fourth side scores regardless of who drew the first three, and gets another move.",
+        "move": {
+          "axis": "v",
+          "r": 0,
+          "c": 1
+        }
+      },
+      {
+        "text": "Use the extra move to start a neighboring box. One completed box is one point toward the highest total.",
+        "move": {
+          "axis": "h",
+          "r": 0,
+          "c": 1
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Complete squares by drawing lines; most claimed boxes wins.": "画线围成方格，取得最多方格者获胜。",
+      "Draw the top edge of the upper-left box. A single edge claims no box, so play passes.": "绘制左上方框的上边缘。 单边缘要求不使用框, 所以播放传球 。",
+      "Draw the left edge of that same box. Two edges are still missing and neither player owns the box yet.": "绘制同一框的左边缘。 两个边缘仍然缺失, 尚未由任何玩家拥有 。",
+      "Add the bottom edge. This leaves a third side, a chance for the opponent to score.": "添加底边缘。 这样会留下第三面, 对手有机会得分 。",
+      "Close the right edge to claim the box. The player who draws the fourth side scores regardless of who drew the first three, and gets another move.": "关闭右边缘以要求使用框。 绘制第四侧的玩家得分, 不管谁先画前三, 然后再换一个动作 。",
+      "Use the extra move to start a neighboring box. One completed box is one point toward the highest total.": "使用额外移动启动一个邻近框。 一个已完成的框是最高总和的一个百分点 。"
+    },
+    "ar": {
+      "Complete squares by drawing lines; most claimed boxes wins.": "ارسم الخطوط لإكمال المربعات؛ يفوز من يجمع الأكثر.",
+      "Draw the top edge of the upper-left box. A single edge claims no box, so play passes.": "ارسم الحافة العلوية للمربع العلوي الأيسر. الحافة الوحيدة لا تدعي وجود مربع ، لذلك يمر اللعب.",
+      "Draw the left edge of that same box. Two edges are still missing and neither player owns the box yet.": "ارسم الحافة اليسرى لنفس الصندوق. لا يزال هناك حافتان مفقودتان ولا يملك أي لاعب الصندوق بعد.",
+      "Add the bottom edge. This leaves a third side, a chance for the opponent to score.": "إضافة الحافة السفلية. هذا يترك الجانب الثالث، فرصة للخصم لتسجيل.",
+      "Close the right edge to claim the box. The player who draws the fourth side scores regardless of who drew the first three, and gets another move.": "أغلق الحافة اليمنى للمطالبة بالصندوق. اللاعب الذي يرسم علامات الجانب الرابع بغض النظر عمن رسم الثلاثة الأولى ، ويحصل على حركة أخرى.",
+      "Use the extra move to start a neighboring box. One completed box is one point toward the highest total.": "استخدم الحركة الإضافية لبدء مربع مجاور. المربع المكتمل هو نقطة واحدة نحو أعلى مجموع."
+    },
+    "fr": {
+      "Complete squares by drawing lines; most claimed boxes wins.": "Tracez des lignes pour fermer des carrés et marquez le plus de points.",
+      "Draw the top edge of the upper-left box. A single edge claims no box, so play passes.": "Dessinez le bord supérieur de la boîte supérieure gauche. Un seul bord ne prétend pas de boîte, alors jouez passes.",
+      "Draw the left edge of that same box. Two edges are still missing and neither player owns the box yet.": "Dessinez le bord gauche de cette même boîte. Deux bords sont encore manquants et aucun joueur ne possède encore la boîte.",
+      "Add the bottom edge. This leaves a third side, a chance for the opponent to score.": "Ajouter le bord inférieur. Cela laisse un troisième côté, une chance pour l'adversaire de marquer.",
+      "Close the right edge to claim the box. The player who draws the fourth side scores regardless of who drew the first three, and gets another move.": "Fermez le bord droit pour réclamer la boîte. Le joueur qui tire les scores du quatrième côté indépendamment de qui a tiré les trois premiers, et obtient un autre mouvement.",
+      "Use the extra move to start a neighboring box. One completed box is one point toward the highest total.": "Utilisez le mouvement supplémentaire pour démarrer une boîte voisine. Une boîte complétée est un point vers le total le plus élevé."
+    },
+    "hi": {
+      "Complete squares by drawing lines; most claimed boxes wins.": "रेखाएँ बनाकर वर्ग पूरे करें; सबसे अधिक वर्ग वाला जीतेगा।",
+      "Draw the top edge of the upper-left box. A single edge claims no box, so play passes.": "ऊपरी बाएँ बक्से की शीर्ष किनारा बनाएं. एक एकल किनारा का दावा नहीं करता है, तो खेल आगे बढ़ें.",
+      "Draw the left edge of that same box. Two edges are still missing and neither player owns the box yet.": "उस बॉक्स के बाएँ किनारे आरेखित करें. दो किनारे अभी भी गायब हैं और न ही स्वयं खिलाड़ी बॉक्स के लिए.",
+      "Add the bottom edge. This leaves a third side, a chance for the opponent to score.": "तल किनारा जोड़ें. यह एक तीसरे पक्ष को छोड़ देता है, अंक में विरोधी के लिए एक मौका.",
+      "Close the right edge to claim the box. The player who draws the fourth side scores regardless of who drew the first three, and gets another move.": "बॉक्स का दावा करने के लिए दायाँ किनारा बंद करें. जो खिलाड़ी चौथी साइड स्कोर को आकर्षित करता है, चाहे वह पहली तीन बार क्यों न निकाले, और दूसरा कदम भी ले जाता है.",
+      "Use the extra move to start a neighboring box. One completed box is one point toward the highest total.": "एक पूरा बॉक्स सबसे बढ़कर एक बिंदु है ।"
+    },
+    "pt": {
+      "Complete squares by drawing lines; most claimed boxes wins.": "Desenhe linhas para fechar quadrados; vence quem fizer mais.",
+      "Draw the top edge of the upper-left box. A single edge claims no box, so play passes.": "Desenhe a borda superior da caixa superior esquerda. Uma única borda não reclama caixa, então jogue passes.",
+      "Draw the left edge of that same box. Two edges are still missing and neither player owns the box yet.": "Desenhe a borda esquerda da mesma caixa. Faltam duas bordas e nenhum dos jogadores possui a caixa ainda.",
+      "Add the bottom edge. This leaves a third side, a chance for the opponent to score.": "Adicione a borda inferior. Isto deixa um terceiro lado, uma chance para o adversário marcar.",
+      "Close the right edge to claim the box. The player who draws the fourth side scores regardless of who drew the first three, and gets another move.": "Fechar a extremidade direita para reclamar a caixa. O jogador que desenhar o quarto lado pontua independentemente de quem desenhou os três primeiros, e recebe outro movimento.",
+      "Use the extra move to start a neighboring box. One completed box is one point toward the highest total.": "Use o movimento extra para iniciar uma caixa vizinha. Uma caixa completa é um ponto para o total mais alto."
+    },
+    "de": {
+      "Complete squares by drawing lines; most claimed boxes wins.": "Zeichne Linien, schließe Kästchen und sammle die meisten Punkte.",
+      "Draw the top edge of the upper-left box. A single edge claims no box, so play passes.": "Zeichne die obere Kante des oberen linken Kastens. Eine einzige Kante beansprucht keine Box, also geht das Spiel vorüber.",
+      "Draw the left edge of that same box. Two edges are still missing and neither player owns the box yet.": "Zeichne den linken Rand des gleichen Feldes. Zwei Kanten fehlen noch und noch besitzt kein Spieler die Box.",
+      "Add the bottom edge. This leaves a third side, a chance for the opponent to score.": "Fügen Sie den unteren Rand. Dies hinterlässt eine dritte Seite, eine Chance für den Gegner zu punkten.",
+      "Close the right edge to claim the box. The player who draws the fourth side scores regardless of who drew the first three, and gets another move.": "Schließen Sie die rechte Kante, um die Box zu beanspruchen. Der Spieler, der die vierte Seite erzielt, egal wer die ersten drei gezogen hat, und bekommt einen weiteren Zug.",
+      "Use the extra move to start a neighboring box. One completed box is one point toward the highest total.": "Verwenden Sie den zusätzlichen Zug, um eine Nachbarbox zu starten. Eine fertige Box ist ein Punkt in Richtung der höchsten Summe."
+    },
+    "es": {
+      "Complete squares by drawing lines; most claimed boxes wins.": "Traza líneas y cierra cuadrados; gana quien consiga más.",
+      "Draw the top edge of the upper-left box. A single edge claims no box, so play passes.": "Dibuja el borde superior de la caja superior izquierda. Un borde único no reclama caja, así que el juego pasa.",
+      "Draw the left edge of that same box. Two edges are still missing and neither player owns the box yet.": "Dibuja el borde izquierdo de la misma caja. Dos bordes todavía faltan y ninguno de los jugadores posee la caja todavía.",
+      "Add the bottom edge. This leaves a third side, a chance for the opponent to score.": "Añadir el borde inferior. Esto deja un tercer lado, una oportunidad para el oponente para anotar.",
+      "Close the right edge to claim the box. The player who draws the fourth side scores regardless of who drew the first three, and gets another move.": "Cierre el borde derecho para reclamar la caja. El jugador que hace los resultados de la cuarta parte, independientemente de quién hizo los tres primeros, y consigue otro movimiento.",
+      "Use the extra move to start a neighboring box. One completed box is one point toward the highest total.": "Utilice el movimiento adicional para iniciar una caja vecina. Una caja completa es un punto hacia el total más alto."
+    }
+  }
+}

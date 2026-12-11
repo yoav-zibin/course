@@ -2184,7 +2184,12 @@
       "game_logic_rules": "لكل لاعب فرصة واحدة للمزايدة أو التمرير، ويأتي البائع أخيرًا. زد العرض من 1 إلى 8 ضمن رصيدك. يدفع الفائز للبائع، أو للبنك إذا اشترى لوحته. إذا لم يزايد أحد، يحتفظ البائع باللوحة مجانًا. تنهي اللوحة الثالثة للفنان الجولة من دون بيعها. تزداد قيمة أعمال الفنانين الثلاثة الأكثر عرضًا بمقدار 30 أو 20 أو 10، ويُحسم التعادل بترتيب اللوحة. تُباع لوحات هؤلاء فقط للبنك بقيمتها المتراكمة. يفوز صاحب أكبر رصيد بعد جولتين.",
       "game_ui_rules": "اضغط على لوحة مميزة لعرضها. تشير علامة ! إلى لوحة تنهي الجولة. في المزاد اختر مبلغًا واضغط على زايد أو مرّر. تعرض الطاولة أعلى عرض وآخر بيع أو نتيجة الجولة ورصيد كل لاعب.",
       "tutorial_strings": {
-        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+        "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters.": "تنتهي مع معظم النقدية. تعتمد قيم اللوحة على الفنانين الذين يصبحون مشهورين ، وبالتالي فإن السعر الذي تدفعه مهم.",
+        "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "عرض لوحة. فإنه يحسب نحو شعبية الفنان بغض النظر عمن يشتريها.",
+        "Open the bidding at one. A low price limits the risk if the artist fails to place.": "فتح العطاءات في واحد. سعر منخفض يحد من المخاطر إذا فشل الفنان في وضع.",
+        "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "اللاعب التالي يقدم اثنين. يزيد العرض الأعلى من فرصة الحصول على اللوحة ولكنه يقلل من الربح المحتمل.",
+        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "البائع يزايد ثلاثة. قارن تلك التكلفة مع القيمة المحتملة عندما يتم ترتيب الفنانين في الجولة."
       },
       "client_strings": {
         "activity_turn": "دور {name}",
@@ -2219,7 +2224,12 @@
       "game_logic_rules": "Alle dürfen einmal bieten oder passen, der Verkäufer zuletzt. Erhöhe um 1 bis 8, höchstens bis zu deinem Guthaben. Der Gewinner zahlt dem Verkäufer oder beim Kauf des eigenen Gemäldes der Bank. Ohne Gebot behält der Verkäufer das Gemälde kostenlos. Das dritte Gemälde eines Künstlers beendet die Runde ohne Verkauf. Die drei am häufigsten gespielten Künstler gewinnen 30, 20 oder 10 an Wert. Bei Gleichstand gilt die Reihenfolge auf dem Brett. Nur ihre Gemälde werden zum angesammelten Wert an die Bank verkauft. Wer nach zwei Runden am meisten Geld hat, gewinnt.",
       "game_ui_rules": "Tippe auf ein hervorgehobenes Gemälde, um es anzubieten. Ein ! markiert ein Gemälde, das die Runde beendet. Wähle bei der Auktion einen Betrag und tippe auf Bieten oder Passen. Der Tisch zeigt das Höchstgebot, den letzten Verkauf oder das Rundenergebnis und die Guthaben.",
       "tutorial_strings": {
-        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+        "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters.": "Beendet mit dem meisten Bargeld. Malwerte hängen davon ab, welche Künstler populär werden, also der Preis, den ihr zahlt, ist wichtig.",
+        "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "Bieten Sie ein Gemälde. Es zählt zur Popularität seines Künstlers, egal wer es kauft.",
+        "Open the bidding at one. A low price limits the risk if the artist fails to place.": "Öffnen Sie das Gebot auf einen. Ein niedriger Preis begrenzt das Risiko, wenn der Künstler nicht platziert.",
+        "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "Der nächste Spieler bietet zwei. Ein höheres Gebot verbessert die Chance, das Gemälde zu erwerben, aber schneidet den möglichen Gewinn.",
+        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "Der Verkäufer bietet drei. Vergleichen Sie diese Kosten mit dem möglichen Wert, wenn die Künstler der Runde in Rangfolge stehen."
       },
       "client_strings": {
         "activity_turn": "{name} ist am Zug",
@@ -2254,7 +2264,12 @@
       "game_logic_rules": "Cada jugador puede pujar o pasar una vez; el vendedor va al final. Sube la puja de 1 a 8 sin superar tu saldo. El ganador paga al vendedor o al banco si compra su propio cuadro. Si nadie puja, el vendedor se lo queda gratis. El tercer cuadro de un artista cierra la ronda sin venderse. Los tres artistas más jugados ganan 30, 20 o 10 de valor (los empates se resuelven por el orden del tablero). Solo sus cuadros se venden al banco por su valor acumulado. Gana quien tenga más dinero tras dos rondas.",
       "game_ui_rules": "Toca un cuadro resaltado para ofrecerlo. El signo ! marca un cuadro que cierra la ronda. En una subasta, elige un importe y toca Pujar, o toca Pasar. La mesa muestra la puja más alta, la última venta o el resultado de la ronda y el saldo de cada jugador.",
       "tutorial_strings": {
-        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+        "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters.": "Termina con la mayoría de dinero. Los valores de pintura dependen de qué artistas se hacen populares, por lo que el precio que paga importa.",
+        "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "Ofrecer un cuadro. Cuenta hacia la popularidad de su artista independientemente de quién lo compre.",
+        "Open the bidding at one. A low price limits the risk if the artist fails to place.": "Abrir la oferta a la una. Un precio bajo limita el riesgo si el artista no se coloca.",
+        "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "El siguiente jugador ofrece dos. Una oferta más alta mejora la posibilidad de adquirir la pintura, pero reduce las posibles ganancias.",
+        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "El vendedor ofrece tres. Compare ese costo con el valor posible cuando los artistas de la ronda se clasifican."
       },
       "client_strings": {
         "activity_turn": "Turno de {name}",
@@ -2289,7 +2304,12 @@
       "game_logic_rules": "Chaque joueur peut enchérir ou passer une fois, le vendeur en dernier. Surenchérissez de 1 à 8 sans dépasser votre solde. Le gagnant paie le vendeur, ou la banque s’il achète son propre tableau. Sans offre, le vendeur le garde gratuitement. Le troisième tableau d’un artiste clôt la manche sans être vendu. Les trois artistes les plus joués gagnent 30, 20 ou 10 de valeur, les égalités suivant l’ordre du plateau. Seuls leurs tableaux sont vendus à la banque pour leur valeur cumulée. Le joueur le plus riche après deux manches gagne.",
       "game_ui_rules": "Touchez un tableau surligné pour le proposer. Un ! indique qu’il clôt la manche. Pendant les enchères, choisissez un montant puis touchez Enchérir ou Passer. La table affiche la meilleure offre, la dernière vente ou le résultat de la manche et le solde de chaque joueur.",
       "tutorial_strings": {
-        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+        "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters.": "Finissez avec le plus d'argent. Les valeurs de peinture dépendent de quels artistes deviennent populaires, donc le prix que vous payez compte.",
+        "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "Offrez une peinture. Elle compte pour la popularité de son artiste, peu importe qui l'achète.",
+        "Open the bidding at one. A low price limits the risk if the artist fails to place.": "Ouvrir l'enchère à un prix bas limite le risque si l'artiste ne place pas.",
+        "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "Le joueur suivant en offre deux. Une offre plus élevée améliore les chances d'acquérir la peinture mais coupe le bénéfice possible.",
+        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "Le vendeur en offre trois. Comparez ce coût avec la valeur possible lorsque les artistes de la ronde sont classés."
       },
       "client_strings": {
         "activity_turn": "À {name} de jouer",
@@ -2324,7 +2344,12 @@
       "game_logic_rules": "हर खिलाड़ी को एक बार बोली लगाने या पास करने का मौका मिलता है। विक्रेता की बारी आख़िर में आती है। अपने शेष धन के भीतर 1 से 8 तक बोली बढ़ाएँ। विजेता विक्रेता को भुगतान करता है। अपना चित्र खरीदने पर भुगतान बैंक को जाता है। कोई बोली न आए तो विक्रेता को चित्र मुफ़्त मिलता है। किसी कलाकार का तीसरा चित्र बिना नीलामी के दौर खत्म करता है। सबसे अधिक खेले गए तीन कलाकारों का मूल्य 30, 20 या 10 बढ़ता है। बराबरी पर बोर्ड का क्रम लागू होता है। केवल उनके चित्र संचित मूल्य पर बैंक को बेचे जाते हैं। दो दौर के बाद सबसे अधिक धन वाला जीतता है।",
       "game_ui_rules": "चित्र पेश करने के लिए हाइलाइट किए गए चित्र को टैप करें। ! वाला चित्र दौर खत्म करता है। नीलामी में राशि चुनकर बोली लगाएँ या पास करें। मेज़ पर सबसे ऊँची बोली, पिछली बिक्री या दौर का नतीजा, और हर खिलाड़ी का शेष धन दिखता है।",
       "tutorial_strings": {
-        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+        "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters.": "अधिकांश नकदी के साथ अंत. पेंटिंग मूल्यों पर निर्भर करता है कि कलाकार किस पर निर्भर हैं, इसलिए आप मामलों को भुगतान करते हैं.",
+        "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "एक पेंटिंग बनाओ. यह अपने कलाकार की लोकप्रियता के प्रति मायने रखता है, चाहे जो भी इसे खरीदे.",
+        "Open the bidding at one. A low price limits the risk if the artist fails to place.": "एक ही कमांड खोलें. कम मूल्य सीमा यदि कलाकार जगह पर नहीं रह पाता है तो जोखिम सीमा.",
+        "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "अगला खिलाड़ी दो सुझाव देता है ।",
+        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "विक्रेता तीन का आदेश देते हैं। उस मूल्य के साथ कि जब दौर के कलाकार शामिल होते हैं तब कीमत की तुलना करें।"
       },
       "client_strings": {
         "activity_turn": "{name} की बारी",
@@ -2359,7 +2384,12 @@
       "game_logic_rules": "Cada jogador pode dar um lance ou passar uma vez, com o vendedor por último. Aumente de 1 a 8 sem ultrapassar seu saldo. O vencedor paga ao vendedor, ou ao banco se comprar seu próprio quadro. Sem lances, o vendedor fica com o quadro de graça. O terceiro quadro de um artista encerra a rodada sem venda. Os três artistas mais jogados ganham 30, 20 ou 10 de valor. Empates seguem a ordem do tabuleiro. Só os quadros desses artistas são vendidos ao banco pelo valor acumulado. Vence quem tiver mais dinheiro após duas rodadas.",
       "game_ui_rules": "Toque em um quadro destacado para oferecê-lo. Um ! marca um quadro que encerra a rodada. Durante o leilão, escolha um valor e toque em Dar lance ou Passar. A mesa mostra o maior lance, a última venda ou o resultado da rodada e o saldo de cada jogador.",
       "tutorial_strings": {
-        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+        "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters.": "Termine com o mais dinheiro. Os valores de pintura dependem de que artistas se tornam populares, então o preço que você paga importa.",
+        "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "Ofereça uma pintura. Conta para a popularidade do seu artista independentemente de quem a compra.",
+        "Open the bidding at one. A low price limits the risk if the artist fails to place.": "Abrir o lance em um. Um preço baixo limita o risco se o artista falhar.",
+        "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "O próximo jogador oferece dois. Uma oferta maior melhora a chance de adquirir a pintura, mas corta o possível lucro.",
+        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "O vendedor oferece três. Compare esse custo com o valor possível quando os artistas da rodada são classificados."
       },
       "client_strings": {
         "activity_turn": "Vez de {name}",
@@ -2394,7 +2424,12 @@
       "game_logic_rules": "每位玩家只有一次出价或跳过的机会，卖家最后行动。每次加价 1 到 8，且不得超过余额。赢家向卖家付款，若购入自己的画作则向银行付款。无人出价时，卖家免费获得画作。同一艺术家的第三幅画结束本轮，不进行拍卖。出场最多的三位艺术家分别增值 30、20、10，并列时按桌面顺序排名。只有这三位艺术家的画作能按累计价值卖给银行。两轮后现金最多者获胜。",
       "game_ui_rules": "点击高亮画作即可拍卖。带 ! 的画作会结束本轮。拍卖时选择金额并点击出价，或点击跳过。桌面显示最高出价、最新成交或本轮结算，以及每位玩家的余额。",
       "tutorial_strings": {
-        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins."
+        "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.": "Auction paintings once around. The third painting by an artist closes the round. The three most popular artists gain value. Most cash after two rounds wins.",
+        "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters.": "画画的价值取决于哪些艺术家会成为受欢迎的,所以你付出的代价很重要。",
+        "Offer a painting. It counts toward its artist's popularity regardless of who buys it.": "提供一幅画,它会让艺术家受欢迎 不管谁买它",
+        "Open the bidding at one. A low price limits the risk if the artist fails to place.": "低价限制艺术家没有投放的风险",
+        "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.": "下一个玩家出价为两张。更高的出价会增加获得画的几率,但会削减利润。",
+        "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.": "卖方出价三,将这一成本与该回合艺术家排名时可能的价值作比较。"
       },
       "client_strings": {
         "activity_turn": "轮到 {name}",
@@ -2523,5 +2558,36 @@
       "close_with_art": "End the round with {card}"
     },
     "ui_code": "const WORDS = {\"activity_turn\": \"{name} to act\", \"balance\": \"Balance {n}\", \"bid\": \"Bid {number}\", \"board_draw\": \"Draw\", \"choose_bid\": \"Choose bid amount\", \"offer_art\": \"Offer painting {card}\", \"own_cards\": \"Your cards\", \"pass\": \"Pass\", \"server_illegal\": \"Choose a legal move on your turn.\", \"winners\": \"{names} wins\", \"two_rounds\": \"Round {n} of 2\", \"match_ended\": \"Match ended\", \"waiting\": \"Waiting to start\", \"selling\": \"{name} is selling\", \"no_bids\": \"No bids yet\", \"high_bid\": \"{name} leads at {n}\", \"bought\": \"Paid {n}\", \"kept_free\": \"Kept for free\", \"round_trigger\": \"Closed the round\", \"settled_market\": \"Round result · played / value\", \"projected_market\": \"Artists · played / estimated value\", \"pick_painting\": \"Choose a painting to offer\", \"pick_with_close\": \"Choose a painting · ! ends the round\", \"close_with_art\": \"End the round with {card}\"};\n\nconst ARTISTS = ['◆', '●', '▲', '■', '✦'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const {view, players} = state;\n    const event = message.event;\n    const key = state.move_count + ':' + view.seat;\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = !over && !state.replay && state.status === 'ongoing'\n      && state.acting_for_player_index === view.seat;\n    const bidding = view.phase === 2;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, args = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = players.map(player => Array.from(player.name).slice(0, 12).join(''));\n    const artist = card => ARTISTS[card % ARTISTS.length];\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const moves = new Map();\n    const ink = '#f7ead5';\n    const mint = '#bce0c9';\n    const gold = '#ffdb94';\n    const label = (id, text, x, y, font_size = 16, color = ink) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const painting = (id, card, x, y, selected = false, closesRound = false) =>\n      scene.pieces.push({id, type: 'color_' + card % ARTISTS.length, board: 'table', actions: [],\n        position: {x, y}, text: artist(card) + (closesRound ? ' !' : ''), selected});\n    const button = (id, text, move) => {\n      scene.controls.push({id, kind: 'button', label: text});\n      moves.set(id, move);\n    };\n\n    const status = over\n      ? view.winners.length > 1 ? t('board_draw')\n        : view.winners.length === 1 ? t('winners', {names: names[view.winners[0]]})\n          : t('match_ended')\n      : state.status === 'ongoing' ? t('activity_turn', {name: names[view.seat]}) : t('waiting');\n    label('round', t('two_rounds', {n: over && view.lastRound ? view.lastRound.number : Math.min(view.round + 1, 2)}), 14, 10, 16, gold);\n    label('status', status, 14, 32, 23);\n    names.forEach((name, i) => {\n      const x = 14 + (i % 3) * 130;\n      const y = 67 + Math.floor(i / 3) * 47;\n      label('seat_' + i, name, x, y, 17, over ? (view.winners.includes(i) ? gold : ink) : (i === view.seat ? gold : ink));\n      label('cash_' + i, t('balance', {n: view.cash[i]}), x, y + 21, 16, mint);\n    });\n\n    const last = view.lastAuction;\n    if (!over && bidding) {\n      painting('lot', view.lot, 44, 191);\n      label('seller', t('selling', {name: names[view.seller]}), 85, 167, 19);\n      label('high_bid', view.leader < 0 ? t('no_bids') :\n        t('high_bid', {name: names[view.leader], n: view.bid}), 85, 193, 17, gold);\n    } else if (last) {\n      painting('last_lot', last.card, 44, 191);\n      const action = last.buyer < 0 ? 'round_trigger' : last.price ? 'bought' : 'kept_free';\n      label('sale_player', names[last.buyer < 0 ? last.seller : last.buyer], 85, 167, 19);\n      label('sale', t(action, {n: last.price}), 85, 193, 17, gold);\n    }\n\n    const showClosedRound = view.lastRound && (over || (!bidding && view.pop.every(n => n === 0)));\n    const pop = showClosedRound ? view.lastRound.pop : view.pop;\n    const ranked = ARTISTS.map((_, i) => i).filter(i => pop[i] > 0)\n      .sort((a, b) => pop[b] - pop[a] || a - b).slice(0, 3);\n    label('market', t(showClosedRound ? 'settled_market' : 'projected_market'), 14, 227, 17, mint);\n    ARTISTS.forEach((symbol, i) => {\n      const rank = ranked.indexOf(i);\n      const value = rank < 0 ? 0 : showClosedRound ? view.market[i] : view.market[i] + 30 - rank * 10;\n      label('artist_' + i, symbol + '  ' + pop[i] + ' / ' + value, 14 + i * 78, 253, 16);\n    });\n\n    let selectedBid = key === previous?.key ? previous.bid : null;\n    if (active && event?.type === 'change' && event.id === 'bid') selectedBid = Number(event.value);\n    if (!over && view.hand.length) {\n      const closesRound = card => view.pop[card % ARTISTS.length] === 2;\n      const prompt = active && !bidding\n        ? (view.hand.some(closesRound) ? 'pick_with_close' : 'pick_painting') : 'own_cards';\n      label('hand', t(prompt), 14, 285, 18, gold);\n      view.hand.forEach((card, i) => {\n        const x = 44 + (i % 5) * 78;\n        const y = 335 + Math.floor(i / 5) * 59;\n        const move = active && view.choices.find(choice => choice.card === card);\n        painting('hand_' + card, card, x, y, !!move, !!move && closesRound(card));\n        if (move) {\n          const id = 'card_' + card;\n          const hint = closesRound(card) ? 'close_with_art' : 'offer_art';\n          scene.targets.push({id, board: 'table', position: {x, y}, color: '#ffdb9466',\n            aria_label: t(hint, {card: artist(card)}), hit_area: {x: -33, y: -28, width: 66, height: 56}});\n          moves.set(id, move);\n        }\n      });\n    }\n    if (active && bidding) {\n      const bids = view.choices.filter(choice => choice.bid !== undefined);\n      if (bids.length) {\n        const offer = bids.find(choice => choice.bid === selectedBid) ?? bids[0];\n        scene.controls.push({id: 'bid', kind: 'number', label: t('choose_bid'), min: bids[0].bid,\n          max: bids[bids.length - 1].bid, step: 1, value: offer.bid});\n        button('submit_bid', t('bid', {number: offer.bid}), offer);\n      }\n      const pass = view.choices.find(choice => choice.pass);\n      if (pass) button('pass', t('pass'), pass);\n    }\n    const move = active && event?.type === 'tap' && moves.get(event.id);\n    return {scene, local_state: {key, bid: selectedBid}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "End with the most cash. Painting values depend on which artists become popular, so the price you pay matters."
+      },
+      {
+        "text": "Offer a painting. It counts toward its artist's popularity regardless of who buys it.",
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "text": "Open the bidding at one. A low price limits the risk if the artist fails to place.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "text": "The next player offers two. A higher bid improves the chance of acquiring the painting but cuts the possible profit.",
+        "move": {
+          "bid": 2
+        }
+      },
+      {
+        "text": "The seller bids three. Compare that cost with the possible value when the round's artists are ranked.",
+        "move": {
+          "bid": 3
+        }
+      }
+    ]
   }
 }

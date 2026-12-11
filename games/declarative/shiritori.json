@@ -1574,7 +1574,11 @@
       "game_logic_rules": "اختر كلمة يابانية جديدة تبدأ بآخر كانا. تنتهي مشاركتك عند التمرير أو اختيار كلمة تنتهي بـ ん. يفوز آخر لاعب.",
       "game_ui_rules": "اختر كلمة يابانية جديدة تبدأ بآخر كانا. تنتهي مشاركتك عند التمرير أو اختيار كلمة تنتهي بـ ん. يفوز آخر لاعب.",
       "tutorial_strings": {
-        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "اختر كلمة يابانية جديدة تبدأ بآخر كانا. تنتهي مشاركتك عند التمرير أو اختيار كلمة تنتهي بـ ん. يفوز آخر لاعب."
+        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "اختر كلمة يابانية جديدة تبدأ بآخر كانا. تنتهي مشاركتك عند التمرير أو اختيار كلمة تنتهي بـ ん. يفوز آخر لاعب.",
+        "Continue the Japanese word chain. Start with the last kana and avoid ending in ん.": "استمر في سلسلة الكلمات اليابانية. ابدأ بآخر كانا وتجنب الانتهاء بـ  ⁇ .",
+        "Player 1 · りんご\nりんご ends with ご, which sets the required opening for the next word.": "اللاعب 1 · りんご\n⁇  ينتهي ب  ⁇ ، الذي يحدد الفتح المطلوب للكلمة التالية.",
+        "Player 2 · ごりら\nごりら begins with ご and passes ら to the next player.": "اللاعب 2 · ごりら\n⁇  يبدأ ب  ⁇  ويمرر  ⁇  إلى اللاعب التالي.",
+        "Player 1 · らくだ\nらくだ follows with ら and leaves だ. An unused word keeps the chain alive.": "اللاعب 1 · らくだ\n⁇  يتبع بـ  ⁇  ويترك  ⁇ . كلمة غير مستخدمة تبقي السلسلة على قيد الحياة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1618,7 +1622,11 @@
       "game_logic_rules": "Wähle ein neues japanisches Wort mit dem letzten Kana des vorherigen Worts. Ein Wort auf ん oder Passen scheidet aus. Wer übrig bleibt, gewinnt.",
       "game_ui_rules": "Wähle ein neues japanisches Wort mit dem letzten Kana des vorherigen Worts. Ein Wort auf ん oder Passen scheidet aus. Wer übrig bleibt, gewinnt.",
       "tutorial_strings": {
-        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Wähle ein neues japanisches Wort mit dem letzten Kana des vorherigen Worts. Ein Wort auf ん oder Passen scheidet aus. Wer übrig bleibt, gewinnt."
+        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Wähle ein neues japanisches Wort mit dem letzten Kana des vorherigen Worts. Ein Wort auf ん oder Passen scheidet aus. Wer übrig bleibt, gewinnt.",
+        "Continue the Japanese word chain. Start with the last kana and avoid ending in ん.": "Setzen Sie die japanische Wortkette fort. Beginnen Sie mit dem letzten Kana und vermeiden Sie das Ende in     .",
+        "Player 1 · りんご\nりんご ends with ご, which sets the required opening for the next word.": "Spieler 1 · りんご\n.. endet mit .., die die erforderliche Öffnung für das nächste Wort setzt.",
+        "Player 2 · ごりら\nごりら begins with ご and passes ら to the next player.": "Spieler 2 · ごりら\n.. beginnt mit .. und geht .. an den nächsten Spieler.",
+        "Player 1 · らくだ\nらくだ follows with ら and leaves だ. An unused word keeps the chain alive.": "Spieler 1 · らくだ\n. .. folgt mit . und Blätter . Ein ungenutztes Wort hält die Kette am Leben."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1662,7 +1670,11 @@
       "game_logic_rules": "Elige una palabra japonesa nueva que empiece con el último kana. Una palabra acabada en ん o pasar te elimina. Gana el último jugador.",
       "game_ui_rules": "Elige una palabra japonesa nueva que empiece con el último kana. Una palabra acabada en ん o pasar te elimina. Gana el último jugador.",
       "tutorial_strings": {
-        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Elige una palabra japonesa nueva que empiece con el último kana. Una palabra acabada en ん o pasar te elimina. Gana el último jugador."
+        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Elige una palabra japonesa nueva que empiece con el último kana. Una palabra acabada en ん o pasar te elimina. Gana el último jugador.",
+        "Continue the Japanese word chain. Start with the last kana and avoid ending in ん.": "Continuar la cadena de palabras japonesas. Comience con el último kana y evitar terminar en â € TM .",
+        "Player 1 · りんご\nりんご ends with ご, which sets the required opening for the next word.": "Jugador 1 · りんご\n⁇  termina con  ⁇ , que establece la apertura requerida para la palabra siguiente.",
+        "Player 2 · ごりら\nごりら begins with ご and passes ら to the next player.": "Jugador 2 · ごりら\n⁇  comienza con  ⁇  y pasa  ⁇  al siguiente jugador.",
+        "Player 1 · らくだ\nらくだ follows with ら and leaves だ. An unused word keeps the chain alive.": "Jugador 1 · らくだ\n ⁇  sigue con  ⁇  y las hojas  ⁇ . Una palabra sin usar mantiene la cadena viva."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1706,7 +1718,11 @@
       "game_logic_rules": "Choisissez un mot japonais inédit commençant par le dernier kana. Un mot finissant par ん ou passer vous élimine. Le dernier gagne.",
       "game_ui_rules": "Choisissez un mot japonais inédit commençant par le dernier kana. Un mot finissant par ん ou passer vous élimine. Le dernier gagne.",
       "tutorial_strings": {
-        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Choisissez un mot japonais inédit commençant par le dernier kana. Un mot finissant par ん ou passer vous élimine. Le dernier gagne."
+        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Choisissez un mot japonais inédit commençant par le dernier kana. Un mot finissant par ん ou passer vous élimine. Le dernier gagne.",
+        "Continue the Japanese word chain. Start with the last kana and avoid ending in ん.": "Continuer la chaîne de mots japonais. Commencez par le dernier kana et évitez de finir en -.",
+        "Player 1 · りんご\nりんご ends with ご, which sets the required opening for the next word.": "Joueur 1 · りんご\n-----------------------------------------------------------------------------------------------------------------------",
+        "Player 2 · ごりら\nごりら begins with ご and passes ら to the next player.": "Joueur 2 · ごりら\n- - commence par - et passe - - au joueur suivant.",
+        "Player 1 · らくだ\nらくだ follows with ら and leaves だ. An unused word keeps the chain alive.": "Joueur 1 · らくだ\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1750,7 +1766,11 @@
       "game_logic_rules": "पिछले शब्द के अंतिम काना से शुरू होने वाला नया जापानी शब्द चुनें। ん पर समाप्त शब्द या पास करने पर बाहर होंगे। अंतिम खिलाड़ी जीतता है।",
       "game_ui_rules": "पिछले शब्द के अंतिम काना से शुरू होने वाला नया जापानी शब्द चुनें। ん पर समाप्त शब्द या पास करने पर बाहर होंगे। अंतिम खिलाड़ी जीतता है।",
       "tutorial_strings": {
-        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "पिछले शब्द के अंतिम काना से शुरू होने वाला नया जापानी शब्द चुनें। ん पर समाप्त शब्द या पास करने पर बाहर होंगे। अंतिम खिलाड़ी जीतता है।"
+        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "पिछले शब्द के अंतिम काना से शुरू होने वाला नया जापानी शब्द चुनें। ん पर समाप्त शब्द या पास करने पर बाहर होंगे। अंतिम खिलाड़ी जीतता है।",
+        "Continue the Japanese word chain. Start with the last kana and avoid ending in ん.": "जापानी शब्द श्रृंखला जारी रखें। अंतिम कैन के साथ शुरू करें और अंत में समाप्त होने से बचें।",
+        "Player 1 · りんご\nりんご ends with ご, which sets the required opening for the next word.": "खिलाड़ी 1 · りんご\nりんご के साथ समाप्त होता है ご, जो अगले शब्द के लिए आवश्यक खुलने को निर्धारित करता है।",
+        "Player 2 · ごりら\nごりら begins with ご and passes ら to the next player.": "खिलाड़ी 2 · ごりら\nआप के साथ शुरू होता है और अगले खिलाड़ी के लिए गुजरता है।",
+        "Player 1 · らくだ\nらくだ follows with ら and leaves だ. An unused word keeps the chain alive.": "खिलाड़ी 1 · らくだ\nइसके साथ-साथ उसके साथ और उसके साथ भी। एक अज्ञात शब्द श्रृंखला को जीवित रखता है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1794,7 +1814,11 @@
       "game_logic_rules": "Escolhe uma palavra japonesa nova que comece com o último kana. Uma palavra acabada em ん ou passar elimina-te. Vence quem ficar.",
       "game_ui_rules": "Escolhe uma palavra japonesa nova que comece com o último kana. Uma palavra acabada em ん ou passar elimina-te. Vence quem ficar.",
       "tutorial_strings": {
-        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Escolhe uma palavra japonesa nova que comece com o último kana. Uma palavra acabada em ん ou passar elimina-te. Vence quem ficar."
+        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Escolhe uma palavra japonesa nova que comece com o último kana. Uma palavra acabada em ん ou passar elimina-te. Vence quem ficar.",
+        "Continue the Japanese word chain. Start with the last kana and avoid ending in ん.": "Continue a cadeia de palavras japonesa. Comece com o último kana e evite terminar em .",
+        "Player 1 · りんご\nりんご ends with ご, which sets the required opening for the next word.": "Jogador 1 · りんご\n. . . termina com . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+        "Player 2 · ごりら\nごりら begins with ご and passes ら to the next player.": "Jogador 2 · ごりら\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+        "Player 1 · らくだ\nらくだ follows with ら and leaves だ. An unused word keeps the chain alive.": "Jogador 1 · らくだ\n. Uma palavra não utilizada mantém a corrente viva."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1838,7 +1862,11 @@
       "game_logic_rules": "选一个未用过的日语词，从上个词最后一个假名接起。以 ん 结尾或跳过即出局。最后留下的人获胜。",
       "game_ui_rules": "选一个未用过的日语词，从上个词最后一个假名接起。以 ん 结尾或跳过即出局。最后留下的人获胜。",
       "tutorial_strings": {
-        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "选一个未用过的日语词，从上个词最后一个假名接起。以 ん 结尾或跳过即出局。最后留下的人获胜。"
+        "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "选一个未用过的日语词，从上个词最后一个假名接起。以 ん 结尾或跳过即出局。最后留下的人获胜。",
+        "Continue the Japanese word chain. Start with the last kana and avoid ending in ん.": "继续日本语的文字链。 从最后的Kana开始, 避免结尾在 @ @ @ @ @ 。",
+        "Player 1 · りんご\nりんご ends with ご, which sets the required opening for the next word.": "玩家 1 · りんご\n」 结尾為  ⁇ ,  ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇   ⁇",
+        "Player 2 · ごりら\nごりら begins with ご and passes ら to the next player.": "玩家 2 · ごりら\n以  ⁇  开始 , 传给  ⁇  下一个玩家 。",
+        "Player 1 · らくだ\nらくだ follows with ら and leaves だ. An unused word keeps the chain alive.": "玩家 1 · らくだ\n跟着\" ⁇ \"和\"叶\"一句没用的话能让链条活下来"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1953,5 +1981,31 @@
       "height": 222
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-shiritori"
+  "game_addition_request_id_and_secret": "unpublished-example-shiritori",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Continue the Japanese word chain. Start with the last kana and avoid ending in ん.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · りんご\nりんご ends with ご, which sets the required opening for the next word.",
+        "move": {
+          "word": "りんご"
+        }
+      },
+      {
+        "text": "Player 2 · ごりら\nごりら begins with ご and passes ら to the next player.",
+        "move": {
+          "word": "ごりら"
+        }
+      },
+      {
+        "text": "Player 1 · らくだ\nらくだ follows with ら and leaves だ. An unused word keeps the chain alive.",
+        "move": {
+          "word": "らくだ"
+        }
+      }
+    ]
+  }
 }

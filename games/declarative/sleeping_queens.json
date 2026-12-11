@@ -1407,7 +1407,11 @@
       "game_ui_rules": "في دورك اضغط على بطاقة مميزة واختر إجراءها. يعرض الفارس أو الجرعة اسم الخصم والملكة المستهدفة. يمكنك اختيار زوج من الأرقام المتطابقة بالضغط على أي من بطاقتيه. تعرض الطاولة النقاط وآخر حركة والنتيجة النهائية.",
       "tutorial_strings": {
         "A Dragon in hand is a queen's best bodyguard.": "التنين في اليد هو أفضل حارس شخصي للملكة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The first player to hold four queens or 40 points of queens wins at once.": "وأول لاعب يحمل أربع ملكات أو 40 نقطة من الملكات يفوز فوراً.",
+        "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "اللاعب 1 · 5 → تخلّص من 5. تجاهل بطاقة رقم لدورة اليد. رسم بديل يعطي فرصة للعثور على الملك الذي يمكن أن يوقظ الملكة.",
+        "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "اللاعب 2 · 2 → تخلّص من 2. اللاعب الثاني يتاجر أيضا عدد غير مفيد لبطاقة جديدة. إبقاء العين على البطاقات التي يمكن أن تحمي الملكات في وقت لاحق.",
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "اللاعب 1 · التنين → تخلّص من التنين. التنين في اليد هو أفضل حارس شخصي للملكة."
       },
       "client_strings": {
         "card_names": "الملك|الفارس|التنين|جرعة النوم|العصا السحرية",
@@ -1466,7 +1470,11 @@
       "game_ui_rules": "Tippe in deinem Zug auf eine markierte Karte und wähle ihre Aktion. Beim Ritter oder Schlaftrank siehst du den Gegner und die betroffene Königin. Ein Zahlenpaar kannst du über jede der beiden Karten wählen. Der Tisch zeigt Punktestände, den letzten Zug und das Ergebnis.",
       "tutorial_strings": {
         "A Dragon in hand is a queen's best bodyguard.": "Ein Drache auf der Hand ist der beste Leibwächter einer Königin.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "The first player to hold four queens or 40 points of queens wins at once.": "Wer zuerst vier Königinnen oder 40 Königinnenpunkte hält, gewinnt sofort.",
+        "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "Spieler 1 · 5 → 5 abwerfen. Verwerfen Sie eine Zahlenkarte, um die Hand zu radeln. Das Zeichnen eines Ersatzes gibt die Chance, einen König zu finden, der eine Königin wecken kann.",
+        "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "Spieler 2 · 2 → 2 abwerfen. Der zweite Spieler gibt auch eine unhilfslose Zahl für eine frische Karte. Behalten Sie ein Auge auf Karten, die später die Königin schützen könnten.",
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Spieler 1 · Drache → Drache abwerfen. Ein Drache auf der Hand ist der beste Leibwächter einer Königin."
       },
       "client_strings": {
         "card_names": "König|Ritter|Drache|Schlaftrank|Zauberstab",
@@ -1525,7 +1533,11 @@
       "game_ui_rules": "En tu turno, toca una carta resaltada y elige su acción. El Caballero o la Poción indican el rival y la reina en juego. Puedes elegir una pareja de números desde cualquiera de sus cartas. La mesa muestra las puntuaciones, la última jugada y el resultado.",
       "tutorial_strings": {
         "A Dragon in hand is a queen's best bodyguard.": "Un Dragón en la mano es el mejor guardaespaldas de una reina.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The first player to hold four queens or 40 points of queens wins at once.": "El primer jugador que tenga cuatro reinas o 40 puntos de reinas gana al instante.",
+        "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "Jugador 1 · 5 → Descartar 5. Desechar una tarjeta de número para el ciclo de la mano. El dibujo de un reemplazo da la oportunidad de encontrar un rey que puede despertar a una reina.",
+        "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "Jugador 2 · 2 → Descartar 2. El segundo jugador también intercambia un número inútil por una carta nueva. Mantenga un ojo en las cartas que podrían proteger a las reinas más tarde.",
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Jugador 1 · Dragón → Descartar Dragón. Un Dragón en la mano es el mejor guardaespaldas de una reina."
       },
       "client_strings": {
         "card_names": "Rey|Caballero|Dragón|Poción de dormir|Varita mágica",
@@ -1584,7 +1596,11 @@
       "game_ui_rules": "À votre tour, touchez une carte en surbrillance et choisissez son action. Le Chevalier ou la Potion indique le rival et la reine visée. Vous pouvez sélectionner une paire de nombres par l’une ou l’autre de ses cartes. La table affiche les scores, le dernier coup et le résultat.",
       "tutorial_strings": {
         "A Dragon in hand is a queen's best bodyguard.": "Un Dragon en main est le meilleur garde du corps d'une reine.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "The first player to hold four queens or 40 points of queens wins at once.": "Le premier joueur à tenir quatre reines ou 40 points de reines gagne aussitôt.",
+        "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "Joueur 1 · 5 → Défausser 5. Jeter une carte numérique pour faire tourner la main. Dessiner un remplacement donne une chance de trouver un roi qui peut réveiller une reine.",
+        "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "Joueur 2 · 2 → Défausser 2. Le deuxième joueur trade également un nombre inutile pour une carte fraîche. Gardez un oeil sur les cartes qui pourraient protéger les reines plus tard.",
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Joueur 1 · Dragon → Défausser Dragon. Un Dragon en main est le meilleur garde du corps d'une reine."
       },
       "client_strings": {
         "card_names": "Roi|Chevalier|Dragon|Potion de sommeil|Baguette magique",
@@ -1643,7 +1659,11 @@
       "game_ui_rules": "अपनी बारी में चमकते पत्ते पर टैप करें और चाल चुनें। नाइट या औषधि के साथ प्रतिद्वंद्वी और निशाने वाली रानी दिखती है। समान अंक की जोड़ी उसके किसी भी पत्ते से चुन सकते हैं। मेज़ पर अंक, पिछली चाल और नतीजा दिखता है।",
       "tutorial_strings": {
         "A Dragon in hand is a queen's best bodyguard.": "हाथ में अजगर रानी का सबसे अच्छा अंगरक्षक है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The first player to hold four queens or 40 points of queens wins at once.": "चार रानियाँ या रानियों के 40 अंक पहले रखने वाला खिलाड़ी तुरंत जीतता है।",
+        "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "खिलाड़ी 1 · 5 → 5 त्यागें. हाथपर हाथ बढ़ाने के लिये संख्या कार्ड फेंको. बदलने से एक राजा को ढूँढ़ने का मौका मिलता है जो रानी को जगा सकता है.",
+        "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "खिलाड़ी 2 · 2 → 2 त्यागें. दूसरे खिलाड़ी ने एक नए कार्ड के लिए भी एक अविस्मरणीय संख्या का व्यापार किया है ।",
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "खिलाड़ी 1 · अजगर → अजगर त्यागें. हाथ में अजगर रानी का सबसे अच्छा अंगरक्षक है।"
       },
       "client_strings": {
         "card_names": "राजा|शूरवीर|अजगर|नींद की दवा|जादू की छड़ी",
@@ -1702,7 +1722,11 @@
       "game_ui_rules": "No seu turno, toque numa carta destacada e escolha sua ação. O Cavaleiro ou a Poção indica o adversário e a rainha em jogo. Você pode selecionar um par de números por qualquer uma das duas cartas. A mesa mostra os pontos, a última jogada e o resultado.",
       "tutorial_strings": {
         "A Dragon in hand is a queen's best bodyguard.": "Um Dragão na mão é o melhor guarda-costas de uma rainha.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The first player to hold four queens or 40 points of queens wins at once.": "O primeiro jogador a ter quatro rainhas ou 40 pontos de rainhas vence de imediato.",
+        "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "Jogador 1 · 5 → Descartar 5. Descarregue um cartão de número para ciclo a mão. Desenho de uma substituição dá a chance de encontrar um rei que pode acordar uma rainha.",
+        "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "Jogador 2 · 2 → Descartar 2. O segundo jogador também troca um número inútil por uma carta nova. Fique de olho em cartas que poderiam proteger as rainhas mais tarde.",
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "Jogador 1 · Dragão → Descartar Dragão. Um Dragão na mão é o melhor guarda-costas de uma rainha."
       },
       "client_strings": {
         "card_names": "Rei|Cavaleiro|Dragão|Poção de Sono|Varinha Mágica",
@@ -1761,7 +1785,11 @@
       "game_ui_rules": "轮到你时，点击高亮手牌并选择操作。骑士或药水会显示对手和目标皇后。点击任一张相同数字的牌即可选择对子。桌面显示各玩家分数、上一手操作和最终结果。",
       "tutorial_strings": {
         "A Dragon in hand is a queen's best bodyguard.": "手中的龙是女王最好的保镖。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The first player to hold four queens or 40 points of queens wins at once.": "率先持有四位女王或 40 分女王的玩家立即获胜。",
+        "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.": "玩家 1 · 5 → 弃掉5. 丢弃一个数字卡来循环手动。 绘制替换的牌可以找到能够唤醒女王的国王 。",
+        "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.": "玩家 2 · 2 → 弃掉2. 第二个玩家还用一个无益的号码交换新牌。 注意牌面, 以后可以保护女王 。",
+        "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.": "玩家 1 · 龙 → 弃掉龙. 手中的龙是女王最好的保镖。"
       },
       "client_strings": {
         "card_names": "国王|骑士|龙|安眠药水|魔法棒",
@@ -1954,5 +1982,36 @@
       "queen_discarded": "Discarded {card}"
     },
     "ui_code": "const WORDS = {\"title\": \"Sleeping Queens\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"card_names\": \"King|Knight|Dragon|Sleeping Potion|Magic Wand\", \"points_label\": \"{name}: {n} points\", \"play_label\": \"Play {thing}\", \"pair_label\": \"Discard the pair of {thing}\", \"target_label\": \"{thing} on {name}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collect_wins\": \"{name} wins\", \"collect_draw\": \"Draw\", \"collect_turn\": \"Your turn\", \"collect_wait\": \"Waiting for {name}\", \"collect_queens\": \"Queen points · {n}\", \"collect_stable\": \"Unicorns · {n}\", \"collect_sets\": \"{n} sets · bank {cash}\", \"collect_sleeping\": \"Sleeping queens · {n}\", \"collect_deck\": \"Cards left · {n}\", \"collect_hand\": \"Your hand\", \"collect_previous\": \"Previous cards\", \"collect_more\": \"More cards\", \"collect_play\": \"Play {card}\", \"collect_pair\": \"Discard the {card} pair\", \"collect_target\": \"Target {name}\", \"collect_take\": \"Take {card} from {name}\", \"collect_money\": \"Banknote {n}\", \"queen_goal\": \"Four queens or 40 points\", \"queen_deck_end\": \"Draw pile empty · most points wins\", \"queen_turn_limit\": \"Turn limit reached\", \"queen_last\": \"Last turn · {name}\", \"queen_pick\": \"Tap a card to see its actions\", \"queen_choice\": \"{card} · choose an action\", \"queen_discard\": \"Discard {card}\", \"queen_steal\": \"Steal {name}’s {n}-point queen\", \"queen_sleep\": \"Put {name}’s {n}-point queen to sleep\", \"queen_wake\": \"Wake the next queen\", \"queen_pair\": \"Discarded two {card}s\", \"queen_woke\": \"Woke a {n}-point queen\", \"queen_stole\": \"Stole a {n}-point queen from {name}\", \"queen_slept\": \"Put {name}’s {n}-point queen to sleep\", \"queen_dragon\": \"{name} blocked with a Dragon\", \"queen_wand\": \"{name} blocked with a Magic Wand\", \"queen_discarded\": \"Discarded {card}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, args = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key]);\n    const compact = (text, length) => {\n      const letters = Array.from(text);\n      return letters.length > length ? letters.slice(0, length - 1).join('') + '…' : text;\n    };\n    const name = (seat, length = 16) => compact(state.players[seat]?.name ?? '', length);\n    const over = state.status === 'over' || view.over;\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const active = state.status === 'ongoing' && !over && !state.replay && seat === turn;\n    const options = active ? view.options : [];\n    const key = state.move_count + ':' + seat;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const selection = /^hand_(\\d+)$/.exec(tap);\n    const forCard = index => options.filter(move => move.card === index || move.card2 === index);\n    let picked = active && previous?.key === key ? previous.picked : null;\n    if (selection && forCard(Number(selection[1])).length) {\n      const index = Number(selection[1]);\n      picked = picked === index ? null : index;\n    }\n\n    const scene = {pieces: [], labels: [], controls: [], targets: []};\n    const commands = new Map();\n    const label = (id, text, x, y, size = 17, color = '#f8ead6') =>\n      scene.labels.push({id, text, x, y, font_size: size, color});\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: []});\n    const button = (id, text, move) => {\n      scene.controls.push({id, kind: 'button', label: text});\n      commands.set(id, move);\n    };\n    const cardNames = t('card_names').split('|');\n    const cardName = code => code < 100 ? String(code) : cardNames[code - 100];\n    const status = over\n      ? view.winner == null ? t('collect_draw') : t('collect_wins', {name: name(view.winner)})\n      : active ? t('collect_turn') : t('collect_wait', {name: name(turn)});\n    label('status', status, 16, 12, 27);\n    if (over) {\n      const reason = view.winner != null && (view.points[view.winner] >= 40 || view.queens[view.winner].length >= 4)\n        ? 'queen_goal' : view.plies_left <= 0 && view.draw && view.last_play?.deck_left > 0\n          ? 'queen_turn_limit' : 'queen_deck_end';\n      label('goal', t(reason), 16, 46, 16, '#f1ca8d');\n    } else {\n      label('goal', t('queen_goal'), 16, 46, 16, '#f1ca8d');\n    }\n\n    view.points.forEach((points, index) => {\n      const x = 18 + (index % 2) * 188;\n      const y = 82 + Math.floor(index / 2) * 66;\n      label('name_' + index, (index === turn && !over ? '▸ ' : '') + name(index, 14), x, y, 17);\n      label('points_' + index, t('collect_queens', {n: points}), x, y + 22, 15, '#c0d9da');\n      const queens = view.queens[index];\n      if (queens.length) label('queens_' + index, '♛ ' + queens.join(' · '), x, y + 41, 14);\n    });\n    const stockY = view.points.length > 2 ? 217 : 151;\n    label('stock', t('collect_sleeping', {n: view.sleeping_left}), 16, stockY, 17, '#f1ca8d');\n    const last = view.last_play;\n    if (last) {\n      label('last_player', t('queen_last', {name: name(last.seat)}), 16, stockY + 29, 15, '#c0d9da');\n      label('last_play', t(last.kind === 'discard' ? 'queen_discarded' : 'queen_' + last.kind, {\n        card: cardName(last.code), name: name(last.target, 12), n: last.points,\n      }), 16, stockY + 49, 17);\n    }\n    if (over || !view.hand.length) return {scene, local_state: {key, picked: null}};\n\n    const handY = stockY + 78;\n    const hint = active\n      ? picked == null ? t('queen_pick') : t('queen_choice', {card: cardName(view.hand[picked])})\n      : t('collect_hand');\n    label('hand', hint, 16, handY, 17, '#c0d9da');\n    view.hand.forEach((code, index) => {\n      const x = 43 + index * 76;\n      const y = handY + 55;\n      const legal = forCard(index).length > 0;\n      if (legal) piece('edge_' + index, picked === index ? 'selected' : 'available', x, y);\n      const number = code < 100;\n      const symbol = number ? String(code) : ['♛', '⚔', '⬟', '✦', '◈'][code - 100];\n      piece('card_' + index, 'card_' + (number ? 5 : code - 100), x, y, symbol);\n      if (!number) {\n        const words = cardName(code).split(' ');\n        const lines = words.length <= 1 ? words : [words.slice(0, -1).join(' '), words[words.length - 1]];\n        lines.forEach((line, row) =>\n          piece('caption_' + index + '_' + row, 'caption', x, y + 30 + row * 13, line));\n      }\n      if (legal) scene.targets.push({\n        id: 'hand_' + index, board: 'main', position: {x, y: y + 7},\n        hit_area: {x: -36, y: -36, width: 72, height: 72}, aria_label: cardName(code), color: '#00000000',\n      });\n    });\n\n    if (picked != null) {\n      const code = view.hand[picked];\n      const card = cardName(code);\n      for (const move of forCard(picked)) {\n        let action = t('queen_discard', {card});\n        const id = 'action_' + move.card + '_' + move.card2 + '_' + move.target;\n        if (move.card2 >= 0) action = t('collect_pair', {card});\n        else if (move.target >= 0) {\n          const points = Math.max(...view.queens[move.target]);\n          action = t(code === 101 ? 'queen_steal' : 'queen_sleep', {name: name(move.target, 14), n: points});\n        } else if (code === 100 && view.sleeping_left) action = t('queen_wake');\n        button(id, action, move);\n      }\n    }\n\n    const move = commands.get(tap);\n    return {scene, local_state: {key, picked}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to hold four queens or 40 points of queens wins at once."
+      },
+      {
+        "text": "Player 1 · 5 → Discard 5. Discard a number card to cycle the hand. Drawing a replacement gives a chance to find a king that can wake a queen.",
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "text": "Player 2 · 2 → Discard 2. The second player also trades an unhelpful number for a fresh card. Keep an eye on cards that could protect queens later.",
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      },
+      {
+        "text": "Player 1 · Dragon → Discard Dragon. A Dragon in hand is a queen's best bodyguard.",
+        "move": {
+          "card": 0,
+          "card2": -1,
+          "target": -1
+        }
+      }
+    ]
   }
 }

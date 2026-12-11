@@ -4309,7 +4309,11 @@
         "A 40-card pack: ace is 1, two to seven are face value, jack, queen and king are half a point each. The King of Diamonds is wild: with another card in hand you choose its value — half a point or any whole number from 1 to 7 — when you stand.": "Una baraja de 40 cartas: el as vale 1, del dos al siete su valor nominal, y la jota, la reina y el rey medio punto cada uno. El rey de oros es comodín: con otra carta en la mano eliges su valor — medio punto o cualquier número entero del 1 al 7 — al plantarte.",
         "Six rounds; the banker alternates each round. The player is dealt one face-down card, then the banker one. The player hits (takes a face-up card) or stands; over 7½ is bust and loses the round at once, and exactly 7½ ends the turn.": "Seis rondas; la banca alterna en cada ronda. El jugador recibe una carta boca abajo y luego la banca otra. El jugador pide cartas (recibe una boca arriba) o se planta; pasarse de 7½ es perder la ronda al instante, y exactamente 7½ termina el turno.",
         "Then the banker plays against the player's total. Higher total wins the round; 7½ in exactly two cards (a reale) beats a 7½ in more cards, and any other tie goes to the banker.": "Después la banca juega contra el total del jugador. El total más alto gana la ronda; un 7½ con exactamente dos cartas (un reale) vence a un 7½ con más cartas, y cualquier otro empate es para la banca.",
-        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "Gana más rondas que tu rival en seis para ganar la partida. Un final 3–3 es un empate."
+        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "Gana más rondas que tu rival en seis para ganar la partida. Un final 3–3 es un empate.",
+        "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "El clásico juego italiano de comparación para dos jugadores: pide cartas hasta acercarte a 7½ sin pasarte, supera el total de la banca y gana más rondas de seis.",
+        "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "Jugador 2 · Robar carta. Dibuja para acercarte a siete y medio. Las cartas de cara cuentan sólo la mitad, por lo que el número de cartas por sí solas no indica lo seguro que es esto.",
+        "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "Jugador 2 · Robar carta. Dibuja de nuevo si el total actual deja espacio. Ir más de siete y medio pierde inmediatamente.",
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Jugador 2 · Plantarse. Quédate para mantener este total en lugar de arriesgarte a reventar en otra tarjeta."
       },
       "client_strings": {
         "title": "Sette e mezzo",
@@ -4381,7 +4385,11 @@
         "A 40-card pack: ace is 1, two to seven are face value, jack, queen and king are half a point each. The King of Diamonds is wild: with another card in hand you choose its value — half a point or any whole number from 1 to 7 — when you stand.": "Un paquet de 40 cartes : l'as vaut 1, le deux au sept leur valeur faciale, et le valet, la dame et le roi un demi-point chacun. Le roi de carreau est joker : avec une autre carte en main, vous choisissez sa valeur — un demi-point ou tout nombre entier de 1 à 7 — lorsque vous restez.",
         "Six rounds; the banker alternates each round. The player is dealt one face-down card, then the banker one. The player hits (takes a face-up card) or stands; over 7½ is bust and loses the round at once, and exactly 7½ ends the turn.": "Six manches ; la banque alterne à chaque manche. Le joueur reçoit une carte face cachée, puis la banque en reçoit une. Le joueur tire (reçoit une carte face visible) ou reste ; dépasser 7½ fait perdre la manche aussitôt, et exactement 7½ termine le tour.",
         "Then the banker plays against the player's total. Higher total wins the round; 7½ in exactly two cards (a reale) beats a 7½ in more cards, and any other tie goes to the banker.": "La banque joue ensuite contre le total du joueur. Le total le plus élevé gagne la manche ; un 7½ en exactement deux cartes (un reale) bat un 7½ en plus de cartes, et toute autre égalité va à la banque.",
-        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "Remportez plus de manches que votre adversaire en six pour gagner la partie. Une fin à 3–3 est nulle."
+        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "Remportez plus de manches que votre adversaire en six pour gagner la partie. Une fin à 3–3 est nulle.",
+        "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "Le classique jeu de comparaison italien pour deux joueurs : tirez des cartes pour approcher 7½ sans dépasser, battez le total de la banque et remportez plus de manches sur six.",
+        "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "Joueur 2 · Piocher. Dessinez pour vous rapprocher de sept et demi. Les cartes faciales ne comptent que la moitié, donc le nombre de cartes à lui seul ne dit pas à quel point c'est sûr.",
+        "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "Joueur 2 · Piocher. Retirez si le total actuel laisse de la place. Aller plus de sept et demi perd immédiatement.",
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Joueur 2 · Rester. Tenez-vous à garder ce total plutôt que de risquer de se faire sauter sur une autre carte."
       },
       "client_strings": {
         "title": "Sette e mezzo",
@@ -4453,7 +4461,11 @@
         "A 40-card pack: ace is 1, two to seven are face value, jack, queen and king are half a point each. The King of Diamonds is wild: with another card in hand you choose its value — half a point or any whole number from 1 to 7 — when you stand.": "Ein Blatt mit 40 Karten: Das Ass zählt 1, Zwei bis Sieben zählen ihren Nennwert, und Bube, Dame und König zählen je einen halben Punkt. Der Karo-König ist wild: Mit einer weiteren Karte auf der Hand wählst du beim Stehen seinen Wert — einen halben Punkt oder eine ganze Zahl von 1 bis 7.",
         "Six rounds; the banker alternates each round. The player is dealt one face-down card, then the banker one. The player hits (takes a face-up card) or stands; over 7½ is bust and loses the round at once, and exactly 7½ ends the turn.": "Sechs Runden; die Bank wechselt jede Runde. Der Spieler erhält eine verdeckte Karte, dann die Bank eine. Der Spieler zieht (erhält eine offene Karte) oder bleibt stehen; über 7½ ist überkauft und verliert die Runde sofort, und genau 7½ beendet den Zug.",
         "Then the banker plays against the player's total. Higher total wins the round; 7½ in exactly two cards (a reale) beats a 7½ in more cards, and any other tie goes to the banker.": "Dann spielt die Bank gegen das Total des Spielers. Das höhere Total gewinnt die Runde; 7½ mit genau zwei Karten (ein Reale) schlägt 7½ mit mehr Karten, und jeder andere Gleichstand geht an die Bank.",
-        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "Gewinne in sechs Runden mehr Runden als dein Gegner, um die Partie zu gewinnen. Ein 3:3 am Ende ist unentschieden."
+        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "Gewinne in sechs Runden mehr Runden als dein Gegner, um die Partie zu gewinnen. Ein 3:3 am Ende ist unentschieden.",
+        "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "Das klassische italienische Vergleichsspiel für zwei Spieler: Ziehe Karten, um 7½ so nahe wie möglich zu kommen, ohne dich zu überkaufen, schlage das Total der Bank und gewinne mehr von sechs Runden.",
+        "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "Spieler 2 · Karte ziehen. Ziehen Sie, um näher an siebeneinhalb. Gesichtskarten zählen nur eine Hälfte, so dass die Anzahl der Karten allein nicht sagen, wie sicher dies ist.",
+        "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "Spieler 2 · Karte ziehen. Ziehen Sie wieder, wenn die aktuelle Summe Raum verlässt. Gehen über siebeneinhalb verliert sofort.",
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Spieler 2 · Stehen. Stehen Sie auf, um diese Summe zu halten, anstatt Gefahr, auf einer anderen Karte zu brechen."
       },
       "client_strings": {
         "title": "Sette e mezzo",
@@ -4525,7 +4537,11 @@
         "A 40-card pack: ace is 1, two to seven are face value, jack, queen and king are half a point each. The King of Diamonds is wild: with another card in hand you choose its value — half a point or any whole number from 1 to 7 — when you stand.": "Um baralho de 40 cartas: o ás vale 1, do dois ao sete o valor de face, e o valete, a dama e o rei meio ponto cada. O rei de ouros é curinga: com outra carta na mão, você escolhe o valor dele — meio ponto ou qualquer número inteiro de 1 a 7 — ao parar.",
         "Six rounds; the banker alternates each round. The player is dealt one face-down card, then the banker one. The player hits (takes a face-up card) or stands; over 7½ is bust and loses the round at once, and exactly 7½ ends the turn.": "Seis rodadas; a banca alterna a cada rodada. O jogador recebe uma carta virada para baixo, depois a banca recebe uma. O jogador pede cartas (recebe uma virada para cima) ou para; passar de 7½ é estourar e perde a rodada na hora, e exatamente 7½ encerra a vez.",
         "Then the banker plays against the player's total. Higher total wins the round; 7½ in exactly two cards (a reale) beats a 7½ in more cards, and any other tie goes to the banker.": "Depois a banca joga contra o total do jogador. O total maior vence a rodada; um 7½ com exatamente duas cartas (um reale) vence um 7½ com mais cartas, e qualquer outro empate é da banca.",
-        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "Vença mais rodadas que o adversário em seis para ganhar a partida. Um final de 3–3 é empate."
+        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "Vença mais rodadas que o adversário em seis para ganhar a partida. Um final de 3–3 é empate.",
+        "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "O clássico jogo italiano de comparação para dois jogadores: peça cartas para chegar o mais perto possível de 7½ sem estourar, supere o total da banca e vença mais rodadas em seis.",
+        "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "Jogador 2 · Comprar carta. Desenhar para se aproximar de sete e meio. Cartões de rosto conta apenas metade, por isso o número de cartas sozinho não diz quão seguro isso é.",
+        "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "Jogador 2 · Comprar carta. Desenhar novamente se o total atual deixa espaço. Ir mais de sete e meio perde imediatamente.",
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "Jogador 2 · Parar. Aguenta-te para manter este total em vez de arriscar a quebrar em outro cartão."
       },
       "client_strings": {
         "title": "Sette e mezzo",
@@ -4597,7 +4613,11 @@
         "A 40-card pack: ace is 1, two to seven are face value, jack, queen and king are half a point each. The King of Diamonds is wild: with another card in hand you choose its value — half a point or any whole number from 1 to 7 — when you stand.": "使用 40 张牌：A 算 1 点，2 到 7 按牌面点数，J、Q、K 各算半点。方块 K 是百搭牌：当你手中还有其他牌时，停牌时可由你决定它的点数——半点，或 1 到 7 的任意整数。",
         "Six rounds; the banker alternates each round. The player is dealt one face-down card, then the banker one. The player hits (takes a face-up card) or stands; over 7½ is bust and loses the round at once, and exactly 7½ ends the turn.": "共六个回合，庄家每回合轮换。先给玩家发一张暗牌，再给庄家发一张。玩家可以要牌（得到一张明牌）或停牌；超过 7½ 即爆牌并立即输掉该回合，恰好 7½ 则结束行动。",
         "Then the banker plays against the player's total. Higher total wins the round; 7½ in exactly two cards (a reale) beats a 7½ in more cards, and any other tie goes to the banker.": "然后庄家针对玩家的总点数行动。总点数高者赢得该回合；恰好用两张牌凑成的 7½（reale）胜过用更多牌凑成的 7½，其他平局归庄家。",
-        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "在六个回合中赢得比对手更多的回合即可赢得比赛。3 比 3 结束为平局。"
+        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "在六个回合中赢得比对手更多的回合即可赢得比赛。3 比 3 结束为平局。",
+        "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "经典的意大利双人比点游戏：抽牌尽量接近 7½ 而不爆牌，击败庄家的总点数，在六个回合中赢得更多回合。",
+        "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "玩家 2 · 抽牌. 绘制以接近 7 个半。 脸牌只算半张, 所以单是卡片数无法说明它有多安全 。",
+        "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "玩家 2 · 抽牌. 如果当前全部离开房间, 将再次绘制。 超过 7 个半会立即丢失 。",
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "玩家 2 · 停牌. 保持这个总数 而不是冒着 撞坏另一张卡的风险"
       },
       "client_strings": {
         "title": "七点半",
@@ -4669,7 +4689,11 @@
         "A 40-card pack: ace is 1, two to seven are face value, jack, queen and king are half a point each. The King of Diamonds is wild: with another card in hand you choose its value — half a point or any whole number from 1 to 7 — when you stand.": "40 पत्तों की गड्डी: इक्का 1 अंक, दो से सात अपने अंकित मान के, और गुलाम, बेगम व बादशाह प्रत्येक आधा अंक। ईंट का बादशाह वाइल्ड है: हाथ में कोई और पत्ता हो तो रुकते समय आप उसका मान चुनते हैं — आधा अंक या 1 से 7 तक कोई पूर्ण संख्या।",
         "Six rounds; the banker alternates each round. The player is dealt one face-down card, then the banker one. The player hits (takes a face-up card) or stands; over 7½ is bust and loses the round at once, and exactly 7½ ends the turn.": "छह राउंड; बैंकर हर राउंड बदलता है। खिलाड़ी को एक उल्टा पत्ता मिलता है, फिर बैंकर को एक। खिलाड़ी पत्ता लेता है (एक सीधा पत्ता मिलता है) या रुकता है; 7½ से ऊपर बस्ट है और राउंड तुरंत हार जाता है, और ठीक 7½ पर बारी खत्म हो जाती है।",
         "Then the banker plays against the player's total. Higher total wins the round; 7½ in exactly two cards (a reale) beats a 7½ in more cards, and any other tie goes to the banker.": "फिर बैंकर खिलाड़ी के कुल के खिलाफ खेलता है। अधिक कुल वाला राउंड जीतता है; ठीक दो पत्तों में बना 7½ (रियाले) अधिक पत्तों में बने 7½ को हराता है, और हर अन्य बराबरी बैंकर को जाती है।",
-        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "छह में से अपने विरोधी से अधिक राउंड जीतकर खेल जीतें। 3–3 पर खेल बराबर रहता है।"
+        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "छह में से अपने विरोधी से अधिक राउंड जीतकर खेल जीतें। 3–3 पर खेल बराबर रहता है।",
+        "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "दो खिलाड़ियों के लिए क्लासिक इतालवी तुलना खेल: बस्ट हुए बिना 7½ के जितना हो सके करीब पहुँचने के लिए पत्ते लें, बैंकर के कुल को हराएँ और छह में से अधिक राउंड जीतें।",
+        "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "खिलाड़ी 2 · पत्ता लें. करीब 7 से आधा तक पहुँचने के लिए चित्र का इस्तेमाल कीजिए ।",
+        "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "खिलाड़ी 2 · पत्ता लें. दोबारा बनाएँ यदि मौज़ूदा कुल मेसेज कमरे में हों. सात से अधिक सौ से अधिक हारे.",
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "खिलाड़ी 2 · रुकें. इस कुल को बनाए रखने के बजाय एक अन्य कार्ड पर बस चलाने का जोखिम उठाने के बजाय खड़े रहो."
       },
       "client_strings": {
         "title": "सेटे ए मेज़ो",
@@ -4741,7 +4765,11 @@
         "A 40-card pack: ace is 1, two to seven are face value, jack, queen and king are half a point each. The King of Diamonds is wild: with another card in hand you choose its value — half a point or any whole number from 1 to 7 — when you stand.": "رزمة من 40 بطاقة: الآس بنقطة واحدة، ومن الاثنين إلى السبعة بقيمتها الاسمية، والجاك والملكة والملك بنصف نقطة لكل منها. ملك الديناري بطاقة برية: عندما تحمل بطاقة أخرى في يدك تختار قيمتها — نصف نقطة أو أي عدد صحيح من 1 إلى 7 — عند التوقف.",
         "Six rounds; the banker alternates each round. The player is dealt one face-down card, then the banker one. The player hits (takes a face-up card) or stands; over 7½ is bust and loses the round at once, and exactly 7½ ends the turn.": "ست جولات؛ يتناوب الموزّع في كل جولة. يُعطى اللاعب بطاقة مقلوبة أولًا، ثم الموزّع بطاقة. يسحب اللاعب (يحصل على بطاقة مكشوفة) أو يتوقف؛ تجاوز 7½ يعني الخسارة الفورية للجولة، و7½ بالضبط ينهي الدور.",
         "Then the banker plays against the player's total. Higher total wins the round; 7½ in exactly two cards (a reale) beats a 7½ in more cards, and any other tie goes to the banker.": "ثم يلعب الموزّع ضد مجموع اللاعب. المجموع الأعلى يفوز بالجولة؛ و7½ ببطاقتين بالضبط (رياله) يهزم 7½ ببطاقات أكثر، وأي تعادل آخر يذهب إلى الموزّع.",
-        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "اربح جولات أكثر من خصمك في ست جولات للفوز بالمباراة. والنهاية 3–3 تعادل."
+        "Win more rounds than your opponent in six to win the match. A 3–3 finish is a draw.": "اربح جولات أكثر من خصمك في ست جولات للفوز بالمباراة. والنهاية 3–3 تعادل.",
+        "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds.": "لعبة المقارنة الإيطالية الكلاسيكية للاعبين: اسحب بطاقات لتقترب من 7½ قدر الإمكان دون تجاوزها، وتغلّب على مجموع الموزّع واربح جولات أكثر من ست.",
+        "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.": "اللاعب 2 · اسحب ورقة. ارسم لتقترب من سبعة ونصف. البطاقات الوجهية لا تعد سوى نصف ، وبالتالي فإن عدد البطاقات وحده لا يوضح مدى أمان هذا.",
+        "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.": "اللاعب 2 · اسحب ورقة. ارسم مرة أخرى إذا كان المجموع الحالي يترك مساحة. الذهاب أكثر من سبعة ونصف يفقد على الفور.",
+        "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.": "اللاعب 2 · توقّف. الوقوف للحفاظ على هذا المجموع بدلا من خطر خرق على بطاقة أخرى."
       },
       "client_strings": {
         "title": "سيتي إي ميزو",
@@ -4945,5 +4973,30 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-sette_e_mezzo"
+  "game_addition_request_id_and_secret": "unpublished-example-sette_e_mezzo",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The classic Italian comparing game for two players: draw cards to get as close to 7½ as you can without going bust, beat the banker's total, and win more of the six rounds."
+      },
+      {
+        "text": "Player 2 · Draw a card. Draw to get closer to seven and a half. Face cards count only a half, so the number of cards alone does not tell how safe this is.",
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "text": "Player 2 · Draw a card. Draw again if the current total leaves room. Going over seven and a half loses immediately.",
+        "move": {
+          "action": "hit"
+        }
+      },
+      {
+        "text": "Player 2 · Stand. Stand to keep this total rather than risk busting on another card.",
+        "move": {
+          "action": "stand"
+        }
+      }
+    ]
+  }
 }

@@ -1356,7 +1356,11 @@
       "game_logic_rules": "شطرنج غاردنر على رقعة خمسة في خمسة. اختر قطعة ووجهتها. يتقدم البيدق مربعاً ويأسر قطرياً ويترقى في الصف الأخير. لا تبييت ولا أخذ بالتجاوز. يفوز من يحقق كش مات. الجمود أو التكرار ثلاثاً أو خمسون نقلة هادئة لكل طرف تعادل. ويحدث التعادل أيضًا عندما لا يملك أي طرف قطعًا كافية لإماتة ملك الخصم.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
-        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "شطرنج غاردنر على رقعة خمسة في خمسة. اختر قطعة ووجهتها. يتقدم البيدق مربعاً ويأسر قطرياً ويترقى في الصف الأخير. لا تبييت ولا أخذ بالتجاوز. يفوز من يحقق كش مات. الجمود أو التكرار ثلاثاً أو خمسون نقلة هادئة لكل طرف تعادل."
+        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "شطرنج غاردنر على رقعة خمسة في خمسة. اختر قطعة ووجهتها. يتقدم البيدق مربعاً ويأسر قطرياً ويترقى في الصف الأخير. لا تبييت ولا أخذ بالتجاوز. يفوز من يحقق كش مات. الجمود أو التكرار ثلاثاً أو خمسون نقلة هادئة لكل طرف تعادل.",
+        "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "كش ملك الملك على لوحة خمسة من خمسة. مع مساحة صغيرة جدا ، يمكن أن تبدأ عمليات الالتقاط واستعادة على الفور.",
+        "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "تقدم مربع واحد البيدق. يمكن لبيدق العدو المجاور الوصول إليه بالفعل قطريا.",
+        "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "يلتقط الأسود من b4 إلى a3. التقاط ملفات التغييرات وإزالة البيدق الأبيض الأول.",
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "البيدق الأبيض يستعيد على a3. البيدق الداعم القريب يسمح لـ White باستعادة المادة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1397,7 +1401,11 @@
       "game_logic_rules": "Gardner-Schach auf 5 mal 5. Wähle Figur und Ziel. Bauern ziehen ein Feld, schlagen diagonal und wandeln auf der letzten Reihe um. Keine Rochade oder en passant. Matt gewinnt. Patt, dreifache Wiederholung oder fünfzig ruhige Züge je Seite ergeben Remis. Die Partie endet auch remis, wenn keine Seite genügend Material zum Mattsetzen hat.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
-        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "Gardner-Schach auf 5 mal 5. Wähle Figur und Ziel. Bauern ziehen ein Feld, schlagen diagonal und wandeln auf der letzten Reihe um. Keine Rochade oder en passant. Matt gewinnt. Patt, dreifache Wiederholung oder fünfzig ruhige Züge je Seite ergeben Remis."
+        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "Gardner-Schach auf 5 mal 5. Wähle Figur und Ziel. Bauern ziehen ein Feld, schlagen diagonal und wandeln auf der letzten Reihe um. Keine Rochade oder en passant. Matt gewinnt. Patt, dreifache Wiederholung oder fünfzig ruhige Züge je Seite ergeben Remis.",
+        "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "Schachmat der König auf dem Fünf-für-fünf-Brett. Mit so wenig Platz, fängt fängt sofort an und fängt wieder an.",
+        "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "Vorrücken der a-pawn ein Quadrat. Der Nachbarfeind Bauer kann es bereits diagonal erreichen.",
+        "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "Schwarz fängt von b4 zu a3. Capturing ändert Dateien und entfernt die erste weiße Bauer.",
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "Whites B-Pawn-Rekapitulationen auf a3. Ein nahegelegener Stützpfahl lässt White das Material wiederherstellen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1438,7 +1446,11 @@
       "game_logic_rules": "Ajedrez Gardner de 5 por 5. Elige pieza y destino. Los peones avanzan una casilla, capturan en diagonal y coronan en la última fila. Sin enroque ni captura al paso. Gana el mate. Ahogado, triple repetición o cincuenta jugadas tranquilas de cada bando son tablas. También hay tablas si ninguno de los dos bandos tiene material suficiente para dar mate.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
-        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "Ajedrez Gardner de 5 por 5. Elige pieza y destino. Los peones avanzan una casilla, capturan en diagonal y coronan en la última fila. Sin enroque ni captura al paso. Gana el mate. Ahogado, triple repetición o cincuenta jugadas tranquilas de cada bando son tablas."
+        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "Ajedrez Gardner de 5 por 5. Elige pieza y destino. Los peones avanzan una casilla, capturan en diagonal y coronan en la última fila. Sin enroque ni captura al paso. Gana el mate. Ahogado, triple repetición o cincuenta jugadas tranquilas de cada bando son tablas.",
+        "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "Jaque mate el rey en la tabla de cinco por cinco. Con tan poco espacio, capturas y retoques pueden comenzar inmediatamente.",
+        "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "Avance el bostezo de un cuadrado. El peón enemigo vecino ya puede alcanzarlo diagonalmente.",
+        "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "Capturas negras de b4 a a3. Capturar cambia los archivos y elimina el primer peón blanco.",
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "White vuelve a capturar el b-pawn en el a3. Un peón cercano de apoyo permite a White recuperar el material."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1479,7 +1491,11 @@
       "game_logic_rules": "Échecs Gardner sur 5 par 5. Choisissez pièce et destination. Les pions avancent d’une case, capturent en diagonale et se promeuvent au fond. Pas de roque ni de prise en passant. Le mat gagne. Pat, triple répétition ou cinquante coups tranquilles par camp donnent la nulle. La partie est aussi nulle si aucun camp ne dispose de matériel suffisant pour mater.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
-        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "Échecs Gardner sur 5 par 5. Choisissez pièce et destination. Les pions avancent d’une case, capturent en diagonale et se promeuvent au fond. Pas de roque ni de prise en passant. Le mat gagne. Pat, triple répétition ou cinquante coups tranquilles par camp donnent la nulle."
+        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "Échecs Gardner sur 5 par 5. Choisissez pièce et destination. Les pions avancent d’une case, capturent en diagonale et se promeuvent au fond. Pas de roque ni de prise en passant. Le mat gagne. Pat, triple répétition ou cinquante coups tranquilles par camp donnent la nulle.",
+        "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "Vérifiez le roi sur le plateau cinq sur cinq. Avec si peu d'espace, les captures et les reprises peuvent commencer immédiatement.",
+        "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "Avancez le pion un carré. Le pion ennemi voisin peut déjà l'atteindre en diagonale.",
+        "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "Captures noires de b4 à a3. Capturer modifie les fichiers et supprime le premier pion blanc.",
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "White recapture b-pawn sur a3. Un pion support voisin permet à White de récupérer le matériel."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1520,7 +1536,11 @@
       "game_logic_rules": "गार्डनर का 5 गुणा 5 शतरंज। मोहरा और लक्ष्य चुनें। प्यादे एक घर आगे जाते हैं, तिरछा मारते हैं और अंतिम पंक्ति में पदोन्नत होते हैं। कैसलिंग या एन पासां नहीं है। शह-मात जीतती है। गतिरोध, तीन दोहराव या दोनों ओर पचास शांत चालों पर बराबरी होती है। यदि किसी भी पक्ष के पास मात देने के लिए पर्याप्त मोहरे नहीं हैं, तो खेल ड्रॉ होता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
-        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "गार्डनर का 5 गुणा 5 शतरंज। मोहरा और लक्ष्य चुनें। प्यादे एक घर आगे जाते हैं, तिरछा मारते हैं और अंतिम पंक्ति में पदोन्नत होते हैं। कैसलिंग या एन पासां नहीं है। शह-मात जीतती है। गतिरोध, तीन दोहराव या दोनों ओर पचास शांत चालों पर बराबरी होती है।"
+        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "गार्डनर का 5 गुणा 5 शतरंज। मोहरा और लक्ष्य चुनें। प्यादे एक घर आगे जाते हैं, तिरछा मारते हैं और अंतिम पंक्ति में पदोन्नत होते हैं। कैसलिंग या एन पासां नहीं है। शह-मात जीतती है। गतिरोध, तीन दोहराव या दोनों ओर पचास शांत चालों पर बराबरी होती है।",
+        "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "पांच सौ बोर्ड पर राजा की जांच करें. इतने छोटे अंतरिक्ष के साथ, टाइटे और फिर दोबारा शुरू कर सकते हैं.",
+        "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "एक वर्ग में आगे बढ़ते हैं. पड़ोसी दुश्मनी पैदल पहले से ही यह पहुँच सकता है.",
+        "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "ब4 से 3 में काला कैप्चर्स को लगें. सेलेप्स किए गए परिवर्तनों को मिटा देगा तथा प्रथम सफेद पैदल को हटा देगा.",
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "सफेद के सफेद-पिल फिर एक3 पर . एक पास का समर्थन प्यादा व्हाइट को भौतिक वापस दे देता है."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1561,7 +1581,11 @@
       "game_logic_rules": "Xadrez Gardner de 5 por 5. Escolhe peça e destino. Os peões avançam uma casa, capturam na diagonal e promovem na última fila. Sem roque ou captura de passagem. Xeque-mate vence. Afogamento, três repetições ou cinquenta lances tranquilos de cada lado empatam. Também há empate quando nenhum lado tem material suficiente para dar mate.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
-        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "Xadrez Gardner de 5 por 5. Escolhe peça e destino. Os peões avançam uma casa, capturam na diagonal e promovem na última fila. Sem roque ou captura de passagem. Xeque-mate vence. Afogamento, três repetições ou cinquenta lances tranquilos de cada lado empatam."
+        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "Xadrez Gardner de 5 por 5. Escolhe peça e destino. Os peões avançam uma casa, capturam na diagonal e promovem na última fila. Sem roque ou captura de passagem. Xeque-mate vence. Afogamento, três repetições ou cinquenta lances tranquilos de cada lado empatam.",
+        "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "Com tão pouco espaço, capturas e recapturas podem começar imediatamente.",
+        "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "Avance o a-pawn um quadrado. O peão inimigo vizinho já pode alcançá-lo diagonalmente.",
+        "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "Preto capturas de b4 para a3. Capturar muda arquivos e remove o primeiro peão branco.",
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "O peão b do White recupera o material em A3."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1602,7 +1626,11 @@
       "game_logic_rules": "加德纳 5×5 国际象棋。选择棋子和目标格。兵前进一格，斜吃，到底线升变。没有王车易位或吃过路兵。将死获胜。逼和、三次重复或双方各走五十步无吃子无兵步则和棋。 双方子力都不足以将死对手时，也判和棋。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
-        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "加德纳 5×5 国际象棋。选择棋子和目标格。兵前进一格，斜吃，到底线升变。没有王车易位或吃过路兵。将死获胜。逼和、三次重复或双方各走五十步无吃子无兵步则和棋。"
+        "Gardner’s 5 by 5 chess. Select a piece and destination. Pawns advance one square, capture diagonally and promote on the far rank. There is no castling or en passant. Checkmate wins. Stalemate, three repetitions or fifty quiet moves by each side draw.": "加德纳 5×5 国际象棋。选择棋子和目标格。兵前进一格，斜吃，到底线升变。没有王车易位或吃过路兵。将死获胜。逼和、三次重复或双方各走五十步无吃子无兵步则和棋。",
+        "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately.": "5乘5机板上将国王将军将军 空间太小 抓捕和抓捕可以立即开始",
+        "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.": "推进一个单打独斗的方形 邻近的敌人当子已经可以对角到达它",
+        "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.": "黑色捕获从 b4 到 a3. 获取更改文件并删除第一个白当 。",
+        "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.": "白兔的b -bawn回收了A3. 附近一个支持小卒让白兔回收了材料"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1638,5 +1666,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-minichess"
+  "game_addition_request_id_and_secret": "unpublished-example-minichess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the king on the five-by-five board. With so little space, captures and recaptures can start immediately."
+      },
+      {
+        "text": "Advance the a-pawn one square. The neighboring enemy pawn can already reach it diagonally.",
+        "move": {
+          "from": 15,
+          "to": 10,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Black captures from b4 to a3. Capturing changes files and removes the first white pawn.",
+        "move": {
+          "from": 6,
+          "to": 10,
+          "promote": 0
+        }
+      },
+      {
+        "text": "White's b-pawn recaptures on a3. A nearby supporting pawn lets White recover the material.",
+        "move": {
+          "from": 16,
+          "to": 10,
+          "promote": 0
+        }
+      }
+    ]
+  }
 }

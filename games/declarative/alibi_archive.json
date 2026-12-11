@@ -174,7 +174,12 @@
       "game_logic_rules": "Ocho sospechosos tienen distintos símbolos. Examina un expediente para saber si el culpable tiene ese símbolo o acusa a alguien. Una acusación errónea descarta al sospechoso. Gana la primera acusación correcta.",
       "game_ui_rules": "En tu turno, abre un expediente o elige a un sospechoso y confirma la acusación. Cada expediente comprueba el símbolo que muestra. Una marca indica que el culpable tiene el símbolo, un signo menos que no lo tiene y un interrogante que el expediente está cerrado. Los expedientes 4 y 5 repiten los símbolos de los expedientes 1 y 2. Una × marca a un sospechoso descartado por una acusación errónea. Gana la primera acusación correcta.",
       "tutorial_strings": {
-        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Ocho sospechosos tienen distintos símbolos. Examina un expediente para saber si el culpable tiene ese símbolo o acusa a alguien. Una acusación errónea descarta al sospechoso. Gana la primera acusación correcta."
+        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Ocho sospechosos tienen distintos símbolos. Examina un expediente para saber si el culpable tiene ese símbolo o acusa a alguien. Una acusación errónea descarta al sospechoso. Gana la primera acusación correcta.",
+        "The first correct accusation wins.": "Gana la primera acusación correcta.",
+        "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "Jugador 1 · Examinar expediente 1, símbolo 🌙. Su respuesta separa a los sospechosos que tienen la luna de los que carecen de ella. Expediente 1: sin 🌙.",
+        "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "Jugador 2 · Examinar expediente 2, símbolo 🔥. El archivo de incendios prueba una característica diferente. Mantenga sólo sospechosos consistentes con ambas respuestas. Expediente 2: tiene 🔥.",
+        "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "Jugador 1 · Examinar expediente 3, símbolo 🌊. El resultado del agua ahora distingue a los sospechosos restantes. Expediente 3: sin 🌊.",
+        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "Jugador 2 · Sospechoso 3, símbolos: 🔥 → ¿Acusar al sospechoso 3? El sospechoso 3 encaja con las tres pistas. El culpable era el sospechoso 3."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -206,7 +211,12 @@
       "game_logic_rules": "Huit suspects portent des symboles différents. Consultez un dossier pour savoir si le coupable possède ce symbole, ou accusez un suspect. Une accusation erronée élimine publiquement ce suspect. La première bonne accusation gagne.",
       "game_ui_rules": "À votre tour, ouvrez un dossier ou sélectionnez un suspect et confirmez l’accusation. Chaque dossier vérifie le symbole affiché. Une coche indique que le coupable a le symbole, un signe moins qu’il ne l’a pas et un point d’interrogation que le dossier reste fermé. Les dossiers 4 et 5 reprennent les symboles des dossiers 1 et 2. Une × marque un suspect innocenté par une accusation erronée. La première accusation correcte l’emporte.",
       "tutorial_strings": {
-        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Huit suspects portent des symboles différents. Consultez un dossier pour savoir si le coupable possède ce symbole, ou accusez un suspect. Une accusation erronée élimine publiquement ce suspect. La première bonne accusation gagne."
+        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Huit suspects portent des symboles différents. Consultez un dossier pour savoir si le coupable possède ce symbole, ou accusez un suspect. Une accusation erronée élimine publiquement ce suspect. La première bonne accusation gagne.",
+        "The first correct accusation wins.": "La première bonne accusation gagne.",
+        "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "Joueur 1 · Examiner le dossier 1, symbole 🌙. La réponse de la lune sépare les suspects qui ont la lune de ceux qui en ont besoin. Dossier 1 : 🌙 absent.",
+        "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "Joueur 2 · Examiner le dossier 2, symbole 🔥. Le fichier d'incendie teste une autre fonctionnalité. Gardez seulement les suspects cohérents avec les deux réponses. Dossier 2 : 🔥 présent.",
+        "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "Joueur 1 · Examiner le dossier 3, symbole 🌊. Le résultat de l'eau distingue maintenant les suspects restants. Dossier 3 : 🌊 absent.",
+        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "Joueur 2 · Suspect 3, symboles : 🔥 → Accuser le suspect 3 ? Le suspect 3 correspond aux trois indices. Accuser gagne maintenant sans risquer de deviner. Le coupable était le suspect 3."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -238,7 +248,12 @@
       "game_logic_rules": "Acht Verdächtige tragen verschiedene Symbole. Prüfe eine Akte, um zu erfahren, ob der Täter das Symbol hat, oder beschuldige jemanden. Ein falscher Verdacht schließt die Person für alle aus. Die erste richtige Beschuldigung gewinnt.",
       "game_ui_rules": "Öffne in deinem Zug eine Akte oder wähle einen Verdächtigen und bestätige die Beschuldigung. Jede Akte prüft das abgebildete Symbol. Ein Häkchen bedeutet, dass der Täter das Symbol hat, ein Minus, dass es fehlt, und ein Fragezeichen, dass die Akte noch geschlossen ist. Die Akten 4 und 5 wiederholen die Symbole der Akten 1 und 2. Ein × markiert einen durch eine falsche Beschuldigung entlasteten Verdächtigen. Die erste richtige Beschuldigung gewinnt.",
       "tutorial_strings": {
-        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Acht Verdächtige tragen verschiedene Symbole. Prüfe eine Akte, um zu erfahren, ob der Täter das Symbol hat, oder beschuldige jemanden. Ein falscher Verdacht schließt die Person für alle aus. Die erste richtige Beschuldigung gewinnt."
+        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Acht Verdächtige tragen verschiedene Symbole. Prüfe eine Akte, um zu erfahren, ob der Täter das Symbol hat, oder beschuldige jemanden. Ein falscher Verdacht schließt die Person für alle aus. Die erste richtige Beschuldigung gewinnt.",
+        "The first correct accusation wins.": "Die erste richtige Beschuldigung gewinnt.",
+        "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "Spieler 1 · Akte 1 prüfen, Symbol 🌙. Die Antwort trennt die Verdächtigen, die den Mond haben, von denen, die ihn nicht haben. Akte 1: 🌙 fehlt.",
+        "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "Spieler 2 · Akte 2 prüfen, Symbol 🔥. Die Feuerakte testet eine andere Funktion. Halten Sie nur Verdächtige im Einklang mit beiden Antworten. Akte 2: 🔥 vorhanden.",
+        "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "Spieler 1 · Akte 3 prüfen, Symbol 🌊. Das Wasserergebnis unterscheidet nun die verbleibenden Verdächtigen. Akte 3: 🌊 fehlt.",
+        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "Spieler 2 · Verdächtiger 3, Symbole: 🔥 → Verdächtigen 3 beschuldigen? Verdächtiger 3 passt zu allen drei Hinweisen. Jetzt zu beschuldigen gewinnt, ohne eine Vermutung zu riskieren. Verdächtiger 3 war der Täter."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -270,7 +285,12 @@
       "game_logic_rules": "Oito suspeitos têm símbolos diferentes. Consulte um dossiê para saber se o culpado tem o símbolo ou acuse alguém. Uma acusação errada elimina o suspeito. A primeira acusação certa vence.",
       "game_ui_rules": "No seu turno, abra um dossiê ou selecione um suspeito e confirme a acusação. Cada dossiê verifica o símbolo exibido. Um visto indica que o culpado tem o símbolo, um sinal de menos indica que ele não o tem e uma interrogação indica que o dossiê está fechado. Os dossiês 4 e 5 repetem os símbolos dos dossiês 1 e 2. Um × marca um suspeito descartado por uma acusação errada. A primeira acusação correta vence.",
       "tutorial_strings": {
-        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Oito suspeitos têm símbolos diferentes. Consulte um dossiê para saber se o culpado tem o símbolo ou acuse alguém. Uma acusação errada elimina o suspeito. A primeira acusação certa vence."
+        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "Oito suspeitos têm símbolos diferentes. Consulte um dossiê para saber se o culpado tem o símbolo ou acuse alguém. Uma acusação errada elimina o suspeito. A primeira acusação certa vence.",
+        "The first correct accusation wins.": "A primeira acusação certa vence.",
+        "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "Jogador 1 · Consultar dossiê 1, símbolo 🌙. A resposta separa os suspeitos que têm a Lua dos que a faltam. Dossiê 1: sem 🌙.",
+        "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "Jogador 2 · Consultar dossiê 2, símbolo 🔥. O arquivo de incêndio testa um recurso diferente. Manter apenas suspeitos consistentes com ambas as respostas. Dossiê 2: tem 🔥.",
+        "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "Jogador 1 · Consultar dossiê 3, símbolo 🌊. O resultado da água distingue agora os suspeitos restantes. Dossiê 3: sem 🌊.",
+        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "Jogador 2 · Suspeito 3, símbolos: 🔥 → Acusar o suspeito 3? O suspeito 3 encaixa nas três pistas. O culpado era o suspeito 3."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -302,7 +322,12 @@
       "game_logic_rules": "八名嫌疑人拥有不同符号。查看档案可得知犯人是否有该符号，也可直接指认嫌疑人。指认错误会公开排除该人。首个正确指认者获胜。",
       "game_ui_rules": "轮到你时，可以打开一份档案，或选择一名嫌疑人并确认指认。每份档案都核对显示的符号。对勾表示犯人有该符号，减号表示没有，问号表示档案尚未打开。4 号和 5 号档案分别重复 1 号和 2 号档案的符号。× 表示该嫌疑人因错误指认而被排除。第一个正确指认的人获胜。",
       "tutorial_strings": {
-        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "八名嫌疑人拥有不同符号。查看档案可得知犯人是否有该符号，也可直接指认嫌疑人。指认错误会公开排除该人。首个正确指认者获胜。"
+        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "八名嫌疑人拥有不同符号。查看档案可得知犯人是否有该符号，也可直接指认嫌疑人。指认错误会公开排除该人。首个正确指认者获胜。",
+        "The first correct accusation wins.": "首个正确指认者获胜。",
+        "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "玩家 1 · 查看 1 号档案，符号 🌙. 检查月亮文件 答案把月亮的嫌疑人和月亮的缺失者 区分开来 1 号档案：无 🌙。",
+        "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "玩家 2 · 查看 2 号档案，符号 🔥. 火炉档案测试不同的特性,只让嫌疑人与两个答案一致 2 号档案：有 🔥。",
+        "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "玩家 1 · 查看 3 号档案，符号 🌊. 水的结果现在将其余嫌疑人区分开来。 3 号档案：无 🌊。",
+        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "玩家 2 · 3 号嫌疑人，符号：🔥 → 指认 3 号嫌疑人？ 嫌犯3符合所有三个线索 起诉现在赢 毫无冒险 犯人是 3 号嫌疑人。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -334,7 +359,12 @@
       "game_logic_rules": "आठ संदिग्धों के चिह्न अलग हैं। फ़ाइल देखकर जानें कि अपराधी के पास वह चिह्न है या किसी पर आरोप लगाएँ। गलत आरोप उस संदिग्ध को हटा देता है। पहला सही आरोप जीतता है।",
       "game_ui_rules": "अपनी बारी पर एक फ़ाइल खोलें या संदिग्ध चुनकर आरोप की पुष्टि करें। हर फ़ाइल में दिखाए गए चिह्न की जाँच होती है। सही का निशान बताता है कि अपराधी के पास चिह्न है, माइनस बताता है कि वह नहीं है और प्रश्न चिह्न बताता है कि फ़ाइल अभी बंद है। फ़ाइल 4 और 5 में फ़ाइल 1 और 2 के चिह्न दोहराए गए हैं। × उस संदिग्ध को दिखाता है जिसे गलत आरोप के बाद निर्दोष पाया गया। पहला सही आरोप जीतता है।",
       "tutorial_strings": {
-        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "आठ संदिग्धों के चिह्न अलग हैं। फ़ाइल देखकर जानें कि अपराधी के पास वह चिह्न है या किसी पर आरोप लगाएँ। गलत आरोप उस संदिग्ध को हटा देता है। पहला सही आरोप जीतता है।"
+        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "आठ संदिग्धों के चिह्न अलग हैं। फ़ाइल देखकर जानें कि अपराधी के पास वह चिह्न है या किसी पर आरोप लगाएँ। गलत आरोप उस संदिग्ध को हटा देता है। पहला सही आरोप जीतता है।",
+        "The first correct accusation wins.": "पहला सही आरोप जीतता है।",
+        "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "खिलाड़ी 1 · फ़ाइल 1 देखें, चिह्न 🌙. चाँद फ़ाइल की जाँच करें. इसका उत्तर संदेह करता है कि कौन चाँद को कमी है. फ़ाइल 1: 🌙 नहीं है।",
+        "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "खिलाड़ी 2 · फ़ाइल 2 देखें, चिह्न 🔥. आग फ़ाइल एक अलग विशेषता की जाँच करता है. सिर्फ संदेह करते हैं कि दोनों उत्तरों के साथ संगत है. फ़ाइल 2: 🔥 मौजूद है।",
+        "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "खिलाड़ी 1 · फ़ाइल 3 देखें, चिह्न 🌊. पानी का परिणाम अब बाक़ी के संदेहों को अलग करता है । फ़ाइल 3: 🌊 नहीं है।",
+        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "खिलाड़ी 2 · संदिग्ध 3, चिह्न: 🔥 → संदिग्ध 3 पर आरोप लगाएँ? 3 ध्यान रहे 3 संकेतों पर ठीक बैठता है. अब दोष लगने के बिना जीत हासिल करता है. संदिग्ध 3 अपराधी था।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -366,7 +396,12 @@
       "game_logic_rules": "لثمانية مشتبه بهم رموز مختلفة. افحص ملفًا لمعرفة ما إذا كان الجاني يحمل رمزه، أو اتهم مشتبهًا به. يستبعد الاتهام الخاطئ ذلك المشتبه أمام الجميع. يفوز أول اتهام صحيح.",
       "game_ui_rules": "في دورك، افتح ملفًا أو اختر مشتبهًا به وأكّد الاتهام. يتحقق كل ملف من الرمز الظاهر عليه. تعني علامة الصح أن الجاني يحمل الرمز، وتعني علامة الناقص أنه لا يحمله، وتشير علامة الاستفهام إلى أن الملف لم يُفتح. يكرر الملفان 4 و5 رمزي الملفين 1 و2. تشير علامة × إلى مشتبه به استُبعد بعد اتهام خاطئ. يفوز أول اتهام صحيح.",
       "tutorial_strings": {
-        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "لثمانية مشتبه بهم رموز مختلفة. افحص ملفًا لمعرفة ما إذا كان الجاني يحمل رمزه، أو اتهم مشتبهًا به. يستبعد الاتهام الخاطئ ذلك المشتبه أمام الجميع. يفوز أول اتهام صحيح."
+        "Eight suspects have different symbols. Inspect a file to learn whether the culprit has its symbol, or accuse a suspect. A wrong accusation rules that suspect out publicly. The first correct accusation wins.": "لثمانية مشتبه بهم رموز مختلفة. افحص ملفًا لمعرفة ما إذا كان الجاني يحمل رمزه، أو اتهم مشتبهًا به. يستبعد الاتهام الخاطئ ذلك المشتبه أمام الجميع. يفوز أول اتهام صحيح.",
+        "The first correct accusation wins.": "يفوز أول اتهام صحيح.",
+        "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.": "اللاعب 1 · افحص الملف 1، الرمز 🌙. تحقق من ملف القمر. إجابته تفصل المشتبه بهم الذين لديهم القمر عن أولئك الذين يفتقرون إليه. الملف 1: الرمز 🌙 غائب.",
+        "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.": "اللاعب 2 · افحص الملف 2، الرمز 🔥. ملف الحريق يختبر ميزة مختلفة. حافظ على المشتبه بهم فقط بما يتفق مع كلا الأجوبة. الملف 2: الرمز 🔥 موجود.",
+        "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.": "اللاعب 1 · افحص الملف 3، الرمز 🌊. وتميز نتيجة المياه الآن المشتبه بهم المتبقين. الملف 3: الرمز 🌊 غائب.",
+        "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.": "اللاعب 2 · المشتبه به رقم 3، الرموز: 🔥 → هل تتهم المشتبه به رقم 3؟. المشتبه به 3 يناسب كل الأدلة الثلاثة، الإتهام الآن يفوز دون المخاطرة بتخمين الجاني هو المشتبه به رقم 3."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1877,5 +1912,36 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-alibi_archive"
+  "game_addition_request_id_and_secret": "example-package-alibi_archive",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first correct accusation wins."
+      },
+      {
+        "text": "Player 1 · Inspect file 1, symbol 🌙. Check the moon file. Its answer separates suspects who have the moon from those who lack it. File 1: 🌙 is absent.",
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "text": "Player 2 · Inspect file 2, symbol 🔥. The fire file tests a different feature. Keep only suspects consistent with both answers. File 2: 🔥 is present.",
+        "move": {
+          "index": 1
+        }
+      },
+      {
+        "text": "Player 1 · Inspect file 3, symbol 🌊. The water result now distinguishes the remaining suspects. File 3: 🌊 is absent.",
+        "move": {
+          "index": 2
+        }
+      },
+      {
+        "text": "Player 2 · Suspect 3, symbols: 🔥 → Accuse suspect 3? Suspect 3 fits all three clues. Accusing now wins without risking a guess. The culprit was suspect 3.",
+        "move": {
+          "index": 7
+        }
+      }
+    ]
+  }
 }

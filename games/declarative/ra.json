@@ -3537,7 +3537,12 @@
         "Draw tiles into the auction lot, then call an auction and bid your sun tiles to win it.": "اسحب بلاطات إلى مجموعة المزاد، ثم ادعُ إلى مزاد وزايد بألواح الشمس للفوز بها.",
         "How to play Ra": "كيفية لعب را",
         "Monuments and floods score 1 point each, gods score 2 points each, and the most pharaohs earn 5 points.": "النصب والفيضانات نقطة واحدة لكل منها، والآلهة نقطتان لكل منها، وأكثر الفراعنة يكسب 5 نقاط.",
-        "Play with 2 to 4 players.": "العب مع لاعبين إلى 4 لاعبين."
+        "Play with 2 to 4 players.": "العب مع لاعبين إلى 4 لاعبين.",
+        "After three epochs, the most points wins.": "بعد ثلاثة عصور يفوز من لديه أكبر عدد من النقاط.",
+        "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "اللاعب 1 · اسحب بلاطة. رسم لإضافة بلاط إلى الكثير المزاد المشترك. أكبر الكثير هو أكثر قيمة ولكن أيضا أكثر جاذبية لمقدمي العطاءات المتنافسة. P1 سحب: مسلة.",
+        "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "اللاعب 2 · اسحب بلاطة. إضافة بلاط آخر بدلا من الدعوة إلى مزاد. مقارنة الكثير المتزايد مع بلاط الشمس لا تزال متاحة للعطاءات. P2 سحب: إله.",
+        "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "اللاعب 1 · اسحب بلاطة. بعد أربع مجموعات ينتهي العصر وتُحتسب نقاط البلاطات.",
+        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "اللاعب 2 · ادعُ إلى مزاد. زايِد بألواح الشمس على مجموعات بلاطات مصرية وسجّل نقاطًا أكثر من منافسيك في 3 عصور."
       },
       "client_strings": {
         "call_button": "ادعُ إلى مزاد",
@@ -3609,7 +3614,12 @@
         "Draw tiles into the auction lot, then call an auction and bid your sun tiles to win it.": "Zieht Plättchen in das Auktionslos, ruft dann eine Auktion aus und bietet mit euren Sonnenplättchen, um es zu gewinnen.",
         "How to play Ra": "So spielt man Ra",
         "Monuments and floods score 1 point each, gods score 2 points each, and the most pharaohs earn 5 points.": "Monumente und Fluten zählen je 1 Punkt, Götter zählen je 2 Punkte, und die meisten Pharaonen bringen 5 Punkte.",
-        "Play with 2 to 4 players.": "Spielt mit 2 bis 4 Spielern."
+        "Play with 2 to 4 players.": "Spielt mit 2 bis 4 Spielern.",
+        "After three epochs, the most points wins.": "Nach drei Epochen gewinnt, wer die meisten Punkte hat.",
+        "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "Spieler 1 · Ein Plättchen ziehen. Ziehen Sie, um eine Kachel auf die gemeinsame Auktion zu fügen. Eine größere Menge ist wertvoller, aber auch attraktiver für rivalisierende Bieter. P1 zieht: Obelisk.",
+        "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "Spieler 2 · Ein Plättchen ziehen. Fügen Sie eine andere Kachel anstatt rufen Sie eine Auktion. Vergleichen Sie das wachsende Grundstück mit der Sonne Kacheln noch für Gebote zur Verfügung. P2 zieht: Gott.",
+        "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "Spieler 1 · Ein Plättchen ziehen. Nach vier Losen endet die Epoche und die Plättchen werden gewertet.",
+        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "Spieler 2 · Eine Auktion ausrufen. Biete mit deinen Sonnen auf Lose ägyptischer Plättchen und erziele in 3 Epochen mehr Punkte als deine Gegner."
       },
       "client_strings": {
         "call_button": "Eine Auktion ausrufen",
@@ -3681,7 +3691,12 @@
         "Draw tiles into the auction lot, then call an auction and bid your sun tiles to win it.": "Roba fichas para el lote de subasta, luego convoca una subasta y puja con tus fichas de sol para ganarla.",
         "How to play Ra": "Cómo jugar a Ra",
         "Monuments and floods score 1 point each, gods score 2 points each, and the most pharaohs earn 5 points.": "Los monumentos y las inundaciones valen 1 punto cada uno, los dioses valen 2 puntos cada uno, y tener más faraones da 5 puntos.",
-        "Play with 2 to 4 players.": "Juega con 2 a 4 jugadores."
+        "Play with 2 to 4 players.": "Juega con 2 a 4 jugadores.",
+        "After three epochs, the most points wins.": "Después de tres épocas, gana quien tenga más puntos.",
+        "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "Jugador 1 · Robar una ficha. Dibuja para añadir un azulejo al lote de subasta compartida. Un lote más grande es más valioso, pero también más atractivo para los postores rivales. P1 roba: Obelisco.",
+        "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "Jugador 2 · Robar una ficha. Agregue otro azulejo en lugar de llamar a una subasta. Compare el lote creciente con las baldosas de sol todavía disponibles para las ofertas. P2 roba: Dios.",
+        "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "Jugador 1 · Robar una ficha. Después de cuatro lotes, la época termina y se puntúan las fichas.",
+        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "Jugador 2 · Convocar una subasta. Puja con tus soles por lotes de fichas egipcias y anota más puntos que tus rivales en 3 épocas."
       },
       "client_strings": {
         "call_button": "Convocar una subasta",
@@ -3753,7 +3768,12 @@
         "Draw tiles into the auction lot, then call an auction and bid your sun tiles to win it.": "Piochez des tuiles pour le lot d'enchères, puis lancez une enchère et misez vos tuiles soleil pour le remporter.",
         "How to play Ra": "Comment jouer à Ra",
         "Monuments and floods score 1 point each, gods score 2 points each, and the most pharaohs earn 5 points.": "Les monuments et les crues valent 1 point chacun, les dieux valent 2 points chacun, et le plus de pharaons rapporte 5 points.",
-        "Play with 2 to 4 players.": "Jouez à 2 à 4 joueurs."
+        "Play with 2 to 4 players.": "Jouez à 2 à 4 joueurs.",
+        "After three epochs, the most points wins.": "Après trois époques, le plus de points gagne.",
+        "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "Joueur 1 · Piocher une tuile. Dessiner pour ajouter une tuile au lot d'enchères partagé. Un plus grand lot est plus précieux mais aussi plus attrayant pour les soumissionnaires rivaux. P1 pioche : Obélisque.",
+        "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "Joueur 2 · Piocher une tuile. Ajoutez une autre tuile plutôt que d'appeler une vente aux enchères. Comparez le terrain en croissance avec les tuiles solaires encore disponibles pour les offres. P2 pioche : Dieu.",
+        "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "Joueur 1 · Piocher une tuile. Après quatre lots, l'époque se termine et les tuiles sont marquées.",
+        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "Joueur 2 · Lancer une enchère. Enchérissez avec vos soleils pour des lots de tuiles égyptiennes et marquez plus de points que vos rivaux en 3 époques."
       },
       "client_strings": {
         "call_button": "Lancer une enchère",
@@ -3825,7 +3845,12 @@
         "Draw tiles into the auction lot, then call an auction and bid your sun tiles to win it.": "नीलामी लॉट में टाइलें खींचें, फिर नीलामी बुलाएँ और अपने सूरज टाइलों से बोली लगाकर उसे जीतें।",
         "How to play Ra": "रा कैसे खेलें",
         "Monuments and floods score 1 point each, gods score 2 points each, and the most pharaohs earn 5 points.": "स्मारक और बाढ़ प्रत्येक 1 अंक, देवता प्रत्येक 2 अंक, और सबसे ज़्यादा फिरौन 5 अंक देते हैं।",
-        "Play with 2 to 4 players.": "2 से 4 खिलाड़ियों के साथ खेलें।"
+        "Play with 2 to 4 players.": "2 से 4 खिलाड़ियों के साथ खेलें।",
+        "After three epochs, the most points wins.": "तीन युगों के बाद सबसे ज़्यादा अंक वाला जीतता है।",
+        "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "खिलाड़ी 1 · एक टाइल खींचें. साझा स्वादिष्ट बहुत से टाइल जोड़ने के लिए बनाएँ. एक बड़ी बहुत अधिक मूल्यवान है लेकिन और भी अधिक विरोधी को अनुकूल . P1 ने ओबिलिस्क खींचा.",
+        "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "खिलाड़ी 2 · एक टाइल खींचें. सूर्य टाइलों के साथ बढ़ती हुई बहुत सारी संख्या अब भी बोली के लिए उपलब्ध है. P2 ने देवता खींचा.",
+        "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "खिलाड़ी 1 · एक टाइल खींचें. चार लॉट के बाद युग समाप्त होता है और टाइलों के अंक गिने जाते हैं।",
+        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "खिलाड़ी 2 · नीलामी बुलाएँ. अपने सूरजों से मिस्र की टाइलों के लॉट पर बोली लगाएँ और 3 युगों में विरोधियों से ज़्यादा अंक बनाएँ।"
       },
       "client_strings": {
         "call_button": "नीलामी बुलाएँ",
@@ -3897,7 +3922,12 @@
         "Draw tiles into the auction lot, then call an auction and bid your sun tiles to win it.": "Compre peças para o lote de leilão, depois convoque um leilão e dê lances com suas peças de sol para vencê-lo.",
         "How to play Ra": "Como jogar Ra",
         "Monuments and floods score 1 point each, gods score 2 points each, and the most pharaohs earn 5 points.": "Monumentos e enchentes valem 1 ponto cada, deuses valem 2 pontos cada, e ter mais faraós rende 5 pontos.",
-        "Play with 2 to 4 players.": "Jogue com 2 a 4 jogadores."
+        "Play with 2 to 4 players.": "Jogue com 2 a 4 jogadores.",
+        "After three epochs, the most points wins.": "Depois de três épocas, vence quem tiver mais pontos.",
+        "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "Jogador 1 · Comprar uma peça. Desenhar para adicionar um azulejo ao lote de leilão compartilhado. Um lote maior é mais valioso, mas também mais atraente para os licitadores rivais. P1 comprou: Obelisco.",
+        "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "Jogador 2 · Comprar uma peça. Adicione outra telha em vez de chamar um leilão. Compare o lote crescente com as telhas solares ainda disponíveis para as propostas. P2 comprou: Deus.",
+        "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "Jogador 1 · Comprar uma peça. Depois de quatro lotes, a época termina e as peças são pontuadas.",
+        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "Jogador 2 · Convocar um leilão. Dê lances com seus sóis por lotes de peças egípcias e marque mais pontos que seus rivais em 3 épocas."
       },
       "client_strings": {
         "call_button": "Convocar um leilão",
@@ -3969,7 +3999,12 @@
         "Draw tiles into the auction lot, then call an auction and bid your sun tiles to win it.": "抽牌放入竞拍品，然后宣布竞拍并用你的太阳牌出价赢得它。",
         "How to play Ra": "如何玩拉（Ra）",
         "Monuments and floods score 1 point each, gods score 2 points each, and the most pharaohs earn 5 points.": "纪念碑和洪水每张得 1 分，神每张得 2 分，法老最多者得 5 分。",
-        "Play with 2 to 4 players.": "2 至 4 名玩家参加。"
+        "Play with 2 to 4 players.": "2 至 4 名玩家参加。",
+        "After three epochs, the most points wins.": "三个时代结束后，分数最高者获胜。",
+        "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.": "玩家 1 · 抽一张牌. 绘制图来为共享拍卖批次添加一块牌。 更大的块更有价值, 但也对竞争对手更有吸引力 。 P1 抽到方尖碑.",
+        "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.": "玩家 2 · 抽一张牌. 添加另一张瓷砖而不是叫拍卖。 比较不断增长的批量和仍然可供投标的太阳牌。 P2 抽到神.",
+        "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.": "玩家 1 · 抽一张牌. 四个竞拍品结束后，时代结束并计分。",
+        "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.": "玩家 2 · 宣布竞拍. 用你的太阳牌竞拍埃及牌组，在 3 个时代中比对手获得更多分数。"
       },
       "client_strings": {
         "call_button": "宣布竞拍",
@@ -4146,5 +4181,36 @@
       "scores": "Scores"
     },
     "ui_code": "const WORDS = {\"title\": \"Ra\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"{name}\", \"player_line\": \"{name}: {points} points, {tiles} tiles\", \"epoch_label\": \"Epoch {epoch} of 3\", \"lot_label\": \"Auction lot\", \"lot_empty\": \"The lot is empty.\", \"centre_label\": \"Centre suns: {suns}\", \"centre_none\": \"Centre suns: none\", \"deck_label\": \"Tiles left in the deck: {count}\", \"draw_button\": \"Draw a tile\", \"call_button\": \"Call an auction\", \"pass_button\": \"Pass\", \"sun_label\": \"Sun {value}\", \"your_suns\": \"Your suns\", \"tile_monument_pyramid\": \"Pyramid\", \"tile_monument_temple\": \"Temple\", \"tile_monument_sphinx\": \"Sphinx\", \"tile_monument_obelisk\": \"Obelisk\", \"tile_pharaoh\": \"Pharaoh\", \"tile_flood\": \"Flood\", \"tile_god\": \"God\", \"status_draw\": \"Draw a tile into the lot or call an auction.\", \"status_bid\": \"Bid one of your suns or pass.\", \"server_the_game_is_over\": \"the game is over\", \"server_send_draw_call_bid_or_pass\": \"send draw, call, bid or pass\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_do_not_hold_that_sun\": \"you do not hold that sun\", \"board_draw\": \"Draw\", \"board_cell\": \"Square {cell}\", \"clear\": \"Clear selection\", \"offer_amount\": \"Bid {n}\", \"pass\": \"Pass\", \"catalog_value\": \"Sold {played} · value {value}\", \"claim_roof\": \"Claim a palace\", \"market\": \"Place a market stall\", \"palace\": \"Palace {n}\", \"draw_turn\": \"{name} · Build the lot\", \"bid_turn\": \"{name} · Bid or pass\", \"lot_number\": \"Lot {n} of 4\", \"hand_suns\": \"Your suns: {suns}\", \"drew_tile\": \"{name} drew {tile}\", \"last_call\": \"{name} called the auction\", \"last_bid\": \"{name} bid {n}\", \"last_pass\": \"{name} passed\", \"leading_bid\": \"Leading bid: {name} · {n}\", \"no_bid\": \"No bids yet\", \"lot_won\": \"{name} won the lot with {n}\", \"lot_discarded\": \"All passed · Lot discarded\", \"score_change\": \"Epoch scored\", \"scores\": \"Scores\"};\n\nconst TILES = [\n  ['monument_pyramid', '▲', 'monument'], ['monument_temple', '▲', 'monument'],\n  ['monument_sphinx', '▲', 'monument'], ['monument_obelisk', '▲', 'monument'],\n  ['pharaoh', '♛', 'pharaoh'], ['flood', '≈', 'flood'], ['god', '✦', 'god'],\n];\nconst tileInfo = id => TILES[id < 16 ? id % 4 : id < 24 ? 4 : id < 32 ? 5 : 6];\nconst GROUPS = [TILES[0], ...TILES.slice(4)];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const scene = {pieces: [], labels: [], controls: []};\n    if (!view) return {scene};\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const name = (seat, limit = 16) => {\n      const full = state.players?.find(player => player.player_index === seat)?.name ||\n        state.players?.[seat]?.name || String(seat + 1);\n      const chars = Array.from(full);\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : full;\n    };\n    const label = (id, text, x, y, font_size = 18, color = '#fff2da') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const over = state.status === 'over' || view.epoch > 3;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.turnSeat;\n    const bidding = view.phase === 'bid';\n    const choices = active ? view.choices : [];\n    const who = name(view.turnSeat);\n    const winner = view.winners[0];\n\n    label('turn', over ? t(view.winners.length === 1 ? 'wins' : 'tie', {name: name(winner)}) :\n      t(bidding ? 'bid_turn' : 'draw_turn', {name: who}), 16, 12, 23, '#ffe2a1');\n    label('epoch', t('epoch_label', {epoch: Math.min(3, view.epoch)}), 16, 47);\n    if (!over) label('lot_number', t('lot_number', {n: view.lotsDone + 1}), 250, 47);\n    label('deck', t('deck_label', {count: view.deckSize}), 16, 74, 17);\n    label('centre', view.centre.length ? t('centre_label', {suns: view.centre.join(' · ')}) :\n      t('centre_none'), 16, 99, 17);\n\n    const last = view.lastAction;\n    if (last) {\n      let feedback;\n      if (last.winner !== undefined) {\n        feedback = last.winner < 0 ? t('lot_discarded') :\n          t('lot_won', {name: name(last.winner), n: last.winningSun});\n      } else if (last.action === 'draw') {\n        feedback = t('drew_tile', {name: name(last.seat), tile: t('tile_' + tileInfo(last.value)[0])});\n      } else {\n        feedback = t('last_' + last.action, {name: name(last.seat), n: last.value});\n      }\n      label('feedback', feedback, 16, 127, 18, '#ffe2a1');\n    }\n\n    if (!over) {\n      const leader = view.bids.reduce((best, sun, i) =>\n        sun !== null && (best < 0 || sun > view.bids[best]) ? i : best, -1);\n      label('lot', bidding ? (leader < 0 ? t('no_bid') :\n        t('leading_bid', {name: name(view.bidOrder[leader]), n: view.bids[leader]})) :\n        (view.lot.length ? t('lot_label') : t('lot_empty')), 16, 158);\n      view.lot.forEach((id, i) => {\n        const [key, icon, type] = tileInfo(id);\n        const x = 76 + i * 134;\n        const title = t('tile_' + key);\n        scene.pieces.push({id: 'tile_' + id, type, board: 'main', position: {x, y: 211},\n          text: icon, aria_label: title});\n        label('tile_name_' + i, title, x - 54, 242, 16);\n      });\n      if (view.suns !== null) {\n        label('hand', t('hand_suns', {suns: view.suns.join(' · ') || '—'}), 16, 273);\n      }\n    }\n\n    const gained = last?.gained;\n    if (!over) GROUPS.forEach(([, icon], i) =>\n      label('category_' + i, icon, 204 + i * 38, 302, 19, '#ffe2a1'));\n    label('score_heading', t(gained ? 'score_change' : 'scores'), 16, 302, 16, '#ffe2a1');\n    view.points.forEach((points, seat) => {\n      const y = 332 + seat * 27;\n      const color = (!over && seat === view.turnSeat) || (over && view.winners.includes(seat)) ?\n        '#ffe2a1' : '#fff2da';\n      label('player_' + seat, (seat + 1) + ' · ' + name(seat, 10), 16, y, 15, color);\n      label('points_' + seat, String(points), 169, y, 18, color);\n      if (!over) {\n        const counts = {monument: 0, pharaoh: 0, flood: 0, god: 0};\n        view.collected[seat].forEach(id => counts[tileInfo(id)[2]]++);\n        GROUPS.forEach(([, , kind], i) =>\n          label('count_' + seat + '_' + kind, String(counts[kind]), 204 + i * 38, y, 17));\n      }\n      if (gained) {\n        const delta = gained[seat];\n        label('delta_' + seat, '(' + (delta > 0 ? '+' : '') + delta + ')', over ? 204 : 361, y, 17, color);\n      }\n    });\n\n    const moves = new Map();\n    for (const choice of choices) {\n      const bid = choice.action === 'bid';\n      const id = bid ? 'bid_' + choice.sun : choice.action;\n      const caption = bid ? t('offer_amount', {n: choice.sun}) : t(choice.action + '_button');\n      moves.set(id, choice);\n      scene.controls.push({id, label: caption, kind: 'button'});\n    }\n    const move = message.event?.type === 'tap' ? moves.get(message.event.id) : undefined;\n    return move ? {scene, make_move: move} : {scene};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "After three epochs, the most points wins."
+      },
+      {
+        "text": "Player 1 · Draw a tile. Draw to add a tile to the shared auction lot. A bigger lot is more valuable but also more attractive to rival bidders. P1 drew Obelisk.",
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "text": "Player 2 · Draw a tile. Add another tile rather than calling an auction. Compare the growing lot with the sun tiles still available for bids. P2 drew God.",
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "text": "Player 1 · Draw a tile. After four lots, the epoch ends and tiles are scored.",
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "text": "Player 2 · Call an auction. Bid your sun tiles for lots of Egyptian tiles and score the most points over 3 epochs.",
+        "move": {
+          "action": "call"
+        }
+      }
+    ]
   }
 }

@@ -832,7 +832,11 @@
       "game_ui_rules": "اختر رمي النرد في دورك. تعرض اللوحة نتيجة آخر رمية وأثرها في الرصيد، ورصيد كل لاعب مرقّم واليوم الذي وصل إليه.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "يوم الصفقة لا يكون حلواً إلا إذا احتفظت بالأربعة لتخاطر بها.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "يوم القبض: تجوّل في أيام شهر واحد — فواتير ومكاسب مفاجئة وصفقات حلوة — واقبض راتبك في اليوم 31، واختم بأمتلأ محفظة.",
+        "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "اللاعب 1 · ارمِ. لفة للمضي قدما على طول التقويم. يحدد اليوم الذي تم الوصول إليه ما إذا كان اللاعب يكسب نقودًا أو يواجه فاتورة أو يمكنه شراء صفقة. رمى P1 وحصل على 2. 16 $ · اليوم 2.",
+        "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "اللاعب 2 · ارمِ. يسافر اللاعب الآخر بشكل مستقل خلال الشهر. قارن النقد المتاح مع الفواتير القادمة قبل شراء الصفقة. رمى P2 وحصل على 2. 16 $ · اليوم 2.",
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "اللاعب 1 · ارمِ. فإذا بلغت اليوم 31 أو تجاوزته انتهى الشهر بالنسبة إليك: اقبض راتباً قدره 15 دولاراً وانتظر عند يوم القبض ريثما ينهي الآخرون."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -877,7 +881,11 @@
       "game_ui_rules": "Wähle in deinem Zug Würfeln. Der Plan zeigt den letzten Wurf mit seiner Auswirkung auf das Geld sowie den Geldbetrag und den Tag jedes nummerierten Spielers.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "Ein Geschäftstag ist nur süß, wenn du die 4 $ zum Einsetzen behalten hast.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "Pay Day: Würfle dich durch die Tage eines Monats — Rechnungen, Glücksfälle und süße Geschäfte — kassiere am 31. dein Gehalt und ende mit der vollsten Geldbörse.",
+        "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "Spieler 1 · Würfeln. Rollen Sie, um entlang des Kalenders voran. Der erreichte Tag bestimmt, ob der Spieler Geld gewinnt, eine Rechnung vornimmt oder einen Deal kaufen kann. P1 würfelt 2. 16 $ · Tag 2.",
+        "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "Spieler 2 · Würfeln. Der andere Spieler reist unabhängig durch den Monat. Vergleichen Sie verfügbare Bargeld mit bevorstehenden Rechnungen vor dem Kauf eines Deals. P2 würfelt 2. 16 $ · Tag 2.",
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Spieler 1 · Würfeln. Erreiche oder überschreite Tag 31, und der Monat endet für dich: Kassiere ein Gehalt von 15 $ und warte am Zahltag, während die anderen fertig werden."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -922,7 +930,11 @@
       "game_ui_rules": "En tu turno, pulsa Tirar. El tablero muestra la última tirada, su efecto en el dinero y el saldo y el día de cada jugador numerado.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "Un día de trato solo es dulce si guardaste los 4 $ para apostar.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "Pay Day: avanza por los días de un mes — facturas, golpes de suerte y tratos dulces — cobra tu sueldo el día 31, y termina con la cartera más llena.",
+        "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "Jugador 1 · Tirar. El día que se alcance determina si el jugador gana dinero en efectivo, se enfrenta a una factura o puede comprar un trato. P1 sacó 2. 16 $ · Día 2.",
+        "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "Jugador 2 · Tirar. El otro jugador viaja independientemente durante todo el mes. Comparar el efectivo disponible con las próximas facturas antes de comprar un trato. P2 sacó 2. 16 $ · Día 2.",
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Jugador 1 · Tirar. Llega o pasa el día 31 y el mes termina para ti: cobra un sueldo de 15 $ y espera en el Día de Pago mientras los demás terminan."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -967,7 +979,11 @@
       "game_ui_rules": "À votre tour, sélectionnez Lancer. Le plateau montre le dernier lancer, son effet sur le solde et l’argent et la position de chaque joueur numéroté.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "Un jour d'affaires n'est doux que si vous avez gardé les 4 $ à miser.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "Pay Day : avancez à travers les jours d'un mois — factures, aubaines et bonnes affaires — touchez votre salaire le jour 31, et finissez avec le portefeuille le plus plein.",
+        "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "Joueur 1 · Lancer. Roulez pour avancer le long du calendrier. La journée atteinte détermine si le joueur gagne de l'argent, fait face à une facture ou peut acheter une affaire. P1 a fait 2. 16 $ · Jour 2.",
+        "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "Joueur 2 · Lancer. L'autre joueur voyage de façon indépendante tout au long du mois. Comparez l'argent disponible avec les factures à venir avant d'acheter une affaire. P2 a fait 2. 16 $ · Jour 2.",
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Joueur 1 · Lancer. Atteignez ou dépassez le jour 31 et le mois se termine pour vous : touchez un salaire de 15 $ et attendez au Jour de Paie pendant que les autres finissent."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -1012,7 +1028,11 @@
       "game_ui_rules": "अपनी बारी में पासा फेंकें। बोर्ड पिछली फेंक और उसका नकद असर दिखाता है, साथ ही हर क्रमांकित खिलाड़ी की नकद राशि और दिन भी।",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "सौदे वाला दिन तभी मीठा है जब आपने लगाने के 4 $ बचा रखे हों।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "पे डे: एक महीने के दिनों में घूमें — बिल, अचानक लाभ और मीठे सौदे — 31वें दिन अपनी तनख्वाह लें, और सबसे भरे बटुए के साथ समाप्त करें।",
+        "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "खिलाड़ी 1 · पासा फेंकें. पंचांग के साथ आगे बढ़ने के लिए रोल. दिन यह निर्धारित करता है कि खिलाड़ी कैश प्राप्त करें या एक बिल खरीदें. P1 के पासे पर 2 आया. $16 · दिन 2.",
+        "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "खिलाड़ी 2 · पासा फेंकें. अन्य खिलाड़ी महीने में स्वतंत्र रूप से यात्रा करते हैं । P2 के पासे पर 2 आया. $16 · दिन 2.",
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "खिलाड़ी 1 · पासा फेंकें. दिन 31 पर पहुँचें या पार करें और महीना आपके लिए खत्म: 15 $ तनख्वाह लें और पे डे पर इंतज़ार करें जबकि बाकी समाप्त करें।"
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -1057,7 +1077,11 @@
       "game_ui_rules": "No seu turno, selecione Lançar. O tabuleiro mostra a última jogada, seu efeito no saldo e o dinheiro e o dia de cada jogador numerado.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "Um dia de negócio só é doce se guardou os 4 $ para apostar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "Pay Day: role pelos dias de um mês — contas, ganhos inesperados e bons negócios — receba o seu salário no dia 31, e termine com a carteira mais cheia.",
+        "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "Jogador 1 · Rolar. Role para avançar ao longo do calendário. O dia alcançado determina se o jogador ganha dinheiro, enfrenta uma conta ou pode comprar um acordo. P1 tirou 2. 16 $ · Dia 2.",
+        "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "Jogador 2 · Rolar. O outro jogador viaja independentemente durante o mês. Compare o dinheiro disponível com as contas próximas antes de comprar um acordo. P2 tirou 2. 16 $ · Dia 2.",
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "Jogador 1 · Rolar. Alcance ou passe o dia 31 e o mês termina para si: receba um salário de 15 $ e espere no Dia de Pagamento enquanto os outros terminam."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -1102,7 +1126,11 @@
       "game_ui_rules": "轮到你时选择掷骰子。棋盘显示上次掷骰结果及现金变化，以及各编号玩家的现金和所在日期。",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "只有留着 4 元本钱，买卖日才是甜的。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet.": "发薪日：掷骰走过一个月的每一天——账单、横财和好买卖——在第 31 天领工资，以最鼓的钱包结束。",
+        "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.": "玩家 1 · 掷骰. 滚动以沿着日历前进。 到达的一天决定玩家是现金还是面面值账单还是可以买到交易 。 P1 掷出 2 点. $16 · 第 2 天.",
+        "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.": "玩家 2 · 掷骰. 其它玩家在整个月份独立旅行。 将可用现金与即将到来的账单进行比较, 然后再购买交易 。 P2 掷出 2 点. $16 · 第 2 天.",
+        "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.": "玩家 1 · 掷骰. 到达或越过第 31 天，你的月份结束：领取 15 元工资，在发薪日等待其他人完成。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -1343,5 +1371,30 @@
       "wallet": "${cash} · {location}"
     },
     "ui_code": "const WORDS = {\"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"turn_now\": \"{name}, roll the die\", \"turn_for\": \"{name} is next\", \"resigned\": \"You resigned\", \"timed_out\": \"Time ran out\", \"match_ended\": \"Match ended\", \"die_result\": \"Rolled {n}\", \"rolled\": \"{name} rolled {n}\", \"salary_result\": \"Pay Day · Salary +${amount}\", \"bill_result\": \"Day {day} · Bill −${amount}\", \"windfall_result\": \"Day {day} · Windfall +${amount}\", \"deal_result\": \"Day {day} · Deal profit +${amount}\", \"missed_deal\": \"Day {day} · Deal needs $4\", \"quiet_result\": \"Day {day} · Cash unchanged\", \"goal\": \"Most cash at month’s end wins\", \"start\": \"Everyone starts with $12\", \"month_over\": \"Everyone reached Pay Day\", \"turn_limit\": \"Turn limit reached\", \"bill_key\": \"Bill\", \"windfall_key\": \"Windfall\", \"deal_key\": \"Deal\", \"endpoint_key\": \"Endpoints\", \"start_day\": \"Start\", \"pay_day\": \"Pay Day\", \"day\": \"Day {day}\", \"day_event\": \"Day {day} · {event}\", \"position\": \"{name} · {location}\", \"wallet\": \"${cash} · {location}\"};\n\nconst COLORS = ['#ffd993', '#a6d5ef', '#dfc8fa', '#ffc3b6'];\nconst DAY_MARKS = {bill: '−', windfall: '+', deal: '*'};\nconst TRACK = Array.from({length: 32}, (_, day) => {\n  const row = Math.floor(day / 8);\n  const col = day % 8;\n  return {x: 33 + (row % 2 ? 7 - col : col) * 51, y: 169 + row * 58};\n});\n\nfunction pawnPosition(day, seat) {\n  const {x, y} = TRACK[day];\n  return {x: x - 19.5 + seat * 13, y: y + 16};\n}\n\nfunction shortName(name) {\n  let width = 0;\n  const letters = Array.from(name);\n  for (const [index, letter] of letters.entries()) {\n    width += letter.codePointAt(0) >= 0x2e80 ? 2 : 1;\n    if (width > 13) return letters.slice(0, index).join('') + '…';\n  }\n  return name;\n}\n\nfunction dayKind(day) {\n  if (day === 0 || day === 31) return 'endpoint';\n  return ['quiet', 'bill', 'windfall', 'deal', 'bill', 'quiet'][day % 6];\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const names = state.players.map(player => player.name);\n    const over = view.over || state.status === 'over';\n    const roll = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat && view.options.find(move => move.go);\n    const scene = {labels: [], pieces: [], controls: [], paths: []};\n    const label = (id, text, x, y, font_size, color = '#fff4e3') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, text, extra = {}) =>\n      scene.pieces.push({id, type, position, text, board: 'main', actions: [], ...extra});\n\n    let status = t(roll ? 'turn_now' : 'turn_for', {name: shortName(names[view.seat])});\n    if (view.over) {\n      status = view.draw ? t('draw') : t('wins', {name: shortName(names[view.winner])});\n    } else if (over) {\n      const reason = state.end_reason;\n      const resigned = reason === 'player_left' && state.local_play_mode === 'computer';\n      status = t(resigned ? 'resigned' : reason === 'timed_out' ? 'timed_out' : 'match_ended');\n    }\n    label('status', status, 13, 10, 24);\n\n    const last = view.last_move;\n    if (last) {\n      const day = view.pos[last.seat];\n      const kind = day === 31 ? 'salary' : dayKind(day);\n      piece('die', 'die', {x: 31, y: 74}, '', {\n        die_value: last.roll,\n        aria_label: t('die_result', {n: last.roll}),\n        animation: {kind: 'roll', key: 'roll_' + view.plies_left},\n      });\n      label('last_roll', t('rolled', {name: shortName(names[last.seat]), n: last.roll}),\n        59, 44, 20, COLORS[last.seat]);\n      const event = kind === 'deal' && last.cash_delta === 0 ? 'missed_deal' : kind + '_result';\n      label('last_result', t(event, {day, amount: Math.abs(last.cash_delta)}), 59, 73, 18);\n    } else if (!over) {\n      label('goal', t('goal'), 13, 48, 20);\n      label('start', t('start'), 13, 77, 18);\n    }\n\n    const finishedMonth = view.done.every(Boolean);\n    if (view.over) label('finish', t(finishedMonth ? 'month_over' : 'turn_limit'), 13, 108, 18);\n    else {\n      for (const [i, kind] of ['bill', 'windfall', 'deal', 'endpoint'].entries()) {\n        const x = 16 + i * 101;\n        piece('key_' + kind, kind + '_key', {x, y: 122}, DAY_MARKS[kind] || '');\n        label('legend_' + kind, t(kind + '_key'), x + 11, 108, 18);\n      }\n    }\n\n    scene.paths.push({id: 'route', points: TRACK, color: '#b3bb9e', width: 4});\n    for (const [day, point] of TRACK.entries()) {\n      const kind = dayKind(day);\n      const dayLabel = day === 0 ? t('start_day') : day === 31 ? t('pay_day') : t('day', {day});\n      piece('day_' + day, kind, point, String(day) + (DAY_MARKS[kind] || ''), {\n        selected: last != null && view.pos[last.seat] === day,\n        aria_label: kind === 'endpoint' || kind === 'quiet' ? dayLabel :\n          t('day_event', {day, event: t(kind + '_key')}),\n      });\n    }\n\n    view.pos.forEach((day, seat) => {\n      const position = pawnPosition(day, seat);\n      const dayLabel = day === 0 ? t('start_day') : day === 31 ? t('pay_day') : t('day', {day});\n      piece('pawn_' + seat, 'pawn_' + seat, position, String(seat + 1), {\n        aria_label: t('position', {name: names[seat], location: dayLabel}),\n      });\n      const x = 17 + (seat % 2) * 204;\n      const y = 385 + Math.floor(seat / 2) * 61;\n      piece('seat_' + seat, 'seat_' + seat, {x: x + 9, y: y + 14}, String(seat + 1));\n      label('player_' + seat, shortName(names[seat]), x + 25, y, 21, COLORS[seat]);\n      label('wallet_' + seat, t('wallet', {cash: view.cash[seat], location: dayLabel}),\n        x + 25, y + 27, 18);\n    });\n\n    if (roll) scene.controls.push({id: 'roll', kind: 'button', label: t('go_word')});\n    const event = message.event;\n    return {scene, ...(roll && event?.type === 'tap' && event.id === 'roll' ? {make_move: roll} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const last = view.last_move;\n    if (!last) return [];\n    const distance = view.pos[last.seat] - last.from;\n    return [{\n      piece_id: 'pawn_' + last.seat,\n      duration_ms: distance * 100,\n      path: Array.from({length: distance + 1}, (_, offset) => ({\n        board: 'main', position: pawnPosition(last.from + offset, last.seat),\n      })),\n    }];\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const BUDGET=200;function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=h*31+s.charCodeAt(i)>>>0}return h}function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function spin(state,ctx,salt,n){if(state.random_dice)return Math.floor(ctx.random()*n);const text=ctx.players.map(p=>p.id).join(\"|\")+\"|\"+state.plies+\"|\"+state.seat+salt;return hashStr(text)%n}function eventOf(day){const kind=day*7%6;if(kind===0||kind===5)return[0,0];if(kind===1||kind===4)return[1,day%4+2];if(kind===2)return[2,day%5+2];return[3,4]}function legalMoves(state){if(state.over||state.done[state.seat])return[];return[{go:true}]}function sameMove(a,b){return a.go===b.go}function finish(st,ctx){const top=Math.max(...st.cash);const winners=st.cash.map((v,i)=>v===top?i:-1).filter(i=>i>=0);st.over=true;if(winners.length>1){st.draw=true;return{state:st,turn:null,payouts:settle(null,ctx)}}st.winner=winners[0];return{state:st,turn:null,payouts:settle(ctx.players[winners[0]].id,ctx)}}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{pos:state.pos,cash:state.cash,done:state.done,...state.last_move?{last_move:state.last_move}:{},seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,plies_left:BUDGET-state.plies,options:yourSeat===state.seat?legalMoves(state):[]}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Pay Day: roll through the days of one month — bills, windfalls and sweet deals — collect your salary on day 31, and finish with the fullest wallet."
+      },
+      {
+        "text": "Player 1 · Roll. Roll to advance along the calendar. The day reached determines whether the player gains cash, faces a bill or can buy a deal. P1 rolled 2. $16 · Day 2.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "Player 2 · Roll. The other player travels independently through the month. Compare available cash with upcoming bills before buying a deal. P2 rolled 2. $16 · Day 2.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "Player 1 · Roll. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish.",
+        "move": {
+          "go": true
+        }
+      }
+    ]
   }
 }

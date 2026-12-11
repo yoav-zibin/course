@@ -1174,7 +1174,11 @@
       "game_ui_rules": "رقم بطلك يطابق الرقم في حصيلة الذهب. اضغط على غرفة خضراء أو اسحب بطلك إليها. لقضاء دورك في المكان نفسه، اختر «ابقَ في هذه الغرفة». تشير الدوائر الذهبية إلى الكنوز المتاحة والرمز البنفسجي إلى الوحش. يحدد الإطار الذهبي آخر وجهة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "The monster walks the same patrol forever — count its steps.": "الوحش يسير في الدورية نفسها إلى الأبد — عُدّ خطواته."
+        "The monster walks the same patrol forever — count its steps.": "الوحش يسير في الدورية نفسها إلى الأبد — عُدّ خطواته.",
+        "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "مهمة البطل: انزل إلى الزنزانة الصغيرة، واجمع الذهب، وتفادَ الوحش الجوّال — وانسلّ من المخرج بما لا يقل عن 20 ذهباً.",
+        "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "اللاعب 1 · اذهب إلى 12. اختر غرفة على الطريق نحو الكنز. قارن حيث الوحش سوف دورية قبل الالتزام بهذه الخطوة.",
+        "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "اللاعب 2 · اذهب إلى 12. يمكن لكلا الأبطال دخول نفس الغرفة. لا تزال وجهاتهم التالية مهمة لأن الكنز يجمعه اللاعب الذي يصل إليه.",
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "اللاعب 1 · الغرفة 24، 15 ذهب. فإذا انتهيت على مربع كنز فالذهب لك، مرة واحدة فقط."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -1211,7 +1215,11 @@
       "game_ui_rules": "Die Nummer deines Helden steht auch in der Goldanzeige. Tippe auf einen grünen Raum oder ziehe deinen Helden dorthin. Wähle In diesem Raum bleiben, wenn du dich nicht bewegen willst. Goldkreise zeigen freie Schätze und das violette Symbol markiert das Monster. Der goldene Rand zeigt das letzte Ziel.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "The monster walks the same patrol forever — count its steps.": "Das Monster läuft für immer dieselbe Patrouille — zähle seine Schritte."
+        "The monster walks the same patrol forever — count its steps.": "Das Monster läuft für immer dieselbe Patrouille — zähle seine Schritte.",
+        "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "HeroQuest: Steige in den kleinen Kerker hinab, schnapp dir das Gold, weiche dem wandernden Monster aus — und schlüpfe mit mindestens 20 Gold zum Ausgang hinaus.",
+        "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "Spieler 1 · Nach 12 gehen. Wählen Sie einen Raum auf einer Route in Richtung Schatz. Vergleichen Sie, wo das Monster patrouillieren wird, bevor Sie sich zu bewegen.",
+        "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "Spieler 2 · Nach 12 gehen. Beide Helden können in den gleichen Raum. Ihre nächsten Ziele noch wichtig, weil Schatz wird von dem Spieler, der es erreicht gesammelt.",
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Spieler 1 · Raum 24, 15 Gold. Ende auf einem Schatzfeld, und das Gold gehört dir, nur einmal."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -1248,7 +1256,11 @@
       "game_ui_rules": "El número de tu héroe coincide con el marcador de oro. Toca una sala verde o arrastra allí a tu héroe. Para pasar el turno sin moverte, elige Quedarse en esta sala. Los círculos dorados indican tesoros sin recoger y el símbolo morado señala al monstruo. El borde dorado marca el último destino.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "The monster walks the same patrol forever — count its steps.": "El monstruo recorre la misma patrulla para siempre — cuenta sus pasos."
+        "The monster walks the same patrol forever — count its steps.": "El monstruo recorre la misma patrulla para siempre — cuenta sus pasos.",
+        "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "HeroQuest: adéntrate en la pequeña mazmorra, coge el oro, esquiva al monstruo errante — y sal por la salida con al menos 20 de oro.",
+        "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "Jugador 1 · Ir a 12. Elija una habitación en una ruta hacia el tesoro. Compare donde el monstruo patrullará antes de comprometerse con el movimiento.",
+        "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "Jugador 2 · Ir a 12. Ambos héroes pueden entrar en la misma habitación. Sus siguientes destinos siguen siendo importantes porque el tesoro es recogido por el jugador que lo alcanza.",
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Jugador 1 · Sala 24, 15 de oro. Termina en una casilla de tesoro y el oro es tuyo, una sola vez."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -1285,7 +1297,11 @@
       "game_ui_rules": "Le numéro de votre héros figure aussi au compteur d’or. Touchez une salle verte ou faites-y glisser votre héros. Pour passer votre tour sur place, choisissez Rester dans cette salle. Les cercles dorés indiquent les trésors disponibles et le symbole violet signale le monstre. Le contour doré indique la dernière destination.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "The monster walks the same patrol forever — count its steps.": "Le monstre parcourt la même patrouille pour toujours — comptez ses pas."
+        "The monster walks the same patrol forever — count its steps.": "Le monstre parcourt la même patrouille pour toujours — comptez ses pas.",
+        "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "HeroQuest : plongez dans le petit donjon, ramassez l'or, évitez le monstre errant — et sortez par la sortie avec au moins 20 d'or.",
+        "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "Joueur 1 · Aller en 12. Choisissez une chambre sur un itinéraire vers le trésor. Comparez où le monstre patrouillera avant de s'engager dans le déplacement.",
+        "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "Joueur 2 · Aller en 12. Les deux héros peuvent entrer dans la même pièce. Leurs prochaines destinations comptent encore parce que le trésor est recueilli par le joueur qui l'a atteint.",
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Joueur 1 · Salle 24, 15 or. Terminez sur une case de trésor et l'or est à vous, une seule fois."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -1322,7 +1338,11 @@
       "game_ui_rules": "आपके नायक का नंबर सोने की गिनती में भी दिखता है। हरे कमरे को टैप करें या नायक को वहाँ खींचें। अपनी जगह बारी बिताने के लिए “इसी कमरे में रहें” चुनें। सुनहरे घेरे बाकी खज़ाने दिखाते हैं और बैंगनी निशान राक्षस को दिखाता है। सुनहरा किनारा पिछली मंज़िल दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "The monster walks the same patrol forever — count its steps.": "राक्षस हमेशा वही गश्त चलता है — उसके कदम गिनें।"
+        "The monster walks the same patrol forever — count its steps.": "राक्षस हमेशा वही गश्त चलता है — उसके कदम गिनें।",
+        "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "हीरोक्वेस्ट: छोटे तहखाने में उतरें, सोना बटोरें, घूमते राक्षस से बचें — और कम से कम 20 सोने के साथ निकास से निकल जाएँ।",
+        "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "खिलाड़ी 1 · 12 पर जाएँ. धन के लिए मार्ग पर एक कमरा चुनें. तुलना करें जहां राक्षस आगे बढ़ने से पहले हमला करेगा.",
+        "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "खिलाड़ी 2 · 12 पर जाएँ. हीरो दोनों एक ही कमरे में प्रवेश कर सकते हैं. उनकी अगली मंज़िल अभी भी मामले में फ़र्क है क्योंकि खिलाड़ी इसे प्राप्त करने के लिए इकट्ठा किया जाता है.",
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "खिलाड़ी 1 · कमरा 24, 15 सोना. खज़ाने वाले खाने पर समाप्त करें और सोना आपका है, केवल एक बार।"
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -1359,7 +1379,11 @@
       "game_ui_rules": "O número do herói corresponde ao placar de ouro. Toque numa sala verde ou arraste o herói até lá. Para passar o turno no mesmo lugar, escolha Ficar nesta sala. Os círculos dourados mostram tesouros disponíveis e o símbolo roxo marca o monstro. A borda dourada indica o último destino.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "The monster walks the same patrol forever — count its steps.": "O monstro percorre a mesma patrulha para sempre — conte os seus passos."
+        "The monster walks the same patrol forever — count its steps.": "O monstro percorre a mesma patrulha para sempre — conte os seus passos.",
+        "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "HeroQuest: mergulhe na pequena masmorra, apanhe o ouro, desvie-se do monstro errante — e saia pela saída com pelo menos 20 de ouro.",
+        "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "Jogador 1 · Ir para 12. Escolha um quarto em uma rota para o tesouro. Compare onde o monstro patrulhará antes de se comprometer a se mover.",
+        "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "Jogador 2 · Ir para 12. Ambos os heróis podem entrar na mesma sala. Os seus próximos destinos ainda importam porque o tesouro é coletado pelo jogador que o alcança.",
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "Jogador 1 · Sala 24, 15 de ouro. Termine numa casa de tesouro e o ouro é seu, uma só vez."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -1396,7 +1420,11 @@
       "game_ui_rules": "英雄编号与金币计分栏对应。点按绿色房间，或将英雄拖到那里。若想原地结束回合，请选择“留在此房间”。金色圆圈表示尚未拾取的宝藏，紫色符号表示怪物。金色边框标出上一步的目的地。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "The monster walks the same patrol forever — count its steps.": "怪物永远沿着同一路线巡逻——数好它的步子。"
+        "The monster walks the same patrol forever — count its steps.": "怪物永远沿着同一路线巡逻——数好它的步子。",
+        "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold.": "英雄任务：深入小地牢，抢夺金币，躲开游荡的怪物——带着至少 20 金币从出口溜走。",
+        "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.": "玩家 1 · 走到12. 选择通往宝藏的路线上的房间。 比较怪物在承诺移动前要巡逻的位置 。",
+        "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.": "玩家 2 · 走到12. 两位英雄可以进入同一个房间,他们的下一个目的地仍然重要,因为宝藏是由到达的玩家收集的。",
+        "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.": "玩家 1 · 房间 24，15 金币. 停在宝藏格上，金币归你所有，仅限一次。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -1578,5 +1606,30 @@
       "enter_both": "Room {n}, {gold} gold and a monster"
     },
     "ui_code": "const WORDS = {\"allowance\": \"Choose a green room · up to {n} steps\", \"beat_monster\": \"Monster beaten · +10 gold\", \"draw\": \"It's a draw.\", \"enter_both\": \"Room {n}, {gold} gold and a monster\", \"enter_exit\": \"Move to the exit\", \"enter_gold\": \"Room {n}, {gold} gold\", \"enter_monster\": \"Room {n}, fight the monster\", \"entered_room\": \"{name} entered room {n}\", \"escaped\": \"{name} escaped and won!\", \"exit\": \"Exit\", \"go_label\": \"Go to {n}\", \"goal\": \"Reach the exit with 20 gold\", \"gold_label\": \"{name}: {n} gold\", \"held_room\": \"{name} stayed in room {n}\", \"lost_fight\": \"Back to start · −{n} gold\", \"monster_legend\": \"✦ Monster\", \"replay\": \"Replay\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"start\": \"Start\", \"stay\": \"Stay in this room\", \"took_gold\": \"Treasure +{n} gold\", \"turn_label\": \"Hero {n} · {name}’s turn\", \"wins\": \"{name} wins!\"};\n\nconst WALLS = new Set([8, 14, 15, 21, 27]);\nconst TREASURE = {4: 10, 11: 15, 17: 10, 24: 15, 29: 10, 34: 20};\nconst EXIT = 35;\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      turn != null && state.acting_for_player_index === turn;\n    const over = state.status === 'over';\n    const names = state.players.map(player => Array.from(player.name).slice(0, 12).join(''));\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff5e1') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, extra = {}) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: [], ...extra});\n    const moves = new Map();\n    const source = view.pos[turn];\n    const legal = new Set(active ? view.options.map(move => move.to) : []);\n    const destinations = [...legal].filter(room => room !== source).map(room => 'to_' + room);\n    const last = view.last_move;\n\n    const status = over\n      ? t(view.winner == null ? 'draw' : last?.to === EXIT && view.gold[view.winner] >= 20 && last.seat === view.winner\n        ? 'escaped' : 'wins', {name: names[view.winner]})\n      : state.replay ? t('replay') : t('turn_label', {n: turn + 1, name: names[turn]});\n    label('status', status, 12, 10, 25, '#fce39b');\n    label('instruction', active ? t('allowance', {n: view.allow}) : t('goal'), 12, 43, 20);\n    if (active) label('goal', t('goal'), 12, 70, 17);\n\n    for (let room = 0; room <= EXIT; room++) {\n      const x = 37 + room % 6 * 70;\n      const y = 146 + Math.floor(room / 6) * 63;\n      const wall = WALLS.has(room);\n      const open = legal.has(room) && room !== source;\n      const type = wall ? 'stone' : open ? 'path_active' : room % 2 ? 'path_light' : 'path_dark';\n      if (last?.to === room) piece('last_room', 'last_room', x, y);\n      piece('floor_' + room, type, x, y);\n      if (wall) continue;\n\n      const gold = view.gone.includes(room) ? 0 : (TREASURE[room] ?? 0);\n      const monster = view.monster === room;\n      const special = room === 0 || room === EXIT;\n      const ink = '#1d2533';\n      label('room_' + room, special ? t(room === 0 ? 'start' : 'exit') : String(room),\n        x - 27, y - 26, special ? 15 : 13, ink);\n      if (gold) piece('gold_' + room, 'loot', x + 19, y - 13, String(gold));\n      if (monster) piece('monster', 'monster', x + (gold ? -4 : 17), y - 16, '✦');\n\n      const heroes = view.pos.flatMap((position, seat) => position === room ? [seat] : []);\n      for (const [index, seat] of heroes.entries()) {\n        const draggable = active && seat === turn && destinations.length > 0;\n        const heroX = heroes.length === 1 ? x : x + (index % 2 ? 14 : -14);\n        const heroY = heroes.length <= 2 ? y + 13 : y + (index < 2 ? 3 : 21);\n        piece('hero_' + seat, 'team_' + seat, heroX, heroY, String(seat + 1), {\n          z: seat === turn ? 2 : 1,\n          ...(draggable ? {actions: ['move'], move_targets: destinations} : {}),\n        });\n      }\n\n      if (open) {\n        const id = 'to_' + room;\n        const args = {n: room, gold};\n        const aria = room === EXIT ? t('enter_exit') : monster && gold ? t('enter_both', args)\n          : monster ? t('enter_monster', args) : gold ? t('enter_gold', args) : t('go_label', args);\n        scene.targets.push({id, board: 'main', position: {x, y}, aria_label: aria,\n          color: '#00000000', hit_area: {x: -33, y: -29, width: 66, height: 58}});\n        moves.set(id, {to: room});\n      }\n    }\n\n    names.forEach((name, seat) => {\n      const x = 12 + seat % 2 * 210;\n      const y = 505 + Math.floor(seat / 2) * 30;\n      piece('score_hero_' + seat, 'team_' + seat, x + 12, y + 12, String(seat + 1));\n      label('score_' + seat, t('gold_label', {name, n: view.gold[seat]}), x + 29, y, 16,\n        !over && seat === turn ? '#fce39b' : '#fff5e1');\n    });\n    if (last) {\n      const moveText = t(last.from === last.to ? 'held_room' : 'entered_room',\n        {name: names[last.seat], n: last.to});\n      label('last_move', moveText, 12, 96, 17);\n      const effects = [];\n      if (last.treasure) effects.push(t('took_gold', {n: last.treasure}));\n      if (last.fight === 'win') effects.push(t('beat_monster'));\n      if (last.fight === 'loss') effects.push(t('lost_fight', {n: last.lost_gold}));\n      if (effects.length) label('last_effect', effects.join(' · '), 12, 475, 17, '#fce39b');\n    } else {\n      label('legend', t('monster_legend'), 12, 96, 17);\n    }\n    if (active && legal.has(source)) {\n      scene.controls.push({id: 'stay', kind: 'button', label: t('stay')});\n      moves.set('stay', {to: source});\n    }\n\n    const target = event?.type === 'tap' ? event.id :\n      event?.type === 'drop' && event.piece_id === 'hero_' + turn && destinations.includes(event.target_id)\n        ? event.target_id : null;\n    const move = moves.get(target);\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "HeroQuest: delve the little dungeon, grab the gold, dodge the wandering monster — and slip out of the exit with at least 20 gold."
+      },
+      {
+        "text": "Player 1 · Go to 12. Choose a room on a route toward treasure. Compare where the monster will patrol before committing to the move.",
+        "move": {
+          "to": 12
+        }
+      },
+      {
+        "text": "Player 2 · Go to 12. Both heroes can enter the same room. Their next destinations still matter because treasure is collected by the player who reaches it.",
+        "move": {
+          "to": 12
+        }
+      },
+      {
+        "text": "Player 1 · Room 24, 15 gold. End on a treasure square and the gold is yours, once only.",
+        "move": {
+          "to": 24
+        }
+      }
+    ]
   }
 }

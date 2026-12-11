@@ -1,0 +1,77 @@
+{
+  "game_id": "a80478f8-b0be-4a4a-96aa-fbb5a3427c4c",
+  "name": "Shatar",
+  "server_code_sha256": "d7260a0b56962f6369896f13c199cefa1ac68eec389d3973a2d845e5bcd4c562",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A player wins by checkmating the enemy noyan; stalemate is a draw."
+      },
+      {
+        "text": "Advance the foot soldier on the a-file one square. This gives the piece behind it more room to enter play.",
+        "move": {
+          "from": 48,
+          "to": 40
+        }
+      },
+      {
+        "text": "The opponent answers on the same file. From now on a straight advance can be blocked even if a diagonal capture becomes possible.",
+        "move": {
+          "from": 8,
+          "to": 16
+        }
+      },
+      {
+        "text": "Advance the first foot soldier again. The two sides approach one another a step at a time rather than jumping into immediate contact.",
+        "move": {
+          "from": 40,
+          "to": 32
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "A player wins by checkmating the enemy noyan; stalemate is a draw.": "لاعب يفوز من خلال التحقق من ضجيج العدو؛ استاليمات هو سحب.",
+      "Advance the foot soldier on the a-file one square. This gives the piece behind it more room to enter play.": "تقدم الجندي القدم على مربع واحد ملف. وهذا يعطي قطعة وراء ذلك مساحة أكبر لدخول اللعب.",
+      "The opponent answers on the same file. From now on a straight advance can be blocked even if a diagonal capture becomes possible.": "يجيب الخصم على نفس الملف. من الآن فصاعدا يمكن حظر تقدم مستقيم حتى لو أصبح التقاط قطري ممكنًا.",
+      "Advance the first foot soldier again. The two sides approach one another a step at a time rather than jumping into immediate contact.": "تقدم الجندي القدم الأول مرة أخرى. يقترب الجانبان من بعضهما البعض خطوة بخطوة بدلاً من القفز إلى الاتصال الفوري."
+    },
+    "de": {
+      "A player wins by checkmating the enemy noyan; stalemate is a draw.": "Ein Spieler gewinnt, indem er den Lärm des Feindes kontrolliert; Stalemate ist ein Druck.",
+      "Advance the foot soldier on the a-file one square. This gives the piece behind it more room to enter play.": "Vorrücken Sie den Fußsoldaten auf dem a-Datei ein Quadrat. Dies gibt dem Stück dahinter mehr Raum zum Spiel zu betreten.",
+      "The opponent answers on the same file. From now on a straight advance can be blocked even if a diagonal capture becomes possible.": "Der Gegner antwortet auf derselben Datei. Ab sofort kann ein gerader Fortschritt blockiert werden, auch wenn eine Diagonale möglich wird.",
+      "Advance the first foot soldier again. The two sides approach one another a step at a time rather than jumping into immediate contact.": "Vorrücken Sie den ersten Fuß Soldat wieder. Die beiden Seiten nähern sich einander einen Schritt nach dem anderen, anstatt in unmittelbaren Kontakt zu springen."
+    },
+    "es": {
+      "A player wins by checkmating the enemy noyan; stalemate is a draw.": "Un jugador gana verificando el ruido del enemigo; el stalemate es un reto.",
+      "Advance the foot soldier on the a-file one square. This gives the piece behind it more room to enter play.": "Avance el soldado de pie en el archivo de una plaza. Esto da a la pieza detrás de ella más espacio para entrar en juego.",
+      "The opponent answers on the same file. From now on a straight advance can be blocked even if a diagonal capture becomes possible.": "El oponente responde en el mismo archivo. A partir de ahora, un avance directo puede ser bloqueado incluso si una captura diagonal se hace posible.",
+      "Advance the first foot soldier again. The two sides approach one another a step at a time rather than jumping into immediate contact.": "Avanzar el primer soldado de a pie de nuevo. Los dos lados se acercan uno al otro un paso a la vez en lugar de saltar en contacto inmediato."
+    },
+    "fr": {
+      "A player wins by checkmating the enemy noyan; stalemate is a draw.": "Un joueur gagne en vérifiant le bruit de l'ennemi ; le stalemate est un dessin.",
+      "Advance the foot soldier on the a-file one square. This gives the piece behind it more room to enter play.": "Avancez le soldat du pied sur le carré d'un dossier. Cela donne à la pièce derrière elle plus de place pour entrer dans le jeu.",
+      "The opponent answers on the same file. From now on a straight advance can be blocked even if a diagonal capture becomes possible.": "L'adversaire répond sur le même fichier. Désormais, une avance directe peut être bloquée même si une capture diagonale devient possible.",
+      "Advance the first foot soldier again. The two sides approach one another a step at a time rather than jumping into immediate contact.": "Avancez de nouveau le premier soldat. Les deux côtés s'approchent l'un de l'autre par un pas à la fois plutôt que de sauter en contact immédiat."
+    },
+    "hi": {
+      "A player wins by checkmating the enemy noyan; stalemate is a draw.": "एक खिलाड़ी दुश्मन की धड़कन को चेक करके जीतता है; स्टलेमाट एक ड्राइव है।",
+      "Advance the foot soldier on the a-file one square. This gives the piece behind it more room to enter play.": "पैर के एक वर्ग में एक वर्ग में हथियार को उन्नत करें. यह टुकड़ा इसके पीछे और अधिक कक्ष प्रदान करता है खेलने के लिए.",
+      "The opponent answers on the same file. From now on a straight advance can be blocked even if a diagonal capture becomes possible.": "विरोधी उत्तर एक ही फ़ाइल पर. अब से सीधे पहले से ही रोक दिया जा सकता है तब भी जब एक टाइटैन कैप्चर संभव हो जाता है.",
+      "Advance the first foot soldier again. The two sides approach one another a step at a time rather than jumping into immediate contact.": "दो तरफ एक - दूसरे के साथ तुरंत संपर्क में आने के बजाय एक - दूसरे के पास जाते हैं ।"
+    },
+    "pt": {
+      "A player wins by checkmating the enemy noyan; stalemate is a draw.": "Um jogador ganha verificando o ruído do inimigo; o stalemate é um desenho.",
+      "Advance the foot soldier on the a-file one square. This gives the piece behind it more room to enter play.": "Avance o soldado no arquivo um quadrado. Isto dá à peça por trás dele mais espaço para entrar em jogo.",
+      "The opponent answers on the same file. From now on a straight advance can be blocked even if a diagonal capture becomes possible.": "O oponente responde no mesmo ficheiro. A partir de agora, um avanço direto pode ser bloqueado mesmo que uma captura diagonal se torne possível.",
+      "Advance the first foot soldier again. The two sides approach one another a step at a time rather than jumping into immediate contact.": "Avancem novamente o primeiro soldado, os dois lados aproximam-se um de cada vez, em vez de saltarem para o contato imediato."
+    },
+    "zh": {
+      "A player wins by checkmating the enemy noyan; stalemate is a draw.": "一个玩家通过检查敌人的噪音来赢得胜利; stalemate 是一种拖动。",
+      "Advance the foot soldier on the a-file one square. This gives the piece behind it more room to enter play.": "将脚兵推到文件的一方形上,让后方的碎片有更大的空间进入游戏",
+      "The opponent answers on the same file. From now on a straight advance can be blocked even if a diagonal capture becomes possible.": "对手对同一文件的回答。 从现在起, 直线前进可以被阻塞, 即使对角抓获是可能的 。",
+      "Advance the first foot soldier again. The two sides approach one another a step at a time rather than jumping into immediate contact.": "双方一次一步一步地接近对方,而不是跳入直接接触。"
+    }
+  }
+}

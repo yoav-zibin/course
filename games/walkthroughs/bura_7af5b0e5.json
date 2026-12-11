@@ -1,0 +1,98 @@
+{
+  "game_id": "7af5b0e5-4ffb-4686-b73f-c3890a1568ff",
+  "name": "Bura",
+  "server_code_sha256": "8c31cc7c6042d0b4e9f82b6c63188b0050dccfc3d1aa6129d81b914e8cfd4fe2",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.",
+        "move": null
+      },
+      {
+        "text": "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.",
+        "move": {
+          "lead": [
+            "8C"
+          ]
+        }
+      },
+      {
+        "text": "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.",
+        "move": {
+          "play": [
+            "6S"
+          ]
+        }
+      },
+      {
+        "text": "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.",
+        "move": {
+          "lead": [
+            "10D",
+            "9D"
+          ]
+        }
+      },
+      {
+        "text": "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.",
+        "move": {
+          "play": [
+            "6H",
+            "7D"
+          ]
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura，俄罗斯双人 A-十计分吃墩游戏：一次可领出一至三张同花色牌，宣称赢得 31 分——或以三张主牌立即获胜。",
+      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "领导梅花 8 。 低卡在测试对手回复时没有卡点风险 。",
+      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "使用黑桃 6 回答。 玩家 2 采取这个把戏, 并选择下一个领导 。",
+      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "将钻石的10和9一起引向对方。 同一双卡片的西装铅迫使对手用两张卡片回答。",
+      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "答案不能击败对方。 玩家2抓住了十分,保持领先,接近31分。"
+    },
+    "ar": {
+      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "بورا، لعبة الأكلات الروسية بالنقاط للاعبين: العب حتى ثلاث أوراق من نوع واحد، وادّعِ 31 نقطة مأسورة — أو اربح فورًا بثلاث أوراق حكم.",
+      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "يقود ثمانية من الأندية. بطاقة منخفضة المخاطر لا نقاط بطاقة أثناء اختبار رد الخصم.",
+      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "الإجابة مع ستة من البستوني. يأخذ اللاعب 2 هذه الخدعة ويحصل على اختيار الرصاص التالي.",
+      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "يقود عشرة وتسعة من الماس معا. نفس الرصاص دعوى من اثنين من بطاقات يجبر الخصم للرد مع اثنين من البطاقات.",
+      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "الرد فشل في التغلب على الزوج. لاعب 2 يلتقط النقاط العشر ويحافظ على الصدارة ، ويقترب من المطالبة 31."
+    },
+    "fr": {
+      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura, le jeu russe de plis à points as-dix pour deux : entamez jusqu'à trois cartes d'une couleur, annoncez 31 points capturés — ou gagnez aussitôt avec trois atouts.",
+      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "Dirigez les huit de clubs. Une carte basse risque pas de points de carte tout en testant la réponse de l'adversaire.",
+      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "Répondez avec le six de pique. Le joueur 2 prend ce tour et obtient de choisir la prochaine piste.",
+      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "Menez ensemble les dix et neuf de diamants. Une tête de même combinaison de deux cartes force l'adversaire à répondre avec deux cartes.",
+      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "La réponse ne parvient pas à battre la paire. Le joueur 2 capture les dix points et garde la tête, se rapprochant d'une revendication de 31."
+    },
+    "hi": {
+      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "बुरा, दो खिलाड़ियों का रूसी इक्का-दहला अंक-चाल खेल: एक रंग के तीन पत्ते तक चलो, 31 जीते अंकों का दावा करो — या तीन तुरुप से तुरंत जीतो।",
+      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "कम कार्ड में ऐसे कई मुद्दे दिए गए हैं, जो विरोधी के जवाब को जाँचते वक्‍त कोई कार्ड नहीं देख सकते ।",
+      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "हुकुम के छक्का के साथ जवाब दें. 2 खिलाड़ी इस चाल को लेता है और अगला नेतृत्व करने के लिए ले जाता है.",
+      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "एक साथ दस और नौ का दस ले जाएँ. दो कार्डों की एक ही तरफ विरोधी को दो कार्ड के साथ उत्तर देने के लिए एक ही तरफ ले जाएँ.",
+      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "खिलाड़ी 2 दस के मुद्दों को पकड़कर अगुवाई करता है और 31 के करीब रहता है ।"
+    },
+    "pt": {
+      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura, o jogo russo de vazas por pontos ás-dez para dois: jogue até três cartas de um naipe, reivindique 31 pontos capturados — ou vença na hora com três trunfos.",
+      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "Leve o oito de clubes. Um cartão baixo arrisca nenhum ponto de cartão enquanto testa o adversário .",
+      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "Responda com o seis de espadas. Jogador 2 toma este truque e consegue escolher a próxima pista.",
+      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "Liderar os dez e nove de diamantes juntos. Um mesmo traje de duas cartas força o oponente a responder com duas cartas.",
+      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "A resposta não bate o par. Player 2 captura os pontos dez e mantém a liderança, movendo-se mais perto de uma reivindicação de 31."
+    },
+    "de": {
+      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura, das russische Ass-Zehn-Punktstichspiel für zwei: spiele bis zu drei Karten einer Farbe, sage 31 eroberte Punkte an — oder gewinne sofort mit drei Trümpfen.",
+      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "Führen Sie die acht von Vereinen. Eine niedrige Karte riskiert keine Kartenpunkte, während die Gegner-Reaktion getestet wird.",
+      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "Antwort mit den Pik-Sechs. Spieler 2 nimmt diesen Trick und bekommt, um die nächste Führung zu wählen.",
+      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "Führen Sie die zehn und neun Diamanten zusammen. Eine gleiche Anzieh-Führung von zwei Karten zwingt den Gegner, mit zwei Karten zu antworten.",
+      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "Die Antwort schlägt das Paar nicht. Spieler 2 fängt die zehn Punkte und hält die Führung, sich näher an einen Anspruch von 31."
+    },
+    "es": {
+      "Bura, the Russian ace-ten point-trick game for two: lead up to three cards of a suit, claim 31 captured points — or win at once with three trumps.": "Bura, el juego ruso de bazas por puntos as-diez para dos: juega hasta tres cartas de un palo, reclama 31 puntos capturados o gana al instante con tres triunfos.",
+      "Lead the eight of clubs. A low card risks no card points while testing the opponent’s reply.": "Lidera el ocho de tréboles. Una carta baja no arriesga puntos de cartas mientras prueba la respuesta del oponente.",
+      "Answer with the six of spades. Player 2 takes this trick and gets to choose the next lead.": "Contesta con el seis de picas. El jugador 2 toma este truco y consigue elegir la siguiente ventaja.",
+      "Lead the ten and nine of diamonds together. A same-suit lead of two cards forces the opponent to answer with two cards.": "Lidera los diez y nueve de diamantes juntos. Una ventaja del mismo traje de dos cartas obliga al oponente a responder con dos cartas.",
+      "The reply fails to beat the pair. Player 2 captures the ten’s points and keeps the lead, moving closer to a claim of 31.": "La respuesta no supera al par. El jugador 2 captura los puntos de los diez y mantiene el liderato, acercándose a una reclamación de 31."
+    }
+  }
+}

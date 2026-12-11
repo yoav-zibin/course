@@ -1,0 +1,77 @@
+{
+  "game_id": "06970fa5-bfbe-47d8-8adb-0735ea322f64",
+  "name": "Makruk",
+  "server_code_sha256": "d890f9401d1d5dacb09fed1f56981d2a00e15374fa384541bb4c663501d5d2d7",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "2-player Thai chess: boats, horses, khon and mets around the khun, pawns promoting on the sixth rank, with the traditional counting rules."
+      },
+      {
+        "text": "Player 1 · White Pawn, a3 → Move to a4. Develop a Thai pawn from its third-rank starting square. It is already closer to promotion than a pawn in ordinary chess.",
+        "move": {
+          "from": 40,
+          "to": 32
+        }
+      },
+      {
+        "text": "Player 2 · Black Pawn, a6 → Move to a5. The other side advances on the same file. Pawns capture diagonally, so facing one another can block their forward routes.",
+        "move": {
+          "from": 16,
+          "to": 24
+        }
+      },
+      {
+        "text": "Player 1 · White Pawn, b3 → Move to b4. Boats slide orthogonally, horses leap like knights, the khon steps one square diagonally or straight forward, and the met steps one square diagonally.",
+        "move": {
+          "from": 41,
+          "to": 33
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "2-player Thai chess: boats, horses, khon and mets around the khun, pawns promoting on the sixth rank, with the traditional counting rules.": "2 لاعب الشطرنج التايلاندي: القوارب، الخيول، الخون والطائرات حول الخون، والطائرات الترويج في المرتبة السادسة، مع قواعد الحساب التقليدية.",
+      "Player 1 · White Pawn, a3 → Move to a4. Develop a Thai pawn from its third-rank starting square. It is already closer to promotion than a pawn in ordinary chess.": "اللاعب 1 · بيدق · الأبيض، a3 → انقل إلى a4. تطوير بيدق التايلاندية من مربع البداية من الدرجة الثالثة. هو بالفعل أقرب إلى الترقية من بيدق في الشطرنج العادي.",
+      "Player 2 · Black Pawn, a6 → Move to a5. The other side advances on the same file. Pawns capture diagonally, so facing one another can block their forward routes.": "اللاعب 2 · بيدق · الأسود، a6 → انقل إلى a5. يتقدم الجانب الآخر على نفس الملف. تلتقط البيادق قطريًا ، لذا يمكن أن يواجه بعضها البعض طرقها الأمامية.",
+      "Player 1 · White Pawn, b3 → Move to b4. Boats slide orthogonally, horses leap like knights, the khon steps one square diagonally or straight forward, and the met steps one square diagonally.": "اللاعب 1 · بيدق · الأبيض، b3 → انقل إلى b4. القوارب تتلاشى بشكل مستقيم، والخيول تتلاشى مثل الصيادين، والخون يتحرك خطوة واحدة مربعًا أو مستقيمًا إلى الأمام، والخطوة المطابقة خطوة واحدة مربعًا."
+    },
+    "de": {
+      "2-player Thai chess: boats, horses, khon and mets around the khun, pawns promoting on the sixth rank, with the traditional counting rules.": "2-Spieler Thai Schach: Boots, Pferde, Khon und Messer um den Khun, Paunen, die auf dem sechsten Platz, mit den traditionellen Regeln der Zählung fördern.",
+      "Player 1 · White Pawn, a3 → Move to a4. Develop a Thai pawn from its third-rank starting square. It is already closer to promotion than a pawn in ordinary chess.": "Spieler 1 · Weiß · Bauer, a3 → Nach a4 ziehen. Entwickeln Sie einen thailändischen Bauer von seinem dritten Rang Startplatz. Es ist bereits näher an der Förderung als ein Bauer im normalen Schach.",
+      "Player 2 · Black Pawn, a6 → Move to a5. The other side advances on the same file. Pawns capture diagonally, so facing one another can block their forward routes.": "Spieler 2 · Schwarz · Bauer, a6 → Nach a5 ziehen. Die andere Seite rückt auf der gleichen Datei. Pawns erfassen diagonal, so dass gegenüber einander können ihre Vorwärtsrouten blockieren.",
+      "Player 1 · White Pawn, b3 → Move to b4. Boats slide orthogonally, horses leap like knights, the khon steps one square diagonally or straight forward, and the met steps one square diagonally.": "Spieler 1 · Weiß · Bauer, b3 → Nach b4 ziehen. Schiffe fliegen ortogonalerweise, Pferde fliegen wie Ritter, der Kohn schlägt einen Quadrat diagonalerweise oder direkt vorwärts, und der Treffer schlägt einen Quadrat diagonalerweise."
+    },
+    "es": {
+      "2-player Thai chess: boats, horses, khon and mets around the khun, pawns promoting on the sixth rank, with the traditional counting rules.": "Juego tailandés de 2 jugadores: barcos, caballos, khon y metas alrededor del khun, pawns promoviendo en el sexto puesto, con las reglas de cuento tradicionales.",
+      "Player 1 · White Pawn, a3 → Move to a4. Develop a Thai pawn from its third-rank starting square. It is already closer to promotion than a pawn in ordinary chess.": "Jugador 1 · Peón de Blancas, a3 → Mover a a4. Desarrolla un peón tailandés desde su tercer rango de partida cuadrado. Ya está más cerca de la promoción que un peón en el ajedrez ordinario.",
+      "Player 2 · Black Pawn, a6 → Move to a5. The other side advances on the same file. Pawns capture diagonally, so facing one another can block their forward routes.": "Jugador 2 · Peón de Negras, a6 → Mover a a5. El otro lado avanza en el mismo archivo. Peones capturan diagonalmente, por lo que frente a uno puede bloquear sus rutas de avance.",
+      "Player 1 · White Pawn, b3 → Move to b4. Boats slide orthogonally, horses leap like knights, the khon steps one square diagonally or straight forward, and the met steps one square diagonally.": "Jugador 1 · Peón de Blancas, b3 → Mover a b4. Los barcos se deslizan ortogonalmente, los caballos se deslizan como caballos, los khones pasan un cuadrado diagonalmente o directamente hacia adelante, y los encuestados pasan un cuadrado diagonalmente."
+    },
+    "fr": {
+      "2-player Thai chess: boats, horses, khon and mets around the khun, pawns promoting on the sixth rank, with the traditional counting rules.": "Chess thaïlandais 2 joueurs: bateaux, chevaux, khon et mets autour du khun, pawns promouvoir au sixième rang, avec les règles de comptage traditionnelles.",
+      "Player 1 · White Pawn, a3 → Move to a4. Develop a Thai pawn from its third-rank starting square. It is already closer to promotion than a pawn in ordinary chess.": "Joueur 1 · Pion des Blancs, a3 → Aller en a4. Développez un pion thaïlandais à partir de sa place de départ de troisième rang. Il est déjà plus proche de la promotion qu'un pion dans les échecs ordinaires.",
+      "Player 2 · Black Pawn, a6 → Move to a5. The other side advances on the same file. Pawns capture diagonally, so facing one another can block their forward routes.": "Joueur 2 · Pion des Noirs, a6 → Aller en a5. L'autre côté avance sur le même fichier. Pawns capture diagonalement, de sorte qu'en faisant face l'un à l'autre peut bloquer leurs itinéraires avant.",
+      "Player 1 · White Pawn, b3 → Move to b4. Boats slide orthogonally, horses leap like knights, the khon steps one square diagonally or straight forward, and the met steps one square diagonally.": "Joueur 1 · Pion des Blancs, b3 → Aller en b4. Les bateaux s’éclatent à l’orthogène, les chevaux s’éclatent comme des chevaux, le khon marche un carré diagonalement ou droit en avant, et le match marche un carré diagonalement."
+    },
+    "hi": {
+      "2-player Thai chess: boats, horses, khon and mets around the khun, pawns promoting on the sixth rank, with the traditional counting rules.": "2 खिलाड़ी थाई शतरंज: नावों, घोड़ों, खून और खून के चारों ओर मेट्स, पारंपरिक गिनती के नियमों के साथ छठे स्थान पर प्रचार करने वाले पाउंड।",
+      "Player 1 · White Pawn, a3 → Move to a4. Develop a Thai pawn from its third-rank starting square. It is already closer to promotion than a pawn in ordinary chess.": "खिलाड़ी 1 · सफ़ेद का प्यादा, a3 → a4 पर चलें. अपने तीसरे प्रक्षेपक वर्ग से एक थाई पैदल विकसित करें. यह पहले से ही साधारण शतरंज में एक पैदल से अधिक बढ़ावा देने के लिए करीब है.",
+      "Player 2 · Black Pawn, a6 → Move to a5. The other side advances on the same file. Pawns capture diagonally, so facing one another can block their forward routes.": "खिलाड़ी 2 · काले का प्यादा, a6 → a5 पर चलें. इस तरह, वे एक - दूसरे का सामना करने के लिए रास्ते को मोड़ सकते हैं ।",
+      "Player 1 · White Pawn, b3 → Move to b4. Boats slide orthogonally, horses leap like knights, the khon steps one square diagonally or straight forward, and the met steps one square diagonally.": "खिलाड़ी 1 · सफ़ेद का प्यादा, b3 → b4 पर चलें. जहाजों को ऑर्थोगोनल रूप से स्लाइड किया जाता है, घोड़े घोड़ों की तरह कूदते हैं, कॉन एक वर्ग के रूप में या सीधे आगे कदम उठाते हैं, और मिलने वाले कदम एक वर्ग के रूप में कदम उठाते हैं।"
+    },
+    "pt": {
+      "2-player Thai chess: boats, horses, khon and mets around the khun, pawns promoting on the sixth rank, with the traditional counting rules.": "2 jogadores Thai xadrez: barcos, cavalos, khon e metas ao redor do khun, pawns promovendo no sexto lugar, com as regras de contas tradicionais.",
+      "Player 1 · White Pawn, a3 → Move to a4. Develop a Thai pawn from its third-rank starting square. It is already closer to promotion than a pawn in ordinary chess.": "Jogador 1 · Peão de Brancas, a3 → Mover para a4. Desenvolver um peão tailandês a partir de seu quadrado de partida de terceiro-ranque. Já está mais perto da promoção do que um peão em xadrez comum.",
+      "Player 2 · Black Pawn, a6 → Move to a5. The other side advances on the same file. Pawns capture diagonally, so facing one another can block their forward routes.": "Jogador 2 · Peão de Pretas, a6 → Mover para a5. O outro lado avança no mesmo arquivo. Peões capturam diagonal, para que enfrentarem um ao outro pode bloquear suas rotas avançadas.",
+      "Player 1 · White Pawn, b3 → Move to b4. Boats slide orthogonally, horses leap like knights, the khon steps one square diagonally or straight forward, and the met steps one square diagonally.": "Jogador 1 · Peão de Brancas, b3 → Mover para b4. Os barcos saem ortogonalmente, os cavalos saem como os cavaleiros, os khons passam um quadrado diagonalmente ou diretamente para a frente, e os correspondentes passam um quadrado diagonalmente."
+    },
+    "zh": {
+      "2-player Thai chess: boats, horses, khon and mets around the khun, pawns promoting on the sixth rank, with the traditional counting rules.": "泰国象棋:船,马,<unk>和<unk>周围的<unk>,<unk>在第六位,传统的计算规则。",
+      "Player 1 · White Pawn, a3 → Move to a4. Develop a Thai pawn from its third-rank starting square. It is already closer to promotion than a pawn in ordinary chess.": "玩家 1 · 白方兵，a3 → 走到a4. 开发一个三阶起步方位的泰国当子。 它比普通象棋中的当子更接近晋升。",
+      "Player 2 · Black Pawn, a6 → Move to a5. The other side advances on the same file. Pawns capture diagonally, so facing one another can block their forward routes.": "玩家 2 · 黑方兵，a6 → 走到a5. 另一侧在同一文件上前进。 公牛从对角捕捉到, 所以对面可以阻断前方的路线 。",
+      "Player 1 · White Pawn, b3 → Move to b4. Boats slide orthogonally, horses leap like knights, the khon steps one square diagonally or straight forward, and the met steps one square diagonally.": "玩家 1 · 白方兵，b3 → 走到b4. 船滑向正角,马滑向骑士,<unk>步向直径或直径,匹配步向直径。"
+    }
+  }
+}

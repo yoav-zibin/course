@@ -1276,7 +1276,12 @@
       "game_ui_rules": "تحقق من دورك السري أعلى قائمة اللاعبين. في دورك، اضغط على لاعب مميز أو أعلن استعدادك للصباح إذا كنت قرويًا في الليل. يشير السهم إلى اللاعب الحالي. تبقى اختيارات الليل سرية وتظهر نتائج التحقيق بجانب الأسماء للمحقق فقط. أصوات النهار علنية. تعرض اللوحة نتيجة آخر تصويت وآخر فجر. تُكشف كل الأدوار في النهاية.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "أيها المحققون: شاركوا ما تعرفون بحذر. أيها المافيا: صوّتوا كالأبرياء.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.": "يجب على القرويين التعرف على المافيا. المافيا تحاول البقاء على قيد الحياة في التصويت النهار.",
+        "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "اللاعب 1 · جاهز للصباح\nيعترف اللاعب بالمرحلة الليلية. تؤدي الأدوار المخفية إجراءات مختلفة دون الكشف عنها على الطاولة.",
+        "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "اللاعب 2 · جاهز للصباح\nلاعب آخر يشير إلى الاستعداد. حتى اللاعبين الذين ليس لديهم قوة ليلية يشاركون في هذا التسلسل.",
+        "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "اللاعب 3 · استهدف P1\nالمافيا تختار سرا هدفا. النقاش خلال النهار يجب أن تعمل من معلومات غير كاملة.",
+        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "اللاعب 4 · حقّق مع P1\nالمحقق يحقق مع لاعب لجمع أدلة خاصة للتصويت القادم."
       },
       "client_strings": {
         "alive_label": "الأحياء: {names}",
@@ -1338,7 +1343,12 @@
       "game_ui_rules": "Deine geheime Rolle steht über der Spielerliste. Tippe in deinem Zug auf einen markierten Spieler oder melde dich nachts als Dorfbewohner bereit. Der Pfeil zeigt, wer dran ist. Nachtaktionen bleiben geheim. Ermittlungsergebnisse stehen nur beim Detektiv neben den Namen. Tagesstimmen sind öffentlich. Die Tafel zeigt das letzte Abstimmungsergebnis und den letzten Tagesanbruch. Am Ende werden alle Rollen aufgedeckt.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detektive: Teilt euer Wissen mit Bedacht. Mafia: Stimmt ab wie ein Unschuldiger.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.": "Dorfbewohner müssen die Mafia identifizieren. Die Mafia versucht, die Tageswahl zu überleben.",
+        "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "Spieler 1 · Bereit für den Morgen\nEin Spieler erkennt die Nachtphase an. Versteckte Rollen führen verschiedene Aktionen durch, ohne sie an den Tisch zu bringen.",
+        "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "Spieler 2 · Bereit für den Morgen\nEin anderer Spieler signalisiert Bereitschaft. Auch Spieler ohne Nachtkraft nehmen an dieser Sequenz teil.",
+        "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "Spieler 3 · P1 anvisieren\nDie Mafia wählt heimlich ein Ziel aus. Die Tagesdiskussion wird aus unvollständigen Informationen arbeiten müssen.",
+        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "Spieler 4 · P1 überprüfen\nDer Detective untersucht einen Spieler, um private Beweise für die kommende Abstimmung zu sammeln."
       },
       "client_strings": {
         "alive_label": "Am Leben: {names}",
@@ -1400,7 +1410,12 @@
       "game_ui_rules": "Consulta tu rol privado encima de la lista. En tu turno, toca a un jugador resaltado o indica que estás listo si eres Aldeano de noche. La flecha marca el turno actual. Las decisiones nocturnas son privadas y solo el Detective ve los resultados de investigación junto a los nombres. Los votos diurnos son públicos. El tablero muestra el último resultado de la votación y lo ocurrido al amanecer. Al final se revelan todos los roles.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detectives: compartid lo que sabéis con cuidado. Mafia: votad como inocentes.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.": "Los aldeanos deben identificar a la mafia. La mafia trata de sobrevivir al voto diurno.",
+        "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "Jugador 1 · Listo para la mañana\nUn jugador reconoce la fase nocturna. Los roles ocultos realizan diferentes acciones sin revelarlas a la mesa.",
+        "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "Jugador 2 · Listo para la mañana\nOtro jugador señala la preparación. Incluso los jugadores sin potencia nocturna participan en esta secuencia.",
+        "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "Jugador 3 · Elegir a P1\nLa mafia selecciona secretamente un objetivo. La discusión diurna tendrá que funcionar a partir de información incompleta.",
+        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "Jugador 4 · Investigar a P1\nEl detective investiga a un jugador para reunir pruebas privadas para el voto venidero."
       },
       "client_strings": {
         "alive_label": "Vivos: {names}",
@@ -1462,7 +1477,12 @@
       "game_ui_rules": "Votre rôle secret figure au-dessus de la liste. À votre tour, touchez un joueur en surbrillance ou indiquez que vous êtes prêt si vous êtes Villageois la nuit. La flèche indique à qui de jouer. Les choix de nuit restent secrets. Seul le Détective voit le résultat des enquêtes à côté des noms. Les votes de jour sont publics. Le tableau affiche les résultats du dernier vote et de la dernière aube. Tous les rôles sont révélés à la fin.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "Détectives : partagez vos connaissances avec prudence. Mafia : votez comme un innocent.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.": "Les villageois doivent identifier la mafia. La mafia essaie de survivre au vote de jour.",
+        "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "Joueur 1 · Prêt pour le matin\nUn joueur reconnaît la phase nocturne. Les rôles cachés effectuent différentes actions sans les révéler à la table.",
+        "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "Joueur 2 · Prêt pour le matin\nUn autre joueur signale la préparation. Même les joueurs sans puissance de nuit prennent part à cette séquence.",
+        "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "Joueur 3 · Viser P1\nLa Mafia choisit secrètement une cible. La discussion de jour devra fonctionner à partir d'informations incomplètes.",
+        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "Joueur 4 · Enquêter sur P1\nL'inspecteur enquête sur un joueur pour recueillir des preuves privées pour le vote à venir."
       },
       "client_strings": {
         "alive_label": "En vie : {names}",
@@ -1524,7 +1544,12 @@
       "game_ui_rules": "खिलाड़ियों की सूची के ऊपर अपनी गुप्त भूमिका देखें। अपनी बारी पर किसी चिह्नित खिलाड़ी को टैप करें। अगर आप ग्रामीण हैं और रात है, तो सुबह के लिए तैयार होने का संकेत दें। तीर बताता है कि किसकी बारी है। रात के चुनाव गुप्त रहते हैं और खिलाड़ियों के नाम के पास जाँच के नतीजे सिर्फ़ जासूस को दिखते हैं। दिन के वोट सार्वजनिक हैं। बोर्ड पर पिछले मतदान और पिछली सुबह का नतीजा दिखता है। अंत में सभी की भूमिकाएँ खुलती हैं।",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "जासूस: जो जानते हैं उसे सोचकर साझा करें। माफिया: निर्दोष की तरह वोट दें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.": "गांव के लोगों को माफिया की पहचान करनी चाहिए। माफिया दिन-प्रतिदिन मतदान को जीवित रखने की कोशिश कर रही है।",
+        "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "खिलाड़ी 1 · सुबह के लिए तैयार\nएक खिलाड़ी रात के चरण को पहचानता है। छिपे हुए भूमिकाएं उन्हें टेबल पर प्रकट किए बिना अलग-अलग कार्य करते हैं।",
+        "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "खिलाड़ी 2 · सुबह के लिए तैयार\nएक और खिलाड़ी तैयारी का संकेत देता है। यहां तक कि एक रात शक्ति के बिना खिलाड़ी भी इस अनुक्रम में भाग लेते हैं।",
+        "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "खिलाड़ी 3 · P1 को चुनें\nमाफिया गुप्त रूप से एक लक्ष्य चुनती है। दिन-प्रतिदिन की चर्चा को अपूर्ण जानकारी से काम करना होगा।",
+        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "खिलाड़ी 4 · P1 की जाँच करें\nजासूस एक खिलाड़ी की जांच करता है और आने वाले वोट के लिए निजी सबूत इकट्ठा करता है।"
       },
       "client_strings": {
         "alive_label": "जीवित: {names}",
@@ -1586,7 +1611,12 @@
       "game_ui_rules": "Confira seu papel secreto acima da lista. No seu turno, toque em um jogador destacado ou sinalize que está pronto se for Aldeão à noite. A seta mostra quem está jogando. As escolhas da noite ficam em segredo. Só o Detetive vê os resultados da investigação ao lado dos nomes. Os votos do dia são públicos. O quadro mostra o resultado da última votação e do último amanhecer. Todos os papéis são revelados no fim.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detetives: compartilhem o que sabem com cuidado. Máfia: vote como um inocente.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.": "Os moradores devem identificar a Máfia. A Máfia tenta sobreviver ao voto diurno.",
+        "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "Jogador 1 · Pronto para o dia\nUm jogador reconhece a fase noturna. Os papéis escondidos executam ações diferentes sem revelá-los para a mesa.",
+        "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "Jogador 2 · Pronto para o dia\nUm outro jogador sinaliza a prontidão. Mesmo os jogadores sem poder noturno participam desta sequência.",
+        "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "Jogador 3 · Mirar em P1\nA Máfia secretamente seleciona um alvo. A discussão diurna terá que funcionar a partir de informações incompletas.",
+        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "Jogador 4 · Investigar P1\nO Detective investiga um jogador para reunir provas privadas para o voto que vem."
       },
       "client_strings": {
         "alive_label": "Vivos: {names}",
@@ -1648,7 +1678,12 @@
       "game_ui_rules": "在玩家名单上方查看你的秘密身份。轮到你时，点按高亮玩家；如果你是村民，夜晚只需确认准备就绪。箭头标记当前行动玩家。夜晚行动保密，只有侦探能在玩家名字旁看到调查结果。白天投票公开。面板显示最近一次投票和上一次黎明的结果。对局结束时公开所有身份。",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "侦探：谨慎分享你所知道的。黑手党：要像无辜者一样投票。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.": "村民必须识别黑手党黑手党试图在白天投票中幸存下来",
+        "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.": "玩家 1 · 等候天亮\n玩家会承认夜间阶段。 隐藏角色执行不同的动作, 而不向表格显示 。",
+        "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.": "玩家 2 · 等候天亮\n另一个玩家信号准备就绪甚至连没有夜力的球员 也会参与这个过程",
+        "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.": "玩家 3 · 将P1选为目标\n黑手党秘密选择目标。白天的讨论必须利用不完整的信息。",
+        "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.": "玩家 4 · 调查P1\n警探调查一个玩家 收集私人证据 以备投票"
       },
       "client_strings": {
         "alive_label": "存活：{names}",
@@ -1807,5 +1842,37 @@
       "last_vote": "{name} voted for {target}"
     },
     "ui_code": "const WORDS = {\"role_mafia\": \"You are the Mafia. Eliminate the village.\", \"role_detective\": \"You are the Detective. Find the Mafia.\", \"role_villager\": \"You are a Villager. Vote the Mafia out.\", \"night_mafia_turn\": \"Night. Mafia, choose your victim.\", \"night_detective_turn\": \"Night. Detective, choose who to investigate.\", \"day_turn\": \"Day. Vote to eliminate a suspect.\", \"waiting\": \"{name} is playing.\", \"alive_label\": \"Alive: {names}\", \"night_result\": \"In the night, {name} was eliminated.\", \"day_result_eliminated\": \"The village eliminated {name}, who was {role}.\", \"day_result_tie\": \"The vote tied. Nobody was eliminated.\", \"investigation_line\": \"You investigated {name}: {result}\", \"result_mafia\": \"Mafia\", \"result_not_mafia\": \"not Mafia\", \"mafia_wins\": \"The Mafia, {name}, takes the village!\", \"village_wins\": \"The village finds the Mafia, {name}!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"Mafia\", \"board_draw\": \"Draw\", \"night_wait\": \"Night phase\", \"name_mafia\": \"Mafia\", \"name_detective\": \"Detective\", \"name_villager\": \"Villager\", \"night_ready\": \"Ready for morning\", \"player_number\": \"Player {n}\", \"mafia_victory\": \"Mafia wins\", \"village_victory\": \"Village wins\", \"parity\": \"The Mafia reached half of the living players.\", \"mafia_out\": \"The village voted out the Mafia.\", \"match_ended\": \"Match ended\", \"waiting_start\": \"Waiting to start\", \"night_heading\": \"Night\", \"day_heading\": \"Day vote\", \"ready_prompt\": \"Mark yourself ready for dawn.\", \"vote_prompt\": \"Tap a highlighted player to vote.\", \"investigate_prompt\": \"Tap a highlighted player to investigate.\", \"target_prompt\": \"Tap a highlighted player to eliminate at dawn.\", \"your_role\": \"Your role · {role}\", \"your_role_out\": \"Your role · {role} · Now watching\", \"eliminated\": \"Out\", \"vote\": \"Vote\", \"investigate\": \"Investigate\", \"target\": \"Target\", \"vote_name\": \"Vote for {name}\", \"investigate_name\": \"Investigate {name}\", \"target_name\": \"Target {name}\", \"vote_count\": \"Votes · {n}\", \"last_vote\": \"{name} voted for {target}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed ?? message;\n    const view = state.view;\n    const night = view.phase.startsWith('night');\n    const finished = state.status === 'over' || view.over;\n    const turn = state.turn_of_player_indices?.[0] ?? (view.seat >= 0 ? view.seat : null);\n    const playing = state.status === 'ongoing' && !finished;\n    const active = playing && !state.replay && view.your_seat >= 0 &&\n      state.acting_for_player_index === view.your_seat && turn === view.your_seat;\n    const ready = night && view.your_role === 'villager';\n    const choices = new Map((active ? view.options : []).map(move => [move.pick, move]));\n    const verb = !night ? 'vote' : view.your_role === 'detective' ? 'investigate' : 'target';\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const fullName = seat => state.players[seat]?.name || t('player_number', {n: seat + 1});\n    const name = seat => {\n      const letters = Array.from(fullName(seat));\n      return letters.length > 16 ? letters.slice(0, 15).join('') + '…' : letters.join('');\n    };\n    const role = value => t('name_' + value);\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const accent = '#ffda93';\n    const muted = '#b5c5d5';\n    const label = (id, value, x, y, size, width, color = '#f3f6fb') => {\n      const units = Array.from(value).reduce((sum, char) => sum + (/^[\\x00-\\x7F]$/.test(char) ? .75 : 1.06), 0);\n      scene.labels.push({id, text: value, x, y, font_size: Math.min(size, width / Math.max(1, units)), color});\n    };\n    const line = (id, value, y, size = 21, color) => label(id, value, 22, y, size, 376, color);\n    const moves = new Map();\n\n    if (view.over) {\n      line('phase', t(view.draw ? 'board_draw' : view.mafia_won ? 'mafia_victory' : 'village_victory'), 14, 30);\n      if (!view.draw) {\n        line('status', t(view.mafia_won ? 'parity' : 'mafia_out'), 55, 22, accent);\n      }\n    } else if (!playing) {\n      line('phase', t('title'), 14, 30);\n      line('status', t(finished ? 'match_ended' : 'waiting_start'), 55, 22, accent);\n    } else {\n      line('phase', t(night ? 'night_heading' : 'day_heading'), 14, 30);\n      const status = !active ? t(turn === null ? 'waiting_start' : 'waiting', {name: turn === null ? '' : name(turn)}) :\n        t(ready ? 'ready_prompt' : verb + '_prompt');\n      line('status', status, 55, 22, accent);\n    }\n    if (view.your_role) {\n      const out = !view.alive[view.your_seat];\n      line('role', t(out && !finished ? 'your_role_out' : 'your_role', {role: role(view.your_role)}), 85, 20, muted);\n    }\n\n    state.players.forEach((_, seat) => {\n      const y = 138 + seat * 54;\n      const legal = choices.has(seat) && !(ready && seat === view.your_seat);\n      const current = playing && turn === seat;\n      const out = !view.alive[seat];\n      const type = legal ? 'eligible' : current ? 'current' : out ? 'out' : 'seat';\n      const investigation = view.investigations.find(result => result.seat === seat);\n      const revealedRole = view.roles?.[seat] ?? (seat === view.last_day?.eliminated ? view.last_day.role : null);\n      const knowledge = revealedRole ? role(revealedRole) :\n        investigation ? t(investigation.is_mafia ? 'result_mafia' : 'result_not_mafia') : '';\n      const voteCount = playing && !night ? view.votes.filter(vote => vote.pick === seat).length : 0;\n      const detail = [knowledge, voteCount ? t('vote_count', {n: voteCount}) : ''].filter(Boolean).join(' · ');\n      scene.pieces.push({id: 'seat_' + seat, type, board: 'main', position: {x: 210, y}, actions: []});\n      label('name_' + seat, (current ? '▶ ' : '') + (seat + 1) + ' · ' + name(seat),\n        28, y - (detail ? 21 : 12), 21, 244, out ? muted : '#f3f6fb');\n      if (detail) label('detail_' + seat, detail, 28, y + 1, 17, 230, accent);\n\n      const marker = out ? t('eliminated') : legal ? t(verb) : '';\n      if (marker) label('marker_' + seat, marker, 285, y - 11, 19, 104, legal ? accent : muted);\n      if (legal) {\n        const id = 'pick_' + seat;\n        scene.targets.push({id, board: 'main', position: {x: 210, y},\n          aria_label: t(verb + '_name', {name: fullName(seat)}),\n          color: '#00000000', hit_area: {x: -194, y: -24, width: 388, height: 48}});\n        moves.set(id, choices.get(seat));\n      }\n    });\n\n    if (active && ready && choices.has(view.your_seat)) {\n      scene.controls.push({id: 'ready', kind: 'button', label: t('night_ready')});\n      moves.set('ready', choices.get(view.your_seat));\n    }\n    const updates = [];\n    const vote = night ? null : view.votes[view.votes.length - 1];\n    if (vote && !finished) {\n      updates.push(['last_vote', t('last_vote', {name: name(vote.seat), target: name(vote.pick)})]);\n    }\n    const day = view.last_day;\n    const dayResult = day && ['day_result', day.eliminated === null ? t('day_result_tie') :\n      t('day_result_eliminated', {name: name(day.eliminated), role: role(day.role)})];\n    const dawn = view.last_night_victim === null ? null :\n      ['night_result', t('night_result', {name: name(view.last_night_victim)})];\n    const latestAtVote = night !== view.over;\n    updates.push(...(latestAtVote ? [dayResult, dawn] : [dawn, dayResult]));\n    updates.filter(Boolean).forEach(([id, value], i) => line(id, value, 329 + 25 * i, 20, i === 0 ? '#f3f6fb' : muted));\n\n    const event = message.event;\n    const move = event?.type === 'tap' ? moves.get(event.id) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Villagers must identify the Mafia. The Mafia tries to survive the daytime vote.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Ready for morning\nA player acknowledges the night phase. Hidden roles perform different actions without revealing them to the table.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 2 · Ready for morning\nAnother player signals readiness. Even players without a night power take part in this sequence.",
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "text": "Player 3 · Target P1\nThe Mafia secretly selects a target. The daytime discussion will have to work from incomplete information.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 4 · Investigate P1\nThe Detective investigates a player to gather private evidence for the coming vote.",
+        "move": {
+          "pick": 0
+        }
+      }
+    ]
   }
 }

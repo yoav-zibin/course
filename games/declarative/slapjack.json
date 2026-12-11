@@ -864,7 +864,11 @@
       "game_logic_rules": "Voltea una carta o golpea la jota superior para llevarte la pila. Un golpe incorrecto cede una carta. Gana el último con cartas o quien tenga más tras 140 volteos.",
       "game_ui_rules": "Voltea una carta o golpea la jota superior para llevarte la pila. Un golpe incorrecto cede una carta. Gana el último con cartas o quien tenga más tras 140 volteos.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "Voltea una carta o golpea la jota superior para llevarte la pila. Un golpe incorrecto cede una carta. Gana el último con cartas o quien tenga más tras 140 volteos."
+        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "Voltea una carta o golpea la jota superior para llevarte la pila. Un golpe incorrecto cede una carta. Gana el último con cartas o quien tenga más tras 140 volteos.",
+        "Collect the cards by slapping jacks. A wrong slap costs you a card.": "Recoger las cartas abofeteando jotas. Una bofetada equivocada le cuesta una carta.",
+        "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "Jugador 1 · Voltear\nVoltear una carta ordinaria en el montón compartido. Abofetear ahora ganaría una penalización.",
+        "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "Jugador 2 · Voltear\nEl siguiente giro revela un jack. Un jugador puede ahora reclamar cada carta debajo de él.",
+        "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "Jugador 1 · Golpear\nAbofetea el gato y recoge toda la pila. La pila se limpia y se voltea curriculum vitae."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -886,7 +890,11 @@
       "game_logic_rules": "Retournez une carte ou tapez sur le valet du dessus pour gagner la pile. Une erreur donne une carte à un adversaire. Gagne le dernier avec des cartes ou celui qui en a le plus après 140 retournements.",
       "game_ui_rules": "Retournez une carte ou tapez sur le valet du dessus pour gagner la pile. Une erreur donne une carte à un adversaire. Gagne le dernier avec des cartes ou celui qui en a le plus après 140 retournements.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "Retournez une carte ou tapez sur le valet du dessus pour gagner la pile. Une erreur donne une carte à un adversaire. Gagne le dernier avec des cartes ou celui qui en a le plus après 140 retournements."
+        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "Retournez une carte ou tapez sur le valet du dessus pour gagner la pile. Une erreur donne une carte à un adversaire. Gagne le dernier avec des cartes ou celui qui en a le plus après 140 retournements.",
+        "Collect the cards by slapping jacks. A wrong slap costs you a card.": "Recueillir les cartes en giflant des jacks. Une mauvaise gifle vous coûte une carte.",
+        "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "Joueur 1 · Retourner\nDéposez une carte ordinaire sur la pile partagée. Slapping gagnerait maintenant une pénalité.",
+        "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "Joueur 2 · Retourner\nLe prochain tour révèle un jack. Un joueur peut maintenant réclamer chaque carte en dessous.",
+        "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "Joueur 1 · Taper\nFrappez le jack et ramassez toute la pile. La pile s'efface et retourne les CV."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -908,7 +916,11 @@
       "game_logic_rules": "Decke eine Karte auf oder schlage auf den obersten Buben, um den Stapel zu nehmen. Ein Fehlschlag kostet eine Karte. Es gewinnt der Letzte mit Karten oder nach 140 Karten der mit den meisten.",
       "game_ui_rules": "Decke eine Karte auf oder schlage auf den obersten Buben, um den Stapel zu nehmen. Ein Fehlschlag kostet eine Karte. Es gewinnt der Letzte mit Karten oder nach 140 Karten der mit den meisten.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "Decke eine Karte auf oder schlage auf den obersten Buben, um den Stapel zu nehmen. Ein Fehlschlag kostet eine Karte. Es gewinnt der Letzte mit Karten oder nach 140 Karten der mit den meisten."
+        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "Decke eine Karte auf oder schlage auf den obersten Buben, um den Stapel zu nehmen. Ein Fehlschlag kostet eine Karte. Es gewinnt der Letzte mit Karten oder nach 140 Karten der mit den meisten.",
+        "Collect the cards by slapping jacks. A wrong slap costs you a card.": "Sammeln Sie die Karten durch Schlagen Buben. Ein falscher Schlag kostet Sie eine Karte.",
+        "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "Spieler 1 · Aufdecken\nDrehen Sie eine normale Karte auf den gemeinsamen Stapel. Slapping würde jetzt eine Strafe verdienen.",
+        "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "Spieler 2 · Aufdecken\nDer nächste Flip zeigt einen Bube. Ein Spieler kann nun jede Karte darunter beanspruchen.",
+        "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "Spieler 1 · Schlagen\nSchlagen Sie den Buben und sammeln Sie den ganzen Stapel. Der Stapel räumen und Flipping wieder."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -930,7 +942,11 @@
       "game_logic_rules": "Vira uma carta ou bate no valete do topo para ganhar a pilha. Uma batida errada entrega uma carta. Vence o último com cartas ou quem tiver mais após 140 viradas.",
       "game_ui_rules": "Vira uma carta ou bate no valete do topo para ganhar a pilha. Uma batida errada entrega uma carta. Vence o último com cartas ou quem tiver mais após 140 viradas.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "Vira uma carta ou bate no valete do topo para ganhar a pilha. Uma batida errada entrega uma carta. Vence o último com cartas ou quem tiver mais após 140 viradas."
+        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "Vira uma carta ou bate no valete do topo para ganhar a pilha. Uma batida errada entrega uma carta. Vence o último com cartas ou quem tiver mais após 140 viradas.",
+        "Collect the cards by slapping jacks. A wrong slap costs you a card.": "Recolhe os cartões batendo valetes. Um tapa errado custa um cartão.",
+        "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "Jogador 1 · Virar\nVire uma carta comum para a pilha compartilhada. Agora, o esfregar ganharia uma penalidade.",
+        "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "Jogador 2 · Virar\nO próximo flip revela um valete. Um jogador agora pode reclamar cada carta por baixo dele.",
+        "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "Jogador 1 · Bater\nBata o valete e recolher a pilha inteira. A pilha limpa e revirando retoma."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -952,7 +968,11 @@
       "game_logic_rules": "轮到你时翻牌，或拍中顶端的 J 来收走牌堆。误拍要给别人一张牌。最后仍有牌的人获胜，翻满 140 次时牌最多的人获胜。",
       "game_ui_rules": "轮到你时翻牌，或拍中顶端的 J 来收走牌堆。误拍要给别人一张牌。最后仍有牌的人获胜，翻满 140 次时牌最多的人获胜。",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "轮到你时翻牌，或拍中顶端的 J 来收走牌堆。误拍要给别人一张牌。最后仍有牌的人获胜，翻满 140 次时牌最多的人获胜。"
+        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "轮到你时翻牌，或拍中顶端的 J 来收走牌堆。误拍要给别人一张牌。最后仍有牌的人获胜，翻满 140 次时牌最多的人获胜。",
+        "Collect the cards by slapping jacks. A wrong slap costs you a card.": "通过拍手来收集卡片。错误的一巴掌让你损失了一张卡片",
+        "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "玩家 1 · 翻牌\n将普通卡片翻到共享的堆叠上。现在拍手会受到惩罚的",
+        "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "玩家 2 · 翻牌\n下一个翻转显示一个插孔。现在一个玩家可以要求它下方的每张卡片。",
+        "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "玩家 1 · 拍牌\n拍打杰克,收集整堆东西堆积物清理和翻转履历。"
       },
       "client_strings": {
         "title": "Slapjack",
@@ -974,7 +994,11 @@
       "game_logic_rules": "पत्ता पलटें या ऊपर के गुलाम पर थपकी देकर ढेर लें। गलत थपकी पर एक पत्ता दें। आखिरी बचे खिलाड़ी या 140 पलटों के बाद सबसे अधिक पत्तों वाला जीतता है।",
       "game_ui_rules": "पत्ता पलटें या ऊपर के गुलाम पर थपकी देकर ढेर लें। गलत थपकी पर एक पत्ता दें। आखिरी बचे खिलाड़ी या 140 पलटों के बाद सबसे अधिक पत्तों वाला जीतता है।",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "पत्ता पलटें या ऊपर के गुलाम पर थपकी देकर ढेर लें। गलत थपकी पर एक पत्ता दें। आखिरी बचे खिलाड़ी या 140 पलटों के बाद सबसे अधिक पत्तों वाला जीतता है।"
+        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "पत्ता पलटें या ऊपर के गुलाम पर थपकी देकर ढेर लें। गलत थपकी पर एक पत्ता दें। आखिरी बचे खिलाड़ी या 140 पलटों के बाद सबसे अधिक पत्तों वाला जीतता है।",
+        "Collect the cards by slapping jacks. A wrong slap costs you a card.": "जॉक्स को छीनकर कार्ड इकट्ठा करें। एक गलत प्लैप आपको एक कार्ड खर्च करता है।",
+        "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "खिलाड़ी 1 · पलटें\nएक सामान्य कार्ड को साझा पैलेट पर फ्लैट करें। अब आराम करना एक जुर्माना कमाएगा।",
+        "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "खिलाड़ी 2 · पलटें\nअगले फ्लिप एक जैक का खुलासा करता है। एक खिलाड़ी अब इसके नीचे प्रत्येक कार्ड का दावा कर सकता है।",
+        "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "खिलाड़ी 1 · थपकी\nजॉक को स्लाइड करें और पूरे पैलेट को इकट्ठा करें। बैल साफ हो जाता है और फ्लिपिंग पुनरावृत्ति होती है।"
       },
       "client_strings": {
         "title": "Slapjack",
@@ -996,7 +1020,11 @@
       "game_logic_rules": "اقلب بطاقة أو اضرب الولد في الأعلى لتأخذ الكومة. الضربة الخاطئة تعطي بطاقة لخصم. يفوز آخر من يملك بطاقات أو من يملك أكثرها بعد 140 قلباً.",
       "game_ui_rules": "اقلب بطاقة أو اضرب الولد في الأعلى لتأخذ الكومة. الضربة الخاطئة تعطي بطاقة لخصم. يفوز آخر من يملك بطاقات أو من يملك أكثرها بعد 140 قلباً.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "اقلب بطاقة أو اضرب الولد في الأعلى لتأخذ الكومة. الضربة الخاطئة تعطي بطاقة لخصم. يفوز آخر من يملك بطاقات أو من يملك أكثرها بعد 140 قلباً."
+        "On your turn flip a card onto the shared pile or slap the top jack to collect the pile. A wrong slap gives a card to another player. Last player with cards wins. After 140 flips, the most cards wins.": "اقلب بطاقة أو اضرب الولد في الأعلى لتأخذ الكومة. الضربة الخاطئة تعطي بطاقة لخصم. يفوز آخر من يملك بطاقات أو من يملك أكثرها بعد 140 قلباً.",
+        "Collect the cards by slapping jacks. A wrong slap costs you a card.": "اجمع البطاقات عن طريق صفع الرافعات. صفعة خاطئة تكلفك بطاقة.",
+        "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "اللاعب 1 · اقلب\nاقلب بطاقة عادية على الكومة المشتركة. الصفع الآن سيكسب عقوبة.",
+        "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "اللاعب 2 · اقلب\nالوجه التالي يكشف جاك. يمكن للاعب الآن المطالبة بكل بطاقة تحتها.",
+        "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "اللاعب 1 · اضرب\nصفعة جاك وجمع كومة كاملة. كومة مسح وتقليب يستأنف."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -1197,5 +1225,32 @@
       "move_ms": 180,
       "easing": "ease-out"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect the cards by slapping jacks. A wrong slap costs you a card.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.",
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "text": "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.",
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "text": "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.",
+        "move": {
+          "action": "slap"
+        }
+      }
+    ],
+    "seed": 3
   }
 }

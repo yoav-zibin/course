@@ -1,0 +1,78 @@
+{
+  "game_id": "df189f8a-83ae-4e8a-9f2a-e1a396da504d",
+  "name": "Game of the Generals",
+  "server_code_sha256": "72786e216d4aa47a914ff82f1e008c06f2f99ef878e213ae973ca41617f524cc",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture the enemy flag or bring your flag safely to the opposite side. The opponent's ranks are hidden.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select I3, P1, 3★ → Move to I4, empty\nMove the general one square into open space. The other player sees the movement but cannot read its rank.",
+        "move": {
+          "from": 53,
+          "to": 44
+        }
+      },
+      {
+        "text": "Player 2 · Select E6, P2, COL → Move to E5, empty\nThe opposing colonel advances in response. A challenge reveals an outcome without exposing the whole army.",
+        "move": {
+          "from": 22,
+          "to": 31
+        }
+      },
+      {
+        "text": "Player 1 · Select G3, P1, SGT → Move to G4, empty\nBring a second piece forward. Several possible threats make the flag's route harder to predict.",
+        "move": {
+          "from": 51,
+          "to": 42
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Capture the enemy flag or bring your flag safely to the opposite side. The opponent's ranks are hidden.": "التقاط علم العدو أو جلب العلم الخاص بك بأمان إلى الجانب الآخر. يتم إخفاء صفوف الخصم.",
+      "Player 1 · Select I3, P1, 3★ → Move to I4, empty\nMove the general one square into open space. The other player sees the movement but cannot read its rank.": "اللاعب 1 · اختر I3، P1، 3★ → تحرّك إلى I4، فارغ\nنقل مربع واحد العام في مساحة مفتوحة. لاعب آخر يرى الحركة ولكن لا يمكن قراءة رتبتها.",
+      "Player 2 · Select E6, P2, COL → Move to E5, empty\nThe opposing colonel advances in response. A challenge reveals an outcome without exposing the whole army.": "اللاعب 2 · اختر E6، P2، COL → تحرّك إلى E5، فارغ\nيتقدم العقيد الخصم رداً على ذلك. يكشف التحدي عن نتيجة دون تعريض الجيش بأكمله.",
+      "Player 1 · Select G3, P1, SGT → Move to G4, empty\nBring a second piece forward. Several possible threats make the flag's route harder to predict.": "اللاعب 1 · اختر G3، P1، SGT → تحرّك إلى G4، فارغ\nأحضر قطعة ثانية إلى الأمام. العديد من التهديدات المحتملة تجعل من الصعب التنبؤ بطريق العلم."
+    },
+    "de": {
+      "Capture the enemy flag or bring your flag safely to the opposite side. The opponent's ranks are hidden.": "Erobere die feindliche Flagge oder bring deine Flagge sicher auf die gegenüberliegende Seite. Die Ränge des Gegners sind verborgen.",
+      "Player 1 · Select I3, P1, 3★ → Move to I4, empty\nMove the general one square into open space. The other player sees the movement but cannot read its rank.": "Spieler 1 · I3, P1, 3★ wählen → Nach I4, leer ziehen\nBewegen Sie das allgemeine ein Quadrat in den offenen Raum. Der andere Spieler sieht die Bewegung, kann aber seinen Rang nicht lesen.",
+      "Player 2 · Select E6, P2, COL → Move to E5, empty\nThe opposing colonel advances in response. A challenge reveals an outcome without exposing the whole army.": "Spieler 2 · E6, P2, COL wählen → Nach E5, leer ziehen\nDer gegnerische Oberst rückt in die Antwort. Eine Herausforderung offenbart ein Ergebnis, ohne die ganze Armee zu entlarven.",
+      "Player 1 · Select G3, P1, SGT → Move to G4, empty\nBring a second piece forward. Several possible threats make the flag's route harder to predict.": "Spieler 1 · G3, P1, SGT wählen → Nach G4, leer ziehen\nBringen Sie ein zweites Stück nach vorne. Mehrere mögliche Bedrohungen machen die Route der Flagge schwieriger vorherzusagen."
+    },
+    "es": {
+      "Capture the enemy flag or bring your flag safely to the opposite side. The opponent's ranks are hidden.": "Captura la bandera enemiga o lleva tu bandera a salvo al lado opuesto. Las filas del oponente están ocultas.",
+      "Player 1 · Select I3, P1, 3★ → Move to I4, empty\nMove the general one square into open space. The other player sees the movement but cannot read its rank.": "Jugador 1 · Elegir I3, P1, 3★ → Mover a I4, vacía\nMueve el cuadrado general al espacio abierto. El otro jugador ve el movimiento pero no puede leer su rango.",
+      "Player 2 · Select E6, P2, COL → Move to E5, empty\nThe opposing colonel advances in response. A challenge reveals an outcome without exposing the whole army.": "Jugador 2 · Elegir E6, P2, COL → Mover a E5, vacía\nEl coronel contrario avanza en respuesta. Un desafío revela un resultado sin exponer a todo el ejército.",
+      "Player 1 · Select G3, P1, SGT → Move to G4, empty\nBring a second piece forward. Several possible threats make the flag's route harder to predict.": "Jugador 1 · Elegir G3, P1, SGT → Mover a G4, vacía\nAvanzar una segunda pieza. Varias posibles amenazas hacen que la ruta de la bandera sea más difícil de predecir."
+    },
+    "fr": {
+      "Capture the enemy flag or bring your flag safely to the opposite side. The opponent's ranks are hidden.": "Capturez le drapeau ennemi ou apportez votre drapeau en toute sécurité du côté opposé. Les rangs de l'adversaire sont cachés.",
+      "Player 1 · Select I3, P1, 3★ → Move to I4, empty\nMove the general one square into open space. The other player sees the movement but cannot read its rank.": "Joueur 1 · Choisir I3, P1, 3★ → Aller vers I4, vide\nDéplacez le général un carré dans l'espace ouvert. L'autre joueur voit le mouvement mais ne peut pas lire son rang.",
+      "Player 2 · Select E6, P2, COL → Move to E5, empty\nThe opposing colonel advances in response. A challenge reveals an outcome without exposing the whole army.": "Joueur 2 · Choisir E6, P2, COL → Aller vers E5, vide\nLe colonel adverse avance en réponse. Un défi révèle un résultat sans exposer toute l'armée.",
+      "Player 1 · Select G3, P1, SGT → Move to G4, empty\nBring a second piece forward. Several possible threats make the flag's route harder to predict.": "Joueur 1 · Choisir G3, P1, SGT → Aller vers G4, vide\nApportez une deuxième pièce en avant. Plusieurs menaces possibles rendent la route du drapeau plus difficile à prédire."
+    },
+    "hi": {
+      "Capture the enemy flag or bring your flag safely to the opposite side. The opponent's ranks are hidden.": "दुश्मन के झंडे को पकड़ो या अपने झंडे को सुरक्षित रूप से विपरीत तरफ ले जाएं। विरोधी की रैंकिंग छिपी हुई है।",
+      "Player 1 · Select I3, P1, 3★ → Move to I4, empty\nMove the general one square into open space. The other player sees the movement but cannot read its rank.": "खिलाड़ी 1 · I3, P1, 3★ चुनें → I4, खाली पर चलें\nसामान्य एक वर्ग को खुले स्थान में स्थानांतरित करें। दूसरा खिलाड़ी आंदोलन को देखता है लेकिन रैंकिंग नहीं पढ़ सकता है।",
+      "Player 2 · Select E6, P2, COL → Move to E5, empty\nThe opposing colonel advances in response. A challenge reveals an outcome without exposing the whole army.": "खिलाड़ी 2 · E6, P2, COL चुनें → E5, खाली पर चलें\nविरोधी कप्तान प्रतिक्रिया में आगे बढ़ते हैं। एक चुनौती पूरे सेना को उजागर किए बिना एक परिणाम प्रकट करती है।",
+      "Player 1 · Select G3, P1, SGT → Move to G4, empty\nBring a second piece forward. Several possible threats make the flag's route harder to predict.": "खिलाड़ी 1 · G3, P1, SGT चुनें → G4, खाली पर चलें\nआगे एक दूसरा टुकड़ा लाओ। कई संभावित खतरों ने झंडे के मार्ग को भविष्यवाणी करना मुश्किल बना दिया है।"
+    },
+    "pt": {
+      "Capture the enemy flag or bring your flag safely to the opposite side. The opponent's ranks are hidden.": "Capture a bandeira inimiga ou traga a sua bandeira com segurança para o lado oposto. As fileiras do oponente estão escondidas.",
+      "Player 1 · Select I3, P1, 3★ → Move to I4, empty\nMove the general one square into open space. The other player sees the movement but cannot read its rank.": "Jogador 1 · Escolher I3, P1, 3★ → Mover para I4, vazia\nMova o quadrado geral para o espaço aberto. O outro jogador vê o movimento, mas não pode ler o seu ranking.",
+      "Player 2 · Select E6, P2, COL → Move to E5, empty\nThe opposing colonel advances in response. A challenge reveals an outcome without exposing the whole army.": "Jogador 2 · Escolher E6, P2, COL → Mover para E5, vazia\nO coronel oposto avança em resposta. Um desafio revela um resultado sem expor todo o exército.",
+      "Player 1 · Select G3, P1, SGT → Move to G4, empty\nBring a second piece forward. Several possible threats make the flag's route harder to predict.": "Jogador 1 · Escolher G3, P1, SGT → Mover para G4, vazia\nTraga uma segunda peça para a frente. Várias ameaças tornam a rota da bandeira mais difícil de prever."
+    },
+    "zh": {
+      "Capture the enemy flag or bring your flag safely to the opposite side. The opponent's ranks are hidden.": "获取敌国国旗或安全地将国旗带到对面。 对手的列队被隐藏 。",
+      "Player 1 · Select I3, P1, 3★ → Move to I4, empty\nMove the general one square into open space. The other player sees the movement but cannot read its rank.": "玩家 1 · 选择 I3，P1，3★ → 移动到 I4，空格\n将一个正方形的常规移动到开放空间。 另一个玩家看到运动, 但无法读取它的级别 。",
+      "Player 2 · Select E6, P2, COL → Move to E5, empty\nThe opposing colonel advances in response. A challenge reveals an outcome without exposing the whole army.": "玩家 2 · 选择 E6，P2，COL → 移动到 E5，空格\n对方上校的反应有所作为挑战揭示了一个结果 而不暴露整个军队。",
+      "Player 1 · Select G3, P1, SGT → Move to G4, empty\nBring a second piece forward. Several possible threats make the flag's route harder to predict.": "玩家 1 · 选择 G3，P1，SGT → 移动到 G4，空格\n带第二件东西过去一些可能的威胁使国旗的路线难以预测。"
+    }
+  }
+}

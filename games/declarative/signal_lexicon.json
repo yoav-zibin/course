@@ -119,7 +119,12 @@
       "game_logic_rules": "Inventa una palabra para el símbolo secreto. El siguiente jugador lee tu palabra y elige un símbolo. Si acierta, ambos suman un punto. Las respuestas forman el diccionario común. Gana la mayor puntuación tras 18 palabras.",
       "game_ui_rules": "Escribe y elige",
       "tutorial_strings": {
-        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "Inventa una palabra para el símbolo secreto. El siguiente jugador lee tu palabra y elige un símbolo. Si acierta, ambos suman un punto. Las respuestas forman el diccionario común. Gana la mayor puntuación tras 18 palabras."
+        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "Inventa una palabra para el símbolo secreto. El siguiente jugador lee tu palabra y elige un símbolo. Si acierta, ambos suman un punto. Las respuestas forman el diccionario común. Gana la mayor puntuación tras 18 palabras.",
+        "Highest score after 18 words wins.": "Gana la mayor puntuación tras 18 palabras.",
+        "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "Jugador 1 · “Cinderling”. Inventar Cenicienta para el símbolo secreto del fuego. El sonido de la Cenicienta sugiere fuego sin simplemente nombrarlo.",
+        "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "Jugador 2 · Fuego. Elige fuego porque encaja con la pista. El escritor y el adivinador exitoso ganan un punto. Puntuación 1 · 1 · 0.",
+        "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "Jugador 2 · “Spriglet”. Ahora el adivinador se convierte en el escritor y ofrece Spriglet. Piense en la imagen que esta nueva palabra sugiere.",
+        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "Jugador 3 · Ramita. Elija el símbolo de la rama y agregue la asociación exitosa al diccionario compartido. Puntuación 1 · 2 · 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -155,7 +160,12 @@
       "game_logic_rules": "Inventez un mot pour le symbole secret. La personne suivante voit le mot et choisit un symbole. Un bon choix rapporte un point aux deux. Les réponses enrichissent le dictionnaire commun. Le meilleur score après 18 mots gagne.",
       "game_ui_rules": "Écrivez puis choisissez",
       "tutorial_strings": {
-        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "Inventez un mot pour le symbole secret. La personne suivante voit le mot et choisit un symbole. Un bon choix rapporte un point aux deux. Les réponses enrichissent le dictionnaire commun. Le meilleur score après 18 mots gagne."
+        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "Inventez un mot pour le symbole secret. La personne suivante voit le mot et choisit un symbole. Un bon choix rapporte un point aux deux. Les réponses enrichissent le dictionnaire commun. Le meilleur score après 18 mots gagne.",
+        "Highest score after 18 words wins.": "Le meilleur score après 18 mots gagne.",
+        "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "Joueur 1 · “Cinderling”. Inventer Cendrillon pour le symbole secret du feu. Le son de Cinder suggère feu sans simplement le nommer.",
+        "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "Joueur 2 · Feu. Choisissez le feu parce qu'il correspond à l'indice. L'auteur et le conjecturateur réussi gagnent chacun un point. Score 1 · 1 · 0.",
+        "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "Joueur 2 · “Spriglet”. Maintenant, le devin devient l'écrivain et offre Spriglet. Pensez à l'image que ce nouveau mot suggère.",
+        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "Joueur 3 · Brin. Choisissez le symbole de la sprig et ajoutez l'association réussie au dictionnaire partagé. Score 1 · 2 · 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -191,7 +201,12 @@
       "game_logic_rules": "Erfinde ein Wort für das geheime Symbol. Der nächste Spieler sieht dein Wort und wählt ein Symbol. Ein Treffer bringt beiden einen Punkt. Die Antworten füllen das gemeinsame Wörterbuch. Höchster Punktestand nach 18 Wörtern gewinnt.",
       "game_ui_rules": "Schreibe und wähle",
       "tutorial_strings": {
-        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "Erfinde ein Wort für das geheime Symbol. Der nächste Spieler sieht dein Wort und wählt ein Symbol. Ein Treffer bringt beiden einen Punkt. Die Antworten füllen das gemeinsame Wörterbuch. Höchster Punktestand nach 18 Wörtern gewinnt."
+        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "Erfinde ein Wort für das geheime Symbol. Der nächste Spieler sieht dein Wort und wählt ein Symbol. Ein Treffer bringt beiden einen Punkt. Die Antworten füllen das gemeinsame Wörterbuch. Höchster Punktestand nach 18 Wörtern gewinnt.",
+        "Highest score after 18 words wins.": "Höchster Punktestand nach 18 Wörtern gewinnt.",
+        "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "Spieler 1 · “Cinderling”. Erfinden Sie Aschenputtel für das geheime Feuersymbol. Der Klang der Aschenputtel schlägt Feuer vor, ohne es einfach zu nennen.",
+        "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "Spieler 2 · Feuer. Wählen Sie Feuer, weil es passt der Hinweis. Der Schriftsteller und der erfolgreiche Ratgeber jeder verdienen einen Punkt. Punktestand 1 · 1 · 0.",
+        "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "Spieler 2 · “Spriglet”. Jetzt wird der Ratgeber der Schriftsteller und bietet Spriglet. Denken Sie an das Bild dieses neuen Wort schlägt.",
+        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "Spieler 3 · Zweig. Wählen Sie das Sprig-Symbol und fügen Sie die erfolgreiche Assoziation in das freigegebene Wörterbuch hinzu. Punktestand 1 · 2 · 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -227,7 +242,12 @@
       "game_logic_rules": "Invente uma palavra para o símbolo secreto. O próximo jogador lê a palavra e escolhe um símbolo. Um acerto dá um ponto a ambos. As respostas entram no dicionário comum. Maior pontuação após 18 palavras vence.",
       "game_ui_rules": "Escreva e escolha",
       "tutorial_strings": {
-        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "Invente uma palavra para o símbolo secreto. O próximo jogador lê a palavra e escolhe um símbolo. Um acerto dá um ponto a ambos. As respostas entram no dicionário comum. Maior pontuação após 18 palavras vence."
+        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "Invente uma palavra para o símbolo secreto. O próximo jogador lê a palavra e escolhe um símbolo. Um acerto dá um ponto a ambos. As respostas entram no dicionário comum. Maior pontuação após 18 palavras vence.",
+        "Highest score after 18 words wins.": "Maior pontuação após 18 palavras vence.",
+        "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "Jogador 1 · “Cinderling”. Inventar Cinderling para o símbolo de fogo secreto. O som da cinza sugere fogo sem simplesmente nomeá-lo.",
+        "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "Jogador 2 · Fogo. Escolha fogo porque se encaixa na pista. O escritor e o adivinhador bem sucedido ganham cada um um ponto. Pontuação 1 · 1 · 0.",
+        "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "Jogador 2 · “Spriglet”. Agora o adivinhador torna-se o escritor e oferece Spriglet. Pense na imagem que essa nova palavra sugere.",
+        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "Jogador 3 · Raminho. Escolha o símbolo sprig e adicione a associação bem sucedida ao dicionário compartilhado. Pontuação 1 · 2 · 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -263,7 +283,12 @@
       "game_logic_rules": "为秘密符号造一个词。下一位玩家只看到词并猜符号。猜中则两人各得一分。答案加入共享词典。18个词之后最高分获胜。",
       "game_ui_rules": "写完再选择",
       "tutorial_strings": {
-        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "为秘密符号造一个词。下一位玩家只看到词并猜符号。猜中则两人各得一分。答案加入共享词典。18个词之后最高分获胜。"
+        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "为秘密符号造一个词。下一位玩家只看到词并猜符号。猜中则两人各得一分。答案加入共享词典。18个词之后最高分获胜。",
+        "Highest score after 18 words wins.": "18个词之后最高分获胜。",
+        "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "玩家 1 · “Cinderling”. 火炉的声音表明火光 而不简单地点名",
+        "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "玩家 2 · 火焰. 选择火是因为它符合线索。作家和成功的猜测者每人挣一分。 得分 1 · 1 · 0.",
+        "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "玩家 2 · “Spriglet”. 现在,猜测者变成了作家,提供Spriglet。 想想这个新词所暗示的图像。",
+        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "玩家 3 · 嫩枝. 选择 Sprig 符号, 并将成功关联添加到共享字典 。 得分 1 · 2 · 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -299,7 +324,12 @@
       "game_logic_rules": "गुप्त चिह्न के लिए नया शब्द गढ़ें। अगला खिलाड़ी शब्द देखकर चिह्न चुने। सही अनुमान पर दोनों को एक अंक मिलता है। हर जवाब साझा शब्दकोश में जुड़ता है। 18 शब्दों के बाद सबसे अधिक अंक वाला जीतता है।",
       "game_ui_rules": "लिखें, फिर चुनें",
       "tutorial_strings": {
-        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "गुप्त चिह्न के लिए नया शब्द गढ़ें। अगला खिलाड़ी शब्द देखकर चिह्न चुने। सही अनुमान पर दोनों को एक अंक मिलता है। हर जवाब साझा शब्दकोश में जुड़ता है। 18 शब्दों के बाद सबसे अधिक अंक वाला जीतता है।"
+        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "गुप्त चिह्न के लिए नया शब्द गढ़ें। अगला खिलाड़ी शब्द देखकर चिह्न चुने। सही अनुमान पर दोनों को एक अंक मिलता है। हर जवाब साझा शब्दकोश में जुड़ता है। 18 शब्दों के बाद सबसे अधिक अंक वाला जीतता है।",
+        "Highest score after 18 words wins.": "18 शब्दों के बाद सबसे अधिक अंक वाला जीतता है।",
+        "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "खिलाड़ी 1 · “Cinderling”. इस गुप्त आग का प्रतीक पाने के लिए नर - मादा का कहना है कि आग का नाम लेने के बिना उसे आग में जला देना ।",
+        "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "खिलाड़ी 2 · आग. इसलिए, आइए हम एक - एक करके आग में डालकर देखें कि हमें क्या करना चाहिए । स्कोर 1 · 1 · 0.",
+        "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "खिलाड़ी 2 · “Spriglet”. अब अनुमानित लेखक बन जाता है और स्पिटिटिट देता है ।",
+        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "खिलाड़ी 3 · टहनी. स्पिटिटिट प्रतीक चुनें तथा साझा शब्दकोश में सफल संगति जोड़ें. स्कोर 1 · 2 · 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -335,7 +365,12 @@
       "game_logic_rules": "ابتكر كلمة للرمز السري. يرى اللاعب التالي الكلمة ويختار رمزًا. يمنح التخمين الصحيح نقطة لكل منكما. تدخل الإجابات في القاموس المشترك. يفوز أعلى مجموع بعد 18 كلمة.",
       "game_ui_rules": "اكتب ثم اختر",
       "tutorial_strings": {
-        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "ابتكر كلمة للرمز السري. يرى اللاعب التالي الكلمة ويختار رمزًا. يمنح التخمين الصحيح نقطة لكل منكما. تدخل الإجابات في القاموس المشترك. يفوز أعلى مجموع بعد 18 كلمة."
+        "Invent a word for the secret symbol. The next player sees your word and chooses a symbol. A correct match scores one for both players. Every answer joins the shared dictionary. Highest score after 18 words wins.": "ابتكر كلمة للرمز السري. يرى اللاعب التالي الكلمة ويختار رمزًا. يمنح التخمين الصحيح نقطة لكل منكما. تدخل الإجابات في القاموس المشترك. يفوز أعلى مجموع بعد 18 كلمة.",
+        "Highest score after 18 words wins.": "يفوز أعلى مجموع بعد 18 كلمة.",
+        "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.": "اللاعب 1 · “Cinderling”. اختراع سندرلينغ لرمز النار السري. صوت الرماد يوحي النار دون مجرد تسميته.",
+        "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.": "اللاعب 2 · نار. اختر النار لأنها تناسب الدليل. الكاتب والمخمن الناجح كل كسب نقطة واحدة. النتيجة 1 · 1 · 0.",
+        "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.": "اللاعب 2 · “Spriglet”. الآن يصبح التخمين الكاتب ويقدم Spriglet. فكر في الصورة التي تقترحها هذه الكلمة الجديدة.",
+        "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.": "اللاعب 3 · غصن. اختر رمز sprig وأضف الارتباط الناجح إلى القاموس المشترك. النتيجة 1 · 2 · 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -1546,5 +1581,38 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-signal_lexicon"
+  "game_addition_request_id_and_secret": "example-package-signal_lexicon",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Highest score after 18 words wins."
+      },
+      {
+        "text": "Player 1 · “Cinderling”. Invent Cinderling for the secret fire symbol. The sound of cinder suggests fire without simply naming it.",
+        "move": {
+          "index": 0,
+          "entry": "Cinderling"
+        }
+      },
+      {
+        "text": "Player 2 · Fire. Choose fire because it fits the clue. The writer and the successful guesser each earn one point. Score 1 · 1 · 0.",
+        "move": {
+          "index": 1
+        }
+      },
+      {
+        "text": "Player 2 · “Spriglet”. Now the guesser becomes the writer and offers Spriglet. Think about the image this new word suggests.",
+        "move": {
+          "index": 0,
+          "entry": "Spriglet"
+        }
+      },
+      {
+        "text": "Player 3 · Sprig. Choose the sprig symbol and add the successful association to the shared dictionary. Score 1 · 2 · 1.",
+        "move": {
+          "index": 3
+        }
+      }
+    ]
+  }
 }

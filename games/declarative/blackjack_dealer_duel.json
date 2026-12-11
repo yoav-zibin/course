@@ -3638,7 +3638,10 @@
         "How to play": "طريقة اللعب",
         "One seat is the Player and the other is the Dealer. Both seats receive two cards; the second Dealer card is hidden.": "مقعد للاعب وآخر للموزّع. يحصل كلّ منهما على بطاقتين وتبقى بطاقة الموزّع الثانية مخفية.",
         "On the Player’s turn, hit for another card or stand to keep the total. Reaching 21 ends the Player’s turn. Going over 21 loses.": "في دور اللاعب، اسحب بطاقة أو توقف. ينتهي دور اللاعب عند ٢١ ويخسر إذا تجاوزها.",
-        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "في دور الموزّع، اختر كشف الأوراق وحسم النتيجة. عند الحاجة تسحب اللعبة للموزّع إذا كان مجموعه دون ١٧ ثم تظهر النتيجة."
+        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "في دور الموزّع، اختر كشف الأوراق وحسم النتيجة. عند الحاجة تسحب اللعبة للموزّع إذا كان مجموعه دون ١٧ ثم تظهر النتيجة.",
+        "Blackjack against the Dealer in a single hand: hit or stand to get closer to 21 than the Dealer without going over; the winner takes the pot.": "بلاك جاك ضد الموزّع في يد واحدة: اسحب أو توقف لتقترب من 21 أكثر من الموزّع دون تجاوزها؛ والفائز يأخذ الرهان.",
+        "Player 1 · Hit: draw a card. Hitting tries to improve the total. The new card counts immediately and crossing 21 loses the hand.": "اللاعب 1 · اسحب بطاقة. ضرب يحاول تحسين المجموع. التهم بطاقة جديدة على الفور وعبور 21 يفقد اليد.",
+        "Player 2 · Reveal and resolve. Reveal the dealer’s cards and resolve the hand. This shows the cost of the earlier hit. Player busts.": "اللاعب 2 · اكشف الأوراق واحسم النتيجة. كشف بطاقات تاجر وحل اليد. وهذا يدل على تكلفة ضرب في وقت سابق. اللاعب تجاوز ٢١."
       },
       "client_strings": {
         "blackjack_win": "يفوز {name} بالبلاك جاك!",
@@ -3690,7 +3693,10 @@
         "How to play": "So wird gespielt",
         "One seat is the Player and the other is the Dealer. Both seats receive two cards; the second Dealer card is hidden.": "Ein Platz ist der Spieler, der andere der Geber. Beide erhalten zwei Karten; die zweite Karte des Gebers bleibt verdeckt.",
         "On the Player’s turn, hit for another card or stand to keep the total. Reaching 21 ends the Player’s turn. Going over 21 loses.": "Der Spieler zieht eine Karte oder bleibt stehen. Bei 21 endet sein Zug. Mehr als 21 verliert.",
-        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "Der Geber wählt Aufdecken und auswerten. Das Spiel zieht bei Bedarf für den Geber unter 17 und zeigt dann das Ergebnis."
+        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "Der Geber wählt Aufdecken und auswerten. Das Spiel zieht bei Bedarf für den Geber unter 17 und zeigt dann das Ergebnis.",
+        "Blackjack against the Dealer in a single hand: hit or stand to get closer to 21 than the Dealer without going over; the winner takes the pot.": "Blackjack gegen den Geber in einer einzigen Hand: Karte ziehen oder stehen bleiben, um näher an 21 zu kommen als der Geber, ohne zu überkaufen; der Gewinner nimmt den Pot.",
+        "Player 1 · Hit: draw a card. Hitting tries to improve the total. The new card counts immediately and crossing 21 loses the hand.": "Spieler 1 · Karte ziehen. Hitting versucht, die Gesamtsumme zu verbessern. Die neue Karte zählt sofort und die Kreuzung 21 verliert die Hand.",
+        "Player 2 · Reveal and resolve. Reveal the dealer’s cards and resolve the hand. This shows the cost of the earlier hit. Player busts.": "Spieler 2 · Aufdecken und auswerten. Zeigt den Dealer , Karten und lösen Sie die Hand. Dies zeigt die Kosten für den früheren Treffer. Spieler überkauft sich."
       },
       "client_strings": {
         "blackjack_win": "{name} gewinnt mit Blackjack!",
@@ -3742,7 +3748,10 @@
         "How to play": "Cómo jugar",
         "One seat is the Player and the other is the Dealer. Both seats receive two cards; the second Dealer card is hidden.": "Un puesto es el Jugador y el otro es la Banca. Cada uno recibe dos cartas y la segunda de la Banca queda oculta.",
         "On the Player’s turn, hit for another card or stand to keep the total. Reaching 21 ends the Player’s turn. Going over 21 loses.": "En el turno del Jugador, pide carta o plántate. Llegar a 21 acaba el turno; pasarse de 21 pierde.",
-        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "En el turno de la Banca, elige Revelar y resolver. El juego pide por la Banca con menos de 17 si hace falta y muestra el resultado."
+        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "En el turno de la Banca, elige Revelar y resolver. El juego pide por la Banca con menos de 17 si hace falta y muestra el resultado.",
+        "Blackjack against the Dealer in a single hand: hit or stand to get closer to 21 than the Dealer without going over; the winner takes the pot.": "Blackjack contra la Banca en una sola mano: pide carta o plántate para acercarte a 21 más que la Banca sin pasarte; el ganador se lleva el pozo.",
+        "Player 1 · Hit: draw a card. Hitting tries to improve the total. The new card counts immediately and crossing 21 loses the hand.": "Jugador 1 · Pedir carta. El golpe intenta mejorar el total. La nueva carta cuenta inmediatamente y el cruce 21 pierde la mano.",
+        "Player 2 · Reveal and resolve. Reveal the dealer’s cards and resolve the hand. This shows the cost of the earlier hit. Player busts.": "Jugador 2 · Revelar y resolver. Revelar las cartas del repartidor y resolver la mano. Esto muestra el costo del golpe anterior. Jugador se pasa."
       },
       "client_strings": {
         "blackjack_win": "¡{name} gana con blackjack!",
@@ -3794,7 +3803,10 @@
         "How to play": "Comment jouer",
         "One seat is the Player and the other is the Dealer. Both seats receive two cards; the second Dealer card is hidden.": "Une place est le Joueur, l’autre le Croupier. Chacun reçoit deux cartes et la deuxième carte du Croupier est cachée.",
         "On the Player’s turn, hit for another card or stand to keep the total. Reaching 21 ends the Player’s turn. Going over 21 loses.": "Au tour du Joueur, tirez ou restez. Atteindre 21 termine le tour; dépasser 21 fait perdre.",
-        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "Au tour du Croupier, choisissez Révéler et résoudre. Le jeu tire pour le Croupier sous 17 si nécessaire, puis affiche le résultat."
+        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "Au tour du Croupier, choisissez Révéler et résoudre. Le jeu tire pour le Croupier sous 17 si nécessaire, puis affiche le résultat.",
+        "Blackjack against the Dealer in a single hand: hit or stand to get closer to 21 than the Dealer without going over; the winner takes the pot.": "Blackjack contre le Croupier en une seule main : tirez ou restez pour approcher 21 de plus près que le Croupier sans dépasser ; le gagnant prend le pot.",
+        "Player 1 · Hit: draw a card. Hitting tries to improve the total. The new card counts immediately and crossing 21 loses the hand.": "Joueur 1 · Tirer une carte. Hitting tente d'améliorer le total. La nouvelle carte compte immédiatement et le passage à niveau 21 perd la main.",
+        "Player 2 · Reveal and resolve. Reveal the dealer’s cards and resolve the hand. This shows the cost of the earlier hit. Player busts.": "Joueur 2 · Révéler et résoudre. Révèlez les cartes du concessionnaire et résolvez la main. Cela montre le coût du coup précédent. Joueur dépasse 21."
       },
       "client_strings": {
         "blackjack_win": "{name} gagne avec un blackjack !",
@@ -3846,7 +3858,10 @@
         "How to play": "कैसे खेलें",
         "One seat is the Player and the other is the Dealer. Both seats receive two cards; the second Dealer card is hidden.": "एक स्थान खिलाड़ी का है और दूसरा डीलर का। दोनों को दो पत्ते मिलते हैं और डीलर का दूसरा पत्ता छिपा रहता है।",
         "On the Player’s turn, hit for another card or stand to keep the total. Reaching 21 ends the Player’s turn. Going over 21 loses.": "खिलाड़ी की बारी में एक पत्ता लें या रुकें। 21 पर बारी पूरी होती है और 21 से ऊपर जाने पर हार होती है।",
-        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "डीलर की बारी में पत्ता खोलें और नतीजा देखें। ज़रूरत पड़ने पर गेम 17 से कम पर डीलर के लिए पत्ते लेता है और नतीजा दिखाता है।"
+        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "डीलर की बारी में पत्ता खोलें और नतीजा देखें। ज़रूरत पड़ने पर गेम 17 से कम पर डीलर के लिए पत्ते लेता है और नतीजा दिखाता है।",
+        "Blackjack against the Dealer in a single hand: hit or stand to get closer to 21 than the Dealer without going over; the winner takes the pot.": "एक ही हाथ में डीलर के खिलाफ ब्लैकजैक: बिना बस्ट हुए डीलर से 21 के करीब पहुँचने के लिए पत्ता लें या रुकें; विजेता पॉट लेता है।",
+        "Player 1 · Hit: draw a card. Hitting tries to improve the total. The new card counts immediately and crossing 21 loses the hand.": "खिलाड़ी 1 · एक पत्ता लें. नयी ताश की अहमियत तुरंत और 21 साल के अंदर खत्म हो जाती है ।",
+        "Player 2 · Reveal and resolve. Reveal the dealer’s cards and resolve the hand. This shows the cost of the earlier hit. Player busts.": "खिलाड़ी 2 · पत्ता खोलें और नतीजा देखें. इस बात से पता चलता है कि पहले की हिट की कीमत कितनी थी । खिलाड़ी बस्ट हुआ."
       },
       "client_strings": {
         "blackjack_win": "{name} ब्लैकजैक से जीतता है!",
@@ -3898,7 +3913,10 @@
         "How to play": "Como jogar",
         "One seat is the Player and the other is the Dealer. Both seats receive two cards; the second Dealer card is hidden.": "Um lugar é o Jogador e o outro é a Banca. Cada um recebe duas cartas, e a segunda da Banca fica oculta.",
         "On the Player’s turn, hit for another card or stand to keep the total. Reaching 21 ends the Player’s turn. Going over 21 loses.": "Na vez do Jogador, peça uma carta ou pare. Chegar a 21 encerra a vez; passar de 21 perde.",
-        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "Na vez da Banca, escolha Revelar e resolver. Quando necessário, o jogo compra pela Banca abaixo de 17 e mostra o resultado."
+        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "Na vez da Banca, escolha Revelar e resolver. Quando necessário, o jogo compra pela Banca abaixo de 17 e mostra o resultado.",
+        "Blackjack against the Dealer in a single hand: hit or stand to get closer to 21 than the Dealer without going over; the winner takes the pot.": "Blackjack contra a Banca em uma única mão: peça carta ou pare para chegar mais perto de 21 do que a Banca sem estourar; o vencedor leva o pote.",
+        "Player 1 · Hit: draw a card. Hitting tries to improve the total. The new card counts immediately and crossing 21 loses the hand.": "Jogador 1 · Pedir carta. Acertar tenta melhorar o total. O novo cartão conta imediatamente e atravessar 21 perde a mão.",
+        "Player 2 · Reveal and resolve. Reveal the dealer’s cards and resolve the hand. This shows the cost of the earlier hit. Player busts.": "Jogador 2 · Revelar e resolver. Revelar o dealer . cartas e resolver a mão. Isto mostra o custo do golpe anterior. Jogador estoura."
       },
       "client_strings": {
         "blackjack_win": "{name} vence com blackjack!",
@@ -3950,7 +3968,10 @@
         "How to play": "玩法",
         "One seat is the Player and the other is the Dealer. Both seats receive two cards; the second Dealer card is hidden.": "一席是玩家，另一席是庄家。双方各拿两张牌，庄家的第二张牌盖住。",
         "On the Player’s turn, hit for another card or stand to keep the total. Reaching 21 ends the Player’s turn. Going over 21 loses.": "玩家回合可要一张牌或停牌。达到21点便结束玩家回合，超过21点则判负。",
-        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "庄家回合请选择翻牌并结算。若仍需比点，庄家在不足17点时自动要牌，随后显示结果。"
+        "On the Dealer’s turn, choose Reveal and resolve. The game draws for the Dealer below 17 when needed, then shows the result.": "庄家回合请选择翻牌并结算。若仍需比点，庄家在不足17点时自动要牌，随后显示结果。",
+        "Blackjack against the Dealer in a single hand: hit or stand to get closer to 21 than the Dealer without going over; the winner takes the pot.": "与庄家对决的单局黑杰克：要牌或停牌，在不爆牌的前提下比庄家更接近 21 点；胜者赢得奖池。",
+        "Player 1 · Hit: draw a card. Hitting tries to improve the total. The new card counts immediately and crossing 21 loses the hand.": "玩家 1 · 要一张牌. 点击试图提高总数。 新的牌数立即计数, 超过21号就会失去手。",
+        "Player 2 · Reveal and resolve. Reveal the dealer’s cards and resolve the hand. This shows the cost of the earlier hit. Player busts.": "玩家 2 · 翻牌并结算. 披露交易商的牌并解答手。 这显示了前一次打击的代价。 交易商的牌被揭开后,他将手伸开。 其成本将显示在前一次打击的代价。 玩家爆牌."
       },
       "client_strings": {
         "blackjack_win": "{name} 以黑杰克获胜！",
@@ -4105,5 +4126,24 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-blackjack_dealer_duel"
+  "game_addition_request_id_and_secret": "unpublished-example-blackjack_dealer_duel",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Blackjack against the Dealer in a single hand: hit or stand to get closer to 21 than the Dealer without going over; the winner takes the pot."
+      },
+      {
+        "text": "Player 1 · Hit: draw a card. Hitting tries to improve the total. The new card counts immediately and crossing 21 loses the hand.",
+        "move": {
+          "hit": true
+        }
+      },
+      {
+        "text": "Player 2 · Reveal and resolve. Reveal the dealer’s cards and resolve the hand. This shows the cost of the earlier hit. Player busts.",
+        "move": {
+          "stand": true
+        }
+      }
+    ]
+  }
 }

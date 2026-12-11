@@ -4224,7 +4224,11 @@
         "Three players, one card each, three lives each. Cards rank King high down to Ace low, and suits do not matter.": "Tres jugadores, una carta cada uno, tres vidas cada uno. Las cartas van del Rey, el más alto, al As, el más bajo, y los palos no importan.",
         "On your turn, keep your card or swap it with the next player. They must swap — unless they hold a King and cry Cuckoo! The dealer plays last and may swap with the stock instead, but a King from the stock cannot be taken.": "En tu turno, quédate tu carta o cámbiala con el siguiente jugador. Debe cambiar — ¡a menos que tenga un Rey y grite Cucú! El repartidor juega el último y puede cambiar con el mazo, pero un Rey del mazo no puede tomarse.",
         "When everyone has had a turn, all cards are shown and the lowest card loses a life; players tied for lowest all lose one. Lose all three lives and you are out.": "Cuando todos han tenido un turno, se muestran todas las cartas y la más baja pierde una vida; los empatados en la más baja pierden una cada uno. Pierde las tres vidas y estás fuera.",
-        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "El último jugador que quede gana. Si pasan 30 rondas, gana en su lugar el jugador con más vidas restantes."
+        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "El último jugador que quede gana. Si pasan 30 rondas, gana en su lugar el jugador con más vidas restantes.",
+        "The lowest card each round loses a life.": "La carta más baja de cada ronda pierde una vida.",
+        "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "Jugador 2 · Cambiar con P3. Una tarjeta baja se arriesga a perder una vida. El intercambio pasa ese riesgo a un vecino, a menos que el vecino puede bloquear el intercambio con un rey. P2 cambió cartas con P3.",
+        "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "Jugador 3 · Cambiar con P1. Un rey bloquea este intercambio. El jugador que quería una carta mejor debe mantener el ya mantenido. ¡Cucú! P1 mostró un Rey, así que P3. se queda su carta.",
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Jugador 1 · Quedarme mi carta. Las cartas van del Rey, el más alto, al As, el más bajo, y los palos no importan."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4268,7 +4272,11 @@
         "Three players, one card each, three lives each. Cards rank King high down to Ace low, and suits do not matter.": "Trois joueurs, une carte chacun, trois vies chacun. Les cartes vont du Roi, la plus haute, à l'As, la plus basse, et les couleurs ne comptent pas.",
         "On your turn, keep your card or swap it with the next player. They must swap — unless they hold a King and cry Cuckoo! The dealer plays last and may swap with the stock instead, but a King from the stock cannot be taken.": "À votre tour, gardez votre carte ou échangez-la avec le joueur suivant. Il doit échanger — sauf s'il détient un Roi et crie Coucou ! Le donneur joue en dernier et peut échanger avec la pioche, mais un Roi de la pioche ne peut pas être pris.",
         "When everyone has had a turn, all cards are shown and the lowest card loses a life; players tied for lowest all lose one. Lose all three lives and you are out.": "Quand tout le monde a eu un tour, toutes les cartes sont montrées et la plus basse perd une vie ; les joueurs à égalité pour la plus basse en perdent une chacun. Perdez vos trois vies et vous êtes éliminé.",
-        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "Le dernier joueur en jeu gagne. Si 30 manches passent, le joueur avec le plus de vies restantes gagne à la place."
+        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "Le dernier joueur en jeu gagne. Si 30 manches passent, le joueur avec le plus de vies restantes gagne à la place.",
+        "The lowest card each round loses a life.": "La carte la plus basse de chaque manche fait perdre une vie.",
+        "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "Joueur 2 · Échanger avec P3. Une carte basse risque de perdre une vie. L'échange passe ce risque à un voisin, à moins que le voisin puisse bloquer l'échange avec un roi. P2 a échangé sa carte avec P3.",
+        "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "Joueur 3 · Échanger avec P1. Un roi bloque cet échange. Le joueur qui voulait une meilleure carte doit garder celui déjà tenu. Coucou ! P1 a montré un Roi, donc P3. garde sa carte.",
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Joueur 1 · Garder ma carte. Les cartes vont du Roi, la plus haute, à l'As, la plus basse, et les couleurs ne comptent pas."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4312,7 +4320,11 @@
         "Three players, one card each, three lives each. Cards rank King high down to Ace low, and suits do not matter.": "Drei Spieler, jeder eine Karte, jeder drei Leben. Die Karten reichen vom König, dem höchsten, bis zum Ass, dem niedrigsten, und Farben spielen keine Rolle.",
         "On your turn, keep your card or swap it with the next player. They must swap — unless they hold a King and cry Cuckoo! The dealer plays last and may swap with the stock instead, but a King from the stock cannot be taken.": "In deinem Zug behältst du deine Karte oder tauschst sie mit dem nächsten Spieler. Er muss tauschen — es sei denn, er hält einen König und ruft Kuckuck! Der Geber spielt zuletzt und darf mit dem Stapel tauschen, aber ein König aus dem Stapel darf nicht genommen werden.",
         "When everyone has had a turn, all cards are shown and the lowest card loses a life; players tied for lowest all lose one. Lose all three lives and you are out.": "Wenn jeder einen Zug hatte, werden alle Karten gezeigt und die niedrigste verliert ein Leben; Spieler, die sich die niedrigste teilen, verlieren je eines. Verliere alle drei Leben und du bist raus.",
-        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "Der letzte verbleibende Spieler gewinnt. Sind 30 Runden vorbei, gewinnt stattdessen der Spieler mit den meisten verbleibenden Leben."
+        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "Der letzte verbleibende Spieler gewinnt. Sind 30 Runden vorbei, gewinnt stattdessen der Spieler mit den meisten verbleibenden Leben.",
+        "The lowest card each round loses a life.": "Die niedrigste Karte jeder Runde kostet ein Leben.",
+        "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "Spieler 2 · Mit P3 tauschen. Eine niedrige Karte riskiert, ein Leben zu verlieren. Tauschen geht dieses Risiko an einen Nachbarn, es sei denn, der Nachbar kann den Tausch mit einem König blockieren. P2 tauschte Karten mit P3.",
+        "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "Spieler 3 · Mit P1 tauschen. Ein König blockiert diesen Tausch. Der Spieler, der eine bessere Karte wollte, muss die bereits gehaltene behalten. Kuckuck! P1 zeigte einen König, also. behält P3 seine Karte.",
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Spieler 1 · Meine Karte behalten. Die Karten reichen vom König, dem höchsten, bis zum Ass, dem niedrigsten, und Farben spielen keine Rolle."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4356,7 +4368,11 @@
         "Three players, one card each, three lives each. Cards rank King high down to Ace low, and suits do not matter.": "Três jogadores, uma carta cada, três vidas cada. As cartas vão do Rei, a mais alta, ao Ás, a mais baixa, e os naipes não importam.",
         "On your turn, keep your card or swap it with the next player. They must swap — unless they hold a King and cry Cuckoo! The dealer plays last and may swap with the stock instead, but a King from the stock cannot be taken.": "Na sua vez, fique com sua carta ou troque-a com o próximo jogador. Ele deve trocar — a menos que tenha um Rei e grite Cuco! O distribuidor joga por último e pode trocar com o monte, mas um Rei do monte não pode ser pego.",
         "When everyone has had a turn, all cards are shown and the lowest card loses a life; players tied for lowest all lose one. Lose all three lives and you are out.": "Quando todos tiverem tido uma vez, todas as cartas são mostradas e a mais baixa perde uma vida; os empatados na mais baixa perdem uma cada um. Perca as três vidas e você está fora.",
-        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "O último jogador restante vence. Se passarem 30 rodadas, vence em seu lugar o jogador com mais vidas restantes."
+        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "O último jogador restante vence. Se passarem 30 rodadas, vence em seu lugar o jogador com mais vidas restantes.",
+        "The lowest card each round loses a life.": "A carta mais baixa de cada rodada perde uma vida.",
+        "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "Jogador 2 · Trocar com P3. Um cartão baixo arrisca perder uma vida. Troca passa esse risco para um vizinho, a menos que o vizinho possa bloquear a troca com um rei. P2 trocou de carta com P3.",
+        "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "Jogador 3 · Trocar com P1. Um rei bloqueia esta troca. O jogador que queria uma carta melhor deve manter a que já tinha. Cuco! P1 mostrou um Rei, então P3. fica com sua carta.",
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "Jogador 1 · Ficar com minha carta. As cartas vão do Rei, a mais alta, ao Ás, a mais baixa, e os naipes não importam."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4400,7 +4416,11 @@
         "Three players, one card each, three lives each. Cards rank King high down to Ace low, and suits do not matter.": "三名玩家，每人一张牌、三条命。牌面从最大的国王到最小的尖，花色不影响。",
         "On your turn, keep your card or swap it with the next player. They must swap — unless they hold a King and cry Cuckoo! The dealer plays last and may swap with the stock instead, but a King from the stock cannot be taken.": "轮到你时，保留你的牌或与下一位玩家交换。对方必须交换——除非他持有国王并喊出“布谷！”。庄家最后行动，可与牌堆交换，但牌堆中的国王不能取走。",
         "When everyone has had a turn, all cards are shown and the lowest card loses a life; players tied for lowest all lose one. Lose all three lives and you are out.": "每人行动一次后，亮出所有牌，最小的牌失去一条命；并列最小者各失去一条命。失去全部三条命即出局。",
-        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "最后留下的玩家获胜。若已进行 30 轮，则改由剩余生命最多的玩家获胜。"
+        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "最后留下的玩家获胜。若已进行 30 轮，则改由剩余生命最多的玩家获胜。",
+        "The lowest card each round loses a life.": "意大利布谷鸟游戏的标准牌版本：每人一张牌、三条命——留牌或换牌，但国王会喊“布谷！”并阻止交换。每轮最小的牌失去一条命。",
+        "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "玩家 2 · 与 P3 交换. 低卡风险会失去生命。 换换将风险传给邻居, 除非邻居能阻止与国王的互换。 P2 与 P3 交换了牌。",
+        "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "玩家 3 · 与 P1 交换. 阻止了交换。 想要更好的牌的玩家必须保持已经的牌。 布谷！P1 亮出了国王，所以 P3. 保留自己的牌。",
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "玩家 1 · 保留我的牌. 牌面从最大的国王到最小的尖，花色不影响。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -4444,7 +4464,11 @@
         "Three players, one card each, three lives each. Cards rank King high down to Ace low, and suits do not matter.": "तीन खिलाड़ी, प्रत्येक के पास एक पत्ता, प्रत्येक के पास तीन जीवन। पत्ते राजा, सबसे ऊँचे, से इक्का, सबसे नीचे, तक होते हैं, और रंग मायने नहीं रखते।",
         "On your turn, keep your card or swap it with the next player. They must swap — unless they hold a King and cry Cuckoo! The dealer plays last and may swap with the stock instead, but a King from the stock cannot be taken.": "अपनी बारी पर, अपना पत्ता रखो या अगले खिलाड़ी से बदलो। उसे बदलना ही होगा — जब तक कि उसके पास राजा न हो और वह कुकू न चिल्लाए! डीलर सबसे आखिर में खेलता है और ढेर से बदल सकता है, लेकिन ढेर का राजा नहीं लिया जा सकता।",
         "When everyone has had a turn, all cards are shown and the lowest card loses a life; players tied for lowest all lose one. Lose all three lives and you are out.": "जब सबकी एक बारी हो जाए, तो सभी पत्ते दिखाए जाते हैं और सबसे छोटा पत्ता एक जीवन खोता है; सबसे छोटे पर बराबर खिलाड़ी प्रत्येक एक खोते हैं। तीनों जीवन खो दो तो तुम बाहर हो।",
-        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "आखिरी बचा खिलाड़ी जीतता है। यदि 30 राउंड बीत जाएँ, तो उसके स्थान पर सबसे अधिक शेष जीवनों वाला खिलाड़ी जीतता है।"
+        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "आखिरी बचा खिलाड़ी जीतता है। यदि 30 राउंड बीत जाएँ, तो उसके स्थान पर सबसे अधिक शेष जीवनों वाला खिलाड़ी जीतता है।",
+        "The lowest card each round loses a life.": "हर राउंड का सबसे छोटा पत्ता एक जीवन खोता है।",
+        "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "खिलाड़ी 2 · P3 से बदलो. एक कम कार्ड के जोखिम जीवन को खोने के जोखिम । P2 ने P3 से पत्ता बदला।",
+        "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "खिलाड़ी 3 · P1 से बदलो. एक राजा इस बदले में ब्लॉक. खिलाड़ी जो एक बेहतर कार्ड चाहता था पहले से ही आयोजित रखना चाहिए. कुकू! P1 ने राजा दिखाया, इसलिए P3. अपना पत्ता रखता है।",
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "खिलाड़ी 1 · मेरा पत्ता रखो. पत्ते राजा, सबसे ऊँचे, से इक्का, सबसे नीचे, तक होते हैं, और रंग मायने नहीं रखते।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4488,7 +4512,11 @@
         "Three players, one card each, three lives each. Cards rank King high down to Ace low, and suits do not matter.": "ثلاثة لاعبين، ورقة واحدة لكل منهم، وثلاثة أرواح لكل منهم. تتراوح الأوراق من الملك، الأعلى، إلى الآس، الأدنى، والأشكال لا تهم.",
         "On your turn, keep your card or swap it with the next player. They must swap — unless they hold a King and cry Cuckoo! The dealer plays last and may swap with the stock instead, but a King from the stock cannot be taken.": "في دورك، احتفظ بورقتك أو بدّلها مع اللاعب التالي. يجب عليه أن يبدّل — ما لم يكن يحمل ملكًا ويصيح وقواق! يلعب الموزّع أخيرًا ويمكنه التبديل مع الرزمة، لكن ملكًا من الرزمة لا يمكن أخذه.",
         "When everyone has had a turn, all cards are shown and the lowest card loses a life; players tied for lowest all lose one. Lose all three lives and you are out.": "عندما يحصل الجميع على دور، تُكشف جميع الأوراق وتخسر الورقة الأدنى روحًا؛ ويخسر كل متعادل في الأدنى واحدة. اخسر أرواحك الثلاثة وستخرج.",
-        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "آخر لاعب باقٍ يفوز. إذا مرت 30 جولة، يفوز بدلًا منه اللاعب صاحب أكبر عدد من الأرواح المتبقية."
+        "The last player still in wins. If 30 rounds pass, the player with the most lives left wins instead.": "آخر لاعب باقٍ يفوز. إذا مرت 30 جولة، يفوز بدلًا منه اللاعب صاحب أكبر عدد من الأرواح المتبقية.",
+        "The lowest card each round loses a life.": "الورقة الأدنى في كل جولة تخسر روحًا.",
+        "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.": "اللاعب 2 · التبديل مع P3. بطاقة منخفضة خطر فقدان الحياة. المبادلة يمر هذا الخطر إلى الجار، إلا إذا كان الجار يمكن منع المبادلة مع الملك. بدّل P2 الأوراق مع P3.",
+        "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.": "اللاعب 3 · التبديل مع P1. الملك يمنع هذا التبادل. اللاعب الذي يريد بطاقة أفضل يجب أن يحتفظ بالبطاقة التي سبق أن احتفظ بها. وقواق! أظهر P1 ملكًا، لذا يحتفظ P3. بورقته.",
+        "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.": "اللاعب 1 · الاحتفاظ بورقتي. تتراوح الأوراق من الملك، الأعلى، إلى الآس، الأدنى، والأشكال لا تهم."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4608,5 +4636,30 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The lowest card each round loses a life."
+      },
+      {
+        "text": "Player 2 · Swap with P3. A low card risks losing a life. Swapping passes that risk to a neighbor, unless the neighbor can block the swap with a king. P2 swapped cards with P3.",
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "text": "Player 3 · Swap with P1. A king blocks this exchange. The player who wanted a better card must keep the one already held. Cuckoo! P1 showed a King, so P3. keeps their card.",
+        "move": {
+          "action": "swap"
+        }
+      },
+      {
+        "text": "Player 1 · Keep my card. Cards rank King high down to Ace low, and suits do not matter.",
+        "move": {
+          "action": "keep"
+        }
+      }
+    ]
   }
 }

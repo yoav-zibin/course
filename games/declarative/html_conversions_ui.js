@@ -1,5 +1,7 @@
 // Shared presentation for HTML games converted to the portable declarative UI.
 // Rules and private information remain in each game's existing server module.
+const cardPos = index => ({x: 34 + (index % 8) * 66, y: 120 + Math.floor(index / 8) * 92});
+
 const gameUI = {
   reduce(message, localState) {
     const m = message.type === 'ui_event' ? message.state_changed : message;
@@ -51,7 +53,6 @@ const gameUI = {
       scene.labels.push({id, text: String(text), x, y, font_size: size});
     const cardText = card => String(card || '').replace(/S$/, '♠').replace(/H$/, '♥')
       .replace(/D$/, '♦').replace(/C$/, '♣');
-    const cardPos = index => ({x: 34 + (index % 8) * 66, y: 120 + Math.floor(index / 8) * 92});
     const eventId = message.type === 'ui_event' && message.event?.type === 'tap' ? String(message.event.id || '') : '';
     const intentMatch = /^intent_(\d+)$/.exec(eventId);
     const battleshipFleet = [

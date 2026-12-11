@@ -2432,7 +2432,11 @@
       "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Count your sure tricks, bid boldly, and let the trump do the work.": "Cuenta tus bazas seguras, puja con valor y deja que el triunfo haga el trabajo."
+        "Count your sure tricks, bid boldly, and let the trump do the work.": "Cuenta tus bazas seguras, puja con valor y deja que el triunfo haga el trabajo.",
+        "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "Libra el número de trucos que tu pareja espera tomar, luego usa el triunfo elegido para cumplir con la oferta.",
+        "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "Jugador 2 · Pasar\nPase sin levantar. Una mano incierta puede dejar el compromiso a otro jugador.",
+        "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "Jugador 3 · Pasar\nUna segunda pasada mantiene la oferta abierta para la otra asociación.",
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Jugador 4 · Pujar 12\nLa oferta número doce. Esto promete casi todos los trucos, así que triunfará el control y las cartas altas importarán."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2480,7 +2484,11 @@
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Count your sure tricks, bid boldly, and let the trump do the work.": "Comptez vos levées sûres, enchérissez hardiment et laissez l'atout travailler."
+        "Count your sure tricks, bid boldly, and let the trump do the work.": "Comptez vos levées sûres, enchérissez hardiment et laissez l'atout travailler.",
+        "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "Faites une offre avec le nombre de tours que votre société compte prendre, puis utilisez le atout choisi pour répondre à l'offre.",
+        "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "Joueur 2 · Passer\nPasser sans lever. Une main incertaine peut laisser l'engagement à un autre joueur.",
+        "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "Joueur 3 · Passer\nUn deuxième laissez-passer permet de maintenir l'offre ouverte pour l'autre partenariat.",
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Joueur 4 · Enchère 12\nEnchérir douze. Cela promet presque tous les tours, donc le contrôle et les cartes hautes importeront."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2528,7 +2536,11 @@
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Count your sure tricks, bid boldly, and let the trump do the work.": "Zähle deine sicheren Stiche, reize mutig und lass den Trumpf arbeiten."
+        "Count your sure tricks, bid boldly, and let the trump do the work.": "Zähle deine sicheren Stiche, reize mutig und lass den Trumpf arbeiten.",
+        "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "Bieten Sie die Anzahl der Tricks, die Ihre Partnerschaft erwartet, um zu nehmen, dann verwenden Sie den gewählten Trumpf, um das Gebot zu erfüllen.",
+        "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "Spieler 2 · Passen\nPass ohne zu erhöhen. Eine unsichere Hand kann das Engagement einem anderen Spieler überlassen.",
+        "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "Spieler 3 · Passen\nEin zweiter Pass hält das Gebot für die andere Partnerschaft offen.",
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Spieler 4 · 12 bieten\nGib mir zwölf. Dies verspricht fast jeden Stich, so Trumpf Kontrolle und hohe Karten wird wichtig."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2576,7 +2588,11 @@
       "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Count your sure tricks, bid boldly, and let the trump do the work.": "Conte as suas vazas certas, licite com ousadia e deixe o trunfo trabalhar."
+        "Count your sure tricks, bid boldly, and let the trump do the work.": "Conte as suas vazas certas, licite com ousadia e deixe o trunfo trabalhar.",
+        "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "Lance o número de truques que sua parceria espera tomar, em seguida, use o trunfo escolhido para atender a lance.",
+        "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "Jogador 2 · Passar\nPasse sem levantar. Uma mão incerta pode deixar o compromisso para outro jogador.",
+        "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "Jogador 3 · Passar\nUm segundo passe mantém a licitação aberta para a outra parceria.",
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "Jogador 4 · Licitar 12\nOferece-me doze. Isto promete quase todos os truques, então, controle de triunfo e cartas altas importam."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2624,7 +2640,11 @@
       "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Count your sure tricks, bid boldly, and let the trump do the work.": "数清你的必胜墩,大胆叫牌,让主牌发挥作用。"
+        "Count your sure tricks, bid boldly, and let the trump do the work.": "数清你的必胜墩,大胆叫牌,让主牌发挥作用。",
+        "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "买下你们合伙者想要的技巧 然后再用所选的王牌来完成投标",
+        "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "玩家 2 · 跳过\n不举手通过。不确定的手可以让另一个玩家来承担承诺。",
+        "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "玩家 3 · 跳过\n第二张通行证让另一家公司的投标公开。",
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "玩家 4 · 叫牌 12\n12号赌注这几乎保证了所有的诡计 所以控制力和高卡 将很重要"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2672,7 +2692,11 @@
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Count your sure tricks, bid boldly, and let the trump do the work.": "अपनी पक्की चालें गिनें, साहस से बोली लगाएँ, और तुरुप को काम करने दें।"
+        "Count your sure tricks, bid boldly, and let the trump do the work.": "अपनी पक्की चालें गिनें, साहस से बोली लगाएँ, और तुरुप को काम करने दें।",
+        "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "अपने भागीदारी की उम्मीद है कि लेने के लिए कितने ट्रिक्स देते हैं, फिर प्रस्ताव को पूरा करने के लिए चुने हुए ट्रम्प का उपयोग करें।",
+        "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "खिलाड़ी 2 · पास\nबढ़ने के बिना पारित करें। एक अविश्वसनीय हाथ दूसरे खिलाड़ी को प्रतिबद्धता छोड़ सकता है।",
+        "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "खिलाड़ी 3 · पास\nदूसरा पास दूसरे भागीदारी के लिए प्रस्ताव को खुला रखता है।",
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "खिलाड़ी 4 · 12 की बोली\nदस दे दो। यह लगभग हर चाल का वादा करता है, इसलिए ट्रम्प नियंत्रण और उच्च कार्ड मायने रखेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2720,7 +2744,11 @@
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Count your sure tricks, bid boldly, and let the trump do the work.": "عدّ أكلاتك المضمونة، وزايد بجرأة، ودع الحكم يعمل."
+        "Count your sure tricks, bid boldly, and let the trump do the work.": "عدّ أكلاتك المضمونة، وزايد بجرأة، ودع الحكم يعمل.",
+        "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.": "قم بعرض عدد الحيل التي تتوقع شراكتك اتخاذها ، ثم استخدم الرابح المختار لتلبية العرض.",
+        "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.": "اللاعب 2 · مرّر\nتمرير دون رفع. يمكن أن تترك اليد غير المؤكدة الالتزام للاعب آخر.",
+        "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.": "اللاعب 3 · مرّر\nتمريرة ثانية تبقي المزايدة مفتوحة للشراكة الأخرى.",
+        "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.": "اللاعب 4 · زايد بـ 12\nمحاولة اثني عشر. هذا يعد كل خدعة تقريبا ، لذلك السيطرة على الرابحة والبطاقات العالية ستكون مهمة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2762,5 +2790,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-tarneeb"
+  "game_addition_request_id_and_secret": "unpublished-example-tarneeb",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bid the number of tricks your partnership expects to take, then use the chosen trump to meet the bid.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Pass\nPass without raising. An uncertain hand can leave the commitment to another player.",
+        "move": {
+          "bid": 0
+        }
+      },
+      {
+        "text": "Player 3 · Pass\nA second pass keeps the bidding open for the other partnership.",
+        "move": {
+          "bid": 0
+        }
+      },
+      {
+        "text": "Player 4 · Bid 12\nBid twelve. This promises nearly every trick, so trump control and high cards will matter.",
+        "move": {
+          "bid": 12
+        }
+      }
+    ]
+  }
 }

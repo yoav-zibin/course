@@ -4562,7 +4562,10 @@
         "Five cards each from a 52-card pack. The next card is turned up and its suit is trumps. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Cinco cartas por jugador de una baraja de 52. La siguiente carta se descubre y su palo es el triunfo. Las cartas valen K Q J A 10 9 8 7 6 5 4 3 2.",
         "Robbing the stock: if you hold the ace of trumps, or the dealer turned it up, you may swap a card from your hand for the face-up card, and keep swapping while the next stock card is also a trump.": "Robar el mazo: si tienes el as de triunfo, o el repartidor lo descubrió, puedes cambiar una carta de tu mano por la carta descubierta, y seguir cambiando mientras la siguiente carta del mazo también sea un triunfo.",
         "The non-dealer leads. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can. The highest trump wins the trick, otherwise the highest card of the led suit.": "Quien no reparte abre. Sigue el palo si puedes; si no, debes jugar un triunfo, y superar un triunfo abierto si puedes. El triunfo más alto gana la baza; si no, la carta más alta del palo abierto.",
-        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Gana tres o cuatro bazas para anotar 1 punto, o las cinco bazas - el triomphe - para anotar 5. El primer jugador en llegar a 7 puntos gana la partida."
+        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Gana tres o cuatro bazas para anotar 1 punto, o las cinco bazas - el triomphe - para anotar 5. El primer jugador en llegar a 7 puntos gana la partida.",
+        "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 1 · Jugar 4♠. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza.",
+        "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "Jugador 2 · Jugar 8♠. Sigue el palo si puedes; si no, debes jugar un triunfo, y superar un triunfo abierto si puedes.",
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Jugador 2 · Jugar 2♣. Las cartas valen K Q J A 10 9 8 7 6 5 4 3 2."
       },
       "client_strings": {
         "hand_label": "Tu mano",
@@ -4615,7 +4618,10 @@
         "Five cards each from a 52-card pack. The next card is turned up and its suit is trumps. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Cinq cartes chacun, avec un paquet de 52 cartes. La carte suivante est retournée et sa couleur est l'atout. Les cartes se classent K Q J A 10 9 8 7 6 5 4 3 2.",
         "Robbing the stock: if you hold the ace of trumps, or the dealer turned it up, you may swap a card from your hand for the face-up card, and keep swapping while the next stock card is also a trump.": "Voler le talon : si vous détenez l'as d'atout, ou si le donneur l'a retourné, vous pouvez échanger une carte de votre main contre la carte découverte, et continuer tant que la carte suivante du talon est aussi un atout.",
         "The non-dealer leads. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can. The highest trump wins the trick, otherwise the highest card of the led suit.": "Le joueur qui n'a pas donné ouvre. Suivez la couleur si vous le pouvez ; sinon, vous devez jouer un atout, et surcouper un atout mené si vous le pouvez. L'atout le plus fort remporte la levée, sinon la carte la plus forte de la couleur demandée.",
-        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Remportez trois ou quatre levées pour marquer 1 point, ou les cinq levées - le triomphe - pour marquer 5. Le premier joueur à 7 points remporte la partie."
+        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Remportez trois ou quatre levées pour marquer 1 point, ou les cinq levées - le triomphe - pour marquer 5. Le premier joueur à 7 points remporte la partie.",
+        "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 1 · Jouer 4♠. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit.",
+        "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "Joueur 2 · Jouer 8♠. Suivez la couleur si vous le pouvez ; sinon, vous devez jouer un atout, et surcouper un atout mené si vous le pouvez.",
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Joueur 2 · Jouer 2♣. Les cartes se classent K Q J A 10 9 8 7 6 5 4 3 2."
       },
       "client_strings": {
         "hand_label": "Votre main",
@@ -4668,7 +4674,10 @@
         "Five cards each from a 52-card pack. The next card is turned up and its suit is trumps. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Fünf Karten pro Spieler aus einem 52-Karten-Blatt. Die nächste Karte wird aufgedeckt, ihre Farbe ist Trumpf. Die Karten rangieren K Q J A 10 9 8 7 6 5 4 3 2.",
         "Robbing the stock: if you hold the ace of trumps, or the dealer turned it up, you may swap a card from your hand for the face-up card, and keep swapping while the next stock card is also a trump.": "Den Talon rauben: Wenn du das Trumpfass hast oder der Geber es aufgedeckt hat, darfst du eine Karte aus deiner Hand gegen die offene Karte tauschen und weiter tauschen, solange die nächste Talonkarte auch ein Trumpf ist.",
         "The non-dealer leads. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can. The highest trump wins the trick, otherwise the highest card of the led suit.": "Der Nicht-Geber spielt aus. Bediene die Farbe, wenn du kannst; wenn nicht, musst du trumpfen und einen ausgespielten Trumpf übertrumpfen, wenn du kannst. Der höchste Trumpf gewinnt den Stich, sonst die höchste Karte der ausgespielten Farbe.",
-        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Gewinne drei oder vier Stiche für 1 Punkt oder alle fünf Stiche - den Triomphe - für 5 Punkte. Wer zuerst 7 Punkte erreicht, gewinnt die Partie."
+        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Gewinne drei oder vier Stiche für 1 Punkt oder alle fünf Stiche - den Triomphe - für 5 Punkte. Wer zuerst 7 Punkte erreicht, gewinnt die Partie.",
+        "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 1 · 4♠ spielen. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich.",
+        "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "Spieler 2 · 8♠ spielen. Bediene die Farbe, wenn du kannst; wenn nicht, musst du trumpfen und einen ausgespielten Trumpf übertrumpfen, wenn du kannst.",
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Spieler 2 · 2♣ spielen. Die Karten rangieren K Q J A 10 9 8 7 6 5 4 3 2."
       },
       "client_strings": {
         "hand_label": "Deine Hand",
@@ -4721,7 +4730,10 @@
         "Five cards each from a 52-card pack. The next card is turned up and its suit is trumps. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Cinco cartas por jogador, de um baralho de 52 cartas. A próxima carta é virada e o seu naipe é o trunfo. As cartas valem K Q J A 10 9 8 7 6 5 4 3 2.",
         "Robbing the stock: if you hold the ace of trumps, or the dealer turned it up, you may swap a card from your hand for the face-up card, and keep swapping while the next stock card is also a trump.": "Roubar o monte: se você tiver o ás de trunfo, ou o distribuidor o tiver virado, pode trocar uma carta da sua mão pela carta virada, e continuar trocando enquanto a próxima carta do monte também for um trunfo.",
         "The non-dealer leads. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can. The highest trump wins the trick, otherwise the highest card of the led suit.": "Quem não distribuiu abre. Siga o naipe se puder; se não puder, deve jogar um trunfo e superar um trunfo aberto se puder. O trunfo mais alto vence a vaza; se não houver trunfo, vence a carta mais alta do naipe aberto.",
-        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Vença três ou quatro vazas para marcar 1 ponto, ou as cinco vazas - o triomphe - para marcar 5. O primeiro jogador a chegar a 7 pontos vence a partida."
+        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "Vença três ou quatro vazas para marcar 1 ponto, ou as cinco vazas - o triomphe - para marcar 5. O primeiro jogador a chegar a 7 pontos vence a partida.",
+        "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 1 · Jogar 4♠. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa.",
+        "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "Jogador 2 · Jogar 8♠. Siga o naipe se puder; se não puder, deve jogar um trunfo e superar um trunfo aberto se puder.",
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "Jogador 2 · Jogar 2♣. As cartas valem K Q J A 10 9 8 7 6 5 4 3 2."
       },
       "client_strings": {
         "hand_label": "Sua mão",
@@ -4774,7 +4786,10 @@
         "Five cards each from a 52-card pack. The next card is turned up and its suit is trumps. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "每人五张牌，使用 52 张牌的牌组。翻开下一张牌，它的花色即为主牌。牌面大小顺序为 K Q J A 10 9 8 7 6 5 4 3 2。",
         "Robbing the stock: if you hold the ace of trumps, or the dealer turned it up, you may swap a card from your hand for the face-up card, and keep swapping while the next stock card is also a trump.": "抢牌堆：如果你持有主牌 A，或庄家翻出的正是主牌 A，你可以用手牌中的一张牌交换明置的牌；只要牌堆下一张仍是主牌，你就可以继续交换。",
         "The non-dealer leads. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can. The highest trump wins the trick, otherwise the highest card of the led suit.": "非庄家先出牌。有同花色必须跟牌；没有时必须出主牌，若领出的本身是主牌且你能大过它，就必须大过它。最大的主牌赢墩，否则以领出花色中最大的牌赢墩。",
-        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "赢得三或四墩记 1 分，赢下全部五墩（即 triomphe）记 5 分。先达到 7 分的玩家赢得整局。"
+        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "赢得三或四墩记 1 分，赢下全部五墩（即 triomphe）记 5 分。先达到 7 分的玩家赢得整局。",
+        "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 1 · 打出 4♠. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。",
+        "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "玩家 2 · 打出 8♠. 有同花色必须跟牌；没有时必须出主牌，若领出的本身是主牌且你能大过它，就必须大过它。",
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "玩家 2 · 打出 2♣. 牌面大小顺序为 K Q J A 10 9 8 7 6 5 4 3 2。"
       },
       "client_strings": {
         "hand_label": "你的手牌",
@@ -4827,7 +4842,10 @@
         "Five cards each from a 52-card pack. The next card is turned up and its suit is trumps. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "52 पत्तों की गड्डी से प्रत्येक खिलाड़ी को पाँच पत्ते। अगला पत्ता पलटा जाता है और उसका रंग तुरुप होता है। पत्तों का क्रम K Q J A 10 9 8 7 6 5 4 3 2 है।",
         "Robbing the stock: if you hold the ace of trumps, or the dealer turned it up, you may swap a card from your hand for the face-up card, and keep swapping while the next stock card is also a trump.": "गड्डी लूटना: यदि आपके पास तुरुप का इक्का है, या बाँटने वाले ने वही पलटा है, तो आप अपने हाथ का एक पत्ता खुले पत्ते से बदल सकते हैं, और जब तक गड्डी का अगला पत्ता भी तुरुप हो, बदलते रह सकते हैं।",
         "The non-dealer leads. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can. The highest trump wins the trick, otherwise the highest card of the led suit.": "जो बाँटने वाला नहीं है, वह शुरुआत करता है। हो सके तो उसी रंग का पत्ता खेलें; न हो सके तो तुरुप खेलना होगा, और यदि खुला पत्ता तुरुप हो और आप बड़ा खेल सकें तो बड़ा ही खेलें। सबसे बड़ा तुरुप बाज़ी जीतता है, वरना खुले रंग का सबसे बड़ा पत्ता जीतता है।",
-        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "तीन या चार बाज़ियाँ जीतने पर 1 अंक, और पाँचों बाज़ियाँ — यानी triomphe — जीतने पर 5 अंक मिलते हैं। 7 अंकों तक पहुँचने वाला पहला खिलाड़ी मैच जीतता है।"
+        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "तीन या चार बाज़ियाँ जीतने पर 1 अंक, और पाँचों बाज़ियाँ — यानी triomphe — जीतने पर 5 अंक मिलते हैं। 7 अंकों तक पहुँचने वाला पहला खिलाड़ी मैच जीतता है।",
+        "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 1 · 4♠ खेलें. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।",
+        "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "खिलाड़ी 2 · 8♠ खेलें. हो सके तो उसी रंग का पत्ता खेलें; न हो सके तो तुरुप खेलना होगा, और यदि खुला पत्ता तुरुप हो और आप बड़ा खेल सकें तो बड़ा ही खेलें।",
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "खिलाड़ी 2 · 2♣ खेलें. पत्तों का क्रम K Q J A 10 9 8 7 6 5 4 3 2 है।"
       },
       "client_strings": {
         "hand_label": "आपके पत्ते",
@@ -4880,7 +4898,10 @@
         "Five cards each from a 52-card pack. The next card is turned up and its suit is trumps. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "خمس بطاقات لكل لاعب من رزمة من 52 بطاقة. تُقلب البطاقة التالية ويكون لونها هو الرابح. ترتيب البطاقات K Q J A 10 9 8 7 6 5 4 3 2.",
         "Robbing the stock: if you hold the ace of trumps, or the dealer turned it up, you may swap a card from your hand for the face-up card, and keep swapping while the next stock card is also a trump.": "نهب الرزمة: إذا كنت تحمل آس الورقة الرابحة، أو قلبه الموزّع، يمكنك تبديل بطاقة من يدك بالبطاقة المكشوفة، والاستمرار في التبديل ما دامت البطاقة التالية في الرزمة ورقة رابحة أيضًا.",
         "The non-dealer leads. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can. The highest trump wins the trick, otherwise the highest card of the led suit.": "يبدأ اللاعب غير الموزّع. اتبع اللون إن استطعت؛ وإن لم تستطع، عليك أن تلعب ورقة رابحة، وأن تتجاوز الورقة الرابحة المفتوحة إن استطعت. أعلى ورقة رابحة تفوز بالجولة، وإلا فأعلى بطاقة من اللون المطلوب.",
-        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "اربح ثلاث أو أربع جولات لتسجيل نقطة واحدة، أو الجولات الخمس كلها — أي التريومف — لتسجيل 5 نقاط. أول لاعب يصل إلى 7 نقاط يفوز بالمباراة."
+        "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match.": "اربح ثلاث أو أربع جولات لتسجيل نقطة واحدة، أو الجولات الخمس كلها — أي التريومف — لتسجيل 5 نقاط. أول لاعب يصل إلى 7 نقاط يفوز بالمباراة.",
+        "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 1 · العب 4♠. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة.",
+        "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.": "اللاعب 2 · العب 8♠. اتبع اللون إن استطعت؛ وإن لم تستطع، عليك أن تلعب ورقة رابحة، وأن تتجاوز الورقة الرابحة المفتوحة إن استطعت.",
+        "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.": "اللاعب 2 · العب 2♣. ترتيب البطاقات K Q J A 10 9 8 7 6 5 4 3 2."
       },
       "client_strings": {
         "hand_label": "يدك",
@@ -5031,5 +5052,30 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win three or four tricks to score 1 point, or all five tricks - the triomphe - to score 5. The first player to 7 points wins the match."
+      },
+      {
+        "text": "Player 1 · Play 4♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
+        "move": {
+          "card": "4S"
+        }
+      },
+      {
+        "text": "Player 2 · Play 8♠. Follow suit if you can; if you cannot, you must trump, and overtrump a led trump if you can.",
+        "move": {
+          "card": "8S"
+        }
+      },
+      {
+        "text": "Player 2 · Play 2♣. Cards rank K Q J A 10 9 8 7 6 5 4 3 2.",
+        "move": {
+          "card": "2C"
+        }
+      }
+    ]
   }
 }

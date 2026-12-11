@@ -7716,7 +7716,10 @@
         "Choose a legal from/to move button. White starts at the bottom. Check counters show progress; scroll inside the game for every control.": "اختر زر نقلة قانونية ببداية ونهاية. يبدأ الأبيض من الأسفل. تبين العدادات عدد الكشات؛ مرّر داخل اللعبة للوصول إلى كل الأدوات.",
         "Give the opposing king three checks to win. A double check counts once; checkmate also wins. Your own king must always be safe.": "أعط ملك الخصم ثلاث كشات لتفوز. الكش المزدوج يحتسب مرة واحدة؛ وتفوز كش مات أيضًا. يجب أن يبقى ملكك آمنًا دائمًا.",
         "How to play": "كيفية اللعب",
-        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "البات والتكرار خمس مرات وخمس وسبعون نقلة دون بيدق أو أسر والحد الأصلي البالغ 300 نصف نقلة إجمالية تعطي التعادل. اطلب التعادل بالتكرار الثلاثي أو الخمسين نقلة عند استحقاقه بالأدوات المعروضة، أو اتفقا على التعادل. يستطيع الفيل أو الحصان وحده الفوز بالكشات."
+        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "البات والتكرار خمس مرات وخمس وسبعون نقلة دون بيدق أو أسر والحد الأصلي البالغ 300 نصف نقلة إجمالية تعطي التعادل. اطلب التعادل بالتكرار الثلاثي أو الخمسين نقلة عند استحقاقه بالأدوات المعروضة، أو اتفقا على التعادل. يستطيع الفيل أو الحصان وحده الفوز بالكشات.",
+        "In Three-check chess, giving check three times wins the game, just like checkmate does.": "في شطرنج الشيكات الثلاثة, إعطاء كش ثلاث مرات يفوز بالمباراة, تمامًا مثل كش مات.",
+        "Player 1 · Select piece on a2 → Move to a3. Advance a pawn to release pieces that can deliver checks later. In this variant even a check that is easily answered moves you closer to winning.": "اللاعب 1 · حدد القطعة على a2 → انتقل إلى a3. تقدم بيدق لإطلاق القطع التي يمكن أن تقدم الشيكات في وقت لاحق. في هذا البديل حتى الاختيار الذي يتم الرد عليه بسهولة يجعلك أقرب إلى الفوز.",
+        "Player 2 · Select piece on a7 → Move to a6. The opponent also develops. Before making a routine reply, look for a checking move because three checks can end the game without mate.": "اللاعب 2 · حدد القطعة على a7 → انتقل إلى a6. يتطور الخصم أيضًا. قبل إجراء رد روتيني ، ابحث عن خطوة فحص لأن ثلاثة شيكات يمكن أن تنهي اللعبة دون رفيقة."
       },
       "client_strings": {
         "accept_draw": "اقبل التعادل",
@@ -7791,7 +7794,10 @@
         "Choose a legal from/to move button. White starts at the bottom. Check counters show progress; scroll inside the game for every control.": "Wähle eine legale Start-/Zielfeldtaste. Weiß beginnt unten. Die Zähler zeigen die Schachs; scrolle im Spiel zu allen Bedienelementen.",
         "Give the opposing king three checks to win. A double check counts once; checkmate also wins. Your own king must always be safe.": "Gib dem gegnerischen König drei Schachs, um zu gewinnen. Doppelschach zählt einmal; auch Matt gewinnt. Der eigene König muss immer sicher sein.",
         "How to play": "So wird gespielt",
-        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "Patt, fünffache Wiederholung, fünfundsiebzig Züge ohne Bauernzug oder Schlag und die ursprünglichen insgesamt 300 Halbzüge ergeben Remis. Beanspruche zulässige dreifache Wiederholungen oder fünfzig Züge über die angezeigten Tasten oder vereinbare Remis. Ein einzelner Läufer oder Springer kann noch durch Schachs gewinnen."
+        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "Patt, fünffache Wiederholung, fünfundsiebzig Züge ohne Bauernzug oder Schlag und die ursprünglichen insgesamt 300 Halbzüge ergeben Remis. Beanspruche zulässige dreifache Wiederholungen oder fünfzig Züge über die angezeigten Tasten oder vereinbare Remis. Ein einzelner Läufer oder Springer kann noch durch Schachs gewinnen.",
+        "In Three-check chess, giving check three times wins the game, just like checkmate does.": "Beim Dreifachschach gewinnt, wer dreimal Schach gibt, genau wie beim Schachmatt.",
+        "Player 1 · Select piece on a2 → Move to a3. Advance a pawn to release pieces that can deliver checks later. In this variant even a check that is easily answered moves you closer to winning.": "Spieler 1 · Figur auf a2 auswählen → Nach a3 ziehen. Vorrücken Sie eine Bauer, um Stücke, die später liefern kann, überprüfen. In dieser Variante sogar eine Überprüfung, die leicht beantwortet wird bewegt Sie näher an den Gewinn.",
+        "Player 2 · Select piece on a7 → Move to a6. The opponent also develops. Before making a routine reply, look for a checking move because three checks can end the game without mate.": "Spieler 2 · Figur auf a7 auswählen → Nach a6 ziehen. Der Gegner entwickelt sich auch. Bevor Sie eine Routineantwort, suchen Sie nach einem Kontrollzug, weil drei Kontrollen das Spiel ohne Partner beenden können."
       },
       "client_strings": {
         "accept_draw": "Remis annehmen",
@@ -7866,7 +7872,10 @@
         "Choose a legal from/to move button. White starts at the bottom. Check counters show progress; scroll inside the game for every control.": "Elige un botón de jugada legal con origen y destino. Las blancas empiezan abajo. Los contadores muestran los jaques; desplázate dentro del juego para ver todos los controles.",
         "Give the opposing king three checks to win. A double check counts once; checkmate also wins. Your own king must always be safe.": "Da tres jaques al rey rival para ganar. Un jaque doble cuenta una vez; el jaque mate también gana. Tu rey debe estar siempre a salvo.",
         "How to play": "Cómo jugar",
-        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "Son tablas el ahogado, cinco repeticiones, setenta y cinco jugadas sin peón ni captura y el límite original de 300 medias jugadas totales. Reclama triple repetición o cincuenta jugadas cuando proceda con los controles mostrados, o acuerda tablas. Un alfil o caballo solo aún puede ganar dando jaques."
+        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "Son tablas el ahogado, cinco repeticiones, setenta y cinco jugadas sin peón ni captura y el límite original de 300 medias jugadas totales. Reclama triple repetición o cincuenta jugadas cuando proceda con los controles mostrados, o acuerda tablas. Un alfil o caballo solo aún puede ganar dando jaques.",
+        "In Three-check chess, giving check three times wins the game, just like checkmate does.": "En el ajedrez de tres jaques, dar jaque tres veces gana la partida, igual que el jaque mate.",
+        "Player 1 · Select piece on a2 → Move to a3. Advance a pawn to release pieces that can deliver checks later. In this variant even a check that is easily answered moves you closer to winning.": "Jugador 1 · Seleccionar pieza en a2 → Mover a a3. Avanzar un peón para liberar piezas que pueden entregar cheques más tarde. En esta variante incluso un cheque que se contesta fácilmente te mueve más cerca de ganar.",
+        "Player 2 · Select piece on a7 → Move to a6. The opponent also develops. Before making a routine reply, look for a checking move because three checks can end the game without mate.": "Jugador 2 · Seleccionar pieza en a7 → Mover a a6. El oponente también se desarrolla. Antes de hacer una respuesta de rutina, busque un movimiento de verificación porque tres comprobaciones pueden terminar el juego sin mate."
       },
       "client_strings": {
         "accept_draw": "Aceptar tablas",
@@ -7941,7 +7950,10 @@
         "Choose a legal from/to move button. White starts at the bottom. Check counters show progress; scroll inside the game for every control.": "Choisissez un bouton de coup légal de départ et d’arrivée. Les blancs commencent en bas. Les compteurs montrent les échecs ; faites défiler le jeu pour atteindre toutes les commandes.",
         "Give the opposing king three checks to win. A double check counts once; checkmate also wins. Your own king must always be safe.": "Donnez trois échecs au roi adverse pour gagner. Un échec double compte une fois ; le mat gagne aussi. Votre roi doit toujours rester en sécurité.",
         "How to play": "Comment jouer",
-        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "Le pat, cinq répétitions, soixante-quinze coups sans pion ni prise et la limite d’origine de 300 demi-coups totaux donnent la nulle. Réclamez les triples répétitions ou cinquante coups admissibles avec les commandes proposées, ou convenez d’une nulle. Un fou ou cavalier seul peut encore gagner par les échecs."
+        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "Le pat, cinq répétitions, soixante-quinze coups sans pion ni prise et la limite d’origine de 300 demi-coups totaux donnent la nulle. Réclamez les triples répétitions ou cinquante coups admissibles avec les commandes proposées, ou convenez d’une nulle. Un fou ou cavalier seul peut encore gagner par les échecs.",
+        "In Three-check chess, giving check three times wins the game, just like checkmate does.": "Aux échecs des trois échecs, donner échec trois fois gagne la partie, tout comme le mat.",
+        "Player 1 · Select piece on a2 → Move to a3. Advance a pawn to release pieces that can deliver checks later. In this variant even a check that is easily answered moves you closer to winning.": "Joueur 1 · Choisir la pièce en a2 → Déplacer en a3. Avancez un pion pour libérer des pièces qui peuvent livrer des vérifications plus tard. Dans cette variante même un contrôle qui est facilement répondu vous rapproche de la victoire.",
+        "Player 2 · Select piece on a7 → Move to a6. The opponent also develops. Before making a routine reply, look for a checking move because three checks can end the game without mate.": "Joueur 2 · Choisir la pièce en a7 → Déplacer en a6. Avant de faire une réponse de routine, recherchez un mouvement de vérification parce que trois contrôles peuvent terminer le jeu sans partenaire."
       },
       "client_strings": {
         "accept_draw": "Accepter la nulle",
@@ -8016,7 +8028,10 @@
         "Choose a legal from/to move button. White starts at the bottom. Check counters show progress; scroll inside the game for every control.": "वैध शुरुआत/गंतव्य बटन चुनें। सफ़ेद नीचे से पहले चलता है। काउंटर शह की प्रगति बताते हैं; सभी नियंत्रणों के लिए खेल के अंदर स्क्रॉल करें।",
         "Give the opposing king three checks to win. A double check counts once; checkmate also wins. Your own king must always be safe.": "विरोधी राजा को तीन शह देकर जीतें। दोहरी शह एक बार गिनी जाती है; शह-मात भी जीत है। अपना राजा हमेशा सुरक्षित रखें।",
         "How to play": "कैसे खेलें",
-        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "गतिरोध, पाँच दोहराव, प्यादा चलाए या मोहरा मारे बिना पचहत्तर चालें और मूल कुल 300 आधी-चालों की सीमा बराबरी हैं। दिखे नियंत्रणों से योग्य तीन दोहराव या पचास चालों का दावा करें, या बराबरी पर सहमत हों। अकेला ऊँट या घोड़ा अब भी शह देकर जीत सकता है।"
+        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "गतिरोध, पाँच दोहराव, प्यादा चलाए या मोहरा मारे बिना पचहत्तर चालें और मूल कुल 300 आधी-चालों की सीमा बराबरी हैं। दिखे नियंत्रणों से योग्य तीन दोहराव या पचास चालों का दावा करें, या बराबरी पर सहमत हों। अकेला ऊँट या घोड़ा अब भी शह देकर जीत सकता है।",
+        "In Three-check chess, giving check three times wins the game, just like checkmate does.": "थ्री-चेक शतरंज में, तीन बार शह देना खेल जिताता है, बिल्कुल शह-मात की तरह।",
+        "Player 1 · Select piece on a2 → Move to a3. Advance a pawn to release pieces that can deliver checks later. In this variant even a check that is easily answered moves you closer to winning.": "खिलाड़ी 1 · a2 की गोटी चुनें → a3 पर चलें. एक पैदल को टुकड़े से बाहर ले जाने के लिए जो बाद में जाँच कर सकता है. इस तरह भी जाँच कीजिए कि कितनी आसानी से उत्तर दिया जाता है, इसे आसानी से जवाब दिया जाता है ताकि आप जीत सकें.",
+        "Player 2 · Select piece on a7 → Move to a6. The opponent also develops. Before making a routine reply, look for a checking move because three checks can end the game without mate.": "खिलाड़ी 2 · a7 की गोटी चुनें → a6 पर चलें. एक नियमित जवाब देने से पहले, जाँच करने की कोशिश कीजिए क्योंकि तीन जाँच बिना साथी के खेल खत्म कर सकती हैं ।"
       },
       "client_strings": {
         "accept_draw": "बराबरी स्वीकारें",
@@ -8091,7 +8106,10 @@
         "Choose a legal from/to move button. White starts at the bottom. Check counters show progress; scroll inside the game for every control.": "Escolha um botão de jogada legal com origem e destino. As brancas começam em baixo. Os contadores mostram os xeques; role dentro do jogo para acessar todos os controles.",
         "Give the opposing king three checks to win. A double check counts once; checkmate also wins. Your own king must always be safe.": "Dê três xeques ao rei adversário para vencer. Xeque duplo conta uma vez; xeque-mate também vence. Seu rei deve estar sempre seguro.",
         "How to play": "Como jogar",
-        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "Afogamento, cinco repetições, setenta e cinco lances sem peão nem captura e o limite original de 300 meios-lances totais empatam. Reivindique repetição tripla ou cinquenta lances quando permitido pelos controles exibidos, ou concorde com um empate. Um bispo ou cavalo sozinho ainda pode vencer por xeques."
+        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "Afogamento, cinco repetições, setenta e cinco lances sem peão nem captura e o limite original de 300 meios-lances totais empatam. Reivindique repetição tripla ou cinquenta lances quando permitido pelos controles exibidos, ou concorde com um empate. Um bispo ou cavalo sozinho ainda pode vencer por xeques.",
+        "In Three-check chess, giving check three times wins the game, just like checkmate does.": "No xadrez de três xeques, dar xeque três vezes ganha a partida, tal como o xeque-mate.",
+        "Player 1 · Select piece on a2 → Move to a3. Advance a pawn to release pieces that can deliver checks later. In this variant even a check that is easily answered moves you closer to winning.": "Jogador 1 · Selecionar peça em a2 → Mover para a3. Avance um peão para liberar peças que podem entregar cheques mais tarde. Nesta variante, mesmo uma cheque que é facilmente respondida move-o mais perto de ganhar.",
+        "Player 2 · Select piece on a7 → Move to a6. The opponent also develops. Before making a routine reply, look for a checking move because three checks can end the game without mate.": "Jogador 2 · Selecionar peça em a7 → Mover para a6. Antes de fazer uma resposta de rotina, procure um movimento de verificação porque três verificações podem terminar o jogo sem companheiro."
       },
       "client_strings": {
         "accept_draw": "Aceitar empate",
@@ -8166,7 +8184,10 @@
         "Choose a legal from/to move button. White starts at the bottom. Check counters show progress; scroll inside the game for every control.": "选择合法起点/终点按钮。白方在下方先走。计数器显示将军进度；在游戏内滚动以访问全部控件。",
         "Give the opposing king three checks to win. A double check counts once; checkmate also wins. Your own king must always be safe.": "给对王三次将军即可获胜。双将只算一次；将杀也获胜。自己的王必须始终安全。",
         "How to play": "玩法",
-        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "逼和、五次重复、七十五回合未动兵或吃子及原定总计 300 半步上限都判和棋。可用显示的控件申请符合条件的三次重复或五十回合和棋，也可双方同意和棋。单象或单马仍能靠将军获胜。"
+        "Stalemate, fivefold repetition, seventy-five quiet moves and the original 300 total half-move cap draw the game. Claim eligible threefold or fifty-move draws with the displayed controls, or agree a draw. A lone bishop or knight can still win by checks.": "逼和、五次重复、七十五回合未动兵或吃子及原定总计 300 半步上限都判和棋。可用显示的控件申请符合条件的三次重复或五十回合和棋，也可双方同意和棋。单象或单马仍能靠将军获胜。",
+        "In Three-check chess, giving check three times wins the game, just like checkmate does.": "在三次将军棋中,将军三次即可获胜,与将杀一样。",
+        "Player 1 · Select piece on a2 → Move to a3. Advance a pawn to release pieces that can deliver checks later. In this variant even a check that is easily answered moves you closer to winning.": "玩家 1 · 选择 a2 上的棋子 → 移到 a3. 将棋子提前放行, 稍后再交付支票。 在这个变式中, 即使是简单解答的支票, 也会让您更接近获胜 。",
+        "Player 2 · Select piece on a7 → Move to a6. The opponent also develops. Before making a routine reply, look for a checking move because three checks can end the game without mate.": "玩家 2 · 选择 a7 上的棋子 → 移到 a6. 对手也会发展。 在进行常规回复之前, 请先寻找检查动作, 因为三次检查可以结束游戏, 但没有伴侣 。"
       },
       "client_strings": {
         "accept_draw": "接受和棋",
@@ -8233,5 +8254,28 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-three_check_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-three_check_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "In Three-check chess, giving check three times wins the game, just like checkmate does."
+      },
+      {
+        "text": "Player 1 · Select piece on a2 → Move to a3. Advance a pawn to release pieces that can deliver checks later. In this variant even a check that is easily answered moves you closer to winning.",
+        "move": {
+          "from": 8,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on a7 → Move to a6. The opponent also develops. Before making a routine reply, look for a checking move because three checks can end the game without mate.",
+        "move": {
+          "from": 48,
+          "to": 40,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

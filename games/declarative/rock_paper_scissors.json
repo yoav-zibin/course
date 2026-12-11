@@ -686,7 +686,16 @@
       "game_ui_rules": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
+        "Player 1 · ✊ Rock. Choose rock in secret. The other player must commit without seeing it.": "اللاعب 1 · ✊ حجر. اختر الروك في السر. يجب على اللاعب الآخر الالتزام دون رؤيته.",
+        "Player 2 · ✊ Rock. The other player also chose rock. Reveal both together: matching signs tie, so neither player scores.": "اللاعب 2 · ✊ حجر. اللاعب الآخر أيضا اختار الروك. كشف عن كليهما معا: مطابقة علامات التعادل، لذلك لا يسجل اللاعب.",
+        "Player 1 · ✋ Paper. Start a new round with paper. Repeating the previous sign is optional.": "اللاعب 1 · ✋ ورقة. ابدأ جولة جديدة بالورق. تكرار العلامة السابقة اختياري.",
+        "Player 2 · ✌ Scissors. Scissors cuts paper, so the second player wins this round.": "اللاعب 2 · ✌ مقص. يقوم المقص بقطع الورق ، وبالتالي يفوز اللاعب الثاني في هذه الجولة.",
+        "Player 1 · ✊ Rock. The first player tries rock again. Each new round begins with hidden choices.": "اللاعب 1 · ✊ حجر. يحاول اللاعب الأول الروك مرة أخرى. تبدأ كل جولة جديدة بخيارات مخفية.",
+        "Player 2 · ✌ Scissors. Scissors loses to rock this time, bringing the match level.": "اللاعب 2 · ✌ مقص. المقص يخسر للروك هذه المرة، وبذلك مستوى المباراة.",
+        "Player 1 · ✋ Paper. The first player switches to paper. It will win against rock but lose against scissors.": "اللاعب 1 · ✋ ورقة. يتحول اللاعب الأول إلى الورق. سوف يفوز ضد الصخور لكنه يخسر ضد المقص.",
+        "Player 2 · ✊ Rock. Paper covers rock. That is the first player’s second point, ending the match.": "اللاعب 2 · ✊ حجر. ورقة تغطي الصخور. هذه هي النقطة الثانية للاعب الأول ، وتنتهي المباراة."
       },
       "client_strings": {
         "draw": "تعادل بعد 15 جولة",
@@ -720,7 +729,16 @@
       "game_ui_rules": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
-        "How to play": "Spielanleitung"
+        "How to play": "Spielanleitung",
+        "First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
+        "Player 1 · ✊ Rock. Choose rock in secret. The other player must commit without seeing it.": "Spieler 1 · ✊ Stein. Wählen Sie Rock im Geheimen. Der andere Spieler muss sich verpflichten, ohne es zu sehen.",
+        "Player 2 · ✊ Rock. The other player also chose rock. Reveal both together: matching signs tie, so neither player scores.": "Spieler 2 · ✊ Stein. Der andere Spieler wählte auch Rock. Beide zusammen Reveal: passende Zeichen binden, so dass keine Spieler punktet.",
+        "Player 1 · ✋ Paper. Start a new round with paper. Repeating the previous sign is optional.": "Spieler 1 · ✋ Papier. Starten Sie eine neue Runde mit Papier. Wiederholen des vorherigen Zeichens ist optional.",
+        "Player 2 · ✌ Scissors. Scissors cuts paper, so the second player wins this round.": "Spieler 2 · ✌ Schere. Scheren schneiden Papier, so dass der zweite Spieler gewinnt diese Runde.",
+        "Player 1 · ✊ Rock. The first player tries rock again. Each new round begins with hidden choices.": "Spieler 1 · ✊ Stein. Der erste Spieler versucht wieder zu rocken. Jede neue Runde beginnt mit versteckten Entscheidungen.",
+        "Player 2 · ✌ Scissors. Scissors loses to rock this time, bringing the match level.": "Spieler 2 · ✌ Schere. Scheren verlieren diesmal, um zu rocken, und bringen das Spielniveau.",
+        "Player 1 · ✋ Paper. The first player switches to paper. It will win against rock but lose against scissors.": "Spieler 1 · ✋ Papier. Der erste Spieler wechselt auf Papier. Es wird gegen Rock zu gewinnen, aber gegen Schere verlieren.",
+        "Player 2 · ✊ Rock. Paper covers rock. That is the first player’s second point, ending the match.": "Spieler 2 · ✊ Stein. Das ist der zweite Punkt des ersten Spielers, der das Spiel beendet."
       },
       "client_strings": {
         "draw": "Unentschieden nach 15 Runden",
@@ -754,7 +772,16 @@
       "game_ui_rules": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
+        "Player 1 · ✊ Rock. Choose rock in secret. The other player must commit without seeing it.": "Jugador 1 · ✊ Piedra. Elige rock en secreto. El otro jugador debe comprometerse sin verlo.",
+        "Player 2 · ✊ Rock. The other player also chose rock. Reveal both together: matching signs tie, so neither player scores.": "Jugador 2 · ✊ Piedra. El otro jugador también eligió rock. Revelar ambos juntos: empate de signos de coincidencia, por lo que ninguno de los resultados de los jugadores.",
+        "Player 1 · ✋ Paper. Start a new round with paper. Repeating the previous sign is optional.": "Jugador 1 · ✋ Papel. Comience una nueva ronda con papel. Repetir el signo anterior es opcional.",
+        "Player 2 · ✌ Scissors. Scissors cuts paper, so the second player wins this round.": "Jugador 2 · ✌ Tijeras. Tijeras corta papel, así que el segundo jugador gana esta ronda.",
+        "Player 1 · ✊ Rock. The first player tries rock again. Each new round begins with hidden choices.": "Jugador 1 · ✊ Piedra. El primer jugador intenta el rock de nuevo. Cada nueva ronda comienza con opciones ocultas.",
+        "Player 2 · ✌ Scissors. Scissors loses to rock this time, bringing the match level.": "Jugador 2 · ✌ Tijeras. Las tijeras pierden por el rock esta vez, trayendo el nivel de partido.",
+        "Player 1 · ✋ Paper. The first player switches to paper. It will win against rock but lose against scissors.": "Jugador 1 · ✋ Papel. El primer jugador cambia al papel. Ganará contra la roca pero perderá contra las tijeras.",
+        "Player 2 · ✊ Rock. Paper covers rock. That is the first player’s second point, ending the match.": "Jugador 2 · ✊ Piedra. El papel cubre la roca. Ese es el segundo punto del primer jugador, terminando el partido."
       },
       "client_strings": {
         "draw": "Empate tras 15 rondas",
@@ -788,7 +815,16 @@
       "game_ui_rules": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
+        "Player 1 · ✊ Rock. Choose rock in secret. The other player must commit without seeing it.": "Joueur 1 · ✊ Pierre. Choisissez le rock en secret. L'autre joueur doit s'engager sans le voir.",
+        "Player 2 · ✊ Rock. The other player also chose rock. Reveal both together: matching signs tie, so neither player scores.": "Joueur 2 · ✊ Pierre. L'autre joueur a également choisi le rock. Révélez les deux ensemble: les signes correspondants se recoupent, donc aucun joueur ne marque.",
+        "Player 1 · ✋ Paper. Start a new round with paper. Repeating the previous sign is optional.": "Joueur 1 · ✋ Feuille. Commencez un nouveau tour avec du papier. Répéter le panneau précédent est facultatif.",
+        "Player 2 · ✌ Scissors. Scissors cuts paper, so the second player wins this round.": "Joueur 2 · ✌ Ciseaux. Ciseaux coupe le papier, donc le deuxième joueur gagne ce tour.",
+        "Player 1 · ✊ Rock. The first player tries rock again. Each new round begins with hidden choices.": "Joueur 1 · ✊ Pierre. Le premier joueur tente de nouveau le rock. Chaque nouveau tour commence par des choix cachés.",
+        "Player 2 · ✌ Scissors. Scissors loses to rock this time, bringing the match level.": "Joueur 2 · ✌ Ciseaux. Les ciseaux perdent à se balancer cette fois, ce qui amène le niveau de match.",
+        "Player 1 · ✋ Paper. The first player switches to paper. It will win against rock but lose against scissors.": "Joueur 1 · ✋ Feuille. Le premier joueur passe au papier. Il gagnera contre le rock mais perdra contre les ciseaux.",
+        "Player 2 · ✊ Rock. Paper covers rock. That is the first player’s second point, ending the match.": "Joueur 2 · ✊ Pierre. Le papier couvre le rock. C'est le premier joueur du deuxième point, finissant le match."
       },
       "client_strings": {
         "draw": "Match nul après 15 manches",
@@ -822,7 +858,16 @@
       "game_ui_rules": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
+        "Player 1 · ✊ Rock. Choose rock in secret. The other player must commit without seeing it.": "खिलाड़ी 1 · ✊ पत्थर. गुप्त में रॉक चुनें. अन्य खिलाड़ी को बिना देखे करना होगा.",
+        "Player 2 · ✊ Rock. The other player also chose rock. Reveal both together: matching signs tie, so neither player scores.": "खिलाड़ी 2 · ✊ पत्थर. अन्य खिलाड़ी ने चट्टान को भी चुना. दोनों को एक साथ प्रकट करें: संकेत मिलान से मिलता है, सो न तो अंक.",
+        "Player 1 · ✋ Paper. Start a new round with paper. Repeating the previous sign is optional.": "खिलाड़ी 1 · ✋ कागज़. कागज के साथ नया दौर शुरू करें. पिछले हस्ताक्षर को दोहराने के लिए वैकल्पिक है",
+        "Player 2 · ✌ Scissors. Scissors cuts paper, so the second player wins this round.": "खिलाड़ी 2 · ✌ कैंची. स्क्रैन्स कागज काटता है, तो दूसरे खिलाड़ी इस राउंड जीता है.",
+        "Player 1 · ✊ Rock. The first player tries rock again. Each new round begins with hidden choices.": "खिलाड़ी 1 · ✊ पत्थर. प्रथम खिलाड़ी ने फिर से रॉक की कोशिश की. प्रत्येक नया दौर छुपाई हुई विकल्पों से शुरू होता है.",
+        "Player 2 · ✌ Scissors. Scissors loses to rock this time, bringing the match level.": "खिलाड़ी 2 · ✌ कैंची. Bassers इस बार चट्टान पर खो जाते हैं, मैच स्तर लाने.",
+        "Player 1 · ✋ Paper. The first player switches to paper. It will win against rock but lose against scissors.": "खिलाड़ी 1 · ✋ कागज़. पहले खिलाड़ी कागज पर स्विच करता है. यह रॉक पर जीत हासिल करेगा लेकिन स्केल्सियों के खिलाफ हार जाएगा.",
+        "Player 2 · ✊ Rock. Paper covers rock. That is the first player’s second point, ending the match.": "खिलाड़ी 2 · ✊ पत्थर. कागज़ चट्टान को ढकता है ।"
       },
       "client_strings": {
         "draw": "15 राउंड के बाद बराबरी",
@@ -856,7 +901,16 @@
       "game_ui_rules": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
+        "Player 1 · ✊ Rock. Choose rock in secret. The other player must commit without seeing it.": "Jogador 1 · ✊ Pedra. Escolha rock em segredo. O outro jogador deve se comprometer sem vê-lo.",
+        "Player 2 · ✊ Rock. The other player also chose rock. Reveal both together: matching signs tie, so neither player scores.": "Jogador 2 · ✊ Pedra. O outro jogador também escolheu rock. Revelar ambos juntos: empate de sinais correspondentes, por isso nenhum jogador marca.",
+        "Player 1 · ✋ Paper. Start a new round with paper. Repeating the previous sign is optional.": "Jogador 1 · ✋ Papel. Comece uma nova rodada com papel. Repetir o sinal anterior é opcional.",
+        "Player 2 · ✌ Scissors. Scissors cuts paper, so the second player wins this round.": "Jogador 2 · ✌ Tesoura. Os cisternas cortam papel, então o segundo jogador ganha esta rodada.",
+        "Player 1 · ✊ Rock. The first player tries rock again. Each new round begins with hidden choices.": "Jogador 1 · ✊ Pedra. O primeiro jogador tenta rock novamente. Cada nova rodada começa com escolhas ocultas.",
+        "Player 2 · ✌ Scissors. Scissors loses to rock this time, bringing the match level.": "Jogador 2 · ✌ Tesoura. Desta vez, os cisternas perdem a força, trazendo o nível de partida.",
+        "Player 1 · ✋ Paper. The first player switches to paper. It will win against rock but lose against scissors.": "Jogador 1 · ✋ Papel. O primeiro jogador muda para papel. Ele vai ganhar contra a pedra, mas perder contra a tesoura.",
+        "Player 2 · ✊ Rock. Paper covers rock. That is the first player’s second point, ending the match.": "Jogador 2 · ✊ Pedra. O papel cobre o rock. Esse é o primeiro jogador, segundo ponto, terminando a partida."
       },
       "client_strings": {
         "draw": "Empate após 15 rodadas",
@@ -890,7 +944,16 @@
       "game_ui_rules": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
       "tutorial_strings": {
         "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.": "先赢两回合者获胜；平局重玩，最多十五回合。",
+        "Player 1 · ✊ Rock. Choose rock in secret. The other player must commit without seeing it.": "玩家 1 · ✊ 石头. 秘密选择岩石。 其它玩家必须承诺不看到它 。",
+        "Player 2 · ✊ Rock. The other player also chose rock. Reveal both together: matching signs tie, so neither player scores.": "玩家 2 · ✊ 石头. 另一个玩家也选择了摇滚。 两种方式同时同时显示: 匹配的牌带, 所以没有玩家得分 。",
+        "Player 1 · ✋ Paper. Start a new round with paper. Repeating the previous sign is optional.": "玩家 1 · ✋ 布. 用纸张开始新回合。 重复上一个符号是可选的 。",
+        "Player 2 · ✌ Scissors. Scissors cuts paper, so the second player wins this round.": "玩家 2 · ✌ 剪刀. 剪刀剪纸 所以第二名选手赢得了这回合",
+        "Player 1 · ✊ Rock. The first player tries rock again. Each new round begins with hidden choices.": "玩家 1 · ✊ 石头. 第一次玩家再次尝试摇滚。 每一轮新回合都由隐藏的选择开始。",
+        "Player 2 · ✌ Scissors. Scissors loses to rock this time, bringing the match level.": "玩家 2 · ✌ 剪刀. 这次剪刀输给了岩石 使火柴达到高潮",
+        "Player 1 · ✋ Paper. The first player switches to paper. It will win against rock but lose against scissors.": "玩家 1 · ✋ 布. 第一次开机换纸,会赢到石头 但输了剪刀",
+        "Player 2 · ✊ Rock. Paper covers rock. That is the first player’s second point, ending the match.": "玩家 2 · ✊ 石头. 纸覆盖岩石。 这是第一个玩家的第二点, 比赛结束 。"
       },
       "client_strings": {
         "draw": "15 轮后平局",
@@ -981,5 +1044,60 @@
     },
     "ui_code": "const WORDS = {\"title\": \"Rock Paper Scissors\", \"waiting\": \"Waiting for the platform…\", \"your_turn\": \"Choose your throw\", \"waiting_turn\": \"Waiting for {name}\", \"winner\": \"{name} wins\", \"draw\": \"Draw after 15 rounds\", \"round\": \"Round {n}\", \"score\": \"Score {n}\", \"rock\": \"Rock\", \"paper\": \"Paper\", \"scissors\": \"Scissors\", \"sealed\": \"First throw locked in\", \"last\": \"Round {n} result\", \"replay\": \"Replay · read only\", \"rules_heading\": \"How to play\", \"server_illegal\": \"Choose a legal move.\", \"rules\": \"Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.\", \"target\": \"First to 2 wins\", \"intro\": \"Both throws stay hidden until reveal\", \"round_tie\": \"Same throw · no point\", \"round_win\": \"{winner} beats {loser}\", \"player\": \"Player {n}\"};\n\nconst GESTURES = ['rock', 'paper', 'scissors'];\nconst GLYPHS = ['✊', '✋', '✌'];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, value, x, y, fontSize, color = '#f8edda', width = 576) => {\n      const fitted = Math.min(fontSize, width / (Math.max(1, Array.from(value).length) * 0.76));\n      scene.labels.push({id, text: value, x, y, font_size: fitted, color});\n    };\n    const name = index => {\n      const full = state.players?.[index]?.name || text('player', {n: index + 1});\n      const characters = Array.from(full);\n      return characters.length <= 18 ? full : characters.slice(0, 17).join('') + '…';\n    };\n\n    const over = view.done || state.status === 'over';\n    const status = view.done\n      ? view.winner == null ? text('draw') : text('winner', {name: name(view.winner)})\n      : state.replay ? text('replay')\n      : over ? ''\n      : active ? text('your_turn')\n      : turn !== undefined ? text('waiting_turn', {name: name(turn)})\n      : text('waiting');\n    if (view.round && !over) label('round', text('round', {n: view.round}), 22, 14, 26, '#efcc8e', 244);\n    label('target', text('target'), 320, 14, 26, '#efcc8e', 278);\n    if (status) label('status', status, 22, 53, 34);\n    if (!over) {\n      if (view.pending) label('sealed', text('sealed'), 22, 96, 25, '#d4c0e6');\n      else if (!view.last?.length) label('intro', text('intro'), 22, 96, 25, '#d4c0e6');\n    }\n\n    const [first, second] = view.last || [];\n    if (second != null) {\n      const winningGesture = (first - second + 3) % 3 === 1 ? first : second;\n      const losingGesture = winningGesture === first ? second : first;\n      const result = first === second\n        ? text('round_tie')\n        : text('round_win', {winner: text(GESTURES[winningGesture]), loser: text(GESTURES[losingGesture])});\n      label('reveal', text('last', {n: view.round - 1}), 22, 138, 24, '#efcc8e');\n      label('round_result', result, 22, 173, 30);\n    }\n\n    for (const [index, score] of (view.scores || []).entries()) {\n      const x = 22 + index * 298;\n      const gesture = view.last?.[index];\n      if (gesture != null) {\n        scene.pieces.push({id: 'gesture_' + index, type: index ? 'jade' : 'cream', board: 'table',\n          position: {x: x + 53, y: 256}, text: GLYPHS[gesture], actions: []});\n        label('gesture_name_' + index, text(GESTURES[gesture]), x + 118, 238, 26, '#f8edda', 160);\n      }\n      label('player_' + index, name(index), x, 322, 28, '#f8edda', 272);\n      label('score_' + index, text('score', {n: score}), x, 358, 32, '#efcc8e', 272);\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n    for (const move of active ? view.actions || [] : []) {\n      const id = move.a;\n      const index = GESTURES.indexOf(id);\n      scene.controls.push({id, kind: 'button', label: GLYPHS[index] + ' ' + text(id)});\n      if (event === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-rock_paper_scissors"
+  "game_addition_request_id_and_secret": "unpublished-example-rock_paper_scissors",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "First to win two rounds wins; ties replay, with a safety draw after fifteen rounds."
+      },
+      {
+        "text": "Player 1 · ✊ Rock. Choose rock in secret. The other player must commit without seeing it.",
+        "move": {
+          "a": "rock"
+        }
+      },
+      {
+        "text": "Player 2 · ✊ Rock. The other player also chose rock. Reveal both together: matching signs tie, so neither player scores.",
+        "move": {
+          "a": "rock"
+        }
+      },
+      {
+        "text": "Player 1 · ✋ Paper. Start a new round with paper. Repeating the previous sign is optional.",
+        "move": {
+          "a": "paper"
+        }
+      },
+      {
+        "text": "Player 2 · ✌ Scissors. Scissors cuts paper, so the second player wins this round.",
+        "move": {
+          "a": "scissors"
+        }
+      },
+      {
+        "text": "Player 1 · ✊ Rock. The first player tries rock again. Each new round begins with hidden choices.",
+        "move": {
+          "a": "rock"
+        }
+      },
+      {
+        "text": "Player 2 · ✌ Scissors. Scissors loses to rock this time, bringing the match level.",
+        "move": {
+          "a": "scissors"
+        }
+      },
+      {
+        "text": "Player 1 · ✋ Paper. The first player switches to paper. It will win against rock but lose against scissors.",
+        "move": {
+          "a": "paper"
+        }
+      },
+      {
+        "text": "Player 2 · ✊ Rock. Paper covers rock. That is the first player’s second point, ending the match.",
+        "move": {
+          "a": "rock"
+        }
+      }
+    ]
+  }
 }

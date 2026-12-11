@@ -3726,7 +3726,12 @@
       "game_logic_rules": "Juega al ajedrez con tres minutos por bando y sin incremento. Tu reloj corre en tu turno. Gana por mate o si el otro agota su tiempo y puedes dar mate. Si no puedes dar mate, el tiempo agotado da tablas. El ahogado, la falta de material de mate, la triple repetición y 50 jugadas por bando sin captura ni movimiento de peón son tablas automáticas. También hay tablas al llegar a 400 medias jugadas.",
       "game_ui_rules": "Elige una pieza resaltada y toca una casilla marcada, o arrastra la pieza hasta ella. Cuando un peón corone, elige una pieza. El reloj del bando al que le toca va descontando tiempo.",
       "tutorial_strings": {
-        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "Juega al ajedrez con tres minutos por bando y sin incremento. Tu reloj corre en tu turno. Gana por mate o si el otro agota su tiempo y puedes dar mate. Si no puedes dar mate, el tiempo agotado da tablas."
+        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "Juega al ajedrez con tres minutos por bando y sin incremento. Tu reloj corre en tu turno. Gana por mate o si el otro agota su tiempo y puedes dar mate. Si no puedes dar mate, el tiempo agotado da tablas.",
+        "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.": "Jaque mate el rey rival antes de que expire su reloj de tres minutos. Este juego corto muestra el peligro de abrir la diagonal del rey.",
+        "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "Jugador 1 · Seleccionar pieza en f2 → Mover a f3\nEl blanco juega f3. El peón sale f2, debilitando la diagonal que protege al rey en e1.",
+        "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "Jugador 2 · Seleccionar pieza en e7 → Mover a e5\nEl negro empuja e5. Mover el e-pawn abre la diagonal de la reina de d8 a h4.",
+        "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "Jugador 1 · Seleccionar pieza en g2 → Mover a g4\nBlanco juega g4 para ganar espacio, pero ahora ni el bostezo ni el bostezo pueden bloquear una reina en h4.",
+        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "Jugador 2 · Seleccionar pieza en d8 → Mover a h4\nEl negro juega Qh4. La reina ataca e1 a través de g3 y f2, y el blanco no puede bloquear, capturar o escapar. Jaque mate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3778,7 +3783,12 @@
       "game_logic_rules": "Jouez aux échecs avec trois minutes par camp, sans incrément. Votre pendule tourne à votre tour. Gagnez par mat, ou au temps si vous pouvez encore mater. Sinon, la chute du drapeau donne la nulle. Le pat, le matériel de mat insuffisant, la triple répétition et 50 coups par camp sans prise ni mouvement de pion entraînent automatiquement la nulle. La partie est également nulle après 400 demi-coups.",
       "game_ui_rules": "Choisissez une pièce en surbrillance et touchez une case marquée, ou faites-y glisser la pièce. Choisissez une pièce lorsqu’un pion est promu. Le temps du camp au trait se décompte.",
       "tutorial_strings": {
-        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "Jouez aux échecs avec trois minutes par camp, sans incrément. Votre pendule tourne à votre tour. Gagnez par mat, ou au temps si vous pouvez encore mater. Sinon, la chute du drapeau donne la nulle."
+        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "Jouez aux échecs avec trois minutes par camp, sans incrément. Votre pendule tourne à votre tour. Gagnez par mat, ou au temps si vous pouvez encore mater. Sinon, la chute du drapeau donne la nulle.",
+        "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.": "Vérifiez le roi rival avant que votre horloge de trois minutes expire. Ce jeu court montre le danger d'ouvrir la diagonale du roi.",
+        "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "Joueur 1 · Choisir la pièce en f2 → Déplacer en f3\nWhite joue f3. Le pion laisse f2, affaiblissant la diagonale qui protège le roi sur e1.",
+        "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "Joueur 2 · Choisir la pièce en e7 → Déplacer en e5\nNoir pousse e5. Déplacement du pion électronique ouvre la diagonale de la reine de d8 à h4.",
+        "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "Joueur 1 · Choisir la pièce en g2 → Déplacer en g4\nWhite joue g4 pour gagner de l'espace, mais maintenant ni le f-pawn ni le g-pawn ne peuvent bloquer une reine sur h4.",
+        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "Joueur 2 · Choisir la pièce en d8 → Déplacer en h4\nBlack joue Qh4. La reine attaque e1 à travers g3 et f2, et White ne peut pas bloquer, capturer ou échapper. Checkmate."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -3830,7 +3840,12 @@
       "game_logic_rules": "Spiele Schach mit drei Minuten je Seite ohne Zuschlag. Deine Uhr läuft am Zug. Matt oder Zeitüberschreitung bei vorhandener Mattmöglichkeit gewinnt. Ohne Mattmöglichkeit ist Zeitüberschreitung remis. Patt, unzureichendes Mattmaterial, dreifache Stellungswiederholung und 50 Züge je Seite ohne Schlagzug oder Bauernzug führen automatisch zum Remis. Nach 400 Halbzügen endet die Partie ebenfalls remis.",
       "game_ui_rules": "Wähle eine markierte Figur und tippe auf ein markiertes Feld oder ziehe die Figur dorthin. Wähle eine Figur, wenn ein Bauer umgewandelt wird. Die Uhr der Seite am Zug läuft herunter.",
       "tutorial_strings": {
-        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "Spiele Schach mit drei Minuten je Seite ohne Zuschlag. Deine Uhr läuft am Zug. Matt oder Zeitüberschreitung bei vorhandener Mattmöglichkeit gewinnt. Ohne Mattmöglichkeit ist Zeitüberschreitung remis."
+        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "Spiele Schach mit drei Minuten je Seite ohne Zuschlag. Deine Uhr läuft am Zug. Matt oder Zeitüberschreitung bei vorhandener Mattmöglichkeit gewinnt. Ohne Mattmöglichkeit ist Zeitüberschreitung remis.",
+        "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.": "Schachmat der Rivale König, bevor Ihre drei Minuten Uhr abläuft. Dieses kurze Spiel zeigt die Gefahr des Öffnens der Diagonale des Königs.",
+        "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "Spieler 1 · Figur auf f2 auswählen → Nach f3 ziehen\nWeiß spielt f3. Der Bauer Blätter f2, Schwächung der Diagonale, die den König auf e1 schützt.",
+        "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "Spieler 2 · Figur auf e7 auswählen → Nach e5 ziehen\nSchwarz drückt e5. Bewegen der E-Pädchen öffnet die Diagonale der Königin von d8 auf h4.",
+        "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "Spieler 1 · Figur auf g2 auswählen → Nach g4 ziehen\nWeiß spielt g4, um Platz zu gewinnen, aber jetzt kann weder die f-pawn noch die g-pawn eine Königin auf h4 blockieren.",
+        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "Spieler 2 · Figur auf d8 auswählen → Nach h4 ziehen\nSchwarz spielt Qh4. Die Königin greift e1 durch g3 und f2 an, und Weiß kann nicht blockieren, erfassen oder entkommen. Schachmatt."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -3882,7 +3897,12 @@
       "game_logic_rules": "Jogue xadrez com três minutos por lado e sem incremento. Seu relógio corre na sua vez. Ganhe por mate ou quando o outro ficar sem tempo e você ainda puder dar mate. Sem possibilidade de mate, dá empate. Afogamento, material insuficiente para mate, repetição tripla e 50 lances de cada lado sem captura nem movimento de peão resultam automaticamente em empate. A partida também empata após 400 meios-lances.",
       "game_ui_rules": "Escolha uma peça destacada e toque numa casa marcada, ou arraste a peça até lá. Escolha uma peça quando um peão for promovido. O relógio do lado a jogar faz a contagem regressiva.",
       "tutorial_strings": {
-        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "Jogue xadrez com três minutos por lado e sem incremento. Seu relógio corre na sua vez. Ganhe por mate ou quando o outro ficar sem tempo e você ainda puder dar mate. Sem possibilidade de mate, dá empate."
+        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "Jogue xadrez com três minutos por lado e sem incremento. Seu relógio corre na sua vez. Ganhe por mate ou quando o outro ficar sem tempo e você ainda puder dar mate. Sem possibilidade de mate, dá empate.",
+        "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.": "Checkmate o rei rival antes do seu relógio de três minutos expirar. Este jogo curto mostra o perigo de abrir a diagonal do rei.",
+        "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "Jogador 1 · Selecionar peça em f2 → Mover para f3\nBranco joga f3. O peão deixa f2, enfraquecendo a diagonal que protege o rei em e1.",
+        "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "Jogador 2 · Selecionar peça em e7 → Mover para e5\nPreto empurra e5. Mover o e-pawn abre a diagonal da rainha de d8 para h4.",
+        "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "Jogador 1 · Selecionar peça em g2 → Mover para g4\nBranco joga g4 para ganhar espaço, mas agora nem o f-pawn nem o g-pawn podem bloquear uma rainha em h4.",
+        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "Jogador 2 · Selecionar peça em d8 → Mover para h4\nPreto joga Qh4. A rainha ataca e1 a g3 e f2, e o branco não pode bloquear, capturar ou escapar. Checkmate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3934,7 +3954,12 @@
       "game_logic_rules": "按标准规则下棋，每方三分钟，无加秒。轮到你时计时。将死对方，或对方超时且你仍能将死时获胜。若超时方的对手无法将死，则和棋。 逼和、将死子力不足、三次重复局面，以及双方各走 50 步而无吃子或兵移动，都会自动判和。达到 400 个半回合也判和。",
       "game_ui_rules": "选择高亮的棋子，再点按标记的格子，也可以把棋子拖到该格。兵升变时请选择棋子。当前走棋的一方正在倒计时。",
       "tutorial_strings": {
-        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "按标准规则下棋，每方三分钟，无加秒。轮到你时计时。将死对方，或对方超时且你仍能将死时获胜。若超时方的对手无法将死，则和棋。"
+        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "按标准规则下棋，每方三分钟，无加秒。轮到你时计时。将死对方，或对方超时且你仍能将死时获胜。若超时方的对手无法将死，则和棋。",
+        "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.": "3分钟后, 将对立国王在3分钟内交替生效。 这个短游戏显示打开国王对角的危险性 。",
+        "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "玩家 1 · 选择 f2 上的棋子 → 移到 f3\n白人玩F3游戏 ⁇ 叶F2 削弱保护国王的对角线E1",
+        "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "玩家 2 · 选择 e7 上的棋子 → 移到 e5\n黑色推键e5将电子窗打开女王的对角从 D8 到 h4。",
+        "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "玩家 1 · 选择 g2 上的棋子 → 移到 g4\n白的玩G4来获得空间 但现在无论f -baw 或g -baw 都不能在h4上阻塞女王",
+        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "玩家 2 · 选择 d8 上的棋子 → 移到 h4\n黑方玩 Qh4 。 女王通过 g3 和 f2 攻击 e1 , White 不能阻挡、 抓获或逃跑 。 将死 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -3986,7 +4011,12 @@
       "game_logic_rules": "मानक शतरंज खेलें। हर तरफ़ तीन मिनट हैं और अतिरिक्त समय नहीं है। आपकी बारी में आपकी घड़ी चलती है। मात दें, या विरोधी का समय खत्म होने पर जीतें यदि आप मात दे सकते हैं। वरना ड्रॉ है। गतिरोध, मात देने के लिए अपर्याप्त सामग्री, एक ही स्थिति का तीन बार आना, और दोनों पक्षों की 50 चालों तक किसी गोटी के न मारे जाने और किसी प्यादे के न चलने पर अपने आप ड्रॉ है। कुल 400 अर्धचालों पर भी खेल ड्रॉ होता है।",
       "game_ui_rules": "चमकती हुई गोटी चुनें और चिह्नित ख़ाने पर टैप करें, या गोटी वहाँ खींचें। प्यादे की पदोन्नति के लिए गोटी चुनें। जिसकी चाल है, उसकी घड़ी उलटी गिनती करती है।",
       "tutorial_strings": {
-        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "मानक शतरंज खेलें। हर तरफ़ तीन मिनट हैं और अतिरिक्त समय नहीं है। आपकी बारी में आपकी घड़ी चलती है। मात दें, या विरोधी का समय खत्म होने पर जीतें यदि आप मात दे सकते हैं। वरना ड्रॉ है।"
+        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "मानक शतरंज खेलें। हर तरफ़ तीन मिनट हैं और अतिरिक्त समय नहीं है। आपकी बारी में आपकी घड़ी चलती है। मात दें, या विरोधी का समय खत्म होने पर जीतें यदि आप मात दे सकते हैं। वरना ड्रॉ है।",
+        "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.": "अपने तीन मिनट के घड़ी समाप्त होने से पहले प्रतिद्वंद्वी राजा की जांच करें। यह छोटा गेम राजा के डायग्नल को खोलने का खतरा दिखाता है।",
+        "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "खिलाड़ी 1 · f2 की गोटी चुनें → f3 पर चलें\nएफ 3 का सफेद खेल है। पाउंड फ्लोर F2 छोड़ देता है, जिससे यह डायगोनल कमजोर हो जाता है जो ई 1 पर राजा की रक्षा करता है।",
+        "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "खिलाड़ी 2 · e7 की गोटी चुनें → e5 पर चलें\nब्लैक पंप ई 5 ई-पॉर्न को स्थानांतरित करते हुए, रानी का डायगोनल डी 8 से एच 4 तक खुलता है।",
+        "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "खिलाड़ी 1 · g2 की गोटी चुनें → g4 पर चलें\nसफेद खेलते हैं g4 स्थान प्राप्त करने के लिए, लेकिन अब न तो f-pawn और न ही g-pawn h4 पर एक रानी को अवरुद्ध कर सकते हैं।",
+        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "खिलाड़ी 2 · d8 की गोटी चुनें → h4 पर चलें\nब्लैक गेम Qh4 रानी G3 और F2 के माध्यम से e1 पर हमला करती है, और व्हाइट को अवरुद्ध नहीं किया जा सकता है, पकड़ लिया जा सकता है या भाग सकता है। चेकमेड"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4038,7 +4068,12 @@
       "game_logic_rules": "العب الشطرنج بثلاث دقائق لكل طرف ودون زيادة. تعمل ساعتك أثناء دورك. تفوز بالكش مات أو عند نفاد وقت خصمك إن كان بإمكانك إماتته. وإلا فهي تعادل. يحدث التعادل تلقائيًا عند الردب أو عدم توفر قطع كافية للإماتة أو تكرار الوضع ثلاث مرات أو مرور 50 نقلة لكل طرف بلا أسر أو تحريك بيدق. وتتعادل المباراة أيضًا عند 400 نصف نقلة.",
       "game_ui_rules": "اختر قطعة مميزة ثم اضغط على مربع محدد، أو اسحب القطعة إليه. اختر قطعة عند ترقية بيدق. تتناقص ساعة الطرف الذي عليه الدور.",
       "tutorial_strings": {
-        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "العب الشطرنج بثلاث دقائق لكل طرف ودون زيادة. تعمل ساعتك أثناء دورك. تفوز بالكش مات أو عند نفاد وقت خصمك إن كان بإمكانك إماتته. وإلا فهي تعادل."
+        "Play standard chess with three minutes per side and no increment. Your clock runs on your turn. Win by checkmate or when the other clock expires and you can still checkmate. A flag falls as a draw if the other side cannot mate.": "العب الشطرنج بثلاث دقائق لكل طرف ودون زيادة. تعمل ساعتك أثناء دورك. تفوز بالكش مات أو عند نفاد وقت خصمك إن كان بإمكانك إماتته. وإلا فهي تعادل.",
+        "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.": "كش ملك منافس قبل انتهاء ساعتك التي تبلغ مدتها ثلاث دقائق. هذه اللعبة القصيرة تظهر خطر فتح قطري الملك.",
+        "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.": "اللاعب 1 · حدد القطعة على f2 → انتقل إلى f3\nالأبيض يلعب f3. يترك البيدق f2 ، مما يضعف القطر الذي يحمي الملك على e1.",
+        "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.": "اللاعب 2 · حدد القطعة على e7 → انتقل إلى e5\nالأسود يدفع e5. تحريك البيدق الإلكتروني يفتح قطري الملكة من d8 إلى h4.",
+        "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.": "اللاعب 1 · حدد القطعة على g2 → انتقل إلى g4\nيلعب الأبيض g4 لكسب مساحة ، ولكن الآن لا يمكن للفراولة ولا للفاجن g منع الملكة على h4.",
+        "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.": "اللاعب 2 · حدد القطعة على d8 → انتقل إلى h4\nالأسود يلعب Qh4. الملكة هجمات e1 من خلال g3 و f2، والأبيض لا يمكن منع، القبض أو الهروب. كش ملك."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4084,5 +4119,45 @@
         "blitz_piece_N": "حصان"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the rival king before your three-minute clock expires. This short game shows the danger of opening the king's diagonal.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select piece on f2 → Move to f3\nWhite plays f3. The pawn leaves f2, weakening the diagonal that protects the king on e1.",
+        "move": {
+          "from": 13,
+          "to": 21,
+          "promo": null
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on e7 → Move to e5\nBlack pushes e5. Moving the e-pawn opens the queen's diagonal from d8 to h4.",
+        "move": {
+          "from": 52,
+          "to": 36,
+          "promo": null
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on g2 → Move to g4\nWhite plays g4 to gain space, but now neither the f-pawn nor the g-pawn can block a queen on h4.",
+        "move": {
+          "from": 14,
+          "to": 30,
+          "promo": null
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on d8 → Move to h4\nBlack plays Qh4. The queen attacks e1 through g3 and f2, and White cannot block, capture or escape. Checkmate.",
+        "move": {
+          "from": 59,
+          "to": 31,
+          "promo": null
+        }
+      }
+    ]
   }
 }

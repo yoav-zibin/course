@@ -1037,7 +1037,10 @@
       "game_ui_rules": "في دورك، اضغط على رهان من نقطة أو نقطتين أو ثلاث نقاط تحت تشو (زوجي) أو هان (فردي). يُرمى حجرَا النرد فورًا. أسفلهما يظهر المجموع والرهان الأخير والنقاط التي كسبتها أو خسرتها. بعد ثمانية أدوار لكل لاعب، يفوز صاحب الرصيد الأعلى. تساوي الرصيدين يعني التعادل.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "توقع إن كان مجموع نردين فرديًا أم زوجيًا. التوقع الصحيح يربح قيمة الرهان والخاطئ يخسرها. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء. الرهان نقطة أو نقطتان أو ثلاث ما لم يذكر غير ذلك."
+        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "توقع إن كان مجموع نردين فرديًا أم زوجيًا. التوقع الصحيح يربح قيمة الرهان والخاطئ يخسرها. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء. الرهان نقطة أو نقطتان أو ثلاث ما لم يذكر غير ذلك.",
+        "Highest final score wins; a tie splits the match pot.": "يفوز أعلى مجموع؛ التعادل يقسم الوعاء.",
+        "Player 1 · Chō · Even · stake 2. Bet two points that the sum will be even. The total of the two dice decides the bet. Total 6 · Chō · Even. +2 pt won.": "اللاعب 1 · تشو · زوجي · رهان 2. أراهن بنقطتين أن المبلغ سيكون متساوياً. مجموع النردين يقرر الرهان. المجموع 6 · تشو · زوجي. +2 نقطة ربح.",
+        "Player 2 · Chō · Even · stake 2. The same prediction is a fresh bet on a new roll. The previous result does not make even more likely. Total 5 · Han · Odd. −2 pt lost.": "اللاعب 2 · تشو · زوجي · رهان 2. نفس التنبؤ هو رهان جديد على لفة جديدة. النتيجة السابقة لا تجعل أكثر احتمالا. المجموع 5 · هان · فردي. −2 نقطة خسارة."
       },
       "client_strings": {
         "bet_value": "{label} · رهان {n}",
@@ -1090,7 +1093,10 @@
       "game_ui_rules": "Tippe in deinem Zug auf 1, 2 oder 3 Punkte unter Chō (gerade) oder Han (ungerade). Beide Würfel fallen sofort. Darunter siehst du die Summe, den letzten Einsatz und den Gewinn oder Verlust. Nach acht Zügen pro Person gewinnt der höhere Punktestand. Gleiche Punktestände ergeben ein Unentschieden.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
-        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Sage voraus, ob die Summe zweier Würfel ungerade oder gerade ist. Richtig gewinnt den Einsatz, falsch verliert ihn. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf. Einsätze betragen 1, 2 oder 3 Punkte, sofern nicht anders angegeben."
+        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Sage voraus, ob die Summe zweier Würfel ungerade oder gerade ist. Richtig gewinnt den Einsatz, falsch verliert ihn. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf. Einsätze betragen 1, 2 oder 3 Punkte, sofern nicht anders angegeben.",
+        "Highest final score wins; a tie splits the match pot.": "Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf.",
+        "Player 1 · Chō · Even · stake 2. Bet two points that the sum will be even. The total of the two dice decides the bet. Total 6 · Chō · Even. +2 pt won.": "Spieler 1 · Chō · Gerade · Einsatz 2. Wetten Sie zwei Punkte, dass die Summe gleich ist. Die Summe der beiden Würfel entscheidet über die Wette. Summe 6 · Chō · Gerade. +2 Pkt. gewonnen.",
+        "Player 2 · Chō · Even · stake 2. The same prediction is a fresh bet on a new roll. The previous result does not make even more likely. Total 5 · Han · Odd. −2 pt lost.": "Spieler 2 · Chō · Gerade · Einsatz 2. Die gleiche Vorhersage ist eine neue Wette auf eine neue Rolle. Das vorherige Ergebnis macht nicht noch wahrscheinlicher. Summe 5 · Han · Ungerade. −2 Pkt. verloren."
       },
       "client_strings": {
         "bet_value": "{label} · Einsatz {n}",
@@ -1143,7 +1149,10 @@
       "game_ui_rules": "En tu turno, toca una apuesta de 1, 2 o 3 puntos bajo Chō (par) o Han (impar). Los dos dados se tiran de inmediato. Debajo verás el total, la última apuesta y los puntos ganados o perdidos. Tras ocho turnos por jugador, gana la mayor puntuación. Si son iguales, hay empate.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Predice si la suma de dos dados será impar o par. Acertar gana tu apuesta; fallar la pierde. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote. Las apuestas son de 1, 2 o 3 puntos salvo indicación contraria."
+        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Predice si la suma de dos dados será impar o par. Acertar gana tu apuesta; fallar la pierde. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote. Las apuestas son de 1, 2 o 3 puntos salvo indicación contraria.",
+        "Highest final score wins; a tie splits the match pot.": "Gana la mayor puntuación; un empate divide el bote.",
+        "Player 1 · Chō · Even · stake 2. Bet two points that the sum will be even. The total of the two dice decides the bet. Total 6 · Chō · Even. +2 pt won.": "Jugador 1 · Chō · Par · apuesta 2. Apuesta dos puntos que la suma será par. El total de los dos dados decide la apuesta. Total 6 · Chō · Par. +2 pt ganados.",
+        "Player 2 · Chō · Even · stake 2. The same prediction is a fresh bet on a new roll. The previous result does not make even more likely. Total 5 · Han · Odd. −2 pt lost.": "Jugador 2 · Chō · Par · apuesta 2. La misma predicción es una apuesta fresca en un nuevo rollo. El resultado anterior no hace aún más probable. Total 5 · Han · Impar. −2 pt perdidos."
       },
       "client_strings": {
         "bet_value": "{label} · apuesta {n}",
@@ -1196,7 +1205,10 @@
       "game_ui_rules": "À votre tour, touchez une mise de 1, 2 ou 3 points sous Chō (pair) ou Han (impair). Les deux dés sont lancés aussitôt. Le total, la dernière mise et les points gagnés ou perdus s’affichent dessous. Après huit tours par joueur, le meilleur score gagne. Deux scores égaux donnent un match nul.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Prédisez si la somme de deux dés sera impaire ou paire. Une bonne prédiction gagne la mise ; une erreur la perd. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot. Les mises sont de 1, 2 ou 3 points sauf indication contraire."
+        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Prédisez si la somme de deux dés sera impaire ou paire. Une bonne prédiction gagne la mise ; une erreur la perd. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot. Les mises sont de 1, 2 ou 3 points sauf indication contraire.",
+        "Highest final score wins; a tie splits the match pot.": "Le meilleur score gagne ; une égalité partage le pot.",
+        "Player 1 · Chō · Even · stake 2. Bet two points that the sum will be even. The total of the two dice decides the bet. Total 6 · Chō · Even. +2 pt won.": "Joueur 1 · Chō · Pair · mise 2. Parier deux points que la somme sera égale. Le total des deux dés décide du pari. Total 6 · Chō · Pair. +2 pt gagnés.",
+        "Player 2 · Chō · Even · stake 2. The same prediction is a fresh bet on a new roll. The previous result does not make even more likely. Total 5 · Han · Odd. −2 pt lost.": "Joueur 2 · Chō · Pair · mise 2. La même prédiction est un nouveau pari sur un nouveau rouleau. Le résultat précédent ne rend pas encore plus probable. Total 5 · Han · Impair. −2 pt perdus."
       },
       "client_strings": {
         "bet_value": "{label} · mise {n}",
@@ -1249,7 +1261,10 @@
       "game_ui_rules": "अपनी बारी पर चो (सम) या हान (विषम) के नीचे 1, 2 या 3 अंक का दाँव चुनें। दोनों पासे तुरंत फेंके जाएँगे। नीचे योग, पिछला दाँव और जीते या हारे अंक दिखेंगे। दोनों खिलाड़ियों की आठ-आठ बारियों के बाद अधिक अंक वाला जीतता है। बराबर अंक होने पर मुकाबला बराबर रहता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "दो छह-मुखी पासों का योग विषम या सम बताएं। सही अनुमान पर दांव जितने अंक मिलते हैं; गलत पर खोते हैं। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।"
+        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "दो छह-मुखी पासों का योग विषम या सम बताएं। सही अनुमान पर दांव जितने अंक मिलते हैं; गलत पर खोते हैं। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।",
+        "Highest final score wins; a tie splits the match pot.": "सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें।",
+        "Player 1 · Chō · Even · stake 2. Bet two points that the sum will be even. The total of the two dice decides the bet. Total 6 · Chō · Even. +2 pt won.": "खिलाड़ी 1 · चो · सम · दांव 2. दो बिन्दु समान हों जिसका योग भी हो. दोनों पाँसे का कुल माप तय करता है. योग 6 · चो · सम. +2 अंक जीते.",
+        "Player 2 · Chō · Even · stake 2. The same prediction is a fresh bet on a new roll. The previous result does not make even more likely. Total 5 · Han · Odd. −2 pt lost.": "खिलाड़ी 2 · चो · सम · दांव 2. यही भविष्यवाणी एक नए रोल पर एक नया शब्द है । योग 5 · हान · विषम. −2 अंक हारे."
       },
       "client_strings": {
         "bet_value": "{label} · दांव {n}",
@@ -1302,7 +1317,10 @@
       "game_ui_rules": "Na sua vez, toque numa aposta de 1, 2 ou 3 pontos em Chō (par) ou Han (ímpar). Os dois dados são lançados imediatamente. Embaixo aparecem a soma, a última aposta e os pontos ganhos ou perdidos. Após oito turnos por jogador, vence a maior pontuação. Pontuações iguais empatam.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Preveja se a soma de dois dados será ímpar ou par. Acertar ganha a aposta; errar perde. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote. As apostas são de 1, 2 ou 3 pontos, salvo indicação contrária."
+        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Preveja se a soma de dois dados será ímpar ou par. Acertar ganha a aposta; errar perde. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote. As apostas são de 1, 2 ou 3 pontos, salvo indicação contrária.",
+        "Highest final score wins; a tie splits the match pot.": "A maior pontuação vence; empate divide o pote.",
+        "Player 1 · Chō · Even · stake 2. Bet two points that the sum will be even. The total of the two dice decides the bet. Total 6 · Chō · Even. +2 pt won.": "Jogador 1 · Chō · Par · aposta 2. Aposto dois pontos que a soma será igual. O total dos dois dados decide a aposta. Total 6 · Chō · Par. +2 pt ganhos.",
+        "Player 2 · Chō · Even · stake 2. The same prediction is a fresh bet on a new roll. The previous result does not make even more likely. Total 5 · Han · Odd. −2 pt lost.": "Jogador 2 · Chō · Par · aposta 2. A mesma previsão é uma aposta nova em um novo rolo. O resultado anterior não torna ainda mais provável. Total 5 · Han · Ímpar. −2 pt perdidos."
       },
       "client_strings": {
         "bet_value": "{label} · aposta {n}",
@@ -1355,7 +1373,10 @@
       "game_ui_rules": "轮到你时，点击 Chō（偶数）或 Han（奇数）下方的 1、2 或 3 分下注。两个骰子会立即掷出。下方显示总和、上一注和得失分。双方各进行八个回合后，得分较高者获胜，同分则平局。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "猜两颗六面骰子的总和为奇数还是偶数。猜中赢得等额投入，猜错失去投入。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。"
+        "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "猜两颗六面骰子的总和为奇数还是偶数。猜中赢得等额投入，猜错失去投入。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。",
+        "Highest final score wins; a tie splits the match pot.": "最终分数最高者获胜；平局平分奖池。",
+        "Player 1 · Chō · Even · stake 2. Bet two points that the sum will be even. The total of the two dice decides the bet. Total 6 · Chō · Even. +2 pt won.": "玩家 1 · Chō · 偶数 · 投入 2. 赌两点,两点是平的,两点的总数决定赌注。 总和 6 · Chō · 偶数. 赢得 +2 分.",
+        "Player 2 · Chō · Even · stake 2. The same prediction is a fresh bet on a new roll. The previous result does not make even more likely. Total 5 · Han · Odd. −2 pt lost.": "玩家 2 · Chō · 偶数 · 投入 2. 同样的预测是新卷上的新赌注。 上一个结果没有比这更可能。 总和 5 · Han · 奇数. 输掉 −2 分."
       },
       "client_strings": {
         "bet_value": "{label} · 投入 {n}",
@@ -1402,5 +1423,28 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-cho_han"
+  "game_addition_request_id_and_secret": "unpublished-example-cho_han",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Highest final score wins; a tie splits the match pot."
+      },
+      {
+        "text": "Player 1 · Chō · Even · stake 2. Bet two points that the sum will be even. The total of the two dice decides the bet. Total 6 · Chō · Even. +2 pt won.",
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      },
+      {
+        "text": "Player 2 · Chō · Even · stake 2. The same prediction is a fresh bet on a new roll. The previous result does not make even more likely. Total 5 · Han · Odd. −2 pt lost.",
+        "move": {
+          "a": "bet",
+          "n": 0,
+          "w": 2
+        }
+      }
+    ]
+  }
 }

@@ -1110,7 +1110,10 @@
       "game_logic_rules": "Nueve cajas comparten una cuadrícula de cuatro por cuatro puntos. Une dos puntos vecinos. Si cierras una caja, la ganas y vuelves a jugar.",
       "game_ui_rules": "Toca un lado resaltado para trazar una línea. La última línea lleva un contorno y cada caja ganada muestra el número de su jugador. Si cierras una o dos cajas con una línea, vuelves a jugar.",
       "tutorial_strings": {
-        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Nueve cajas comparten una cuadrícula de cuatro por cuatro puntos. Une dos puntos vecinos. Si cierras una caja, la ganas y vuelves a jugar."
+        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Nueve cajas comparten una cuadrícula de cuatro por cuatro puntos. Une dos puntos vecinos. Si cierras una caja, la ganas y vuelves a jugar.",
+        "The most boxes wins.": "Nueve cajas comparten una cuadrícula de cuatro por cuatro puntos. Une dos puntos vecinos. Si cierras una caja, la ganas y vuelves a jugar.",
+        "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "Jugador 1 · Lado vertical, fila 1, columna 1. Marca un lado compartido por dos cajas. Crea oportunidades potenciales de puntuación en el futuro por ambos lados.",
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Jugador 2 · Lado vertical, fila 2, columna 1. Reclama otro borde y cuenta los lados abiertos. Dejando a un oponente el cuarto lado regala una caja y un giro extra."
       },
       "client_strings": {
         "finished": "Terminado",
@@ -1131,7 +1134,10 @@
       "game_logic_rules": "Neuf carrés partagent une grille de quatre points par quatre. Reliez deux points voisins. Fermer un carré le remporte et donne un autre tour.",
       "game_ui_rules": "Touchez un côté en surbrillance pour tracer un trait. Le dernier trait est entouré et chaque case gagnée affiche le numéro de son joueur. Si vous fermez une ou deux cases d’un trait, vous rejouez.",
       "tutorial_strings": {
-        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Neuf carrés partagent une grille de quatre points par quatre. Reliez deux points voisins. Fermer un carré le remporte et donne un autre tour."
+        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Neuf carrés partagent une grille de quatre points par quatre. Reliez deux points voisins. Fermer un carré le remporte et donne un autre tour.",
+        "The most boxes wins.": "Neuf carrés partagent une grille de quatre points par quatre. Reliez deux points voisins. Fermer un carré le remporte et donne un autre tour.",
+        "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "Joueur 1 · Côté vertical, ligne 1, colonne 1. Marquez un côté partagé par deux boîtes. Il crée des possibilités de notation futures potentielles des deux côtés.",
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Joueur 2 · Côté vertical, ligne 2, colonne 1. Déclarez un autre bord et comptez les côtés ouverts. Laisser un adversaire le quatrième côté donne une boîte et un tour supplémentaire."
       },
       "client_strings": {
         "finished": "Terminé",
@@ -1152,7 +1158,10 @@
       "game_logic_rules": "Neun Kästchen teilen ein Gitter aus vier mal vier Punkten. Verbinde benachbarte Punkte. Ein geschlossenes Kästchen gibt einen Punkt und einen weiteren Zug.",
       "game_ui_rules": "Tippe auf eine hervorgehobene Seite, um eine Linie zu ziehen. Die letzte Linie ist weiß umrandet und jedes gewonnene Kästchen zeigt die Spielernummer. Wenn du mit einer Linie ein oder zwei Kästchen schließt, bist du erneut am Zug.",
       "tutorial_strings": {
-        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Neun Kästchen teilen ein Gitter aus vier mal vier Punkten. Verbinde benachbarte Punkte. Ein geschlossenes Kästchen gibt einen Punkt und einen weiteren Zug."
+        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Neun Kästchen teilen ein Gitter aus vier mal vier Punkten. Verbinde benachbarte Punkte. Ein geschlossenes Kästchen gibt einen Punkt und einen weiteren Zug.",
+        "The most boxes wins.": "Neun Kästchen teilen ein Gitter aus vier mal vier Punkten. Verbinde benachbarte Punkte. Ein geschlossenes Kästchen gibt einen Punkt und einen weiteren Zug.",
+        "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "Spieler 1 · Senkrechte Seite, Zeile 1, Spalte 1. Markieren Sie eine Seite geteilt durch zwei Boxen. Es schafft mögliche zukünftige Scoring-Möglichkeiten auf beiden Seiten.",
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Spieler 2 · Senkrechte Seite, Zeile 2, Spalte 1. Beanspruchen Sie einen anderen Rand und zählen Sie die offenen Seiten. Hinter einem Gegner die vierte Seite gibt eine Box und eine zusätzliche Wendung."
       },
       "client_strings": {
         "finished": "Beendet",
@@ -1173,7 +1182,10 @@
       "game_logic_rules": "Nove quadrados dividem uma grade de quatro por quatro pontos. Ligue pontos vizinhos. Fechar um quadrado dá um ponto e outra jogada.",
       "game_ui_rules": "Toque num lado destacado para traçar uma linha. A última linha tem um contorno e cada caixa conquistada mostra o número do jogador. Se fechar uma ou duas caixas com uma linha, jogue de novo.",
       "tutorial_strings": {
-        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Nove quadrados dividem uma grade de quatro por quatro pontos. Ligue pontos vizinhos. Fechar um quadrado dá um ponto e outra jogada."
+        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "Nove quadrados dividem uma grade de quatro por quatro pontos. Ligue pontos vizinhos. Fechar um quadrado dá um ponto e outra jogada.",
+        "The most boxes wins.": "Nove quadrados dividem uma grade de quatro por quatro pontos. Ligue pontos vizinhos. Fechar um quadrado dá um ponto e outra jogada.",
+        "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "Jogador 1 · Lado vertical, linha 1, coluna 1. Marcar um lado compartilhado por duas caixas. Cria oportunidades futuras de pontuação em ambos os lados.",
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "Jogador 2 · Lado vertical, linha 2, coluna 1. Reclamar outra borda e contar os lados abertos. Deixando um oponente o quarto lado dá uma caixa e uma virada extra."
       },
       "client_strings": {
         "finished": "Terminado",
@@ -1194,7 +1206,10 @@
       "game_logic_rules": "4×4 的点阵包含九个方格。连接相邻两点，封闭方格即可得分并再走一步。占格多者获胜。",
       "game_ui_rules": "点按高亮的空边画线。最新画出的线有白色轮廓，已占领的方格显示玩家编号。用一条线围成一个或两个方格后，可以再走一步。",
       "tutorial_strings": {
-        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "4×4 的点阵包含九个方格。连接相邻两点，封闭方格即可得分并再走一步。占格多者获胜。"
+        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "4×4 的点阵包含九个方格。连接相邻两点，封闭方格即可得分并再走一步。占格多者获胜。",
+        "The most boxes wins.": "4×4 的点阵包含九个方格。连接相邻两点，封闭方格即可得分并再走一步。占格多者获胜。",
+        "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "玩家 1 · 竖边，第 1 行，第 1 列. 标记一面,两盒共有,为双方创造潜在的未来评分机会。",
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "玩家 2 · 竖边，第 2 行，第 1 列. 要求另一边, 计数开阔的两边。 离开对手的第四边, 给对方一个盒子和额外的转折 。"
       },
       "client_strings": {
         "finished": "已结束",
@@ -1215,7 +1230,10 @@
       "game_logic_rules": "चार गुणा चार बिंदुओं में नौ खाने हैं। पड़ोसी बिंदु जोड़ें। खाना पूरा करने पर अंक और एक अतिरिक्त चाल मिलती है। सबसे अधिक खाने वाला जीतता है।",
       "game_ui_rules": "रेखा खींचने के लिए किसी हाइलाइट किए गए किनारे पर टैप करें। आखिरी रेखा की सफेद रूपरेखा होती है और जीते हुए हर खाने में खिलाड़ी का नंबर दिखता है। एक रेखा से एक या दो खाने पूरे हों तो फिर खेलें।",
       "tutorial_strings": {
-        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "चार गुणा चार बिंदुओं में नौ खाने हैं। पड़ोसी बिंदु जोड़ें। खाना पूरा करने पर अंक और एक अतिरिक्त चाल मिलती है। सबसे अधिक खाने वाला जीतता है।"
+        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "चार गुणा चार बिंदुओं में नौ खाने हैं। पड़ोसी बिंदु जोड़ें। खाना पूरा करने पर अंक और एक अतिरिक्त चाल मिलती है। सबसे अधिक खाने वाला जीतता है।",
+        "The most boxes wins.": "सबसे अधिक खाने वाला जीतता है।",
+        "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "खिलाड़ी 1 · खड़ा किनारा, पंक्ति 1, स्तंभ 1. दोनों तरफ से मिलनेवाले अवसरों पर यह संभव भविष्य में होनेवाली कमी पैदा करता है ।",
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "खिलाड़ी 2 · खड़ा किनारा, पंक्ति 2, स्तंभ 1. एक और किनारे की छोर को नाप कर गिन ले, चौथे तरफ का विरोधी एक बॉक्स और एक अतिरिक्त मोड़ देता है।"
       },
       "client_strings": {
         "finished": "समाप्त",
@@ -1236,7 +1254,10 @@
       "game_logic_rules": "تتشارك تسعة مربعات شبكة من أربع في أربع نقاط. صِل نقطتين متجاورتين. يمنحك إغلاق مربع نقطة ودورًا آخر. يفوز من يغلق أكثر المربعات.",
       "game_ui_rules": "اضغط على ضلع مميز لترسم خطًا. يظهر آخر خط بإطار أبيض، ويعرض كل مربع مكتسب رقم صاحبه. إذا أغلقت مربعًا أو مربعين بخط واحد فالعب مرة أخرى.",
       "tutorial_strings": {
-        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "تتشارك تسعة مربعات شبكة من أربع في أربع نقاط. صِل نقطتين متجاورتين. يمنحك إغلاق مربع نقطة ودورًا آخر. يفوز من يغلق أكثر المربعات."
+        "Nine boxes share a grid of four by four dots. Claim an edge between neighboring dots. Close a box to score it and play again. The most boxes wins.": "تتشارك تسعة مربعات شبكة من أربع في أربع نقاط. صِل نقطتين متجاورتين. يمنحك إغلاق مربع نقطة ودورًا آخر. يفوز من يغلق أكثر المربعات.",
+        "The most boxes wins.": "يفوز من يغلق أكثر المربعات.",
+        "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.": "اللاعب 1 · ضلع عمودي، الصف 1، العمود 1. ضع علامة على جانب مشترك بين صندوقين. يخلق فرص تسجيل مستقبلية محتملة على كلا الجانبين.",
+        "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.": "اللاعب 2 · ضلع عمودي، الصف 2، العمود 1. المطالبة حافة أخرى وعد الجانبين مفتوحة. ترك الخصم الجانب الرابع يعطي بعيدا مربع ومنعطف إضافي."
       },
       "client_strings": {
         "finished": "انتهت",
@@ -1251,5 +1272,24 @@
         "vertical_side": "ضلع عمودي، الصف {row}، العمود {col}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The most boxes wins."
+      },
+      {
+        "text": "Player 1 · Vertical side, row 1, column 1. Mark a side shared by two boxes. It creates potential future scoring opportunities on both sides.",
+        "move": {
+          "edge": 12
+        }
+      },
+      {
+        "text": "Player 2 · Vertical side, row 2, column 1. Claim another edge and count the open sides. Leaving an opponent the fourth side gives away a box and an extra turn.",
+        "move": {
+          "edge": 16
+        }
+      }
+    ]
   }
 }

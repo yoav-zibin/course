@@ -6320,7 +6320,11 @@
         "The cell you play sends your opponent to the matching small board: the centre cell sends them to the centre board.": "La casilla que juegas envía a tu rival al tablero pequeño correspondiente: la casilla central lo envía al tablero central.",
         "If that board is already won or full, they may play in any open board instead.": "Si ese tablero ya ha sido ganado o está lleno, puede jugar en cualquier tablero abierto.",
         "Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Gana un tablero pequeño con tres en raya para adjudicártelo; adjudícate tres tableros en raya en el tablero grande para ganar la partida.",
-        "If every board finishes with no big-board winner, the game is a draw.": "Si todos los tableros terminan sin ganador en el tablero grande, la partida es empate."
+        "If every board finishes with no big-board winner, the game is a draw.": "Si todos los tableros terminan sin ganador en el tablero grande, la partida es empate.",
+        "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "Gana tres tableros en fila para ganar la partida.",
+        "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "Jugador 1 · Juega en el tablero 5, casilla 5. Juega la celda media del tablero medio. Su número de celda local envía al oponente de vuelta a ese mismo tablero medio.",
+        "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "Jugador 2 · Juega en el tablero 5, casilla 3. La respuesta elige una celda diferente allí. Eso envía al primer jugador a un tablero pequeño diferente, por lo que cada movimiento también elige el destino del oponente.",
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Jugador 1 · Juega en el tablero 3, casilla 5. Gana un tablero pequeño con tres en raya para adjudicártelo; adjudícate tres tableros en raya en el tablero grande para ganar la partida."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -6356,7 +6360,11 @@
         "The cell you play sends your opponent to the matching small board: the centre cell sends them to the centre board.": "La case que vous jouez envoie votre adversaire dans la petite grille correspondante : la case centrale l'envoie dans la grille centrale.",
         "If that board is already won or full, they may play in any open board instead.": "Si cette grille est déjà gagnée ou pleine, il peut jouer dans n'importe quelle grille ouverte.",
         "Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Gagnez une petite grille avec trois marques alignées pour la remporter ; remportez trois grilles alignées sur la grande grille pour gagner la partie.",
-        "If every board finishes with no big-board winner, the game is a draw.": "Si toutes les grilles se terminent sans vainqueur sur la grande grille, la partie est nulle."
+        "If every board finishes with no big-board winner, the game is a draw.": "Si toutes les grilles se terminent sans vainqueur sur la grande grille, la partie est nulle.",
+        "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "Remportez trois grilles alignées pour gagner la partie.",
+        "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "Joueur 1 · Jouer sur le plateau 5, case 5. Jouez à la cellule centrale de la carte centrale. Son numéro local de cellule renvoie l'adversaire à la même carte centrale.",
+        "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "Joueur 2 · Jouer sur le plateau 5, case 3. La réponse choisit une cellule différente là. Cela envoie le premier joueur à un petit tableau différent, donc chaque mouvement choisit également la destination de l'adversaire.",
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Joueur 1 · Jouer sur le plateau 3, case 5. Gagnez une petite grille avec trois marques alignées pour la remporter ; remportez trois grilles alignées sur la grande grille pour gagner la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -6392,7 +6400,11 @@
         "The cell you play sends your opponent to the matching small board: the centre cell sends them to the centre board.": "Die Zelle, die du spielst, schickt deinen Gegner in das entsprechende kleine Feld: Die Mittelzelle schickt ihn in das Mittelfeld.",
         "If that board is already won or full, they may play in any open board instead.": "Ist dieses Feld bereits gewonnen oder voll, darf er in einem beliebigen offenen Feld spielen.",
         "Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Gewinne ein kleines Feld mit drei in einer Reihe, um es zu sichern; sichere dir drei Felder in einer Reihe auf dem großen Raster, um das Spiel zu gewinnen.",
-        "If every board finishes with no big-board winner, the game is a draw.": "Enden alle Felder ohne Gewinner auf dem großen Raster, ist das Spiel unentschieden."
+        "If every board finishes with no big-board winner, the game is a draw.": "Enden alle Felder ohne Gewinner auf dem großen Raster, ist das Spiel unentschieden.",
+        "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "Gewinne drei Felder in einer Reihe, um das Spiel zu gewinnen.",
+        "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "Spieler 1 · Brett 5, Feld 5 spielen. Spiel die mittlere Zelle des mittleren Brettes. Seine lokale Zelle Nummer sendet den Gegner zurück zu dem gleichen mittleren Brett.",
+        "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "Spieler 2 · Brett 5, Feld 3 spielen. Die Antwort wählt dort eine andere Zelle. Das sendet den ersten Spieler an ein anderes kleines Brett, so dass jeder Zug auch den Gegner wählt.",
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Spieler 1 · Brett 3, Feld 5 spielen. Gewinne ein kleines Feld mit drei in einer Reihe, um es zu sichern; sichere dir drei Felder in einer Reihe auf dem großen Raster, um das Spiel zu gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -6428,7 +6440,11 @@
         "The cell you play sends your opponent to the matching small board: the centre cell sends them to the centre board.": "A casa que você joga envia seu oponente ao tabuleiro pequeno correspondente: a casa central o envia ao tabuleiro central.",
         "If that board is already won or full, they may play in any open board instead.": "Se esse tabuleiro já foi vencido ou está cheio, ele pode jogar em qualquer tabuleiro aberto.",
         "Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Vença um tabuleiro pequeno com três em linha para conquistá-lo; conquiste três tabuleiros em linha no tabuleiro grande para vencer o jogo.",
-        "If every board finishes with no big-board winner, the game is a draw.": "Se todos os tabuleiros terminarem sem vencedor no tabuleiro grande, o jogo é empate."
+        "If every board finishes with no big-board winner, the game is a draw.": "Se todos os tabuleiros terminarem sem vencedor no tabuleiro grande, o jogo é empate.",
+        "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "Vença três tabuleiros em linha para ganhar a partida.",
+        "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "Jogador 1 · Jogar no tabuleiro 5, casa 5. Jogue a célula média da placa média. O seu número local de célula envia o oponente de volta para a mesma placa média.",
+        "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "Jogador 2 · Jogar no tabuleiro 5, casa 3. A resposta escolhe uma célula diferente lá. Que envia o primeiro jogador para uma pequena placa diferente, por isso cada movimento também escolhe o destino adversário.",
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "Jogador 1 · Jogar no tabuleiro 3, casa 5. Vença um tabuleiro pequeno com três em linha para conquistá-lo; conquiste três tabuleiros em linha no tabuleiro grande para vencer o jogo."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -6464,7 +6480,11 @@
         "The cell you play sends your opponent to the matching small board: the centre cell sends them to the centre board.": "你所落的格子会把对手送到对应的小棋盘:中心格会把对手送到中心棋盘。",
         "If that board is already won or full, they may play in any open board instead.": "如果那个棋盘已被赢得或填满,对手可以在任何未结束的棋盘中落子。",
         "Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "在小棋盘内连成三子即可赢得该棋盘;在大棋盘上连赢三个小棋盘即可获胜。",
-        "If every board finishes with no big-board winner, the game is a draw.": "若所有棋盘都结束而大棋盘无人获胜,则本局为平局。"
+        "If every board finishes with no big-board winner, the game is a draw.": "若所有棋盘都结束而大棋盘无人获胜,则本局为平局。",
+        "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "率先连赢三个小棋盘即可获胜。",
+        "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "玩家 1 · 在第 5 个小棋盘的第 5 格落子. 播放中间棋盘的中间单元格。 其本地单元格编号将对手送回到同一个中间棋盘 。",
+        "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "玩家 2 · 在第 5 个小棋盘的第 3 格落子. 回答会选择不同的单元格。 将第一个玩家发送到不同的小棋盘上, 所以每个动作也会选择对手的目的地 。",
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "玩家 1 · 在第 3 个小棋盘的第 5 格落子. 在小棋盘内连成三子即可赢得该棋盘;在大棋盘上连赢三个小棋盘即可获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -6500,7 +6520,11 @@
         "The cell you play sends your opponent to the matching small board: the centre cell sends them to the centre board.": "आप जो खाना खेलते हैं वह आपके प्रतिद्वंद्वी को मेल खाते छोटे बोर्ड में भेजता है: बीच का खाना उसे बीच के बोर्ड में भेजता है।",
         "If that board is already won or full, they may play in any open board instead.": "यदि वह बोर्ड पहले ही जीता जा चुका है या भर चुका है, तो वह किसी भी खुले बोर्ड में खेल सकता है।",
         "Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "एक छोटा बोर्ड तीन-एक-पंक्ति से जीतकर उसे हासिल करें; बड़े बोर्ड पर एक पंक्ति में तीन बोर्ड हासिल करके खेल जीतें।",
-        "If every board finishes with no big-board winner, the game is a draw.": "यदि हर बोर्ड बड़े बोर्ड पर बिना विजेता के समाप्त हो जाए, तो खेल ड्रॉ है।"
+        "If every board finishes with no big-board winner, the game is a draw.": "यदि हर बोर्ड बड़े बोर्ड पर बिना विजेता के समाप्त हो जाए, तो खेल ड्रॉ है।",
+        "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "एक पंक्ति में तीन बोर्ड जीतकर खेल जीतें।",
+        "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "खिलाड़ी 1 · बोर्ड 5 के खाने 5 में खेलें. मध्य बोर्ड के मध्य कक्ष को खेले. इसके स्थानीय कक्ष की संख्या विरोधी को उस मध्य बोर्ड पर वापस भेजता है.",
+        "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "खिलाड़ी 2 · बोर्ड 5 के खाने 3 में खेलें. जवाब एक अलग कक्ष को चुनता है ।",
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "खिलाड़ी 1 · बोर्ड 3 के खाने 5 में खेलें. एक छोटा बोर्ड तीन-एक-पंक्ति से जीतकर उसे हासिल करें; बड़े बोर्ड पर एक पंक्ति में तीन बोर्ड हासिल करके खेल जीतें।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -6536,7 +6560,11 @@
         "The cell you play sends your opponent to the matching small board: the centre cell sends them to the centre board.": "الخلية التي تلعبها ترسل خصمك إلى اللوحة الصغيرة المطابقة: الخلية المركزية ترسله إلى اللوحة المركزية.",
         "If that board is already won or full, they may play in any open board instead.": "إذا كانت تلك اللوحة قد فاز بها أحد بالفعل أو ممتلئة، فيمكنه اللعب في أي لوحة مفتوحة.",
         "Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "اربح لوحة صغيرة بثلاث علامات في صف لتفوز بها؛ واربح ثلاث لوحات في صف على اللوحة الكبيرة لتفوز باللعبة.",
-        "If every board finishes with no big-board winner, the game is a draw.": "إذا انتهت كل لوحة دون فائز على اللوحة الكبيرة، فاللعبة تعادل."
+        "If every board finishes with no big-board winner, the game is a draw.": "إذا انتهت كل لوحة دون فائز على اللوحة الكبيرة، فاللعبة تعادل.",
+        "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw.": "اربح ثلاث لوحات في صف واحد لتفوز باللعبة.",
+        "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.": "اللاعب 1 · العب في اللوحة 5، المربع 5. العب الخلية الوسطى من اللوحة الوسطى. رقم الخلية المحلية يرسل الخصم مرة أخرى إلى نفس اللوحة الوسطى.",
+        "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.": "اللاعب 2 · العب في اللوحة 5، المربع 3. يختار الرد خلية مختلفة هناك. يرسل هذا اللاعب الأول إلى لوحة صغيرة مختلفة ، لذلك تختار كل خطوة أيضًا وجهة الخصم.",
+        "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.": "اللاعب 1 · العب في اللوحة 3، المربع 5. اربح لوحة صغيرة بثلاث علامات في صف لتفوز بها؛ واربح ثلاث لوحات في صف على اللوحة الكبيرة لتفوز باللعبة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -6562,5 +6590,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-ultimate_tic_tac_toe"
+  "game_addition_request_id_and_secret": "unpublished-example-ultimate_tic_tac_toe",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win three boards in a row on the big board to win the game; if every board finishes with no big-board winner, the game is a draw."
+      },
+      {
+        "text": "Player 1 · Play in board 5, square 5. Play the middle cell of the middle board. Its local cell number sends the opponent back to that same middle board.",
+        "move": {
+          "at": 40
+        }
+      },
+      {
+        "text": "Player 2 · Play in board 5, square 3. The reply chooses a different cell there. That sends the first player to a different small board, so each move also chooses the opponent’s destination.",
+        "move": {
+          "at": 38
+        }
+      },
+      {
+        "text": "Player 1 · Play in board 3, square 5. Win a small board with three in a row to claim it; claim three boards in a row on the big board to win the game.",
+        "move": {
+          "at": 22
+        }
+      }
+    ]
+  }
 }

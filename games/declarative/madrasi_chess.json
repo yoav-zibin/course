@@ -2134,7 +2134,12 @@
       "game_logic_rules": "العب الشطرنج مع الشلل. القطع المتعارضة من النوع نفسه التي تهاجم بعضها لا تتحرك ولا تأسر ولا تعطي كشاً. الملوك محصنون. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
-        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "العب الشطرنج مع الشلل. القطع المتعارضة من النوع نفسه التي تهاجم بعضها لا تتحرك ولا تأسر ولا تعطي كشاً. الملوك محصنون. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل."
+        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "العب الشطرنج مع الشلل. القطع المتعارضة من النوع نفسه التي تهاجم بعضها لا تتحرك ولا تأسر ولا تعطي كشاً. الملوك محصنون. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل.",
+        "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another.": "اهزم ملك الخصم بكش مات. عندما تهاجم قطعتان متقابلتان من النوع نفسه إحداهما الأخرى تُشلّ كلتاهما.",
+        "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "تطوير فارس أبيض من g1 إلى f3. لا يزال بإمكانه التحرك بحرية لأنه لا يوجد فارس أسود يهاجمه.",
+        "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "الأسود يطور فارس من b8 إلى c6 ، والحفاظ على مربع مركزي في متناول الفارس.",
+        "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "الأبيض يقفز من f3 إلى e5. الفرسان على e5 و c6 يهاجمون بعضهم البعض الآن. كلاهما مشلول بدلاً من حرية التقاط بعضهما البعض.",
+        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "الأسود يتقدم على البيدق بدلا من ذلك. الفارس المشلول يبقى على c6 حتى يتم كسر الهجوم المتبادل."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -2181,7 +2186,12 @@
       "game_logic_rules": "Schach mit Lähmung. Gegnerische Figuren desselben Typs, die sich angreifen, können weder ziehen noch schlagen oder Schach geben. Könige sind immun. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
-        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Schach mit Lähmung. Gegnerische Figuren desselben Typs, die sich angreifen, können weder ziehen noch schlagen oder Schach geben. Könige sind immun. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis."
+        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Schach mit Lähmung. Gegnerische Figuren desselben Typs, die sich angreifen, können weder ziehen noch schlagen oder Schach geben. Könige sind immun. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis.",
+        "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another.": "Setze den gegnerischen König matt. Greifen sich zwei gegnerische Figuren desselben Typs gegenseitig an, sind beide gelähmt.",
+        "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "Entwickeln Sie den weißen Ritter von g1 bis f3. Er kann sich noch frei bewegen, weil kein schwarzer Ritter ihn angreift.",
+        "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "Schwarz entwickelt einen Ritter von b8 bis c6, der einen zentralen Platz in der Reichweite eines Ritters hält.",
+        "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "Weiße Sprünge von f3 bis e5. Die Ritter auf e5 und c6 greifen sich jetzt an. Beide sind eher gelähmt als frei, sich gegenseitig zu fangen.",
+        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "Schwarz rückt stattdessen die a-pawn. Der gelähmte Ritter bleibt auf c6, bis der gegenseitige Angriff gebrochen ist."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -2228,7 +2238,12 @@
       "game_logic_rules": "Juega al ajedrez con parálisis. Piezas rivales del mismo tipo que se atacan no pueden moverse, capturar ni dar jaque. Los reyes son inmunes. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
-        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Juega al ajedrez con parálisis. Piezas rivales del mismo tipo que se atacan no pueden moverse, capturar ni dar jaque. Los reyes son inmunes. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas."
+        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Juega al ajedrez con parálisis. Piezas rivales del mismo tipo que se atacan no pueden moverse, capturar ni dar jaque. Los reyes son inmunes. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas.",
+        "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another.": "Da jaque mate al rey rival. Cuando dos piezas enemigas del mismo tipo se atacan mutuamente, ambas quedan paralizadas.",
+        "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "Desarrolla el caballero blanco de g1 a f3. Todavía puede moverse libremente porque ningún caballero negro lo ataca.",
+        "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "El negro desarrolla un caballero de b8 a c6, manteniendo una plaza central al alcance de un caballero.",
+        "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "Los caballeros de e5 y c6 se atacan entre sí. Ambos están paralizados en lugar de libres para capturarse.",
+        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "El negro avanza el bostezo en su lugar. El caballero paralizado permanece en c6 hasta que el ataque mutuo se rompe."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2275,7 +2290,12 @@
       "game_logic_rules": "Jouez aux échecs avec paralysie. Deux pièces ennemies du même type qui s’attaquent ne peuvent ni bouger, ni prendre, ni donner échec. Les rois sont immunisés. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
-        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Jouez aux échecs avec paralysie. Deux pièces ennemies du même type qui s’attaquent ne peuvent ni bouger, ni prendre, ni donner échec. Les rois sont immunisés. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle."
+        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Jouez aux échecs avec paralysie. Deux pièces ennemies du même type qui s’attaquent ne peuvent ni bouger, ni prendre, ni donner échec. Les rois sont immunisés. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle.",
+        "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another.": "Faites échec et mat au roi adverse. Lorsque deux pièces adverses de même nature s’attaquent mutuellement, elles sont toutes deux paralysées.",
+        "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "Développez le chevalier blanc de g1 à f3. Il peut toujours se déplacer librement parce qu'aucun chevalier noir ne l'attaque.",
+        "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "Le noir développe un chevalier de b8 à c6, gardant une place centrale à portée de main d'un chevalier.",
+        "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "Les chevaliers sur e5 et c6 s'attaquent maintenant. Les deux sont paralysés plutôt que libres de s'emparer.",
+        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "Le chevalier paralysé reste sur le c6 jusqu'à ce que l'attaque mutuelle soit brisée."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2322,7 +2342,12 @@
       "game_logic_rules": "लकवे वाला शतरंज खेलें। एक ही प्रकार के विरोधी मोहरे जो एक दूसरे पर हमला करते हैं, चल, मार या शह नहीं दे सकते। राजा सुरक्षित हैं। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या 160 चाल पर बराबरी।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
-        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "लकवे वाला शतरंज खेलें। एक ही प्रकार के विरोधी मोहरे जो एक दूसरे पर हमला करते हैं, चल, मार या शह नहीं दे सकते। राजा सुरक्षित हैं। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या 160 चाल पर बराबरी।"
+        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "लकवे वाला शतरंज खेलें। एक ही प्रकार के विरोधी मोहरे जो एक दूसरे पर हमला करते हैं, चल, मार या शह नहीं दे सकते। राजा सुरक्षित हैं। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या 160 चाल पर बराबरी।",
+        "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another.": "विरोधी राजा को मात दें। जब दोनों ओर के एक ही प्रकार के मोहरे एक-दूसरे पर हमला करते हैं, तो दोनों चल नहीं सकते।",
+        "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "g1 से F3 तक सफेद घोड़े को विकसित करें. यह अब भी मुक्त हो सकता है क्योंकि कोई काले घोड़े हमला नहीं करता.",
+        "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "ब्लैक को 7 से 6 तक का एक घोड़े मिलता है, एक घोड़े की पहुँच के भीतर एक केंद्रीय वर्ग रखने के लिए.",
+        "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "f3 से E5 तक सफेद कूद. घोड़े ई5 और 66 पर अब एक दूसरे पर हमला करते हैं. दोनों को मुक्त करने के बजाय एक दूसरे को पकड़ने के लिए.",
+        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "ब्लैक प्रेस एक-पिंडर को आगे बढ़ा देती है. उसके लकवा मार गया घोड़े c6 पर रहता है जब तक कि आपसी हमले टूट जाता है."
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2369,7 +2394,12 @@
       "game_logic_rules": "Joga xadrez com paralisia. Peças rivais do mesmo tipo que se atacam não podem mover, capturar ou dar xeque. Reis são imunes. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
-        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Joga xadrez com paralisia. Peças rivais do mesmo tipo que se atacam não podem mover, capturar ou dar xeque. Reis são imunes. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam."
+        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Joga xadrez com paralisia. Peças rivais do mesmo tipo que se atacam não podem mover, capturar ou dar xeque. Reis são imunes. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam.",
+        "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another.": "Dê xeque-mate no rei adversário. Quando duas peças adversárias do mesmo tipo se atacam mutuamente, ambas ficam paralisadas.",
+        "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "Desenvolver o cavaleiro branco de g1 para f3. Ainda pode mover-se livremente porque nenhum cavaleiro negro ataca-o.",
+        "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "Preto desenvolve um cavaleiro de b8 para c6, mantendo um quadrado central dentro do alcance de um cavaleiro.",
+        "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "Branco salta de f3 para e5. Os cavaleiros em e5 e c6 agora atacam-se uns aos outros. Ambos são paralisados em vez de livres para capturar uns aos outros.",
+        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "Preto avança o a-pawn em vez disso. O cavaleiro paralisado permanece em C6 até o ataque mútuo estar quebrado."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2416,7 +2446,12 @@
       "game_logic_rules": "带冻结规则的国际象棋。互相攻击的同种敌方棋子不能移动、吃子或将军。王不会冻结。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
-        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "带冻结规则的国际象棋。互相攻击的同种敌方棋子不能移动、吃子或将军。王不会冻结。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。"
+        "Play chess with paralysis. Opposing pieces of the same type that attack each other cannot move, capture or check. Kings are immune. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "带冻结规则的国际象棋。互相攻击的同种敌方棋子不能移动、吃子或将军。王不会冻结。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。",
+        "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another.": "将死对方的王。双方同类棋子互相攻击时，两枚棋子都会被定住。",
+        "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.": "白骑士从g1发展到f3, 仍然可以自由移动, 因为没有黑骑士攻击它。",
+        "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.": "黑人培养了一位从B8到C6的骑士 将中央广场保留在骑士的控制范围内",
+        "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.": "白跳跃从 f3 跳到 e5 。 e5 和 C6 上的骑士现在互相攻击。 两者都瘫痪,而不是自由捕捉对方。",
+        "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.": "黑色的骑士在C6上停留 直到相互攻击破裂"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2458,5 +2493,44 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-madrasi_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-madrasi_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king. Opposing pieces of the same kind paralyze each other when they attack one another."
+      },
+      {
+        "text": "Develop the white knight from g1 to f3. It can still move freely because no black knight attacks it.",
+        "move": {
+          "from": 62,
+          "to": 45,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Black develops a knight from b8 to c6, keeping a central square within a knight's reach.",
+        "move": {
+          "from": 1,
+          "to": 18,
+          "promote": 0
+        }
+      },
+      {
+        "text": "White jumps from f3 to e5. The knights on e5 and c6 now attack one another. Both are paralyzed rather than free to capture each other.",
+        "move": {
+          "from": 45,
+          "to": 28,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Black advances the a-pawn instead. The paralyzed knight stays on c6 until the mutual attack is broken.",
+        "move": {
+          "from": 8,
+          "to": 16,
+          "promote": 0
+        }
+      }
+    ]
+  }
 }

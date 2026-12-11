@@ -1358,7 +1358,11 @@
         "If all five dice show skulls, you lose the whole turn score.": "إذا أظهرت أحجار النرد الخمسة جماجم، فإنك تخسر كل نقاط دورك.",
         "Other dice add their face value to your turn score.": "الأحجار الأخرى تضيف قيمتها إلى نقاط دورك.",
         "Roll again to grow the score, or bank it to keep it safe.": "ارمِ مجددًا لزيادة النقاط، أو احفظها لتحافظ عليها.",
-        "Roll five dice on your turn.": "ارمِ خمسة أحجار نرد في دورك."
+        "Roll five dice on your turn.": "ارمِ خمسة أحجار نرد في دورك.",
+        "Bank points before all five dice turn into skulls and erase the turn's gains.": "نقاط البنك قبل أن يتحول كل النرد الخمسة إلى جماجم ويمحو مكاسب الدور.",
+        "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "اللاعب 1 · ارمِ 5 نردات\nلفة كل خمسة النرد. واحد يصبح الجماجم والبقاء مؤمن لهذا بدوره.",
+        "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "اللاعب 1 · أعد الرمي · 3 نرد\nأعد تدوير النردات الثلاثة المتبقية. هذا يمكن أن يزيد النتيجة ولكن يخاطر بقفل المزيد من الجماجم.",
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "اللاعب 1 · أودع 11\nالبنك أحد عشر نقطة الآن. المصرفية يحميهم ويسلم النرد إلى اللاعب التالي."
       },
       "client_strings": {
         "bank": "احفظ",
@@ -1404,7 +1408,11 @@
         "If all five dice show skulls, you lose the whole turn score.": "Wenn alle fünf Würfel Totenköpfe zeigen, verlierst du den ganzen Rundenpunktestand.",
         "Other dice add their face value to your turn score.": "Die anderen Würfel addieren ihren Wert zu deinem Rundenpunktestand.",
         "Roll again to grow the score, or bank it to keep it safe.": "Würfle erneut, um den Punktestand zu erhöhen, oder sichere ihn, um ihn zu behalten.",
-        "Roll five dice on your turn.": "Würfle in deinem Zug mit fünf Würfeln."
+        "Roll five dice on your turn.": "Würfle in deinem Zug mit fünf Würfeln.",
+        "Bank points before all five dice turn into skulls and erase the turn's gains.": "Bankpunkte, bevor alle fünf Würfel sich in Schädel verwandeln und die Gewinne des Zuges löschen.",
+        "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "Spieler 1 · 5 Würfel werfen\nRollen Sie alle fünf Würfel. Einer wird Schädel und bleiben für diese Wendung gesperrt.",
+        "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "Spieler 1 · Erneut würfeln · 3\nReroll die restlichen drei Würfel. Dies kann die Punktzahl erhöhen, aber riskiert, mehr Schädel zu verriegeln.",
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Spieler 1 · 11 sichern\nBank jetzt elf Punkte. Banking schützt sie und gibt die Würfel an den nächsten Spieler."
       },
       "client_strings": {
         "bank": "Sichern",
@@ -1450,7 +1458,11 @@
         "If all five dice show skulls, you lose the whole turn score.": "Si los cinco dados muestran calaveras, pierdes todo el puntaje del turno.",
         "Other dice add their face value to your turn score.": "Los demás dados suman su valor a tu puntaje del turno.",
         "Roll again to grow the score, or bank it to keep it safe.": "Vuelve a lanzar para aumentar el puntaje, o guárdalo para no perderlo.",
-        "Roll five dice on your turn.": "Lanza cinco dados en tu turno."
+        "Roll five dice on your turn.": "Lanza cinco dados en tu turno.",
+        "Bank points before all five dice turn into skulls and erase the turn's gains.": "Los puntos bancarios antes de que los cinco dados se conviertan en cráneos y borre las ganancias del turno.",
+        "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "Jugador 1 · Tirar 5 dados\nTira los cinco dados. Uno se convierte en cráneos y permanece bloqueado para este turno.",
+        "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "Jugador 1 · Repetir · 3 dados\nRetira los tres dados restantes. Esto puede aumentar la puntuación, pero se arriesga a bloquear más cráneos.",
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Jugador 1 · Guardar 11\nBanco once puntos ahora. Banca los protege y entrega los dados al siguiente jugador."
       },
       "client_strings": {
         "bank": "Guardar",
@@ -1496,7 +1508,11 @@
         "If all five dice show skulls, you lose the whole turn score.": "Si les cinq dés montrent des crânes, vous perdez tout le score du tour.",
         "Other dice add their face value to your turn score.": "Les autres dés ajoutent leur valeur à votre score du tour.",
         "Roll again to grow the score, or bank it to keep it safe.": "Relancez pour augmenter le score, ou mettez-le en banque pour le garder.",
-        "Roll five dice on your turn.": "Lancez cinq dés à votre tour."
+        "Roll five dice on your turn.": "Lancez cinq dés à votre tour.",
+        "Bank points before all five dice turn into skulls and erase the turn's gains.": "Les points de banque avant que les cinq dés se transforment en crânes et effacent les gains du tour.",
+        "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "Joueur 1 · Lancer 5 dés\nRoulez les cinq dés. On devient des crânes et on reste enfermé pour ce tour.",
+        "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "Joueur 1 · Relancer · 3 dés\nReroulez les trois autres dés. Cela peut augmenter le score mais risque de verrouiller plus de crânes.",
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Joueur 1 · Mettre 11 en banque\nBanque onze points maintenant. La banque les protège et remet les dés au prochain joueur."
       },
       "client_strings": {
         "bank": "Banque",
@@ -1542,7 +1558,11 @@
         "If all five dice show skulls, you lose the whole turn score.": "यदि पाँचों पासे खोपड़ी दिखाते हैं, तो आप पूरा बारी का स्कोर खो देते हैं।",
         "Other dice add their face value to your turn score.": "बाकी पासे अपना अंक आपके बारी के स्कोर में जोड़ते हैं।",
         "Roll again to grow the score, or bank it to keep it safe.": "स्कोर बढ़ाने के लिए दोबारा फेंकें, या उसे सुरक्षित रखने के लिए जमा करें।",
-        "Roll five dice on your turn.": "अपनी बारी में पाँच पासे फेंकें।"
+        "Roll five dice on your turn.": "अपनी बारी में पाँच पासे फेंकें।",
+        "Bank points before all five dice turn into skulls and erase the turn's gains.": "बैंक बिंदुओं से पहले सभी पांच डोज़ों को गड्ढे में बदल दिया जाता है और टूर्नामेंट के लाभ को समाप्त कर दिया जाता है।",
+        "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "खिलाड़ी 1 · 5 पासे फेंकें\nसभी पांच को रोल करें। वे गड्ढे बन जाते हैं और इस दौर के लिए बंद रहते हैं।",
+        "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "खिलाड़ी 1 · फिर फेंकें · 3 पासे\nबाकी तीनों को रिलीज करें। यह स्कोर बढ़ा सकता है लेकिन अधिक कूल्हों को बंद करने का जोखिम उठा सकता है।",
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "खिलाड़ी 1 · 11 जमा करें\nअब बैंक में 11 अंक हैं। बैंकिंग उन्हें सुरक्षित रखता है और अगले खिलाड़ी के लिए डिक को हाथ में ले जाता है।"
       },
       "client_strings": {
         "bank": "जमा करें",
@@ -1588,7 +1608,11 @@
         "If all five dice show skulls, you lose the whole turn score.": "Se os cinco dados mostrarem caveiras, você perde toda a pontuação da rodada.",
         "Other dice add their face value to your turn score.": "Os outros dados somam seu valor à sua pontuação da rodada.",
         "Roll again to grow the score, or bank it to keep it safe.": "Role de novo para aumentar a pontuação, ou guarde-a para não perdê-la.",
-        "Roll five dice on your turn.": "Role cinco dados na sua vez."
+        "Roll five dice on your turn.": "Role cinco dados na sua vez.",
+        "Bank points before all five dice turn into skulls and erase the turn's gains.": "Banco pontos antes de todos os cinco dados virar em crânios e apagar os ganhos da volta.",
+        "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "Jogador 1 · Rolar 5 dados\nAparecem todos os cinco dados. Um torna-se crânio e fica trancado para esta volta.",
+        "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "Jogador 1 · Rolar de novo · 3 dados\nReenrolar os três dados restantes. Isso pode aumentar a pontuação, mas arrisca bloquear mais crânios.",
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "Jogador 1 · Guardar 11\nBanco onze pontos agora. Banco protege-os e entrega os dados para o próximo jogador."
       },
       "client_strings": {
         "bank": "Guardar",
@@ -1634,7 +1658,11 @@
         "If all five dice show skulls, you lose the whole turn score.": "如果五颗骰子全是骷髅，你将失去全部本回合分数。",
         "Other dice add their face value to your turn score.": "其他骰子将其点数计入你的本回合分数。",
         "Roll again to grow the score, or bank it to keep it safe.": "再次掷骰可增加分数，或存分保住分数。",
-        "Roll five dice on your turn.": "轮到你时掷五颗骰子。"
+        "Roll five dice on your turn.": "轮到你时掷五颗骰子。",
+        "Bank points before all five dice turn into skulls and erase the turn's gains.": "在所有五个骰子变成头骨 并抹去转折的收益之前 银行点",
+        "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.": "玩家 1 · 掷 5 颗骰子\n全部五骰子一个人变成头骨 锁上锁,为这个转弯。",
+        "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.": "玩家 1 · 重掷 · 3 颗\n重滚剩下的三骰子。 这可以提高分数, 但可能会锁定更多的头骨。",
+        "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.": "玩家 1 · 存入 11\n银行11点现在。银行保护他们,把骰子交给下一个玩家。"
       },
       "client_strings": {
         "bank": "存分",
@@ -1668,5 +1696,31 @@
         "roll_one": "重掷 1 颗"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bank points before all five dice turn into skulls and erase the turn's gains.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll 5 dice\nRoll all five dice. Ones become skulls and stay locked for this turn.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Reroll · 3 dice\nReroll the remaining three dice. This can increase the score but risks locking more skulls.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Bank 11\nBank eleven points now. Banking protects them and hands the dice to the next player.",
+        "move": {
+          "action": "bank"
+        }
+      }
+    ]
   }
 }

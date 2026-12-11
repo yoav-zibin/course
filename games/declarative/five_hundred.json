@@ -1850,7 +1850,13 @@
       "game_logic_rules": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
       "game_ui_rules": "يجلس الشريكان متقابلين. يزايد كل لاعب مرة واحدة أو يمرّر. إذا مرّر الجميع، يلعب أول مزايد للفوز بست أكلات. يختار صاحب أعلى عرض الحكم ويأخذ أوراق الوسط، ثم يضغط على ثلاث أوراق لاستبعادها. اضغط على ورقة مميزة للعبها. يفوز الدفاع إذا أخفق الفريق المزايد في تحقيق عقده.",
       "tutorial_strings": {
-        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win."
+        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
+        "Win a single partnership deal by choosing a realistic trick contract and then making it.": "افز بهذه الجولة مع شريكك. زايد بعدد لمّات يمكن لفريقك تحقيقه ثم أوفِ بالعقد.",
+        "Bid six tricks. This is the smallest contract and leaves room to improve the hand with the kitty if the bid stands.": "المزايدة ستة الحيل. هذا هو أصغر عقد ويترك مجالا لتحسين اليد مع كيتي إذا كان العطاء يقف.",
+        "The next player passes instead of promising more tricks. The six-trick bid remains in front.": "يمر اللاعب التالي بدلاً من وعده بالمزيد من الحيل. يبقى عرض الستة تريك في المقدمة.",
+        "The bidder's partner also passes. Opposite seats still work together to fulfill the winning contract.": "يمر شريك مقدم العرض أيضًا. لا تزال المقاعد المقابلة تعمل معًا للوفاء بالعقد الفائز.",
+        "The last seat passes. The bidder now gets to decide trump and exchange cards, before trying to take six tricks.": "يمر المقعد الأخير. يحصل المزايد الآن على قرار ترامب وتبادل البطاقات ، قبل محاولة اتخاذ ست حيل.",
+        "Choose hearts as trump. The strong trump cards, including the bowers, will help the bidding team capture tricks.": "اختيار القلوب كما ترامب. سوف بطاقات رابحة قوية, بما في ذلك الأقواس, مساعدة فريق العطاءات التقاط الحيل."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1892,7 +1898,13 @@
       "game_logic_rules": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
       "game_ui_rules": "Gegenüber sitzende Spieler bilden ein Team. Jeder bietet einmal oder passt. Passen alle, spielt der erste Bieter auf sechs Stiche. Der Höchstbietende wählt Trumpf, nimmt den Stock und tippt drei Karten zum Abwerfen an. Tippe eine markierte Karte zum Ausspielen an. Die Gegner gewinnen, wenn das Gebot verfehlt wird.",
       "tutorial_strings": {
-        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win."
+        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
+        "Win a single partnership deal by choosing a realistic trick contract and then making it.": "Gewinnt als Team dieses eine Spiel. Bietet eine realistische Zahl an Stichen und erfüllt anschließend den Kontrakt.",
+        "Bid six tricks. This is the smallest contract and leaves room to improve the hand with the kitty if the bid stands.": "Bieten Sie sechs Tricks. Dies ist der kleinste Vertrag und lässt Raum, um die Hand mit dem Kätzchen zu verbessern, wenn das Gebot steht.",
+        "The next player passes instead of promising more tricks. The six-trick bid remains in front.": "Der nächste Spieler geht, anstatt mehr Tricks zu versprechen. Das Sechstrick-Tender bleibt vorne.",
+        "The bidder's partner also passes. Opposite seats still work together to fulfill the winning contract.": "Der Partner des Bieters geht ebenfalls vor. Gegenübersitze arbeiten noch zusammen, um den Gewinnvertrag zu erfüllen.",
+        "The last seat passes. The bidder now gets to decide trump and exchange cards, before trying to take six tricks.": "Der letzte Platz geht. Der Bieter kann jetzt Trumpf und Karten tauschen, bevor er versucht, sechs Stiche zu machen.",
+        "Choose hearts as trump. The strong trump cards, including the bowers, will help the bidding team capture tricks.": "Wählen Sie Herzen als Trumpf. Die starken Trumpfkarten, einschließlich der Bögen, wird dem Gebot Team helfen, Tricks zu erfassen."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1934,7 +1946,13 @@
       "game_logic_rules": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
       "game_ui_rules": "Los jugadores de enfrente son compañeros. Cada jugador puja una vez o pasa. Si todos pasan, la primera persona en pujar juega por seis bazas. Quien gana la subasta elige el triunfo, recoge el pozo y toca tres cartas para descartarlas. Toca una carta resaltada para jugarla. La defensa gana si el equipo declarante no alcanza su puja.",
       "tutorial_strings": {
-        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win."
+        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
+        "Win a single partnership deal by choosing a realistic trick contract and then making it.": "Gana esta mano en pareja. Puja por un número de bazas que tu equipo pueda conseguir y cumple el contrato.",
+        "Bid six tricks. This is the smallest contract and leaves room to improve the hand with the kitty if the bid stands.": "Este es el contrato más pequeño y deja espacio para mejorar la mano con el gatito si la oferta se mantiene.",
+        "The next player passes instead of promising more tricks. The six-trick bid remains in front.": "El siguiente jugador pasa en lugar de prometer más trucos. La oferta de seis trucos permanece en el frente.",
+        "The bidder's partner also passes. Opposite seats still work together to fulfill the winning contract.": "El socio del postor también pasa. Los asientos opuestos todavía trabajan juntos para cumplir el contrato ganador.",
+        "The last seat passes. The bidder now gets to decide trump and exchange cards, before trying to take six tricks.": "El último asiento pasa. El postor ahora puede decidir triunfo e intercambio de cartas, antes de tratar de tomar seis trucos.",
+        "Choose hearts as trump. The strong trump cards, including the bowers, will help the bidding team capture tricks.": "Elige corazones como triunfo. Las cartas fuertes, incluyendo los arcos, ayudarán al equipo de pujas a capturar trucos."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1976,7 +1994,13 @@
       "game_logic_rules": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
       "game_ui_rules": "Les partenaires se font face. Chacun enchérit une fois ou passe. Si tout le monde passe, la première personne appelée à enchérir joue pour six plis. La meilleure enchère choisit l’atout, prend le chien et touche trois cartes pour les écarter. Touchez une carte en surbrillance pour la jouer. La défense gagne si le contrat chute.",
       "tutorial_strings": {
-        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win."
+        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
+        "Win a single partnership deal by choosing a realistic trick contract and then making it.": "Gagnez cette donne en partenariat. Annoncez un nombre de plis que votre équipe peut remporter, puis réalisez le contrat.",
+        "Bid six tricks. This is the smallest contract and leaves room to improve the hand with the kitty if the bid stands.": "C'est le plus petit contrat et laisse de la place pour améliorer la main avec le chaton si l'offre est debout.",
+        "The next player passes instead of promising more tricks. The six-trick bid remains in front.": "Le prochain joueur passe au lieu de promettre plus de tours. L'enchère à six points reste en avant.",
+        "The bidder's partner also passes. Opposite seats still work together to fulfill the winning contract.": "Le partenaire du soumissionnaire passe également. Les sièges opposés travaillent toujours ensemble pour remplir le contrat gagnant.",
+        "The last seat passes. The bidder now gets to decide trump and exchange cards, before trying to take six tricks.": "Le soumissionnaire doit décider de la prime et des cartes d'échange, avant d'essayer de prendre six tours.",
+        "Choose hearts as trump. The strong trump cards, including the bowers, will help the bidding team capture tricks.": "Choisissez les cœurs comme atout. Les cartes de atout fortes, y compris les arceaux, aideront l'équipe de mise en candidature à capturer des astuces."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -2018,7 +2042,13 @@
       "game_logic_rules": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
       "game_ui_rules": "आमने-सामने बैठे खिलाड़ी साथी हैं। हर खिलाड़ी एक बार बोली लगाता है या पास करता है। सब पास करें तो पहला खिलाड़ी छह चालों के लिए खेलता है। सबसे ऊँची बोली वाला तुरुप चुनता है, अतिरिक्त पत्ते लेता है और तीन पत्ते छोड़ता है। खेलने के लिए चमकते पत्ते पर टैप करें। बोली पूरी न होने पर विरोधी टीम जीतती है।",
       "tutorial_strings": {
-        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win."
+        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
+        "Win a single partnership deal by choosing a realistic trick contract and then making it.": "इस हाथ को अपनी जोड़ी के साथ जीतें। उतनी बाज़ियों की बोली लगाएँ जितनी आपकी जोड़ी जीत सकती है, फिर बोली पूरी करें।",
+        "Bid six tricks. This is the smallest contract and leaves room to improve the hand with the kitty if the bid stands.": "बर्ड छह चाल. यह छोटा अनुबंध है और कमरे में छोड़ देता है अगर बोली खड़ा हो तो हाथ बेहतर करने के लिए.",
+        "The next player passes instead of promising more tricks. The six-trick bid remains in front.": "अगला खिलाड़ी अधिक चाल की अपेक्षा करने के बजाय आगे बढ़ता है. छह-टरिक बोली सामने बनी रहती है.",
+        "The bidder's partner also passes. Opposite seats still work together to fulfill the winning contract.": "प्रहरर का साथी भी जाता है. विपरीत सीटें अभी भी जीतने वाले अनुबंध को पूरा करने के लिए एक साथ काम करते हैं.",
+        "The last seat passes. The bidder now gets to decide trump and exchange cards, before trying to take six tricks.": "अंतिम सीट जाता है। अब आदेशर को लगता है और ताश के बदले निर्णय करने के लिए, छह चाल लेने की कोशिश करने से पहले।",
+        "Choose hearts as trump. The strong trump cards, including the bowers, will help the bidding team capture tricks.": "दिलों को अतिमक रूप में चुनें. जो मजबूत कार्ड, जिसमें धनुषर्स भी हैं, आदेश टीम को चाल पकड़ने में मदद करेंगे."
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2060,7 +2090,13 @@
       "game_logic_rules": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
       "game_ui_rules": "Quem se senta em frente forma uma dupla. Cada jogador dá um lance ou passa. Se todos passarem, o primeiro a falar joga por seis vazas. Quem dá o maior lance escolhe o trunfo, pega o monte e toca em três cartas para descartá-las. Toque numa carta destacada para jogar. A defesa vence se a dupla declarante falhar.",
       "tutorial_strings": {
-        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win."
+        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.",
+        "Win a single partnership deal by choosing a realistic trick contract and then making it.": "Vença esta mão em dupla. Dê um lance com um número de vazas ao alcance da parceria e cumpra o contrato.",
+        "Bid six tricks. This is the smallest contract and leaves room to improve the hand with the kitty if the bid stands.": "Ofereça seis truques. Este é o menor contrato e deixa espaço para melhorar a mão com o gatinho se a oferta estiver.",
+        "The next player passes instead of promising more tricks. The six-trick bid remains in front.": "O próximo jogador passa em vez de prometer mais truques.",
+        "The bidder's partner also passes. Opposite seats still work together to fulfill the winning contract.": "O parceiro do licitante também passa. Os lugares opostos ainda trabalham juntos para cumprir o contrato vencedor.",
+        "The last seat passes. The bidder now gets to decide trump and exchange cards, before trying to take six tricks.": "O último lugar passa, o licitante agora decide trunfo e troca de cartas, antes de tentar aceitar seis truques.",
+        "Choose hearts as trump. The strong trump cards, including the bowers, will help the bidding team capture tricks.": "Escolha corações como trunfo. Os trunfos fortes, incluindo os bookers, ajudarão a equipe de licitação a capturar truques."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -2102,7 +2138,13 @@
       "game_logic_rules": "单局五百。竞叫六至十墩，定主并换三张底牌。鬼牌和两张主 J 最大。完成合约获胜。",
       "game_ui_rules": "相对而坐的玩家为一队。每人可叫牌一次或跳过。若所有人都跳过，第一位叫牌者必须赢六墩。叫价最高者选主牌花色，拿起底牌，再点按三张牌弃掉。点按高亮手牌出牌。若未完成定约，防守方获胜。",
       "tutorial_strings": {
-        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "单局五百。竞叫六至十墩，定主并换三张底牌。鬼牌和两张主 J 最大。完成合约获胜。"
+        "One deal of partnership Five Hundred. Bid six to ten tricks, choose trump, and exchange three kitty cards. Joker and the two bowers lead the trump order. Make the contract to win.": "单局五百。竞叫六至十墩，定主并换三张底牌。鬼牌和两张主 J 最大。完成合约获胜。",
+        "Win a single partnership deal by choosing a realistic trick contract and then making it.": "本局以搭档为单位争胜。按你们有把握拿下的墩数叫牌，再打成这份合约。",
+        "Bid six tricks. This is the smallest contract and leaves room to improve the hand with the kitty if the bid stands.": "6个技巧。这是最小的合同,如果投标有效,可以改进与猫咪的手。",
+        "The next player passes instead of promising more tricks. The six-trick bid remains in front.": "下一个球员通过而不是承诺更多的把戏。 六张图仍然在前面。",
+        "The bidder's partner also passes. Opposite seats still work together to fulfill the winning contract.": "投标人的合伙人也通过,对面的座位仍然合力完成中标合同。",
+        "The last seat passes. The bidder now gets to decide trump and exchange cards, before trying to take six tricks.": "最后一张座位通行证 出价者现在可以决定王牌和交换卡片",
+        "Choose hearts as trump. The strong trump cards, including the bowers, will help the bidding team capture tricks.": "选择比方的红心。 强大的王牌,包括弓箭手, 将帮助投标团队捕捉花招。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -2139,5 +2181,42 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-five_hundred"
+  "game_addition_request_id_and_secret": "unpublished-example-five_hundred",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win a single partnership deal by choosing a realistic trick contract and then making it."
+      },
+      {
+        "text": "Bid six tricks. This is the smallest contract and leaves room to improve the hand with the kitty if the bid stands.",
+        "move": {
+          "bid": 6
+        }
+      },
+      {
+        "text": "The next player passes instead of promising more tricks. The six-trick bid remains in front.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "The bidder's partner also passes. Opposite seats still work together to fulfill the winning contract.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "The last seat passes. The bidder now gets to decide trump and exchange cards, before trying to take six tricks.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Choose hearts as trump. The strong trump cards, including the bowers, will help the bidding team capture tricks.",
+        "move": {
+          "trump": 2
+        }
+      }
+    ]
+  }
 }

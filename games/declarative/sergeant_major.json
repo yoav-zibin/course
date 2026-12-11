@@ -1454,7 +1454,11 @@
       "game_logic_rules": "يلعب ثلاثة لاعبين توزيعة واحدة، ويحصل كل منهم على 16 ورقة. يختار الموزّع نوع الحكم ثم يأخذ أوراق الوسط الأربع ويستبعد أربع أوراق. يبدأ اللاعب الجالس إلى يساره. يجب اتباع نوع الورقة الأولى إن أمكن، وإلا فيجوز لعب أي ورقة. تفوز أعلى ورقة حكم بالأكلة، أو أعلى ورقة من النوع الأول إذا لم يُلعب حكم. الآس هو الأعلى. يبدأ الفائز بالأكلة التالية. بعد 16 أكلة يُطرح الهدف من عدد الأكلات التي فاز بها كل لاعب. الهدف 8 للموزّع و5 لمن بدأ اللعب و3 للاعب الثالث. يفوز صاحب أعلى نتيجة، وتنتهي المباراة بالتعادل عند تساوي أعلى نتيجتين أو أكثر.",
       "game_ui_rules": "المس نوعًا لاختيار الحكم. إذا كنت الموزّع فالمس أربع أوراق واحدة تلو الأخرى لاستبعادها. أثناء اللعب المس ورقة مضيئة من يدك لتلعبها. يظهر عند كل مقعد عدد الأكلات التي فاز بها اللاعب وهدفه. تبقى الورقات الثلاث واسم الفائز بالأكلة ظاهرين حتى بداية الأكلة التالية.",
       "tutorial_strings": {
-        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "يختار الموزع النوع الرابح ويأخذ الاحتياط ويرمي أربع بطاقات. الأهداف ثماني وخمس وثلاث لفات. يفوز من يتجاوز هدفه بأكبر قدر."
+        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "يختار الموزع النوع الرابح ويأخذ الاحتياط ويرمي أربع بطاقات. الأهداف ثماني وخمس وثلاث لفات. يفوز من يتجاوز هدفه بأكبر قدر.",
+        "Win more tricks than your target. The dealer needs eight, the next seat five and the third three.": "اربح حيل أكثر من هدفك. يحتاج الموزع إلى ثمانية ، والمقعد التالي خمسة والثالث ثلاثة.",
+        "Choose trump before taking the kitty. Cards in this suit can beat cards of the led suit.": "اختر ترامب قبل أخذ كيتي. بطاقات في هذه الدعوى يمكن أن تتغلب على بطاقات من الدعوى بقيادة.",
+        "Discard one of the four extra cards. Keeping potential trick winners matters more than keeping every suit equally long.": "تخلص من إحدى البطاقات الإضافية الأربعة. إن الاحتفاظ بالفائزين المحتملين بالخدعة أكثر أهمية من الحفاظ على طول كل بدلة على قدم المساواة.",
+        "Discard again toward a sixteen-card hand. Once the dealer has discarded four, the player to the left leads.": "تجاهل مرة أخرى نحو يد ستة عشر بطاقة. بمجرد أن يتخلص التاجر من أربعة ، يؤدي اللاعب إلى اليسار."
       },
       "client_strings": {
         "title": "Sergeant Major",
@@ -1492,7 +1496,11 @@
       "game_logic_rules": "Drei Personen spielen eine einzelne Runde mit je 16 Karten. Der Geber bestimmt Trumpf, nimmt die vier Karten des Talons auf und legt vier Karten ab. Links vom Geber beginnt das Spiel. Wer die angespielte Farbe hat, muss sie bedienen. Wer sie nicht hat, darf jede Karte spielen. Der höchste Trumpf gewinnt den Stich, sonst die höchste Karte der angespielten Farbe. Das Ass ist am höchsten. Wer den Stich gewinnt, spielt als Nächstes aus. Nach 16 Stichen wird vom eigenen Stichgewinn das Ziel abgezogen: 8 für den Geber, 5 für die erste ausspielende Person und 3 für die dritte Person. Die höchste Punktzahl gewinnt. Ein geteilter Höchststand ergibt ein Unentschieden.",
       "game_ui_rules": "Tippe auf eine Farbe, um Trumpf zu bestimmen. Als Geber tippst du nacheinander vier Karten zum Ablegen an. Tippe beim Stichspiel auf eine helle Handkarte, um sie zu spielen. An jedem Platz stehen die gewonnenen Stiche und das Ziel. Die drei Karten des letzten Stichs und sein Gewinner bleiben bis zum nächsten Ausspiel sichtbar.",
       "tutorial_strings": {
-        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "Der Geber wählt Trumpf, nimmt den Talon und legt vier Karten ab. Die Ziele sind acht, fünf und drei Stiche. Wer sein Ziel am meisten übertrifft, gewinnt."
+        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "Der Geber wählt Trumpf, nimmt den Talon und legt vier Karten ab. Die Ziele sind acht, fünf und drei Stiche. Wer sein Ziel am meisten übertrifft, gewinnt.",
+        "Win more tricks than your target. The dealer needs eight, the next seat five and the third three.": "Der Dealer braucht acht, den nächsten Platz fünf und den dritten.",
+        "Choose trump before taking the kitty. Cards in this suit can beat cards of the led suit.": "Wählen Sie Trumpf, bevor Sie die Kätzchen. Karten in dieser Farbe können Karten der geführten Farbe schlagen.",
+        "Discard one of the four extra cards. Keeping potential trick winners matters more than keeping every suit equally long.": "Verwerfen Sie eine der vier Extrakarten. Potenzielle Stichgewinner zu halten zählt mehr als jede Farbe gleich lang zu halten.",
+        "Discard again toward a sixteen-card hand. Once the dealer has discarded four, the player to the left leads.": "Verwerfen Sie erneut in Richtung einer 16-Karten-Hand. Sobald der Geber vier abgelegt hat, führt der Spieler nach links."
       },
       "client_strings": {
         "title": "Sergeant Major",
@@ -1530,7 +1538,11 @@
       "game_logic_rules": "Se juega una mano entre tres. Cada persona recibe 16 cartas. Quien reparte elige el triunfo, toma las cuatro cartas del talón y descarta cuatro. Sale primero quien está a su izquierda. Hay que asistir al palo de salida si se puede. De lo contrario se puede jugar cualquier carta. Gana la baza el triunfo más alto o, si no hay triunfos, la carta más alta del palo de salida. El as es la carta más alta. Quien gana sale en la baza siguiente. Tras 16 bazas se resta el objetivo a las bazas ganadas: 8 para quien repartió, 5 para quien salió primero y 3 para la tercera persona. Gana la mayor puntuación. Si varias personas comparten el máximo, hay empate.",
       "game_ui_rules": "Toca un palo para elegir triunfo. Si repartes, toca cuatro cartas de una en una para descartarlas. En cada baza, toca una carta iluminada de tu mano para jugarla. Cada puesto muestra las bazas ganadas y el objetivo. Las tres cartas de la última baza y su ganador siguen en la mesa hasta la siguiente salida.",
       "tutorial_strings": {
-        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "El repartidor elige triunfo, toma la reserva y descarta cuatro cartas. Los objetivos son ocho, cinco y tres bazas. Gana quien más supera su objetivo."
+        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "El repartidor elige triunfo, toma la reserva y descarta cuatro cartas. Los objetivos son ocho, cinco y tres bazas. Gana quien más supera su objetivo.",
+        "Win more tricks than your target. The dealer needs eight, the next seat five and the third three.": "El distribuidor necesita ocho, el siguiente asiento cinco y el tercero tres.",
+        "Choose trump before taking the kitty. Cards in this suit can beat cards of the led suit.": "Elige el triunfo antes de tomar el gatito. Las cartas de este palo pueden vencer a las cartas del palo led.",
+        "Discard one of the four extra cards. Keeping potential trick winners matters more than keeping every suit equally long.": "Desechar una de las cuatro cartas extra. Mantener a los potenciales ganadores de trucos importa más que mantener cada traje igual de largo.",
+        "Discard again toward a sixteen-card hand. Once the dealer has discarded four, the player to the left leads.": "Desechar de nuevo hacia una mano de dieciséis cartas. Una vez que el distribuidor ha descartado cuatro, el jugador a la izquierda conduce."
       },
       "client_strings": {
         "title": "Sergeant Major",
@@ -1568,7 +1580,11 @@
       "game_logic_rules": "La partie se joue à trois en une donne. Chacun reçoit 16 cartes. Le donneur choisit l’atout, prend les quatre cartes du talon puis écarte quatre cartes. Le joueur à sa gauche entame. Il faut fournir la couleur demandée si possible. À défaut, on peut jouer toute carte. Le plus fort atout remporte le pli ou, sans atout, la plus forte carte de la couleur demandée. L’as est la carte la plus forte. Le gagnant du pli entame le suivant. Après 16 plis, on soustrait l’objectif aux plis gagnés : 8 pour le donneur, 5 pour le premier à entamer et 3 pour le troisième joueur. Le meilleur score gagne. En cas d’égalité en tête, la partie est nulle.",
       "game_ui_rules": "Touchez une couleur pour choisir l’atout. Si vous donnez, touchez quatre cartes une à une pour les écarter. Pendant le jeu, touchez une carte éclairée de votre main pour la jouer. Chaque place indique les plis gagnés et l’objectif. Les trois cartes du pli terminé et son gagnant restent visibles jusqu’à l’entame suivante.",
       "tutorial_strings": {
-        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "Le donneur choisit l’atout, prend le talon et écarte quatre cartes. Les objectifs sont huit, cinq et trois plis. Gagne qui dépasse le plus son objectif."
+        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "Le donneur choisit l’atout, prend le talon et écarte quatre cartes. Les objectifs sont huit, cinq et trois plis. Gagne qui dépasse le plus son objectif.",
+        "Win more tricks than your target. The dealer needs eight, the next seat five and the third three.": "Gagnez plus de trucs que votre cible. Le dealer a besoin de huit, le prochain siège cinq et le troisième trois.",
+        "Choose trump before taking the kitty. Cards in this suit can beat cards of the led suit.": "Choisissez la prime avant de prendre le chaton. Les cartes dans ce costume peut battre les cartes du costume led.",
+        "Discard one of the four extra cards. Keeping potential trick winners matters more than keeping every suit equally long.": "Jeter une des quatre cartes supplémentaires. Garder les gagnants potentiels de tour compte plus que garder chaque costume aussi longtemps.",
+        "Discard again toward a sixteen-card hand. Once the dealer has discarded four, the player to the left leads.": "Jetez encore une fois vers une main de seize cartes. Une fois que le croupier a jeté quatre, le joueur à gauche mène."
       },
       "client_strings": {
         "title": "Sergeant Major",
@@ -1606,7 +1622,11 @@
       "game_logic_rules": "तीन खिलाड़ी एक ही डील खेलते हैं। सभी को 16 पत्ते मिलते हैं। बाँटने वाला तुरुप चुनता है, किट्टी के चार पत्ते उठाता है और चार पत्ते हटा देता है। उसके बाईं ओर बैठा खिलाड़ी पहली बाज़ी शुरू करता है। यदि पहले चले गए रंग का पत्ता हो तो वही रंग चलना ज़रूरी है। नहीं हो तो कोई भी पत्ता चल सकते हैं। सबसे बड़ा तुरुप बाज़ी जीतता है। तुरुप न हो तो पहले चले गए रंग का सबसे बड़ा पत्ता जीतता है। इक्का सबसे बड़ा है। विजेता अगली बाज़ी शुरू करता है। 16 बाज़ियों के बाद जीती गई बाज़ियों में से अपना लक्ष्य घटाएँ। बाँटने वाले का लक्ष्य 8, पहली चाल चलने वाले का 5 और तीसरे खिलाड़ी का 3 है। सबसे अधिक अंक पाने वाला जीतता है। शीर्ष पर बराबर अंक होने पर मैच बराबरी पर समाप्त होता है।",
       "game_ui_rules": "तुरुप चुनने के लिए रंग पर टैप करें। यदि आपने पत्ते बाँटे हैं तो चार पत्ते एक-एक करके टैप कर हटाएँ। बाज़ी के दौरान अपने हाथ में चमकता पत्ता टैप करके चलें। हर सीट पर जीती गई बाज़ियाँ और लक्ष्य दिखते हैं। पिछली बाज़ी के तीनों पत्ते और विजेता अगली चाल शुरू होने तक मेज़ पर दिखते हैं।",
       "tutorial_strings": {
-        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "डीलर तुरुप चुनकर बची गड्डी लेता है और चार पत्ते हटाता है। लक्ष्य आठ, पाँच और तीन बाज़ियाँ हैं। लक्ष्य से सबसे अधिक आगे वाला जीतता है।"
+        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "डीलर तुरुप चुनकर बची गड्डी लेता है और चार पत्ते हटाता है। लक्ष्य आठ, पाँच और तीन बाज़ियाँ हैं। लक्ष्य से सबसे अधिक आगे वाला जीतता है।",
+        "Win more tricks than your target. The dealer needs eight, the next seat five and the third three.": "अपने लक्ष्य से अधिक चाल जीते. डीलर को 8, अगला सीट और तीसरा.",
+        "Choose trump before taking the kitty. Cards in this suit can beat cards of the led suit.": "किटी लेने से पहले किट चुनें. कार्ड ले जाने से पहले ले सूट के कार्ड को हरा सकता है.",
+        "Discard one of the four extra cards. Keeping potential trick winners matters more than keeping every suit equally long.": "चार अतिरिक्त ताशों में से एक को निकाल दो. संभावित चाल- चलन को जितनी देर तक बनाए रखना उससे अधिक संभव है.",
+        "Discard again toward a sixteen-card hand. Once the dealer has discarded four, the player to the left leads.": "सोलहकार्ड हाथ की ओर फिर से फेंक दो. एक बार डीलर चार को फेंक दिया है, बतौर बाएँ ले जाता है."
       },
       "client_strings": {
         "title": "Sergeant Major",
@@ -1644,7 +1664,11 @@
       "game_logic_rules": "Três pessoas jogam uma única mão com 16 cartas cada. Quem distribui escolhe o trunfo, recolhe as quatro cartas do monte e descarta quatro. A pessoa à sua esquerda faz a primeira saída. É obrigatório seguir o naipe da saída sempre que possível. Caso contrário, pode-se jogar qualquer carta. O trunfo mais alto ganha a vaza. Se ninguém jogar trunfo, ganha a carta mais alta do naipe de saída. O ás é a carta mais alta. Quem ganha uma vaza inicia a próxima. Após 16 vazas, subtrai-se a meta de cada pessoa às vazas que ganhou: 8 para quem distribuiu, 5 para quem saiu primeiro e 3 para a terceira pessoa. A maior pontuação vence. Se houver igualdade no primeiro lugar, a partida termina empatada.",
       "game_ui_rules": "Toque num naipe para escolher o trunfo. Se distribuiu, toque em quatro cartas, uma por vez, para as descartar. Durante as vazas, toque numa carta iluminada da sua mão para a jogar. Cada lugar mostra as vazas ganhas e a meta. As três cartas e o vencedor da última vaza ficam visíveis até à próxima saída.",
       "tutorial_strings": {
-        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "O dador escolhe trunfo, recolhe a reserva e descarta quatro cartas. As metas são oito, cinco e três vazas. Vence quem mais superar a meta."
+        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "O dador escolhe trunfo, recolhe a reserva e descarta quatro cartas. As metas são oito, cinco e três vazas. Vence quem mais superar a meta.",
+        "Win more tricks than your target. The dealer needs eight, the next seat five and the third three.": "O traficante precisa de oito, o próximo assento cinco e o terceiro três.",
+        "Choose trump before taking the kitty. Cards in this suit can beat cards of the led suit.": "Escolha trunfo antes de pegar o gatinho. As cartas neste fato podem bater cartas do fato led.",
+        "Discard one of the four extra cards. Keeping potential trick winners matters more than keeping every suit equally long.": "Descarte uma das quatro cartas extra. Mantendo potenciais vencedores truques importa mais do que manter cada fato igual ao tempo.",
+        "Discard again toward a sixteen-card hand. Once the dealer has discarded four, the player to the left leads.": "Descartar novamente para uma mão de dezesseis cartas. Uma vez que o revendedor descartou quatro, o jogador para a esquerda leads."
       },
       "client_strings": {
         "title": "Sergeant Major",
@@ -1682,7 +1706,11 @@
       "game_logic_rules": "三人只玩一副牌，每人 16 张。庄家先定主牌花色，再拿四张底牌，然后弃四张。庄家左手的玩家首攻。能跟首攻花色就必须跟，否则可以出任意牌。最大主牌赢得此墩；如无人出主牌，首攻花色中最大的一张获胜。A 最大。赢墩者领出下一墩。打完 16 墩后，以各自赢得的墩数减去目标墩数计分。庄家的目标是 8 墩，首攻者 5 墩，第三人 3 墩。得分最高者获胜；最高分并列时为平局。",
       "game_ui_rules": "点击花色选择主牌。庄家依次点击四张手牌将其弃掉。开始打牌后，点击手中亮起的牌出牌。每个座位显示已赢墩数和目标。每一墩结束后，三张出牌和赢墩者会留在桌上，直到下一次领出。",
       "tutorial_strings": {
-        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "庄家选将，拿底牌并弃四张。目标分别是八、五、三墩。超过目标最多者获胜。"
+        "The dealer chooses trump, takes the kitty, and discards four cards. Follow suit. The three seats aim for eight, five, and three tricks. Most tricks above your target after one deal wins.": "庄家选将，拿底牌并弃四张。目标分别是八、五、三墩。超过目标最多者获胜。",
+        "Win more tricks than your target. The dealer needs eight, the next seat five and the third three.": "毒贩需要八个,下一个座位是五个,第三个座位是第三个",
+        "Choose trump before taking the kitty. Cards in this suit can beat cards of the led suit.": "猫猫先选牌,这身衣服的牌可以打领头西装的牌",
+        "Discard one of the four extra cards. Keeping potential trick winners matters more than keeping every suit equally long.": "丢弃四个额外牌中的一张。 保持潜在的骗局赢家比让每件诉讼都保持同样长的时间更重要。",
+        "Discard again toward a sixteen-card hand. Once the dealer has discarded four, the player to the left leads.": "向16张牌手丢弃。 一旦交易商丢弃了4张牌, 玩家就向左转。"
       },
       "client_strings": {
         "title": "Sergeant Major",
@@ -1714,5 +1742,30 @@
         "net_heading": "最终得分 · 赢墩数减去目标"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win more tricks than your target. The dealer needs eight, the next seat five and the third three."
+      },
+      {
+        "text": "Choose trump before taking the kitty. Cards in this suit can beat cards of the led suit.",
+        "move": {
+          "trump": 3
+        }
+      },
+      {
+        "text": "Discard one of the four extra cards. Keeping potential trick winners matters more than keeping every suit equally long.",
+        "move": {
+          "discard": 43
+        }
+      },
+      {
+        "text": "Discard again toward a sixteen-card hand. Once the dealer has discarded four, the player to the left leads.",
+        "move": {
+          "discard": 50
+        }
+      }
+    ]
   }
 }

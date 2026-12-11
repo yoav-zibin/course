@@ -2724,7 +2724,11 @@
       "game_logic_rules": "Coloca piezas por turnos en el tablero común. Gira la pieza, elige una columna para previsualizar la caída y suéltala. Gana un punto por cada fila completa. Cuando ninguna orientación de la siguiente pieza encaje, gana quien tenga más puntos.",
       "game_ui_rules": "Pulsa Girar pieza para recorrer las orientaciones que caben. Toca una columna resaltada para ver dónde caerá la pieza. La columna marca su borde izquierdo. Pulsa Soltar pieza para confirmar.",
       "tutorial_strings": {
-        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Coloca piezas por turnos en el tablero común. Gira la pieza, elige una columna para previsualizar la caída y suéltala. Gana un punto por cada fila completa. Cuando ninguna orientación de la siguiente pieza encaje, gana quien tenga más puntos."
+        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Coloca piezas por turnos en el tablero común. Gira la pieza, elige una columna para previsualizar la caída y suéltala. Gana un punto por cada fila completa. Cuando ninguna orientación de la siguiente pieza encaje, gana quien tenga más puntos.",
+        "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "Limpia las filas completas para anotar puntos. Cuando la siguiente pieza no puede encajar, gana la puntuación más alta.",
+        "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "Jugador 1\nGira la primera pieza y lárgala a la izquierda. Su huella determina qué cabe junto a ella.",
+        "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "Jugador 2 · Vista previa de columna 4 → Soltar pieza\nSuelta la siguiente pieza en el medio, llenando más de la fila inferior compartida.",
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Jugador 1 · Vista previa de columna 7 → Soltar pieza\nCaiga en el hueco restante a la derecha. La fila completa desaparece y el primer jugador marca un punto."
       },
       "client_strings": {
         "title": "Duelo de bloques",
@@ -2759,7 +2763,11 @@
       "game_logic_rules": "Posez chacun votre tour une pièce sur le plateau partagé. Tournez-la, choisissez une colonne pour prévisualiser son arrivée, puis lâchez-la. Chaque ligne complète rapporte un point. Si la pièce suivante ne tient dans aucune orientation, le meilleur score gagne.",
       "game_ui_rules": "Utilisez Tourner la pièce pour parcourir les orientations possibles. Touchez une colonne en surbrillance pour voir où la pièce tombera. La colonne indique son bord gauche. Touchez Poser la pièce pour confirmer.",
       "tutorial_strings": {
-        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Posez chacun votre tour une pièce sur le plateau partagé. Tournez-la, choisissez une colonne pour prévisualiser son arrivée, puis lâchez-la. Chaque ligne complète rapporte un point. Si la pièce suivante ne tient dans aucune orientation, le meilleur score gagne."
+        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Posez chacun votre tour une pièce sur le plateau partagé. Tournez-la, choisissez une colonne pour prévisualiser son arrivée, puis lâchez-la. Chaque ligne complète rapporte un point. Si la pièce suivante ne tient dans aucune orientation, le meilleur score gagne.",
+        "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "Effacer les lignes complètes pour marquer des points. Lorsque la pièce suivante ne peut pas s'adapter, le score plus élevé gagne.",
+        "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "Joueur 1\nRotation de la première pièce et déposez-la à gauche. Son empreinte détermine ce qui peut s'y adapter.",
+        "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "Joueur 2 · Aperçu colonne 4 → Poser la pièce\nDéposez la pièce suivante au milieu, en remplissant davantage la rangée inférieure partagée.",
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Joueur 1 · Aperçu colonne 7 → Poser la pièce\nPassez dans l'écart restant à droite. La ligne terminée disparaît et le premier joueur marque un point."
       },
       "client_strings": {
         "title": "Duel de blocs",
@@ -2794,7 +2802,11 @@
       "game_logic_rules": "Lasst abwechselnd Teile auf das gemeinsame Brett fallen. Drehe das Teil, wähle eine Spalte für die Vorschau und lass es fallen. Jede volle Reihe bringt einen Punkt. Passt das nächste Teil in keiner Ausrichtung, gewinnt die höchste Punktzahl.",
       "game_ui_rules": "Wähle Stein drehen, um die möglichen Ausrichtungen durchzugehen. Tippe auf eine markierte Spalte, um die Landeposition zu sehen. Die Spalte markiert die linke Kante des Steins. Bestätige mit Stein fallen lassen.",
       "tutorial_strings": {
-        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Lasst abwechselnd Teile auf das gemeinsame Brett fallen. Drehe das Teil, wähle eine Spalte für die Vorschau und lass es fallen. Jede volle Reihe bringt einen Punkt. Passt das nächste Teil in keiner Ausrichtung, gewinnt die höchste Punktzahl."
+        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Lasst abwechselnd Teile auf das gemeinsame Brett fallen. Drehe das Teil, wähle eine Spalte für die Vorschau und lass es fallen. Jede volle Reihe bringt einen Punkt. Passt das nächste Teil in keiner Ausrichtung, gewinnt die höchste Punktzahl.",
+        "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "Volle Reihen auf Punkte löschen. Wenn das nächste Stück nicht passt, gewinnt die höhere Punktzahl.",
+        "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "Spieler 1\nDrehen Sie das erste Stück und legen Sie es links. Sein Fußabdruck bestimmt, was neben ihm passen kann.",
+        "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "Spieler 2 · Vorschau für Spalte 4 → Stein fallen lassen\nDas nächste Stück in der Mitte fallen lassen und mehr von der geteilten unteren Reihe füllen.",
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Spieler 1 · Vorschau für Spalte 7 → Stein fallen lassen\nIn die verbleibende Lücke rechts fallen lassen. Die fertige Reihe verschwindet und der erste Spieler punktet."
       },
       "client_strings": {
         "title": "Stapelduell",
@@ -2829,7 +2841,11 @@
       "game_logic_rules": "Deixem cair peças alternadamente no tabuleiro comum. Gire a peça, escolha uma coluna para ver onde ela cairá e solte. Cada linha completa rende um ponto. Se a próxima peça não couber em nenhuma orientação, vence a maior pontuação.",
       "game_ui_rules": "Use Girar peça para alternar entre as orientações que cabem. Toque em uma coluna destacada para ver onde a peça vai cair. A coluna marca a borda esquerda da peça. Toque em Soltar peça para confirmar.",
       "tutorial_strings": {
-        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Deixem cair peças alternadamente no tabuleiro comum. Gire a peça, escolha uma coluna para ver onde ela cairá e solte. Cada linha completa rende um ponto. Se a próxima peça não couber em nenhuma orientação, vence a maior pontuação."
+        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Deixem cair peças alternadamente no tabuleiro comum. Gire a peça, escolha uma coluna para ver onde ela cairá e solte. Cada linha completa rende um ponto. Se a próxima peça não couber em nenhuma orientação, vence a maior pontuação.",
+        "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "Limpar linhas completas para marcar pontos. Quando a peça seguinte não se encaixa, a pontuação mais alta ganha.",
+        "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "Jogador 1\nRote a primeira peça e solte-a à esquerda. A sua pegada determina o que pode caber ao lado dela.",
+        "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "Jogador 2 · Prévia da coluna 4 → Soltar peça\nLargue a peça seguinte no meio, preenchendo mais da linha inferior compartilhada.",
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "Jogador 1 · Prévia da coluna 7 → Soltar peça\nBaixe na lacuna restante à direita. A linha completa desaparece e o primeiro jogador marca um ponto."
       },
       "client_strings": {
         "title": "Duelo de blocos",
@@ -2864,7 +2880,11 @@
       "game_logic_rules": "轮流在共用棋盘上放下方块。旋转方块，选择一列预览落点，然后放下。每消除一整行得一分。下一块无论怎样旋转都无法放入时，得分最高者获胜。",
       "game_ui_rules": "点击“旋转方块”切换可放入的方向。点击高亮列预览落点。该列对应方块的左边缘。点击“落下方块”确认。",
       "tutorial_strings": {
-        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "轮流在共用棋盘上放下方块。旋转方块，选择一列预览落点，然后放下。每消除一整行得一分。下一块无论怎样旋转都无法放入时，得分最高者获胜。"
+        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "轮流在共用棋盘上放下方块。旋转方块，选择一列预览落点，然后放下。每消除一整行得一分。下一块无论怎样旋转都无法放入时，得分最高者获胜。",
+        "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "清除整行以得分。 当下一段不能匹配时, 高分者将赢。",
+        "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "玩家 1\n旋转第一个碎片, 将其放在左边。 它的足迹决定了哪些可以与它相配 。",
+        "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "玩家 2 · 预览第 4 列 → 落下方块\n下一块在中间 填充更多共享底线",
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "玩家 1 · 预览第 7 列 → 落下方块\n向右侧的剩余空格投下。 完成的行会消失, 第一个玩家会得分一个点 。"
       },
       "client_strings": {
         "title": "方块对决",
@@ -2899,7 +2919,11 @@
       "game_logic_rules": "साझा बोर्ड पर बारी-बारी से टुकड़े गिराएँ। टुकड़ा घुमाएँ, उतरने की जगह देखने के लिए कॉलम चुनें और उसे गिराएँ। हर भरी कतार हटाने पर एक अंक मिलता है। अगला टुकड़ा किसी दिशा में भी फिट न हो तो सबसे अधिक अंक वाला जीतता है।",
       "game_ui_rules": "फिट होने वाली दिशाओं में बदलने के लिए “टुकड़ा घुमाएँ” दबाएँ। टुकड़ा कहाँ गिरेगा, यह देखने के लिए किसी हाइलाइट किए गए कॉलम पर टैप करें। कॉलम टुकड़े के बाएँ किनारे को दर्शाता है। पुष्टि के लिए “टुकड़ा गिराएँ” दबाएँ।",
       "tutorial_strings": {
-        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "साझा बोर्ड पर बारी-बारी से टुकड़े गिराएँ। टुकड़ा घुमाएँ, उतरने की जगह देखने के लिए कॉलम चुनें और उसे गिराएँ। हर भरी कतार हटाने पर एक अंक मिलता है। अगला टुकड़ा किसी दिशा में भी फिट न हो तो सबसे अधिक अंक वाला जीतता है।"
+        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "साझा बोर्ड पर बारी-बारी से टुकड़े गिराएँ। टुकड़ा घुमाएँ, उतरने की जगह देखने के लिए कॉलम चुनें और उसे गिराएँ। हर भरी कतार हटाने पर एक अंक मिलता है। अगला टुकड़ा किसी दिशा में भी फिट न हो तो सबसे अधिक अंक वाला जीतता है।",
+        "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "बिंदुओं को पूरा करने के लिए पूर्ण पंक्तियों को स्पष्ट करें। जब अगला टुकड़ा फिट नहीं होता है, तो उच्च स्कोर जीतता है।",
+        "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "खिलाड़ी 1\nपहला टुकड़ा घुमाएं और इसे बाईं ओर फेंक दें। इसका निशान निर्धारित करता है कि इसके अलावा क्या फिट हो सकता है।",
+        "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "खिलाड़ी 2 · कॉलम 4 का पूर्वावलोकन → टुकड़ा गिराएँ\nअगले टुकड़े को मध्य में फेंक दें, साझा नीचे की पंक्ति से अधिक भरें।",
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "खिलाड़ी 1 · कॉलम 7 का पूर्वावलोकन → टुकड़ा गिराएँ\nदाईं ओर शेष अंतराल में फेंक दें। पूरा पंक्ति गायब हो जाती है और पहला खिलाड़ी एक अंक प्राप्त करता है।"
       },
       "client_strings": {
         "title": "स्टैक ड्यूल",
@@ -2934,7 +2958,11 @@
       "game_logic_rules": "تناوبوا على إسقاط القطع في اللوحة المشتركة. أدر القطعة واختر عمودًا لمعاينة موضعها ثم أسقطها. اكسب نقطة عن كل صف مكتمل. عندما لا تتسع اللوحة للقطعة التالية بأي اتجاه يفوز صاحب أعلى نقاط.",
       "game_ui_rules": "استخدم «أدر القطعة» للتنقل بين الاتجاهات التي يمكن وضع القطعة بها. اضغط على عمود مميز لمعاينة موضع الهبوط. يشير العمود إلى الحافة اليسرى للقطعة. اضغط على «أسقط القطعة» للتأكيد.",
       "tutorial_strings": {
-        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "تناوبوا على إسقاط القطع في اللوحة المشتركة. أدر القطعة واختر عمودًا لمعاينة موضعها ثم أسقطها. اكسب نقطة عن كل صف مكتمل. عندما لا تتسع اللوحة للقطعة التالية بأي اتجاه يفوز صاحب أعلى نقاط."
+        "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "تناوبوا على إسقاط القطع في اللوحة المشتركة. أدر القطعة واختر عمودًا لمعاينة موضعها ثم أسقطها. اكسب نقطة عن كل صف مكتمل. عندما لا تتسع اللوحة للقطعة التالية بأي اتجاه يفوز صاحب أعلى نقاط.",
+        "Clear full rows to score points. When the next piece cannot fit, the higher score wins.": "امسح الصفوف الكاملة لتسجيل النقاط. عندما لا يمكن أن تتناسب القطعة التالية ، تفوز النتيجة الأعلى.",
+        "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.": "اللاعب 1\nتدوير القطعة الأولى وإسقاطها في اليسار. تحدد بصمتها ما يمكن أن يصلح بجانبها.",
+        "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.": "اللاعب 2 · معاينة العمود 4 → أسقط القطعة\nإسقاط قطعة المقبل في الوسط، وملء المزيد من الصف السفلي المشترك.",
+        "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.": "اللاعب 1 · معاينة العمود 7 → أسقط القطعة\nإسقاط في الفجوة المتبقية في اليمين. يختفي الصف المكتمل ويسجل اللاعب الأول نقطة."
       },
       "client_strings": {
         "title": "مبارزة التكديس",
@@ -2981,5 +3009,34 @@
       "caption": "After · current player",
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#162e39\"/><text x=\"144\" y=\"40\" font-size=\"11\" fill=\"#f8e9d2\">CURRENT</text><text x=\"144\" y=\"86\" font-size=\"11\" fill=\"#b5dbd2\">NEXT</text><rect x=\"21\" y=\"12\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"33\" y=\"12\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"45\" y=\"12\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"57\" y=\"12\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"69\" y=\"12\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"81\" y=\"12\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"93\" y=\"12\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"105\" y=\"12\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#2c4d58\"/><rect x=\"21\" y=\"24\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#2c4d58\"/><rect x=\"33\" y=\"24\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"45\" y=\"24\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"57\" y=\"24\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"69\" y=\"24\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"81\" y=\"24\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"93\" y=\"24\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"105\" y=\"24\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"21\" y=\"36\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"33\" y=\"36\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"45\" y=\"36\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"57\" y=\"36\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"69\" y=\"36\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"81\" y=\"36\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"93\" y=\"36\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"105\" y=\"36\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"21\" y=\"48\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#2c4d58\"/><rect x=\"33\" y=\"48\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"45\" y=\"48\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"57\" y=\"48\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"69\" y=\"48\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"81\" y=\"48\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"93\" y=\"48\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"105\" y=\"48\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"21\" y=\"60\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"33\" y=\"60\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"45\" y=\"60\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"57\" y=\"60\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"69\" y=\"60\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"81\" y=\"60\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"93\" y=\"60\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"105\" y=\"60\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"21\" y=\"72\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"33\" y=\"72\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"45\" y=\"72\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"57\" y=\"72\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"69\" y=\"72\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#2c4d58\"/><rect x=\"81\" y=\"72\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"93\" y=\"72\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#2c4d58\"/><rect x=\"105\" y=\"72\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"21\" y=\"84\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"33\" y=\"84\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"45\" y=\"84\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"57\" y=\"84\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"69\" y=\"84\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"81\" y=\"84\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"93\" y=\"84\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"105\" y=\"84\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"21\" y=\"96\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"33\" y=\"96\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"45\" y=\"96\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"57\" y=\"96\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"69\" y=\"96\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"81\" y=\"96\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"93\" y=\"96\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#2c4d58\"/><rect x=\"105\" y=\"96\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"21\" y=\"108\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"33\" y=\"108\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"45\" y=\"108\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"57\" y=\"108\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"69\" y=\"108\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#365963\"/><rect x=\"81\" y=\"108\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"93\" y=\"108\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"105\" y=\"108\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"21\" y=\"120\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"33\" y=\"120\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"45\" y=\"120\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#f3b971\"/><rect x=\"57\" y=\"120\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"69\" y=\"120\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"81\" y=\"120\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"93\" y=\"120\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#2c4d58\"/><rect x=\"105\" y=\"120\" width=\"11\" height=\"11\" rx=\"1\" fill=\"#8ed5c7\"/><rect x=\"150\" y=\"56\" width=\"9\" height=\"9\" rx=\"1\" fill=\"#8dc8d1\"/><rect x=\"150\" y=\"66\" width=\"9\" height=\"9\" rx=\"1\" fill=\"#8dc8d1\"/><rect x=\"160\" y=\"66\" width=\"9\" height=\"9\" rx=\"1\" fill=\"#8dc8d1\"/><rect x=\"170\" y=\"66\" width=\"9\" height=\"9\" rx=\"1\" fill=\"#8dc8d1\"/><rect x=\"160\" y=\"99\" width=\"9\" height=\"9\" rx=\"1\" fill=\"#82adae\"/><rect x=\"170\" y=\"99\" width=\"9\" height=\"9\" rx=\"1\" fill=\"#82adae\"/><rect x=\"150\" y=\"109\" width=\"9\" height=\"9\" rx=\"1\" fill=\"#82adae\"/><rect x=\"160\" y=\"109\" width=\"9\" height=\"9\" rx=\"1\" fill=\"#82adae\"/></svg>"
     }
-  ]
+  ],
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Clear full rows to score points. When the next piece cannot fit, the higher score wins.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nRotate the first piece and drop it at the left. Its footprint determines what can fit beside it.",
+        "move": {
+          "rot": 2,
+          "col": 0
+        }
+      },
+      {
+        "text": "Player 2 · Preview column 4 → Drop piece\nDrop the next piece in the middle, filling more of the shared bottom row.",
+        "move": {
+          "rot": 0,
+          "col": 3
+        }
+      },
+      {
+        "text": "Player 1 · Preview column 7 → Drop piece\nDrop into the remaining gap at the right. The completed row disappears and the first player scores a point.",
+        "move": {
+          "rot": 0,
+          "col": 6
+        }
+      }
+    ]
+  }
 }

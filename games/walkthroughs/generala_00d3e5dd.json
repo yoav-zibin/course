@@ -1,0 +1,87 @@
+{
+  "game_id": "00d3e5dd-95b6-4972-abf3-f9da0f7d6982",
+  "name": "Generala",
+  "server_code_sha256": "e004125ee3dfacfc44d67b2f78d2f872205c2624ecc801da44e3483f38e7c76f",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Two to four players fill eleven scorecard rows with five dice and up to three throws per turn."
+      },
+      {
+        "text": "Player 1 · Confirm and begin. Confirm the scoring rules so the players know which patterns are available before the first roll.",
+        "move": {
+          "action": "begin"
+        }
+      },
+      {
+        "text": "Player 1 · Roll dice. Roll all five dice. The first result helps decide which dice to hold and which unused category to pursue.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Reroll. Select dice to hold or release; roll the rest at most twice more.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Reroll. Choose one unused category to finish your turn.",
+        "move": {
+          "action": "roll"
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Two to four players fill eleven scorecard rows with five dice and up to three throws per turn.": "يملأ لاعبان إلى أربعة إحدى عشرة خانة باستخدام خمسة نردات وحتى ثلاث رميات في الدور.",
+      "Player 1 · Confirm and begin. Confirm the scoring rules so the players know which patterns are available before the first roll.": "اللاعب 1 · أكّد وابدأ. تأكيد قواعد التهديف حتى يعرف اللاعبون الأنماط المتاحة قبل اللفة الأولى.",
+      "Player 1 · Roll dice. Roll all five dice. The first result helps decide which dice to hold and which unused category to pursue.": "اللاعب 1 · ارمِ النرد. لفة كل خمسة الزهر. تساعد النتيجة الأولى في تحديد أي الزهر الذي يجب الاحتفاظ به وأي فئة غير مستخدمة يجب متابعتها.",
+      "Player 1 · Reroll. Select dice to hold or release; roll the rest at most twice more.": "اللاعب 1 · أعد الرمي. اختر النردات للاحتفاظ بها أو تحريرها وأعد رمي الباقي مرتين إضافيتين على الأكثر.",
+      "Player 1 · Reroll. Choose one unused category to finish your turn.": "اللاعب 1 · أعد الرمي. اختر خانة فارغة لإنهاء دورك."
+    },
+    "de": {
+      "Two to four players fill eleven scorecard rows with five dice and up to three throws per turn.": "Zwei bis vier Spieler füllen elf Felder mit fünf Würfeln und bis zu drei Würfen pro Zug.",
+      "Player 1 · Confirm and begin. Confirm the scoring rules so the players know which patterns are available before the first roll.": "Spieler 1 · Bestätigen und starten. Bestätigen Sie die Punkteregeln, damit die Spieler wissen, welche Muster vor dem ersten Spiel verfügbar sind.",
+      "Player 1 · Roll dice. Roll all five dice. The first result helps decide which dice to hold and which unused category to pursue.": "Spieler 1 · Würfeln. Rollen Sie alle fünf Würfel. Das erste Ergebnis hilft zu entscheiden, welche Würfel zu halten und welche ungenutzte Kategorie zu verfolgen.",
+      "Player 1 · Reroll. Select dice to hold or release; roll the rest at most twice more.": "Spieler 1 · Neu würfeln. Wähle Würfel zum Behalten oder Freigeben und wirf die übrigen höchstens zweimal neu.",
+      "Player 1 · Reroll. Choose one unused category to finish your turn.": "Spieler 1 · Neu würfeln. Fülle ein freies Feld aus, um den Zug zu beenden."
+    },
+    "es": {
+      "Two to four players fill eleven scorecard rows with five dice and up to three throws per turn.": "De dos a cuatro jugadores completan once casillas con cinco dados y hasta tres tiradas por turno.",
+      "Player 1 · Confirm and begin. Confirm the scoring rules so the players know which patterns are available before the first roll.": "Jugador 1 · Confirmar y empezar. Confirme las reglas de puntuación para que los jugadores sepan qué patrones están disponibles antes del primer rollo.",
+      "Player 1 · Roll dice. Roll all five dice. The first result helps decide which dice to hold and which unused category to pursue.": "Jugador 1 · Tirar dados. Tira los cinco dados. El primer resultado ayuda a decidir qué dados mantener y qué categoría no utilizada perseguir.",
+      "Player 1 · Reroll. Select dice to hold or release; roll the rest at most twice more.": "Jugador 1 · Volver a tirar. Selecciona los dados que quieres conservar o liberar y vuelve a tirar los demás hasta dos veces más.",
+      "Player 1 · Reroll. Choose one unused category to finish your turn.": "Jugador 1 · Volver a tirar. Elige una casilla libre para terminar el turno."
+    },
+    "fr": {
+      "Two to four players fill eleven scorecard rows with five dice and up to three throws per turn.": "Deux à quatre joueurs remplissent onze cases avec cinq dés et jusqu’à trois lancers par tour.",
+      "Player 1 · Confirm and begin. Confirm the scoring rules so the players know which patterns are available before the first roll.": "Joueur 1 · Confirmer et jouer. Confirmez les règles de notation afin que les joueurs sachent quels modèles sont disponibles avant le premier roll.",
+      "Player 1 · Roll dice. Roll all five dice. The first result helps decide which dice to hold and which unused category to pursue.": "Joueur 1 · Lancer les dés. Roulez les cinq dés. Le premier résultat aide à décider quels dés tenir et quelle catégorie inutilisée poursuivre.",
+      "Player 1 · Reroll. Select dice to hold or release; roll the rest at most twice more.": "Joueur 1 · Relancer. Choisissez les dés à garder ou à libérer et relancez les autres deux fois au maximum.",
+      "Player 1 · Reroll. Choose one unused category to finish your turn.": "Joueur 1 · Relancer. Remplissez une case libre pour terminer votre tour."
+    },
+    "hi": {
+      "Two to four players fill eleven scorecard rows with five dice and up to three throws per turn.": "दो से चार खिलाड़ी पाँच पासों और हर बारी में अधिकतम तीन बार फेंककर ग्यारह खाने भरते हैं।",
+      "Player 1 · Confirm and begin. Confirm the scoring rules so the players know which patterns are available before the first roll.": "खिलाड़ी 1 · पुष्टि करके खेलें. पहले रोल से पहले कौन - से पैटर्न उपलब्ध हैं, इस बात की पुष्टि करें.",
+      "Player 1 · Roll dice. Roll all five dice. The first result helps decide which dice to hold and which unused category to pursue.": "खिलाड़ी 1 · पासे फेंकें. पांच गेंदों को फिर से फेंकें. पहला परिणाम यह निर्णय करने में मदद करता है कि कौन सा पाँसा पकड़े हुए या कौन सा वर्ग पीछे हटना है.",
+      "Player 1 · Reroll. Select dice to hold or release; roll the rest at most twice more.": "खिलाड़ी 1 · फिर फेंकें. पासों को रोकने या छोड़ने के लिए चुनें और बाकी को अधिकतम दो बार और फेंकें।",
+      "Player 1 · Reroll. Choose one unused category to finish your turn.": "खिलाड़ी 1 · फिर फेंकें. बारी पूरी करने के लिए एक खाली खाना चुनें।"
+    },
+    "pt": {
+      "Two to four players fill eleven scorecard rows with five dice and up to three throws per turn.": "Dois a quatro jogadores preenchem onze casas com cinco dados e até três lançamentos por turno.",
+      "Player 1 · Confirm and begin. Confirm the scoring rules so the players know which patterns are available before the first roll.": "Jogador 1 · Confirmar e jogar. Confirme as regras de pontuação para que os jogadores saibam quais padrões estão disponíveis antes do primeiro rolo.",
+      "Player 1 · Roll dice. Roll all five dice. The first result helps decide which dice to hold and which unused category to pursue.": "Jogador 1 · Lançar dados. Rolar todos os cinco dados. O primeiro resultado ajuda a decidir quais dados a segurar e qual categoria não utilizada a perseguir.",
+      "Player 1 · Reroll. Select dice to hold or release; roll the rest at most twice more.": "Jogador 1 · Relançar. Selecione dados para guardar ou liberar e lance os demais até mais duas vezes.",
+      "Player 1 · Reroll. Choose one unused category to finish your turn.": "Jogador 1 · Relançar. Escolha uma casa livre para terminar o turno."
+    },
+    "zh": {
+      "Two to four players fill eleven scorecard rows with five dice and up to three throws per turn.": "两到四名玩家用五颗骰子填写十一项记分栏，每回合最多掷三次。",
+      "Player 1 · Confirm and begin. Confirm the scoring rules so the players know which patterns are available before the first roll.": "玩家 1 · 确认并开始. 确认评分规则 让球员知道第一卷之前 哪些模式是可用的",
+      "Player 1 · Roll dice. Roll all five dice. The first result helps decide which dice to hold and which unused category to pursue.": "玩家 1 · 掷骰子. 滚动所有五个骰子。 第一个结果有助于决定要持有哪个骰子和要追逐哪些未使用类别 。",
+      "Player 1 · Reroll. Select dice to hold or release; roll the rest at most twice more.": "玩家 1 · 重掷. 选择骰子保留或取消保留，最多再重掷其余骰子两次。",
+      "Player 1 · Reroll. Choose one unused category to finish your turn.": "玩家 1 · 重掷. 选择一个空白记分栏结束回合。"
+    }
+  }
+}

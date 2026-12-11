@@ -2829,7 +2829,11 @@
         "A memory version of The Magic Labyrinth: flip two tiles at a time, match pairs and collect the most.": "نسخة ذاكرة من The Magic Labyrinth: اقلب بلاطتين في كل مرة وطابق الأزواج واجمع أكبر عدد.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "When all pairs are found, the player with the most pairs wins; ties share the win.": "عند العثور على كل الأزواج يفوز صاحب أكبر عدد منها؛ وفي التعادل يتشارك اللاعبون الفوز.",
+        "Player 1. Flip one hidden tile and remember its position. No pair can be claimed until a second tile is shown.": "اللاعب 1. اقلب بلاطة مخفية واحدة وتذكر موقعها. لا يمكن المطالبة بأي زوج حتى يتم عرض بلاطة ثانية.",
+        "Player 1. Flip another tile and compare the symbols. Even if they do not match, both players have learned two locations.": "اللاعب 1. اقلب بلاطة أخرى وقارن الرموز. حتى لو لم يتطابقوا ، فقد تعلم كلا اللاعبين موقعين.",
+        "Player 2 · ■. If the two symbols match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes.": "اللاعب 2 · ■. إذا تطابق الرمزان تحتفظ بالزوج وتلعب مرة أخرى؛ وإلا تُعاد البلاطتان إلى وضعهما (وقد رآهما الجميع) ويلعب اللاعب التالي."
       },
       "client_strings": {
         "memory_title": "البلاطات: اقلب اثنتين",
@@ -2863,7 +2867,11 @@
         "A memory version of The Magic Labyrinth: flip two tiles at a time, match pairs and collect the most.": "Eine Gedächtnisversion von The Magic Labyrinth: Decke zwei Kacheln auf einmal auf, finde Paare und sammle die meisten.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "When all pairs are found, the player with the most pairs wins; ties share the win.": "Sind alle Paare gefunden, gewinnt, wer die meisten Paare hat; bei Gleichstand teilen sich die Spieler den Sieg.",
+        "Player 1. Flip one hidden tile and remember its position. No pair can be claimed until a second tile is shown.": "Spieler 1. Flip eine versteckte Fliese und erinnern sich an seine Position. Kein Paar kann beansprucht werden, bis eine zweite Fliese angezeigt wird.",
+        "Player 1. Flip another tile and compare the symbols. Even if they do not match, both players have learned two locations.": "Spieler 1. Flip eine andere Kachel und vergleichen Sie die Symbole. Auch wenn sie nicht übereinstimmen, haben beide Spieler zwei Orte gelernt.",
+        "Player 2 · ■. If the two symbols match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes.": "Spieler 2 · ■. Passen die Symbole, behält er das Paar und ist erneut dran; sonst werden beide wieder verdeckt (alle haben sie gesehen) und der nächste Spieler kommt dran."
       },
       "client_strings": {
         "memory_title": "Kacheln: deck zwei auf",
@@ -2897,7 +2905,11 @@
         "A memory version of The Magic Labyrinth: flip two tiles at a time, match pairs and collect the most.": "Una versión de memoria de The Magic Labyrinth: da la vuelta a dos fichas cada vez, empareja y reúne más parejas.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "When all pairs are found, the player with the most pairs wins; ties share the win.": "Cuando se encuentran todas las parejas gana quien tenga más; los empates comparten la victoria.",
+        "Player 1. Flip one hidden tile and remember its position. No pair can be claimed until a second tile is shown.": "Jugador 1. Voltear una ficha oculta y recordar su posición. No se puede reclamar ningún par hasta que se muestre una segunda ficha.",
+        "Player 1. Flip another tile and compare the symbols. Even if they do not match, both players have learned two locations.": "Jugador 1. Voltear otra ficha y comparar los símbolos. Incluso si no coinciden, ambos jugadores han aprendido dos ubicaciones.",
+        "Player 2 · ■. If the two symbols match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes.": "Jugador 2 · ■. Si los símbolos coinciden te quedas la pareja y vuelves a jugar; si no, se vuelven a tapar (todos las han visto) y juega el siguiente."
       },
       "client_strings": {
         "memory_title": "Fichas: voltea dos",
@@ -2931,7 +2943,11 @@
         "A memory version of The Magic Labyrinth: flip two tiles at a time, match pairs and collect the most.": "Une version mémoire de The Magic Labyrinth : retournez deux tuiles à la fois, associez des paires et collectionnez-en le plus.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "When all pairs are found, the player with the most pairs wins; ties share the win.": "Quand toutes les paires sont trouvées, le joueur avec le plus de paires gagne ; les égalités partagent la victoire.",
+        "Player 1. Flip one hidden tile and remember its position. No pair can be claimed until a second tile is shown.": "Joueur 1. Flip une tuile cachée et se rappeler sa position. Aucune paire ne peut être réclamée jusqu'à ce qu'une deuxième tuile soit montrée.",
+        "Player 1. Flip another tile and compare the symbols. Even if they do not match, both players have learned two locations.": "Joueur 1. Flip une autre carrelage et comparer les symboles. Même s'ils ne correspondent pas, les deux joueurs ont appris deux emplacements.",
+        "Player 2 · ■. If the two symbols match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes.": "Joueur 2 · ■. Si les deux symboles sont identiques, vous gardez la paire et rejouez ; sinon les deux tuiles sont retournées (tout le monde les a vues) et c'est au suivant."
       },
       "client_strings": {
         "memory_title": "Tuiles : retournez-en deux",
@@ -2965,7 +2981,11 @@
         "A memory version of The Magic Labyrinth: flip two tiles at a time, match pairs and collect the most.": "The Magic Labyrinth का स्मृति संस्करण: एक बार में दो टाइलें पलटें, जोड़ियाँ बनाएँ और सबसे ज़्यादा जमा करें।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "When all pairs are found, the player with the most pairs wins; ties share the win.": "सारी जोड़ियाँ मिलने पर सबसे ज़्यादा जोड़ियों वाला जीतता है; बराबरी पर जीत साझा होती है।",
+        "Player 1. Flip one hidden tile and remember its position. No pair can be claimed until a second tile is shown.": "खिलाड़ी 1. एक छुपा हुआ टाइल पलटें और उसकी स्थिति याद रखें. कोई जोड़ा दावा नहीं किया जा सकता जब तक कि दूसरा टाइल दिखाया नहीं गया.",
+        "Player 1. Flip another tile and compare the symbols. Even if they do not match, both players have learned two locations.": "खिलाड़ी 1. एक अन्य टाइल पलटें तथा चिह्नों की तुलना करें. यदि वे मेल नहीं खाते तो दोनों खिलाड़ियों ने दो जगह सीख ली है.",
+        "Player 2 · ■. If the two symbols match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes.": "खिलाड़ी 2 · ■. अगर दोनों प्रतीक मेल खाएँ तो आप जोड़ी रख लेते हैं और फिर खेलते हैं; नहीं तो दोनों टाइलें वापस ढक दी जाती हैं (सबने उन्हें देख लिया) और अगला खिलाड़ी खेलता है।"
       },
       "client_strings": {
         "memory_title": "टाइलें: दो पलटें",
@@ -2999,7 +3019,11 @@
         "A memory version of The Magic Labyrinth: flip two tiles at a time, match pairs and collect the most.": "Uma versão de memória de The Magic Labyrinth: vire duas peças de cada vez, combine pares e reúna mais.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "When all pairs are found, the player with the most pairs wins; ties share the win.": "Quando todos os pares forem encontrados, ganha quem tiver mais pares; os empates partilham a vitória.",
+        "Player 1. Flip one hidden tile and remember its position. No pair can be claimed until a second tile is shown.": "Jogador 1. Vire uma telha escondida e lembre-se de sua posição. Nenhum par pode ser reivindicado até que um segundo telha é mostrado.",
+        "Player 1. Flip another tile and compare the symbols. Even if they do not match, both players have learned two locations.": "Jogador 1. Vire outra telha e compare os símbolos. Mesmo que eles não correspondam, ambos os jogadores aprenderam dois locais.",
+        "Player 2 · ■. If the two symbols match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes.": "Jogador 2 · ■. Se os símbolos coincidirem, fica com o par e joga outra vez; se não, as duas voltam a ser tapadas (todos as viram) e joga o seguinte."
       },
       "client_strings": {
         "memory_title": "Peças: vire duas",
@@ -3033,7 +3057,11 @@
         "A memory version of The Magic Labyrinth: flip two tiles at a time, match pairs and collect the most.": "The Magic Labyrinth的记忆版：每次翻开两块，配成对并收集最多。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "When all pairs are found, the player with the most pairs wins; ties share the win.": "找齐所有配对后，配对最多的玩家获胜；平局时共同获胜。",
+        "Player 1. Flip one hidden tile and remember its position. No pair can be claimed until a second tile is shown.": "玩家 1. 翻转一个隐藏的牌并记住它的位置。 在显示第二个牌之前, 不可对一对要求 。",
+        "Player 1. Flip another tile and compare the symbols. Even if they do not match, both players have learned two locations.": "玩家 1. 翻转另一张牌并比较符号。 即使它们不匹配, 双方都学会了两个位置 。",
+        "Player 2 · ■. If the two symbols match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes.": "玩家 2 · ■. 如果两个符号相同，你保留这一对并继续翻；否则两块重新盖上（大家都已看到），轮到下一位玩家。"
       },
       "client_strings": {
         "memory_title": "方块：翻开两块",
@@ -3059,5 +3087,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-the_magic_labyrinth"
+  "game_addition_request_id_and_secret": "unpublished-example-the_magic_labyrinth",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "When all pairs are found, the player with the most pairs wins; ties share the win."
+      },
+      {
+        "text": "Player 1. Flip one hidden tile and remember its position. No pair can be claimed until a second tile is shown.",
+        "move": {
+          "flip": 3
+        }
+      },
+      {
+        "text": "Player 1. Flip another tile and compare the symbols. Even if they do not match, both players have learned two locations.",
+        "move": {
+          "flip": 2
+        }
+      },
+      {
+        "text": "Player 2 · ■. If the two symbols match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes.",
+        "move": {
+          "flip": 3
+        }
+      }
+    ]
+  }
 }

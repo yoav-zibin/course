@@ -5051,7 +5051,11 @@
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "Cinco cartas por jugador de una baraja de 32 cartas (del as al 7). La siguiente carta se descubre como triunfo y queda al fondo del mazo.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "Gana bazas para capturar cartas: los ases cuentan 11, los dieces 10, los reyes 4, las reinas 3 y las jotas 2. Tras cada baza, el ganador roba primero una carta del mazo y luego el perdedor.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. While the stock lasts you may play any card; in the last five tricks you must follow suit and beat the led card if you can, or trump if you cannot follow.": "Al abrir, una vez que hayas ganado una baza, puedes declarar un rey y una reina del mismo palo: un matrimonio vale 20, o 40 si es de triunfo. Mientras quede mazo puedes jugar cualquier carta; en las últimas cinco bazas debes seguir el palo y superar la carta abierta si puedes, o jugar triunfo si no puedes seguir el palo.",
-        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "Gana la mano el total más alto de puntos de cartas, matrimonios y bonificaciones; ganar todas las bazas gana directamente."
+        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "Gana la mano el total más alto de puntos de cartas, matrimonios y bonificaciones; ganar todas las bazas gana directamente.",
+        "Capture high-value cards and win points from marriages and tricks.": "Capturar tarjetas de alto valor y ganar puntos de matrimonios y trucos.",
+        "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "Jugador 1 · Jugar 7♦\nLidera el siete de diamantes. Un pequeño plomo escupe el traje sin arriesgar un as o diez.",
+        "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "Jugador 2 · Jugar 9♦\nEl nueve de diamantes responde en el palo. El ganador del truco gana las cartas y la siguiente ventaja.",
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Jugador 2 · Jugar J♦\nLleva la jota de diamantes al siguiente truco. Mira qué diamantes altos ya han aparecido."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5137,7 +5141,11 @@
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "Cinq cartes chacun, avec un paquet de 32 cartes (de l'as au 7). La carte suivante est retournée pour l'atout et reste au fond du talon.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "Remportez des levées pour capturer des cartes : les as comptent 11, les dix 10, les rois 4, les dames 3 et les valets 2. Après chaque levée, le gagnant pioche d'abord une carte du talon, puis le perdant.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. While the stock lasts you may play any card; in the last five tricks you must follow suit and beat the led card if you can, or trump if you cannot follow.": "En entamant, après avoir remporté une levée, vous pouvez déclarer un roi et une dame de la même couleur : un mariage vaut 20, ou 40 à l'atout. Tant qu'il reste du talon, vous pouvez jouer n'importe quelle carte ; dans les cinq dernières levées, vous devez suivre la couleur et battre la carte entamée si vous le pouvez, ou jouer atout si vous ne pouvez pas suivre.",
-        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "Le total le plus élevé de points de cartes, de mariages et de bonus remporte la main ; remporter toutes les levées gagne directement."
+        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "Le total le plus élevé de points de cartes, de mariages et de bonus remporte la main ; remporter toutes les levées gagne directement.",
+        "Capture high-value cards and win points from marriages and tricks.": "Capturez des cartes de grande valeur et gagnez des points de mariage et des tours.",
+        "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "Joueur 1 · Jouer 7♦\nDirigez le sept de diamants. Un petit plomb sonne le costume sans risquer un as ou dix.",
+        "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "Joueur 2 · Jouer 9♦\nLe neuf de diamants répond en costume. Le gagnant de l'astuce gagne les cartes et la prochaine avance.",
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Joueur 2 · Jouer J♦\nConduisez le cric de diamants dans le prochain tour. Regardez quels diamants hauts sont déjà apparus."
       },
       "client_strings": {
         "cards_score": "Cartes : {mine} – {theirs}",
@@ -5223,7 +5231,11 @@
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "Fünf Karten pro Spieler aus einem 32-Karten-Blatt (vom Ass bis zur 7). Die nächste Karte wird als Trumpf aufgedeckt und liegt unten im Stapel.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "Gewinne Stiche, um Karten zu erobern: Asse zählen 11, Zehnen 10, Könige 4, Damen 3, Buben 2. Nach jedem Stich zieht der Gewinner zuerst eine Karte vom Stapel, dann der Verlierer.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. While the stock lasts you may play any card; in the last five tricks you must follow suit and beat the led card if you can, or trump if you cannot follow.": "Beim Ausspielen kannst du, sobald du einen Stich gewonnen hast, einen König und eine Dame derselben Farbe ansagen: Eine Hochzeit zählt 20, oder 40 in Trumpf. Solange der Stapel reicht, darfst du jede Karte spielen; in den letzten fünf Stichen musst du die Farbe bedienen und die ausgespielte Karte übertreffen, wenn du kannst, oder Trumpf spielen, wenn du nicht bedienen kannst.",
-        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "Die höchste Summe aus Kartenpunkten, Hochzeiten und Boni gewinnt die Hand; wer alle Stiche gewinnt, gewinnt sofort."
+        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "Die höchste Summe aus Kartenpunkten, Hochzeiten und Boni gewinnt die Hand; wer alle Stiche gewinnt, gewinnt sofort.",
+        "Capture high-value cards and win points from marriages and tricks.": "Erobere hochwertige Karten und gewinne Punkte aus Ehen und Tricks.",
+        "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "Spieler 1 · 7♦ spielen\nFühren Sie die Diamanten-Sieben. Ein kleines Bleisonden den Anzug, ohne ein Ass oder zehn riskieren.",
+        "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "Spieler 2 · 9♦ spielen\nDie neun Diamanten antworten in Farbe. Der Stichgewinner gewinnt die Karten und die nächste Führung.",
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Spieler 2 · J♦ spielen\nFühren Sie den Diamantenheber in den nächsten Trick. Sehen Sie, welche hohen Diamanten bereits erschienen sind."
       },
       "client_strings": {
         "cards_score": "Karten: {mine} – {theirs}",
@@ -5309,7 +5321,11 @@
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "Cinco cartas por jogador, de um baralho de 32 cartas (do ás ao 7). A próxima carta é virada como trunfo e fica no fundo do monte.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "Vença vazas para capturar cartas: ases valem 11, dezes 10, reis 4, damas 3 e valetes 2. Após cada vaza, o vencedor compra primeiro uma carta do monte, depois o perdedor.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. While the stock lasts you may play any card; in the last five tricks you must follow suit and beat the led card if you can, or trump if you cannot follow.": "Ao abrir, depois de vencer uma vaza, você pode declarar um rei e uma dama do mesmo naipe: um casamento vale 20, ou 40 em trunfo. Enquanto houver monte, você pode jogar qualquer carta; nas últimas cinco vazas, deve seguir o naipe e superar a carta aberta se puder, ou jogar trunfo se não puder seguir.",
-        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "Vence a mão o maior total de pontos de cartas, casamentos e bônus; vencer todas as vazas ganha diretamente."
+        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "Vence a mão o maior total de pontos de cartas, casamentos e bônus; vencer todas as vazas ganha diretamente.",
+        "Capture high-value cards and win points from marriages and tricks.": "Capture cartas de alto valor e ganhe pontos de casamentos e truques.",
+        "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "Jogador 1 · Jogar 7♦\nLeve o sete de diamantes. Um pequeno chumbo sonda o terno sem arriscar um ás ou dez.",
+        "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "Jogador 2 · Jogar 9♦\nO nove de diamantes responde em terno. O vencedor do truque ganha as cartas e o próximo líder.",
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "Jogador 2 · Jogar J♦\nLeva o valete de diamantes para o próximo truque. Observem que diamantes altos já apareceram."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5395,7 +5411,11 @@
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "每人五张牌，使用 32 张牌的牌组（从 A 到 7）。翻开下一张牌作为王牌，它位于牌堆底部。",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "赢下每一墩来俘获牌：A 计 11 分，10 计 10 分，K 计 4 分，Q 计 3 分，J 计 2 分。每墩结束后，赢家先从牌堆抽一张，然后输家再抽。",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. While the stock lasts you may play any card; in the last five tricks you must follow suit and beat the led card if you can, or trump if you cannot follow.": "在你领出时，如果你已经赢得过一墩，可以宣布一组同花色的 K 和 Q：一组婚牌计 20 分，若为王牌花色计 40 分。只要牌堆还有牌，你可以出任意牌；在最后五墩中，你必须跟花色，并尽可能大过领出的牌；若无法跟花色，则必须出王牌。",
-        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "卡牌分、婚牌分和奖励分总和最高者赢得这一手牌；赢下所有墩直接获胜。"
+        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "卡牌分、婚牌分和奖励分总和最高者赢得这一手牌；赢下所有墩直接获胜。",
+        "Capture high-value cards and win points from marriages and tricks.": "抢走高价值的卡片 和婚姻和诡计的赢分",
+        "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "玩家 1 · 出 7♦\n领导钻石七。小铅探针 不冒A或A或10的风险",
+        "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "玩家 2 · 出 9♦\n钻石的9个答案是相对应的。骗局赢家赢得了牌局 下一场领先",
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "玩家 2 · 出 J♦\n将钻石 J 引向下一个戏法。 看哪些高方块已经出现 。"
       },
       "client_strings": {
         "cards_score": "赢得的牌：{mine} – {theirs}",
@@ -5481,7 +5501,11 @@
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "32 पत्तों की गड्डी (इक्के से 7 तक) से प्रत्येक खिलाड़ी को पाँच पत्ते। अगला पत्ता तुरुप के रूप में पलटा जाता है और गड्डी के नीचे रहता है।",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "बाज़ियाँ जीतकर पत्ते बटोरें: इक्का 11 अंक, दहला 10, बादशाह 4, बेगम 3 और गुलाम 2 अंक का होता है। हर बाज़ी के बाद विजेता पहले गड्डी से पत्ता उठाता है, फिर हारने वाला।",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. While the stock lasts you may play any card; in the last five tricks you must follow suit and beat the led card if you can, or trump if you cannot follow.": "शुरुआत करते समय, एक बाज़ी जीतने के बाद, आप एक ही रंग के बादशाह और बेगम की घोषणा कर सकते हैं: विवाह के 20 अंक, या तुरुप में 40 अंक मिलते हैं। जब तक गड्डी में पत्ते हैं, कोई भी पत्ता खेला जा सकता है; अंतिम पाँच बाज़ियों में आपको उसी रंग का पत्ता खेलना होगा और हो सके तो खुले पत्ते से बड़ा खेलना होगा, या रंग न हो तो तुरुप खेलना होगा।",
-        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "पत्तों के अंक, विवाह और बोनस का सबसे अधिक कुल स्कोर हाथ जीतता है; सभी बाज़ियाँ जीतना सीधे जीत दिलाता है।"
+        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "पत्तों के अंक, विवाह और बोनस का सबसे अधिक कुल स्कोर हाथ जीतता है; सभी बाज़ियाँ जीतना सीधे जीत दिलाता है।",
+        "Capture high-value cards and win points from marriages and tricks.": "उच्च मूल्य कार्ड पकड़ो और शादी और चालों से अंक जीतो।",
+        "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "खिलाड़ी 1 · 7♦ खेलें\nसात हीराओं का नेतृत्व करें। एक छोटे से पनीर एक एसी या दस के जोखिम के बिना कपड़े का परीक्षण करता है।",
+        "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "खिलाड़ी 2 · 9♦ खेलें\nनौ डायमंडों का जवाब उचित है। ट्रिक्स विजेता कार्ड और अगले लीड जीतता है।",
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "खिलाड़ी 2 · J♦ खेलें\nअगले ट्रिक्स में डायमंड के जैक को ले जाएं। देखो कौन-कौन से उच्च हीरे पहले से ही दिखाई दे रहे हैं।"
       },
       "client_strings": {
         "cards_score": "पत्ते: {mine} – {theirs}",
@@ -5567,7 +5591,11 @@
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "خمس بطاقات لكل لاعب من رزمة من 32 بطاقة (من الآس إلى السبعة). تُقلب البطاقة التالية لتكون الرابح وتبقى في أسفل الرزمة.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "اربح الجولات لالتقاط البطاقات: الآس 11 نقطة، والعشرة 10، والملك 4، والملكة 3، والجاك 2. بعد كل جولة يسحب الفائز بطاقة من الرزمة أولًا ثم الخاسر.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps. While the stock lasts you may play any card; in the last five tricks you must follow suit and beat the led card if you can, or trump if you cannot follow.": "عند بدء الجولة، وبعد أن تفوز بجولة، يمكنك إعلان ملك وملكة من نفس اللون: الزواج يساوي 20 نقطة، أو 40 إذا كان بلون الرابح. ما دامت الرزمة موجودة يمكنك لعب أي بطاقة؛ وفي الجولات الخمس الأخيرة يجب أن تتبع اللون وتتغلب على البطاقة المطروحة إن استطعت، أو تلعب ورقة رابحة إذا لم تستطع اتباع اللون.",
-        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "أعلى مجموع من نقاط البطاقات والزيجات والمكافآت يفوز بالجولة؛ والفوز بكل الجولات يفوز مباشرة."
+        "The highest total of card points, marriages and bonuses wins the hand; winning every trick wins outright.": "أعلى مجموع من نقاط البطاقات والزيجات والمكافآت يفوز بالجولة؛ والفوز بكل الجولات يفوز مباشرة.",
+        "Capture high-value cards and win points from marriages and tricks.": "التقاط بطاقات عالية القيمة والفوز نقاط من الزواج والحيل.",
+        "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.": "اللاعب 1 · العب 7♦\nقيادة سبعة من الماس. الرصاص الصغيرة تحقيقات الدعوى دون المخاطرة الآس أو عشرة.",
+        "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.": "اللاعب 2 · العب 9♦\nتسعة من الماس يجيب في الدعوى. الفائز خدعة يكسب البطاقات والرصاص المقبل.",
+        "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.": "اللاعب 2 · العب J♦\nقد الماس إلى الخدعة التالية. شاهد أي الماسات العالية قد ظهرت بالفعل."
       },
       "client_strings": {
         "cards_score": "البطاقات: {mine} – {theirs}",
@@ -5792,5 +5820,31 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture high-value cards and win points from marriages and tricks.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Play 7♦\nLead the seven of diamonds. A small lead probes the suit without risking an ace or ten.",
+        "move": {
+          "card": "7D"
+        }
+      },
+      {
+        "text": "Player 2 · Play 9♦\nThe nine of diamonds answers in suit. The trick winner gains the cards and the next lead.",
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "text": "Player 2 · Play J♦\nLead the jack of diamonds into the next trick. Watch which high diamonds have already appeared.",
+        "move": {
+          "card": "JD"
+        }
+      }
+    ]
   }
 }

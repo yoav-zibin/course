@@ -1713,7 +1713,11 @@
       "game_ui_rules": "اضغط على إحدى حفرك المميزة لزرع بذورها. تعرض كل حفرة عدد البذور فيها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "ابذر بالتتابع، واسقط في حفرة داخلية فارغة، واحصد العمود المقابل."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "ابذر بالتتابع، واسقط في حفرة داخلية فارغة، واحصد العمود المقابل.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "زرع البذور حول الحفر والتقاط البذور من الجانب الآخر.",
+        "Player 1 · Sow pit 4 with 3 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "اللاعب 1 · ازرع 3 بذور من الحفرة 4\nافرغ حفرة وازرع بذورها واحدة تلو الأخرى. تحدد حفرة الهبوط ما إذا كان البذر مستمرًا.",
+        "Player 2 · Sow pit 17 with 4 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "اللاعب 2 · ازرع 4 بذور من الحفرة 17\nيختار اللاعب الآخر حفرة انطلاق مختلفة. عد إلى الأمام قبل رفع البذور للتنبؤ حيث آخر واحد يهبط.",
+        "Player 1 · Sow pit 9 with 2 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "اللاعب 1 · ازرع 2 بذور من الحفرة 9\nانثر مرة أخرى من اللوحة التي تم تغييرها. تهدف إلى الهبوط الذي يتيح لك جمع البذور عبر منه."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1744,7 +1748,11 @@
       "game_ui_rules": "Tippe auf eine deiner markierten Mulden, um ihre Samen zu säen. Jede Mulde zeigt die Anzahl ihrer Samen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Säe in Staffeln, lande in einer leeren inneren Grube und ernte die Spalte gegenüber."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Säe in Staffeln, lande in einer leeren inneren Grube und ernte die Spalte gegenüber.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "Samen um die Gruben säen und Samen von der gegenüberliegenden Seite einfangen.",
+        "Player 1 · Sow pit 4 with 3 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Spieler 1 · Säe 3 Samen aus Mulde 4\nLeeren Sie eine Grube und säen Sie ihre Samen eins nach dem anderen. Die Landegrube bestimmt, ob die Aussaat weitergeht.",
+        "Player 2 · Sow pit 17 with 4 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Spieler 2 · Säe 4 Samen aus Mulde 17\nDer andere Spieler wählt eine andere Startgrube. Zählt vorwärts, bevor er die Samen hebt, um vorherzusagen, wo der letzte landet.",
+        "Player 1 · Sow pit 9 with 2 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Spieler 1 · Säe 2 Samen aus Mulde 9\nSäen Sie wieder vom veränderten Brett. Ziel für eine Landung, die Sie Samen über sie sammeln können."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1775,7 +1783,11 @@
       "game_ui_rules": "Toca uno de tus hoyos resaltados para sembrar sus semillas. Cada hoyo indica cuántas contiene.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Siembra por relevos, cae en un hoyo interior vacío y cosecha la columna de enfrente."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Siembra por relevos, cae en un hoyo interior vacío y cosecha la columna de enfrente.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "Siembra semillas alrededor de los hoyos y captura semillas del lado opuesto.",
+        "Player 1 · Sow pit 4 with 3 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Jugador 1 · Siembra 3 semillas del hoyo 4\nVacíe un hoyo y siembre sus semillas una por una. El hoyo de aterrizaje determina si la siembra continúa.",
+        "Player 2 · Sow pit 17 with 4 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Jugador 2 · Siembra 4 semillas del hoyo 17\nEl otro jugador elige un hoyo de partida diferente. Cuenta hacia delante antes de levantar las semillas para predecir dónde aterriza el último.",
+        "Player 1 · Sow pit 9 with 2 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Jugador 1 · Siembra 2 semillas del hoyo 9\nSiembra de nuevo desde el tablero cambiado. Apunta a un aterrizaje que te permita recoger semillas a través de él."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1806,7 +1818,11 @@
       "game_ui_rules": "Touchez une de vos cases en surbrillance pour semer ses graines. Chaque case indique son nombre de graines.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Semez en relais, tombez dans un trou intérieur vide et récoltez la colonne d'en face."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Semez en relais, tombez dans un trou intérieur vide et récoltez la colonne d'en face.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "Semer les graines autour des fosses et capturer les graines du côté opposé.",
+        "Player 1 · Sow pit 4 with 3 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Joueur 1 · Semez les 3 graines de la case 4\nVidez une fosse et semez ses graines une par une. La fosse d'atterrissage détermine si les semis continuent.",
+        "Player 2 · Sow pit 17 with 4 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Joueur 2 · Semez les 4 graines de la case 17\nL'autre joueur choisit une fosse de départ différente. Comptez avant de lever les graines pour prédire où le dernier atterrit.",
+        "Player 1 · Sow pit 9 with 2 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Joueur 1 · Semez les 2 graines de la case 9\nSemer à nouveau de la carte changée. Visez un atterrissage qui vous permet de recueillir des graines en face de lui."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1837,7 +1853,11 @@
       "game_ui_rules": "बीज बोने के लिए अपने किसी चमकते गड्ढे पर टैप करें। हर गड्ढा बीजों की मौजूदा गिनती दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "रिले में बोएँ, खाली आंतरिक गड्ढे में गिरें, और सामने का स्तंभ काटें।"
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "रिले में बोएँ, खाली आंतरिक गड्ढे में गिरें, और सामने का स्तंभ काटें।",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "बीजों के चारों ओर सब्जियां उगाएं और विपरीत तरफ से सब्जियों को पकड़ें।",
+        "Player 1 · Sow pit 4 with 3 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "खिलाड़ी 1 · गड्ढे 4 के 3 बीज बोएँ\nएक कटोरे को खाली करें और अपने बीजों को एक-एक करके साफ करें। लैंडिंग पिट यह निर्धारित करता है कि क्या फसल जारी है या नहीं।",
+        "Player 2 · Sow pit 17 with 4 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "खिलाड़ी 2 · गड्ढे 17 के 4 बीज बोएँ\nदूसरे खिलाड़ी एक अलग प्रारंभिक पिट चुनता है। बीज उठाने से पहले आगे की गिनती करें और भविष्यवाणी करें कि अंतिम एक जमीन कहां है।",
+        "Player 1 · Sow pit 9 with 2 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "खिलाड़ी 1 · गड्ढे 9 के 2 बीज बोएँ\nफिर से बदले हुए बोर्ड से बाहर निकलने के लिए। एक लैंडिंग के लिए तैयार करें जिससे आप उसमें से सब्जियों को इकट्ठा कर सकते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1868,7 +1888,11 @@
       "game_ui_rules": "Toque numa das suas casas destacadas para semear. Cada casa mostra a quantidade atual de sementes.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Semeie por revezamento, caia numa cova interior vazia e colha a coluna em frente."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Semeie por revezamento, caia numa cova interior vazia e colha a coluna em frente.",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "Semeie sementes em torno dos poços e capture sementes do lado oposto.",
+        "Player 1 · Sow pit 4 with 3 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "Jogador 1 · Semeie 3 sementes da casa 4\nEsvaziar um poço e semear as suas sementes um por um. O poço de pouso determina se a sementeira continua.",
+        "Player 2 · Sow pit 17 with 4 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "Jogador 2 · Semeie 4 sementes da casa 17\nO outro jogador escolhe um poço de partida diferente. Contar para a frente antes de levantar as sementes para prever onde o último aterrissado.",
+        "Player 1 · Sow pit 9 with 2 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "Jogador 1 · Semeie 2 sementes da casa 9\nSemeie novamente da placa mudada. Aponte para uma aterragem que lhe permita recolher sementes ao longo dela."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1899,7 +1923,11 @@
       "game_ui_rules": "点击属于你的高亮种子坑进行播种。每个坑显示当前的种子数量。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "接力播撒,落入内排空洞,收获对面一列。"
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "接力播撒,落入内排空洞,收获对面一列。",
+        "Sow seeds around the pits and capture seeds from the opposite side.": "围绕坑种种子,从对面种种子。",
+        "Player 1 · Sow pit 4 with 3 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.": "玩家 1 · 播下坑 4 中的 3 粒种子\n空洞的坑,一个一个地种种子。着陆坑决定播种是否继续。",
+        "Player 2 · Sow pit 17 with 4 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.": "玩家 2 · 播下坑 17 中的 4 粒种子\n另一个玩家选择不同的起始坑。 在拔出种子前先向前倒数, 以预测最后一个种子落到哪里 。",
+        "Player 1 · Sow pit 9 with 2 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.": "玩家 1 · 播下坑 9 中的 2 粒种子\n又从换板上种了瞄准着陆 让你从那里收集种子"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1924,5 +1952,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-alemungula"
+  "game_addition_request_id_and_secret": "unpublished-example-alemungula",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Sow seeds around the pits and capture seeds from the opposite side.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Sow pit 4 with 3 seeds\nEmpty a pit and sow its seeds one by one. The landing pit determines whether sowing continues.",
+        "move": {
+          "pit": 3
+        }
+      },
+      {
+        "text": "Player 2 · Sow pit 17 with 4 seeds\nThe other player chooses a different starting pit. Count forward before lifting the seeds to predict where the last one lands.",
+        "move": {
+          "pit": 16
+        }
+      },
+      {
+        "text": "Player 1 · Sow pit 9 with 2 seeds\nSow again from the changed board. Aim for a landing that lets you collect seeds across from it.",
+        "move": {
+          "pit": 8
+        }
+      }
+    ]
+  }
 }

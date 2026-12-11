@@ -641,7 +641,10 @@
       "game_ui_rules": "عندما يظهر اسمك في الدور، اختر «أدِر». تضيف اللعبة حبات الكرز أو تعيدها تلقائيًا. تعرض الدورة الأخيرة اسم اللاعب ونتيجة التدوير وعدد الحبات المضافة أو المعادة. يعرض كل دلو عدد الحبات فيه من أصل 10.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Nine cherries is a terrible time to spill the bucket.": "تسع كرزات وقت فظيع لسكب الدلو."
+        "Nine cherries is a terrible time to spill the bucket.": "تسع كرزات وقت فظيع لسكب الدلو.",
+        "The first player to hold ten cherries in their bucket wins.": "وأول لاعب يمسك عشر كرزات في دلْوه يفوز.",
+        "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "اللاعب 1 · أدِر. تدور لنقل الكرز من الشجرة إلى دلو. يتم فرض النتيجة ، لذلك مشاهدة مجموع دلو بعد كل تدور. طائر · 0.",
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "اللاعب 2 · أدِر. نتيجة الكلب يمكن أن يعود الكرز إلى الشجرة. يفوز دلو كامل ، لذلك يمكن أن تزيل المخاطر التقدم السابق. كلب · 0."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -671,7 +674,10 @@
       "game_ui_rules": "Wenn du am Zug bist, wähle Drehen. Das Spiel fügt Kirschen automatisch hinzu oder legt sie zurück. Der letzte Dreh zeigt den Namen, das Ergebnis und wie viele Kirschen dazugekommen sind oder zurückgelegt wurden. Bei jedem Eimer steht die Anzahl von 10.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Nine cherries is a terrible time to spill the bucket.": "Neun Kirschen sind ein schrecklicher Zeitpunkt, den Eimer umzuwerfen."
+        "Nine cherries is a terrible time to spill the bucket.": "Neun Kirschen sind ein schrecklicher Zeitpunkt, den Eimer umzuwerfen.",
+        "The first player to hold ten cherries in their bucket wins.": "Der erste Spieler mit zehn Kirschen in seinem Eimer gewinnt.",
+        "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "Spieler 1 · Drehen. Drehen, um Kirschen vom Baum in den Eimer zu bewegen. Das Ergebnis wird erzwungen, so beobachten Sie den Eimer insgesamt nach jedem Dreh. Vogel · 0.",
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Spieler 2 · Drehen. Ein Hund Ergebnis kann Kirschen zum Baum zurück. Ein voller Eimer gewinnt, so Gefahren können früher Fortschritt rückgängig machen. Hund · 0."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -701,7 +707,10 @@
       "game_ui_rules": "Cuando sea tu turno, selecciona Girar. El juego añade o devuelve las cerezas automáticamente. El último giro muestra quién giró, qué salió y cuántas cerezas se añadieron o devolvieron. Cada cubo muestra su cuenta sobre 10.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Nine cherries is a terrible time to spill the bucket.": "Nueve cerezas es un momento terrible para volcar el cubo."
+        "Nine cherries is a terrible time to spill the bucket.": "Nueve cerezas es un momento terrible para volcar el cubo.",
+        "The first player to hold ten cherries in their bucket wins.": "El primer jugador que tenga diez cerezas en su cubo gana.",
+        "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "Jugador 1 · Girar. Girar para mover las cerezas del árbol en el cubo. El resultado se fuerza, así que ver el total del cubo después de cada giro. Pájaro · 0.",
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Jugador 2 · Girar. Un resultado perro puede devolver cerezas al árbol. Un cubo lleno gana, por lo que los peligros pueden deshacer el progreso anterior. Perro · 0."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -731,7 +740,10 @@
       "game_ui_rules": "Quand vient votre tour, choisissez Tourner. Le jeu ajoute ou remet les cerises automatiquement. Le dernier tour indique qui a tourné la roue, le résultat et le nombre de cerises ajoutées ou remises. Chaque seau affiche son total sur 10.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Nine cherries is a terrible time to spill the bucket.": "Neuf cerises, c'est un terrible moment pour renverser le seau."
+        "Nine cherries is a terrible time to spill the bucket.": "Neuf cerises, c'est un terrible moment pour renverser le seau.",
+        "The first player to hold ten cherries in their bucket wins.": "Le premier joueur à tenir dix cerises dans son seau gagne.",
+        "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "Joueur 1 · Tourner. Tourner pour déplacer les cerises de l'arbre dans le seau. Le résultat est forcé, alors regardez le seau total après chaque tour. Oiseau · 0.",
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Joueur 2 · Tourner. Un résultat chien peut retourner des cerises à l'arbre. Un seau complet gagne, de sorte que les dangers peuvent annuler les progrès antérieurs. Chien · 0."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -761,7 +773,10 @@
       "game_ui_rules": "जब आपकी बारी आए, घुमाएँ चुनें। खेल अपने आप चेरी बाल्टी में डालता है या पेड़ पर लौटाता है। पिछले घुमाव में खिलाड़ी का नाम, नतीजा और डाली या लौटाई गई चेरी की संख्या दिखती है। हर बाल्टी में 10 में से चेरी की संख्या दिखती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Nine cherries is a terrible time to spill the bucket.": "नौ चेरी पर बाल्टी गिरना सबसे बुरा समय है।"
+        "Nine cherries is a terrible time to spill the bucket.": "नौ चेरी पर बाल्टी गिरना सबसे बुरा समय है।",
+        "The first player to hold ten cherries in their bucket wins.": "जिसकी बाल्टी में पहले दस चेरी हों, वह जीतता है।",
+        "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "खिलाड़ी 1 · घुमाएँ. इस तरह, एक - एक ही बोरी के बाद, उसे पूरी तरह हिलिए । चिड़िया · 0.",
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "खिलाड़ी 2 · घुमाएँ. एक कुत्ते का परिणाम पेड़ के पास लौट सकता है । कुत्ता · 0."
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -791,7 +806,10 @@
       "game_ui_rules": "Quando for a sua vez, selecione Girar. O jogo adiciona ou devolve as cerejas automaticamente. O último giro mostra quem girou, o resultado e quantas cerejas foram adicionadas ou devolvidas. Cada balde mostra o total de cerejas de um máximo de 10.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Nine cherries is a terrible time to spill the bucket.": "Nove cerejas é um momento terrível para entornar o balde."
+        "Nine cherries is a terrible time to spill the bucket.": "Nove cerejas é um momento terrível para entornar o balde.",
+        "The first player to hold ten cherries in their bucket wins.": "O primeiro jogador a ter dez cerejas no seu balde vence.",
+        "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "Jogador 1 · Girar. Gire para mover as cerejas da árvore para o balde. O resultado é forçado, então observe o total do balde após cada giro. Pássaro · 0.",
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "Jogador 2 · Girar. Um resultado de cão pode devolver cerejas para a árvore. Um balde completo ganha, para que os riscos podem desfazer o progresso anterior. Cão · 0."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -821,7 +839,10 @@
       "game_ui_rules": "轮到你时，选择“转盘”。游戏会自动把樱桃放进桶里或放回树上。上次转盘记录会显示玩家、转盘结果以及放进或放回的樱桃数量。每个桶都显示当前数量，最多 10 颗。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Nine cherries is a terrible time to spill the bucket.": "九颗樱桃时打翻桶是最糟的时机。"
+        "Nine cherries is a terrible time to spill the bucket.": "九颗樱桃时打翻桶是最糟的时机。",
+        "The first player to hold ten cherries in their bucket wins.": "谁先在桶里装满十颗樱桃谁获胜。",
+        "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.": "玩家 1 · 转盘. 转动以将樱桃从树上移到桶中。 结果是被迫的, 所以每次转动后看桶子总和 。 小鸟 · 0.",
+        "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.": "玩家 2 · 转盘. 狗的狗结果可以把樱桃还给树。 满桶的胜算, 危险可以让早期的进步化为乌有。 小狗 · 0."
       },
       "client_strings": {
         "draw": "平局。",
@@ -924,5 +945,25 @@
     },
     "ui_code": "const WORDS = {\"title\": \"Hi Ho! Cherry-O\", \"wins\": \"{name} wins!\", \"go_word\": \"Spin\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collection_last\": \"Last spin · {name}\", \"cherry_turn\": \"{name}’s turn\", \"cherry_your_turn\": \"Your turn · {name}\", \"cherry_ended\": \"Match ended\", \"cherry_goal\": \"First to 10 cherries wins!\", \"cherry_buckets\": \"Cherries in each bucket\", \"cherry_pick\": \"Pick {n}\", \"cherry_bird\": \"Bird\", \"cherry_dog\": \"Dog\", \"cherry_spill\": \"Spilled bucket\", \"cherry_result\": \"{face} · {delta}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 16 ? chars.slice(0, 15).join('') + '…' : player.name;\n    });\n    const ongoing = state.status === 'ongoing' && !view.over;\n    const canSpin = ongoing && !state.replay && state.acting_for_player_index === view.seat &&\n      view.options.some(option => option.go === true);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff6e2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, actions: []});\n\n    let status = t('cherry_turn', {name: names[view.seat]});\n    if (view.winner != null) status = t('wins', {name: names[view.winner]});\n    else if (view.draw) status = t('draw');\n    else if (!ongoing) status = t('cherry_ended');\n    else if (canSpin) status = t('cherry_your_turn', {name: names[view.seat]});\n    label('status', status, 16, 12, 24, '#fff0a8');\n\n    if (view.last_result) {\n      const {seat, value, change} = view.last_result;\n      let face = t('cherry_pick', {n: value});\n      if (value === -1) face = t('cherry_bird');\n      else if (value === -2) face = t('cherry_dog');\n      else if (value === -99) face = t('cherry_spill');\n      const delta = change > 0 ? '+' + change : change < 0 ? '−' + Math.abs(change) : '0';\n      label('last', t('collection_last', {name: names[seat]}), 16, 49, 18, '#c2dece');\n      label('result', t('cherry_result', {face, delta}), 16, 75, 22);\n    } else {\n      label('goal', t('cherry_goal'), 16, 55, 20);\n    }\n    label('buckets', t('cherry_buckets'), 16, 111, 17, '#c2dece');\n\n    view.board.forEach((count, seat) => {\n      const y = 135 + seat * 64;\n      const highlighted = ongoing ? seat === view.seat : seat === view.winner;\n      piece('bucket_' + seat, highlighted ? 'active_bucket' : 'bucket', 192, y + 29);\n      label('name_' + seat, names[seat], 24, y + 5, 20);\n      label('count_' + seat, count + ' / 10', 290, y + 5, 20);\n      for (let slot = 0; slot < 10; slot++) {\n        piece('cherry_' + seat + '_' + slot, slot < count ? 'filled' : 'blank', 33 + slot * 35, y + 40);\n      }\n    });\n\n    if (canSpin) scene.controls.push({id: 'go', kind: 'button', label: t('go_word')});\n    return {scene, ...(canSpin && event?.type === 'tap' && event.id === 'go'\n      ? {make_move: {go: true}} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const BUDGET=400;function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function spinNow(ctx){return Math.floor(ctx.random()*MOD)}const MOD=7;const OUTCOMES=[1,2,3,4,-1,-2,-99];const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{board:state.board,seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,last_result:state.last_result??null,plies_left:state.budget-state.plies,options:legalMoves(state)}}};function legalMoves(state){return state.over?[]:[{go:true}]}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-hi_ho_cherry_o"
+  "game_addition_request_id_and_secret": "unpublished-example-hi_ho_cherry_o",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to hold ten cherries in their bucket wins."
+      },
+      {
+        "text": "Player 1 · Spin. Spin to move cherries from the tree into the bucket. The result is forced, so watch the bucket total after each spin. Bird · 0.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "Player 2 · Spin. A dog result can return cherries to the tree. A full bucket wins, so hazards can undo earlier progress. Dog · 0.",
+        "move": {
+          "go": true
+        }
+      }
+    ],
+    "vary_seed": true
+  }
 }

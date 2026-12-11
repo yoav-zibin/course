@@ -3558,7 +3558,10 @@
         "Sedma is a two-player trick game with a 32-card pack: ace, king, queen, jack, 10, 9, 8 and 7 in each suit. You are dealt four cards, and the rest of the pack forms a stock to draw from.": "Sedma es un juego de bazas para dos jugadores con una baraja de 32 cartas: as, rey, dama, jota, 10, 9, 8 y 7 de cada palo. Recibes cuatro cartas y el resto de la baraja forma un mazo del que robar.",
         "Suits do not matter and there is no trump. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led. A seven that is led counts simply as a seven. Any card may be played at any time.": "Los palos no importan y no hay triunfo. Una baza la gana la última carta jugada que iguala el rango de la carta salida, y un siete es comodín: cuenta como el rango salido. Un siete que sale cuenta simplemente como un siete. Se puede jugar cualquier carta en cualquier momento.",
         "After each trick the winner draws first, then the loser, each back up to four cards while the stock lasts. The winner leads the next trick.": "Después de cada baza, el ganador roba primero y luego el perdedor, hasta tener cuatro cartas mientras quede mazo. El ganador sale a la siguiente baza.",
-        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "Los ases y los dieces valen 10 puntos cada uno, y ganar la última baza de una mano suma 10 puntos más: 90 puntos en cada mano. Una partida es de tres manos, y gana el jugador con más puntos en total."
+        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "Los ases y los dieces valen 10 puntos cada uno, y ganar la última baza de una mano suma 10 puntos más: 90 puntos en cada mano. Una partida es de tres manos, y gana el jugador con más puntos en total.",
+        "Player 2 · Play 8♦. Suits do not matter and there is no trump.": "Jugador 2 · Jugar 8♦. Los palos no importan y no hay triunfo.",
+        "Player 1 · Play 9♦. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led.": "Jugador 1 · Jugar 9♦. Una baza la gana la última carta jugada que iguala el rango de la carta salida, y un siete es comodín: cuenta como el rango salido.",
+        "Player 2 · Play 8♣. A seven that is led counts simply as a seven.": "Jugador 2 · Jugar 8♣. Un siete que sale cuenta simplemente como un siete."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3600,7 +3603,10 @@
         "Sedma is a two-player trick game with a 32-card pack: ace, king, queen, jack, 10, 9, 8 and 7 in each suit. You are dealt four cards, and the rest of the pack forms a stock to draw from.": "Sedma est un jeu de plis pour deux joueurs avec un paquet de 32 cartes : as, roi, dame, valet, 10, 9, 8 et 7 dans chaque couleur. Vous recevez quatre cartes, et le reste du paquet forme un talon où piocher.",
         "Suits do not matter and there is no trump. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led. A seven that is led counts simply as a seven. Any card may be played at any time.": "Les couleurs ne comptent pas et il n'y a pas d'atout. Un pli est remporté par la dernière carte jouée de même rang que l'entame, et un sept est un joker : il compte comme le rang entamé. Un sept entamé compte simplement comme un sept. Toute carte peut être jouée à tout moment.",
         "After each trick the winner draws first, then the loser, each back up to four cards while the stock lasts. The winner leads the next trick.": "Après chaque pli, le gagnant pioche d'abord, puis le perdant, chacun jusqu'à quatre cartes tant qu'il reste du talon. Le gagnant entame le pli suivant.",
-        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "Les as et les dix valent 10 points chacun, et remporter le dernier pli d'une donne rapporte 10 points de plus : 90 points dans chaque donne. Une partie compte trois donnes, et le joueur avec le plus de points au total gagne."
+        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "Les as et les dix valent 10 points chacun, et remporter le dernier pli d'une donne rapporte 10 points de plus : 90 points dans chaque donne. Une partie compte trois donnes, et le joueur avec le plus de points au total gagne.",
+        "Player 2 · Play 8♦. Suits do not matter and there is no trump.": "Joueur 2 · Jouer 8♦. Les couleurs ne comptent pas et il n'y a pas d'atout.",
+        "Player 1 · Play 9♦. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led.": "Joueur 1 · Jouer 9♦. Un pli est remporté par la dernière carte jouée de même rang que l'entame, et un sept est un joker : il compte comme le rang entamé.",
+        "Player 2 · Play 8♣. A seven that is led counts simply as a seven.": "Joueur 2 · Jouer 8♣. Un sept entamé compte simplement comme un sept."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3642,7 +3648,10 @@
         "Sedma is a two-player trick game with a 32-card pack: ace, king, queen, jack, 10, 9, 8 and 7 in each suit. You are dealt four cards, and the rest of the pack forms a stock to draw from.": "Sedma ist ein Stichspiel für zwei Spieler mit einem Blatt aus 32 Karten: Ass, König, Dame, Bube, 10, 9, 8 und 7 in jeder Farbe. Du erhältst vier Karten, der Rest des Blatts bildet einen Stapel zum Ziehen.",
         "Suits do not matter and there is no trump. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led. A seven that is led counts simply as a seven. Any card may be played at any time.": "Farben spielen keine Rolle und es gibt keinen Trumpf. Einen Stich gewinnt die letzte gespielte Karte, die denselben Rang wie die ausgespielte Karte hat, und eine Sieben ist ein Joker: Sie zählt als der ausgespielte Rang. Eine ausgespielte Sieben zählt einfach als Sieben. Jede Karte darf jederzeit gespielt werden.",
         "After each trick the winner draws first, then the loser, each back up to four cards while the stock lasts. The winner leads the next trick.": "Nach jedem Stich zieht zuerst der Gewinner, dann der Verlierer, jeder zurück auf vier Karten, solange der Stapel reicht. Der Gewinner spielt zum nächsten Stich aus.",
-        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "Asse und Zehnen zählen je 10 Punkte, und der letzte Stich eines Spiels bringt 10 weitere Punkte: 90 Punkte in jedem Spiel. Eine Partie besteht aus drei Spielen, und der Spieler mit den meisten Punkten insgesamt gewinnt."
+        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "Asse und Zehnen zählen je 10 Punkte, und der letzte Stich eines Spiels bringt 10 weitere Punkte: 90 Punkte in jedem Spiel. Eine Partie besteht aus drei Spielen, und der Spieler mit den meisten Punkten insgesamt gewinnt.",
+        "Player 2 · Play 8♦. Suits do not matter and there is no trump.": "Spieler 2 · 8♦ spielen. Farben spielen keine Rolle und es gibt keinen Trumpf.",
+        "Player 1 · Play 9♦. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led.": "Spieler 1 · 9♦ spielen. Einen Stich gewinnt die letzte gespielte Karte, die denselben Rang wie die ausgespielte Karte hat, und eine Sieben ist ein Joker: Sie zählt als der ausgespielte Rang.",
+        "Player 2 · Play 8♣. A seven that is led counts simply as a seven.": "Spieler 2 · 8♣ spielen. Eine ausgespielte Sieben zählt einfach als Sieben."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3684,7 +3693,10 @@
         "Sedma is a two-player trick game with a 32-card pack: ace, king, queen, jack, 10, 9, 8 and 7 in each suit. You are dealt four cards, and the rest of the pack forms a stock to draw from.": "Sedma é um jogo de vazas para dois jogadores com um baralho de 32 cartas: ás, rei, dama, valete, 10, 9, 8 e 7 em cada naipe. Você recebe quatro cartas, e o restante do baralho forma um monte para comprar.",
         "Suits do not matter and there is no trump. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led. A seven that is led counts simply as a seven. Any card may be played at any time.": "Os naipes não importam e não há trunfo. Uma vaza é vencida pela última carta jogada que iguala o posto da carta inicial, e um sete é curinga: conta como o posto inicial. Um sete jogado como primeira carta conta simplesmente como um sete. Qualquer carta pode ser jogada a qualquer momento.",
         "After each trick the winner draws first, then the loser, each back up to four cards while the stock lasts. The winner leads the next trick.": "Depois de cada vaza, o vencedor compra primeiro e depois o perdedor, cada um de volta a quatro cartas enquanto houver monte. O vencedor inicia a próxima vaza.",
-        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "Ases e dez valem 10 pontos cada, e vencer a última vaza de uma mão marca mais 10 pontos: 90 pontos em cada mão. Uma partida tem três mãos, e o jogador com mais pontos no total vence."
+        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "Ases e dez valem 10 pontos cada, e vencer a última vaza de uma mão marca mais 10 pontos: 90 pontos em cada mão. Uma partida tem três mãos, e o jogador com mais pontos no total vence.",
+        "Player 2 · Play 8♦. Suits do not matter and there is no trump.": "Jogador 2 · Jogar 8♦. Os naipes não importam e não há trunfo.",
+        "Player 1 · Play 9♦. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led.": "Jogador 1 · Jogar 9♦. Uma vaza é vencida pela última carta jogada que iguala o posto da carta inicial, e um sete é curinga: conta como o posto inicial.",
+        "Player 2 · Play 8♣. A seven that is led counts simply as a seven.": "Jogador 2 · Jogar 8♣. Um sete jogado como primeira carta conta simplesmente como um sete."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3726,7 +3738,10 @@
         "Sedma is a two-player trick game with a 32-card pack: ace, king, queen, jack, 10, 9, 8 and 7 in each suit. You are dealt four cards, and the rest of the pack forms a stock to draw from.": "Sedma 是一款双人吃墩游戏，使用 32 张牌：每个花色有 A、K、Q、J、10、9、8 和 7。你会得到四张牌，其余牌组成牌堆供摸牌。",
         "Suits do not matter and there is no trump. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led. A seven that is led counts simply as a seven. Any card may be played at any time.": "花色无关紧要，也没有主牌。一墩由最后打出的、与领出牌点数相同的牌赢得；7 是万能牌：算作领出的点数。领出的 7 就只算作 7。任何时候都可以打出任何牌。",
         "After each trick the winner draws first, then the loser, each back up to four cards while the stock lasts. The winner leads the next trick.": "每墩之后，赢家先摸牌，输家后摸，各自补回四张，直到牌堆摸完。赢家领出下一墩。",
-        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "A 和 10 每张值 10 分，赢下每副牌的最后一墩再得 10 分：每副牌共 90 分。一场比赛共三副牌，总分最高的玩家获胜。"
+        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "A 和 10 每张值 10 分，赢下每副牌的最后一墩再得 10 分：每副牌共 90 分。一场比赛共三副牌，总分最高的玩家获胜。",
+        "Player 2 · Play 8♦. Suits do not matter and there is no trump.": "玩家 2 · 打出 8♦. 花色无关紧要，也没有主牌。",
+        "Player 1 · Play 9♦. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led.": "玩家 1 · 打出 9♦. 一墩由最后打出的、与领出牌点数相同的牌赢得；7 是万能牌：算作领出的点数。",
+        "Player 2 · Play 8♣. A seven that is led counts simply as a seven.": "玩家 2 · 打出 8♣. 领出的 7 就只算作 7。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3768,7 +3783,10 @@
         "Sedma is a two-player trick game with a 32-card pack: ace, king, queen, jack, 10, 9, 8 and 7 in each suit. You are dealt four cards, and the rest of the pack forms a stock to draw from.": "Sedma दो खिलाड़ियों का चाल-खेल है जो 32 पत्तों की गड्डी से खेला जाता है: हर रंग में इक्का, राजा, रानी, गुलाम, 10, 9, 8 और 7। आपको चार पत्ते मिलते हैं, और बाकी गड्डी खींचने के लिए ढेर बनती है।",
         "Suits do not matter and there is no trump. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led. A seven that is led counts simply as a seven. Any card may be played at any time.": "रंगों का कोई महत्व नहीं है और कोई तुरुप नहीं है। चाल उस अंतिम खेले गए पत्ते से जीती जाती है जो चले गए पत्ते के रैंक से मेल खाता है, और सात वाइल्ड है: वह चले गए रैंक के रूप में गिना जाता है। चला गया सात बस सात ही गिना जाता है। कोई भी पत्ता कभी भी खेला जा सकता है।",
         "After each trick the winner draws first, then the loser, each back up to four cards while the stock lasts. The winner leads the next trick.": "हर चाल के बाद विजेता पहले खींचता है, फिर हारने वाला, हर कोई जब तक ढेर रहे चार पत्तों तक वापस भरता है। विजेता अगली चाल चलता है।",
-        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "इक्के और दहके प्रत्येक 10 अंक के हैं, और किसी हाथ की अंतिम चाल जीतने पर 10 अंक और मिलते हैं: हर हाथ में 90 अंक। एक मैच तीन हाथों का होता है, और कुल सबसे अधिक अंकों वाला खिलाड़ी जीतता है।"
+        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "इक्के और दहके प्रत्येक 10 अंक के हैं, और किसी हाथ की अंतिम चाल जीतने पर 10 अंक और मिलते हैं: हर हाथ में 90 अंक। एक मैच तीन हाथों का होता है, और कुल सबसे अधिक अंकों वाला खिलाड़ी जीतता है।",
+        "Player 2 · Play 8♦. Suits do not matter and there is no trump.": "खिलाड़ी 2 · 8♦ खेलें. रंगों का कोई महत्व नहीं है और कोई तुरुप नहीं है।",
+        "Player 1 · Play 9♦. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led.": "खिलाड़ी 1 · 9♦ खेलें. चाल उस अंतिम खेले गए पत्ते से जीती जाती है जो चले गए पत्ते के रैंक से मेल खाता है, और सात वाइल्ड है: वह चले गए रैंक के रूप में गिना जाता है।",
+        "Player 2 · Play 8♣. A seven that is led counts simply as a seven.": "खिलाड़ी 2 · 8♣ खेलें. चला गया सात बस सात ही गिना जाता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -3810,7 +3828,10 @@
         "Sedma is a two-player trick game with a 32-card pack: ace, king, queen, jack, 10, 9, 8 and 7 in each suit. You are dealt four cards, and the rest of the pack forms a stock to draw from.": "Sedma لعبة أكلات للاعبين بمجموعة من 32 ورقة: آس وملك وملكة وجاك و10 و9 و8 و7 في كل لون. تحصل على أربع أوراق، وتشكل بقية المجموعة كومة للسحب.",
         "Suits do not matter and there is no trump. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led. A seven that is led counts simply as a seven. Any card may be played at any time.": "الألوان لا تهم ولا يوجد ورقة رابحة. تُربح الأكلة بآخر ورقة تُلعب وتطابق رتبة الورقة الأولى، والسبعة ورقة برية: تُحسب بالرتبة الأولى. والسبعة التي تُلعب أولًا تُحسب سبعة فحسب. يمكن لعب أي ورقة في أي وقت.",
         "After each trick the winner draws first, then the loser, each back up to four cards while the stock lasts. The winner leads the next trick.": "بعد كل أكلة يسحب الفائز أولًا ثم الخاسر، كلٌّ حتى أربع أوراق ما دامت الكومة باقية. والفائز يبدأ الأكلة التالية.",
-        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "الآسات والعشرات تساوي 10 نقاط لكل منها، وربح الأكلة الأخيرة في التوزيعة يسجل 10 نقاط إضافية: 90 نقطة في كل توزيعة. المباراة ثلاث توزيعات، واللاعب صاحب أكبر مجموع نقاط يفوز."
+        "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins.": "الآسات والعشرات تساوي 10 نقاط لكل منها، وربح الأكلة الأخيرة في التوزيعة يسجل 10 نقاط إضافية: 90 نقطة في كل توزيعة. المباراة ثلاث توزيعات، واللاعب صاحب أكبر مجموع نقاط يفوز.",
+        "Player 2 · Play 8♦. Suits do not matter and there is no trump.": "اللاعب 2 · العب 8♦. الألوان لا تهم ولا يوجد ورقة رابحة.",
+        "Player 1 · Play 9♦. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led.": "اللاعب 1 · العب 9♦. تُربح الأكلة بآخر ورقة تُلعب وتطابق رتبة الورقة الأولى، والسبعة ورقة برية: تُحسب بالرتبة الأولى.",
+        "Player 2 · Play 8♣. A seven that is led counts simply as a seven.": "اللاعب 2 · العب 8♣. والسبعة التي تُلعب أولًا تُحسب سبعة فحسب."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3843,5 +3864,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-sedma"
+  "game_addition_request_id_and_secret": "unpublished-example-sedma",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Aces and tens are worth 10 points each, and winning the last trick of a deal scores 10 more points: 90 points in every deal. A match is three deals, and the player with the most points in total wins."
+      },
+      {
+        "text": "Player 2 · Play 8♦. Suits do not matter and there is no trump.",
+        "move": {
+          "card": "8D"
+        }
+      },
+      {
+        "text": "Player 1 · Play 9♦. A trick is won by the last card played that matches the rank of the card led, and a seven is wild: it counts as the rank led.",
+        "move": {
+          "card": "9D"
+        }
+      },
+      {
+        "text": "Player 2 · Play 8♣. A seven that is led counts simply as a seven.",
+        "move": {
+          "card": "8C"
+        }
+      }
+    ]
+  }
 }

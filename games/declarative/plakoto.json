@@ -220,7 +220,10 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting at opposite ends and moving toward each other. Move one checker per die; doubles give four moves. A lone enemy checker may be pinned by landing on it and cannot move until you leave. Two or more checkers block a point. Use as many dice as possible. Pinning the last checker on the opponent's starting point wins at once if your own starting point is empty. Otherwise bear off all 15 from the final six points first.": "لاعبان لكل منهما 15 حجرًا يبدآن من طرفين متقابلين. حجر لكل نرد، والدبل أربع حركات. الحجر المنفرد للخصم يُثبَّت بالنزول عليه. حجران يغلقان الخانة. استخدم أكبر عدد من الأرقام. تثبيت آخر حجر في خانة بداية الخصم يفوز فورًا إن كانت خانة بدايتك فارغة، وإلا يفوز من يُخرج أحجاره الـ15 أولًا.",
         "How to play": "كيفية اللعب",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "عند دورك اضغط شيئًا مميزًا أو استخدم زرًا. تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "عند دورك اضغط شيئًا مميزًا أو استخدم زرًا. تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
+        "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "حرك جميع الخمسة عشر لعبة الداما إلى المنزل واحملهم قبل الخصم. الهبوط على مدقق واحد معارض دبابيس في مكانه.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "اللاعب 1 · P1: عدد القطع 15 عند النقطة 1 → تحرك 2 إلى النقطة 3. نقل مدقق واحد بعيدا عن كومة البداية لفتح مسار حول اللوحة. يمكن تثبيت مدقق واحد معارض بدلاً من إرساله إلى شريط.",
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "اللاعب 1 · P1: عدد القطع 14 عند النقطة 1 → تحرك 1 إلى النقطة 2. استخدام يموت الآخر على المدقق الثاني. الانتشار يخلق المزيد من الخيارات ولكن يمكن أن يترك مدقق وحيد يتعرض لدبابيس."
       }
     },
     "de": {
@@ -267,7 +270,10 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting at opposite ends and moving toward each other. Move one checker per die; doubles give four moves. A lone enemy checker may be pinned by landing on it and cannot move until you leave. Two or more checkers block a point. Use as many dice as possible. Pinning the last checker on the opponent's starting point wins at once if your own starting point is empty. Otherwise bear off all 15 from the final six points first.": "2 Spieler mit je 15 Steinen von entgegengesetzten Enden. Ein Stein pro Würfel; Pasch gibt vier Züge. Ein einzelner Gegnerstein kann festgesetzt werden. Zwei Steine sperren. Möglichst alle Würfel nutzen. Wird der letzte Stein am gegnerischen Start festgesetzt und dein Start ist leer, gewinnst du. Sonst gewinnt, wer zuerst alle 15 auswürfelt.",
         "How to play": "So wird gespielt",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Wenn du dran bist, tippe auf etwas Markiertes oder eine Taste. Die Partie endet von selbst und der Sieger steht oben."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Wenn du dran bist, tippe auf etwas Markiertes oder eine Taste. Die Partie endet von selbst und der Sieger steht oben.",
+        "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "Bewegt alle fünfzehn Dame nach Hause und gebt sie vor dem Gegner ab. Landung auf einem einsamen gegnerischen Dame pins it in place.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "Spieler 1 · P1: 15 auf Feld 1 → Mit 2 auf Feld 3 ziehen. Bewegen Sie einen Checker vom Startstapel weg, um eine Route um das Board zu öffnen. Ein einsamer gegnerischer Checker kann statt an eine Bar gepinnt werden.",
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Spieler 1 · P1: 14 auf Feld 1 → Mit 1 auf Feld 2 ziehen. Verwenden Sie den anderen sterben auf einem zweiten Checker. Ausbreiten schafft mehr Möglichkeiten, aber kann eine einsame Checker einem Pin ausgesetzt lassen."
       }
     },
     "es": {
@@ -314,7 +320,10 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting at opposite ends and moving toward each other. Move one checker per die; doubles give four moves. A lone enemy checker may be pinned by landing on it and cannot move until you leave. Two or more checkers block a point. Use as many dice as possible. Pinning the last checker on the opponent's starting point wins at once if your own starting point is empty. Otherwise bear off all 15 from the final six points first.": "2 jugadores con 15 fichas que salen de extremos opuestos. Una ficha por dado; los dobles dan cuatro. Una ficha rival sola puede inmovilizarse cayendo encima. Dos o más bloquean. Usa todos los dados posibles. Inmovilizar la última ficha en la salida rival gana si tu salida está vacía. Si no, gana quien saque primero las 15.",
         "How to play": "Cómo jugar",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "En tu turno, toca algo resaltado o usa un botón. La partida termina sola y el ganador aparece arriba."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "En tu turno, toca algo resaltado o usa un botón. La partida termina sola y el ganador aparece arriba.",
+        "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "Mueva las quince damas a casa y llévelos a cabo antes de que el oponente. Aterrizando en un solitario contra el damas pins en su lugar.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "Jugador 1 · P1: 15 en el punto 1 → Avanza 2 al punto 3. Aleja una ficha de la pila de inicio para abrir una ruta alrededor del tablero. Una sola contrapuesta puede ser clavada en lugar de ser enviada a una barra.",
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Jugador 1 · P1: 14 en el punto 1 → Avanza 1 al punto 2. Usar el otro morir en una segunda verificación. Extenderse crea más opciones, pero puede dejar un solo chequeo expuesto a un alfiler."
       }
     },
     "fr": {
@@ -361,7 +370,10 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting at opposite ends and moving toward each other. Move one checker per die; doubles give four moves. A lone enemy checker may be pinned by landing on it and cannot move until you leave. Two or more checkers block a point. Use as many dice as possible. Pinning the last checker on the opponent's starting point wins at once if your own starting point is empty. Otherwise bear off all 15 from the final six points first.": "2 joueurs, 15 pions, partant des extrémités opposées. Un pion par dé ; les doubles donnent quatre coups. Un pion adverse seul peut être bloqué en s'y posant. Deux pions ferment une case. Utilisez le plus de dés possible. Bloquer le dernier pion sur le départ adverse gagne si votre départ est vide. Sinon, sortez vos 15 pions en premier.",
         "How to play": "Comment jouer",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "À votre tour, touchez un élément en surbrillance ou un bouton. La partie se termine seule et le gagnant s'affiche en haut."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "À votre tour, touchez un élément en surbrillance ou un bouton. La partie se termine seule et le gagnant s'affiche en haut.",
+        "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "Déplacez les quinze checkers à la maison et les supporter avant l'adversaire. Débarquer sur un seul checker adverse les épingles en place.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "Joueur 1 · P1 : 15 sur la flèche 1 → Avancer de 2 vers la flèche 3. Déplacez un vérificateur loin de la pile de départ pour ouvrir une route autour du tableau. Un vérificateur seul adverse peut être épinglé plutôt que envoyé à une barre.",
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Joueur 1 · P1 : 14 sur la flèche 1 → Avancer de 1 vers la flèche 2. Utilisez l'autre matrice sur un second vérificateur. La propagation crée plus de choix, mais peut laisser un vérificateur seul exposé à une broche."
       }
     },
     "hi": {
@@ -408,7 +420,10 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting at opposite ends and moving toward each other. Move one checker per die; doubles give four moves. A lone enemy checker may be pinned by landing on it and cannot move until you leave. Two or more checkers block a point. Use as many dice as possible. Pinning the last checker on the opponent's starting point wins at once if your own starting point is empty. Otherwise bear off all 15 from the final six points first.": "2 खिलाड़ी, 15-15 गोटियाँ, विपरीत सिरों से। हर पासे से एक चाल; डबल पर चार। अकेली विरोधी गोटी पर बैठकर उसे दबा सकते हैं। दो गोटियाँ खाना रोकती हैं। जितने हो सकें पासे चलें। आपका शुरुआती खाना खाली हो और विरोधी के शुरुआती खाने की आखिरी गोटी दब जाए तो तुरंत जीत। वरना पहले सभी 15 निकालें।",
         "How to play": "कैसे खेलें",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "आपकी बारी पर कोई चमकती चीज़ या बटन दबाएँ। खेल अपने आप खत्म होता है और विजेता ऊपर दिखता है।"
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "आपकी बारी पर कोई चमकती चीज़ या बटन दबाएँ। खेल अपने आप खत्म होता है और विजेता ऊपर दिखता है।",
+        "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "एक अकेला चेक पिन पर ज़मीन डालना",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "खिलाड़ी 1 · P1: खाने 1 पर 15 गोटियाँ → 2 चलकर खाने 3 पर जाएँ. एक चेक चेक बोर्ड के चारों ओर एक मार्ग खोलने के लिए एक रास्ते से दूसरे को हटाता है. एक अकेला चेक का विरोध किया जा सकता है, बजाय एक बार में भेजे जाने के बजाय.",
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "खिलाड़ी 1 · P1: खाने 1 पर 14 गोटियाँ → 1 चलकर खाने 2 पर जाएँ. दूसरे जाँच - पड़ताल के लिए दूसरे जाँच का इस्तेमाल कीजिए ।"
       }
     },
     "pt": {
@@ -455,7 +470,10 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting at opposite ends and moving toward each other. Move one checker per die; doubles give four moves. A lone enemy checker may be pinned by landing on it and cannot move until you leave. Two or more checkers block a point. Use as many dice as possible. Pinning the last checker on the opponent's starting point wins at once if your own starting point is empty. Otherwise bear off all 15 from the final six points first.": "2 jogadores com 15 peças, saindo de pontas opostas. Uma peça por dado; duplos dão quatro. Uma peça adversária sozinha pode ser presa. Duas bloqueiam. Use o máximo de dados. Prender a última peça na saída adversária vence se a sua saída estiver vazia. Senão, vence quem retirar as 15 primeiro.",
         "How to play": "Como jogar",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Na sua vez, toque em algo destacado ou num botão. A partida termina sozinha e o vencedor aparece no topo."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Na sua vez, toque em algo destacado ou num botão. A partida termina sozinha e o vencedor aparece no topo.",
+        "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "Mova todos os quinze damas para casa e levá-los fora antes do oponente. Aterrissando em um solitário damas oposto pins no lugar.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "Jogador 1 · P1: 15 na casa 1 → Avance 2 até à casa 3. Mova um verificador para longe da pilha inicial para abrir uma rota ao redor do quadro. Um verificador solitário oposto pode ser pinned em vez de enviado para uma barra.",
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "Jogador 1 · P1: 14 na casa 1 → Avance 1 até à casa 2. Use o outro morrer em um segundo checker. Espalhar cria mais opções, mas pode deixar um checker solitário exposto a um pino."
       }
     },
     "zh": {
@@ -502,7 +520,10 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting at opposite ends and moving toward each other. Move one checker per die; doubles give four moves. A lone enemy checker may be pinned by landing on it and cannot move until you leave. Two or more checkers block a point. Use as many dice as possible. Pinning the last checker on the opponent's starting point wins at once if your own starting point is empty. Otherwise bear off all 15 from the final six points first.": "2人各15子，从两端出发相向而行。每个骰子走一子，对子可走四次。落在单个敌子上可将其压住，直到你离开。两子以上封点。须尽量用完点数。若你起点已空而压住对方起点最后一子则立即获胜；否则先全部移出15子者胜。",
         "How to play": "玩法",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "轮到你时，点击高亮内容或使用按钮。比赛自动结束，胜者显示在顶部。"
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "轮到你时，点击高亮内容或使用按钮。比赛自动结束，胜者显示在顶部。",
+        "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place.": "将所有十五个棋手都带回家,在对手面前把它们拿下来。 滑到一个单人对决的棋手的针上, 将它固定在位置上。",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.": "玩家 1 · P1在第1点有15枚棋子 → 用2走到第3点. 将一个棋盘移出起始堆栈, 打开棋盘周围的路线。 单对棋盘可以被钉住, 而不是被寄到酒吧 。",
+        "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.": "玩家 1 · P1在第1点有14枚棋子 → 用1走到第2点. 使用另一个在第二个检查器上死亡。 分散出来可以创造更多选择, 但可以让单人检查器暴露在针上 。"
       }
     }
   },
@@ -4330,5 +4351,26 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Move all fifteen checkers home and bear them off before the opponent. Landing on a lone opposing checker pins it in place."
+      },
+      {
+        "text": "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Move one checker away from the starting stack to open a route around the board. A lone opposing checker can be pinned rather than sent to a bar.",
+        "move": {
+          "from": 0,
+          "die": 2
+        }
+      },
+      {
+        "text": "Player 1 · P1: 14 at point 1 → Move 1 to point 2. Use the other die on a second checker. Spreading out creates more choices but can leave a lone checker exposed to a pin.",
+        "move": {
+          "from": 0,
+          "die": 1
+        }
+      }
+    ]
   }
 }

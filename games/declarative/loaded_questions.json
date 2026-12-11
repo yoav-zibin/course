@@ -2209,7 +2209,11 @@
       "game_ui_rules": "من 2 إلى 4 لاعبين، جولتان لكل لاعب. في كل جولة يكون لاعب هو الهدف ويجيب أولًا سرًا عن السؤال ذي الخيارين. ثم يخمّن اللاعبون الآخرون بترتيب المقاعد إجابته. يكسب كل من خمّن صحيحًا نقطة؛ ويكسب الهدف نقطة عن كل لاعب أخطأ. بعد كل الجولات تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "One player secretly answers a question and the others guess the answer; know your friends to score.": "يجيب لاعب سرًا عن سؤال ويخمّن الآخرون إجابته؛ اعرف أصدقاءك لتحصل على النقاط."
+        "One player secretly answers a question and the others guess the answer; know your friends to score.": "يجيب لاعب سرًا عن سؤال ويخمّن الآخرون إجابته؛ اعرف أصدقاءك لتحصل على النقاط.",
+        "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "توقع إجابة سرية للاعب آخر لكسب نقطة. يكسب اللاعب الذي يجيب نقطة لكل توقع خاطئ.",
+        "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "اللاعب 1 · كلب\nاختر كلبًا كإجابة سرية. يرى اللاعب التالي السؤال وخياراته ولكن ليس هذا الخيار.",
+        "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "اللاعب 2 · كلب\nتخمين كلب. يطابق الإجابة السرية ، لذلك يحصل التخمين على نقطة.",
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "اللاعب 2 · في مدينة كبيرة\nتبديل الأدوار. يختار لاعب الرد الجديد مدينة كبيرة ، ويضع تنبؤًا جديدًا."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2281,7 +2285,11 @@
       "game_ui_rules": "2 bis 4 Spieler, zwei Runden pro Spieler. In jeder Runde ist ein Spieler das Ziel und beantwortet die Frage mit zwei Optionen zuerst heimlich. Danach raten die anderen in der Reihenfolge der Plätze seine Antwort. Jeder richtig Ratende erhält 1 Punkt; das Ziel erhält 1 Punkt für jeden falsch Ratenden. Nach allen Runden gewinnt die höchste Punktzahl; bei Gleichstand teilen sich die Spieler den Sieg.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "One player secretly answers a question and the others guess the answer; know your friends to score.": "Ein Spieler beantwortet heimlich eine Frage und die anderen raten die Antwort; kenne deine Freunde, um zu punkten."
+        "One player secretly answers a question and the others guess the answer; know your friends to score.": "Ein Spieler beantwortet heimlich eine Frage und die anderen raten die Antwort; kenne deine Freunde, um zu punkten.",
+        "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "Vorhersage der geheimen Antwort eines anderen Spielers, um einen Punkt zu verdienen. Der Spieler, der antwortet, verdient einen Punkt für jede falsche Vorhersage.",
+        "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "Spieler 1 · Einen Hund\nWählen Sie einen Hund als geheime Antwort. Der nächste Spieler sieht die Frage und seine Optionen, aber nicht diese Wahl.",
+        "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "Spieler 2 · Einen Hund\nSchätze einen Hund. Es stimmt mit der geheimen Antwort überein, also bekommt der Ratgeber einen Punkt.",
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Spieler 2 · In einer Großstadt\nDie Rollen wechseln. Der neue Antwortspieler wählt eine große Stadt und stellt eine neue Vorhersage auf."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2353,7 +2361,11 @@
       "game_ui_rules": "De 2 a 4 jugadores, dos rondas por jugador. En cada ronda un jugador es el objetivo y responde primero en secreto a la pregunta de dos opciones. Después, los demás, por orden de asiento, adivinan su respuesta. Cada acertante gana 1 punto; el objetivo gana 1 punto por cada jugador que falle. Tras todas las rondas gana la puntuación más alta; los empates comparten la victoria.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "One player secretly answers a question and the others guess the answer; know your friends to score.": "Un jugador responde en secreto a una pregunta y los demás adivinan la respuesta; conoce a tus amigos para puntuar."
+        "One player secretly answers a question and the others guess the answer; know your friends to score.": "Un jugador responde en secreto a una pregunta y los demás adivinan la respuesta; conoce a tus amigos para puntuar.",
+        "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "Predecir la respuesta secreta de otro jugador para ganar un punto. El jugador que responde gana un punto para cada predicción equivocada.",
+        "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "Jugador 1 · Un perro\nElige un perro como respuesta secreta. El siguiente jugador ve la pregunta y sus opciones, pero no esta opción.",
+        "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "Jugador 2 · Un perro\nAdivina un perro. Coincide con la respuesta secreta, por lo que el adivinante consigue un punto.",
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Jugador 2 · En una gran ciudad\nLos papeles cambian. El nuevo contestador elige una gran ciudad, estableciendo una nueva predicción."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2425,7 +2437,11 @@
       "game_ui_rules": "2 à 4 joueurs, deux manches par joueur. À chaque manche, un joueur est la cible et répond d'abord en secret à la question à deux options. Puis les autres, dans l'ordre des sièges, devinent sa réponse. Chaque joueur qui devine juste marque 1 point ; la cible marque 1 point par joueur qui se trompe. Après toutes les manches, le meilleur score gagne ; les égalités partagent la victoire.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "One player secretly answers a question and the others guess the answer; know your friends to score.": "Un joueur répond en secret à une question et les autres devinent sa réponse ; connaissez vos amis pour marquer."
+        "One player secretly answers a question and the others guess the answer; know your friends to score.": "Un joueur répond en secret à une question et les autres devinent sa réponse ; connaissez vos amis pour marquer.",
+        "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "Prévoyez la réponse secrète d'un autre joueur pour gagner un point. Le joueur répondant gagne un point pour chaque fausse prédiction.",
+        "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "Joueur 1 · Un chien\nChoisissez un chien comme la réponse secrète. Le prochain joueur voit la question et ses options mais pas ce choix.",
+        "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "Joueur 2 · Un chien\nDevine un chien. Ça correspond à la réponse secrète, donc le devin a un point.",
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Joueur 2 · Dans une grande ville\nLes rôles changent. Le nouveau répondeur choisit une grande ville, mettant en place une nouvelle prédiction."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2497,7 +2513,11 @@
       "game_ui_rules": "2 से 4 खिलाड़ी, हर खिलाड़ी के लिए दो राउंड। हर राउंड में एक खिलाड़ी लक्ष्य होता है और पहले गुप्त रूप से दो विकल्पों वाले प्रश्न का उत्तर देता है। फिर बाक़ी खिलाड़ी सीट के क्रम में उसके उत्तर का अनुमान लगाते हैं। हर सही अनुमान लगाने वाले को 1 अंक मिलता है; हर ग़लत अनुमान लगाने वाले पर लक्ष्य को 1 अंक मिलता है। सब राउंड के बाद सबसे ऊँचा अंक जीतता है; बराबरी पर जीत साझा होती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "One player secretly answers a question and the others guess the answer; know your friends to score.": "एक खिलाड़ी गुप्त रूप से प्रश्न का उत्तर देता है और बाक़ी उसका अनुमान लगाते हैं; अंक पाने के लिए अपने दोस्तों को जानें।"
+        "One player secretly answers a question and the others guess the answer; know your friends to score.": "एक खिलाड़ी गुप्त रूप से प्रश्न का उत्तर देता है और बाक़ी उसका अनुमान लगाते हैं; अंक पाने के लिए अपने दोस्तों को जानें।",
+        "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "एक अंक प्राप्त करने के लिए दूसरे खिलाड़ी के गुप्त जवाब का अनुमान लगाएं। जवाब देने वाला खिलाड़ी हर गलत भविष्यवाणी के लिए एक अंक कमाता है।",
+        "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "खिलाड़ी 1 · कुत्ता\nकुत्ते को गुप्त जवाब के रूप में चुनें। अगले खिलाड़ी सवाल और इसके विकल्पों को देखता है लेकिन यह विकल्प नहीं है।",
+        "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "खिलाड़ी 2 · कुत्ता\nएक कुत्ते की कल्पना करें। यह गुप्त जवाब से मेल खाता है, इसलिए मेहमान एक बिंदु प्राप्त करता है।",
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "खिलाड़ी 2 · किसी बड़े शहर में\nभूमिकाएं बदलती हैं। नया जवाब देने वाला खिलाड़ी एक बड़ा शहर चुनता है, एक नई भविष्यवाणी स्थापित करता है।"
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2569,7 +2589,11 @@
       "game_ui_rules": "De 2 a 4 jogadores, duas rondas por jogador. Em cada ronda um jogador é o alvo e responde primeiro em segredo à pergunta de duas opções. Depois os outros, pela ordem dos assentos, adivinham a resposta. Cada jogador que acertar marca 1 ponto; o alvo marca 1 ponto por cada jogador que errar. Depois de todas as rondas ganha a pontuação mais alta; os empates partilham a vitória.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "One player secretly answers a question and the others guess the answer; know your friends to score.": "Um jogador responde em segredo a uma pergunta e os outros adivinham a resposta; conheça os seus amigos para pontuar."
+        "One player secretly answers a question and the others guess the answer; know your friends to score.": "Um jogador responde em segredo a uma pergunta e os outros adivinham a resposta; conheça os seus amigos para pontuar.",
+        "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "Prevê a resposta secreta de outro jogador para ganhar um ponto. O jogador que responde ganha um ponto para cada previsão errada.",
+        "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "Jogador 1 · Um cão\nEscolha um cão como a resposta secreta. O próximo jogador vê a pergunta e suas opções, mas não esta escolha.",
+        "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "Jogador 2 · Um cão\nAdivinha um cão. Corresponde à resposta secreta, então o adivinho tem razão.",
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "Jogador 2 · Numa grande cidade\nOs papéis mudam. O novo jogador respondente escolhe uma cidade grande, configurando uma nova previsão."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2641,7 +2665,11 @@
       "game_ui_rules": "2到4名玩家，每位玩家当两轮目标。每轮有一名玩家作为目标，先秘密回答这道两选项的问题。然后其他玩家按座位顺序猜测目标的答案。猜对的玩家各得1分；每有一位玩家猜错，目标得1分。所有轮次结束后得分最高者获胜；平局时共同获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "One player secretly answers a question and the others guess the answer; know your friends to score.": "一名玩家秘密回答问题，其他人猜他的答案；了解朋友才能得分。"
+        "One player secretly answers a question and the others guess the answer; know your friends to score.": "一名玩家秘密回答问题，其他人猜他的答案；了解朋友才能得分。",
+        "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.": "预测另一个玩家的秘密答案以获得一个点。 回答的玩家为每个错误的预测赢得一个点 。",
+        "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.": "玩家 1 · 狗\n选择狗作为秘密答案。 下一个玩家会看到问题及其选项, 但不会看到此选项 。",
+        "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.": "玩家 2 · 狗\n猜猜看一只狗。与秘密答案吻合 所以猜算者有分数",
+        "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.": "玩家 2 · 在大城市\n角色转换。 新的应答播放器选择一个大城市, 设置新的预测 。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2707,5 +2735,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-loaded_questions"
+  "game_addition_request_id_and_secret": "unpublished-example-loaded_questions",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Predict another player's secret answer to earn a point. The player answering earns a point for each wrong prediction.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · A dog\nChoose a dog as the secret answer. The next player sees the question and its options but not this choice.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 2 · A dog\nGuess a dog. It matches the secret answer, so the guesser gets a point.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 2 · In a big city\nThe roles switch. The new answering player chooses a big city, setting up a new prediction.",
+        "move": {
+          "pick": 0
+        }
+      }
+    ]
+  }
 }

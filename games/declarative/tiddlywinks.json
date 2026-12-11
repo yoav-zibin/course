@@ -2476,7 +2476,11 @@
       "game_ui_rules": "اضغط على قرص مميز ثم على خانة هبوط مميزة. يمكنك أيضًا سحب القرص المختار إلى خانة صالحة. تدخل الأقراص في الكأس عند الوصول إلى الوسط. طابق الرمزين ● و◆ مع النتيجة، واقرأ الرقم الصغير لمعرفة ارتفاع الكومة.",
       "tutorial_strings": {
         "Flick a wink the right distance in the right direction and drop it in the pot.": "اقذف قرصاً بالمسافة الصحيحة في الاتجاه الصحيح وأسقطه في الكأس.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The first player to pot all four winks wins.": "وأول لاعب يُدخل أقراصه الأربعة كلها في الكأس يفوز.",
+        "Player 1 · Flick P1’s wink at C1 (stack: 1) → A3 ↖ ×2. Flick the wink toward the center cup, choosing both direction and power. Landing exactly in the cup is what pots it. ● P1 landed on A3.": "اللاعب 1 · اقذف قرص P1 في C1 (عدد الأقراص في الكومة: 1) → 2× ↖ A3. انقر على الغمزة باتجاه الكأس المركزي ، واختيار كل من الاتجاه والقوة. الهبوط بالضبط في الكأس هو ما يقضم عليه. ● هبط P1 في A3.",
+        "Player 2 · Flick P2’s wink at C7 (stack: 1) → A7 ← ×2. The opponent takes a separate shot from the other side. A missed shot changes the wink’s starting position for its next attempt. P2 landed on A7.": "اللاعب 2 · اقذف قرص P2 في C7 (عدد الأقراص في الكومة: 1) → 2× ← A7. يأخذ الخصم لقطة منفصلة من الجانب الآخر. تغير اللقطة المفقودة موضع بداية الغمزة لمحاولتها التالية. هبط P2 في A7.",
+        "Player 1 · Flick P1’s wink at A3 (stack: 1) → C1 ↘ ×2. Land anywhere else and your wink ends up on top of the pile there — and a wink with another wink on top of it is squashed: it cannot be flicked until it is uncovered again.": "اللاعب 1 · اقذف قرص P1 في A3 (عدد الأقراص في الكومة: 1) → 2× ↘ C1. وإن سقط في مكان آخر انتهى قرصك فوق الكومة هناك — والقرص الذي فوقه قرص آخر ينسحق: فلا يمكن قذفه حتى يُكشف من جديد."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -2513,7 +2517,11 @@
       "game_ui_rules": "Tippe auf ein markiertes Plättchen und dann auf ein markiertes Zielfeld. Du kannst das gewählte Plättchen auch auf ein gültiges Feld ziehen. Auf dem Mittelfeld wird es versenkt. ● und ◆ ordnen die Punktestände zu. Die kleine Zahl zeigt die Stapelhöhe.",
       "tutorial_strings": {
         "Flick a wink the right distance in the right direction and drop it in the pot.": "Schnippe ein Plättchen mit der richtigen Stärke in die richtige Richtung und versenke es im Becher.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "The first player to pot all four winks wins.": "Wer zuerst alle vier Plättchen versenkt, gewinnt.",
+        "Player 1 · Flick P1’s wink at C1 (stack: 1) → A3 ↖ ×2. Flick the wink toward the center cup, choosing both direction and power. Landing exactly in the cup is what pots it. ● P1 landed on A3.": "Spieler 1 · P1s Plättchen auf C1 schnippen (Stapel: 1) → A3 ↖ ×2. Flicken Sie die Augenzwinkern in Richtung der Mitte Tasse, wählen Sie beide Richtung und Macht. Landing genau in der Tasse ist, was sie töpft. ● P1 landete auf A3.",
+        "Player 2 · Flick P2’s wink at C7 (stack: 1) → A7 ← ×2. The opponent takes a separate shot from the other side. A missed shot changes the wink’s starting position for its next attempt. P2 landed on A7.": "Spieler 2 · P2s Plättchen auf C7 schnippen (Stapel: 1) → A7 ← ×2. Der Gegner nimmt einen separaten Schuss von der anderen Seite. Ein verpasster Schuss ändert die Startposition der Augenwinke für den nächsten Versuch. P2 landete auf A7.",
+        "Player 1 · Flick P1’s wink at A3 (stack: 1) → C1 ↘ ×2. Land anywhere else and your wink ends up on top of the pile there — and a wink with another wink on top of it is squashed: it cannot be flicked until it is uncovered again.": "Spieler 1 · P1s Plättchen auf A3 schnippen (Stapel: 1) → C1 ↘ ×2. Landet es anderswo, liegt es oben auf dem dortigen Stapel — und ein Plättchen mit einem anderen darüber ist gequetscht: Es kann nicht geschnippt werden, bis es wieder frei liegt."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -2550,7 +2558,11 @@
       "game_ui_rules": "Toca una ficha resaltada y luego una casilla de destino marcada. También puedes arrastrar la ficha seleccionada a una casilla válida. La copa central la recibe. Los símbolos ● y ◆ identifican a cada jugador y el número pequeño indica la altura de la pila.",
       "tutorial_strings": {
         "Flick a wink the right distance in the right direction and drop it in the pot.": "Lanza una ficha la distancia justa en la dirección justa y déjala en la copa.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The first player to pot all four winks wins.": "Gana el primer jugador que emboque sus cuatro fichas.",
+        "Player 1 · Flick P1’s wink at C1 (stack: 1) → A3 ↖ ×2. Flick the wink toward the center cup, choosing both direction and power. Landing exactly in the cup is what pots it. ● P1 landed on A3.": "Jugador 1 · Lanza la ficha de P1 en C1 (pila: 1) → A3 ↖ ×2. Arrojar el guiño hacia la taza central, eligiendo tanto la dirección como la potencia. Aterrizar exactamente en la taza es lo que lo hace. ● P1 cayó en A3.",
+        "Player 2 · Flick P2’s wink at C7 (stack: 1) → A7 ← ×2. The opponent takes a separate shot from the other side. A missed shot changes the wink’s starting position for its next attempt. P2 landed on A7.": "Jugador 2 · Lanza la ficha de P2 en C7 (pila: 1) → A7 ← ×2. El oponente toma un tiro separado del otro lado. Un disparo fallido cambia la posición de inicio del guiño para su próximo intento. P2 cayó en A7.",
+        "Player 1 · Flick P1’s wink at A3 (stack: 1) → C1 ↘ ×2. Land anywhere else and your wink ends up on top of the pile there — and a wink with another wink on top of it is squashed: it cannot be flicked until it is uncovered again.": "Jugador 1 · Lanza la ficha de P1 en A3 (pila: 1) → C1 ↘ ×2. Si cae en otro sitio, tu ficha termina encima de la pila de allí — y una ficha con otra encima queda aplastada: no puede lanzarse hasta quedar descubierta de nuevo."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -2587,7 +2599,11 @@
       "game_ui_rules": "Touchez un jeton en surbrillance, puis une case marquée. Vous pouvez aussi faire glisser le jeton choisi sur une case autorisée. La case centrale est le pot. Les symboles ● et ◆ correspondent aux scores et le petit nombre indique la hauteur de la pile.",
       "tutorial_strings": {
         "Flick a wink the right distance in the right direction and drop it in the pot.": "Propulsez une puce à la bonne distance dans la bonne direction et déposez-la dans la coupe.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "The first player to pot all four winks wins.": "Le premier joueur à empoter ses quatre puces gagne.",
+        "Player 1 · Flick P1’s wink at C1 (stack: 1) → A3 ↖ ×2. Flick the wink toward the center cup, choosing both direction and power. Landing exactly in the cup is what pots it. ● P1 landed on A3.": "Joueur 1 · Propulser le jeton de P1 en C1 (pile : 1) → A3 ↖ ×2. Flick le clin d'oeil vers la tasse centrale, en choisissant à la fois la direction et la puissance. Débarquer exactement dans la tasse est ce qui pots il. ● P1 a atterri en A3.",
+        "Player 2 · Flick P2’s wink at C7 (stack: 1) → A7 ← ×2. The opponent takes a separate shot from the other side. A missed shot changes the wink’s starting position for its next attempt. P2 landed on A7.": "Joueur 2 · Propulser le jeton de P2 en C7 (pile : 1) → A7 ← ×2. L'adversaire prend un tir séparé de l'autre côté. Un tir manqué change la position de départ du clin d'oeil pour sa prochaine tentative. P2 a atterri en A7.",
+        "Player 1 · Flick P1’s wink at A3 (stack: 1) → C1 ↘ ×2. Land anywhere else and your wink ends up on top of the pile there — and a wink with another wink on top of it is squashed: it cannot be flicked until it is uncovered again.": "Joueur 1 · Propulser le jeton de P1 en A3 (pile : 1) → C1 ↘ ×2. Tombez ailleurs et votre puce finit au sommet de la pile locale — et une puce recouverte d'une autre est écrasée : elle ne peut plus être propulsée tant qu'elle n'est pas redécouverte."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -2624,7 +2640,11 @@
       "game_ui_rules": "चमकती गोटी पर टैप करें, फिर चिह्नित खाने पर। आप चुनी हुई गोटी को किसी वैध खाने पर खींचकर भी छोड़ सकते हैं। बीच के खाने में गोटी कप में जाती है। ● और ◆ को स्कोर से मिलाएँ। छोटा अंक ढेर की ऊँचाई दिखाता है।",
       "tutorial_strings": {
         "Flick a wink the right distance in the right direction and drop it in the pot.": "एक विंक को सही दूरी पर सही दिशा में उछालें और उसे कप में डालें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The first player to pot all four winks wins.": "जो खिलाड़ी सबसे पहले अपने चारों विंक्स कप में डाले, वह जीतता है।",
+        "Player 1 · Flick P1’s wink at C1 (stack: 1) → A3 ↖ ×2. Flick the wink toward the center cup, choosing both direction and power. Landing exactly in the cup is what pots it. ● P1 landed on A3.": "खिलाड़ी 1 · C1 पर P1 की गोटी उछालें (ढेर: 1) → A3 ↖ ×2. कटोरे में ठीक उसी तरह से ज़मीन - जायदाद की तलाश में रहना है । ● P1 की गोटी A3 पर उतरी.",
+        "Player 2 · Flick P2’s wink at C7 (stack: 1) → A7 ← ×2. The opponent takes a separate shot from the other side. A missed shot changes the wink’s starting position for its next attempt. P2 landed on A7.": "खिलाड़ी 2 · C7 पर P2 की गोटी उछालें (ढेर: 1) → A7 ← ×2. एक चूकी शॉट ने अगली कोशिश के लिए अपनी अगली गोली से शुरू की स्थिति में परिवर्तन किया । P2 की गोटी A7 पर उतरी.",
+        "Player 1 · Flick P1’s wink at A3 (stack: 1) → C1 ↘ ×2. Land anywhere else and your wink ends up on top of the pile there — and a wink with another wink on top of it is squashed: it cannot be flicked until it is uncovered again.": "खिलाड़ी 1 · A3 पर P1 की गोटी उछालें (ढेर: 1) → C1 ↘ ×2. कहीं और गिरे, तो आपका विंक वहाँ के ढेर के ऊपर जा बैठता है — और जिस विंक के ऊपर दूसरा विंक हो, वह दब जाता है: जब तक वह फिर से न खुले, उसे उछाला नहीं जा सकता।"
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -2661,7 +2681,11 @@
       "game_ui_rules": "Toque numa ficha destacada e depois numa casa de destino marcada. Também pode arrastar a ficha selecionada até uma casa válida. A taça ao centro recebe a ficha. Os símbolos ● e ◆ identificam os jogadores e o número pequeno indica a altura da pilha.",
       "tutorial_strings": {
         "Flick a wink the right distance in the right direction and drop it in the pot.": "Lance uma ficha na distância certa, na direção certa, e deixe-a na taça.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The first player to pot all four winks wins.": "Vence o primeiro jogador a encaçapar as quatro fichas.",
+        "Player 1 · Flick P1’s wink at C1 (stack: 1) → A3 ↖ ×2. Flick the wink toward the center cup, choosing both direction and power. Landing exactly in the cup is what pots it. ● P1 landed on A3.": "Jogador 1 · Lance a ficha de P1 em C1 (pilha: 1) → A3 ↖ ×2. Aterrissar exatamente na taça é o que o potes. ● P1 pousou em A3.",
+        "Player 2 · Flick P2’s wink at C7 (stack: 1) → A7 ← ×2. The opponent takes a separate shot from the other side. A missed shot changes the wink’s starting position for its next attempt. P2 landed on A7.": "Jogador 2 · Lance a ficha de P2 em C7 (pilha: 1) → A7 ← ×2. O oponente toma um tiro separado do outro lado. Um tiro perdido muda a posição de partida do piscar para a sua próxima tentativa. P2 pousou em A7.",
+        "Player 1 · Flick P1’s wink at A3 (stack: 1) → C1 ↘ ×2. Land anywhere else and your wink ends up on top of the pile there — and a wink with another wink on top of it is squashed: it cannot be flicked until it is uncovered again.": "Jogador 1 · Lance a ficha de P1 em A3 (pilha: 1) → C1 ↘ ×2. Se pousar noutro sítio, a sua ficha fica no topo da pilha dali — e uma ficha com outra por cima fica esmagada: não pode ser lançada até ser descoberta outra vez."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -2698,7 +2722,11 @@
       "game_ui_rules": "点选高亮的弹片，再点击标出的落点格。也可以把选中的弹片拖到合法格。落在中央格即入杯。用 ● 和 ◆ 对照比分，小数字表示叠堆中的弹片数。",
       "tutorial_strings": {
         "Flick a wink the right distance in the right direction and drop it in the pot.": "以恰当的力度和方向弹出一枚弹片，让它落入杯中。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The first player to pot all four winks wins.": "第一个把四枚弹片全部弹入杯中的玩家获胜。",
+        "Player 1 · Flick P1’s wink at C1 (stack: 1) → A3 ↖ ×2. Flick the wink toward the center cup, choosing both direction and power. Landing exactly in the cup is what pots it. ● P1 landed on A3.": "玩家 1 · 弹射 P1 在 C1 的弹片（共 1 枚） → A3 ↖ ×2. 将眼球闪向中间杯,选择方向和力量。 正好在杯子里降落就是它所装的。 ● P1 落在 A3.",
+        "Player 2 · Flick P2’s wink at C7 (stack: 1) → A7 ← ×2. The opponent takes a separate shot from the other side. A missed shot changes the wink’s starting position for its next attempt. P2 landed on A7.": "玩家 2 · 弹射 P2 在 C7 的弹片（共 1 枚） → A7 ← ×2. 对手从另一边单独开枪。 失手枪改变了下一次尝试的眨眼位置。 P2 落在 A7.",
+        "Player 1 · Flick P1’s wink at A3 (stack: 1) → C1 ↘ ×2. Land anywhere else and your wink ends up on top of the pile there — and a wink with another wink on top of it is squashed: it cannot be flicked until it is uncovered again.": "玩家 1 · 弹射 P1 在 A3 的弹片（共 1 枚） → C1 ↘ ×2. 落在别处，你的弹片会停在那里的叠堆顶部——而上面压着另一枚弹片的弹片被压住了：在被揭开之前不能再弹。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -2880,5 +2908,36 @@
       "move_ms": 260
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-tiddlywinks"
+  "game_addition_request_id_and_secret": "unpublished-example-tiddlywinks",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to pot all four winks wins."
+      },
+      {
+        "text": "Player 1 · Flick P1’s wink at C1 (stack: 1) → A3 ↖ ×2. Flick the wink toward the center cup, choosing both direction and power. Landing exactly in the cup is what pots it. ● P1 landed on A3.",
+        "move": {
+          "cell": 44,
+          "dir": 0,
+          "power": 2
+        }
+      },
+      {
+        "text": "Player 2 · Flick P2’s wink at C7 (stack: 1) → A7 ← ×2. The opponent takes a separate shot from the other side. A missed shot changes the wink’s starting position for its next attempt. P2 landed on A7.",
+        "move": {
+          "cell": 2,
+          "dir": 3,
+          "power": 2
+        }
+      },
+      {
+        "text": "Player 1 · Flick P1’s wink at A3 (stack: 1) → C1 ↘ ×2. Land anywhere else and your wink ends up on top of the pile there — and a wink with another wink on top of it is squashed: it cannot be flicked until it is uncovered again.",
+        "move": {
+          "cell": 28,
+          "dir": 7,
+          "power": 2
+        }
+      }
+    ]
+  }
 }

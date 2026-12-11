@@ -932,7 +932,12 @@
       "game_ui_rules": "ارمِ النرد ثم اضغط على الوجهة المميزة للإبحار. الوقوف على 6 أو 10 ينقل سفينتك إلى 8. تعود سفينة الخصم الموجودة في مربع الوصول إلى البداية. تمنحك رمية 6 دورًا إضافيًا. تفوز أول سفينة تصل إلى 14 ولو كانت الرمية أكبر من المطلوب.",
       "tutorial_strings": {
         "A dice-race version of Pirate's Cove: roll, move your pieces along the track, bump rivals home and be first to finish.": "نسخة سباق نرد من Pirate's Cove: ارمِ النرد وحرّك قطعك على المسار وأعد المنافسين إلى البداية وكن أول من ينهي.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home.": "الوصول إلى النهاية قبل لاعب آخر. يموت يحدد المسافة، ويمكن إرسال منافس على مساحة الهبوط الخاصة بك المنزل.",
+        "Roll to learn the distance. A roll alone does not yet move the piece.": "لفة لمعرفة المسافة. لفة وحدها لا تتحرك حتى الآن قطعة.",
+        "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "قضاء لفة على قطعة الأولى ودفع اثنين من المساحات. انها تحتل الآن مساحة الهبوط التي يمكن أن تصل منافس.",
+        "The rival rolls a two as well. Its piece can reach the square you just took.": "المنافس يلف اثنين أيضاً، يمكن أن تصل القطعة إلى المربع الذي أخذته للتو",
+        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "تحرك إلى المربع المحتل. يتم إرسال القطعة المنافسة مرة أخرى ، مما يدل على سبب أهمية مساحة الهبوط بقدر المسافة."
       },
       "client_strings": {
         "move_status": "حصلت على {die}: اختر قطعة لتحريكها.",
@@ -970,7 +975,12 @@
       "game_ui_rules": "Würfle und tippe auf das markierte Ziel. Landest du auf 6 oder 10, segelst du weiter zu 8. Ein gegnerisches Schiff auf deinem Endfeld muss zurück zum Start. Bei einer 6 bist du erneut am Zug. Das erste Schiff auf 14 gewinnt, auch bei einer höheren Augenzahl als nötig.",
       "tutorial_strings": {
         "A dice-race version of Pirate's Cove: roll, move your pieces along the track, bump rivals home and be first to finish.": "Eine Würfelrennen-Version von Pirate's Cove: Würfle, ziehe deine Figuren über die Strecke, schicke Rivalen zurück und sei als Erster im Ziel.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home.": "Erreichen Sie das Ziel vor dem anderen Spieler. Der Würfel setzt die Distanz, und ein Rivale auf Ihrem Landeplatz kann nach Hause geschickt werden.",
+        "Roll to learn the distance. A roll alone does not yet move the piece.": "Roll, um die Distanz zu lernen. Eine Rolle allein bewegt das Stück noch nicht.",
+        "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "Verbringen Sie die Rolle auf dem ersten Stück und zwei Räume vor. Es nimmt jetzt einen Landeplatz, den ein Rivale treffen könnte.",
+        "The rival rolls a two as well. Its piece can reach the square you just took.": "Der Rivale rollt auch zwei. Sein Stück kann den Platz erreichen, den Sie gerade genommen haben.",
+        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "Das rivalisierende Stück wird zurückgeschickt, was zeigt, warum der Landeplatz so wichtig ist wie die Distanz."
       },
       "client_strings": {
         "move_status": "Du hast {die} gewürfelt: wähle eine Figur.",
@@ -1008,7 +1018,12 @@
       "game_ui_rules": "Tira el dado y toca el destino resaltado para navegar. Si caes en 6 o 10, el barco va a 8. Un rival en la casilla final vuelve a la salida. Al sacar un 6 repites turno. Gana el primer barco que llega a 14, incluso si sobran puntos en el dado.",
       "tutorial_strings": {
         "A dice-race version of Pirate's Cove: roll, move your pieces along the track, bump rivals home and be first to finish.": "Una versión de carrera de dados de Pirate's Cove: tira, mueve tus piezas por el camino, devuelve a los rivales a la salida y sé el primero en llegar.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home.": "Llegar a la meta antes de que el otro jugador. El dado establece la distancia, y un rival en su espacio de aterrizaje se puede enviar a casa.",
+        "Roll to learn the distance. A roll alone does not yet move the piece.": "Rollo para aprender la distancia. Un rollo solo todavía no mueve la pieza.",
+        "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "Gasta el rollo en la primera pieza y avanza dos espacios. Ahora ocupa un espacio de aterrizaje que un rival podría golpear.",
+        "The rival rolls a two as well. Its piece can reach the square you just took.": "El rival también rueda un dos. Su pieza puede alcanzar la plaza que acaba de tomar.",
+        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "La pieza rival es enviada de vuelta, mostrando por qué el espacio de aterrizaje importa tanto como la distancia."
       },
       "client_strings": {
         "move_status": "Sacaste {die}: elige una pieza para mover.",
@@ -1046,7 +1061,12 @@
       "game_ui_rules": "Lancez le dé puis touchez la destination en surbrillance. Tomber sur 6 ou 10 envoie votre navire sur 8. Un rival sur la case d’arrivée du déplacement revient au départ. Un 6 donne un autre tour. Le premier navire à atteindre 14 gagne, même si le dé indique plus que nécessaire.",
       "tutorial_strings": {
         "A dice-race version of Pirate's Cove: roll, move your pieces along the track, bump rivals home and be first to finish.": "Une version course de dés de Pirate's Cove : lancez, avancez vos pions sur le parcours, renvoyez vos rivaux au départ et finissez le premier.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home.": "Atteindre l'arrivée avant l'autre joueur. La matrice fixe la distance, et un rival sur votre espace d'atterrissage peut être renvoyé à la maison.",
+        "Roll to learn the distance. A roll alone does not yet move the piece.": "Roulez pour apprendre la distance. Un rouleau seul ne déplace pas encore la pièce.",
+        "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "Déplacez le rouleau sur la première pièce et avancez deux espaces. Il occupe maintenant un espace d'atterrissage qu'un rival pourrait frapper.",
+        "The rival rolls a two as well. Its piece can reach the square you just took.": "Le rival roule aussi deux fois. Sa pièce peut atteindre la place que vous venez de prendre.",
+        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "Déplacez-vous sur ce carré occupé. La pièce rivale est renvoyée, montrant pourquoi l'espace d'atterrissage compte autant que la distance."
       },
       "client_strings": {
         "move_status": "Vous avez fait {die} : choisissez un pion à déplacer.",
@@ -1084,7 +1104,12 @@
       "game_ui_rules": "पासा फेंकें, फिर चमकती मंज़िल पर टैप करके जहाज़ चलाएँ। 6 या 10 पर उतरने से जहाज़ 8 पर जाता है। अंतिम खाने में मौजूद प्रतिद्वंद्वी का जहाज़ वापस शुरू में जाता है। पासे पर 6 आने से एक और बारी मिलती है। 14 पर पहले पहुँचने वाला जहाज़ जीतता है, भले ही पासे का अंक ज़रूरत से ज़्यादा हो।",
       "tutorial_strings": {
         "A dice-race version of Pirate's Cove: roll, move your pieces along the track, bump rivals home and be first to finish.": "Pirate's Cove का पासा-दौड़ संस्करण: पासा फेंकें, मोहरे मार्ग पर आगे बढ़ाएँ, प्रतिद्वंद्वियों को शुरुआत पर भेजें और सबसे पहले अंत तक पहुँचें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home.": "अन्य खिलाड़ी के पूर्व समाप्ति तक पहुंचें. मृत्यु दूरी तय करती है, और आपके उतरने की जगह पर एक विरोधी को घर भेजा जा सकता है.",
+        "Roll to learn the distance. A roll alone does not yet move the piece.": "दूरी जानने के लिए पाँसा फेंकें. एक रोल अभी तक टुकड़ा नहीं खिसकाता.",
+        "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "पहले भाग में रोल को डालो और दो जगह से पहले रखिए ।",
+        "The rival rolls a two as well. Its piece can reach the square you just took.": "विरोधी एक दो साथ साथ साथ साथ ही रोल. इसके टुकड़ा आप सिर्फ ले लिया वर्ग तक पहुँच सकते हैं.",
+        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "यह दिखाने के लिए कि तला हुआ वर्ग कहाँ है, विरोधी टुकड़ा वापस भेज दिया जाता है, यह दिखाता है कि समुद्र के बीच की दूरी के जितना दूरी है, वह क्यों तय है."
       },
       "client_strings": {
         "move_status": "आपने {die} फेंका: चलने के लिए मोहरा चुनें।",
@@ -1122,7 +1147,12 @@
       "game_ui_rules": "Lance o dado e toque no destino destacado. Ao cair em 6 ou 10, o navio vai para 8. Um rival na casa final volta à partida. Se tirar 6, jogue de novo. O primeiro navio a chegar a 14 vence, mesmo se o dado indicar mais que o necessário.",
       "tutorial_strings": {
         "A dice-race version of Pirate's Cove: roll, move your pieces along the track, bump rivals home and be first to finish.": "Uma versão de corrida de dados de Pirate's Cove: lance, mova as peças pelo percurso, mande os rivais de volta e seja o primeiro a terminar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home.": "Alcance o final antes do outro jogador. O die define a distância, e um rival no seu espaço de aterragem pode ser enviado para casa.",
+        "Roll to learn the distance. A roll alone does not yet move the piece.": "Rola para aprender a distância. Um rolo sozinho ainda não move a peça.",
+        "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "Passa o rolo na primeira peça e avança dois espaços. Agora ocupa um espaço de aterragem que um rival poderia bater.",
+        "The rival rolls a two as well. Its piece can reach the square you just took.": "O rival também roda um dois. Sua peça pode alcançar o quadrado que você acabou de pegar.",
+        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "Mova para aquele quadrado ocupado. A peça rival é enviada de volta, mostrando por que o espaço de aterragem importa tanto quanto a distância."
       },
       "client_strings": {
         "move_status": "Tirou {die}: escolha uma peça para mover.",
@@ -1160,7 +1190,12 @@
       "game_ui_rules": "掷骰子，然后点按高亮的目的地。停在第 6 格或第 10 格时，船会移到第 8 格。如果最终停靠的格子上有对手的船，对手会被送回起点。掷出 6 点可再行动一回合。先到第 14 格的船获胜，点数超过所需也能到达终点。",
       "tutorial_strings": {
         "A dice-race version of Pirate's Cove: roll, move your pieces along the track, bump rivals home and be first to finish.": "Pirate's Cove的骰子竞速版：掷骰、沿赛道移动棋子、把对手撞回起点，最先到达终点。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home.": "死神决定距离 登陆空间的对手可以被送回家",
+        "Roll to learn the distance. A roll alone does not yet move the piece.": "滚动以学习距离。 单是滚动还不能移动部件 。",
+        "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.": "将第一块的滚动花在第一块上, 并推进两个空间。 它现在占据着一个着陆空间, 对手可以击中它。",
+        "The rival rolls a two as well. Its piece can reach the square you just took.": "对手也翻了两圈 一块可以到达你刚拿的广场",
+        "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.": "移动到那个正方形上。 竞争对手的一块被送回去, 显示着陆空间 为何与距离一样重要。"
       },
       "client_strings": {
         "move_status": "你掷出了 {die}：选择要移动的棋子。",
@@ -1192,5 +1227,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-pirates_cove"
+  "game_addition_request_id_and_secret": "unpublished-example-pirates_cove",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach the finish before the other player. The die sets the distance, and a rival on your landing space can be sent home."
+      },
+      {
+        "text": "Roll to learn the distance. A roll alone does not yet move the piece.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Spend the roll on the first piece and advance two spaces. It now occupies a landing space that a rival could hit.",
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "text": "The rival rolls a two as well. Its piece can reach the square you just took.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Move onto that occupied square. The rival piece is sent back, showing why the landing space matters as much as the distance.",
+        "move": {
+          "piece": 0
+        }
+      }
+    ]
+  }
 }

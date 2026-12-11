@@ -1641,7 +1641,11 @@
       "game_logic_rules": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
       "game_ui_rules": "الرموز الكريمية تمثل أوراقك. اختر رمزًا ذهبيًا ثم اختر لاعبًا لتطلب منه الورقة. إن كانت معه، تأخذها وتطلب مرة أخرى إذا بقيت معك أوراق. وإلا ينتقل الدور. كل أربع أوراق من الرتبة نفسها تحسب مجموعة واحدة.",
       "tutorial_strings": {
-        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً."
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
+        "Most books wins when all thirteen books are complete or after 160 requests.": "يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
+        "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "اللاعب 1 · اطلب 10♣ → اطلب 10♣ من P3. اسأل عن عشرة من الأندية لأنك بالفعل عقد عشرة وتريد جميع الدعاوى الأربعة. طلب أسماء كل من لاعب وبطاقة واحدة بالضبط. الورقة غير متاحة.",
+        "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "اللاعب 2 · اطلب 6♠ → اطلب 6♠ من P1. هذا الطلب لستة البستوني ينجح. يحصل اللاعب نفسه على طلب آخر ويمكنه الاستمرار في بناء كتاب الستات. تم استلام الورقة.",
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "اللاعب 2 · اطلب 6♦ → اطلب 6♦ من P3. اجمع أربع بطاقات من الرتبة نفسها."
       },
       "client_strings": {
         "ask": "اطلب {card} من {name}",
@@ -1670,7 +1674,11 @@
       "game_logic_rules": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
       "game_ui_rules": "Cremefarbene Symbole zeigen deine Karten. Wähle ein goldenes Symbol und frage dann jemanden nach dieser Karte. Wenn die Person sie hat, bekommst du sie und fragst erneut, falls du noch Karten hast. Sonst wechselt der Zug. Vier Karten gleichen Rangs zählen als Satz.",
       "tutorial_strings": {
-        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat."
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
+        "Most books wins when all thirteen books are complete or after 160 requests.": "Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
+        "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "Spieler 1 · 10♣ erfragen → Bitte P3 um 10♣. Fragen Sie nach den zehn Clubs, weil Sie bereits eine zehn halten und wollen alle vier Farben. Eine Anfrage nennt sowohl einen Spieler und eine genaue Karte. Karte fehlt.",
+        "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "Spieler 2 · 6♠ erfragen → Bitte P1 um 6♠. Diese Anfrage für die Pik-Sechs gelingt. Der gleiche Spieler erhält eine weitere Anfrage und kann das Buch der Sechsen weiter aufbauen. Karte erhalten.",
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Spieler 2 · 6♦ erfragen → Bitte P3 um 6♦. Sammle Vierergruppen gleicher Ränge."
       },
       "client_strings": {
         "ask": "Bitte {name} um {card}",
@@ -1699,7 +1707,11 @@
       "game_logic_rules": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
       "game_ui_rules": "Los palos de color crema son tus cartas. Elige un palo dorado y luego a quién pedirle esa carta. Si la tiene, tómala y vuelve a pedir si aún tienes cartas. Si no, pasa el turno. Cuatro cartas del mismo valor forman un grupo.",
       "tutorial_strings": {
-        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones."
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
+        "Most books wins when all thirteen books are complete or after 160 requests.": "Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
+        "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "Jugador 1 · Pedir 10♣ → Pide 10♣ a P3. Pregunta por el diez de tréboles porque ya tienes un diez y quieres los cuatro palos. Una petición nombra tanto un jugador como una carta exacta. Carta no disponible.",
+        "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "Jugador 2 · Pedir 6♠ → Pide 6♠ a P1. Esta solicitud para el seis de picas tiene éxito. El mismo jugador recibe otra solicitud y puede seguir construyendo el libro de seises. Carta recibida.",
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Jugador 2 · Pedir 6♦ → Pide 6♦ a P3. Completa grupos de cuatro del mismo valor."
       },
       "client_strings": {
         "ask": "Pide {card} a {name}",
@@ -1728,7 +1740,11 @@
       "game_logic_rules": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
       "game_ui_rules": "Les symboles crème sont vos cartes. Choisissez un symbole doré puis un joueur à qui demander cette carte. S’il l’a, prenez-la et rejouez s’il vous reste des cartes. Sinon, le tour passe. Quatre cartes de même valeur forment un carré.",
       "tutorial_strings": {
-        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes."
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
+        "Most books wins when all thirteen books are complete or after 160 requests.": "Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
+        "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "Joueur 1 · Demander 10♣ → Demander 10♣ à P3. Demandez le dix de clubs parce que vous avez déjà un dix et voulez les quatre costumes. Une demande nommait à la fois un joueur et une carte exacte. Carte absente.",
+        "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "Joueur 2 · Demander 6♠ → Demander 6♠ à P1. Cette demande pour le six de piques réussit. Le même joueur obtient une autre demande et peut continuer à construire le livre de six. Carte reçue.",
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Joueur 2 · Demander 6♦ → Demander 6♦ à P3. Formez des groupes de quatre cartes de même rang."
       },
       "client_strings": {
         "ask": "Demander {card} à {name}",
@@ -1757,7 +1773,11 @@
       "game_logic_rules": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
       "game_ui_rules": "क्रीम रंग के सूट आपके हाथ के पत्ते हैं। सुनहरे रंग का सूट चुनें, फिर उस खिलाड़ी को चुनें जिससे पत्ता माँगना है। उसके पास पत्ता है तो वह आपको मिलता है और हाथ में पत्ते बचे हों तो फिर माँगें। नहीं तो बारी आगे जाती है। एक ही रैंक के चार पत्तों की एक चौकड़ी बनती है।",
       "tutorial_strings": {
-        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।"
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
+        "Most books wins when all thirteen books are complete or after 160 requests.": "तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
+        "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "खिलाड़ी 1 · 10♣ माँगें → P3 से 10♣ माँगें. चिड़ी की दहला के लिए पूछें क्योंकि आप पहले से ही दस पूरे सूट को होल्ड करते हैं. एक खिलाड़ी के नाम तथा एक सटीक कार्ड दोनों. पत्ता नहीं मिला.",
+        "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "खिलाड़ी 2 · 6♠ माँगें → P1 से 6♠ माँगें. यह हुकुम की छक्का के लिए निवेदन सफल हो जाता है. वही खिलाड़ी एक और निवेदन करता है और छह की पुस्तक को बनाने में मदद करता है. पत्ता मिल गया.",
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "खिलाड़ी 2 · 6♦ माँगें → P3 से 6♦ माँगें. समान अंक के चार पत्ते जुटाएँ।"
       },
       "client_strings": {
         "ask": "{name} से {card} माँगें",
@@ -1786,7 +1806,11 @@
       "game_logic_rules": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
       "game_ui_rules": "Os naipes em creme são suas cartas. Escolha um naipe dourado e depois a pessoa a quem pedir a carta. Se ela tiver a carta, pegue-a e peça outra se ainda tiver cartas. Caso contrário, a vez passa. Quatro cartas do mesmo valor formam um grupo.",
       "tutorial_strings": {
-        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos."
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
+        "Most books wins when all thirteen books are complete or after 160 requests.": "Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
+        "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "Jogador 1 · Pedir 10♣ → Pede 10♣ a P3. Peça o dez de clubes porque você já tem um dez e quer os quatro ternos. Um pedido nomeia tanto um jogador e um cartão exato. Carta indisponível.",
+        "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "Jogador 2 · Pedir 6♠ → Pede 6♠ a P1. Este pedido para o seis de espadas é bem sucedido. O mesmo jogador recebe outro pedido e pode continuar a construir o livro de seises. Carta recebida.",
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "Jogador 2 · Pedir 6♦ → Pede 6♦ a P3. Forma grupos de quatro cartas do mesmo valor."
       },
       "client_strings": {
         "ask": "Pede {card} a {name}",
@@ -1815,7 +1839,11 @@
       "game_logic_rules": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。",
       "game_ui_rules": "米白色花色代表手牌。先点金色花色选定要的牌，再选一名玩家。对方有牌就交给你，你还有手牌就可以再要。否则轮到下一人。四张同点牌计为一组。",
       "tutorial_strings": {
-        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。"
+        "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。",
+        "Most books wins when all thirteen books are complete or after 160 requests.": "集齐十三组或问满 160 次时，组数最多者获胜。",
+        "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.": "玩家 1 · 索取 10♣ → 向 P3 要 10♣. 要求使用梅花 10 , 因为您已经持有 10 并且想要所有四套西装。 请求同时列出玩家和一张准确的牌 。 没有这张牌.",
+        "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.": "玩家 2 · 索取 6♠ → 向 P1 要 6♠. 黑桃 6 的此请求成功 。 同一玩家收到另一个请求, 可以继续构建 6 的书 。 拿到牌了.",
+        "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.": "玩家 2 · 索取 6♦ → 向 P3 要 6♦. 同点数四张组成一组。"
       },
       "client_strings": {
         "ask": "向 {name} 要 {card}",
@@ -1932,5 +1960,33 @@
       "all_books": "All 13 books completed"
     },
     "ui_code": "const WORDS = {\"ask\": \"Ask {name} for {card}\", \"board_draw\": \"Draw\", \"request_card\": \"Request {card}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"your_cards\": \"Your cards\", \"score\": \"{cards} cards · Books: {books}\", \"your_turn\": \"Your turn\", \"choose_card\": \"Choose a gold suit to request\", \"choose_player\": \"Ask a player for {card}\", \"asked\": \"{name} asked {target} for {card}\", \"received\": \"Card received\", \"missed\": \"Card unavailable\", \"booked\": \"Four of a kind completed\", \"ended\": \"Match ended\", \"limit\": \"160-request limit reached\", \"all_books\": \"All 13 books completed\"};\n\nconst RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst cardName = card => RANKS[card >> 2] + SUITS[card % 4];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      viewer === view.seat && view.choices.length > 0;\n    const key = state.move_count + ':' + viewer;\n    const legalCards = new Set(active ? view.choices.map(move => move.card) : []);\n    let selected = key === previous?.key && legalCards.has(previous.selected)\n      ? previous.selected : null;\n    const pick = /^pick_(\\d+)$/.exec(event);\n    if (pick && legalCards.has(Number(pick[1]))) {\n      const card = Number(pick[1]);\n      selected = selected === card ? null : card;\n    }\n\n    const words = {...WORDS, ...state.strings};\n    const text = (id, args = {}) => words[id].replace(/\\{(\\w+)\\}/g, (_, field) => args[field] ?? '');\n    const names = state.players.map(player => player.name);\n    const scene = {labels: [], pieces: [], targets: []};\n    const ink = '#fff3dd';\n    const muted = '#c6e2d9';\n    const gold = '#ffda8b';\n    const label = (id, value, x, y, size, color = ink, maxWidth = 386) => {\n      const units = Array.from(value).reduce((sum, char) =>\n        sum + (/[a-z0-9 .,:]/.test(char) ? .62 : 1), 0);\n      scene.labels.push({id, text: value, x, y, color,\n        font_size: Math.min(size, maxWidth / Math.max(1, units))});\n    };\n    const tile = (id, type, x, y, value) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text: value, actions: []});\n    const target = (id, x, y, width, height, aria_label) =>\n      scene.targets.push({id, board: 'table', position: {x, y}, aria_label,\n        color: '#ffffff00', hit_area: {x: -width / 2, y: -height / 2, width, height}});\n\n    const heading = over\n      ? view.winners.length === 1 ? text('winners', {names: names[view.winners[0]]})\n        : text(view.winners.length ? 'board_draw' : 'ended')\n      : active ? text('your_turn') : text('turn', {name: names[view.seat]});\n    label('status', heading, 14, 17, 25, gold);\n\n    view.counts.forEach((count, seat) => {\n      const x = 14 + (seat % 3) * 135;\n      const y = 60 + Math.floor(seat / 3) * 43;\n      const highlighted = over ? view.winners.includes(seat) : seat === view.seat;\n      label('player_' + seat, names[seat], x, y, 16, highlighted ? gold : ink, 121);\n      label('score_' + seat, text('score', {cards: count, books: view.scores[seat]}),\n        x, y + 18, 13, muted, 121);\n    });\n\n    const last = view.lastRequest;\n    if (last) {\n      label('last_request', text('asked', {\n        name: names[last.actor], target: names[last.target], card: cardName(last.card),\n      }), 14, 148, 16);\n      label('last_result', text(last.book ? 'booked' : last.hit ? 'received' : 'missed'),\n        14, 168, 15, muted);\n    }\n\n    if (over) {\n      if (view.winners.length) label('ending', text(view.scores.reduce((sum, score) => sum + score, 0) === 13 ? 'all_books' : 'limit'),\n        14, 202, 17, gold);\n      return {scene, local_state: {key, selected}};\n    }\n\n    if (active || view.hand.length) {\n      const instruction = selected !== null ? text('choose_player', {card: cardName(selected)})\n        : text(active ? 'choose_card' : 'your_cards');\n      label('prompt', instruction, 14, 201, 17, gold);\n    }\n\n    const hand = new Set(view.hand);\n    RANKS.forEach((rank, index) => {\n      const cards = SUITS.map((_, suit) => index * 4 + suit);\n      if (!cards.some(card => hand.has(card))) return;\n      const x = 14 + (index % 2) * 200;\n      const y = 237 + Math.floor(index / 2) * 36;\n      label('rank_' + index, rank, x, y - 9, 17);\n      cards.forEach((card, suit) => {\n        const held = hand.has(card);\n        const legal = legalCards.has(card);\n        if (!held && !legal) return;\n        const value = SUITS[suit];\n        const red = suit === 1 || suit === 2;\n        const center = x + 44 + 37 * suit;\n        const type = held ? (red ? 'held_red' : 'held') : selected === card ? 'chosen' : 'request';\n        tile('card_' + card, type, center, y, value);\n        if (legal) target('pick_' + card, center, y, 37, 36, text('request_card', {card: cardName(card)}));\n      });\n    });\n\n    let move;\n    if (selected !== null) {\n      view.choices.filter(choice => choice.card === selected).forEach((choice, index) => {\n        const id = 'ask_' + choice.target;\n        const x = 108 + 198 * (index % 2);\n        const y = 489 + 42 * Math.floor(index / 2);\n        tile('player_button_' + choice.target, 'player_button', x, y, '');\n        const name = names[choice.target];\n        label('player_button_name_' + choice.target, name, x - 83, y - 9, 17, '#162c29', 164);\n        target(id, x, y, 190, 40, text('ask', {name, card: cardName(selected)}));\n        if (event === id) move = choice;\n      });\n    }\n    return {scene, local_state: {key, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Most books wins when all thirteen books are complete or after 160 requests."
+      },
+      {
+        "text": "Player 1 · Request 10♣ → Ask P3 for 10♣. Ask for the ten of clubs because you already hold a ten and want all four suits. A request names both a player and one exact card. Card unavailable.",
+        "move": {
+          "target": 2,
+          "card": 32
+        }
+      },
+      {
+        "text": "Player 2 · Request 6♠ → Ask P1 for 6♠. This request for the six of spades succeeds. The same player gets another request and can keep building the book of sixes. Card received.",
+        "move": {
+          "target": 0,
+          "card": 19
+        }
+      },
+      {
+        "text": "Player 2 · Request 6♦ → Ask P3 for 6♦. Complete books of four matching ranks.",
+        "move": {
+          "target": 2,
+          "card": 17
+        }
+      }
+    ]
   }
 }

@@ -2936,7 +2936,11 @@
         "Salute the emperor": "Saluda al emperador",
         "During lap 1 or 2, drive through the emperor's box beside the start. Finish without saluting and you are out.": "Durante la vuelta 1 o 2, pasa por el palco del emperador junto a la salida. Si terminas sin saludar, quedas fuera.",
         "Winning": "Ganar",
-        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "Si te quedas sin cartas también quedas fuera. Gana la primera cuadriga que complete tres vueltas."
+        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "Si te quedas sin cartas también quedas fuera. Gana la primera cuadriga que complete tres vueltas.",
+        "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "Una carrera de cuadrigas romanas para 2 a 6 aurigas: juega cartas numeradas para avanzar exactamente esa distancia, pasa por los estrechamientos, saluda al emperador y completa tres vueltas primero.",
+        "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "Jugador 2 · Carta 6 → Saludo · carril 1. Use los seis para viajar lejos y saludar mientras el carro está en una vuelta temprana elegible.",
+        "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "Jugador 1 · Carta 4 → Saludo · carril 2. El segundo carro toma su propia oportunidad de saludo. Terminar sin saludar deshacería una carrera rápida de otra manera.",
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Jugador 2 · Carta 3 → Carril 1. Juega una carta y avanza exactamente esas casillas, recto o en diagonal al carril vecino."
       },
       "client_strings": {
         "title": "Cuadrigas de Laurel",
@@ -2995,7 +2999,11 @@
         "Salute the emperor": "Saluer l'empereur",
         "During lap 1 or 2, drive through the emperor's box beside the start. Finish without saluting and you are out.": "Pendant le tour 1 ou 2, passez par la loge de l'empereur près du départ. Si vous finissez sans saluer, vous êtes éliminé.",
         "Winning": "Gagner",
-        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "Sans cartes, vous êtes aussi éliminé. Le premier char qui boucle trois tours gagne."
+        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "Sans cartes, vous êtes aussi éliminé. Le premier char qui boucle trois tours gagne.",
+        "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "Une course de chars romains pour 2 à 6 auriges : jouez des cartes numérotées pour avancer exactement d'autant, passez les goulets, saluez l'empereur et bouclez trois tours en premier.",
+        "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "Joueur 2 · Carte 6 → Salut · couloir 1. Utilisez les six pour voyager loin et saluer pendant que le chariot est sur un tour tôt admissible.",
+        "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "Joueur 1 · Carte 4 → Salut · couloir 2. Le second char prend sa propre occasion de salut. Terminer sans saluer défaireait une course par ailleurs rapide.",
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Joueur 2 · Carte 3 → Couloir 1. Jouez une carte et avancez d'exactement autant de cases, tout droit ou en diagonale vers le couloir voisin."
       },
       "client_strings": {
         "title": "Chars de Laurier",
@@ -3054,7 +3062,11 @@
         "Salute the emperor": "Den Kaiser grüßen",
         "During lap 1 or 2, drive through the emperor's box beside the start. Finish without saluting and you are out.": "Fahre in Runde 1 oder 2 durch die Kaiserloge am Start. Wer ohne Gruß ins Ziel kommt, scheidet aus.",
         "Winning": "Gewinnen",
-        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "Wem die Karten ausgehen, der scheidet auch aus. Der erste Wagen nach drei Runden gewinnt."
+        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "Wem die Karten ausgehen, der scheidet auch aus. Der erste Wagen nach drei Runden gewinnt.",
+        "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "Ein römisches Wagenrennen für 2 bis 6 Lenker: Spiele Zahlenkarten, um genau so weit zu fahren, zwänge dich durch Engstellen, grüße den Kaiser und fahre als Erster drei Runden.",
+        "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "Spieler 2 · Karte 6 → Gruß · Spur 1. Verwenden Sie die sechs weit zu reisen und salutieren, während der Wagen auf einer förderfähigen frühen Runde ist.",
+        "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "Spieler 1 · Karte 4 → Gruß · Spur 2. Der zweite Wagen nimmt seine eigene Salut-Möglichkeit. Finishing ohne saluting würde ein ansonsten schnelles Rennen rückgängig machen.",
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Spieler 2 · Karte 3 → Spur 1. Spiele eine Karte und fahre genau so viele Felder, geradeaus oder schräg in die Nachbarspur."
       },
       "client_strings": {
         "title": "Lorbeerwagen",
@@ -3113,7 +3125,11 @@
         "Salute the emperor": "Saúde o imperador",
         "During lap 1 or 2, drive through the emperor's box beside the start. Finish without saluting and you are out.": "Durante a volta 1 ou 2, passe pelo camarote do imperador perto da largada. Se terminar sem saudar, você está fora.",
         "Winning": "Vencendo",
-        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "Quem fica sem cartas também está fora. A primeira biga a completar três voltas vence."
+        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "Quem fica sem cartas também está fora. A primeira biga a completar três voltas vence.",
+        "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "Uma corrida de bigas romanas para 2 a 6 aurigas: jogue cartas numeradas para andar exatamente essa distância, passe pelos estreitamentos, saúde o imperador e complete três voltas primeiro.",
+        "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "Jogador 2 · Carta 6 → Saudação · faixa 1. Use os seis para viajar longe e saudar enquanto o carro está em um volta cedo elegível.",
+        "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "Jogador 1 · Carta 4 → Saudação · faixa 2. O segundo carro aproveita a sua própria oportunidade de saudação. Acabar sem saudação desfaria uma corrida de outra forma rápido.",
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "Jogador 2 · Carta 3 → Faixa 1. Jogue uma carta e avance exatamente essa quantidade de casas, em frente ou na diagonal para a faixa vizinha."
       },
       "client_strings": {
         "title": "Bigas de Louro",
@@ -3172,7 +3188,11 @@
         "Salute the emperor": "向皇帝致敬",
         "During lap 1 or 2, drive through the emperor's box beside the start. Finish without saluting and you are out.": "在第 1 或第 2 圈驶过起点旁的皇帝看台。没致敬就到终点会被淘汰。",
         "Winning": "获胜",
-        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "用光牌也会被淘汰。第一辆跑完三圈的战车获胜。"
+        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "用光牌也会被淘汰。第一辆跑完三圈的战车获胜。",
+        "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "2 至 6 名御者的罗马战车赛：打出数字牌，正好前进那么多格，穿过狭窄路段，途中向皇帝致敬，率先跑完三圈。",
+        "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "玩家 2 · 6 点牌 → 致敬 · 第 1 车道. 乘车时用六人远足和敬礼 车厢在符合资格的早期大腿上",
+        "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "玩家 1 · 4 点牌 → 致敬 · 第 2 车道. 第二辆车利用自己的敬礼机会,不敬礼就完成比赛,否则会破坏快速赛。",
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "玩家 2 · 3 点牌 → 第 1 车道. 打出一张牌，正好前进那么多格，可以直行或斜行到相邻车道。"
       },
       "client_strings": {
         "title": "桂冠战车",
@@ -3231,7 +3251,11 @@
         "Salute the emperor": "सम्राट को सलाम",
         "During lap 1 or 2, drive through the emperor's box beside the start. Finish without saluting and you are out.": "पहले या दूसरे चक्कर में स्टार्ट के पास सम्राट की दीर्घा से गुज़रिए। बिना सलाम फ़िनिश करने पर आप बाहर।",
         "Winning": "जीतना",
-        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "पत्ते खत्म हो जाएँ तो भी आप बाहर। तीन चक्कर पूरे करने वाला पहला रथ जीतता है।"
+        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "पत्ते खत्म हो जाएँ तो भी आप बाहर। तीन चक्कर पूरे करने वाला पहला रथ जीतता है।",
+        "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "2 से 6 सारथियों की रोमन रथ दौड़: संख्या वाले पत्ते चलकर ठीक उतना आगे बढ़िए, संकरी जगहों से निकलिए, रास्ते में सम्राट को सलाम कीजिए और सबसे पहले तीन चक्कर पूरे कीजिए।",
+        "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "खिलाड़ी 2 · कार्ड 6 → सलामी · लेन 1. अब तक की सबसे छोटी - सी गोद में सफर करने और उसे सलामी देने के लिए छः का इस्तेमाल कीजिए ।",
+        "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "खिलाड़ी 1 · कार्ड 4 → सलामी · लेन 2. दूसरा रथ अपने ही अभिवादन अवसर लेता है ।",
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "खिलाड़ी 2 · कार्ड 3 → लेन 1. एक पत्ता चलिए और ठीक उतने खाने आगे बढ़िए, सीधे या बगल की लेन में तिरछे।"
       },
       "client_strings": {
         "title": "लॉरेल रथ",
@@ -3290,7 +3314,11 @@
         "Salute the emperor": "حيِّ الإمبراطور",
         "During lap 1 or 2, drive through the emperor's box beside the start. Finish without saluting and you are out.": "خلال الدورة الأولى أو الثانية مرّ بمنصة الإمبراطور قرب البداية. إن أنهيت دون تحية خرجت.",
         "Winning": "الفوز",
-        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "إن نفدت بطاقاتك خرجت أيضًا. أول عربة تكمل ثلاث دورات تفوز."
+        "Run out of cards and you are out too. The first chariot to finish three laps wins.": "إن نفدت بطاقاتك خرجت أيضًا. أول عربة تكمل ثلاث دورات تفوز.",
+        "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first.": "سباق عربات روماني من 2 إلى 6 سائقين: العب بطاقات مرقّمة لتتقدم المسافة نفسها تمامًا، واعبر المضائق، وحيِّ الإمبراطور في الطريق، وأكمل ثلاث دورات أولًا.",
+        "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.": "اللاعب 2 · بطاقة 6 → تحية · مسار 1. استخدم الستة للسفر بعيدًا والتحية بينما تكون العربة في اللفة المبكرة المؤهلة.",
+        "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.": "اللاعب 1 · بطاقة 4 → تحية · مسار 2. العربة الثانية تأخذ فرصة التحية الخاصة بها. الانتهاء من دون تحية من شأنه أن التراجع عن سباق سريع خلاف ذلك.",
+        "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.": "اللاعب 2 · بطاقة 3 → مسار 1. العب بطاقة وتقدّم بعددها من الخانات تمامًا، مباشرة أو قطريًا إلى المسار المجاور."
       },
       "client_strings": {
         "title": "عربات الغار",
@@ -3516,5 +3544,33 @@
       "pass_discard": "Pass · discard {card}"
     },
     "ui_code": "const WORDS = {\"title\": \"Laurel Chariots\", \"meta\": \"Round {round} · {laps} laps\", \"chip_finished\": \"Finished\", \"chip_out\": \"Out\", \"your_turn\": \"Your turn. Choose a playable card.\", \"leader_hint\": \"You are in the lead, so you may not play a 6.\", \"no_move\": \"All cards are blocked. Passing discards your highest card.\", \"waiting\": \"Waiting for {name}.\", \"watching\": \"You are watching this race.\", \"you_win\": \"You crossed the finish first: you win the laurel!\", \"player_wins\": \"{name} crossed the finish first and wins the laurel.\", \"nobody\": \"Nobody finished: the race has no winner.\", \"hand_label\": \"Your cards\", \"square\": \"Square {col}, lane {lane}\", \"ev_move\": \"{name} played a {card}.\", \"ev_salute\": \"{name} played a {card} and saluted the emperor.\", \"ev_finish\": \"{name} crossed the finish!\", \"ev_no_salute\": \"{name} crossed the finish without saluting the emperor and is disqualified.\", \"ev_no_cards\": \"{name} has run out of cards and is out.\", \"ev_pass\": \"{name} could not move and discarded a {card}.\", \"server_the_race_is_over\": \"the race is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_you_can_still_move\": \"you can still move\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_play_a_card_to_a_lane_or_pass\": \"play a card to a lane, or pass\", \"card_selected\": \"Card {card} selected. Choose a destination.\", \"grid\": \"Grid\", \"emperor_box\": \"Emperor’s box\", \"start_finish\": \"Start / Finish\", \"your_driver\": \"{name} (you)\", \"standing_racing\": \"Lap {lap} · {cards} cards\", \"standing_saluted\": \"Lap {lap} · {cards} cards · Saluted\", \"card_button\": \"Card {card}\", \"selected_card_button\": \"✓ Card {card}\", \"destination_lane\": \"Lane {lane}\", \"salute_lane\": \"Salute · lane {lane}\", \"salute_destination\": \"{destination} · Salute\", \"finish_lane\": \"Finish · lane {lane}\", \"finish_out\": \"Out at finish · lane {lane}\", \"pass_discard\": \"Pass · discard {card}\"};\n\nconst LAP_LENGTH = 24;\nconst BOX_LANE = 3;\nconst column = progress => progress % LAP_LENGTH;\n\nfunction point(progress, lane) {\n  if (progress < 0) return [112 + progress * 43, 242 - lane * 40];\n  const col = column(progress);\n  return col < 12 ? [128 + col * 46, 242 - lane * 40]\n                  : [128 + (23 - col) * 46, 325 + lane * 40];\n}\n\nfunction renderRace({ view, players, acting_for_player_index: actor, move_count: count, status, replay, strings }, event, previous) {\n  const t = (key, args = {}) => (strings?.[key] ?? WORDS[key])\n    .replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n  const names = players.map(player => Array.from(player.name).slice(0, 14).join(''));\n  const seat = view.my_seat;\n  const turn = view.to_move;\n  const active = status === 'ongoing' && !replay && actor != null && actor === turn && actor === seat;\n  const hand = (seat == null ? null : view.cars[seat]?.hand) ?? [];\n  const legal = active ? view.moves : [];\n  const playable = new Set(legal.map(move => move.card));\n  const tap = event?.type === 'tap' ? event.id : '';\n  const key = count + ':' + actor;\n  let selected = active && previous?.key === key && playable.has(previous.card) ? previous.card : null;\n  const picked = /^race_card_([1-6])$/.exec(tap);\n  if (picked && playable.has(+picked[1])) selected = selected === +picked[1] ? null : +picked[1];\n  const destinations = legal.filter(move => move.card === selected);\n  const goal = view.lap * view.laps;\n\n  const scene = { pieces: [], labels: [], paths: [], targets: [], controls: [] };\n  const actions = new Map();\n  const label = (id, text, x, y, font_size, color = '#fff1db') =>\n    scene.labels.push({ id, text, x, y, font_size, color });\n  const piece = (id, type, [x, y], text) =>\n    scene.pieces.push({ id, type, text, board: 'main', position: { x, y }, actions: [] });\n  const path = (id, points) => scene.paths.push({ id, points: points.map(([x, y]) => ({ x, y })), color: '#c9ac87', width: 3 });\n  const button = (id, label, move, disabled = false) => {\n    scene.controls.push({ id, kind: 'button', label, disabled });\n    if (move) actions.set(id, move);\n  };\n  const target = (id, aria_label, [x, y], move) => {\n    scene.targets.push({ id, aria_label, board: 'main', position: { x, y }, color: '#00000000',\n      hit_area: { x: -22, y: -19, width: 44, height: 38 } });\n    actions.set(id, move);\n  };\n\n  const statusText = view.over ? (view.winner == null ? t('nobody') : view.winner === seat ? t('you_win')\n    : t('player_wins', { name: names[view.winner] }))\n    : active ? t(selected == null ? 'your_turn' : 'card_selected', { card: selected })\n    : turn == null ? t('watching') : t('waiting', { name: names[turn] });\n  label('title', t('title'), 20, 10, 33);\n  message('status', statusText, 20, 53, 24, '#ffe09b');\n  label('round', t('meta', { round: view.round, laps: view.laps }), 20, 105, 19);\n\n  // Keep the grid outside the loop so a staged car never covers a racing car.\n  path('right_bend', [[634, 242], [660, 242], [660, 325], [634, 325]]);\n  path('left_bend', [[128, 325], [107, 325], [107, 242], [128, 242]]);\n  label('forward_top', '→', 315, 263, 29);\n  label('forward_bottom', '←', 315, 287, 29);\n  label('grid', t('grid'), 18, 265, 17);\n  label('box', t('emperor_box'), 292, 125, 20);\n  label('line', t('start_finish'), 117, 269, 17);\n  for (let progress = -2; progress < view.lap; progress++) {\n    for (let lane = 0; lane <= BOX_LANE; lane++) {\n      const open = progress < 0 ? lane < BOX_LANE\n        : lane === BOX_LANE ? view.box.includes(progress) : Boolean(view.open[progress] & (1 << lane));\n      if (!open) continue;\n      const move = destinations.find(choice => choice.to < goal &&\n        column(choice.to) === progress && choice.lane === lane);\n      const type = move ? 'track_active' : lane === BOX_LANE ? 'box' :\n        progress < 0 ? 'grid' : progress === 0 ? 'finish_line' : progress % 2 ? 'track_light' : 'track_dark';\n      const position = point(progress, lane);\n      piece('track_' + progress + '_' + lane, type, position,\n        progress >= 0 && lane === 0 ? String(progress + 1) : undefined);\n      if (move) {\n        const caption = progress < 0 ? t('grid') + ' · ' + t('destination_lane', { lane: lane + 1 })\n          : t(lane === BOX_LANE ? 'emperor_box' : 'square', { col: progress + 1, lane: lane + 1 });\n        target('race_lane_' + lane, move.salutes ? t('salute_destination', { destination: caption }) : caption,\n          position, { card: move.card, lane });\n      }\n    }\n  }\n\n  for (const [i, car] of view.cars.entries()) {\n    const marker = String(i + 1);\n    if (car.status === 'racing') {\n      piece('car_' + i, 'team_' + i, point(car.progress, car.lane), marker);\n      if (!view.over && turn === i) {\n        const [x, y] = point(car.progress, car.lane);\n        piece('turn_marker', 'turn_marker', [x + 15, y - 14]);\n      }\n    }\n    const x = 26 + i % 2 * 326;\n    const y = 433 + Math.floor(i / 2) * 53;\n    piece('seat_' + i, 'team_' + i, [x + 14, y + 13], marker);\n    label('driver_' + i, i === seat ? t('your_driver', { name: names[i] }) : names[i],\n      x + 35, y, 20, i === turn ? '#ffe09b' : '#fff1db');\n    const category = car.status === 'racing' ? car.saluted ? 'standing_saluted' : 'standing_racing'\n      : car.status === 'finished' ? 'chip_finished' : 'chip_out';\n    const lap = Math.min(view.laps, 1 + Math.floor(Math.max(0, car.progress) / view.lap));\n    label('standing_' + i, t(category, { name: names[i], lap, cards: car.cards_left }), x + 35, y + 24, 16);\n  }\n\n  const last = view.log[0];\n  if (last) {\n    const feedback = last.event === 'move' && last.salutes ? 'salute' : last.event;\n    message('last_move', t('ev_' + feedback, { name: names[last.seat], card: last.card }), 20, 595, 22);\n  }\n  if (!view.over && hand.length) {\n    label('hand', t('hand_label') + ' · ' + hand.join('  '), 20, last ? 650 : 595, 23);\n  }\n\n  if (active) {\n    if (!legal.length) {\n      button('pass', t('pass_discard', { card: Math.max(...hand) }), { pass: true });\n      message('hint', t('no_move'), 20, 682, 20);\n    } else {\n      for (const card of new Set(hand)) {\n        button('race_card_' + card, t(card === selected ? 'selected_card_button' : 'card_button', { card }),\n          null, !playable.has(card));\n      }\n      for (const move of destinations) {\n        const lane = move.lane + 1;\n        const caption = move.to >= goal ? t(view.cars[seat].saluted ? 'finish_lane' : 'finish_out', { lane })\n          : move.lane === BOX_LANE ? t('emperor_box')\n          : t(move.salutes ? 'salute_lane' : 'destination_lane', { lane });\n        button((move.to >= goal ? 'race_lane_' : 'race_button_') + move.lane,\n          caption, { card: move.card, lane: move.lane });\n      }\n      const progress = view.cars[seat].progress;\n      const leading = view.cars.every((car, i) => i === seat || car.status !== 'racing' || progress > car.progress);\n      if (hand.includes(6) && leading) message('hint', t('leader_hint'), 20, 682, 20);\n    }\n  }\n  const move = actions.get(tap);\n  return { scene, local_state: { key, card: selected }, ...(move ? { make_move: move } : {}) };\n\n  function message(id, text, x, y, size, color) {\n    // SVG labels are single lines. Split localized feedback at word boundaries\n    // where possible and at characters in languages that do not use spaces.\n    const lines = [];\n    let line = '';\n    const limit = Math.floor((660 - x) / (size * .61));\n    for (const word of text.match(/[^\\s]+\\s*/gu) ?? []) {\n      if (line && line.length + word.length > limit) {\n        lines.push(line.trimEnd());\n        line = '';\n      }\n      line += word;\n      while (line.length > limit) {\n        lines.push(line.slice(0, limit).trimEnd());\n        line = line.slice(limit);\n      }\n    }\n    if (line) lines.push(line.trimEnd());\n    lines.forEach((part, i) => label(i ? id + '_' + i : id, part, x, y + size * i, size, color));\n  }\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    return message.type === 'ui_event'\n      ? renderRace(message.state_changed, message.event, previous)\n      : renderRace(message, null, previous);\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A Roman chariot race for 2 to 6 drivers: play numbered cards to move exactly that far, squeeze through narrow spots, salute the emperor on the way, and finish three laps first."
+      },
+      {
+        "text": "Player 2 · Card 6 → Salute · lane 1. Use the six to travel far and salute while the chariot is on an eligible early lap.",
+        "move": {
+          "card": 6,
+          "lane": 0
+        }
+      },
+      {
+        "text": "Player 1 · Card 4 → Salute · lane 2. The second chariot takes its own salute opportunity. Finishing without saluting would undo an otherwise fast race.",
+        "move": {
+          "card": 4,
+          "lane": 1
+        }
+      },
+      {
+        "text": "Player 2 · Card 3 → Lane 1. Play a card and move exactly that many squares, straight ahead or diagonally into the next lane.",
+        "move": {
+          "card": 3,
+          "lane": 0
+        }
+      }
+    ]
   }
 }

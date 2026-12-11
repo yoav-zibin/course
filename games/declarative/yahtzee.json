@@ -2194,7 +2194,11 @@
       "game_ui_rules": "Toca Tirar para empezar. Toca los dados para conservarlos o soltarlos. Las marcas indican qué dados conservas. Vuelve a tirar los demás o toca una casilla resaltada para anotar los puntos y terminar tu turno. El tablero muestra la última puntuación y los totales.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Roll up to three times, then score the dice in one category.": "Lanza hasta tres veces y luego puntúa los dados en una categoría."
+        "Roll up to three times, then score the dice in one category.": "Lanza hasta tres veces y luego puntúa los dados en una categoría.",
+        "Fill the scorecard with the most points. Each category can be scored only once.": "Llenar la tarjeta de puntuación con la mayoría de los puntos. Cada categoría puede ser anotada una sola vez.",
+        "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "Jugador 1 · Lanza\nTira los cinco dados antes de elegir qué caras guardar.",
+        "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "Jugador 1 · Conservar dado 2 con 1 → Conservar dado 4 con 1 → Volver a tirar\nSostenga los dos y reroll los otros. Mantener un par da a los dados restantes la oportunidad de completar una casa llena.",
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Jugador 1 · Anotar 25 en Full\nMarca la casa llena por veinticinco. Esa categoría se utiliza ahora, por lo que los rollos posteriores necesitan una casa diferente."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2251,7 +2255,11 @@
       "game_ui_rules": "Appuie sur Lancer pour commencer. Touche un dé pour le garder ou le libérer. Une coche indique les dés gardés. Relance les autres ou choisis une case mise en évidence pour inscrire les points et terminer ton tour. Le plateau affiche le dernier score et les totaux.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Roll up to three times, then score the dice in one category.": "Lancez jusqu'à trois fois, puis marquez les dés dans une catégorie."
+        "Roll up to three times, then score the dice in one category.": "Lancez jusqu'à trois fois, puis marquez les dés dans une catégorie.",
+        "Fill the scorecard with the most points. Each category can be scored only once.": "Remplissez la carte de pointage avec le plus de points. Chaque catégorie ne peut être notée qu'une seule fois.",
+        "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "Joueur 1 · Lancer\nRoulez les cinq dés avant de choisir les visages à conserver.",
+        "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "Joueur 1 · Garder le dé 2 indiquant 1 → Garder le dé 4 indiquant 1 → Relancer\nTenez les deux et reroulez les autres. Garder une paire donne aux dés restants une chance de compléter une maison complète.",
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Joueur 1 · Inscrire 25 dans Full\nNoter la maison complète pour vingt-cinq. Cette catégorie est maintenant utilisée, donc les rouleaux plus tard ont besoin d'une maison différente."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2308,7 +2316,11 @@
       "game_ui_rules": "Tippe zum Start auf Würfeln. Tippe auf einen Würfel, um ihn zu behalten oder freizugeben. Häkchen markieren behaltene Würfel. Würfle die übrigen neu oder wähle ein hervorgehobenes Feld, um die Punkte einzutragen und deinen Zug zu beenden. Das Brett zeigt den letzten Eintrag und alle Summen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Roll up to three times, then score the dice in one category.": "Würfeln Sie bis zu dreimal und tragen Sie die Würfel dann in eine Kategorie ein."
+        "Roll up to three times, then score the dice in one category.": "Würfeln Sie bis zu dreimal und tragen Sie die Würfel dann in eine Kategorie ein.",
+        "Fill the scorecard with the most points. Each category can be scored only once.": "Füllen Sie die Scorecard mit den meisten Punkten. Jede Kategorie kann nur einmal gewertet werden.",
+        "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "Spieler 1 · Würfeln\nRollen Sie alle fünf Würfel, bevor Sie wählen, welche Gesichter zu halten.",
+        "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "Spieler 1 · Würfel 2 mit 1 behalten → Würfel 4 mit 1 behalten → Neu würfeln\nHalten Sie die beiden und reroll die anderen. Halten Sie ein Paar gibt den restlichen Würfeln eine Chance, ein volles Haus zu vervollständigen.",
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Spieler 1 · 25 in Full House eintragen\nZählen Sie das volle Haus für fünfundzwanzig. Diese Kategorie wird jetzt verwendet, so später Rollen brauchen ein anderes Zuhause."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2365,7 +2377,11 @@
       "game_ui_rules": "Toque em Rolar para começar. Toque em um dado para guardar ou soltar. As marcas mostram os dados guardados. Role os outros ou toque em uma casa destacada para anotar os pontos e encerrar sua vez. O tabuleiro mostra a última pontuação e os totais.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Roll up to three times, then score the dice in one category.": "Role até três vezes e depois pontue os dados numa categoria."
+        "Roll up to three times, then score the dice in one category.": "Role até três vezes e depois pontue os dados numa categoria.",
+        "Fill the scorecard with the most points. Each category can be scored only once.": "Preencha o marcador com mais pontos. Cada categoria pode ser marcada apenas uma vez.",
+        "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "Jogador 1 · Rolar\nRole os cinco dados antes de escolher quais caras para manter.",
+        "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "Jogador 1 · Guardar dado 2 com 1 → Guardar dado 4 com 1 → Rolar de novo\nSegure os dois e reroll os outros. Mantendo um par dá os dados restantes uma chance de completar uma casa cheia.",
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "Jogador 1 · Marcar 25 em Full house\nMarcar a casa completa para vinte e cinco. Essa categoria é agora usada, então mais tarde rolos precisam de uma casa diferente."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2422,7 +2438,11 @@
       "game_ui_rules": "点“投掷”开始回合。点骰子可保留或放开，勾选标记表示保留。点“重掷”可重掷未保留的骰子。点高亮的空计分栏即可记下预览分数并结束回合。棋盘会显示上次得分和所有人的总分。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Roll up to three times, then score the dice in one category.": "最多掷三次，然后将骰子填入一个类别。"
+        "Roll up to three times, then score the dice in one category.": "最多掷三次，然后将骰子填入一个类别。",
+        "Fill the scorecard with the most points. Each category can be scored only once.": "将大多数分数填入计分卡。 每一类别只能得一次分。",
+        "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "玩家 1 · 掷骰子\n全部五骰子滚动 然后再选择要保留的面孔",
+        "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "玩家 1 · 保留第 2 颗骰子（1 点） → 保留第 4 颗骰子（1 点） → 重掷\n保持两个,重新卷起其他的。保持一个对,剩下的骰子就有机会完成一个完整的房子。",
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "玩家 1 · 在葫芦栏记 25 分\n得全垒打25分现在使用这一类别,因此以后的卷卷需要不同的家。"
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2479,7 +2499,11 @@
       "game_ui_rules": "अपनी बारी शुरू करने के लिए रोल दबाएँ। किसी पासे को रोकने या छोड़ने के लिए उसे टैप करें। सही का निशान रोके हुए पासे दिखाता है। बाकी पासों को फिर रोल करें या किसी हाइलाइट किए गए खाने पर टैप करके अंक दर्ज करें और बारी समाप्त करें। बोर्ड पिछला स्कोर और सभी के कुल अंक दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Roll up to three times, then score the dice in one category.": "अधिकतम तीन बार फेंकें, फिर पासों को एक श्रेणी में लिखें।"
+        "Roll up to three times, then score the dice in one category.": "अधिकतम तीन बार फेंकें, फिर पासों को एक श्रेणी में लिखें।",
+        "Fill the scorecard with the most points. Each category can be scored only once.": "सबसे अधिक अंक के साथ स्कोरकार्ड भरें। प्रत्येक श्रेणी को केवल एक बार रिकॉर्ड किया जा सकता है।",
+        "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "खिलाड़ी 1 · पासा फेंकें\nयह चुनने से पहले सभी पांच डिक को रोल करें कि कौन सा चेहरा रखना है।",
+        "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "खिलाड़ी 1 · पासा 2 रोकें, मान 1 → पासा 4 रोकें, मान 1 → फिर से रोल\nदोनों को पकड़ो और दूसरे को फिर से पकड़ो। एक जोड़ी रखने से शेष डोजी को एक पूर्ण घर पूरा करने का मौका मिलता है।",
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "खिलाड़ी 1 · फुल हाउस में 25 अंक दर्ज करें\nपूरे घर को 25 के लिए स्कोर करें। यह श्रेणी अब उपयोग की जाती है, इसलिए बाद में रोल को एक अलग घर की आवश्यकता होती है।"
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2536,7 +2560,11 @@
       "game_ui_rules": "اضغط على «ارمِ» لبدء دورك. اضغط على النرد للاحتفاظ به أو تحريره. تظهر علامة صح على النرد المحتفظ به. أعد رمي الباقي أو اضغط على خانة مميزة لتسجيل نقاطها وإنهاء دورك. تعرض اللوحة آخر نتيجة ومجموع كل لاعب.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
-        "Roll up to three times, then score the dice in one category.": "ارمِ حتى ثلاث مرات، ثم سجّل النرد في فئة."
+        "Roll up to three times, then score the dice in one category.": "ارمِ حتى ثلاث مرات، ثم سجّل النرد في فئة.",
+        "Fill the scorecard with the most points. Each category can be scored only once.": "املأ بطاقة النتائج بأكبر عدد من النقاط. يمكن تسجيل كل فئة مرة واحدة فقط.",
+        "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.": "اللاعب 1 · ارمِ\nلف كل النرد الخمسة قبل اختيار أي الوجوه للحفاظ عليها.",
+        "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.": "اللاعب 1 · احتفظ بالنرد 2 وقيمته 1 → احتفظ بالنرد 4 وقيمته 1 → أعد الرمي\nعقد اثنين من واحد وإعادة لفة الآخرين. الاحتفاظ بزوج يعطي النرد المتبقي فرصة لإكمال منزل كامل.",
+        "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.": "اللاعب 1 · سجّل 25 في فول هاوس\nسجل المنزل الكامل لمدة خمسة وعشرين. يتم استخدام هذه الفئة الآن ، لذلك تحتاج اللفات اللاحقة إلى منزل مختلف."
       },
       "client_strings": {
         "title": "Yahtzee",
@@ -2708,5 +2736,39 @@
       "server_release_a_die_before_rolling": "Release a die before rolling"
     },
     "ui_code": "const WORDS = {\"title\": \"Yahtzee\", \"roll\": \"Roll\", \"player_line\": \"Player {n}: {total}\", \"your_turn\": \"Your turn — round {round} of 13\", \"their_turn\": \"Player {n} is playing — round {round} of 13\", \"winner_line\": \"Game over — Player {n} wins with {total}\", \"tie_line\": \"Game over — tie at {total}\", \"cat_ones\": \"Ones\", \"cat_twos\": \"Twos\", \"cat_threes\": \"Threes\", \"cat_fours\": \"Fours\", \"cat_fives\": \"Fives\", \"cat_sixes\": \"Sixes\", \"cat_three_of_a_kind\": \"Three of a kind\", \"cat_four_of_a_kind\": \"Four of a kind\", \"cat_full_house\": \"Full house\", \"cat_small_straight\": \"Small straight\", \"cat_large_straight\": \"Large straight\", \"cat_yahtzee\": \"Yahtzee\", \"cat_chance\": \"Chance\", \"server_unknown_action\": \"Unknown action\", \"server_roll_first\": \"Roll first\", \"server_no_rolls_left\": \"No rolls left\", \"server_pick_the_dice_to_hold\": \"Pick the dice to hold\", \"server_unknown_category\": \"Unknown category\", \"server_category_already_scored\": \"Category already scored\", \"sheet_turn\": \"Your turn\", \"sheet_wait\": \"Waiting for {name}\", \"sheet_round\": \"Round {n} · {rolls} rolls left\", \"sheet_die\": \"Die {n} · {value}\", \"sheet_hold\": \"Confirm held dice\", \"sheet_wins\": \"{name} wins · {score}\", \"playing\": \"Your turn · {name}\", \"reroll\": \"Reroll\", \"hold_die\": \"Hold die {n} showing {value}\", \"release_die\": \"Release die {n} showing {value}\", \"hold_or_score\": \"Tap dice to hold, or pick a score.\", \"score_now\": \"Pick an open score.\", \"score_pick\": \"Score {points} in {category}\", \"scored\": \"{name} · {category} +{points}\", \"upper_progress\": \"Upper · {points}/63\", \"upper_earned\": \"Upper · {points} + 35 bonus\", \"lower_section\": \"Lower\", \"scorecard\": \"{name}’s scorecard\", \"server_release_a_die_before_rolling\": \"Release a die before rolling\"};\n\nconst CATEGORIES = [\n  'ones', 'twos', 'threes', 'fours', 'fives', 'sixes', 'three_of_a_kind',\n  'four_of_a_kind', 'full_house', 'small_straight', 'large_straight', 'yahtzee', 'chance',\n];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = { ...WORDS, ...state.strings };\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const turn = view.current_player_index;\n    const names = state.players.map(player => {\n      const letters = Array.from(player.name);\n      return letters.length > 11 ? letters.slice(0, 10).join('') + '…' : player.name;\n    });\n    const active = state.status === 'ongoing' && !view.finished && !state.replay &&\n      state.acting_for_player_index === turn;\n    const rolled = view.phase === 'decide';\n    const canHold = active && rolled && view.rolls_left > 0;\n    const key = state.move_count + ':' + turn;\n    const holds = (canHold && previous?.key === key ? previous.holds : view.holds).slice();\n    const tap = event?.type === 'tap' ? event.id : '';\n    const die = /^die_([0-4])$/.exec(tap);\n    if (canHold && die) holds[Number(die[1])] = !holds[Number(die[1])];\n\n    const scene = { labels: [], pieces: [], controls: [] };\n    const label = (id, text, x, y, font_size = 21, color = '#f7efdf') =>\n      scene.labels.push({ id, text, x, y, font_size, color });\n    const piece = (id, type, x, y, properties = {}) =>\n      scene.pieces.push({ id, type, board: 'main', position: { x, y }, actions: [], ...properties });\n\n    const best = Math.max(...view.totals);\n    const winners = view.totals.flatMap((score, i) => score === best ? [i] : []);\n    const status = view.finished\n      ? (winners.length === 1 ? t('sheet_wins', { name: names[winners[0]], score: best }) : t('tie_line', { total: best }))\n      : (active ? t('playing', { name: names[turn] }) : t('sheet_wait', { name: names[turn] }));\n    label('status', status, 22, 12, 28, '#ffe3a4');\n    label('round', view.finished ? t('scorecard', { name: names[turn] }) :\n      t('sheet_round', { n: view.round, rolls: view.rolls_left }), 22, 49);\n    view.totals.forEach((score, i) => {\n      const highlighted = view.finished ? winners.includes(i) : i === turn;\n      label('total_' + i, names[i] + ' · ' + score, 22 + (i % 3) * 198,\n        81 + Math.floor(i / 3) * 27, 18, highlighted ? '#ffe3a4' : '#f7efdf');\n    });\n\n    if (view.last_score) {\n      const { player, category, points } = view.last_score;\n      label('last_score', t('scored', { name: names[player], category: t('cat_' + category), points }),\n        22, 132, 20);\n    }\n\n    view.dice.forEach((value, i) => {\n      const x = 60 + i * 125;\n      const held = holds[i] && view.rolls_left > 0 && !view.finished;\n      if (held) piece('held_' + i, 'held', x, 197);\n      piece('die_' + i, value ? 'die' : 'empty_die', x, 197, value ? {\n        die_value: value,\n        aria_label: t(held ? 'release_die' : canHold ? 'hold_die' : 'sheet_die', { n: i + 1, value }),\n        actions: canHold ? ['tap'] : [],\n      } : {});\n      if (held) label('held_mark_' + i, '✓', x - 10, 234, 20, '#ffe3a4');\n    });\n\n    let move;\n    const canRoll = active && view.rolls_left > 0 && !holds.every(Boolean);\n    if (canRoll) {\n      const text = t(rolled ? 'reroll' : 'roll');\n      piece('roll', 'roll_button', 500, 269, { text, aria_label: text, actions: ['tap'] });\n      if (tap === 'roll') {\n        move = { action: 'roll' };\n        if (holds.some((held, i) => held !== view.holds[i])) move.dice = holds;\n      }\n    }\n    if (active && rolled) label('hint', t(canHold ? 'hold_or_score' : 'score_now'), 22, 255, 18);\n\n    const upper = view.active_scores.slice(0, 6).reduce((sum, points) => sum + (points ?? 0), 0);\n    label('upper', t(upper >= 63 ? 'upper_earned' : 'upper_progress', { points: upper }), 22, 305, 19, '#ffe3a4');\n    label('lower', t('lower_section'), 321, 305, 19, '#ffe3a4');\n    CATEGORIES.forEach((category, i) => {\n      const stored = view.active_scores[i];\n      const preview = view.preview?.[i];\n      const legal = active && rolled && stored === null;\n      const name = t('cat_' + category);\n      const text = name + ' · ' + (stored ?? preview ?? '–');\n      const id = 'score_' + category;\n      piece(id, legal ? 'open_score' : stored === null ? 'empty_score' : 'filled_score',\n        i < 6 ? 158 : 462, 354 + (i < 6 ? i : i - 6) * 49, {\n          text,\n          aria_label: legal ? t('score_pick', { category: name, points: preview }) : text,\n          actions: legal ? ['tap'] : [],\n        });\n      if (legal && tap === id) move = { action: 'score', category };\n    });\n\n    return { scene, local_state: { key, holds }, ...(move ? { make_move: move } : {}) };\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const CATEGORIES=[\"ones\",\"twos\",\"threes\",\"fours\",\"fives\",\"sixes\",\"three_of_a_kind\",\"four_of_a_kind\",\"full_house\",\"small_straight\",\"large_straight\",\"yahtzee\",\"chance\"];const UPPER=[\"ones\",\"twos\",\"threes\",\"fours\",\"fives\",\"sixes\"];function validHolds(holds){return Array.isArray(holds)&&holds.length===5&&holds.every(h=>typeof h===\"boolean\")}function emptyScores(){return CATEGORIES.map(()=>null)}function countsOf(dice){const n=[0,0,0,0,0,0,0];for(const d of dice){if(d>=1&&d<=6)n[d]++}return n}function sumAll(dice){let t=0;for(const d of dice)t+=d;return t}function scoreFor(category,dice){const n=countsOf(dice);switch(category){case\"ones\":return n[1];case\"twos\":return n[2]*2;case\"threes\":return n[3]*3;case\"fours\":return n[4]*4;case\"fives\":return n[5]*5;case\"sixes\":return n[6]*6;case\"three_of_a_kind\":return n.some(c=>c>=3)?sumAll(dice):0;case\"four_of_a_kind\":return n.some(c=>c>=4)?sumAll(dice):0;case\"full_house\":return n.includes(3)&&n.includes(2)?25:0;case\"small_straight\":{const set=new Set(dice);return[[1,2,3,4],[2,3,4,5],[3,4,5,6]].some(s=>s.every(v=>set.has(v)))?30:0}case\"large_straight\":{const set=new Set(dice);return[1,2,3,4,5].every(v=>set.has(v))||[2,3,4,5,6].every(v=>set.has(v))?40:0}case\"yahtzee\":return n.some(c=>c===5)?50:0;case\"chance\":return sumAll(dice)}return 0}function upperBonus(scores){let up=0;for(let i=0;i<UPPER.length;i++)up+=scores[i]||0;return up>=63?35:0}function totalScore(scores){let t=upperBonus(scores);for(const v of scores)t+=v||0;return t}function sheetComplete(sheet){return sheet.every(v=>v!==null)}function settle(ctx,scores){const totals=ctx.players.map((p,i)=>totalScore(scores[i]));const best=Math.max(...totals);const humanWinners=ctx.players.filter((p,i)=>totals[i]===best&&p.kind===\"human\");const recipients=(humanWinners.length?humanWinners:ctx.players.filter(p=>p.kind===\"human\")).map(p=>p.id);const out={};if(!recipients.length)return out;const share=Math.floor(ctx.pot/recipients.length);let extra=ctx.pot-share*recipients.length;for(const id of recipients){out[id]=share+(extra>0?1:0);if(extra>0)extra--}return out}function bestCategory(sheet,dice){let best=null;for(let i=0;i<CATEGORIES.length;i++){if(sheet[i]!==null)continue;const value=scoreFor(CATEGORIES[i],dice);if(!best||value>best.value)best={category:CATEGORIES[i],value}}return best}const game={viewFor(state,playerId,ctx){return{dice:state.dice,holds:state.holds,rolls_left:state.rolls_left,phase:state.phase,round:state.round,current_player_index:state.current_player_index,my_player_index:ctx.players.findIndex(p=>p.id===playerId),totals:state.scores.map(totalScore),active_scores:state.scores[state.current_player_index],preview:state.phase===\"decide\"?CATEGORIES.map((category,i)=>state.scores[state.current_player_index][i]===null?scoreFor(category,state.dice):null):null,finished:state.scores.every(sheetComplete),...state.last_score?{last_score:state.last_score}:{}}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};const totals=state.scores.map(totalScore);return tied(totals.flatMap((total,i)=>total===Math.max(...totals)?[i]:[]))};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Fill the scorecard with the most points. Each category can be scored only once.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll\nRoll all five dice before choosing which faces to keep.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Hold die 2 showing 1 → Hold die 4 showing 1 → Reroll\nHold the two ones and reroll the others. Keeping a pair gives the remaining dice a chance to complete a full house.",
+        "move": {
+          "action": "roll",
+          "dice": [
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Score 25 in Full house\nScore the full house for twenty-five. That category is now used, so later rolls need a different home.",
+        "move": {
+          "action": "score",
+          "category": "full_house"
+        }
+      }
+    ]
   }
 }

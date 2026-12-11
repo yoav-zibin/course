@@ -846,7 +846,11 @@
       "game_ui_rules": "اختر «أدِر» في دورك. تُطبَّق النتيجة تلقائيًا. تعرض كل بطاقة عدد قطع الحلي التي جُمعت من أصل ست. من يرتدي الخاتم الأسود لا يمكنه الفوز بعد.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "The crown is useless while the black ring is on your finger.": "التاج لا ينفع ما دام الخاتم الأسود في إصبعك."
+        "The crown is useless while the black ring is on your finger.": "التاج لا ينفع ما دام الخاتم الأسود في إصبعك.",
+        "Collect the jewelry and crown while avoiding the black ring.": "جمع المجوهرات والتاج مع تجنب الحلقة السوداء.",
+        "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "اللاعب 1 · أدِر\nتدور للعثور على الفضاء المقبل. تأثيره يحدد أي قطعة من المجوهرات يتغير اليدين.",
+        "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "اللاعب 2 · أدِر\nيدور اللاعب التالي لمجموعته الخاصة. التاج وحده لا يكمل مجموعة.",
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "اللاعب 1 · أدِر\nتدور مرة أخرى وتحقق من الحلبة السوداء. لاعب يرتديه لا يمكن أن يدعي النصر."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -879,7 +883,11 @@
       "game_ui_rules": "Wähle Drehen, wenn du am Zug bist. Das Ergebnis wird automatisch angewendet. Jede Karte zeigt, wie viele der sechs Schmuckstücke gesammelt wurden. Wer den schwarzen Ring trägt, kann noch nicht gewinnen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "The crown is useless while the black ring is on your finger.": "Die Krone nützt nichts, solange der schwarze Ring an deinem Finger steckt."
+        "The crown is useless while the black ring is on your finger.": "Die Krone nützt nichts, solange der schwarze Ring an deinem Finger steckt.",
+        "Collect the jewelry and crown while avoiding the black ring.": "Sammeln Sie den Schmuck und die Krone, während Sie den schwarzen Ring vermeiden.",
+        "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "Spieler 1 · Drehen\nDrehen Sie sich, um den nächsten Raum zu finden. Seine Wirkung bestimmt, welches Stück Schmuck Hände wechselt.",
+        "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "Spieler 2 · Drehen\nDer nächste Spieler dreht sich um seine eigene Sammlung. Die Krone allein schließt kein Set ab.",
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Spieler 1 · Drehen\nDrehen Sie sich wieder und überprüfen Sie den schwarzen Ring. Ein Spieler, der ihn trägt, kann keinen Sieg beanspruchen."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -912,7 +920,11 @@
       "game_ui_rules": "Selecciona Girar en tu turno. El resultado se aplica automáticamente. Cada tarjeta muestra cuántas de las seis piezas ha reunido el jugador. Si aparece el anillo negro, ese jugador aún no puede ganar.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "The crown is useless while the black ring is on your finger.": "La corona no sirve de nada mientras el anillo negro esté en tu dedo."
+        "The crown is useless while the black ring is on your finger.": "La corona no sirve de nada mientras el anillo negro esté en tu dedo.",
+        "Collect the jewelry and crown while avoiding the black ring.": "Recoger las joyas y la corona, evitando el anillo negro.",
+        "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "Jugador 1 · Girar\nGira para encontrar el siguiente espacio. Su efecto determina qué pieza de joyería cambia de manos.",
+        "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "Jugador 2 · Girar\nEl siguiente jugador gira para su propia colección. La corona por sí sola no completa un conjunto.",
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Jugador 1 · Girar\nGira otra vez y comprueba el anillo negro. Un jugador que lo lleva no puede reclamar la victoria."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -945,7 +957,11 @@
       "game_ui_rules": "Sélectionne Tourner à ton tour. Le résultat est appliqué automatiquement. Chaque fiche indique combien de bijoux sur six ont été réunis. La mention Bague noire signale que le joueur ne peut pas encore gagner.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "The crown is useless while the black ring is on your finger.": "La couronne ne sert à rien tant que la bague noire est à votre doigt."
+        "The crown is useless while the black ring is on your finger.": "La couronne ne sert à rien tant que la bague noire est à votre doigt.",
+        "Collect the jewelry and crown while avoiding the black ring.": "Recueillir les bijoux et la couronne tout en évitant l'anneau noir.",
+        "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "Joueur 1 · Tourner\nTourner pour trouver l'espace suivant. Son effet détermine quel bijou change de mains.",
+        "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "Joueur 2 · Tourner\nLe prochain joueur tourne pour sa propre collection. La couronne seule ne remplit pas un ensemble.",
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Joueur 1 · Tourner\nTourner encore et vérifier l'anneau noir. Un joueur portant il ne peut pas réclamer la victoire."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -978,7 +994,11 @@
       "game_ui_rules": "अपनी बारी पर घुमाएँ चुनें। नतीजा अपने आप लागू होता है। हर कार्ड बताता है कि छह में से कितने गहने जुटाए गए हैं। काली अंगूठी वाला खिलाड़ी अभी जीत नहीं सकता।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "The crown is useless while the black ring is on your finger.": "जब तक काली अंगूठी आपकी उँगली पर है, ताज बेकार है।"
+        "The crown is useless while the black ring is on your finger.": "जब तक काली अंगूठी आपकी उँगली पर है, ताज बेकार है।",
+        "Collect the jewelry and crown while avoiding the black ring.": "काले अंगूठे से बचने के दौरान गहने और क्राउन को इकट्ठा करें।",
+        "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "खिलाड़ी 1 · घुमाएँ\nअगले स्थान को खोजने के लिए स्पिन करें। इसका प्रभाव यह निर्धारित करता है कि गहने का कौन सा टुकड़ा हाथ बदलता है।",
+        "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "खिलाड़ी 2 · घुमाएँ\nअगले खिलाड़ी अपने स्वयं के संग्रह के लिए स्पिन करते हैं। अकेले सिंहासन एक सेट को पूरा नहीं करता है।",
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "खिलाड़ी 1 · घुमाएँ\nफिर से घूमना और काले अंगूठे की जांच करें। एक खिलाड़ी जो इसे पहनता है वह जीत का दावा नहीं कर सकता।"
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -1011,7 +1031,11 @@
       "game_ui_rules": "Selecione Girar na sua vez. O resultado é aplicado automaticamente. Cada cartão mostra quantas das seis peças foram reunidas. Quem estiver com o anel preto ainda não pode vencer.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "The crown is useless while the black ring is on your finger.": "A coroa não serve de nada enquanto o anel preto estiver no seu dedo."
+        "The crown is useless while the black ring is on your finger.": "A coroa não serve de nada enquanto o anel preto estiver no seu dedo.",
+        "Collect the jewelry and crown while avoiding the black ring.": "Colete as jóias e coroa enquanto evita o anel preto.",
+        "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "Jogador 1 · Girar\nGire para encontrar o próximo espaço. Seu efeito determina qual peça de jóia muda de mãos.",
+        "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "Jogador 2 · Girar\nO próximo jogador gira para a sua própria coleção. A coroa por si só não completa um conjunto.",
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "Jogador 1 · Girar\nGire novamente e verifique o anel preto. Um jogador que o usa não pode reivindicar a vitória."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -1044,7 +1068,11 @@
       "game_ui_rules": "轮到你时选择“转盘”。结果会自动生效。每张卡片显示已收集的饰品数，总共六件。标有黑戒指的玩家暂时无法获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "The crown is useless while the black ring is on your finger.": "手指上戴着黑戒指时，皇冠毫无用处。"
+        "The crown is useless while the black ring is on your finger.": "手指上戴着黑戒指时，皇冠毫无用处。",
+        "Collect the jewelry and crown while avoiding the black ring.": "收集珠宝和皇冠 避免黑环。",
+        "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.": "玩家 1 · 转盘\n旋转以找到下一个空间。 它的效果决定了哪个首饰会改变手。",
+        "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.": "玩家 2 · 转盘\n下一个玩家会为自己的收藏旋转。仅靠王冠无法完成一组 。",
+        "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.": "玩家 1 · 转盘\n再转一圈 检查黑环身穿它的人不能声称胜利"
       },
       "client_strings": {
         "draw": "平局。",
@@ -1159,5 +1187,31 @@
     },
     "ui_code": "const WORDS = {\"title\": \"Pretty Pretty Princess\", \"wins\": \"{name} wins!\", \"go_word\": \"Spin\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collection_last\": \"Last spin · {name}\", \"collection_part_0\": \"Ring\", \"collection_part_1\": \"Earrings\", \"collection_part_2\": \"Necklace\", \"collection_part_3\": \"Bracelet\", \"collection_part_4\": \"Crown\", \"collection_part_5\": \"Black ring\", \"princess_turn\": \"{name}’s turn\", \"princess_ended\": \"Match ended\", \"princess_goal\": \"Collect all 6 pieces to win\", \"princess_penalty\": \"The black ring blocks a win\", \"princess_earring\": \"Earring\", \"princess_return\": \"Black ring return\", \"princess_sparkle\": \"Sparkle · next missing piece\"};\n\nconst CAPS = [1, 2, 1, 1, 1];\nconst SPIN_FACES = [\n  'collection_part_0', 'princess_earring', 'collection_part_2', 'collection_part_3',\n  'collection_part_4', 'collection_part_5', 'princess_return', 'princess_sparkle',\n];\n\nfunction shortName(name, limit) {\n  const chars = Array.from(name);\n  return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : name;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const names = state.players.map(player => shortName(player.name, 13));\n    const ongoing = state.status === 'ongoing' && !view.over;\n    const canSpin = ongoing && !state.replay && state.acting_for_player_index === view.seat &&\n      view.options.some(option => option.go === true);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff6fa') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label, actions: []});\n\n    let status = t('princess_turn', {name: names[view.seat]});\n    if (view.winner != null) status = t('wins', {name: names[view.winner]});\n    else if (view.draw) status = t('draw');\n    else if (!ongoing) status = t('princess_ended');\n    label('status', status, 16, 12, 25, '#ffe0a6');\n\n    if (view.last_result) {\n      const {seat, value} = view.last_result;\n      label('last', t('collection_last', {name: names[seat]}), 16, 46, 17, '#e0cbec');\n      label('result', t(SPIN_FACES[value]), 16, 69, 22);\n    } else {\n      label('goal', t('princess_goal'), 16, 47, 19);\n      label('penalty', t('princess_penalty'), 16, 73, 17, '#e0cbec');\n    }\n\n    view.kits.forEach((kit, seat) => {\n      const top = 105 + seat * 78;\n      const highlighted = seat === (ongoing ? view.seat : view.winner);\n      piece('card_' + seat, highlighted ? 'active_card' : 'card', 192, top + 36);\n      label('name_' + seat, shortName(names[seat], kit[5] ? 10 : 13), 22, top + 5, 17);\n      label('total_' + seat, view.board[seat] + ' / 6', 311, top + 5, 19, '#ffe0a6');\n      if (kit[5]) label('blocked_' + seat, t('collection_part_5'), 194, top + 7, 15, '#ffc0cb');\n      CAPS.forEach((cap, part) => {\n        const quantity = kit[part];\n        const x = 23 + 69 * part;\n        const name = t('collection_part_' + part);\n        const count = quantity + '/' + cap;\n        const type = quantity === cap ? 'filled' : quantity ? 'partial' : 'blank';\n        label('part_name_' + seat + '_' + part, name, x, top + 27, 13);\n        piece('part_' + seat + '_' + part, type, x + 15, top + 56, count, name + ' ' + count);\n      });\n    });\n\n    if (canSpin) scene.controls.push({id: 'go', kind: 'button', label: t('go_word')});\n    return {scene, ...(canSpin && event?.type === 'tap' && event.id === 'go'\n      ? {make_move: {go: true}} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const BUDGET=400;function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function spinNow(ctx){return Math.floor(ctx.random()*MOD)}const MOD=8;const CAPS=[1,2,1,1,1,1];function boardOf(kit){return kit.slice(0,5).reduce((a,b)=>a+b,0)}function isComplete(kit){return kit[0]===1&&kit[1]===2&&kit[2]===1&&kit[3]===1&&kit[4]===1&&kit[5]===0}function takeTurn(st,state,seat,ctx){const kit=st.kits[seat];const outcome=spinNow(ctx);st.last_result={seat,value:outcome};if(outcome<=4){if(kit[outcome]<CAPS[outcome])kit[outcome]+=1}else if(outcome===5)kit[5]=1;else if(outcome===6){if(kit[5]===1)kit[5]=0}else{for(let i=0;i<5;i++){if(kit[i]<CAPS[i]){kit[i]+=1;break}}}}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{board:state.kits.map(boardOf),kits:state.kits,seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,last_result:state.last_result??null,plies_left:state.budget-state.plies,options:legalMoves(state)}}};function legalMoves(state){return state.over?[]:[{go:true}]}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-pretty_pretty_princess"
+  "game_addition_request_id_and_secret": "unpublished-example-pretty_pretty_princess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect the jewelry and crown while avoiding the black ring.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Spin\nSpin to find the next space. Its effect determines which piece of jewelry changes hands.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "Player 2 · Spin\nThe next player spins for their own collection. The crown alone does not complete a set.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "Player 1 · Spin\nSpin again and check the black ring. A player wearing it cannot claim victory.",
+        "move": {
+          "go": true
+        }
+      }
+    ]
+  }
 }

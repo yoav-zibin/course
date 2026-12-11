@@ -6107,7 +6107,11 @@
         "Draw train cards, then claim routes by discarding cards that match the route's colour and length.": "اسحب بطاقات القطار، ثم استولِ على الطرق بتجاهل بطاقات تطابق لون الطريق وطوله.",
         "How to play Ticket to Ride: Europe": "كيفية لعب تيكيت تو رايد: أوروبا",
         "Play on a map of 10 cities with 2 to 4 players.": "العب على خريطة من 10 مدن مع لاعبين إلى 4 لاعبين.",
-        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "عندما يتبقى لاعب ما قطاران أو أقل، يلعب الجميع دورًا أخيرًا. صاحب أكبر عدد من النقاط يفوز."
+        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "عندما يتبقى لاعب ما قطاران أو أقل، يلعب الجميع دورًا أخيرًا. صاحب أكبر عدد من النقاط يفوز.",
+        "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "قم بتوصيل المدن على تذاكرك وطرق النقاط. احتفظ فقط بالوجهات التي يمكنك الانضمام إليها بشكل واقعي.",
+        "Draw destination tickets to look for routes that might share track.": "ارسم تذاكر الوجهة للبحث عن الطرق التي قد تشترك في المسار.",
+        "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "احتفظ بتذكرتين. يصبح كل زوج محتفظ به فرصة للتسجيل ، ولكن نقاط تكلفة التذاكر غير المكتملة.",
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "الخصم يرسم تذاكر أيضا. وجهاتهم تبقى خاصة ، وبالتالي فإن الخريطة العامة هي دليلك على خططهم."
       },
       "client_strings": {
         "card_black": "أسود",
@@ -6215,7 +6219,11 @@
         "Draw train cards, then claim routes by discarding cards that match the route's colour and length.": "Zieht Wagenkarten und beansprucht dann Strecken, indem ihr Karten ablegt, die Farbe und Länge der Strecke entsprechen.",
         "How to play Ticket to Ride: Europe": "So spielt man Zug um Zug: Europa",
         "Play on a map of 10 cities with 2 to 4 players.": "Spielt auf einer Karte mit 10 Städten mit 2 bis 4 Spielern.",
-        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "Wenn einem Spieler noch 2 oder weniger Waggons bleiben, spielt jeder noch eine letzte Runde. Die meisten Punkte gewinnen."
+        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "Wenn einem Spieler noch 2 oder weniger Waggons bleiben, spielt jeder noch eine letzte Runde. Die meisten Punkte gewinnen.",
+        "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "Verbinden Sie die Städte auf Ihren Tickets und Punkterouten. Halten Sie nur Ziele, die Sie realistisch beitreten können.",
+        "Draw destination tickets to look for routes that might share track.": "Zeichnen Sie Zielkarten, um nach Routen zu suchen, die Track teilen könnten.",
+        "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "Halten Sie zwei Tickets. Jedes beibehaltene Paar wird eine Scoring-Möglichkeit, aber unvollendete Tickets Kosten Punkte.",
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "Der Gegner zieht auch Tickets. Ihre Ziele bleiben privat, so dass die öffentliche Karte ist Ihr Hinweis auf ihre Pläne."
       },
       "client_strings": {
         "card_black": "Schwarz",
@@ -6323,7 +6331,11 @@
         "Draw train cards, then claim routes by discarding cards that match the route's colour and length.": "Roba cartas de tren y luego reclama rutas descartando cartas que coincidan con el color y la longitud de la ruta.",
         "How to play Ticket to Ride: Europe": "Cómo jugar a Ticket to Ride: Europa",
         "Play on a map of 10 cities with 2 to 4 players.": "Juega en un mapa de 10 ciudades con 2 a 4 jugadores.",
-        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "Cuando a un jugador le quedan 2 trenes o menos, todos juegan un último turno. Gana quien tenga más puntos."
+        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "Cuando a un jugador le quedan 2 trenes o menos, todos juegan un último turno. Gana quien tenga más puntos.",
+        "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "Conecta las ciudades en tus entradas y puntúa rutas. Mantén sólo los destinos que puedas unirte de forma realista.",
+        "Draw destination tickets to look for routes that might share track.": "Dibuja los billetes de destino para buscar rutas que puedan compartir pista.",
+        "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "Cada pareja retenida se convierte en una oportunidad de puntuación, pero los tickets sin terminar cuestan puntos.",
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "El oponente también dibuja boletos. Sus destinos permanecen privados, por lo que el mapa público es su pista para sus planes."
       },
       "client_strings": {
         "card_black": "Negro",
@@ -6431,7 +6443,11 @@
         "Draw train cards, then claim routes by discarding cards that match the route's colour and length.": "Piochez des cartes wagon, puis réclamez des routes en défaussant des cartes qui correspondent à la couleur et à la longueur de la route.",
         "How to play Ticket to Ride: Europe": "Comment jouer aux Aventuriers du Rail : Europe",
         "Play on a map of 10 cities with 2 to 4 players.": "Jouez sur une carte de 10 villes avec 2 à 4 joueurs.",
-        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "Quand il reste 2 wagons ou moins à un joueur, tout le monde joue un dernier tour. Le plus de points gagne."
+        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "Quand il reste 2 wagons ou moins à un joueur, tout le monde joue un dernier tour. Le plus de points gagne.",
+        "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "Connectez les villes sur vos billets et scorez les itinéraires. Gardez seulement les destinations que vous pouvez rejoindre de façon réaliste.",
+        "Draw destination tickets to look for routes that might share track.": "Dessinez des billets de destination pour rechercher des itinéraires qui pourraient partager des pistes.",
+        "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "Gardez deux billets. Chaque paire retenue devient une occasion de marquer, mais les billets inachevés coûtent des points.",
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "L'adversaire tire aussi des billets. Leurs destinations restent privées, donc la carte publique est votre indice de leurs plans."
       },
       "client_strings": {
         "card_black": "Noir",
@@ -6539,7 +6555,11 @@
         "Draw train cards, then claim routes by discarding cards that match the route's colour and length.": "ट्रेन कार्ड निकालें, फिर मार्ग के रंग और लंबाई से मेल खाने वाले कार्ड त्यागकर मार्गों पर दावा करें।",
         "How to play Ticket to Ride: Europe": "टिकट टू राइड: यूरोप कैसे खेलें",
         "Play on a map of 10 cities with 2 to 4 players.": "10 शहरों के मानचित्र पर 2 से 4 खिलाड़ियों के साथ खेलें।",
-        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "जब किसी खिलाड़ी के पास 2 या उससे कम ट्रेनें बचती हैं, तो सभी एक अंतिम बारी खेलते हैं। सबसे ज़्यादा अंक जीतते हैं।"
+        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "जब किसी खिलाड़ी के पास 2 या उससे कम ट्रेनें बचती हैं, तो सभी एक अंतिम बारी खेलते हैं। सबसे ज़्यादा अंक जीतते हैं।",
+        "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "टिकटों और अंक मार्गों पर शहरों को जोड़े. सिर्फ गंतव्यों को ही रखिए जो आप वास्तव में शामिल हो सकते हैं.",
+        "Draw destination tickets to look for routes that might share track.": "रास्ते देखने के लिए गंतव्य टिकट आरेखित करें जो ट्रैक को साझा कर सकते हैं.",
+        "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "दो टिकटों को रखे रहें ।",
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "विरोधी टिकट भी खींच लेते हैं ।"
       },
       "client_strings": {
         "card_black": "काला",
@@ -6647,7 +6667,11 @@
         "Draw train cards, then claim routes by discarding cards that match the route's colour and length.": "Compre cartas de trem e depois reivindique rotas descartando cartas que correspondam à cor e ao comprimento da rota.",
         "How to play Ticket to Ride: Europe": "Como jogar Ticket to Ride: Europa",
         "Play on a map of 10 cities with 2 to 4 players.": "Jogue em um mapa de 10 cidades com 2 a 4 jogadores.",
-        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "Quando restarem 2 trens ou menos para um jogador, todos jogam uma última rodada. Mais pontos vence."
+        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "Quando restarem 2 trens ou menos para um jogador, todos jogam uma última rodada. Mais pontos vence.",
+        "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "Conecte as cidades nos seus bilhetes e marque rotas. Mantenha apenas destinos que você pode participar realistamente.",
+        "Draw destination tickets to look for routes that might share track.": "Desenhe bilhetes de destino para procurar rotas que possam compartilhar a pista.",
+        "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "Manter dois tickets. Cada par retido torna-se uma oportunidade de pontuação, mas os tickets inacabados custam pontos.",
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "O adversário também tira bilhetes. Os destinos permanecem privados, por isso o mapa público é a sua pista para os seus planos."
       },
       "client_strings": {
         "card_black": "Preto",
@@ -6755,7 +6779,11 @@
         "Draw train cards, then claim routes by discarding cards that match the route's colour and length.": "抽取火车卡，然后弃掉与路线颜色和长度相符的牌来占领路线。",
         "How to play Ticket to Ride: Europe": "如何玩欧洲铁路冒险",
         "Play on a map of 10 cities with 2 to 4 players.": "在 10 座城市的地图上进行，2 至 4 名玩家参加。",
-        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "当某位玩家只剩 2 列或更少火车时，每人再进行最后一轮。分数最高者获胜。"
+        "When a player has 2 or fewer trains left, everyone takes one final turn. Most points wins.": "当某位玩家只剩 2 列或更少火车时，每人再进行最后一轮。分数最高者获胜。",
+        "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join.": "将城市连接到票上 并分数路线 只能保留目的地",
+        "Draw destination tickets to look for routes that might share track.": "绘制目的地机票, 寻找可能共享路径 。",
+        "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.": "保留两张票,每张留任的一对成为打分的机会,但未完成的票价点。",
+        "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.": "对手也画票,他们的目的地是私密的 所以公共地图是你们计划线索"
       },
       "client_strings": {
         "card_black": "黑色",
@@ -6854,5 +6882,34 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "example-ticket-to-ride-europe"
+  "game_addition_request_id_and_secret": "example-ticket-to-ride-europe",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Connect the cities on your tickets and score routes. Keep only destinations you can realistically join."
+      },
+      {
+        "text": "Draw destination tickets to look for routes that might share track.",
+        "move": {
+          "action": "tickets"
+        }
+      },
+      {
+        "text": "Keep two tickets. Each retained pair becomes a scoring opportunity, but unfinished tickets cost points.",
+        "move": {
+          "action": "keep",
+          "keep": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "text": "The opponent draws tickets too. Their destinations stay private, so the public map is your clue to their plans.",
+        "move": {
+          "action": "tickets"
+        }
+      }
+    ]
+  }
 }

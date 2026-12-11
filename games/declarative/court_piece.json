@@ -1296,7 +1296,11 @@
       "game_logic_rules": "المتقابلان شريكان. يختار الأول النوع الرابح من أول خمس بطاقات. اتبع النوع إن أمكن. يفوز أعلى رابح أو أعلى بطاقة من النوع الأول. يفوز أول فريق يأخذ سبع لفات.",
       "game_ui_rules": "المتقابلان شريكان. يختار الأول النوع الرابح من أول خمس بطاقات. اتبع النوع إن أمكن. يفوز أعلى رابح أو أعلى بطاقة من النوع الأول. يفوز أول فريق يأخذ سبع لفات.",
       "tutorial_strings": {
-        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "المتقابلان شريكان. يختار الأول النوع الرابح من أول خمس بطاقات. اتبع النوع إن أمكن. يفوز أعلى رابح أو أعلى بطاقة من النوع الأول. يفوز أول فريق يأخذ سبع لفات."
+        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "المتقابلان شريكان. يختار الأول النوع الرابح من أول خمس بطاقات. اتبع النوع إن أمكن. يفوز أعلى رابح أو أعلى بطاقة من النوع الأول. يفوز أول فريق يأخذ سبع لفات.",
+        "Win valuable tricks for your partnership. The trump suit can beat cards of the suit led.": "اربح حيل قيمة لشراكتك. يمكن للبدلة الرابحة التغلب على بطاقات الدعوى التي تقودها.",
+        "Player 1 · ♠\nChoose spades as trump. This changes how spades compare with the other suits throughout the hand.": "اللاعب 1 · ♠\nاختيار البستوني كما ترامب. هذا يغير كيفية مقارنة البستوني مع الدعاوى الأخرى في جميع أنحاء اليد.",
+        "Player 1\nLead a card to set the suit of the first trick. Other players normally have to follow it.": "اللاعب 1\nيؤدي بطاقة لضبط دعوى من خدعة الأولى. لاعبين آخرين عادة ما يكون لمتابعة ذلك.",
+        "Player 2\nThe next player answers. Compare cards in the led suit first, then check whether a trump has appeared.": "اللاعب 2\nيجيب اللاعب التالي. قارن البطاقات في البدلة الأمامية أولاً ، ثم تحقق مما إذا كان قد ظهر ترامب."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1316,7 +1320,11 @@
       "game_logic_rules": "Gegenüber sitzt dein Partner. Der erste Spieler bestimmt Trumpf aus seinen ersten fünf Karten. Bediene die Farbe wenn möglich. Höchster Trumpf, sonst höchste Karte der angespielten Farbe, gewinnt. Sieben Stiche gewinnen.",
       "game_ui_rules": "Gegenüber sitzt dein Partner. Der erste Spieler bestimmt Trumpf aus seinen ersten fünf Karten. Bediene die Farbe wenn möglich. Höchster Trumpf, sonst höchste Karte der angespielten Farbe, gewinnt. Sieben Stiche gewinnen.",
       "tutorial_strings": {
-        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "Gegenüber sitzt dein Partner. Der erste Spieler bestimmt Trumpf aus seinen ersten fünf Karten. Bediene die Farbe wenn möglich. Höchster Trumpf, sonst höchste Karte der angespielten Farbe, gewinnt. Sieben Stiche gewinnen."
+        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "Gegenüber sitzt dein Partner. Der erste Spieler bestimmt Trumpf aus seinen ersten fünf Karten. Bediene die Farbe wenn möglich. Höchster Trumpf, sonst höchste Karte der angespielten Farbe, gewinnt. Sieben Stiche gewinnen.",
+        "Win valuable tricks for your partnership. The trump suit can beat cards of the suit led.": "Gewinnen Sie wertvolle Tricks für Ihre Partnerschaft. Die Trumpffarbe kann Karten der Farbe geführt schlagen.",
+        "Player 1 · ♠\nChoose spades as trump. This changes how spades compare with the other suits throughout the hand.": "Spieler 1 · ♠\nWählen Sie Pik als Trumpf. Dies ändert, wie Pik mit den anderen Anzügen in der Hand vergleichen.",
+        "Player 1\nLead a card to set the suit of the first trick. Other players normally have to follow it.": "Spieler 1\nFühren Sie eine Karte, um die Farbe des ersten Stiches zu setzen. Andere Spieler müssen normalerweise folgen.",
+        "Player 2\nThe next player answers. Compare cards in the led suit first, then check whether a trump has appeared.": "Spieler 2\nDer nächste Spieler antwortet. Vergleichen Sie zuerst Karten in der geführten Farbe, dann überprüfen Sie, ob ein Trumpf erschienen ist."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1336,7 +1344,11 @@
       "game_logic_rules": "Los asientos opuestos son compañeros. El primero elige triunfo con sus primeras cinco cartas. Sigue el palo si puedes. Gana la baza el triunfo mayor o la carta más alta del palo de salida. Gana el primer equipo con siete bazas.",
       "game_ui_rules": "Los asientos opuestos son compañeros. El primero elige triunfo con sus primeras cinco cartas. Sigue el palo si puedes. Gana la baza el triunfo mayor o la carta más alta del palo de salida. Gana el primer equipo con siete bazas.",
       "tutorial_strings": {
-        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "Los asientos opuestos son compañeros. El primero elige triunfo con sus primeras cinco cartas. Sigue el palo si puedes. Gana la baza el triunfo mayor o la carta más alta del palo de salida. Gana el primer equipo con siete bazas."
+        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "Los asientos opuestos son compañeros. El primero elige triunfo con sus primeras cinco cartas. Sigue el palo si puedes. Gana la baza el triunfo mayor o la carta más alta del palo de salida. Gana el primer equipo con siete bazas.",
+        "Win valuable tricks for your partnership. The trump suit can beat cards of the suit led.": "Gana valiosos trucos para tu asociación. El traje de triunfo puede vencer a las cartas del traje led.",
+        "Player 1 · ♠\nChoose spades as trump. This changes how spades compare with the other suits throughout the hand.": "Jugador 1 · ♠\nElija picas como triunfo. Esto cambia la comparación de picas con los otros palos a lo largo de la mano.",
+        "Player 1\nLead a card to set the suit of the first trick. Other players normally have to follow it.": "Jugador 1\nLidera una carta para establecer el palo del primer truco. Otros jugadores normalmente tienen que seguirlo.",
+        "Player 2\nThe next player answers. Compare cards in the led suit first, then check whether a trump has appeared.": "Jugador 2\nEl siguiente jugador responde. Compare las cartas en el palo led primero, luego compruebe si ha aparecido un triunfo."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1356,7 +1368,11 @@
       "game_logic_rules": "Les joueurs opposés sont partenaires. Le premier choisit l’atout avec ses cinq premières cartes. Suivez la couleur si possible. Le plus haut atout ou la plus haute carte de la couleur menée gagne. La première équipe à sept plis gagne.",
       "game_ui_rules": "Les joueurs opposés sont partenaires. Le premier choisit l’atout avec ses cinq premières cartes. Suivez la couleur si possible. Le plus haut atout ou la plus haute carte de la couleur menée gagne. La première équipe à sept plis gagne.",
       "tutorial_strings": {
-        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "Les joueurs opposés sont partenaires. Le premier choisit l’atout avec ses cinq premières cartes. Suivez la couleur si possible. Le plus haut atout ou la plus haute carte de la couleur menée gagne. La première équipe à sept plis gagne."
+        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "Les joueurs opposés sont partenaires. Le premier choisit l’atout avec ses cinq premières cartes. Suivez la couleur si possible. Le plus haut atout ou la plus haute carte de la couleur menée gagne. La première équipe à sept plis gagne.",
+        "Win valuable tricks for your partnership. The trump suit can beat cards of the suit led.": "Gagnez des tours précieux pour votre partenariat. Le costume de croupe peut battre les cartes du costume mené.",
+        "Player 1 · ♠\nChoose spades as trump. This changes how spades compare with the other suits throughout the hand.": "Joueur 1 · ♠\nChoisissez les piques comme atout. Cela change la façon dont les piques se comparent aux autres costumes dans toute la main.",
+        "Player 1\nLead a card to set the suit of the first trick. Other players normally have to follow it.": "Joueur 1\nMener une carte pour définir le costume du premier tour. D'autres joueurs doivent normalement suivre.",
+        "Player 2\nThe next player answers. Compare cards in the led suit first, then check whether a trump has appeared.": "Joueur 2\nLe joueur suivant répond. Comparez d'abord les cartes dans le costume led, puis vérifiez si un atout est apparu."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1376,7 +1392,11 @@
       "game_logic_rules": "आमने-सामने बैठे खिलाड़ी साथी हैं। पहला खिलाड़ी पाँच पत्तों से तुरुप चुनता है। संभव हो तो सूट का पालन करें। सबसे बड़ा तुरुप या शुरू के सूट का सबसे बड़ा पत्ता बाज़ी जीतता है। पहले सात बाज़ियाँ जीतें।",
       "game_ui_rules": "आमने-सामने बैठे खिलाड़ी साथी हैं। पहला खिलाड़ी पाँच पत्तों से तुरुप चुनता है। संभव हो तो सूट का पालन करें। सबसे बड़ा तुरुप या शुरू के सूट का सबसे बड़ा पत्ता बाज़ी जीतता है। पहले सात बाज़ियाँ जीतें।",
       "tutorial_strings": {
-        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "आमने-सामने बैठे खिलाड़ी साथी हैं। पहला खिलाड़ी पाँच पत्तों से तुरुप चुनता है। संभव हो तो सूट का पालन करें। सबसे बड़ा तुरुप या शुरू के सूट का सबसे बड़ा पत्ता बाज़ी जीतता है। पहले सात बाज़ियाँ जीतें।"
+        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "आमने-सामने बैठे खिलाड़ी साथी हैं। पहला खिलाड़ी पाँच पत्तों से तुरुप चुनता है। संभव हो तो सूट का पालन करें। सबसे बड़ा तुरुप या शुरू के सूट का सबसे बड़ा पत्ता बाज़ी जीतता है। पहले सात बाज़ियाँ जीतें।",
+        "Win valuable tricks for your partnership. The trump suit can beat cards of the suit led.": "अपने भागीदारी के लिए मूल्यवान चाल जीतें। ट्रम्प सूट के साथ-साथ सूट लीड के कार्ड को हरा सकता है।",
+        "Player 1 · ♠\nChoose spades as trump. This changes how spades compare with the other suits throughout the hand.": "खिलाड़ी 1 · ♠\nट्रम्प के रूप में स्पाइडर चुनें। यह बदलता है कि स्पाइड्स पूरे हाथ के साथ अन्य सूटों की तुलना कैसे करते हैं।",
+        "Player 1\nLead a card to set the suit of the first trick. Other players normally have to follow it.": "खिलाड़ी 1\nपहला ट्रिक्स के लिए एक कार्ड स्थापित करने के लिए नेतृत्व करें। अन्य खिलाड़ियों को आमतौर पर इसका पालन करना होगा।",
+        "Player 2\nThe next player answers. Compare cards in the led suit first, then check whether a trump has appeared.": "खिलाड़ी 2\nअगले खिलाड़ी का जवाब है। पहले लीड सूट में कार्ड की तुलना करें, फिर जांचें कि क्या एक ट्रम्प दिखाई दिया है।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1396,7 +1416,11 @@
       "game_logic_rules": "Os lugares opostos são parceiros. O primeiro escolhe trunfo com as primeiras cinco cartas. Segue o naipe se possível. Ganha o trunfo mais alto ou a carta mais alta do naipe inicial. Sete vazas vencem.",
       "game_ui_rules": "Os lugares opostos são parceiros. O primeiro escolhe trunfo com as primeiras cinco cartas. Segue o naipe se possível. Ganha o trunfo mais alto ou a carta mais alta do naipe inicial. Sete vazas vencem.",
       "tutorial_strings": {
-        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "Os lugares opostos são parceiros. O primeiro escolhe trunfo com as primeiras cinco cartas. Segue o naipe se possível. Ganha o trunfo mais alto ou a carta mais alta do naipe inicial. Sete vazas vencem."
+        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "Os lugares opostos são parceiros. O primeiro escolhe trunfo com as primeiras cinco cartas. Segue o naipe se possível. Ganha o trunfo mais alto ou a carta mais alta do naipe inicial. Sete vazas vencem.",
+        "Win valuable tricks for your partnership. The trump suit can beat cards of the suit led.": "Ganhe truques valiosos para a sua parceria. O fato de triunfo pode bater cartas do fato levado.",
+        "Player 1 · ♠\nChoose spades as trump. This changes how spades compare with the other suits throughout the hand.": "Jogador 1 · ♠\nEscolha espadas como trunfo. Isto muda a comparação de espadas com os outros ternos ao longo da mão.",
+        "Player 1\nLead a card to set the suit of the first trick. Other players normally have to follow it.": "Jogador 1\nLeve uma carta para definir o primeiro truque. Outros jogadores normalmente têm que segui-lo.",
+        "Player 2\nThe next player answers. Compare cards in the led suit first, then check whether a trump has appeared.": "Jogador 2\nO próximo jogador responde. Compare as cartas no fato led primeiro, depois verifique se apareceu um trunfo."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1416,7 +1440,11 @@
       "game_logic_rules": "对坐为队友。先手看前五张牌选将。能跟花色时必须跟。有将牌时最大将牌赢墩，否则首出花色最大牌赢墩。先拿七墩的队获胜。",
       "game_ui_rules": "对坐为队友。先手看前五张牌选将。能跟花色时必须跟。有将牌时最大将牌赢墩，否则首出花色最大牌赢墩。先拿七墩的队获胜。",
       "tutorial_strings": {
-        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "对坐为队友。先手看前五张牌选将。能跟花色时必须跟。有将牌时最大将牌赢墩，否则首出花色最大牌赢墩。先拿七墩的队获胜。"
+        "Opposite seats are partners. The first player chooses trump from their first five cards. Follow the led suit if possible. Highest trump wins the trick, or highest card of the led suit if there is no trump. First team to seven tricks wins.": "对坐为队友。先手看前五张牌选将。能跟花色时必须跟。有将牌时最大将牌赢墩，否则首出花色最大牌赢墩。先拿七墩的队获胜。",
+        "Win valuable tricks for your partnership. The trump suit can beat cards of the suit led.": "赢得宝贵的技巧 为您的合作。王牌西装可以打牌",
+        "Player 1 · ♠\nChoose spades as trump. This changes how spades compare with the other suits throughout the hand.": "玩家 1 · ♠\n选择黑桃为王。 这可以改变黑桃与其他黑桃的比对方式 。",
+        "Player 1\nLead a card to set the suit of the first trick. Other players normally have to follow it.": "玩家 1\n引导牌来设置第一个戏法的套件。 其他玩家通常必须跟随它 。",
+        "Player 2\nThe next player answers. Compare cards in the led suit first, then check whether a trump has appeared.": "玩家 2\n下一个玩家回答。 先比较领导西装中的牌, 然后检查王牌是否出现 。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1430,5 +1458,31 @@
         "polish_finished": "本局结束"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win valuable tricks for your partnership. The trump suit can beat cards of the suit led.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · ♠\nChoose spades as trump. This changes how spades compare with the other suits throughout the hand.",
+        "move": {
+          "trump": 3
+        }
+      },
+      {
+        "text": "Player 1\nLead a card to set the suit of the first trick. Other players normally have to follow it.",
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "text": "Player 2\nThe next player answers. Compare cards in the led suit first, then check whether a trump has appeared.",
+        "move": {
+          "card": 45
+        }
+      }
+    ]
   }
 }

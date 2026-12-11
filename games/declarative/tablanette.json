@@ -1305,7 +1305,11 @@
       "game_logic_rules": "جولة واحدة مع أسر تلقائي. طابق الرتبة أو أسر مجموعاً مساوياً. يمسح الولد الطاولة ويسجل قيم البطاقات المأسورة. تحسب البطاقات العالية وعشرة الماس وولد السباتي والأغلبية.",
       "game_ui_rules": "في دورك، اضغط على أي ورقة مميّزة في يدك. تشير + إلى عدد أوراق الطاولة التي ستأخذها. وتعني الشرطة أن الورقة ستبقى على الطاولة. تعرض اللوحة الأوراق المأخوذة ونقاط كل لاعب. تُضاف 3 نقاط للأغلبية بعد الدور الأخير.",
       "tutorial_strings": {
-        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "جولة واحدة مع أسر تلقائي. طابق الرتبة أو أسر مجموعاً مساوياً. يمسح الولد الطاولة ويسجل قيم البطاقات المأسورة. تحسب البطاقات العالية وعشرة الماس وولد السباتي والأغلبية."
+        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "جولة واحدة مع أسر تلقائي. طابق الرتبة أو أسر مجموعاً مساوياً. يمسح الولد الطاولة ويسجل قيم البطاقات المأسورة. تحسب البطاقات العالية وعشرة الماس وولد السباتي والأغلبية.",
+        "Collect valuable captured cards. Rank matches, groups with the right sum, and table sweeps can all help.": "جمع بطاقات القبض قيمة. ترتيب المباريات، والمجموعات مع المبلغ الصحيح، ومسح الجدول يمكن أن تساعد كل شيء.",
+        "Play the seven of hearts to collect two smaller cards that add to seven. A sum capture earns more cards than simply laying down the seven.": "العب سبعة من القلوب لجمع بطاقتين أصغر تضيف إلى سبعة. يكسب التقاط المجموع بطاقات أكثر من مجرد وضع السبعة.",
+        "The jack of hearts sweeps the remaining table. Saving a jack for a fuller table can increase its prize.": "جاك القلوب يكتسح الجدول المتبقي. إنقاذ جاك لجدول أكمل يمكن أن تزيد جائزتها.",
+        "Play the ace of spades onto the empty table. It cannot capture now and becomes an especially valuable target for the next player.": "العب الآس البستوني على الطاولة الفارغة. لا يمكن التقاطه الآن ويصبح هدفًا قيمًا بشكل خاص للاعب التالي."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1337,7 +1341,11 @@
       "game_logic_rules": "Eine Runde mit automatischer Aufnahme. Nimm gleiche Ränge oder passende Summen. Der Bube räumt den Tisch und zählt die aufgenommenen Werte. Hohe Karten, Karo-Zehn, Kreuz-Bube und Kartenmehrheit zählen.",
       "game_ui_rules": "Tippe in deinem Zug auf eine markierte Handkarte. Das + zeigt, wie viele Karten sie vom Tisch nimmt. Ein Strich bedeutet, dass die Karte auf dem Tisch bleibt. Die Anzeige zeigt Beute und Punkte beider Spieler. Die 3 Punkte für die Kartenmehrheit kommen nach dem letzten Zug hinzu.",
       "tutorial_strings": {
-        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "Eine Runde mit automatischer Aufnahme. Nimm gleiche Ränge oder passende Summen. Der Bube räumt den Tisch und zählt die aufgenommenen Werte. Hohe Karten, Karo-Zehn, Kreuz-Bube und Kartenmehrheit zählen."
+        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "Eine Runde mit automatischer Aufnahme. Nimm gleiche Ränge oder passende Summen. Der Bube räumt den Tisch und zählt die aufgenommenen Werte. Hohe Karten, Karo-Zehn, Kreuz-Bube und Kartenmehrheit zählen.",
+        "Collect valuable captured cards. Rank matches, groups with the right sum, and table sweeps can all help.": "Sammeln Sie wertvolle gefangene Karten. Rang-Spiele, Gruppen mit der richtigen Summe, und Tischfegen können alle helfen.",
+        "Play the seven of hearts to collect two smaller cards that add to seven. A sum capture earns more cards than simply laying down the seven.": "Spielen Sie die Herz-Sieben, um zwei kleinere Karten zu sammeln, die zu sieben hinzufügen. Eine Summe fängt verdient mehr Karten als einfach legen die sieben.",
+        "The jack of hearts sweeps the remaining table. Saving a jack for a fuller table can increase its prize.": "Der Bube der Herzen fegt den restlichen Tisch. Speichern eines Bube für einen volleren Tisch kann seinen Preis erhöhen.",
+        "Play the ace of spades onto the empty table. It cannot capture now and becomes an especially valuable target for the next player.": "Spielen Sie das Pik-Ass auf den leeren Tisch. Es kann jetzt nicht erfassen und wird zu einem besonders wertvollen Ziel für den nächsten Spieler."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1369,7 +1377,11 @@
       "game_logic_rules": "Una mano con capturas automáticas. Iguala valores o captura sumas. La jota barre la mesa y puntúa los valores capturados. Puntúan las cartas altas, el diez de diamantes, la jota de tréboles y la mayoría.",
       "game_ui_rules": "En tu turno, toca una carta resaltada de tu mano. El + indica cuántas cartas toma de la mesa. Un guion indica que la carta se queda en la mesa. El tablero muestra las cartas capturadas y los puntos de cada jugador. La bonificación de 3 puntos por mayoría se añade tras el último turno.",
       "tutorial_strings": {
-        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "Una mano con capturas automáticas. Iguala valores o captura sumas. La jota barre la mesa y puntúa los valores capturados. Puntúan las cartas altas, el diez de diamantes, la jota de tréboles y la mayoría."
+        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "Una mano con capturas automáticas. Iguala valores o captura sumas. La jota barre la mesa y puntúa los valores capturados. Puntúan las cartas altas, el diez de diamantes, la jota de tréboles y la mayoría.",
+        "Collect valuable captured cards. Rank matches, groups with the right sum, and table sweeps can all help.": "Recoger valiosas cartas capturadas. Coincidencias de rango, grupos con la suma correcta, y barrer la mesa pueden ayudar.",
+        "Play the seven of hearts to collect two smaller cards that add to seven. A sum capture earns more cards than simply laying down the seven.": "Juega el siete de corazones para recoger dos cartas más pequeñas que suman siete. Una captura de suma gana más cartas que simplemente poner el siete.",
+        "The jack of hearts sweeps the remaining table. Saving a jack for a fuller table can increase its prize.": "La jota de corazones barre la mesa restante. Guardar un gato para una mesa más llena puede aumentar su premio.",
+        "Play the ace of spades onto the empty table. It cannot capture now and becomes an especially valuable target for the next player.": "Juega el as de picas en la mesa vacía. No puede capturar ahora y se convierte en un objetivo especialmente valioso para el siguiente jugador."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1401,7 +1413,11 @@
       "game_logic_rules": "Une donne avec prises automatiques. Prenez par rang ou par somme. Le valet balaie la table et marque les valeurs prises. Les cartes hautes, le dix de carreau, le valet de trèfle et la majorité marquent.",
       "game_ui_rules": "À votre tour, touchez une carte surlignée de votre main. Le + indique combien de cartes elle prend sur la table. Un tiret signifie que la carte reste sur la table. Le plateau indique les prises et les points de chaque joueur. Le bonus de majorité de 3 points est ajouté après le dernier tour.",
       "tutorial_strings": {
-        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "Une donne avec prises automatiques. Prenez par rang ou par somme. Le valet balaie la table et marque les valeurs prises. Les cartes hautes, le dix de carreau, le valet de trèfle et la majorité marquent."
+        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "Une donne avec prises automatiques. Prenez par rang ou par somme. Le valet balaie la table et marque les valeurs prises. Les cartes hautes, le dix de carreau, le valet de trèfle et la majorité marquent.",
+        "Collect valuable captured cards. Rank matches, groups with the right sum, and table sweeps can all help.": "Recueillir des cartes capturées précieuses. Les correspondances de classement, les groupes avec la bonne somme, et les balayages de table peuvent tous aider.",
+        "Play the seven of hearts to collect two smaller cards that add to seven. A sum capture earns more cards than simply laying down the seven.": "Jouer le sept de cœurs pour collecter deux cartes plus petites qui ajoutent à sept. Une capture de somme gagne plus de cartes que simplement en posant les sept.",
+        "The jack of hearts sweeps the remaining table. Saving a jack for a fuller table can increase its prize.": "Le jack de coeur balaye la table restante. Sauver un jack pour une table plus complète peut augmenter son prix.",
+        "Play the ace of spades onto the empty table. It cannot capture now and becomes an especially valuable target for the next player.": "Jouez l'as de piques sur la table vide. Il ne peut pas capturer maintenant et devient une cible particulièrement précieuse pour le prochain joueur."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1433,7 +1449,11 @@
       "game_logic_rules": "स्वचालित पकड़ वाला एक दौर। समान रैंक या बराबर योग वाले पत्ते लें। गुलाम मेज़ साफ करता है और लिए गए पत्तों के मूल्य देता है। बड़े पत्ते, हीरे का दस, चिड़ी का गुलाम और बहुमत अंक देते हैं।",
       "game_ui_rules": "अपनी बारी पर हाथ के किसी हाइलाइट किए गए पत्ते पर टैप करें। + बताता है कि वह मेज़ से कितने पत्ते लेगा। डैश का मतलब है कि पत्ता मेज़ पर रहेगा। बोर्ड दोनों खिलाड़ियों के लिए लिए गए पत्ते और अंक दिखाता है। बहुमत के 3 अंक आखिरी चाल के बाद जुड़ते हैं।",
       "tutorial_strings": {
-        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "स्वचालित पकड़ वाला एक दौर। समान रैंक या बराबर योग वाले पत्ते लें। गुलाम मेज़ साफ करता है और लिए गए पत्तों के मूल्य देता है। बड़े पत्ते, हीरे का दस, चिड़ी का गुलाम और बहुमत अंक देते हैं।"
+        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "स्वचालित पकड़ वाला एक दौर। समान रैंक या बराबर योग वाले पत्ते लें। गुलाम मेज़ साफ करता है और लिए गए पत्तों के मूल्य देता है। बड़े पत्ते, हीरे का दस, चिड़ी का गुलाम और बहुमत अंक देते हैं।",
+        "Collect valuable captured cards. Rank matches, groups with the right sum, and table sweeps can all help.": "बहुमूल्य कार्ड एकत्रित कीजिए ।",
+        "Play the seven of hearts to collect two smaller cards that add to seven. A sum capture earns more cards than simply laying down the seven.": "दो छोटे कार्ड इकट्ठा करने के लिए लाल पान के सातों ताश खेलने के लिये खेले. एक योग कार्ड केवल सात हिस्से रखने से अधिक लेता है.",
+        "The jack of hearts sweeps the remaining table. Saving a jack for a fuller table can increase its prize.": "और इस तरह एक दास को अपनी मेज़ के बदले इनाम मिल सकता है ।",
+        "Play the ace of spades onto the empty table. It cannot capture now and becomes an especially valuable target for the next player.": "खाली तालिका में हुकुम का इक्का खेलें. यह अब खींच नहीं सकता और अगले खिलाड़ी के लिए एक विशेष लक्ष्य बन सकता है."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1465,7 +1485,11 @@
       "game_logic_rules": "Uma mão com capturas automáticas. Captura valores iguais ou somas. O valete limpa a mesa e soma os valores capturados. Cartas altas, dez de ouros, valete de paus e maioria pontuam.",
       "game_ui_rules": "No seu turno, toque em uma carta destacada da mão. O + indica quantas cartas ela captura da mesa. Um traço indica que a carta fica na mesa. O tabuleiro mostra as cartas capturadas e os pontos de cada jogador. O bônus de 3 pontos pela maioria é somado após o último turno.",
       "tutorial_strings": {
-        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "Uma mão com capturas automáticas. Captura valores iguais ou somas. O valete limpa a mesa e soma os valores capturados. Cartas altas, dez de ouros, valete de paus e maioria pontuam."
+        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "Uma mão com capturas automáticas. Captura valores iguais ou somas. O valete limpa a mesa e soma os valores capturados. Cartas altas, dez de ouros, valete de paus e maioria pontuam.",
+        "Collect valuable captured cards. Rank matches, groups with the right sum, and table sweeps can all help.": "Colete cartões capturados valiosos. Rank matchs, grupos com a soma certa, e varreduras de mesa podem ajudar.",
+        "Play the seven of hearts to collect two smaller cards that add to seven. A sum capture earns more cards than simply laying down the seven.": "Jogue o sete de corações para coletar duas cartas menores que adicionam a sete. Uma captura soma ganha mais cartas do que simplesmente deitar os sete.",
+        "The jack of hearts sweeps the remaining table. Saving a jack for a fuller table can increase its prize.": "O valete de corações varre a mesa restante. Salvar um valete para uma mesa mais completa pode aumentar o seu prêmio.",
+        "Play the ace of spades onto the empty table. It cannot capture now and becomes an especially valuable target for the next player.": "Jogue o ás de espadas na mesa vazia. Não pode capturar agora e torna-se um alvo especialmente valioso para o próximo jogador."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1497,7 +1521,11 @@
       "game_logic_rules": "单局自动捕获。匹配点数或捕获点数和相等的组合。J 清桌并按所获牌的点值计分。A 和 10 以上的牌、方块 10、梅花 J 和最多捕获牌均可得分。",
       "game_ui_rules": "轮到你时，点按任意高亮手牌。+ 表示它会吃掉几张桌面牌。短横线表示该牌将留在桌面。面板显示双方吃牌张数和分数。最后一回合结束后，获得多数牌的一方加 3 分。",
       "tutorial_strings": {
-        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "单局自动捕获。匹配点数或捕获点数和相等的组合。J 清桌并按所获牌的点值计分。A 和 10 以上的牌、方块 10、梅花 J 和最多捕获牌均可得分。"
+        "Single-deal Tablanette with automatic captures. Match a rank or capture groups whose values add to your card. A jack sweeps the table and scores the captured pip values. Score for aces and cards ten or higher, the diamond ten, the club jack and the card majority.": "单局自动捕获。匹配点数或捕获点数和相等的组合。J 清桌并按所获牌的点值计分。A 和 10 以上的牌、方块 10、梅花 J 和最多捕获牌均可得分。",
+        "Collect valuable captured cards. Rank matches, groups with the right sum, and table sweeps can all help.": "收集有价值的捕获卡。 排名匹配, 组与正确的和数, 和桌扫可以帮助所有。",
+        "Play the seven of hearts to collect two smaller cards that add to seven. A sum capture earns more cards than simply laying down the seven.": "玩红心 7 以收集两个小卡, 加到 7 。 一次总和捕捉比一次简单打七 牌赚得更多。",
+        "The jack of hearts sweeps the remaining table. Saving a jack for a fuller table can increase its prize.": "红桃 J 扫过剩下的桌子。 省下一个 J 就可以让更完整的桌子上更宽敞的桌子, 就可以增加奖品 。",
+        "Play the ace of spades onto the empty table. It cannot capture now and becomes an especially valuable target for the next player.": "在空桌上播放黑桃 A。 它现在不能捕捉, 并且成为下一个玩家特别有价值的目标 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1602,5 +1630,30 @@
       "width": 620
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-tablanette"
+  "game_addition_request_id_and_secret": "unpublished-example-tablanette",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect valuable captured cards. Rank matches, groups with the right sum, and table sweeps can all help."
+      },
+      {
+        "text": "Play the seven of hearts to collect two smaller cards that add to seven. A sum capture earns more cards than simply laying down the seven.",
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "text": "The jack of hearts sweeps the remaining table. Saving a jack for a fuller table can increase its prize.",
+        "move": {
+          "card": 35
+        }
+      },
+      {
+        "text": "Play the ace of spades onto the empty table. It cannot capture now and becomes an especially valuable target for the next player.",
+        "move": {
+          "card": 51
+        }
+      }
+    ]
+  }
 }

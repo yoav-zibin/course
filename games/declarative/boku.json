@@ -5121,7 +5121,11 @@
         "How to play": "Cómo jugar",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "Colocad por turnos una canica en cualquier agujero vacío del hexágono de 80 agujeros. Empiezan las negras. El primer jugador que alinee cinco o más canicas en fila recta — en cualquiera de las tres direcciones de las líneas — gana.",
         "Sandwich rule: if your placement traps exactly two enemy marbles between two of yours in a straight line, you must remove one of those two marbles. One placement can trap two pairs at once, but you still remove only one marble.": "Regla del sándwich: si tu colocación atrapa exactamente dos canicas rivales entre dos de las tuyas en línea recta, debes retirar una de esas dos canicas. Una sola colocación puede atrapar dos parejas a la vez, pero aun así retiras solo una canica.",
-        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "El agujero del que se retiró una canica queda cerrado para tu rival solo en su siguiente jugada. Si te quedas sin canicas, la partida es empate, y tras 200 jugadas la partida también es empate."
+        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "El agujero del que se retiró una canica queda cerrado para tu rival solo en su siguiente jugada. Si te quedas sin canicas, la partida es empate, y tras 200 jugadas la partida también es empate.",
+        "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "Colocar cinco canicas en línea recta. Sandwiching dos canicas enemigas pueden quitarlas.",
+        "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "Jugador 1 · Colocar una canica en el agujero 40\nColocar una canica para establecer el primer punto de una línea futura.",
+        "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "Jugador 2 · Colocar una canica en el agujero 30\nEl oponente reclama un espacio cercano, limitando algunas direcciones para la expansión.",
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Jugador 1 · Colocar una canica en el agujero 31\nColocar una segunda canica para desarrollar la línea. Observar si hay pares enemigos que se puedan entre corchetes."
       },
       "client_strings": {
         "title": "Boku",
@@ -5170,7 +5174,11 @@
         "How to play": "Comment jouer",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "Placez à tour de rôle une bille dans n'importe quel trou vide de l'hexagone de 80 trous. Les Noirs commencent. Le premier joueur qui aligne cinq billes ou plus en ligne droite — dans l'une des trois directions — gagne.",
         "Sandwich rule: if your placement traps exactly two enemy marbles between two of yours in a straight line, you must remove one of those two marbles. One placement can trap two pairs at once, but you still remove only one marble.": "Règle du sandwich : si votre placement piège exactement deux billes adverses entre deux des vôtres en ligne droite, vous devez retirer l'une de ces deux billes. Un seul placement peut piéger deux paires à la fois, mais vous ne retirez toujours qu'une seule bille.",
-        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "Le trou d'où une bille a été retirée est fermé à votre adversaire pour son prochain coup seulement. Si vous n'avez plus de billes, la partie est nulle, et après 200 coups la partie est également nulle."
+        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "Le trou d'où une bille a été retirée est fermé à votre adversaire pour son prochain coup seulement. Si vous n'avez plus de billes, la partie est nulle, et après 200 coups la partie est également nulle.",
+        "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "Placez cinq marbres en ligne droite. Sandwiching deux marbres ennemis peuvent les enlever.",
+        "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "Joueur 1 · Placer une bille dans le trou 40\nPlacez un marbre pour établir le premier point d'une future ligne.",
+        "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "Joueur 2 · Placer une bille dans le trou 30\nL'adversaire revendique un espace proche, limitant certaines directions pour l'expansion.",
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Joueur 1 · Placer une bille dans le trou 31\nPlacez un deuxième marbre pour développer la ligne. Veillez à trouver des paires ennemies qui peuvent être entre crochets."
       },
       "client_strings": {
         "title": "Boku",
@@ -5219,7 +5227,11 @@
         "How to play": "So wird gespielt",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "Setzt abwechselnd eine Murmel in ein beliebiges leeres Loch des Sechsecks mit 80 Löchern. Schwarz beginnt. Wer zuerst fünf oder mehr Murmeln in einer geraden Reihe ausrichtet — in einer der drei Linienrichtungen — gewinnt.",
         "Sandwich rule: if your placement traps exactly two enemy marbles between two of yours in a straight line, you must remove one of those two marbles. One placement can trap two pairs at once, but you still remove only one marble.": "Sandwich-Regel: Klemmt dein Setzen genau zwei gegnerische Murmeln in einer geraden Linie zwischen zwei deiner eigenen ein, musst du eine dieser beiden Murmeln entfernen. Ein einziges Setzen kann zwei Paare zugleich einklemmen, aber du entfernst trotzdem nur eine Murmel.",
-        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "Das Loch, aus dem eine Murmel entfernt wurde, ist für deinen Gegner nur in seinem nächsten Zug geschlossen. Gehen dir die Murmeln aus, ist das Spiel unentschieden, und nach 200 Zügen ist das Spiel ebenfalls unentschieden."
+        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "Das Loch, aus dem eine Murmel entfernt wurde, ist für deinen Gegner nur in seinem nächsten Zug geschlossen. Gehen dir die Murmeln aus, ist das Spiel unentschieden, und nach 200 Zügen ist das Spiel ebenfalls unentschieden.",
+        "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "Legen Sie fünf Murmeln in einer geraden Linie. Sandwiching zwei feindliche Murmeln können sie entfernen.",
+        "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "Spieler 1 · Eine Murmel in Loch 40 setzen\nLegen Sie einen Marmor, um den ersten Punkt einer zukünftigen Linie zu etablieren.",
+        "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "Spieler 2 · Eine Murmel in Loch 30 setzen\nDer Gegner beansprucht einen nahe gelegenen Raum, der einige Richtungen für die Expansion begrenzt.",
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Spieler 1 · Eine Murmel in Loch 31 setzen\nLegen Sie einen zweiten Marmor, um die Linie zu entwickeln. Achten Sie auf feindliche Paare, die geklammert werden können."
       },
       "client_strings": {
         "title": "Boku",
@@ -5268,7 +5280,11 @@
         "How to play": "Como jogar",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "Coloquem, em turnos alternados, uma bola em qualquer buraco vazio do hexágono de 80 buracos. As pretas começam. O primeiro jogador a alinhar cinco ou mais bolas em fila reta — em qualquer uma das três direções das linhas — vence.",
         "Sandwich rule: if your placement traps exactly two enemy marbles between two of yours in a straight line, you must remove one of those two marbles. One placement can trap two pairs at once, but you still remove only one marble.": "Regra do sanduíche: se a sua colocação prender exatamente duas bolas adversárias entre duas das suas em linha reta, você deve remover uma dessas duas bolas. Uma única colocação pode prender dois pares ao mesmo tempo, mas você ainda remove apenas uma bola.",
-        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "O buraco de onde uma bola foi removida fica fechado para o seu oponente apenas na próxima jogada dele. Se você ficar sem bolas, o jogo é empate, e após 200 jogadas o jogo também é empate."
+        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "O buraco de onde uma bola foi removida fica fechado para o seu oponente apenas na próxima jogada dele. Se você ficar sem bolas, o jogo é empate, e após 200 jogadas o jogo também é empate.",
+        "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "Coloque cinco bolas em linha reta. Sandwiching duas bolas inimigas podem removê-las.",
+        "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "Jogador 1 · Colocar uma bola no buraco 40\nColoque um mármore para estabelecer o primeiro ponto de uma linha futura.",
+        "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "Jogador 2 · Colocar uma bola no buraco 30\nO oponente reivindica um espaço próximo, limitando algumas direções para a expansão.",
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "Jogador 1 · Colocar uma bola no buraco 31\nColoque um segundo mármore para desenvolver a linha. Observe os pares inimigos que podem ser entrepontados."
       },
       "client_strings": {
         "title": "Boku",
@@ -5317,7 +5333,11 @@
         "How to play": "玩法",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "轮流把一颗弹珠放到 80 洞六边形的任意空洞中。黑方先行。第一个沿三条线方向中任意一条连成五颗或更多弹珠直线的玩家获胜。",
         "Sandwich rule: if your placement traps exactly two enemy marbles between two of yours in a straight line, you must remove one of those two marbles. One placement can trap two pairs at once, but you still remove only one marble.": "三明治规则：如果你的落子在一条直线上恰好把两颗对方弹珠夹在你的两颗弹珠之间，你必须移除那两颗中的一颗。一次落子可以同时夹住两对，但你仍然只能移除一颗弹珠。",
-        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "被取走弹珠的洞只在对方的下一步对对方关闭。如果你没有弹珠可用，本局平局；200 步后本局同样平局。"
+        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "被取走弹珠的洞只在对方的下一步对对方关闭。如果你没有弹珠可用，本局平局；200 步后本局同样平局。",
+        "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "将五颗大理石放在直线上。两颗敌人的弹珠可以消除它们",
+        "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "玩家 1 · 在洞 40 放置一颗弹珠\n将大理石放在确定未来线的第一点。",
+        "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "玩家 2 · 在洞 30 放置一颗弹珠\n对方声称附近有空间 限制扩张方向",
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "玩家 1 · 在洞 31 放置一颗弹珠\n将第二大理石放在开发线上。 注意可以置于括号内的敌对 。"
       },
       "client_strings": {
         "title": "Boku",
@@ -5366,7 +5386,11 @@
         "How to play": "कैसे खेलें",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "80-छेद वाले षट्भुज के किसी खाली छेद में बारी-बारी से एक गोली रखें। काला शुरू करता है। जो खिलाड़ी सबसे पहले तीन रेखा-दिशाओं में से किसी एक में सीधी पंक्ति में पाँच या अधिक गोलियाँ लगाता है, वह जीतता है।",
         "Sandwich rule: if your placement traps exactly two enemy marbles between two of yours in a straight line, you must remove one of those two marbles. One placement can trap two pairs at once, but you still remove only one marble.": "सैंडविच नियम: यदि आपके रखने से सीधी रेखा में आपकी दो गोलियों के बीच ठीक दो विरोधी गोलियाँ फँस जाती हैं, तो आपको उन दोनों में से एक को हटाना होगा। एक ही रखाव एक साथ दो जोड़े फँसा सकता है, लेकिन फिर भी आप केवल एक गोली हटाते हैं।",
-        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "जिस छेद से गोली हटाई गई थी, वह केवल आपके विरोधी की अगली चाल के लिए बंद रहता है। यदि आपकी गोलियाँ खत्म हो जाएँ तो खेल बराबरी पर रहता है, और 200 चालों के बाद भी खेल बराबरी पर रहता है।"
+        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "जिस छेद से गोली हटाई गई थी, वह केवल आपके विरोधी की अगली चाल के लिए बंद रहता है। यदि आपकी गोलियाँ खत्म हो जाएँ तो खेल बराबरी पर रहता है, और 200 चालों के बाद भी खेल बराबरी पर रहता है।",
+        "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "एक सीधी लाइन में पांच मार्बल रखें। सैंडविच दो दुश्मन मार्बल उन्हें हटा सकते हैं।",
+        "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "खिलाड़ी 1 · छेद 40 में गोली रखें\nभविष्य की लाइन का पहला बिंदु स्थापित करने के लिए एक मार्मल रखें।",
+        "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "खिलाड़ी 2 · छेद 30 में गोली रखें\nविरोधी एक निकट स्थान का दावा करता है, विस्तार के लिए कुछ दिशाओं को सीमित करता है।",
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "खिलाड़ी 1 · छेद 31 में गोली रखें\nलाइन को विकसित करने के लिए एक दूसरा मैमरबेल रखें। दुश्मन जोड़ों के लिए देखो, जिन्हें बख्तरबंद किया जा सकता है।"
       },
       "client_strings": {
         "title": "Boku",
@@ -5415,7 +5439,11 @@
         "How to play": "طريقة اللعب",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "ضعا بالتناوب كرة واحدة في أي ثقب فارغ من السداسي ذي الثمانين ثقبًا. يبدأ الأسود. أول لاعب يصفّ خمس كرات أو أكثر في خط مستقيم — في أي اتجاه من اتجاهات الخطوط الثلاثة — يفوز.",
         "Sandwich rule: if your placement traps exactly two enemy marbles between two of yours in a straight line, you must remove one of those two marbles. One placement can trap two pairs at once, but you still remove only one marble.": "قاعدة الشطيرة: إذا حصر وضعك كرتين للخصم بالضبط بين كرتين لك في خط مستقيم، وجب عليك إزالة واحدة من هاتين الكرتين. يمكن لوضع واحد أن يحصر زوجين في آن واحد، لكنك مع ذلك تزيل كرة واحدة فقط.",
-        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "الثقب الذي أُزيلت منه كرة يبقى مغلقًا أمام خصمك في حركته التالية فقط. إذا نفدت كراتك تكون اللعبة تعادلًا، وبعد 200 حركة تكون اللعبة تعادلًا أيضًا."
+        "The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.": "الثقب الذي أُزيلت منه كرة يبقى مغلقًا أمام خصمك في حركته التالية فقط. إذا نفدت كراتك تكون اللعبة تعادلًا، وبعد 200 حركة تكون اللعبة تعادلًا أيضًا.",
+        "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.": "ضع خمس كرات في خط مستقيم. يمكن أن يزيلها شطيرة اثنين من كرات العدو.",
+        "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.": "اللاعب 1 · ضع كرة في الثقب 40\nضع رخامًا لإنشاء النقطة الأولى لخط مستقبلي.",
+        "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.": "اللاعب 2 · ضع كرة في الثقب 30\nيدعي الخصم مساحة قريبة ، مما يحد من بعض الاتجاهات للتوسع.",
+        "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.": "اللاعب 1 · ضع كرة في الثقب 31\nضع رخامًا ثانيًا لتطوير الخط. راقب أزواج العدو التي يمكن وضعها بين قوسين."
       },
       "client_strings": {
         "title": "بوكو",
@@ -5592,5 +5620,31 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-boku"
+  "game_addition_request_id_and_secret": "unpublished-example-boku",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Place five marbles in a straight line. Sandwiching two enemy marbles can remove them.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Place a marble on hole 40\nPlace a marble to establish the first point of a future line.",
+        "move": {
+          "at": 39
+        }
+      },
+      {
+        "text": "Player 2 · Place a marble on hole 30\nThe opponent claims a nearby space, limiting some directions for expansion.",
+        "move": {
+          "at": 29
+        }
+      },
+      {
+        "text": "Player 1 · Place a marble on hole 31\nPlace a second marble to develop the line. Watch for enemy pairs that can be bracketed.",
+        "move": {
+          "at": 30
+        }
+      }
+    ]
+  }
 }

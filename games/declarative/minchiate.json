@@ -5392,7 +5392,11 @@
         "empty_table": "La primera carta abre la baza."
       },
       "tutorial_strings": {
-        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "Reúne cartas puntuables y versicole. Asiste o falla con triunfo. Vigila los resti."
+        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "Reúne cartas puntuables y versicole. Asiste o falla con triunfo. Vigila los resti.",
+        "Collect counting cards and versicole.": "Reúne cartas puntuables y versicole.",
+        "Player 2 · Cups · 1 marked → Cups · 1 → Set cards aside. Select an eligible discard before trick play begins. Keep the counting cards and combinations that can contribute to the partnership’s score.": "Jugador 2 · Copas · 1 marcadas → Copas · 1 → Apartar cartas. Seleccione un descarte elegible antes de que comience el juego de truco. Mantenga las cartas de recuento y combinaciones que pueden contribuir a la puntuación de la asociación.",
+        "Player 1 · Cups · 2 marked → Cups · 4 → Set cards aside. The other discard decision also changes the eventual hand. The partnership scores together, so retaining valuable cards matters.": "Jugador 1 · Copas · 2 marcadas → Copas · 4 → Apartar cartas. La otra decisión de descarte también cambia la mano eventual. La asociación de resultados juntos, por lo que la conservación de tarjetas valiosas importa.",
+        "Player 3 · Cups · 2 marked → Cups · 6. Follow suit or trump when required.": "Jugador 3 · Copas · 2 marcadas → Copas · 6. Asiste o falla con triunfo."
       }
     },
     "fr": {
@@ -5474,7 +5478,11 @@
         "empty_table": "La première carte ouvre le pli."
       },
       "tutorial_strings": {
-        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "Ramassez les cartes à points et les versicole. Fournissez ou coupez. Surveillez les resti."
+        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "Ramassez les cartes à points et les versicole. Fournissez ou coupez. Surveillez les resti.",
+        "Collect counting cards and versicole.": "Ramassez les cartes à points et les versicole.",
+        "Player 2 · Cups · 1 marked → Cups · 1 → Set cards aside. Select an eligible discard before trick play begins. Keep the counting cards and combinations that can contribute to the partnership’s score.": "Joueur 2 · Coupes · 1 marquées → Coupes · 1 → Écarter. Sélectionnez une décharge admissible avant le début du jeu de ruse. Gardez les cartes de comptage et les combinaisons qui peuvent contribuer au score de partenariat.",
+        "Player 1 · Cups · 2 marked → Cups · 4 → Set cards aside. The other discard decision also changes the eventual hand. The partnership scores together, so retaining valuable cards matters.": "Joueur 1 · Coupes · 2 marquées → Coupes · 4 → Écarter. L'autre décision de rejet change aussi la main. Le partenariat note ensemble, donc conserver les cartes de valeur importe.",
+        "Player 3 · Cups · 2 marked → Cups · 6. Follow suit or trump when required.": "Joueur 3 · Coupes · 2 marquées → Coupes · 6. Fournissez ou coupez."
       }
     },
     "de": {
@@ -5556,7 +5564,11 @@
         "empty_table": "Die erste Karte eröffnet den Stich."
       },
       "tutorial_strings": {
-        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "Sammle Zählkarten und Versicole. Bediene die Farbe oder steche. Beachte die Resti."
+        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "Sammle Zählkarten und Versicole. Bediene die Farbe oder steche. Beachte die Resti.",
+        "Collect counting cards and versicole.": "Sammle Zählkarten und Versicole.",
+        "Player 2 · Cups · 1 marked → Cups · 1 → Set cards aside. Select an eligible discard before trick play begins. Keep the counting cards and combinations that can contribute to the partnership’s score.": "Spieler 2 · Kelche · 1 markiert → Kelche · 1 → Karten ablegen. Wählen Sie einen anspruchsberechtigten Abwurf, bevor der Stich beginnt. Halten Sie die Zählkarten und Kombinationen, die zur Partnerschaft beitragen können.",
+        "Player 1 · Cups · 2 marked → Cups · 4 → Set cards aside. The other discard decision also changes the eventual hand. The partnership scores together, so retaining valuable cards matters.": "Spieler 1 · Kelche · 2 markiert → Kelche · 4 → Karten ablegen. Die andere Entscheidung über den Rückwurf ändert auch die letztendliche Hand. Die Partnerschaft punktet zusammen, so dass es wichtig ist, wertvolle Karten zu behalten.",
+        "Player 3 · Cups · 2 marked → Cups · 6. Follow suit or trump when required.": "Spieler 3 · Kelche · 2 markiert → Kelche · 6. Bediene die Farbe oder steche."
       }
     },
     "pt": {
@@ -5638,7 +5650,11 @@
         "empty_table": "A primeira carta abre a vaza."
       },
       "tutorial_strings": {
-        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "Reúna cartas de pontos e versicole. Siga o naipe ou jogue trunfo. Observe os resti."
+        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "Reúna cartas de pontos e versicole. Siga o naipe ou jogue trunfo. Observe os resti.",
+        "Collect counting cards and versicole.": "Reúna cartas de pontos e versicole.",
+        "Player 2 · Cups · 1 marked → Cups · 1 → Set cards aside. Select an eligible discard before trick play begins. Keep the counting cards and combinations that can contribute to the partnership’s score.": "Jogador 2 · Copas · 1 marcadas → Copas · 1 → Separar cartas. Selecione uma descarta elegível antes de começar o jogo do truque. Mantenha as cartas de contagem e combinações que podem contribuir para a pontuação da parceria.",
+        "Player 1 · Cups · 2 marked → Cups · 4 → Set cards aside. The other discard decision also changes the eventual hand. The partnership scores together, so retaining valuable cards matters.": "Jogador 1 · Copas · 2 marcadas → Copas · 4 → Separar cartas. A outra decisão de descartar também muda a mão eventual. A parceria marca juntos, por isso, manter cartões valiosos importa.",
+        "Player 3 · Cups · 2 marked → Cups · 6. Follow suit or trump when required.": "Jogador 3 · Copas · 2 marcadas → Copas · 6. Siga o naipe ou jogue trunfo."
       }
     },
     "zh": {
@@ -5720,7 +5736,11 @@
         "empty_table": "第一张牌开启这一墩。"
       },
       "tutorial_strings": {
-        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "收集分牌与 Versicole 组合。有同花色就跟，否则有将必出。留意 Resti。"
+        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "收集分牌与 Versicole 组合。有同花色就跟，否则有将必出。留意 Resti。",
+        "Collect counting cards and versicole.": "收集分牌与 Versicole 组合。",
+        "Player 2 · Cups · 1 marked → Cups · 1 → Set cards aside. Select an eligible discard before trick play begins. Keep the counting cards and combinations that can contribute to the partnership’s score.": "玩家 2 · 圣杯 · 1 张已标记 → 圣杯 · 1 → 确认置牌. 在游戏开始之前选择一个合格的丢弃。 保留能够促进合伙企业分数的计数卡和组合。",
+        "Player 1 · Cups · 2 marked → Cups · 4 → Set cards aside. The other discard decision also changes the eventual hand. The partnership scores together, so retaining valuable cards matters.": "玩家 1 · 圣杯 · 2 张已标记 → 圣杯 · 4 → 确认置牌. 其它的丢弃决定也改变了最终的手势。 伙伴关系的得分是一起的, 所以保留了有价值的卡片。",
+        "Player 3 · Cups · 2 marked → Cups · 6. Follow suit or trump when required.": "玩家 3 · 圣杯 · 2 张已标记 → 圣杯 · 6. 有同花色就跟，否则有将必出。"
       }
     },
     "hi": {
@@ -5802,7 +5822,11 @@
         "empty_table": "पहला पत्ता चाल शुरू करता है।"
       },
       "tutorial_strings": {
-        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "अंक वाले पत्ते और वेरसीकोले जुटाएँ। रंग मिलाएँ या तुरुप लगाएँ। रेस्ती पर नज़र रखें।"
+        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "अंक वाले पत्ते और वेरसीकोले जुटाएँ। रंग मिलाएँ या तुरुप लगाएँ। रेस्ती पर नज़र रखें।",
+        "Collect counting cards and versicole.": "अंक वाले पत्ते और वेरसीकोले जुटाएँ।",
+        "Player 2 · Cups · 1 marked → Cups · 1 → Set cards aside. Select an eligible discard before trick play begins. Keep the counting cards and combinations that can contribute to the partnership’s score.": "खिलाड़ी 2 · प्याले · 1 चिह्नित → प्याले · 1 → पत्ते अलग करें. गेंद शुरू होने से पहले ईएक्सटीसी को चुनें. कार्ड तथा संयोजन को बनाए रखें जो साझेदारी के गुण में योग दे सकते हैं.",
+        "Player 1 · Cups · 2 marked → Cups · 4 → Set cards aside. The other discard decision also changes the eventual hand. The partnership scores together, so retaining valuable cards matters.": "खिलाड़ी 1 · प्याले · 2 चिह्नित → प्याले · 4 → पत्ते अलग करें. दूसरे फैसले से भी उनकी ज़िंदगी में बदलाव आया ।",
+        "Player 3 · Cups · 2 marked → Cups · 6. Follow suit or trump when required.": "खिलाड़ी 3 · प्याले · 2 चिह्नित → प्याले · 6. रंग मिलाएँ या तुरुप लगाएँ।"
       }
     },
     "ar": {
@@ -5884,8 +5908,41 @@
         "empty_table": "تبدأ اللمة بأول بطاقة."
       },
       "tutorial_strings": {
-        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "اجمع أوراق النقاط والتركيبات. اتبع النوع أو العب رابحة. راقب الريستي."
+        "Collect counting cards and versicole. Follow suit or trump when required. Watch resti rather than the temporary point balance.": "اجمع أوراق النقاط والتركيبات. اتبع النوع أو العب رابحة. راقب الريستي.",
+        "Collect counting cards and versicole.": "اجمع أوراق النقاط والتركيبات.",
+        "Player 2 · Cups · 1 marked → Cups · 1 → Set cards aside. Select an eligible discard before trick play begins. Keep the counting cards and combinations that can contribute to the partnership’s score.": "اللاعب 2 · الكؤوس · 1 مميزة → الكؤوس · 1 → ضعها جانبًا. حدد التجاهل المؤهل قبل بدء اللعب الخادع. احتفظ ببطاقات العد والمجموعات التي يمكن أن تسهم في درجة الشراكة.",
+        "Player 1 · Cups · 2 marked → Cups · 4 → Set cards aside. The other discard decision also changes the eventual hand. The partnership scores together, so retaining valuable cards matters.": "اللاعب 1 · الكؤوس · 2 مميزة → الكؤوس · 4 → ضعها جانبًا. القرار الآخر المتجاهل أيضا يغير اليد في نهاية المطاف. تسجل الشراكة معا ، لذلك فإن الاحتفاظ بالبطاقات القيمة أمر مهم.",
+        "Player 3 · Cups · 2 marked → Cups · 6. Follow suit or trump when required.": "اللاعب 3 · الكؤوس · 2 مميزة → الكؤوس · 6. اتبع النوع أو العب رابحة."
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect counting cards and versicole."
+      },
+      {
+        "text": "Player 2 · Cups · 1 marked → Cups · 1 → Set cards aside. Select an eligible discard before trick play begins. Keep the counting cards and combinations that can contribute to the partnership’s score.",
+        "move": {
+          "discard": [
+            0
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Cups · 2 marked → Cups · 4 → Set cards aside. The other discard decision also changes the eventual hand. The partnership scores together, so retaining valuable cards matters.",
+        "move": {
+          "discard": [
+            3
+          ]
+        }
+      },
+      {
+        "text": "Player 3 · Cups · 2 marked → Cups · 6. Follow suit or trump when required.",
+        "move": {
+          "card": 5
+        }
+      }
+    ]
   }
 }

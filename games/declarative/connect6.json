@@ -7360,7 +7360,11 @@
       "game_logic_rules": "Negro coloca una piedra para empezar en el tablero vacío de 19 por 19. Después, los jugadores alternan y colocan exactamente dos piedras por turno en intersecciones vacías. Las dos piedras pueden ir en cualquier lugar. Seis o más en línea horizontal, vertical o diagonal ganan; un tablero lleno es empate.",
       "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
       "tutorial_strings": {
-        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "Negro coloca una piedra para empezar en el tablero vacío de 19 por 19. Después, los jugadores alternan y colocan exactamente dos piedras por turno en intersecciones vacías. Las dos piedras pueden ir en cualquier lugar. Seis o más en línea horizontal, vertical o diagonal ganan; un tablero lleno es empate."
+        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "Negro coloca una piedra para empezar en el tablero vacío de 19 por 19. Después, los jugadores alternan y colocan exactamente dos piedras por turno en intersecciones vacías. Las dos piedras pueden ir en cualquier lugar. Seis o más en línea horizontal, vertical o diagonal ganan; un tablero lleno es empate.",
+        "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "Conectar seis piedras horizontal, vertical o diagonalmente. El negro comienza con una piedra; más tarde las vueltas dan dos.",
+        "Black sets the first stone at the beginning of a possible row.": "El negro pone la primera piedra al principio de una posible fila.",
+        "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "El blanco coloca la primera de dos piedras justo a su izquierda, cerrando un extremo de la línea horizontal de Negro.",
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "El blanco usa la segunda piedra del otro lado. El negro tendrá que construir en una dirección diferente."
       },
       "client_strings": {
         "title": "Connect6",
@@ -7388,7 +7392,11 @@
       "game_logic_rules": "Noir pose une pierre pour commencer sur la grille vide de 19 sur 19. Ensuite, les joueurs posent à tour de rôle exactement deux pierres sur des intersections libres, où ils veulent. Six pierres ou plus en ligne horizontale, verticale ou diagonale font gagner ; une grille pleine est nulle.",
       "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
       "tutorial_strings": {
-        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "Noir pose une pierre pour commencer sur la grille vide de 19 sur 19. Ensuite, les joueurs posent à tour de rôle exactement deux pierres sur des intersections libres, où ils veulent. Six pierres ou plus en ligne horizontale, verticale ou diagonale font gagner ; une grille pleine est nulle."
+        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "Noir pose une pierre pour commencer sur la grille vide de 19 sur 19. Ensuite, les joueurs posent à tour de rôle exactement deux pierres sur des intersections libres, où ils veulent. Six pierres ou plus en ligne horizontale, verticale ou diagonale font gagner ; une grille pleine est nulle.",
+        "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "Branchez six pierres horizontalement, verticalement ou diagonalement. Le noir commence par une pierre; les tours suivants donnent deux.",
+        "Black sets the first stone at the beginning of a possible row.": "Le noir pose la première pierre au début d'une rangée possible.",
+        "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "Le blanc place la première de deux pierres juste à sa gauche, fermant un bout de la ligne horizontale de Black.",
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "Le blanc utilise la deuxième pierre de l'autre côté. Noir devra construire dans une direction différente."
       },
       "client_strings": {
         "title": "Connect6",
@@ -7416,7 +7424,11 @@
       "game_logic_rules": "Schwarz setzt den ersten Stein auf das leere 19-mal-19-Brett. Danach setzen die Spieler abwechselnd genau zwei Steine auf beliebige freie Kreuzungen. Sechs oder mehr in einer waagerechten, senkrechten oder diagonalen Reihe gewinnen; ein volles Brett ist unentschieden.",
       "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
       "tutorial_strings": {
-        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "Schwarz setzt den ersten Stein auf das leere 19-mal-19-Brett. Danach setzen die Spieler abwechselnd genau zwei Steine auf beliebige freie Kreuzungen. Sechs oder mehr in einer waagerechten, senkrechten oder diagonalen Reihe gewinnen; ein volles Brett ist unentschieden."
+        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "Schwarz setzt den ersten Stein auf das leere 19-mal-19-Brett. Danach setzen die Spieler abwechselnd genau zwei Steine auf beliebige freie Kreuzungen. Sechs oder mehr in einer waagerechten, senkrechten oder diagonalen Reihe gewinnen; ein volles Brett ist unentschieden.",
+        "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "Schließen Sie sechs Steine horizontal, vertikal oder diagonal. Schwarz beginnt mit einem Stein; später Drehungen geben zwei.",
+        "Black sets the first stone at the beginning of a possible row.": "Schwarz setzt den ersten Stein am Anfang einer möglichen Reihe.",
+        "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "Weiß platziert den ersten von zwei Steinen nur links, schließend ein Ende der horizontalen Linie Schwarz.",
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "Weiß verwendet den zweiten Stein auf der anderen Seite. Schwarz muss in eine andere Richtung bauen."
       },
       "client_strings": {
         "title": "Connect6",
@@ -7444,7 +7456,11 @@
       "game_logic_rules": "As pretas colocam uma pedra para começar no tabuleiro vazio de 19 por 19. Depois, os jogadores alternam e colocam exatamente duas pedras por turno em interseções vazias, em quaisquer posições. Seis ou mais em linha horizontal, vertical ou diagonal vencem; tabuleiro cheio é empate.",
       "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
       "tutorial_strings": {
-        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "As pretas colocam uma pedra para começar no tabuleiro vazio de 19 por 19. Depois, os jogadores alternam e colocam exatamente duas pedras por turno em interseções vazias, em quaisquer posições. Seis ou mais em linha horizontal, vertical ou diagonal vencem; tabuleiro cheio é empate."
+        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "As pretas colocam uma pedra para começar no tabuleiro vazio de 19 por 19. Depois, os jogadores alternam e colocam exatamente duas pedras por turno em interseções vazias, em quaisquer posições. Seis ou mais em linha horizontal, vertical ou diagonal vencem; tabuleiro cheio é empate.",
+        "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "Conecte seis pedras horizontalmente, verticalmente ou diagonalmente. Preto começa com uma pedra; mais tarde voltas dar dois.",
+        "Black sets the first stone at the beginning of a possible row.": "Preto estabelece a primeira pedra no início de uma possível linha.",
+        "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "Branco coloca a primeira de duas pedras apenas para a esquerda, fechando um extremo da linha horizontal de Black.",
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "Branco usa a segunda pedra do outro lado. Preto vai precisar construir em uma direção diferente."
       },
       "client_strings": {
         "title": "Connect6",
@@ -7472,7 +7488,11 @@
       "game_logic_rules": "黑方先在空的19×19棋盘放置一枚棋子。之后双方轮流各放置两枚棋子，位置可任意选择空交叉点。横、竖或斜向连成六枚或更多即获胜；棋盘填满则平局。",
       "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
       "tutorial_strings": {
-        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "黑方先在空的19×19棋盘放置一枚棋子。之后双方轮流各放置两枚棋子，位置可任意选择空交叉点。横、竖或斜向连成六枚或更多即获胜；棋盘填满则平局。"
+        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "黑方先在空的19×19棋盘放置一枚棋子。之后双方轮流各放置两枚棋子，位置可任意选择空交叉点。横、竖或斜向连成六枚或更多即获胜；棋盘填满则平局。",
+        "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "水平、 垂直或对角连接 6 个石头。 黑色以一块石头开始; 稍后转弯给两块。",
+        "Black sets the first stone at the beginning of a possible row.": "黑将第一块石头放在可能行的开头。",
+        "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "白方将两块石头中的第一块 放在左边 关闭了布莱克水平线的一端",
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "白方在另一边使用第二块石头。 黑方需要向不同方向建起。"
       },
       "client_strings": {
         "title": "连六棋",
@@ -7500,7 +7520,11 @@
       "game_logic_rules": "काला खाली 19×19 बोर्ड पर पहली गोटी रखता है। फिर खिलाड़ी बारी-बारी से खाली स्थानों पर ठीक दो गोटियाँ रखते हैं; दोनों कहीं भी रखी जा सकती हैं। क्षैतिज, लंबवत या तिरछी दिशा में छह या अधिक गोटियों की पंक्ति जीतती है; पूरा बोर्ड बराबरी है।",
       "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
       "tutorial_strings": {
-        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "काला खाली 19×19 बोर्ड पर पहली गोटी रखता है। फिर खिलाड़ी बारी-बारी से खाली स्थानों पर ठीक दो गोटियाँ रखते हैं; दोनों कहीं भी रखी जा सकती हैं। क्षैतिज, लंबवत या तिरछी दिशा में छह या अधिक गोटियों की पंक्ति जीतती है; पूरा बोर्ड बराबरी है।"
+        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "काला खाली 19×19 बोर्ड पर पहली गोटी रखता है। फिर खिलाड़ी बारी-बारी से खाली स्थानों पर ठीक दो गोटियाँ रखते हैं; दोनों कहीं भी रखी जा सकती हैं। क्षैतिज, लंबवत या तिरछी दिशा में छह या अधिक गोटियों की पंक्ति जीतती है; पूरा बोर्ड बराबरी है।",
+        "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "छह पत्थरों को आड़े में जोड़ें, खड़े या ख्प्तिथ. काला एक पत्थर से शुरू होता है; बाद में दो दें.",
+        "Black sets the first stone at the beginning of a possible row.": "काला पत्थर को संभव पंक्ति के प्रारंभ में सेट करता है.",
+        "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "दो पत्थरों के पहले स्थान सिर्फ उसकी बाईं ओर, काला की आड़ में से एक को बन्द करके.",
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "सफेद दूसरी तरफ दूसरे पत्थर का उपयोग करता है. काला को एक अलग दिशा में निर्माण करने की जरूरत होगी."
       },
       "client_strings": {
         "title": "कनेक्ट6",
@@ -7528,7 +7552,11 @@
       "game_logic_rules": "يضع الأسود حجرًا واحدًا أولًا على لوحة فارغة 19×19. بعد ذلك، يضع اللاعبان بالتناوب حجرين بالضبط في تقاطعات فارغة من اختيارهما. يفوز من يصنع صفًا من ستة أحجار أو أكثر أفقيًا أو عموديًا أو قطريًا؛ وامتلاء اللوحة تعادل.",
       "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
       "tutorial_strings": {
-        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "يضع الأسود حجرًا واحدًا أولًا على لوحة فارغة 19×19. بعد ذلك، يضع اللاعبان بالتناوب حجرين بالضبط في تقاطعات فارغة من اختيارهما. يفوز من يصنع صفًا من ستة أحجار أو أكثر أفقيًا أو عموديًا أو قطريًا؛ وامتلاء اللوحة تعادل."
+        "Black places one stone on the empty 19 by 19 board to start. Then players alternate, placing exactly two stones on empty intersections per turn. The two stones may be anywhere. Six or more in a row horizontally, vertically or diagonally wins; a full board is a draw.": "يضع الأسود حجرًا واحدًا أولًا على لوحة فارغة 19×19. بعد ذلك، يضع اللاعبان بالتناوب حجرين بالضبط في تقاطعات فارغة من اختيارهما. يفوز من يصنع صفًا من ستة أحجار أو أكثر أفقيًا أو عموديًا أو قطريًا؛ وامتلاء اللوحة تعادل.",
+        "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two.": "ربط ستة أحجار أفقيا أو رأسيا أو قطريا. يبدأ الأسود بحجر واحد ؛ في وقت لاحق يتحول إعطاء اثنين.",
+        "Black sets the first stone at the beginning of a possible row.": "الأسود يضع الحجر الأول في بداية صف محتمل.",
+        "White places the first of two stones just to its left, closing one end of Black's horizontal line.": "يضع الأبيض أول حجرين على يساره مباشرة ، ويغلق أحد طرفي الخط الأفقي للأسود.",
+        "White uses the second stone on the other side. Black will need to build in a different direction.": "الأبيض يستخدم الحجر الثاني على الجانب الآخر. سوف تحتاج الأسود لبناء في اتجاه مختلف."
       },
       "client_strings": {
         "title": "كونكت 6",
@@ -7550,5 +7578,30 @@
         "move_to": "انتقل إلى الصف {r}، العمود {c}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Connect six stones horizontally, vertically or diagonally. Black starts with one stone; later turns give two."
+      },
+      {
+        "text": "Black sets the first stone at the beginning of a possible row.",
+        "move": {
+          "cell": 96
+        }
+      },
+      {
+        "text": "White places the first of two stones just to its left, closing one end of Black's horizontal line.",
+        "move": {
+          "cell": 95
+        }
+      },
+      {
+        "text": "White uses the second stone on the other side. Black will need to build in a different direction.",
+        "move": {
+          "cell": 97
+        }
+      }
+    ]
   }
 }

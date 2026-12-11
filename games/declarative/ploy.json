@@ -8526,7 +8526,11 @@
         "Fifteen green pieces face fifteen red pieces on a 9×9 board. Every piece is a disc marked with direction lines: a Commander points diagonally, Lances point three ways, Probes two ways, and Shields one way. A piece may move only along the directions it marks.": "تواجه خمس عشرة قطعة خضراء خمس عشرة قطعة حمراء على لوحة 9×9. كل قطعة قرص مرسومة عليه خطوط اتجاه: القائد يشير قطريًا، والرماح تشير في ثلاثة اتجاهات، والمسابير في اتجاهين، والدروع في اتجاه واحد. ولا تتحرك القطعة إلا في الاتجاهات التي تشير إليها.",
         "How to play": "طريقة اللعب",
         "On your turn either slide one piece along one of its lines — Commander and Shields one square, Probes up to two, Lances up to three — capturing the first enemy piece in its path (pieces never jump), or rotate one piece to any new facing. A Shield may move and rotate in the same turn.": "في دورك، حرّك قطعة على طول أحد خطوطها — القائد والدروع خطوة واحدة، والمسابير حتى خطوتين، والرماح حتى ثلاث خطوات — آخذًا أول قطعة عدو في طريقها (القطع لا تقفز أبدًا)، أو أدر قطعة إلى أي اتجاه جديد. ويمكن للدرع أن يتحرك ويدور في الدور نفسه.",
-        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "تفوز بأخذ قائد العدو، أو بأخذ كل قطع العدو الأخرى بحيث يبقى القائد وحده. وإذا مرّت 400 نقلة دون فائز، تنتهي المباراة بالتعادل."
+        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "تفوز بأخذ قائد العدو، أو بأخذ كل قطع العدو الأخرى بحيث يبقى القائد وحده. وإذا مرّت 400 نقلة دون فائز، تنتهي المباراة بالتعادل.",
+        "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "القبض على قائد العدو أو جميع القطع العدو الأخرى. السيطرة على الاتجاهات كل قطعة ملحوظ حيث أنه قد تتحرك.",
+        "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "قم بترقية الدرع من d3 إلى d4 وقم بتدويره. يمكن للدرع تغيير اتجاهه كجزء من الحركة.",
+        "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "نقل التحقيق معارضة من d8 إلى b6 على طول أحد الاتجاهات ملحوظ. تواجه المسائل حتى عندما تبدو مربع فارغ.",
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "أرسل لانس من b1 إلى b4. تحقق من علامات الاتجاه والمربعات المتداخلة قبل اختيار حركة أطول."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -8584,7 +8588,11 @@
         "Fifteen green pieces face fifteen red pieces on a 9×9 board. Every piece is a disc marked with direction lines: a Commander points diagonally, Lances point three ways, Probes two ways, and Shields one way. A piece may move only along the directions it marks.": "Fünfzehn grüne Figuren stehen fünfzehn roten auf einem 9×9-Brett gegenüber. Jede Figur ist eine Scheibe mit Richtungslinien: Ein Kommandant zeigt diagonal, Lanzen zeigen in drei Richtungen, Sonden in zwei und Schilde in eine. Eine Figur darf nur entlang der Richtungen ziehen, die sie anzeigt.",
         "How to play": "Spielanleitung",
         "On your turn either slide one piece along one of its lines — Commander and Shields one square, Probes up to two, Lances up to three — capturing the first enemy piece in its path (pieces never jump), or rotate one piece to any new facing. A Shield may move and rotate in the same turn.": "In deinem Zug schiebst du entweder eine Figur entlang einer ihrer Linien — Kommandant und Schilde ein Feld, Sonden bis zu zwei, Lanzen bis zu drei — und schlägst die erste gegnerische Figur auf ihrem Weg (Figuren springen nie), oder du drehst eine Figur auf eine beliebige neue Ausrichtung. Ein Schild darf in einem Zug ziehen und sich drehen.",
-        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "Du gewinnst, indem du den gegnerischen Kommandanten schlägst oder alle anderen gegnerischen Figuren schlägst, sodass der Kommandant allein steht. Sind 400 Züge ohne Sieger gespielt, ist das Spiel unentschieden."
+        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "Du gewinnst, indem du den gegnerischen Kommandanten schlägst oder alle anderen gegnerischen Figuren schlägst, sodass der Kommandant allein steht. Sind 400 Züge ohne Sieger gespielt, ist das Spiel unentschieden.",
+        "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "Ergreife den feindlichen Commander oder alle anderen feindlichen Teile. Jedes Stück markierte Richtungen steuern, wohin es sich bewegen kann.",
+        "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "Vorrücken des Schilds von d3 auf d4 und drehen Sie ihn. Ein Schild kann seine Ausrichtung als Teil des Zuges ändern.",
+        "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "Bewegen Sie die gegnerische Sonde von d8 nach b6 entlang einer ihrer markierten Richtungen. Die Verkleidung spielt auch dann eine Rolle, wenn ein Quadrat leer aussieht.",
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Senden Sie die Lance von b1 nach b4. Überprüfen Sie die Richtungsmarken und die dazwischen liegenden Quadrate, bevor Sie einen längeren Zug wählen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -8642,7 +8650,11 @@
         "Fifteen green pieces face fifteen red pieces on a 9×9 board. Every piece is a disc marked with direction lines: a Commander points diagonally, Lances point three ways, Probes two ways, and Shields one way. A piece may move only along the directions it marks.": "Quince piezas verdes se enfrentan a quince rojas en un tablero de 9×9. Cada pieza es un disco marcado con líneas de dirección: un Comandante apunta en diagonal, las Lanzas apuntan en tres direcciones, las Sondas en dos y los Escudos en una. Una pieza solo puede moverse a lo largo de las direcciones que marca.",
         "How to play": "Cómo jugar",
         "On your turn either slide one piece along one of its lines — Commander and Shields one square, Probes up to two, Lances up to three — capturing the first enemy piece in its path (pieces never jump), or rotate one piece to any new facing. A Shield may move and rotate in the same turn.": "En tu turno, desliza una pieza por una de sus líneas — el Comandante y los Escudos un paso, las Sondas hasta dos, las Lanzas hasta tres — capturando la primera pieza enemiga en su camino (las piezas nunca saltan), o bien gira una pieza a cualquier orientación nueva. Un Escudo puede moverse y girar en el mismo turno.",
-        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "Ganas capturando al Comandante enemigo, o capturando todas las demás piezas enemigas de modo que el Comandante quede solo. Si pasan 400 jugadas sin ganador, la partida es un empate."
+        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "Ganas capturando al Comandante enemigo, o capturando todas las demás piezas enemigas de modo que el Comandante quede solo. Si pasan 400 jugadas sin ganador, la partida es un empate.",
+        "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "Capturar al Comandante enemigo o todas las otras piezas enemigas. Cada pieza marcadas direcciones de control donde se puede mover.",
+        "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "Avance el Escudo de d3 a d4 y girarlo. Un Escudo puede cambiar su orientación como parte del movimiento.",
+        "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "Mueva la sonda contraria de d8 a b6 a lo largo de una de sus direcciones marcadas. El frente importa incluso cuando un cuadrado se ve vacío.",
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envíe el Lance de b1 a b4. Compruebe sus marcas direccionales y los cuadrados que intervienen antes de elegir un movimiento más largo."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -8700,7 +8712,11 @@
         "Fifteen green pieces face fifteen red pieces on a 9×9 board. Every piece is a disc marked with direction lines: a Commander points diagonally, Lances point three ways, Probes two ways, and Shields one way. A piece may move only along the directions it marks.": "Quinze pièces vertes affrontent quinze pièces rouges sur un plateau 9×9. Chaque pièce est un disque marqué de lignes de direction : un Commandant pointe en diagonale, les Lances pointent dans trois directions, les Sondes dans deux et les Boucliers dans une. Une pièce ne peut se déplacer que dans les directions qu'elle indique.",
         "How to play": "Comment jouer",
         "On your turn either slide one piece along one of its lines — Commander and Shields one square, Probes up to two, Lances up to three — capturing the first enemy piece in its path (pieces never jump), or rotate one piece to any new facing. A Shield may move and rotate in the same turn.": "À votre tour, faites glisser une pièce le long d'une de ses lignes — le Commandant et les Boucliers d'une case, les Sondes de deux cases au plus, les Lances de trois au plus — en capturant la première pièce ennemie sur son chemin (les pièces ne sautent jamais), ou bien faites pivoter une pièce vers n'importe quelle nouvelle orientation. Un Bouclier peut se déplacer et pivoter dans le même tour.",
-        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "Vous gagnez en capturant le Commandant ennemi, ou en capturant toutes ses autres pièces de sorte que le Commandant se retrouve seul. Si 400 coups passent sans vainqueur, la partie est nulle."
+        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "Vous gagnez en capturant le Commandant ennemi, ou en capturant toutes ses autres pièces de sorte que le Commandant se retrouve seul. Si 400 coups passent sans vainqueur, la partie est nulle.",
+        "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "Capturez le commandant ennemi ou toutes les autres pièces ennemies.",
+        "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "Avancez le bouclier de d3 à d4 et faites pivoter le bouclier. Un bouclier peut changer son orientation en tant que partie du mouvement.",
+        "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "Déplacez le son opposé de d8 à b6 dans l'une de ses directions marquées. La face à faire est importante même quand un carré semble vide.",
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envoyez la Lance de b1 à b4. Vérifiez ses marques directionnelles et les carrés intermédiaires avant de choisir un déplacement plus long."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -8758,7 +8774,11 @@
         "Fifteen green pieces face fifteen red pieces on a 9×9 board. Every piece is a disc marked with direction lines: a Commander points diagonally, Lances point three ways, Probes two ways, and Shields one way. A piece may move only along the directions it marks.": "9×9 बोर्ड पर पंद्रह हरे मोहरे पंद्रह लाल मोहरों के सामने होते हैं। प्रत्येक मोहरा दिशा रेखाओं से चिह्नित एक चकती है: कमांडर तिरछी ओर इशारा करता है, भाले तीन दिशाओं में, प्रोब दो दिशाओं में और ढालें एक दिशा में। मोहरा केवल उन्हीं दिशाओं में चल सकता है जिन्हें वह दर्शाता है।",
         "How to play": "कैसे खेलें",
         "On your turn either slide one piece along one of its lines — Commander and Shields one square, Probes up to two, Lances up to three — capturing the first enemy piece in its path (pieces never jump), or rotate one piece to any new facing. A Shield may move and rotate in the same turn.": "अपनी बारी में, किसी मोहरे को उसकी किसी रेखा के साथ सरकाएँ — कमांडर और ढालें एक कदम, प्रोब अधिकतम दो, भाले अधिकतम तीन — और उसके रास्ते के पहले शत्रु मोहरे को पकड़ें (मोहरे कभी नहीं कूदते), या किसी मोहरे को किसी भी नई दिशा में घुमा दें। ढाल एक ही बारी में चल भी सकती है और घूम भी सकती है।",
-        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "आप शत्रु कमांडर को पकड़कर जीतते हैं, या शत्रु के बाकी सभी मोहरे पकड़कर ताकि कमांडर अकेला रह जाए। यदि 400 चालें बिना विजेता के बीत जाएँ, तो खेल ड्रॉ होता है।"
+        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "आप शत्रु कमांडर को पकड़कर जीतते हैं, या शत्रु के बाकी सभी मोहरे पकड़कर ताकि कमांडर अकेला रह जाए। यदि 400 चालें बिना विजेता के बीत जाएँ, तो खेल ड्रॉ होता है।",
+        "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "दुश्मन कमांडर या अन्य सभी दुश्मन टुकड़े कैप्चर करें. प्रत्येक टुकड़ा के चिह्नित दिशा नियंत्रण जहां यह ले सकते हैं.",
+        "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "D3 से D4 तक की ढाल को उन्नत करके इसे घुमाइए ।",
+        "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "D8 से 6 तक का विरोध करने के लिए उसके चिह्नित निर्देशों में से एक को साथ ले जाएँ. जब एक वर्ग खाली दिखता है तब भी स्थिति का सामना किया जा रहा है.",
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "B1 से ब4 भेजने के लिए L1. इसके दिशा चिह्नों को जाँचें और आगे की ओर बढ़ने से पहले वर्ग को जाँचें."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -8816,7 +8836,11 @@
         "Fifteen green pieces face fifteen red pieces on a 9×9 board. Every piece is a disc marked with direction lines: a Commander points diagonally, Lances point three ways, Probes two ways, and Shields one way. A piece may move only along the directions it marks.": "Quinze peças verdes enfrentam quinze vermelhas num tabuleiro de 9×9. Cada peça é um disco marcado com linhas de direção: um Comandante aponta na diagonal, as Lanças apontam em três direções, as Sondas em duas e os Escudos numa. Uma peça só pode mover-se ao longo das direções que marca.",
         "How to play": "Como jogar",
         "On your turn either slide one piece along one of its lines — Commander and Shields one square, Probes up to two, Lances up to three — capturing the first enemy piece in its path (pieces never jump), or rotate one piece to any new facing. A Shield may move and rotate in the same turn.": "No seu turno, deslize uma peça ao longo de uma das suas linhas — o Comandante e os Escudos um passo, as Sondas até dois, as Lanças até três — capturando a primeira peça inimiga no seu caminho (as peças nunca saltam), ou rode uma peça para qualquer nova orientação. Um Escudo pode mover-se e rodar no mesmo turno.",
-        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "Você vence capturando o Comandante inimigo, ou capturando todas as outras peças inimigas de modo que o Comandante fique sozinho. Se passarem 400 jogadas sem vencedor, a partida é um empate."
+        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "Você vence capturando o Comandante inimigo, ou capturando todas as outras peças inimigas de modo que o Comandante fique sozinho. Se passarem 400 jogadas sem vencedor, a partida é um empate.",
+        "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "Capture o comandante inimigo ou todas as outras peças inimigas. Cada peça marcada direções controlam onde ele pode se mover.",
+        "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "Avance o escudo de d3 para d4 e rode-o. Um escudo pode mudar a sua orientação como parte do movimento.",
+        "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "Mova a sonda oposta de d8 para b6 ao longo de uma de suas direções marcadas. A face importa mesmo quando um quadrado parece vazio.",
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "Envie o Lance de b1 para b4. Verifique as suas marcas direcionais e os quadrados intermediários antes de escolher um movimento mais longo."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -8874,7 +8898,11 @@
         "Fifteen green pieces face fifteen red pieces on a 9×9 board. Every piece is a disc marked with direction lines: a Commander points diagonally, Lances point three ways, Probes two ways, and Shields one way. A piece may move only along the directions it marks.": "在 9×9 棋盘上，十五枚绿子对十五枚红子。每枚棋子都是带方向线的圆盘：指挥官指向对角线，长矛指向三个方向，探针指向两个方向，盾牌指向一个方向。棋子只能沿其标记的方向移动。",
         "How to play": "玩法说明",
         "On your turn either slide one piece along one of its lines — Commander and Shields one square, Probes up to two, Lances up to three — capturing the first enemy piece in its path (pieces never jump), or rotate one piece to any new facing. A Shield may move and rotate in the same turn.": "轮到你时，沿一条线滑动一枚棋子——指挥官和盾牌走一格，探针最多两格，长矛最多三格——吃掉其路径上的第一枚敌子（棋子从不跳跃）；或者把一枚棋子旋转到任意新朝向。盾牌可以在同一回合内移动并旋转。",
-        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "吃掉敌方指挥官即可获胜；或者吃掉敌方其余所有棋子，使指挥官孤身一人，也同样获胜。如果 400 步后仍无胜者，本局和棋。"
+        "Win by capturing the enemy Commander, or by capturing every other enemy piece so the Commander stands alone. If 400 moves pass with no winner, the game is a draw.": "吃掉敌方指挥官即可获胜；或者吃掉敌方其余所有棋子，使指挥官孤身一人，也同样获胜。如果 400 步后仍无胜者，本局和棋。",
+        "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move.": "抓获敌人指挥官或其他所有敌人的碎片 每件都按指示方向控制",
+        "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.": "盾牌可以改变方向,作为移动的一部分。",
+        "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.": "将对立的勘探从 d8 移动到 b6 沿着其标记方向之一。 即使一个正方形看起来空, 也仍然会遇到问题 。",
+        "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.": "将兰斯从 b1 发送到 b4 。 在选择更远的移动前, 请先检查其方向标记和中间方块 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -9083,5 +9111,34 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-ploy"
+  "game_addition_request_id_and_secret": "unpublished-example-ploy",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture the enemy Commander or all the other enemy pieces. Each piece's marked directions control where it may move."
+      },
+      {
+        "text": "Advance the Shield from d3 to d4 and rotate it. A Shield can change its orientation as part of the move.",
+        "move": {
+          "from": 21,
+          "to": 30,
+          "rot": 3
+        }
+      },
+      {
+        "text": "Move the opposing Probe from d8 to b6 along one of its marked directions. The facing matters even when a square looks empty.",
+        "move": {
+          "from": 66,
+          "to": 46
+        }
+      },
+      {
+        "text": "Send the Lance from b1 to b4. Check its directional marks and the intervening squares before choosing a longer move.",
+        "move": {
+          "from": 1,
+          "to": 28
+        }
+      }
+    ]
+  }
 }

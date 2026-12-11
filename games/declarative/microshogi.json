@@ -1503,7 +1503,17 @@
       "game_logic_rules": "حرّك أو أسقط قطعة على رقعة أربعة في خمسة. عند الأسر تُقلب القطعة المتحركة. يمكن إسقاط القطع المأسورة على أي وجه. يخسر من لا يجد نقلة قانونية. التكرار أربع مرات أو 120 نقلة تعادل.",
       "game_ui_rules": "اختر قطعة مميزة ثم مربعًا مميزًا. تنقلب القطعة تلقائيًا عندما تلتقط قطعة أخرى، باستثناء الملك. في احتياطك، يعرض كل زوج وجهي القطعة نفسها. اختر الوجه الذي تريد إسقاطه.",
       "tutorial_strings": {
-        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "حرّك أو أسقط قطعة على رقعة أربعة في خمسة. عند الأسر تُقلب القطعة المتحركة. يمكن إسقاط القطع المأسورة على أي وجه. يخسر من لا يجد نقلة قانونية. التكرار أربع مرات أو 120 نقلة تعادل."
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "حرّك أو أسقط قطعة على رقعة أربعة في خمسة. عند الأسر تُقلب القطعة المتحركة. يمكن إسقاط القطع المأسورة على أي وجه. يخسر من لا يجد نقلة قانونية. التكرار أربع مرات أو 120 نقلة تعادل.",
+        "Leave the opposing king without a legal move. Captures flip the moving piece, and captured pieces can come back on either face.": "اترك الملك المنافس دون تحرك قانوني. يلتقط الوجه قطعة متحركة، وقطع القبض يمكن أن يعود على أي وجه.",
+        "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "تقدم الفضة من a1 إلى a2. يبقى الوجه دون تغيير لأنه لم يتم القبض على أي شيء.",
+        "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "الأسود يتحرك الملك من a5 إلى b4. على هذا المجلس الصغير خطوة واحدة يمكن أن تجلب الملك بالقرب من الجبهة المعارضة.",
+        "Develop the gold from b1 to b2 to give the advanced silver support.": "تطوير الذهب من b1 إلى b2 لإعطاء الدعم الفضي المتقدم.",
+        "The opposing king returns to a5, leaving the square b4 free again.": "يعود الملك المنافس إلى a5 ، تاركاً المربع b4 حراً مرة أخرى.",
+        "The silver moves onto b3, putting an enemy piece within reach.": "الفضة تتحرك على b3، ووضع قطعة العدو في متناول اليد.",
+        "The opposing gold moves away from its starting line. Watch the silver rather than assuming its next move will look the same as its last.": "يتحرك الذهب المقابل بعيدًا عن خط البداية. راقب الفضة بدلاً من افتراض أن حركتها التالية ستبدو كما هي.",
+        "The silver captures on a4. It immediately flips, changing which moves it can make in the new position.": "تلتقط الفضة على a4. تقلب على الفور ، وتغير أي التحركات التي يمكن أن تجعلها في الموضع الجديد.",
+        "The king recaptures on a4. A king does not flip, but the captured piece becomes available in hand.": "الملك يستعيد على a4. الملك لا يقلب ، لكن القطعة التي تم الاستيلاء عليها تصبح متاحة في متناول اليد.",
+        "Drop the captured piece onto c5. It re-enters on the chosen face instead of moving from a neighboring square.": "إسقاط قطعة القبض على c5. فإنه يدخل مرة أخرى على الوجه المختار بدلا من الانتقال من مربع المجاورة."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1538,7 +1548,17 @@
       "game_logic_rules": "Ziehe oder setze eine Figur auf dem 4-mal-5-Brett. Beim Schlagen wird die ziehende Figur gewendet. Geschlagene Figuren dürfen mit beiden Seiten eingesetzt werden. Wer nicht ziehen kann, verliert. Vier Wiederholungen oder 120 Züge ergeben Remis.",
       "game_ui_rules": "Wähle eine markierte Figur und dann ein markiertes Feld. Jede Figur außer dem König wendet sich beim Schlagen automatisch. Jedes Paar im Vorrat zeigt zwei Seiten derselben Figur. Wähle die Seite zum Einsetzen.",
       "tutorial_strings": {
-        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Ziehe oder setze eine Figur auf dem 4-mal-5-Brett. Beim Schlagen wird die ziehende Figur gewendet. Geschlagene Figuren dürfen mit beiden Seiten eingesetzt werden. Wer nicht ziehen kann, verliert. Vier Wiederholungen oder 120 Züge ergeben Remis."
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Ziehe oder setze eine Figur auf dem 4-mal-5-Brett. Beim Schlagen wird die ziehende Figur gewendet. Geschlagene Figuren dürfen mit beiden Seiten eingesetzt werden. Wer nicht ziehen kann, verliert. Vier Wiederholungen oder 120 Züge ergeben Remis.",
+        "Leave the opposing king without a legal move. Captures flip the moving piece, and captured pieces can come back on either face.": "Lassen Sie den gegnerischen König ohne einen legalen Zug. Captures drehen das bewegte Stück, und gefangene Stücke können auf beiden Gesichtern zurückkommen.",
+        "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "Das Silber von a1 auf a2 vorrücken. Das Gesicht bleibt unverändert, weil nichts gefangen wurde.",
+        "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "Schwarz bewegt den König von a5 nach b4. Auf diesem kleinen Brett kann ein einziger Schritt einen König nahe der gegnerischen Front bringen.",
+        "Develop the gold from b1 to b2 to give the advanced silver support.": "Entwickeln Sie das Gold von b1 bis b2 um die fortgeschrittene Silberunterstützung zu geben.",
+        "The opposing king returns to a5, leaving the square b4 free again.": "Der gegnerische König kehrt zu a5 zurück, so dass das Quadrat b4 wieder frei ist.",
+        "The silver moves onto b3, putting an enemy piece within reach.": "Das Silber bewegt sich auf b3, indem es ein feindliches Stück in Reichweite bringt.",
+        "The opposing gold moves away from its starting line. Watch the silver rather than assuming its next move will look the same as its last.": "Das gegnerische Gold bewegt sich von seiner Ausgangslinie weg. Beobachten Sie das Silber anstatt davon auszugehen, dass sein nächster Zug genauso aussieht wie sein letzter.",
+        "The silver captures on a4. It immediately flips, changing which moves it can make in the new position.": "Das Silber fängt auf a4. Es dreht sich sofort, ändern, welche bewegt es in der neuen Position machen kann.",
+        "The king recaptures on a4. A king does not flip, but the captured piece becomes available in hand.": "Der König rekapituliert auf a4. Ein König kippt nicht, aber das gefangene Stück wird in der Hand erhältlich.",
+        "Drop the captured piece onto c5. It re-enters on the chosen face instead of moving from a neighboring square.": "Das aufgenommene Stück auf c5 fallen lassen. Es tritt wieder auf dem gewählten Gesicht ein, anstatt sich von einem benachbarten Platz zu bewegen."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1573,7 +1593,17 @@
       "game_logic_rules": "Mueve o coloca una pieza en el tablero de 4 por 5. Al capturar, la pieza que se mueve se voltea. Las piezas capturadas pueden colocarse por cualquiera de sus caras. Pierde quien no pueda mover. Cuatro repeticiones o 120 jugadas son tablas.",
       "game_ui_rules": "Elige una pieza marcada y luego una casilla marcada. Toda pieza salvo el rey se voltea al capturar. En tu reserva, cada par muestra las dos caras de la misma pieza. Elige la cara que quieres colocar.",
       "tutorial_strings": {
-        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Mueve o coloca una pieza en el tablero de 4 por 5. Al capturar, la pieza que se mueve se voltea. Las piezas capturadas pueden colocarse por cualquiera de sus caras. Pierde quien no pueda mover. Cuatro repeticiones o 120 jugadas son tablas."
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Mueve o coloca una pieza en el tablero de 4 por 5. Al capturar, la pieza que se mueve se voltea. Las piezas capturadas pueden colocarse por cualquiera de sus caras. Pierde quien no pueda mover. Cuatro repeticiones o 120 jugadas son tablas.",
+        "Leave the opposing king without a legal move. Captures flip the moving piece, and captured pieces can come back on either face.": "Deja al rey contrario sin un movimiento legal. Capturas voltean la pieza en movimiento, y piezas capturadas pueden volver en cualquier cara.",
+        "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "Avance la plata de a1 a a2. La cara permanece sin cambios porque nada fue capturado.",
+        "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "Negro mueve el rey de a5 a b4. En esta pequeña tabla un solo paso puede traer un rey cerca del frente opuesto.",
+        "Develop the gold from b1 to b2 to give the advanced silver support.": "Desarrollar el oro de b1 a b2 para dar el apoyo de plata avanzada.",
+        "The opposing king returns to a5, leaving the square b4 free again.": "El rey contrario vuelve a a5, dejando la plaza b4 libre de nuevo.",
+        "The silver moves onto b3, putting an enemy piece within reach.": "La plata se mueve hacia b3, poniendo una pieza enemiga al alcance de la mano.",
+        "The opposing gold moves away from its starting line. Watch the silver rather than assuming its next move will look the same as its last.": "El oro opuesto se aleja de su línea de partida. Observe la plata en lugar de asumir su siguiente movimiento se verá igual que su último.",
+        "The silver captures on a4. It immediately flips, changing which moves it can make in the new position.": "La plata captura en a4. Inmediatamente gira, cambiando que movimientos puede hacer en la nueva posición.",
+        "The king recaptures on a4. A king does not flip, but the captured piece becomes available in hand.": "El rey vuelve a capturar en un 4. Un rey no voltea, pero la pieza capturada se hace disponible en la mano.",
+        "Drop the captured piece onto c5. It re-enters on the chosen face instead of moving from a neighboring square.": "Suelta la pieza capturada en c5. Entra de nuevo en la cara elegida en lugar de moverse de un cuadrado vecino."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1608,7 +1638,17 @@
       "game_logic_rules": "Déplacez ou parachutez une pièce sur le plateau de 4 par 5. Une prise retourne la pièce qui joue. Les pièces prises peuvent être parachutées sur l’une ou l’autre face. Qui ne peut jouer perd. Quatre répétitions ou 120 coups donnent la nulle.",
       "game_ui_rules": "Choisissez une pièce marquée, puis une case marquée. Toute pièce sauf le roi se retourne automatiquement en prenant. Dans votre réserve, chaque paire montre les deux faces de la même pièce. Choisissez la face à parachuter.",
       "tutorial_strings": {
-        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Déplacez ou parachutez une pièce sur le plateau de 4 par 5. Une prise retourne la pièce qui joue. Les pièces prises peuvent être parachutées sur l’une ou l’autre face. Qui ne peut jouer perd. Quatre répétitions ou 120 coups donnent la nulle."
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Déplacez ou parachutez une pièce sur le plateau de 4 par 5. Une prise retourne la pièce qui joue. Les pièces prises peuvent être parachutées sur l’une ou l’autre face. Qui ne peut jouer perd. Quatre répétitions ou 120 coups donnent la nulle.",
+        "Leave the opposing king without a legal move. Captures flip the moving piece, and captured pieces can come back on either face.": "Laissez le roi adverse sans un mouvement légal. Captures retourner la pièce en mouvement, et les pièces capturées peuvent revenir sur l'un ou l'autre visage.",
+        "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "Avancez l'argent de a1 à a2. Le visage reste inchangé parce que rien n'a été capturé.",
+        "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "Le noir déplace le roi de a5 à b4. Sur cette petite planche, une seule marche peut amener un roi près du front adverse.",
+        "Develop the gold from b1 to b2 to give the advanced silver support.": "Développez l'or de b1 à b2 pour donner le support d'argent avancé.",
+        "The opposing king returns to a5, leaving the square b4 free again.": "Le roi adverse revient à a5, laissant la place b4 libre à nouveau.",
+        "The silver moves onto b3, putting an enemy piece within reach.": "L'argent se déplace sur b3, mettant une pièce ennemie à portée de main.",
+        "The opposing gold moves away from its starting line. Watch the silver rather than assuming its next move will look the same as its last.": "L'or adverse s'éloigne de sa ligne de départ. Regarder l'argent plutôt que d'assumer son prochain mouvement ressemblera à son dernier.",
+        "The silver captures on a4. It immediately flips, changing which moves it can make in the new position.": "L'argent capture sur a4. Il bascule immédiatement, changeant ce qui bouge il peut faire dans la nouvelle position.",
+        "The king recaptures on a4. A king does not flip, but the captured piece becomes available in hand.": "Le roi reprend sur a4. Un roi ne retourne pas, mais la pièce capturée devient disponible en main.",
+        "Drop the captured piece onto c5. It re-enters on the chosen face instead of moving from a neighboring square.": "Déposer la pièce capturée sur c5. Elle rentre sur le visage choisi au lieu de se déplacer d'un carré voisin."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1643,7 +1683,17 @@
       "game_logic_rules": "4 गुणा 5 पट पर मोहरा चलाएँ या रखें। मारने पर चलने वाला मोहरा पलटता है। पकड़े मोहरे किसी भी तरफ से रख सकते हैं। कानूनी चाल न बचे तो हार। चार दोहराव या 120 चालों पर बराबरी।",
       "game_ui_rules": "पहले चिह्नित गोटी चुनें, फिर चिह्नित खाना। राजा के अलावा हर गोटी दूसरी गोटी लेने पर अपने आप पलटती है। आरक्षित गोटियों में हर जोड़ी एक ही गोटी के दो पहलू दिखाती है। रखने के लिए कोई एक पहलू चुनें।",
       "tutorial_strings": {
-        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "4 गुणा 5 पट पर मोहरा चलाएँ या रखें। मारने पर चलने वाला मोहरा पलटता है। पकड़े मोहरे किसी भी तरफ से रख सकते हैं। कानूनी चाल न बचे तो हार। चार दोहराव या 120 चालों पर बराबरी।"
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "4 गुणा 5 पट पर मोहरा चलाएँ या रखें। मारने पर चलने वाला मोहरा पलटता है। पकड़े मोहरे किसी भी तरफ से रख सकते हैं। कानूनी चाल न बचे तो हार। चार दोहराव या 120 चालों पर बराबरी।",
+        "Leave the opposing king without a legal move. Captures flip the moving piece, and captured pieces can come back on either face.": "विरोधी राजा को छोड़ दें बिना कानूनी चाल. बढ़ते हुए टुकड़े को उछालो, और दोनों ओर से टुकड़े वापस आ सकते हैं.",
+        "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "एक१ से एक१ में चांदी को उन्नत करता है ।",
+        "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "ब्लैक को एक 54 से बॅक्स में ले जाता है. इस छोटे से बोर्ड पर एक ही कदम उठा सकते हैं विरोधी सामने के पास एक राजा को.",
+        "Develop the gold from b1 to b2 to give the advanced silver support.": "सोने को ब्ल1 से लेकर बं2 तक बढ़ा दीजिए ताकि वह ज़्यादा चाँदी की मदद दे सके ।",
+        "The opposing king returns to a5, leaving the square b4 free again.": "विरोधी राजा को एक5 में वापस आता है, वर्ग बी4 फिर से मुक्त छोड़ देता है.",
+        "The silver moves onto b3, putting an enemy piece within reach.": "चांदी ब3 में घूमती है, और प्रवेश के भीतर एक दुश्मन का टुकड़ा डाल देती है.",
+        "The opposing gold moves away from its starting line. Watch the silver rather than assuming its next move will look the same as its last.": "सोने का विरोधी अपनी शुरूआती रेखा से दूर जाता है ।",
+        "The silver captures on a4. It immediately flips, changing which moves it can make in the new position.": "चाँदी ४.५ पर पकड़ लेती है ।",
+        "The king recaptures on a4. A king does not flip, but the captured piece becomes available in hand.": "एक ४४ में राजा फिर से उभरता नहीं है ।",
+        "Drop the captured piece onto c5. It re-enters on the chosen face instead of moving from a neighboring square.": "पकड़ लिया टुकड़ा को सी5 पर छोड़ें. यह फिर से चयनित चेहरे पर दर्ज करता है पड़ोसी वर्ग से ले जाने के बजाय."
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1678,7 +1728,17 @@
       "game_logic_rules": "Move ou larga uma peça no tabuleiro de 4 por 5. Uma captura vira a peça que se move. Podes largar peças capturadas em qualquer face. Quem ficar sem lance perde. Quatro repetições ou 120 lances empatam.",
       "game_ui_rules": "Escolha uma peça marcada e depois uma casa marcada. Toda peça, exceto o rei, vira automaticamente ao capturar. Na reserva, cada par mostra as duas faces da mesma peça. Escolha a face que quer colocar.",
       "tutorial_strings": {
-        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Move ou larga uma peça no tabuleiro de 4 por 5. Uma captura vira a peça que se move. Podes largar peças capturadas em qualquer face. Quem ficar sem lance perde. Quatro repetições ou 120 lances empatam."
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "Move ou larga uma peça no tabuleiro de 4 por 5. Uma captura vira a peça que se move. Podes largar peças capturadas em qualquer face. Quem ficar sem lance perde. Quatro repetições ou 120 lances empatam.",
+        "Leave the opposing king without a legal move. Captures flip the moving piece, and captured pieces can come back on either face.": "Deixe o rei oposto sem uma jogada legal. Capturas virar a peça em movimento, e peças capturadas podem voltar em qualquer rosto.",
+        "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "Avance a prata de a1 para a2. O rosto permanece inalterado porque nada foi capturado.",
+        "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "Preto move o rei de a5 para b4. Nesta pequena placa um único passo pode trazer um rei perto da frente oposta.",
+        "Develop the gold from b1 to b2 to give the advanced silver support.": "Desenvolver o ouro de b1 para b2 para dar o suporte de prata avançado.",
+        "The opposing king returns to a5, leaving the square b4 free again.": "O rei oposto volta para a5, deixando o quadrado b4 livre novamente.",
+        "The silver moves onto b3, putting an enemy piece within reach.": "A prata se move para b3, colocando uma peça inimiga ao alcance.",
+        "The opposing gold moves away from its starting line. Watch the silver rather than assuming its next move will look the same as its last.": "O ouro oposto se afasta da linha de partida. Observe a prata em vez de assumir o seu próximo movimento será igual ao seu último.",
+        "The silver captures on a4. It immediately flips, changing which moves it can make in the new position.": "A prata captura em a4. Ele gira imediatamente, mudando que movimentos ele pode fazer na nova posição.",
+        "The king recaptures on a4. A king does not flip, but the captured piece becomes available in hand.": "O rei retoma em a4. Um rei não vira, mas a peça capturada fica disponível na mão.",
+        "Drop the captured piece onto c5. It re-enters on the chosen face instead of moving from a neighboring square.": "Largue a peça capturada para c5. Ele entra novamente na face escolhida em vez de se mover de um quadrado vizinho."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1713,7 +1773,17 @@
       "game_logic_rules": "在 4×5 棋盘上走子或打入棋子。吃子会翻转走动棋子的正反面。打入吃到的棋子时可选任一面。无合法着法的一方输。四次重复或 120 步则和局。",
       "game_ui_rules": "先选择标记的棋子，再选择标记的格子。除王外，吃子的棋子会自动翻面。持驹区的每一组显示同一枚棋子的两面。选择要打入的一面。",
       "tutorial_strings": {
-        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "在 4×5 棋盘上走子或打入棋子。吃子会翻转走动棋子的正反面。打入吃到的棋子时可选任一面。无合法着法的一方输。四次重复或 120 步则和局。"
+        "Move or drop a piece on the 4 by 5 board. Capturing flips the moving piece between its two faces. Captured pieces can be dropped on either face. The first player with no legal move loses. Fourfold repetition or 120 moves is a draw.": "在 4×5 棋盘上走子或打入棋子。吃子会翻转走动棋子的正反面。打入吃到的棋子时可选任一面。无合法着法的一方输。四次重复或 120 步则和局。",
+        "Leave the opposing king without a legal move. Captures flip the moving piece, and captured pieces can come back on either face.": "任由对立国王合法行事。 抓捕者翻转移动的一块,被俘虏的一块可以回到两个面孔。",
+        "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "将银从A1推进到A2 面部保持不变 因为没有捕获任何东西",
+        "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "黑党将国王从A5移动到b4。在这个小板子上,只要一步就能让国王靠近对立阵线。",
+        "Develop the gold from b1 to b2 to give the advanced silver support.": "开发 b1 到 b2 的金以给高级银支持 。",
+        "The opposing king returns to a5, leaving the square b4 free again.": "敌对国王返回5号, 离开广场B4再次自由。",
+        "The silver moves onto b3, putting an enemy piece within reach.": "银色移动到b3, 敌人的碎片可以接近。",
+        "The opposing gold moves away from its starting line. Watch the silver rather than assuming its next move will look the same as its last.": "对手的金牌从起点移开。 看着银牌而不是假设下一步会看起来和最后一样。",
+        "The silver captures on a4. It immediately flips, changing which moves it can make in the new position.": "A4 上的银捕捉。它立即翻转, 改变它能移动到新位置。",
+        "The king recaptures on a4. A king does not flip, but the captured piece becomes available in hand.": "国王在A4上夺回王位。国王不会翻转,但被俘获的一块东西可以手握。",
+        "Drop the captured piece onto c5. It re-enters on the chosen face instead of moving from a neighboring square.": "将捕获的碎片投向 c5. 它重新进入选定面部而不是从相邻方形移动 。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1743,5 +1813,84 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-microshogi"
+  "game_addition_request_id_and_secret": "unpublished-example-microshogi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Leave the opposing king without a legal move. Captures flip the moving piece, and captured pieces can come back on either face."
+      },
+      {
+        "text": "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.",
+        "move": {
+          "from": 16,
+          "to": 12,
+          "piece": 0
+        }
+      },
+      {
+        "text": "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.",
+        "move": {
+          "from": 0,
+          "to": 5,
+          "piece": 0
+        }
+      },
+      {
+        "text": "Develop the gold from b1 to b2 to give the advanced silver support.",
+        "move": {
+          "from": 17,
+          "to": 13,
+          "piece": 0
+        }
+      },
+      {
+        "text": "The opposing king returns to a5, leaving the square b4 free again.",
+        "move": {
+          "from": 5,
+          "to": 0,
+          "piece": 0
+        }
+      },
+      {
+        "text": "The silver moves onto b3, putting an enemy piece within reach.",
+        "move": {
+          "from": 12,
+          "to": 9,
+          "piece": 0
+        }
+      },
+      {
+        "text": "The opposing gold moves away from its starting line. Watch the silver rather than assuming its next move will look the same as its last.",
+        "move": {
+          "from": 2,
+          "to": 7,
+          "piece": 0
+        }
+      },
+      {
+        "text": "The silver captures on a4. It immediately flips, changing which moves it can make in the new position.",
+        "move": {
+          "from": 9,
+          "to": 4,
+          "piece": 0
+        }
+      },
+      {
+        "text": "The king recaptures on a4. A king does not flip, but the captured piece becomes available in hand.",
+        "move": {
+          "from": 0,
+          "to": 4,
+          "piece": 0
+        }
+      },
+      {
+        "text": "Drop the captured piece onto c5. It re-enters on the chosen face instead of moving from a neighboring square.",
+        "move": {
+          "from": -1,
+          "to": 2,
+          "piece": 5
+        }
+      }
+    ]
+  }
 }

@@ -1913,7 +1913,11 @@
       "game_ui_rules": "القطع المحاطة بحلقة قابلة للنقل. اختر واحدة، ثم اختر نقطة للنقل أو × للأسر. اختر القطعة نفسها مرة أخرى لإلغاء تحديدها.",
       "tutorial_strings": {
         "Count the whole line before you touch a piece.": "عُدّ الخط كله قبل أن تلمس قطعة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Win by bringing all your pieces into one connected group (touching diagonally counts) — checked for you first, then for your opponent, since a capture can accidentally unite them; a side left with a single piece is connected by definition.": "الفوز بجمع كل قطعك في مجموعة واحدة متصلة (ويُحسب التلامس القطري) — تُفحص لك أولاً ثم لخصمك، لأن الأسر قد يوحّدهم مصادفة؛ والجانب الذي بقيت له قطعة واحدة متصل بحكم التعريف.",
+        "Player 1 · Select c8 → Capture on a6. Count all pieces on the line to find the exact move distance. The capture also brings this stone closer to friendly stones.": "اللاعب 1 · اختر c8 → آسِر في a6. عد جميع القطع على الخط للعثور على مسافة التحرك بالضبط. كما أن الالتقاط يجعل هذا الحجر أقرب إلى الأحجار الودية.",
+        "Player 2 · Select h6 → Capture on f8. This capture changes the line counts again. Recount the pieces before reusing a route from the previous turn.": "اللاعب 2 · اختر h6 → آسِر في f8. هذا التقاط يغيّر سطر ثانية. أعد حساب القطع قبل إعادة استخدام a طريق من السابق.",
+        "Player 1 · Select c1 → Capture on a3. Count the whole line before you touch a piece.": "اللاعب 1 · اختر c1 → آسِر في a3. عُدّ الخط كله قبل أن تلمس قطعة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1947,7 +1951,11 @@
       "game_ui_rules": "Umrandete Steine können ziehen. Wähle einen Stein und dann einen Punkt zum Ziehen oder × zum Schlagen. Wähle denselben Stein erneut, um ihn abzuwählen.",
       "tutorial_strings": {
         "Count the whole line before you touch a piece.": "Zähle die ganze Linie, bevor du einen Stein anfasst.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Win by bringing all your pieces into one connected group (touching diagonally counts) — checked for you first, then for your opponent, since a capture can accidentally unite them; a side left with a single piece is connected by definition.": "Gewinne, indem du alle deine Steine zu einer einzigen verbundenen Gruppe bringst (diagonale Berührung zählt) — geprüft zuerst für dich, dann für deinen Gegner, denn ein Schlagen kann sie versehentlich einen; eine Seite mit nur einem Stein ist per Definition verbunden.",
+        "Player 1 · Select c8 → Capture on a6. Count all pieces on the line to find the exact move distance. The capture also brings this stone closer to friendly stones.": "Spieler 1 · c8 auswählen → Auf a6 schlagen. Zählen Sie alle Stücke auf der Linie, um die genaue Bewegung Abstand zu finden. Die Erfassung bringt diesen Stein auch näher an freundliche Steine.",
+        "Player 2 · Select h6 → Capture on f8. This capture changes the line counts again. Recount the pieces before reusing a route from the previous turn.": "Spieler 2 · h6 auswählen → Auf f8 schlagen. Diese Erfassung ändert die Zeilenanzahl erneut. Zählen Sie die Stücke vor der Weiterverwendung einer Route aus dem vorherigen Turn.",
+        "Player 1 · Select c1 → Capture on a3. Count the whole line before you touch a piece.": "Spieler 1 · c1 auswählen → Auf a3 schlagen. Zähle die ganze Linie, bevor du einen Stein anfasst."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1981,7 +1989,11 @@
       "game_ui_rules": "Las fichas con aro se pueden mover. Elige una y luego un punto para moverla o × para capturar. Vuelve a elegir la misma ficha para desmarcarla.",
       "tutorial_strings": {
         "Count the whole line before you touch a piece.": "Cuenta toda la línea antes de tocar una pieza.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Win by bringing all your pieces into one connected group (touching diagonally counts) — checked for you first, then for your opponent, since a capture can accidentally unite them; a side left with a single piece is connected by definition.": "Se gana reuniendo todas tus piezas en un solo grupo conectado (tocarse en diagonal cuenta) — se comprueba primero para ti y luego para tu rival, porque una captura puede unirlos sin querer; un bando al que le queda una sola pieza está conectado por definición.",
+        "Player 1 · Select c8 → Capture on a6. Count all pieces on the line to find the exact move distance. The capture also brings this stone closer to friendly stones.": "Jugador 1 · Seleccionar c8 → Capturar en a6. Cuenta todas las piezas de la línea para encontrar la distancia exacta de movimiento. La captura también acerca esta piedra a las piedras amistosas.",
+        "Player 2 · Select h6 → Capture on f8. This capture changes the line counts again. Recount the pieces before reusing a route from the previous turn.": "Jugador 2 · Seleccionar h6 → Capturar en f8. Esta captura cambia el número de líneas de nuevo. Recuento de las piezas antes de volver a utilizar una ruta desde el turno anterior.",
+        "Player 1 · Select c1 → Capture on a3. Count the whole line before you touch a piece.": "Jugador 1 · Seleccionar c1 → Capturar en a3. Cuenta toda la línea antes de tocar una pieza."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2015,7 +2027,11 @@
       "game_ui_rules": "Les pièces cerclées peuvent jouer. Choisissez-en une, puis un point pour jouer ou × pour prendre. Touchez à nouveau la même pièce pour annuler la sélection.",
       "tutorial_strings": {
         "Count the whole line before you touch a piece.": "Comptez toute la ligne avant de toucher une pièce.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Win by bringing all your pieces into one connected group (touching diagonally counts) — checked for you first, then for your opponent, since a capture can accidentally unite them; a side left with a single piece is connected by definition.": "On gagne en rassemblant toutes ses pièces en un seul groupe connecté (le contact diagonal compte) — vérifié d'abord pour vous, puis pour votre adversaire, car une capture peut les unir par accident ; un camp réduit à une seule pièce est connecté par définition.",
+        "Player 1 · Select c8 → Capture on a6. Count all pieces on the line to find the exact move distance. The capture also brings this stone closer to friendly stones.": "Joueur 1 · Sélectionner c8 → Prendre en a6. Comptez tous les morceaux sur la ligne pour trouver la distance de déplacement exacte. La capture amène également cette pierre plus près de pierres amicales.",
+        "Player 2 · Select h6 → Capture on f8. This capture changes the line counts again. Recount the pieces before reusing a route from the previous turn.": "Joueur 2 · Sélectionner h6 → Prendre en f8. Cette capture change la ligne compte à nouveau. Recomptez les pièces avant de réutiliser une route du tour précédent.",
+        "Player 1 · Select c1 → Capture on a3. Count the whole line before you touch a piece.": "Joueur 1 · Sélectionner c1 → Prendre en a3. Comptez toute la ligne avant de toucher une pièce."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2049,7 +2065,11 @@
       "game_ui_rules": "घेरे वाली गोटियाँ चल सकती हैं। एक चुनें, फिर चाल के लिए बिंदु या गोटी लेने के लिए × चुनें। चयन हटाने के लिए उसी गोटी को फिर चुनें।",
       "tutorial_strings": {
         "Count the whole line before you touch a piece.": "मोहरा छूने से पहले पूरी रेखा गिनें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Win by bringing all your pieces into one connected group (touching diagonally counts) — checked for you first, then for your opponent, since a capture can accidentally unite them; a side left with a single piece is connected by definition.": "अपने सभी मोहरों को एक जुड़े समूह में लाकर जीतें (तिरछा स्पर्श भी गिना जाता है) — पहले आपके लिए, फिर प्रतिद्वंद्वी के लिए जाँच होती है, क्योंकि मार से वे अनजाने में जुड़ सकते हैं; जिस पक्ष के पास एक ही मोहरा बचे वह परिभाषा से जुड़ा है।",
+        "Player 1 · Select c8 → Capture on a6. Count all pieces on the line to find the exact move distance. The capture also brings this stone closer to friendly stones.": "खिलाड़ी 1 · c8 चुनें → a6 पर गोटी लें. यह पत्थर, दोस्ताना पत्थरों के करीब भी आता है ।",
+        "Player 2 · Select h6 → Capture on f8. This capture changes the line counts again. Recount the pieces before reusing a route from the previous turn.": "खिलाड़ी 2 · h6 चुनें → f8 पर गोटी लें. यह रेखा को फिर से कैप्चर करता है. पिछले मोड़ से रास्ता निकालने से पहले टुकड़े को फिर से याद कीजिए.",
+        "Player 1 · Select c1 → Capture on a3. Count the whole line before you touch a piece.": "खिलाड़ी 1 · c1 चुनें → a3 पर गोटी लें. मोहरा छूने से पहले पूरी रेखा गिनें।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2083,7 +2103,11 @@
       "game_ui_rules": "As peças com aro podem se mover. Escolha uma, depois toque num ponto para mover ou em × para capturar. Toque de novo na mesma peça para desmarcá-la.",
       "tutorial_strings": {
         "Count the whole line before you touch a piece.": "Conte a linha inteira antes de tocar numa peça.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Win by bringing all your pieces into one connected group (touching diagonally counts) — checked for you first, then for your opponent, since a capture can accidentally unite them; a side left with a single piece is connected by definition.": "Vence juntando todas as suas peças num único grupo ligado (o toque diagonal conta) — verificado primeiro para si, depois para o adversário, porque uma captura pode uni-los por acidente; um lado reduzido a uma só peça está ligado por definição.",
+        "Player 1 · Select c8 → Capture on a6. Count all pieces on the line to find the exact move distance. The capture also brings this stone closer to friendly stones.": "Jogador 1 · Selecionar c8 → Capturar em a6. Contar todas as peças na linha para encontrar a distância de movimento exata. A captura também traz esta pedra mais perto de pedras amigáveis.",
+        "Player 2 · Select h6 → Capture on f8. This capture changes the line counts again. Recount the pieces before reusing a route from the previous turn.": "Jogador 2 · Selecionar h6 → Capturar em f8. Esta captura muda a linha novamente. Reconta as peças antes de reutilizar uma rota da virada anterior.",
+        "Player 1 · Select c1 → Capture on a3. Count the whole line before you touch a piece.": "Jogador 1 · Selecionar c1 → Capturar em a3. Conte a linha inteira antes de tocar numa peça."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2117,7 +2141,11 @@
       "game_ui_rules": "带圆环的棋子可以移动。选中后点圆点移动，或点 × 吃子。再次点击同一棋子可取消选择。",
       "tutorial_strings": {
         "Count the whole line before you touch a piece.": "动手之前，先数清整条线。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Win by bringing all your pieces into one connected group (touching diagonally counts) — checked for you first, then for your opponent, since a capture can accidentally unite them; a side left with a single piece is connected by definition.": "把你所有棋子连成一个连通群（斜向相邻也算）即获胜——先判定走棋方，再判定对方，因为吃子可能意外地让对方连成一片；只剩一枚棋子的一方按定义视为已连通。",
+        "Player 1 · Select c8 → Capture on a6. Count all pieces on the line to find the exact move distance. The capture also brings this stone closer to friendly stones.": "玩家 1 · 选择 c8 → 在 a6 吃子. 将线上的所有碎片数出来, 以找到准确的移动距离。 抓取还让这块石头更接近友好的石头 。",
+        "Player 2 · Select h6 → Capture on f8. This capture changes the line counts again. Recount the pieces before reusing a route from the previous turn.": "玩家 2 · 选择 h6 → 在 f8 吃子. 此抓取再次更改行数。 在使用前一转点的路径前重计片段 。",
+        "Player 1 · Select c1 → Capture on a3. Count the whole line before you touch a piece.": "玩家 1 · 选择 c1 → 在 a3 吃子. 动手之前，先数清整条线。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2145,5 +2173,33 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-lines_of_action"
+  "game_addition_request_id_and_secret": "unpublished-example-lines_of_action",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win by bringing all your pieces into one connected group (touching diagonally counts) — checked for you first, then for your opponent, since a capture can accidentally unite them; a side left with a single piece is connected by definition."
+      },
+      {
+        "text": "Player 1 · Select c8 → Capture on a6. Count all pieces on the line to find the exact move distance. The capture also brings this stone closer to friendly stones.",
+        "move": {
+          "from": 2,
+          "to": 16
+        }
+      },
+      {
+        "text": "Player 2 · Select h6 → Capture on f8. This capture changes the line counts again. Recount the pieces before reusing a route from the previous turn.",
+        "move": {
+          "from": 23,
+          "to": 5
+        }
+      },
+      {
+        "text": "Player 1 · Select c1 → Capture on a3. Count the whole line before you touch a piece.",
+        "move": {
+          "from": 58,
+          "to": 40
+        }
+      }
+    ]
+  }
 }

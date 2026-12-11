@@ -801,7 +801,10 @@
       "game_logic_rules": "انظر إلى ثلاث بطاقات وابق أو انسحب. تتفوق الثلاثية على المتتالية من نوع واحد والمتتالية والنوع الواحد والزوج والبطاقة العليا.",
       "game_ui_rules": "تبدأ الجولة بثلاث أوراق خاصة لكل لاعب. في دورك، اختر البقاء للمقارنة النهائية أو الانسحاب من الجولة. بعد أن يختار الجميع، يكشف الباقون أوراقهم إذا بقي لاعبان على الأقل. إذا بقي لاعب واحد يفوز دون كشف أوراقه. تتعادل الجولة إذا تساوت أقوى الأيدي أو انسحب الجميع.",
       "tutorial_strings": {
-        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "انظر إلى ثلاث بطاقات وابق أو انسحب. تتفوق الثلاثية على المتتالية من نوع واحد والمتتالية والنوع الواحد والزوج والبطاقة العليا."
+        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "انظر إلى ثلاث بطاقات وابق أو انسحب. تتفوق الثلاثية على المتتالية من نوع واحد والمتتالية والنوع الواحد والزوج والبطاقة العليا.",
+        "Player 1 · Stay. Stay to keep this hand in the showdown. Its three-card pattern will be compared with those of the players who stay.": "اللاعب 1 · ابق. البقاء للحفاظ على هذه اليد في المواجهة. سيتم مقارنة نمطها المكون من ثلاث بطاقات مع نمط اللاعبين الذين يبقون.",
+        "Player 2 · Stay. Staying keeps the second hand eligible as well. Three matching ranks beat a running flush here.": "اللاعب 2 · ابق. البقاء يبقي اليد الثانية مؤهلة كذلك. ثلاثة صفوف مطابقة تغلب على تدفق الجري هنا.",
+        "Player 3 · Fold. If everyone folds, the deal is drawn.": "اللاعب 3 · انسحب. انظر إلى ثلاث بطاقات وابق أو انسحب. تتفوق الثلاثية على المتتالية من نوع واحد والمتتالية والنوع الواحد والزوج والبطاقة العليا."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -837,7 +840,10 @@
       "game_logic_rules": "Sieh drei Karten an und bleibe oder passe. Ein Drilling schlägt gleichfarbige Straße, Straße, Flush, Paar und hohe Karte.",
       "game_ui_rules": "Die Runde beginnt mit drei verdeckten Karten pro Person. Bleib am Zug dabei, um am Ende Hände zu vergleichen, oder passe. Wenn alle gewählt haben, decken die Verbliebenen ihre Hände auf, sofern mindestens zwei dabei sind. Wer allein bleibt, gewinnt ohne Aufdecken. Sind die besten Hände gleich stark oder passen alle, endet die Runde unentschieden.",
       "tutorial_strings": {
-        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Sieh drei Karten an und bleibe oder passe. Ein Drilling schlägt gleichfarbige Straße, Straße, Flush, Paar und hohe Karte."
+        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Sieh drei Karten an und bleibe oder passe. Ein Drilling schlägt gleichfarbige Straße, Straße, Flush, Paar und hohe Karte.",
+        "Player 1 · Stay. Stay to keep this hand in the showdown. Its three-card pattern will be compared with those of the players who stay.": "Spieler 1 · Bleiben. Bleiben Sie, um diese Hand in der Showdown. Seine Drei-Karten-Muster wird mit denen der Spieler, die bleiben verglichen werden.",
+        "Player 2 · Stay. Staying keeps the second hand eligible as well. Three matching ranks beat a running flush here.": "Spieler 2 · Bleiben. Bleiben hält die zweite Hand auch berechtigt. Drei passende Ränge schlagen einen Lauf Flush hier.",
+        "Player 3 · Fold. If everyone folds, the deal is drawn.": "Spieler 3 · Passen. Sieh drei Karten an und bleibe oder passe. Ein Drilling schlägt gleichfarbige Straße, Straße, Flush, Paar und hohe Karte."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -873,7 +879,10 @@
       "game_logic_rules": "Mira tres cartas y sigue o retírate. El trío supera la escalera de color, escalera, color, pareja y carta alta.",
       "game_ui_rules": "El reparto empieza con tres cartas privadas. En tu turno, sigue para comparar manos al final o retírate para abandonar la mano. Cuando todos hayan elegido, quienes sigan muestran sus cartas si hay al menos dos. Si solo sigue uno, gana sin mostrar. Si las mejores manos empatan o todos se retiran, hay empate.",
       "tutorial_strings": {
-        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Mira tres cartas y sigue o retírate. El trío supera la escalera de color, escalera, color, pareja y carta alta."
+        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Mira tres cartas y sigue o retírate. El trío supera la escalera de color, escalera, color, pareja y carta alta.",
+        "Player 1 · Stay. Stay to keep this hand in the showdown. Its three-card pattern will be compared with those of the players who stay.": "Jugador 1 · Seguir. Quédate para mantener esta mano en el enfrentamiento. Su patrón de tres cartas se comparará con los de los jugadores que se quedan.",
+        "Player 2 · Stay. Staying keeps the second hand eligible as well. Three matching ranks beat a running flush here.": "Jugador 2 · Seguir. Quedarse mantiene a la segunda mano elegible también.",
+        "Player 3 · Fold. If everyone folds, the deal is drawn.": "Jugador 3 · Retirarse. Mira tres cartas y sigue o retírate. El trío supera la escalera de color, escalera, color, pareja y carta alta."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -909,7 +918,10 @@
       "game_logic_rules": "Regardez trois cartes et restez ou couchez-vous. Le brelan bat la suite assortie, la suite, la couleur, la paire et la carte haute.",
       "game_ui_rules": "La donne commence avec trois cartes privées. À votre tour, restez en jeu pour comparer les mains à la fin ou couchez-vous pour abandonner. Après le choix de tous, ceux qui restent montrent leurs cartes si au moins deux restent. Si un seul reste, il gagne sans montrer. Si tous se couchent ou que les meilleures mains sont égales, la donne est nulle.",
       "tutorial_strings": {
-        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Regardez trois cartes et restez ou couchez-vous. Le brelan bat la suite assortie, la suite, la couleur, la paire et la carte haute."
+        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Regardez trois cartes et restez ou couchez-vous. Le brelan bat la suite assortie, la suite, la couleur, la paire et la carte haute.",
+        "Player 1 · Stay. Stay to keep this hand in the showdown. Its three-card pattern will be compared with those of the players who stay.": "Joueur 1 · Rester. Rester pour garder cette main dans le showdown. Son modèle de trois cartes sera comparé à ceux des joueurs qui restent.",
+        "Player 2 · Stay. Staying keeps the second hand eligible as well. Three matching ranks beat a running flush here.": "Joueur 2 · Rester. Rester en position de tête, c'est aussi faire la course.",
+        "Player 3 · Fold. If everyone folds, the deal is drawn.": "Joueur 3 · Se coucher. Regardez trois cartes et restez ou couchez-vous. Le brelan bat la suite assortie, la suite, la couleur, la paire et la carte haute."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -945,7 +957,10 @@
       "game_logic_rules": "तीन पत्ते देखकर रहें या छोड़ें। तिकड़ी समान सूट की सीढ़ी, सीढ़ी, फ्लश, जोड़ी और ऊँचे पत्ते से बड़ी है।",
       "game_ui_rules": "बाज़ी तीन निजी पत्तों से शुरू होती है। अपनी बारी में अंतिम मुक़ाबले के लिए बने रहें या हाथ छोड़ दें। सभी के फ़ैसले के बाद, कम से कम दो खिलाड़ी बचे हों तो वे अपने पत्ते दिखाते हैं। अकेला बचा खिलाड़ी बिना पत्ते दिखाए जीतता है। सबसे अच्छे हाथ बराबर हों या सभी छोड़ दें, तो बाज़ी बराबर है।",
       "tutorial_strings": {
-        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "तीन पत्ते देखकर रहें या छोड़ें। तिकड़ी समान सूट की सीढ़ी, सीढ़ी, फ्लश, जोड़ी और ऊँचे पत्ते से बड़ी है।"
+        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "तीन पत्ते देखकर रहें या छोड़ें। तिकड़ी समान सूट की सीढ़ी, सीढ़ी, फ्लश, जोड़ी और ऊँचे पत्ते से बड़ी है।",
+        "Player 1 · Stay. Stay to keep this hand in the showdown. Its three-card pattern will be compared with those of the players who stay.": "खिलाड़ी 1 · रहें. इस हाथ को शो में रखने के लिए रखें. इसके तीन-कार्ड पैटर्न उन खिलाड़ियों की तुलना में होगा जो रह रहे हैं.",
+        "Player 2 · Stay. Staying keeps the second hand eligible as well. Three matching ranks beat a running flush here.": "खिलाड़ी 2 · रहें. तीन वर्ग के बीच एक दौड़ - दौड़ में दौड़नेवाले एक खेत को हरा दिया ।",
+        "Player 3 · Fold. If everyone folds, the deal is drawn.": "खिलाड़ी 3 · छोड़ें. तीन पत्ते देखकर रहें या छोड़ें। तिकड़ी समान सूट की सीढ़ी, सीढ़ी, फ्लश, जोड़ी और ऊँचे पत्ते से बड़ी है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -981,7 +996,10 @@
       "game_logic_rules": "Vê três cartas e continua ou desiste. A trinca vence sequência do mesmo naipe, sequência, cor, par e carta alta.",
       "game_ui_rules": "A rodada começa com três cartas privadas. Na sua vez, fique para comparar as mãos no fim ou desista da rodada. Após todos escolherem, quem ficou mostra a mão se houver pelo menos dois. Quem ficar sozinho vence sem mostrar. Se as melhores mãos forem iguais ou todos desistirem, há empate.",
       "tutorial_strings": {
-        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Vê três cartas e continua ou desiste. A trinca vence sequência do mesmo naipe, sequência, cor, par e carta alta."
+        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Vê três cartas e continua ou desiste. A trinca vence sequência do mesmo naipe, sequência, cor, par e carta alta.",
+        "Player 1 · Stay. Stay to keep this hand in the showdown. Its three-card pattern will be compared with those of the players who stay.": "Jogador 1 · Ficar. Fique para manter esta mão no confronto. Seu padrão de três cartas será comparado com os dos jogadores que permanecem.",
+        "Player 2 · Stay. Staying keeps the second hand eligible as well. Three matching ranks beat a running flush here.": "Jogador 2 · Ficar. Ficar mantém a segunda mão elegível também. Três filas batem um running flush aqui.",
+        "Player 3 · Fold. If everyone folds, the deal is drawn.": "Jogador 3 · Desistir. Vê três cartas e continua ou desiste. A trinca vence sequência do mesmo naipe, sequência, cor, par e carta alta."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1017,7 +1035,10 @@
       "game_logic_rules": "查看三张牌并选择继续或弃牌。三条大于同花顺、顺子、同花、对子和高牌。",
       "game_ui_rules": "开局每人获得三张私有手牌。轮到你时，可选择留局参与最后比牌，或弃牌退出本局。所有人选择后，至少两人留局才亮牌比大小。仅一人留局时直接获胜，无须亮牌。最强手牌并列或所有人弃牌时，本局为平局。",
       "tutorial_strings": {
-        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "查看三张牌并选择继续或弃牌。三条大于同花顺、顺子、同花、对子和高牌。"
+        "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "查看三张牌并选择继续或弃牌。三条大于同花顺、顺子、同花、对子和高牌。",
+        "Player 1 · Stay. Stay to keep this hand in the showdown. Its three-card pattern will be compared with those of the players who stay.": "玩家 1 · 继续. 保持这手在摊牌中。 其三张牌模式将比对留下的玩家。",
+        "Player 2 · Stay. Staying keeps the second hand eligible as well. Three matching ranks beat a running flush here.": "玩家 2 · 继续. 留守也让二手人有资格 三个匹配的队伍打过一个冲浪",
+        "Player 3 · Fold. If everyone folds, the deal is drawn.": "玩家 3 · 弃牌. 查看三张牌并选择继续或弃牌。三条大于同花顺、顺子、同花、对子和高牌。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1143,5 +1164,30 @@
       "height": 456
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-brag"
+  "game_addition_request_id_and_secret": "unpublished-example-brag",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn."
+      },
+      {
+        "text": "Player 1 · Stay. Stay to keep this hand in the showdown. Its three-card pattern will be compared with those of the players who stay.",
+        "move": {
+          "stay": true
+        }
+      },
+      {
+        "text": "Player 2 · Stay. Staying keeps the second hand eligible as well. Three matching ranks beat a running flush here.",
+        "move": {
+          "stay": true
+        }
+      },
+      {
+        "text": "Player 3 · Fold. If everyone folds, the deal is drawn.",
+        "move": {
+          "stay": false
+        }
+      }
+    ]
+  }
 }

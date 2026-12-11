@@ -6085,7 +6085,11 @@
       "game_ui_rules": "اضغط على قطعة مميزة ثم على مربع مميز. إذا أمكن إكمال نقلة البيدق إلى المربع بعدة طرق، فاختر ترقية أو أبقِ البيدق إذا ظهر هذا الخيار. تظل النقلة الأخيرة بارزة ويُميّز الملك الواقع في كش باللون الأحمر.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "يبدأ الأبيض. اختر قطعة مميزة لترى مربعاتها القانونية. يرمز A إلى رئيس الأساقفة (فيل أو حصان) وC إلى المستشار (رخ أو حصان). عندما يستطيع البيدق استعادة قطعة مأسورة، فاختر ترقية من الخيارات المعروضة."
+        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "يبدأ الأبيض. اختر قطعة مميزة لترى مربعاتها القانونية. يرمز A إلى رئيس الأساقفة (فيل أو حصان) وC إلى المستشار (رخ أو حصان). عندما يستطيع البيدق استعادة قطعة مأسورة، فاختر ترقية من الخيارات المعروضة.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "كش ملك الملك على متن أوسع. يجمع رئيس الأساقفة بين تحركات الفارس والأسقف.",
+        "Player 1 · Select Archbishop on g2 → Move to f4\nJump the archbishop over the pawn line like a knight to reach an active square.": "اللاعب 1 · اختر رئيس الأساقفة على g2 → انتقل إلى f4\nالقفز رئيس الأساقفة على خط البيدق مثل فارس للوصول إلى مربع نشط.",
+        "Player 2 · Select Pawn on j8 → Move to j7\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "اللاعب 2 · اختر بيدق على j8 → انتقل إلى j7\nالأسود يتقدم بيدق الجناح، وترك غرفة رئيس الأساقفة لإظهار حركتها الأخرى.",
+        "Player 1 · Select Archbishop on f4 → Move to e5\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "اللاعب 1 · اختر رئيس الأساقفة على f4 → انتقل إلى e5\nمزلق نفس رئيس الأساقفة قطريا مثل المطران. يمكن أن تختار إما نمط الحركة على كل منعطف."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -6131,7 +6135,11 @@
       "game_ui_rules": "Tippe auf eine markierte Figur und dann auf ein hervorgehobenes Feld. Führen mehrere Bauernzüge dorthin, wähle die Umwandlung oder behalte den Bauern, falls angeboten. Der letzte Zug bleibt hervorgehoben und ein König im Schach wird rot markiert.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "Weiß beginnt. Wähle eine markierte Figur, um ihre erlaubten Zielfelder zu sehen. A steht für den Erzbischof (Läufer oder Springer), C für den Kanzler (Turm oder Springer). Kann ein Bauer eine geschlagene Figur zurückholen, wähle die Umwandlung aus den angebotenen Möglichkeiten."
+        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "Weiß beginnt. Wähle eine markierte Figur, um ihre erlaubten Zielfelder zu sehen. A steht für den Erzbischof (Läufer oder Springer), C für den Kanzler (Turm oder Springer). Kann ein Bauer eine geschlagene Figur zurückholen, wähle die Umwandlung aus den angebotenen Möglichkeiten.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Schachmat der König auf dem breiteren Brett. Der Erzbischof kombiniert die Bewegungen eines Ritters und Bischofs.",
+        "Player 1 · Select Archbishop on g2 → Move to f4\nJump the archbishop over the pawn line like a knight to reach an active square.": "Spieler 1 · Erzbischof auf g2 auswählen → Nach f4 ziehen\nÜber die Pfandlinie springen wie ein Ritter, um einen aktiven Platz zu erreichen.",
+        "Player 2 · Select Pawn on j8 → Move to j7\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Spieler 2 · Bauer auf j8 auswählen → Nach j7 ziehen\nSchwarz rückt einen Seitenpfahl vor, verlässt den Erzbischofsraum, um seinen anderen Zug zu demonstrieren.",
+        "Player 1 · Select Archbishop on f4 → Move to e5\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Spieler 1 · Erzbischof auf f4 auswählen → Nach e5 ziehen\nSchieben Sie den gleichen Erzbischof diagonal wie ein Bischof. Es kann entweder Bewegung Muster auf jeder Drehung wählen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -6177,7 +6185,11 @@
       "game_ui_rules": "Toca una pieza marcada y después una casilla resaltada. Si varias jugadas del peón llegan a esa casilla, elige la coronación o conserva el peón si aparece esa opción. La última jugada queda resaltada y el rey en jaque aparece marcado en rojo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "Empiezan las blancas. Elige una pieza marcada para ver sus destinos legales. A representa al arzobispo (alfil o caballo) y C al canciller (torre o caballo). Cuando un peón pueda recuperar una pieza capturada, elige la coronación entre las opciones."
+        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "Empiezan las blancas. Elige una pieza marcada para ver sus destinos legales. A representa al arzobispo (alfil o caballo) y C al canciller (torre o caballo). Cuando un peón pueda recuperar una pieza capturada, elige la coronación entre las opciones.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Jaque mate al rey en la tabla más amplia. El arzobispo combina los movimientos de un caballero y obispo.",
+        "Player 1 · Select Archbishop on g2 → Move to f4\nJump the archbishop over the pawn line like a knight to reach an active square.": "Jugador 1 · Seleccionar Arzobispo en g2 → Mover a f4\nSalta al arzobispo sobre la línea de peón como un caballero para llegar a una plaza activa.",
+        "Player 2 · Select Pawn on j8 → Move to j7\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Jugador 2 · Seleccionar Peón en j8 → Mover a j7\nBlack avanza un peón del flanco, dejando la sala del arzobispo para demostrar su otro movimiento.",
+        "Player 1 · Select Archbishop on f4 → Move to e5\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Jugador 1 · Seleccionar Arzobispo en f4 → Mover a e5\nDeslice el mismo arzobispo diagonalmente como un obispo. Puede elegir cualquiera de los patrones de movimiento en cada turno."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -6223,7 +6235,11 @@
       "game_ui_rules": "Touchez une pièce marquée puis une case surlignée. Si plusieurs coups de pion arrivent sur cette case, choisissez la promotion ou gardez le pion si cette option est proposée. Le dernier coup reste surligné et le roi en échec est marqué en rouge.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "Les Blancs commencent. Choisissez une pièce marquée pour voir ses destinations autorisées. A désigne l’archevêque (fou ou cavalier) et C le chancelier (tour ou cavalier). Lorsqu’un pion peut récupérer une pièce capturée, choisissez sa promotion parmi les options proposées."
+        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "Les Blancs commencent. Choisissez une pièce marquée pour voir ses destinations autorisées. A désigne l’archevêque (fou ou cavalier) et C le chancelier (tour ou cavalier). Lorsqu’un pion peut récupérer une pièce capturée, choisissez sa promotion parmi les options proposées.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Vérifiez le roi sur le tableau plus large. L'archevêque combine les mouvements d'un chevalier et d'un évêque.",
+        "Player 1 · Select Archbishop on g2 → Move to f4\nJump the archbishop over the pawn line like a knight to reach an active square.": "Joueur 1 · Choisir Archevêque en g2 → Déplacer en f4\nSautez l'archevêque sur la ligne de pions comme un chevalier pour atteindre une place active.",
+        "Player 2 · Select Pawn on j8 → Move to j7\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Joueur 2 · Choisir Pion en j8 → Déplacer en j7\nLe noir avance un pion de flanc, laissant la salle de l'archevêque pour démontrer son autre mouvement.",
+        "Player 1 · Select Archbishop on f4 → Move to e5\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Joueur 1 · Choisir Archevêque en f4 → Déplacer en e5\nFaites glisser le même archevêque en diagonale comme un évêque. Il peut choisir l'un ou l'autre motif de mouvement à chaque tour."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -6269,7 +6285,11 @@
       "game_ui_rules": "निशान वाली गोटी और फिर चमकता खाना चुनें। अगर उस खाने पर प्यादे की कई चालें हैं, तो पदोन्नति चुनें या विकल्प मिलने पर प्यादा ही रखें। पिछली चाल चमकती रहती है और शह में पड़ा राजा लाल निशान से दिखता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "सफ़ेद पहले चलता है। निशान वाली गोटी चुनकर उसकी वैध मंज़िलें देखें। A आर्चबिशप है (ऊँट या घोड़ा) और C चांसलर है (हाथी या घोड़ा)। जब प्यादा काटी गई गोटी वापस ला सके, तो दिए गए विकल्पों में से पदोन्नति चुनें।"
+        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "सफ़ेद पहले चलता है। निशान वाली गोटी चुनकर उसकी वैध मंज़िलें देखें। A आर्चबिशप है (ऊँट या घोड़ा) और C चांसलर है (हाथी या घोड़ा)। जब प्यादा काटी गई गोटी वापस ला सके, तो दिए गए विकल्पों में से पदोन्नति चुनें।",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "राजा को बड़े बोर्ड पर चेक करें। पुजारी एक नायक और पुजारी के आंदोलनों को जोड़ता है।",
+        "Player 1 · Select Archbishop on g2 → Move to f4\nJump the archbishop over the pawn line like a knight to reach an active square.": "खिलाड़ी 1 · g2 पर आर्चबिशप चुनें → f4 पर चलें\nएक सक्रिय चौराहे तक पहुंचने के लिए एक नायक की तरह पाउंड लाइन पर आर्किटेक्ट को कूदें।",
+        "Player 2 · Select Pawn on j8 → Move to j7\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "खिलाड़ी 2 · j8 पर प्यादा चुनें → j7 पर चलें\nब्लैक एक फ्लैन पाउंड को आगे बढ़ाता है, अपने दूसरे कदम को दिखाने के लिए आर्किटेक्चर रूम छोड़ देता है।",
+        "Player 1 · Select Archbishop on f4 → Move to e5\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "खिलाड़ी 1 · f4 पर आर्चबिशप चुनें → e5 पर चलें\nएक ही आर्किटेक्चर को डायगोनल रूप से एक पुजारी के रूप में स्लाइड करें। यह प्रत्येक मोड़ पर किसी भी आंदोलन पैटर्न का चयन कर सकता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -6315,7 +6335,11 @@
       "game_ui_rules": "Toque em uma peça marcada e depois em uma casa destacada. Se houver vários lances de peão para essa casa, escolha a promoção ou mantenha o peão quando essa opção aparecer. O último lance fica destacado e o rei em xeque fica marcado em vermelho.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "As brancas começam. Escolha uma peça marcada para ver seus destinos permitidos. A é o arcebispo (bispo ou cavalo) e C é o chanceler (torre ou cavalo). Quando um peão puder recuperar uma peça capturada, escolha a promoção entre as opções oferecidas."
+        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "As brancas começam. Escolha uma peça marcada para ver seus destinos permitidos. A é o arcebispo (bispo ou cavalo) e C é o chanceler (torre ou cavalo). Quando um peão puder recuperar uma peça capturada, escolha a promoção entre as opções oferecidas.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Checkmate o rei na prancha mais ampla. O arcebispo combina os movimentos de um cavaleiro e bispo.",
+        "Player 1 · Select Archbishop on g2 → Move to f4\nJump the archbishop over the pawn line like a knight to reach an active square.": "Jogador 1 · Selecionar Arcebispo em g2 → Mover para f4\nSalte o arcebispo sobre a linha de penhora como um cavaleiro para alcançar uma praça ativa.",
+        "Player 2 · Select Pawn on j8 → Move to j7\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Jogador 2 · Selecionar Peão em j8 → Mover para j7\nBlack avança um peão de flanco, deixando o arcebispo para demonstrar o seu outro movimento.",
+        "Player 1 · Select Archbishop on f4 → Move to e5\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Jogador 1 · Selecionar Arcebispo em f4 → Mover para e5\nDeslize o mesmo arcebispo diagonal como um bispo. Pode escolher qualquer um dos movimentos padrão em cada volta."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -6361,7 +6385,11 @@
       "game_ui_rules": "点击带标记的棋子，再点击高亮格。如果兵有多种走法到达同一格，请选择升变；若有保留选项，也可保留为兵。上一步会保持高亮，被将军的王以红色标记。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "白方先走。选择带标记的棋子查看合法落点。A 是大主教（可走象或马的步法），C 是大臣（可走车或马的步法）。兵可以换回被吃掉的棋子时，请从给出的选项中选择升变。"
+        "Start with White. Choose a marked piece to see its legal destinations. A is the archbishop (bishop or knight) and C is the chancellor (rook or knight). When a pawn can restore a captured piece, select the promotion from the offered choices.": "白方先走。选择带标记的棋子查看合法落点。A 是大主教（可走象或马的步法），C 是大臣（可走车或马的步法）。兵可以换回被吃掉的棋子时，请从给出的选项中选择升变。",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "将国王在更宽的板块上交关大主教把骑士和主教的动作结合起来",
+        "Player 1 · Select Archbishop on g2 → Move to f4\nJump the archbishop over the pawn line like a knight to reach an active square.": "玩家 1 · 选择 g2 的大主教 → 移到 f4\n跳过当场 像个骑士一样 跳过大主教 到达一个活跃广场",
+        "Player 2 · Select Pawn on j8 → Move to j7\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "玩家 2 · 选择 j8 的兵 → 移到 j7\n黑色的黑衣人从侧翼进进一个棋子 离开大主教房间 展示另一招",
+        "Player 1 · Select Archbishop on f4 → Move to e5\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "玩家 1 · 选择 f4 的大主教 → 移到 e5\n向主教一样向右滑动。 它可以选择每个方向的移动模式 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -6401,5 +6429,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-grand_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-grand_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select Archbishop on g2 → Move to f4\nJump the archbishop over the pawn line like a knight to reach an active square.",
+        "move": {
+          "from": 16,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Select Pawn on j8 → Move to j7\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.",
+        "move": {
+          "from": 79,
+          "to": 69,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 1 · Select Archbishop on f4 → Move to e5\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.",
+        "move": {
+          "from": 35,
+          "to": 44,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

@@ -2300,7 +2300,11 @@
       "game_ui_rules": "اختر إحدى الأمازونيات المميزة ثم مربع وصول يحمل نقطة. اختر مربعًا يحمل + لإطلاق السهم وإنهاء دورك. استخدم «غيّر مربع الوصول» للرجوع قبل إطلاق السهم.",
       "tutorial_strings": {
         "Every arrow shrinks the world — spend them where they fence, not where they decorate.": "كل سهم يصغّر العالم — أنفقه حيث يحاصر، لا حيث يزيّن.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "ترك الخصم مع أي تحرك قانوني. كل منعطف يتحرك الأمازون واحد وبشكل دائم كتل مربع مع سهم.",
+        "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "حرك الأمازون من d1 إلى d2 ، ثم أعد إطلاق النار إلى المربع الذي غادره للتو. هذا الطريق مغلق لكلا الجانبين.",
+        "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "تتحرك الأمازون الأخرى وتطلق سهمًا مختلفًا. الحواجز المتنامية مهمة بقدر المسافة المقطوعة.",
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "استخدم ملف فتح الأمازون الأول للانزلاق أبعد إلى أعلى اللوحة. أطلق النار مرة أخرى لتشكيل المساحة التي ستبقى."
       },
       "client_strings": {
         "arrow_prompt": "أطلق السهم على مربع يحمل +",
@@ -2336,7 +2340,11 @@
       "game_ui_rules": "Wähle eine markierte Amazone und dann ein Zielfeld mit Punkt. Wähle ein Feld mit +, um zu schießen und deinen Zug zu beenden. Mit Zielfeld ändern gehst du vor dem Schuss zurück.",
       "tutorial_strings": {
         "Every arrow shrinks the world — spend them where they fence, not where they decorate.": "Jeder Pfeil verkleinert die Welt — verbrauche sie, wo sie einzäunen, nicht wo sie schmücken.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "Lassen Sie den Gegner ohne legalen Zug. Jeder Zug bewegt sich eine Amazone und blockiert dauerhaft ein Quadrat mit einem Pfeil.",
+        "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "Schieben Sie die Amazon von d1 auf d2, dann schießen Sie zurück in das Quadrat, es gerade links. Diese Route hat für beide Seiten geschlossen.",
+        "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "Die andere Amazon bewegt sich und feuert einen anderen Pfeil. Die wachsenden Barrieren sind ebenso wichtig wie die zurückgelegte Distanz.",
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Verwenden Sie die erste offene Datei von amazon, um weiter nach oben zu schieben. Feuer wieder, um den Raum zu gestalten, der bleibt."
       },
       "client_strings": {
         "arrow_prompt": "Schieße auf ein Feld mit +",
@@ -2372,7 +2380,11 @@
       "game_ui_rules": "Elige una amazona resaltada y luego una casilla de destino con un punto. Elige una casilla con + para disparar y terminar tu turno. Usa Cambiar destino para volver antes de disparar.",
       "tutorial_strings": {
         "Every arrow shrinks the world — spend them where they fence, not where they decorate.": "Cada flecha encoge el mundo — gástalas donde cerquen, no donde decoren.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "Deja al oponente sin movimiento legal. Cada turno mueve una amazona y bloquea permanentemente un cuadrado con una flecha.",
+        "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "Deslice la amazona de d1 a d2, luego disparar de nuevo en el cuadrado que acaba de dejar. Esa ruta se ha cerrado para ambos lados.",
+        "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "La otra amazona se mueve y dispara una flecha diferente. Las barreras crecientes importan tanto como la distancia recorrida.",
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Utilice el primer archivo abierto de la Amazona para deslizarse más arriba del tablero. Fuego de nuevo para dar forma al espacio que permanecerá."
       },
       "client_strings": {
         "arrow_prompt": "Dispara a una casilla con +",
@@ -2408,7 +2420,11 @@
       "game_ui_rules": "Choisissez une amazone surlignée, puis une case d’arrivée marquée d’un point. Choisissez une case + pour tirer et terminer votre tour. Pour revenir avant le tir, utilisez Changer la case d’arrivée.",
       "tutorial_strings": {
         "Every arrow shrinks the world — spend them where they fence, not where they decorate.": "Chaque flèche rétrécit le monde — dépensez-les où elles enferment, pas où elles décorent.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "Laissez l'adversaire sans mouvement légal. Chaque tour déplace un amazon et bloque définitivement un carré avec une flèche.",
+        "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "Faites glisser l'amazon de d1 à d2, puis redescendez dans le carré qu'il vient de gauche. Ce parcours a fermé pour les deux côtés.",
+        "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "L'autre amazon se déplace et tire une flèche différente. Les barrières croissantes comptent autant que la distance parcourue.",
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Utilisez le premier fichier ouvert de l'amazon pour glisser plus loin sur le panneau. Feu à nouveau pour former l'espace qui restera."
       },
       "client_strings": {
         "arrow_prompt": "Tirez sur une case marquée +",
@@ -2444,7 +2460,11 @@
       "game_ui_rules": "चमकती अमेज़न चुनें, फिर बिंदु वाला उतरने का खाना चुनें। तीर चलाकर बारी पूरी करने के लिए + वाला खाना चुनें। तीर चलाने से पहले लौटने के लिए उतरने का खाना बदलें चुनें।",
       "tutorial_strings": {
         "Every arrow shrinks the world — spend them where they fence, not where they decorate.": "हर तीर दुनिया सिकोड़ता है — उन्हें वहाँ खर्चें जहाँ घेरें, वहाँ नहीं जहाँ सजाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "विरोधी को किसी कानूनी चाल से न जाने दे. हर एक मोड़ एक smamon और एक वर्ग को तीर के साथ एक वर्ग के साथ ले जाता है.",
+        "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "D1 से D1 तक मैगन स्लाइड, फिर वर्ग में वापस गोली मार दो यह सिर्फ छोड़ दिया है. उस मार्ग दोनों पक्षों के लिए बंद हो गया है.",
+        "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "दूसरी तरफ, वह तीर दूसरे तीर की तरफ बढ़ता है और दूसरे तीर को आग में झोंक देता है ।",
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "पहला जिराॉन के खुले फ़ाइल का इस्तेमाल करके बोर्ड को आगे की ओर घुमाने के लिए करें. आग जो कि बचा रहेगा उसे फिर से आकार देने के लिए करे."
       },
       "client_strings": {
         "arrow_prompt": "+ वाले खाने पर तीर चलाएँ",
@@ -2480,7 +2500,11 @@
       "game_ui_rules": "Escolha uma amazona destacada e uma casa de destino com um ponto. Escolha uma casa com + para disparar e terminar o turno. Use Mudar o destino para voltar antes de disparar.",
       "tutorial_strings": {
         "Every arrow shrinks the world — spend them where they fence, not where they decorate.": "Cada seta encolhe o mundo — gaste-as onde cercam, não onde decoram.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "Deixe o oponente sem movimento legal. Cada volta move uma amazona e bloqueia permanentemente um quadrado com uma seta.",
+        "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "Deslize a amazônia de d1 para d2, depois atire de volta para o quadrado que ele acabou de deixar.",
+        "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "A outra amazônia move e dispara uma seta diferente. As barreiras crescentes importam tanto quanto a distância percorrida.",
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "Use o primeiro arquivo aberto da amazônia para deslizar mais para cima do quadro. Fogo novamente para moldar o espaço que permanecerá."
       },
       "client_strings": {
         "arrow_prompt": "Dispare numa casa com +",
@@ -2516,7 +2540,11 @@
       "game_ui_rules": "选择一枚高亮的亚马逊棋子，再选择带圆点的落点。选择带 + 的方格射箭并结束回合。射箭前可用“更改落点”返回。",
       "tutorial_strings": {
         "Every arrow shrinks the world — spend them where they fence, not where they decorate.": "每一箭都缩小世界——要用在围困之处，而非装饰之处。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow.": "对手不能合法移动。 每个转弯都会移动一个气相, 并用箭永远地阻隔一个方块 。",
+        "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.": "将方块从D1滑到D2,然后向它刚刚离开的方块射击。",
+        "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.": "另一支亚马孙移动并发射另一支箭。 不断增大的屏障与距离同样重要。",
+        "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.": "使用第一个亚马孙开放文件滑到板上更远处。 再次点火以构建剩余空间 。"
       },
       "client_strings": {
         "arrow_prompt": "向带 + 的方格射箭",
@@ -2676,5 +2704,36 @@
       "width": 598
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-game_of_the_amazons"
+  "game_addition_request_id_and_secret": "unpublished-example-game_of_the_amazons",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Leave the opponent with no legal move. Every turn moves one amazon and permanently blocks a square with an arrow."
+      },
+      {
+        "text": "Slide the amazon from d1 to d2, then shoot back into the square it just left. That route has closed for both sides.",
+        "move": {
+          "from": 93,
+          "to": 83,
+          "arrow": 93
+        }
+      },
+      {
+        "text": "The other amazon moves and fires a different arrow. The growing barriers matter as much as the distance traveled.",
+        "move": {
+          "from": 30,
+          "to": 40,
+          "arrow": 47
+        }
+      },
+      {
+        "text": "Use the first amazon's open file to slide farther up the board. Fire again to shape the space that will remain.",
+        "move": {
+          "from": 83,
+          "to": 33,
+          "arrow": 99
+        }
+      }
+    ]
+  }
 }

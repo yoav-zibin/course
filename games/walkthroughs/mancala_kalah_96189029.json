@@ -1,0 +1,88 @@
+{
+  "game_id": "96189029-0cf8-401e-8320-50e08458cfe9",
+  "name": "Mancala (Kalah)",
+  "server_code_sha256": "d40c03ef24412be8d9fade20ba380059fd350853afeb9dabb1f850a3e79546b2",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Sow stones around pits and capture more into your store.",
+        "move": null
+      },
+      {
+        "text": "Pick the pit with four stones exactly four steps from your store. Sow one per pit. The last lands in your store and earns another turn.",
+        "move": {
+          "pit": 2
+        }
+      },
+      {
+        "text": "Empty the next pit. One of its five stones reaches your store, but the last continues into the other row, ending the turn.",
+        "move": {
+          "pit": 3
+        }
+      },
+      {
+        "text": "Player 2 counts out five from their side to finish in their own store. Counting before picking a pit makes the extra turn predictable.",
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "text": "This time the final stone passes the store. Both stores now contain two stones, and Player 1 is next.",
+        "move": {
+          "pit": 9
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Sow stones around pits and capture more into your store.": "沿棋坑播撒石子，将更多石子收进自己的仓库。",
+      "Pick the pit with four stones exactly four steps from your store. Sow one per pit. The last lands in your store and earns another turn.": "以四块石头挑坑 正好从你的店里走四步 每一坑一个种,最后一块地在你的店里 赚到另一圈",
+      "Empty the next pit. One of its five stones reaches your store, but the last continues into the other row, ending the turn.": "下一个坑空空。它的五个石头之一到达你的商店, 但最后一个继续到另一行, 结束转折。",
+      "Player 2 counts out five from their side to finish in their own store. Counting before picking a pit makes the extra turn predictable.": "玩家 2 数五 , 然后再在自己的商店里完成。 选一个坑前计数, 使额外的转弯可以预测 。",
+      "This time the final stone passes the store. Both stores now contain two stones, and Player 1 is next.": "最后一块石头通过商店,两家商店现在都装有两块石头,下一个是第一玩家。"
+    },
+    "ar": {
+      "Sow stones around pits and capture more into your store.": "وزّع الحصى على الحفر واجمع المزيد في مخزنك.",
+      "Pick the pit with four stones exactly four steps from your store. Sow one per pit. The last lands in your store and earns another turn.": "اختر الحفرة بأربعة أحجار بالضبط أربع خطوات من متجرك. زرع واحد لكل حفرة. آخر الأراضي في متجرك ويكسب منعطفا آخر.",
+      "Empty the next pit. One of its five stones reaches your store, but the last continues into the other row, ending the turn.": "أفرغ الحفرة التالية. واحد من الأحجار الخمسة يصل إلى متجرك ، لكن الأخير يستمر في الصف الآخر ، منهياً المنعطف.",
+      "Player 2 counts out five from their side to finish in their own store. Counting before picking a pit makes the extra turn predictable.": "لاعب 2 التهم من خمسة من جانبهم لإنهاء في متجر الخاصة بهم. العد قبل اختيار حفرة يجعل بدوره اضافية يمكن التنبؤ بها.",
+      "This time the final stone passes the store. Both stores now contain two stones, and Player 1 is next.": "هذه المرة يمر الحجر النهائي المتجر. يحتوي كلا المتجرين الآن على حجرين ، واللاعب 1 هو التالي."
+    },
+    "fr": {
+      "Sow stones around pits and capture more into your store.": "Semez des pierres autour des cases et récoltez-en dans votre réserve.",
+      "Pick the pit with four stones exactly four steps from your store. Sow one per pit. The last lands in your store and earns another turn.": "Choisissez la fosse avec quatre pierres exactement quatre étapes de votre magasin. Semer une par fosse. Les derniers terres dans votre magasin et gagne un autre tour.",
+      "Empty the next pit. One of its five stones reaches your store, but the last continues into the other row, ending the turn.": "Videz la fosse suivante. L'une de ses cinq pierres atteint votre magasin, mais la dernière continue dans l'autre rangée, mettant fin au virage.",
+      "Player 2 counts out five from their side to finish in their own store. Counting before picking a pit makes the extra turn predictable.": "Le joueur 2 compte cinq joueurs de son côté pour terminer dans leur propre magasin. Compter avant de choisir une fosse rend le tour supplémentaire prévisible.",
+      "This time the final stone passes the store. Both stores now contain two stones, and Player 1 is next.": "Cette fois, la pierre finale passe au magasin. Les deux magasins contiennent maintenant deux pierres, et le joueur 1 est le prochain."
+    },
+    "hi": {
+      "Sow stones around pits and capture more into your store.": "गड्ढों में कंकड़ बाँटें और अपने भंडार में सबसे अधिक जमा करें।",
+      "Pick the pit with four stones exactly four steps from your store. Sow one per pit. The last lands in your store and earns another turn.": "चार पत्थरों से वास्तव में चार कदम लिए. एक टन एक टन. अपने स्टोर में पिछले देश और एक और बारी.",
+      "Empty the next pit. One of its five stones reaches your store, but the last continues into the other row, ending the turn.": "अगले गड्ढे को खाली कीजिए ।",
+      "Player 2 counts out five from their side to finish in their own store. Counting before picking a pit makes the extra turn predictable.": "खिलाड़ी 2 अपने पक्ष में पूरा करने के लिए पांच गणना उनकी अपने दुकान में से पांच गणना. एक गड़हा निकालने से पहले एक अतिरिक्त मोड़ता है.",
+      "This time the final stone passes the store. Both stores now contain two stones, and Player 1 is next.": "अब दोनों भंडार दो पत्थर हैं, और खिलाड़ी 1 अगले है."
+    },
+    "pt": {
+      "Sow stones around pits and capture more into your store.": "Distribua sementes pelas casas e capture mais no seu depósito.",
+      "Pick the pit with four stones exactly four steps from your store. Sow one per pit. The last lands in your store and earns another turn.": "Escolha o poço com quatro pedras exatamente quatro passos da sua loja. Seme um por poço. As últimas terras em sua loja e ganha outra volta.",
+      "Empty the next pit. One of its five stones reaches your store, but the last continues into the other row, ending the turn.": "Esvazia o próximo poço. Uma das suas cinco pedras chega à tua loja, mas a última continua para a outra fila, terminando a volta.",
+      "Player 2 counts out five from their side to finish in their own store. Counting before picking a pit makes the extra turn predictable.": "O jogador 2 conta cinco do seu lado para terminar em sua própria loja. Contar antes de escolher um poço torna a curva extra previsível.",
+      "This time the final stone passes the store. Both stores now contain two stones, and Player 1 is next.": "Desta vez a pedra final passa a loja. Ambas as lojas agora contêm duas pedras, e o jogador 1 é o próximo."
+    },
+    "de": {
+      "Sow stones around pits and capture more into your store.": "Verteile Steine auf die Mulden und sammle die meisten in deinem Speicher.",
+      "Pick the pit with four stones exactly four steps from your store. Sow one per pit. The last lands in your store and earns another turn.": "Wählen Sie die Grube mit vier Steinen genau vier Schritte von Ihrem Geschäft. Säen Sie eine pro Grube. Die letzten landet in Ihrem Geschäft und verdient eine weitere Wendung.",
+      "Empty the next pit. One of its five stones reaches your store, but the last continues into the other row, ending the turn.": "Leere die nächste Grube. Einer der fünf Steine erreicht deinen Laden, aber der letzte geht in die andere Reihe und endet die Kurve.",
+      "Player 2 counts out five from their side to finish in their own store. Counting before picking a pit makes the extra turn predictable.": "Spieler 2 zählt fünf von ihrer Seite, um in ihrem eigenen Laden zu beenden. Zählen vor der Auswahl einer Grube macht die zusätzliche Wendung vorhersehbar.",
+      "This time the final stone passes the store. Both stores now contain two stones, and Player 1 is next.": "Diesmal passiert der letzte Stein den Laden. Beide Läden enthalten nun zwei Steine, und Spieler 1 ist der Nächste."
+    },
+    "es": {
+      "Sow stones around pits and capture more into your store.": "Siembra piedras entre los hoyos y reúne más en tu depósito.",
+      "Pick the pit with four stones exactly four steps from your store. Sow one per pit. The last lands in your store and earns another turn.": "Escoge el pozo con cuatro piedras exactamente a cuatro pasos de tu tienda. Sembra una por pozo. Las últimas tierras en tu tienda y gana otra vuelta.",
+      "Empty the next pit. One of its five stones reaches your store, but the last continues into the other row, ending the turn.": "Vacía el siguiente hoyo. Una de sus cinco piedras llega a tu tienda, pero la última continúa en la otra fila, terminando la vuelta.",
+      "Player 2 counts out five from their side to finish in their own store. Counting before picking a pit makes the extra turn predictable.": "El jugador 2 cuenta cinco de su lado para terminar en su propia tienda. Contar antes de escoger un hoyo hace que el giro extra sea predecible.",
+      "This time the final stone passes the store. Both stores now contain two stones, and Player 1 is next.": "Esta vez la piedra final pasa la tienda. Ambas tiendas ahora contienen dos piedras, y el jugador 1 es el siguiente."
+    }
+  }
+}

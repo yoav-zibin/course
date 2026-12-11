@@ -1307,7 +1307,11 @@
       "game_logic_rules": "Empieza con siete fichas privadas. Juega tres rangos consecutivos del mismo palo por tres puntos, o tres del mismo rango y palos distintos por cuatro. Suma dos puntos si incluyes el rango extra. El rango extra avanza después de cada trío y las fichas jugadas salen del juego. Puedes robar en vez de jugar. Si tienes nueve fichas, la nueva reemplaza la más antigua. La partida acaba al llegar a 15 puntos o agotarse la reserva. Gana el mayor puntaje.",
       "game_ui_rules": "Juega una escalera o un grupo de la lista, o roba. Con el soporte lleno, robar sustituye la primera ficha (arriba a la izquierda).",
       "tutorial_strings": {
-        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Empieza con siete fichas privadas. Juega tres rangos consecutivos del mismo palo por tres puntos, o tres del mismo rango y palos distintos por cuatro. Suma dos puntos si incluyes el rango extra. El rango extra avanza después de cada trío y las fichas jugadas salen del juego. Puedes robar en vez de jugar. Si tienes nueve fichas, la nueva reemplaza la más antigua. La partida acaba al llegar a 15 puntos o agotarse la reserva. Gana el mayor puntaje."
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Empieza con siete fichas privadas. Juega tres rangos consecutivos del mismo palo por tres puntos, o tres del mismo rango y palos distintos por cuatro. Suma dos puntos si incluyes el rango extra. El rango extra avanza después de cada trío y las fichas jugadas salen del juego. Puedes robar en vez de jugar. Si tienes nueve fichas, la nueva reemplaza la más antigua. La partida acaba al llegar a 15 puntos o agotarse la reserva. Gana el mayor puntaje.",
+        "Race to 15 points": "Carrera a 15 puntos",
+        "Player 1 · Draw a tile. Draw a tile because a useful three-tile meld is not being played from this rack. The extra tile increases the possible groups.": "Jugador 1 · Robar ficha. Dibuja una baldosa porque una útil fusión de tres tipos no se está jugando desde este rack. La baldosa adicional aumenta los grupos posibles.",
+        "Player 2 · Run ▲ 10  ▲ 11  ▲ 12 · +3. Lay the ten, eleven and twelve of one suit as a run. Using three consecutive ranks earns the displayed points. P2’s last meld · +3.": "Jugador 2 · Escalera ▲ 10  ▲ 11  ▲ 12 · +3. Colocar los diez, once y doce de un traje como una carrera. Usando tres filas consecutivas gana los puntos mostrados. Último trío J2 · +3.",
+        "Player 1 · Draw a tile. Get two extra points for including the bonus rank.": "Jugador 1 · Robar ficha. Suma dos puntos si incluyes el rango extra."
       },
       "client_strings": {
         "turn": "Turno del jugador {n}",
@@ -1342,7 +1346,11 @@
       "game_logic_rules": "Commencez avec sept tuiles privées. Trois rangs consécutifs d’une couleur valent trois points, ou trois rangs identiques de couleurs différentes en valent quatre. Le rang bonus rapporte deux points de plus. Il avance après chaque combinaison et les tuiles jouées sortent de la partie. Vous pouvez piocher. Si vous avez neuf tuiles, la nouvelle remplace la plus ancienne. La partie finit à 15 points ou quand la réserve est vide. Le meilleur score gagne.",
       "game_ui_rules": "Jouez une suite ou un groupe proposé, ou piochez. Si le chevalet est plein, la pioche remplace la première tuile (en haut à gauche).",
       "tutorial_strings": {
-        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Commencez avec sept tuiles privées. Trois rangs consécutifs d’une couleur valent trois points, ou trois rangs identiques de couleurs différentes en valent quatre. Le rang bonus rapporte deux points de plus. Il avance après chaque combinaison et les tuiles jouées sortent de la partie. Vous pouvez piocher. Si vous avez neuf tuiles, la nouvelle remplace la plus ancienne. La partie finit à 15 points ou quand la réserve est vide. Le meilleur score gagne."
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Commencez avec sept tuiles privées. Trois rangs consécutifs d’une couleur valent trois points, ou trois rangs identiques de couleurs différentes en valent quatre. Le rang bonus rapporte deux points de plus. Il avance après chaque combinaison et les tuiles jouées sortent de la partie. Vous pouvez piocher. Si vous avez neuf tuiles, la nouvelle remplace la plus ancienne. La partie finit à 15 points ou quand la réserve est vide. Le meilleur score gagne.",
+        "Race to 15 points": "Objectif : 15 points",
+        "Player 1 · Draw a tile. Draw a tile because a useful three-tile meld is not being played from this rack. The extra tile increases the possible groups.": "Joueur 1 · Piocher une tuile. Dessiner une tuile parce qu'une meule utile à trois-tiles n'est pas jouée à partir de ce rack. La tuile supplémentaire augmente les groupes possibles.",
+        "Player 2 · Run ▲ 10  ▲ 11  ▲ 12 · +3. Lay the ten, eleven and twelve of one suit as a run. Using three consecutive ranks earns the displayed points. P2’s last meld · +3.": "Joueur 2 · Suite ▲ 10  ▲ 11  ▲ 12 · +3. Mettez les dix, onze et douze de la combinaison comme une course. L'utilisation de trois rangs consécutifs gagne les points affichés. Dernière pose J2 · +3.",
+        "Player 1 · Draw a tile. Get two extra points for including the bonus rank.": "Joueur 1 · Piocher une tuile. Le rang bonus rapporte deux points de plus."
       },
       "client_strings": {
         "turn": "Au tour du joueur {n}",
@@ -1377,7 +1385,11 @@
       "game_logic_rules": "Beginne mit sieben verdeckten Steinen. Drei aufeinanderfolgende Zahlen derselben Farbe bringen drei Punkte. Drei gleiche Zahlen in verschiedenen Farben bringen vier. Die Bonuszahl bringt zwei extra. Sie rückt nach jeder Kombination weiter und gespielte Steine werden entfernt. Du kannst stattdessen ziehen. Bei neun Steinen ersetzt der neue Stein den ältesten. Bei 15 Punkten oder leerem Vorrat endet das Spiel. Die höchste Punktzahl gewinnt.",
       "game_ui_rules": "Spiele eine angezeigte Reihe oder Gruppe oder ziehe. Bei voller Ablage ersetzt der neue Stein den ersten (oben links).",
       "tutorial_strings": {
-        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Beginne mit sieben verdeckten Steinen. Drei aufeinanderfolgende Zahlen derselben Farbe bringen drei Punkte. Drei gleiche Zahlen in verschiedenen Farben bringen vier. Die Bonuszahl bringt zwei extra. Sie rückt nach jeder Kombination weiter und gespielte Steine werden entfernt. Du kannst stattdessen ziehen. Bei neun Steinen ersetzt der neue Stein den ältesten. Bei 15 Punkten oder leerem Vorrat endet das Spiel. Die höchste Punktzahl gewinnt."
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Beginne mit sieben verdeckten Steinen. Drei aufeinanderfolgende Zahlen derselben Farbe bringen drei Punkte. Drei gleiche Zahlen in verschiedenen Farben bringen vier. Die Bonuszahl bringt zwei extra. Sie rückt nach jeder Kombination weiter und gespielte Steine werden entfernt. Du kannst stattdessen ziehen. Bei neun Steinen ersetzt der neue Stein den ältesten. Bei 15 Punkten oder leerem Vorrat endet das Spiel. Die höchste Punktzahl gewinnt.",
+        "Race to 15 points": "Ziel: 15 Punkte",
+        "Player 1 · Draw a tile. Draw a tile because a useful three-tile meld is not being played from this rack. The extra tile increases the possible groups.": "Spieler 1 · Stein ziehen. Zeichnen Sie eine Kachel, weil eine nützliche Drei-File-Meldung nicht aus diesem Rack gespielt wird. Die zusätzliche Kachel erhöht die möglichen Gruppen.",
+        "Player 2 · Run ▲ 10  ▲ 11  ▲ 12 · +3. Lay the ten, eleven and twelve of one suit as a run. Using three consecutive ranks earns the displayed points. P2’s last meld · +3.": "Spieler 2 · Reihe ▲ 10  ▲ 11  ▲ 12 · +3. Legen Sie die zehn, elf und zwölf von einem Anzug als Lauf. Mit drei aufeinander folgenden Reihen verdient die angezeigten Punkte. Letzter Satz S2 · +3.",
+        "Player 1 · Draw a tile. Get two extra points for including the bonus rank.": "Spieler 1 · Stein ziehen. Beginne mit sieben verdeckten Steinen. Drei aufeinanderfolgende Zahlen derselben Farbe bringen drei Punkte. Drei gleiche Zahlen in verschiedenen Farben bringen vier. Die Bonuszahl bringt zwei extra. Sie rückt nach jeder Kombination weiter und gespielte Steine werden entfernt. Du kannst stattdessen ziehen. Bei neun Steinen ersetzt der neue Stein den ältesten. Bei 15 Punkten oder leerem Vorrat endet das Spiel. Die höchste Punktzahl gewinnt."
       },
       "client_strings": {
         "turn": "Spieler {n} ist am Zug",
@@ -1412,7 +1424,11 @@
       "game_logic_rules": "Comece com sete peças privadas. Três números seguidos do mesmo naipe valem três pontos, ou três números iguais de naipes distintos valem quatro. Incluir o número bônus dá mais dois pontos. O bônus avança depois de cada trio e as peças usadas saem. Você pode comprar. Com nove peças, a nova substitui a mais antiga. O jogo termina aos 15 pontos ou quando a reserva acabar. Vence a maior pontuação.",
       "game_ui_rules": "Jogue uma sequência ou grupo da lista, ou compre. Se o suporte estiver cheio, a compra substitui a primeira peça (canto superior esquerdo).",
       "tutorial_strings": {
-        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Comece com sete peças privadas. Três números seguidos do mesmo naipe valem três pontos, ou três números iguais de naipes distintos valem quatro. Incluir o número bônus dá mais dois pontos. O bônus avança depois de cada trio e as peças usadas saem. Você pode comprar. Com nove peças, a nova substitui a mais antiga. O jogo termina aos 15 pontos ou quando a reserva acabar. Vence a maior pontuação."
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "Comece com sete peças privadas. Três números seguidos do mesmo naipe valem três pontos, ou três números iguais de naipes distintos valem quatro. Incluir o número bônus dá mais dois pontos. O bônus avança depois de cada trio e as peças usadas saem. Você pode comprar. Com nove peças, a nova substitui a mais antiga. O jogo termina aos 15 pontos ou quando a reserva acabar. Vence a maior pontuação.",
+        "Race to 15 points": "Corrida até 15 pontos",
+        "Player 1 · Draw a tile. Draw a tile because a useful three-tile meld is not being played from this rack. The extra tile increases the possible groups.": "Jogador 1 · Comprar peça. Desenhar um azulejo porque uma mistura útil de três malhas não está sendo jogado a partir deste rack. O azulejo extra aumenta os grupos possíveis.",
+        "Player 2 · Run ▲ 10  ▲ 11  ▲ 12 · +3. Lay the ten, eleven and twelve of one suit as a run. Using three consecutive ranks earns the displayed points. P2’s last meld · +3.": "Jogador 2 · Sequência ▲ 10  ▲ 11  ▲ 12 · +3. Coloque os dez, onze e doze de um terno como uma corrida. Usando três fileiras consecutivas ganha os pontos exibidos. Último trio J2 · +3.",
+        "Player 1 · Draw a tile. Get two extra points for including the bonus rank.": "Jogador 1 · Comprar peça. Incluir o número bônus dá mais dois pontos."
       },
       "client_strings": {
         "turn": "Vez do jogador {n}",
@@ -1447,7 +1463,11 @@
       "game_logic_rules": "开局各有七枚隐藏牌。同花色的三个连续数字得三分，不同花色的三个相同数字得四分。含奖励数字另加两分。每次成组后奖励数字前进，已打出的牌离场。也可改为摸牌。手牌满九枚时新牌替换最早的一枚。有人达到 15 分或牌堆用完即结束，最高分获胜。",
       "game_ui_rules": "打出列表中的顺子或同数牌组，或摸牌。手牌已满时，摸牌将替换第一枚牌（左上角）。",
       "tutorial_strings": {
-        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "开局各有七枚隐藏牌。同花色的三个连续数字得三分，不同花色的三个相同数字得四分。含奖励数字另加两分。每次成组后奖励数字前进，已打出的牌离场。也可改为摸牌。手牌满九枚时新牌替换最早的一枚。有人达到 15 分或牌堆用完即结束，最高分获胜。"
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "开局各有七枚隐藏牌。同花色的三个连续数字得三分，不同花色的三个相同数字得四分。含奖励数字另加两分。每次成组后奖励数字前进，已打出的牌离场。也可改为摸牌。手牌满九枚时新牌替换最早的一枚。有人达到 15 分或牌堆用完即结束，最高分获胜。",
+        "Race to 15 points": "目标：15 分",
+        "Player 1 · Draw a tile. Draw a tile because a useful three-tile meld is not being played from this rack. The extra tile increases the possible groups.": "玩家 1 · 摸牌. 绘制一个牌, 因为没有从这个架子上播放一个有用的三张牌的线条。 额外的牌会增加可能的组 。",
+        "Player 2 · Run ▲ 10  ▲ 11  ▲ 12 · +3. Lay the ten, eleven and twelve of one suit as a run. Using three consecutive ranks earns the displayed points. P2’s last meld · +3.": "玩家 2 · 顺子 ▲ 10  ▲ 11  ▲ 12 · +3. 以一件诉讼案的十、十一和十二为例,连续三行得分,就足以获得显示的分数。 玩家 2 的上次成组 · +3.",
+        "Player 1 · Draw a tile. Get two extra points for including the bonus rank.": "玩家 1 · 摸牌. 开局各有七枚隐藏牌。同花色的三个连续数字得三分，不同花色的三个相同数字得四分。含奖励数字另加两分。每次成组后奖励数字前进，已打出的牌离场。也可改为摸牌。手牌满九枚时新牌替换最早的一枚。有人达到 15 分或牌堆用完即结束，最高分获胜。"
       },
       "client_strings": {
         "turn": "玩家 {n} 的回合",
@@ -1482,7 +1502,11 @@
       "game_logic_rules": "सात निजी टाइलों से शुरू करें। एक ही सूट की तीन लगातार संख्याओं पर तीन अंक, या तीन अलग सूट की समान संख्या पर चार अंक मिलते हैं। बोनस संख्या शामिल हो तो दो अंक अतिरिक्त। हर मेल के बाद बोनस आगे बढ़ता है और खेली टाइलें हटती हैं। चाहें तो टाइल खींचें। नौ टाइल हों तो नई सबसे पुरानी को बदलती है। 15 अंक या भंडार खत्म होने पर सर्वाधिक अंक वाला जीतता है।",
       "game_ui_rules": "सूची से कोई क्रम या समूह खेलें, या टाइल खींचें। रैक भरा हो तो नई टाइल पहली टाइल (ऊपर बाईं ओर) की जगह लेती है।",
       "tutorial_strings": {
-        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "सात निजी टाइलों से शुरू करें। एक ही सूट की तीन लगातार संख्याओं पर तीन अंक, या तीन अलग सूट की समान संख्या पर चार अंक मिलते हैं। बोनस संख्या शामिल हो तो दो अंक अतिरिक्त। हर मेल के बाद बोनस आगे बढ़ता है और खेली टाइलें हटती हैं। चाहें तो टाइल खींचें। नौ टाइल हों तो नई सबसे पुरानी को बदलती है। 15 अंक या भंडार खत्म होने पर सर्वाधिक अंक वाला जीतता है।"
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "सात निजी टाइलों से शुरू करें। एक ही सूट की तीन लगातार संख्याओं पर तीन अंक, या तीन अलग सूट की समान संख्या पर चार अंक मिलते हैं। बोनस संख्या शामिल हो तो दो अंक अतिरिक्त। हर मेल के बाद बोनस आगे बढ़ता है और खेली टाइलें हटती हैं। चाहें तो टाइल खींचें। नौ टाइल हों तो नई सबसे पुरानी को बदलती है। 15 अंक या भंडार खत्म होने पर सर्वाधिक अंक वाला जीतता है।",
+        "Race to 15 points": "लक्ष्य: 15 अंक",
+        "Player 1 · Draw a tile. Draw a tile because a useful three-tile meld is not being played from this rack. The extra tile increases the possible groups.": "खिलाड़ी 1 · टाइल खींचें. टाइल बनाएं क्योंकि एक उपयोगी तीन tapod मुझे इस जोखिम से खेला नहीं जा रहा है. अतिरिक्त टाइल संभव समूहों को बढ़ाता है.",
+        "Player 2 · Run ▲ 10  ▲ 11  ▲ 12 · +3. Lay the ten, eleven and twelve of one suit as a run. Using three consecutive ranks earns the displayed points. P2’s last meld · +3.": "खिलाड़ी 2 · क्रम ▲ 10  ▲ 11  ▲ 12 · +3. दस, ग्यारह और बारह सूट एक साथ एक सूट के रूप में रखें. तीन लगातार प्रदर्शित बिंदुओं का उपयोग करने के लिए. खि2 का पिछला मेल · +3.",
+        "Player 1 · Draw a tile. Get two extra points for including the bonus rank.": "खिलाड़ी 1 · टाइल खींचें. सात निजी टाइलों से शुरू करें। एक ही सूट की तीन लगातार संख्याओं पर तीन अंक, या तीन अलग सूट की समान संख्या पर चार अंक मिलते हैं। बोनस संख्या शामिल हो तो दो अंक अतिरिक्त। हर मेल के बाद बोनस आगे बढ़ता है और खेली टाइलें हटती हैं। चाहें तो टाइल खींचें। नौ टाइल हों तो नई सबसे पुरानी को बदलती है। 15 अंक या भंडार खत्म होने पर सर्वाधिक अंक वाला जीतता है।"
       },
       "client_strings": {
         "turn": "खिलाड़ी {n} की बारी",
@@ -1517,7 +1541,11 @@
       "game_logic_rules": "ابدأ بسبع قطع خاصة. ثلاث رتب متتالية من فئة واحدة تمنح ثلاث نقاط، وثلاث رتب متطابقة من فئات مختلفة تمنح أربعًا. إدراج الرقم الإضافي يمنح نقطتين. يتقدّم الرقم الإضافي بعد كل مجموعة وتخرج القطع الملعوبة من اللعبة. يمكنك السحب بدلًا من اللعب. عند امتلاء الحامل بتسع قطع، تحل الجديدة محل الأقدم. تنتهي اللعبة عند بلوغ 15 نقطة أو نفاد المخزون. يفوز أعلى رصيد.",
       "game_ui_rules": "العب تسلسلًا أو مجموعة من القائمة، أو اسحب قطعة. إذا امتلأ الحامل، تستبدل القطعة الجديدة أول قطعة (أعلى اليسار).",
       "tutorial_strings": {
-        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "ابدأ بسبع قطع خاصة. ثلاث رتب متتالية من فئة واحدة تمنح ثلاث نقاط، وثلاث رتب متطابقة من فئات مختلفة تمنح أربعًا. إدراج الرقم الإضافي يمنح نقطتين. يتقدّم الرقم الإضافي بعد كل مجموعة وتخرج القطع الملعوبة من اللعبة. يمكنك السحب بدلًا من اللعب. عند امتلاء الحامل بتسع قطع، تحل الجديدة محل الأقدم. تنتهي اللعبة عند بلوغ 15 نقطة أو نفاد المخزون. يفوز أعلى رصيد."
+        "Start with seven private tiles. Play exactly three consecutive ranks in one suit for three points, or three matching ranks in different suits for four. Get two extra points for including the bonus rank. The bonus rank advances after each meld, and played tiles leave the game. You may draw instead. If your rack is full at nine, the new tile replaces the oldest. The match ends when a player reaches 15 points or the stock runs out. High score wins.": "ابدأ بسبع قطع خاصة. ثلاث رتب متتالية من فئة واحدة تمنح ثلاث نقاط، وثلاث رتب متطابقة من فئات مختلفة تمنح أربعًا. إدراج الرقم الإضافي يمنح نقطتين. يتقدّم الرقم الإضافي بعد كل مجموعة وتخرج القطع الملعوبة من اللعبة. يمكنك السحب بدلًا من اللعب. عند امتلاء الحامل بتسع قطع، تحل الجديدة محل الأقدم. تنتهي اللعبة عند بلوغ 15 نقطة أو نفاد المخزون. يفوز أعلى رصيد.",
+        "Race to 15 points": "الهدف: 15 نقطة",
+        "Player 1 · Draw a tile. Draw a tile because a useful three-tile meld is not being played from this rack. The extra tile increases the possible groups.": "اللاعب 1 · اسحب قطعة. رسم البلاط لأنه لا يتم لعب مزيج مفيد من ثلاثة بلاط من هذا الرف. البلاط إضافية يزيد من المجموعات المحتملة.",
+        "Player 2 · Run ▲ 10  ▲ 11  ▲ 12 · +3. Lay the ten, eleven and twelve of one suit as a run. Using three consecutive ranks earns the displayed points. P2’s last meld · +3.": "اللاعب 2 · تسلسل ▲ 10  ▲ 11  ▲ 12 · +3. ضع عشرة ، أحد عشر واثني عشر من بدلة واحدة كركض. باستخدام ثلاثة صفوف متتالية يكسب النقاط المعروضة. آخر مجموعة للاعب 2 · +3.",
+        "Player 1 · Draw a tile. Get two extra points for including the bonus rank.": "اللاعب 1 · اسحب قطعة. إدراج الرقم الإضافي يمنح نقطتين."
       },
       "client_strings": {
         "turn": "دور اللاعب {n}",
@@ -1547,5 +1575,34 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "example-only-spectrum_ladder-replace-before-publishing"
+  "game_addition_request_id_and_secret": "example-only-spectrum_ladder-replace-before-publishing",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Race to 15 points"
+      },
+      {
+        "text": "Player 1 · Draw a tile. Draw a tile because a useful three-tile meld is not being played from this rack. The extra tile increases the possible groups.",
+        "move": {
+          "tiles": []
+        }
+      },
+      {
+        "text": "Player 2 · Run ▲ 10  ▲ 11  ▲ 12 · +3. Lay the ten, eleven and twelve of one suit as a run. Using three consecutive ranks earns the displayed points. P2’s last meld · +3.",
+        "move": {
+          "tiles": [
+            33,
+            34,
+            35
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Draw a tile. Get two extra points for including the bonus rank.",
+        "move": {
+          "tiles": []
+        }
+      }
+    ]
+  }
 }

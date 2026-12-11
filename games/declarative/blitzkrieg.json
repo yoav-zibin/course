@@ -1804,7 +1804,11 @@
       "game_ui_rules": "اختر وحدة مميزة ثم اضغط على مربع معلّم، أو اسحب الوحدة إليه. الرقم على كل وحدة يبيّن قوتها. تظهر القوة الإجمالية لجيشك وعدد الحركات المتبقية بجوار اللوحة. إذا لم تجد حركة قانونية فمرّر دورك.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Blitzkrieg on a small board: step, attack and out-muscle your opponent.": "نسخة تكتيكية مبسطة من Blitzkrieg بجيشين على رقعة صغيرة: تقدم وهاجم وتفوق على خصمك.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "إبقاء الجيش أقوى على متن الطائرة. مقارنة الأرقام على وحدات قبل الانتقال إلى مربع العدو.",
+        "Player 1\nAdvance a unit one square along the open file to approach the opposing force.": "اللاعب 1\nتقدم وحدة مربع واحد على طول الملف المفتوح للاقتراب من القوة المعارضة.",
+        "Player 2\nThe opposing unit steps into the same file. The two units now face each other.": "اللاعب 2\nالوحدة المعارضة تدخل في نفس الملف. تواجه الوحدتان بعضهما البعض الآن.",
+        "Player 1\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "اللاعب 1\nانتقل إلى المربع المحتل لحل القتال. إزالة نقاط القوة المتساوية كلا الوحدتين ، في حين أن وحدة أقوى البقاء على قيد الحياة."
       },
       "client_strings": {
         "board_title": "اللوحة",
@@ -1843,7 +1847,11 @@
       "game_ui_rules": "Wähle eine markierte Einheit und tippe auf ein markiertes Feld oder ziehe die Einheit dorthin. Die Zahl auf der Einheit gibt ihre Stärke an. Neben dem Brett stehen die Gesamtstärke deiner Armee und die verbleibenden Aktionen. Wenn du keinen legalen Zug hast, setze aus.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Blitzkrieg on a small board: step, attack and out-muscle your opponent.": "Eine vereinfachte Taktikversion von Blitzkrieg mit zwei Armeen auf einem kleinen Brett: ziehen, angreifen und den Gegner überwältigen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "Die stärkere Armee auf dem Brett halten. Vergleichen Sie die Zahlen auf Einheiten, bevor Sie in ein feindliches Quadrat.",
+        "Player 1\nAdvance a unit one square along the open file to approach the opposing force.": "Spieler 1\nVorrücken einer Einheit ein Quadrat entlang der offenen Datei, um die gegnerische Kraft zu nähern.",
+        "Player 2\nThe opposing unit steps into the same file. The two units now face each other.": "Spieler 2\nDie gegnerische Einheit tritt in die gleiche Datei. Die beiden Einheiten stehen jetzt einander gegenüber.",
+        "Player 1\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Spieler 1\nBewegen Sie sich in das besetzte Quadrat, um Kampf zu lösen. Gleiche Stärken entfernen beide Einheiten, während eine stärkere Einheit überlebt."
       },
       "client_strings": {
         "board_title": "Brett",
@@ -1882,7 +1890,11 @@
       "game_ui_rules": "Selecciona una unidad resaltada y toca una casilla marcada, o arrastra la unidad hasta ella. El número de cada unidad indica su fuerza. Junto al tablero verás la fuerza total y las acciones restantes. Si no tienes una jugada legal, pulsa Pasar.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Blitzkrieg on a small board: step, attack and out-muscle your opponent.": "Una versión simplificada de Blitzkrieg de tácticas entre dos ejércitos en un tablero pequeño: avanza, ataca y supera a tu oponente.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "Mantenga el ejército más fuerte en el tablero. Compare los números en las unidades antes de moverse a un cuadrado enemigo.",
+        "Player 1\nAdvance a unit one square along the open file to approach the opposing force.": "Jugador 1\nAvanzar una unidad un cuadrado a lo largo del archivo abierto para acercarse a la fuerza contraria.",
+        "Player 2\nThe opposing unit steps into the same file. The two units now face each other.": "Jugador 2\nLa unidad contraria entra en el mismo archivo. Las dos unidades ahora se enfrentan.",
+        "Player 1\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Jugador 1\nMuevase a la plaza ocupada para resolver el combate. Las fuerzas iguales eliminan ambas unidades, mientras que una unidad más fuerte sobrevive."
       },
       "client_strings": {
         "board_title": "Tablero",
@@ -1921,7 +1933,11 @@
       "game_ui_rules": "Sélectionnez une unité surlignée puis touchez une case marquée, ou faites-y glisser l’unité. Le nombre sur l’unité indique sa force. La force totale de votre armée et les actions restantes sont affichées près du plateau. Si aucun coup n’est possible, choisissez Passer.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Blitzkrieg on a small board: step, attack and out-muscle your opponent.": "Une version simplifiée de Blitzkrieg avec deux armées sur un petit plateau : avancez, attaquez et dominez votre adversaire.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "Gardez l'armée plus forte sur le tableau. Comparez les nombres sur les unités avant de vous déplacer dans un carré ennemi.",
+        "Player 1\nAdvance a unit one square along the open file to approach the opposing force.": "Joueur 1\nAvancer une unité un carré le long du fichier ouvert pour approcher la force adverse.",
+        "Player 2\nThe opposing unit steps into the same file. The two units now face each other.": "Joueur 2\nL'unité adverse entre dans le même fichier. Les deux unités se font maintenant face.",
+        "Player 1\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Joueur 1\nDéplacez-vous dans la place occupée pour résoudre le combat. Les forces égales éliminent les deux unités, tandis qu'une unité plus forte survit."
       },
       "client_strings": {
         "board_title": "Plateau",
@@ -1960,7 +1976,11 @@
       "game_ui_rules": "हाइलाइट की गई इकाई चुनें, फिर चिह्नित खाने पर टैप करें या इकाई को वहाँ खींचें। हर इकाई की संख्या उसकी शक्ति है। बोर्ड के पास सेना की कुल शक्ति और बची कार्रवाइयाँ दिखती हैं। कोई वैध चाल न हो तो बारी छोड़ें।",
       "tutorial_strings": {
         "A simplified two-army tactics version of Blitzkrieg on a small board: step, attack and out-muscle your opponent.": "Blitzkrieg का छोटे बोर्ड पर दो सेनाओं वाला सरल रणनीतिक संस्करण: आगे बढ़ें, हमला करें और विरोधी को मात दें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "जहाज पर मजबूत सेना रखें। एक दुश्मन वर्ग में जाने से पहले इकाइयों पर संख्याओं की तुलना करें।",
+        "Player 1\nAdvance a unit one square along the open file to approach the opposing force.": "खिलाड़ी 1\nविपरीत बल के करीब पहुंचने के लिए खुले फ़ाइल के साथ एक इकाई एक वर्ग आगे बढ़ें।",
+        "Player 2\nThe opposing unit steps into the same file. The two units now face each other.": "खिलाड़ी 2\nविपरीत इकाई एक ही फ़ाइल में कदम उठाती है। अब दोनों दल एक-दूसरे का सामना कर रहे हैं।",
+        "Player 1\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "खिलाड़ी 1\nलड़ाई को हल करने के लिए कब्जे वाले मैदान में जाने के लिए। समान ताकतें दोनों इकाइयों को हटाती हैं, जबकि एक मजबूत इकाई जीवित रहती है।"
       },
       "client_strings": {
         "board_title": "बोर्ड",
@@ -1999,7 +2019,11 @@
       "game_ui_rules": "Selecione uma unidade destacada e toque em uma casa marcada ou arraste a unidade até lá. O número em cada unidade indica sua força. A força total do seu exército e as ações restantes aparecem junto ao tabuleiro. Se não houver jogada válida, use Passar.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Blitzkrieg on a small board: step, attack and out-muscle your opponent.": "Uma versão simplificada de Blitzkrieg com dois exércitos num tabuleiro pequeno: avance, ataque e supere o adversário.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "Mantenha o exército mais forte no tabuleiro. Compare os números em unidades antes de se mover para um quadrado inimigo.",
+        "Player 1\nAdvance a unit one square along the open file to approach the opposing force.": "Jogador 1\nAvance uma unidade um quadrado ao longo do arquivo aberto para se aproximar da força oposta.",
+        "Player 2\nThe opposing unit steps into the same file. The two units now face each other.": "Jogador 2\nA unidade oposta passa para o mesmo arquivo. As duas unidades agora se enfrentam.",
+        "Player 1\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "Jogador 1\nMova para o quadrado ocupado para resolver o combate. Forças iguais removam ambas as unidades, enquanto uma unidade mais forte sobrevive."
       },
       "client_strings": {
         "board_title": "Tabuleiro",
@@ -2038,7 +2062,11 @@
       "game_ui_rules": "选择高亮的单位，再点击标记的方格，或将单位直接拖到该格。单位上的数字表示战力。棋盘旁显示军队总战力和剩余行动次数。没有合法行动时，请选择跳过。",
       "tutorial_strings": {
         "A simplified two-army tactics version of Blitzkrieg on a small board: step, attack and out-muscle your opponent.": "Blitzkrieg的简化双军战术版，在小棋盘上前进、进攻并压倒对手。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.": "保持更强大的军队在董事会上。移动到敌国广场之前比较单位的数字 。",
+        "Player 1\nAdvance a unit one square along the open file to approach the opposing force.": "玩家 1\n沿着开放文件 向对方部队前进",
+        "Player 2\nThe opposing unit steps into the same file. The two units now face each other.": "玩家 2\n对方部队进入同一档案两支部队现在正对着彼此",
+        "Player 1\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.": "玩家 1\n移动到被占领广场解决战斗。同等优势消除了两个单位,而一个更强大的单位生存下来。"
       },
       "client_strings": {
         "board_title": "棋盘",
@@ -2071,5 +2099,34 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-blitzkrieg"
+  "game_addition_request_id_and_secret": "unpublished-example-blitzkrieg",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Keep the stronger army on the board. Compare the numbers on units before moving into an enemy square.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nAdvance a unit one square along the open file to approach the opposing force.",
+        "move": {
+          "from": 15,
+          "to": 10
+        }
+      },
+      {
+        "text": "Player 2\nThe opposing unit steps into the same file. The two units now face each other.",
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "text": "Player 1\nMove into the occupied square to resolve combat. Equal strengths remove both units, while a stronger unit survives.",
+        "move": {
+          "from": 10,
+          "to": 5
+        }
+      }
+    ]
+  }
 }

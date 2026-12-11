@@ -882,7 +882,11 @@
       "game_logic_rules": "Voltea una carta. Si coinciden los dos valores superiores, puedes tomar la pila. Gana el último con cartas o quien tenga más tras 160 volteos.",
       "game_ui_rules": "Voltea una carta. Si coinciden los dos valores superiores, puedes tomar la pila. Gana el último con cartas o quien tenga más tras 160 volteos.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "Voltea una carta. Si coinciden los dos valores superiores, puedes tomar la pila. Gana el último con cartas o quien tenga más tras 160 volteos."
+        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "Voltea una carta. Si coinciden los dos valores superiores, puedes tomar la pila. Gana el último con cartas o quien tenga más tras 160 volteos.",
+        "Collect the cards by spotting two equal ranks at the top of the pile. A mistaken claim costs a card.": "Recoger las cartas al ver dos filas iguales en la parte superior del montón. Una reclamación equivocada cuesta una carta.",
+        "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "Jugador 1 · Voltear\nVoltea la primera carta para establecer el rango a observar.",
+        "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "Jugador 2 · Voltear\nLa siguiente carta coincide con su rango. Los palos no tienen que coincidir.",
+        "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "Jugador 1\nLlamar a Snap para recoger la pila. Un rango diferente en el segundo giro habría hecho esta reclamación un error."
       },
       "client_strings": {
         "title": "Snap",
@@ -904,7 +908,11 @@
       "game_logic_rules": "Retournez une carte. Si les deux cartes du dessus ont le même rang, prenez la pile. Le dernier avec des cartes gagne, ou celui qui en a le plus après 160 retournements.",
       "game_ui_rules": "Retournez une carte. Si les deux cartes du dessus ont le même rang, prenez la pile. Le dernier avec des cartes gagne, ou celui qui en a le plus après 160 retournements.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "Retournez une carte. Si les deux cartes du dessus ont le même rang, prenez la pile. Le dernier avec des cartes gagne, ou celui qui en a le plus après 160 retournements."
+        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "Retournez une carte. Si les deux cartes du dessus ont le même rang, prenez la pile. Le dernier avec des cartes gagne, ou celui qui en a le plus après 160 retournements.",
+        "Collect the cards by spotting two equal ranks at the top of the pile. A mistaken claim costs a card.": "Recueillir les cartes en mettant deux rangs égaux en haut de la pile. Une réclamation erronée coûte une carte.",
+        "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "Joueur 1 · Retourner\nDépliez la première carte pour établir le rang à surveiller.",
+        "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "Joueur 2 · Retourner\nLa carte suivante correspond à son rang. Les vêtements n'ont pas à correspondre.",
+        "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "Joueur 1\nAppelez Snap pour récupérer la pile. Un rang différent sur le deuxième tour aurait fait cette revendication une erreur."
       },
       "client_strings": {
         "title": "Snap",
@@ -926,7 +934,11 @@
       "game_logic_rules": "Decke eine Karte auf. Haben die beiden obersten Karten denselben Rang, darfst du den Stapel nehmen. Der letzte Spieler mit Karten gewinnt, sonst nach 160 Karten der mit den meisten.",
       "game_ui_rules": "Decke eine Karte auf. Haben die beiden obersten Karten denselben Rang, darfst du den Stapel nehmen. Der letzte Spieler mit Karten gewinnt, sonst nach 160 Karten der mit den meisten.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "Decke eine Karte auf. Haben die beiden obersten Karten denselben Rang, darfst du den Stapel nehmen. Der letzte Spieler mit Karten gewinnt, sonst nach 160 Karten der mit den meisten."
+        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "Decke eine Karte auf. Haben die beiden obersten Karten denselben Rang, darfst du den Stapel nehmen. Der letzte Spieler mit Karten gewinnt, sonst nach 160 Karten der mit den meisten.",
+        "Collect the cards by spotting two equal ranks at the top of the pile. A mistaken claim costs a card.": "Sammeln Sie die Karten, indem Sie zwei gleiche Ränge oben auf dem Stapel sehen. Ein falscher Anspruch kostet eine Karte.",
+        "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "Spieler 1 · Aufdecken\nDrehen Sie die erste Karte, um den zu beobachtenden Rang zu ermitteln.",
+        "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "Spieler 2 · Aufdecken\nDie nächste Karte entspricht ihrem Rang. Anzüge müssen nicht übereinstimmen.",
+        "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "Spieler 1\nRufen Sie Snap, um den Stapel zu sammeln. Ein anderer Rang auf dem zweiten Flip hätte diese Behauptung einen Fehler gemacht."
       },
       "client_strings": {
         "title": "Snap",
@@ -948,7 +960,11 @@
       "game_logic_rules": "Vira uma carta. Se as duas de cima tiverem o mesmo valor, podes recolher a pilha. Vence o último com cartas ou quem tiver mais após 160 viradas.",
       "game_ui_rules": "Vira uma carta. Se as duas de cima tiverem o mesmo valor, podes recolher a pilha. Vence o último com cartas ou quem tiver mais após 160 viradas.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "Vira uma carta. Se as duas de cima tiverem o mesmo valor, podes recolher a pilha. Vence o último com cartas ou quem tiver mais após 160 viradas."
+        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "Vira uma carta. Se as duas de cima tiverem o mesmo valor, podes recolher a pilha. Vence o último com cartas ou quem tiver mais após 160 viradas.",
+        "Collect the cards by spotting two equal ranks at the top of the pile. A mistaken claim costs a card.": "Recolha os cartões por apontar duas fileiras iguais no topo da pilha. Uma reclamação errada custa um cartão.",
+        "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "Jogador 1 · Virar\nVire a primeira carta para estabelecer a posição a observar.",
+        "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "Jogador 2 · Virar\nA próxima carta corresponde à sua posição. Os fatos não têm de corresponder.",
+        "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "Jogador 1\nChame Snap para recolher a pilha. Um ranking diferente no segundo flip teria feito esta reivindicação um erro."
       },
       "client_strings": {
         "title": "Snap",
@@ -970,7 +986,11 @@
       "game_logic_rules": "轮到你时翻牌，或在顶端两张同点时收走牌堆。最后仍有牌的人获胜，翻满 160 次时牌最多的人获胜。",
       "game_ui_rules": "轮到你时翻牌，或在顶端两张同点时收走牌堆。最后仍有牌的人获胜，翻满 160 次时牌最多的人获胜。",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "轮到你时翻牌，或在顶端两张同点时收走牌堆。最后仍有牌的人获胜，翻满 160 次时牌最多的人获胜。"
+        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "轮到你时翻牌，或在顶端两张同点时收走牌堆。最后仍有牌的人获胜，翻满 160 次时牌最多的人获胜。",
+        "Collect the cards by spotting two equal ranks at the top of the pile. A mistaken claim costs a card.": "收集牌,在堆积的顶端发现两等牌。错误索赔需要一张卡。",
+        "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "玩家 1 · 翻牌\n翻转第一个牌以建立要观看的军衔 。",
+        "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "玩家 2 · 翻牌\n下一张牌与其名牌相符西装不必匹配 。",
+        "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "玩家 1 · 抢牌\n打电话去收集堆积物第二次翻转的级别不同,会使这项索赔成为错误。"
       },
       "client_strings": {
         "title": "Snap",
@@ -992,7 +1012,11 @@
       "game_logic_rules": "एक पत्ता पलटें। ऊपर के दोनों पत्तों का अंक समान हो तो ढेर लें। आखिरी बचे खिलाड़ी या 160 पलटों के बाद सबसे अधिक पत्तों वाला खिलाड़ी जीतता है।",
       "game_ui_rules": "एक पत्ता पलटें। ऊपर के दोनों पत्तों का अंक समान हो तो ढेर लें। आखिरी बचे खिलाड़ी या 160 पलटों के बाद सबसे अधिक पत्तों वाला खिलाड़ी जीतता है।",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "एक पत्ता पलटें। ऊपर के दोनों पत्तों का अंक समान हो तो ढेर लें। आखिरी बचे खिलाड़ी या 160 पलटों के बाद सबसे अधिक पत्तों वाला खिलाड़ी जीतता है।"
+        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "एक पत्ता पलटें। ऊपर के दोनों पत्तों का अंक समान हो तो ढेर लें। आखिरी बचे खिलाड़ी या 160 पलटों के बाद सबसे अधिक पत्तों वाला खिलाड़ी जीतता है।",
+        "Collect the cards by spotting two equal ranks at the top of the pile. A mistaken claim costs a card.": "कार्डों को इकट्ठा करें, पैलेट के शीर्ष पर दो समान रैंकों को देखकर। एक गलत दावा एक कार्ड की लागत है।",
+        "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "खिलाड़ी 1 · पलटें\nप्रथम कार्ड को फ्लैट करें ताकि देखने के लिए रैंक निर्धारित किया जा सके।",
+        "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "खिलाड़ी 2 · पलटें\nअगला कार्ड अपने रैंक के अनुरूप है। स्विट्जरलैंड को मैच नहीं करना चाहिए।",
+        "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "खिलाड़ी 1 · स्नैप\nस्नैप कॉल करें ताकि बैटरी इकट्ठा हो सके। दूसरे फ्लिप पर एक अलग रैंकिंग ने इस दावे को एक गलती बना दिया होगा।"
       },
       "client_strings": {
         "title": "Snap",
@@ -1014,7 +1038,11 @@
       "game_logic_rules": "اقلب بطاقة. إذا تساوت رتبتا أعلى بطاقتين يمكنك أخذ الكومة. يفوز آخر لاعب يملك بطاقات أو من يملك أكثرها بعد 160 قلباً.",
       "game_ui_rules": "اقلب بطاقة. إذا تساوت رتبتا أعلى بطاقتين يمكنك أخذ الكومة. يفوز آخر لاعب يملك بطاقات أو من يملك أكثرها بعد 160 قلباً.",
       "tutorial_strings": {
-        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "اقلب بطاقة. إذا تساوت رتبتا أعلى بطاقتين يمكنك أخذ الكومة. يفوز آخر لاعب يملك بطاقات أو من يملك أكثرها بعد 160 قلباً."
+        "On your turn flip a card onto the shared pile. If the top two ranks match, you may take the pile instead. Last player with cards wins. After 160 flips, the most cards wins.": "اقلب بطاقة. إذا تساوت رتبتا أعلى بطاقتين يمكنك أخذ الكومة. يفوز آخر لاعب يملك بطاقات أو من يملك أكثرها بعد 160 قلباً.",
+        "Collect the cards by spotting two equal ranks at the top of the pile. A mistaken claim costs a card.": "جمع البطاقات عن طريق اكتشاف اثنين من الرتب متساوية في الجزء العلوي من كومة. مطالبة خاطئة يكلف بطاقة.",
+        "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "اللاعب 1 · اقلب\nاقلب البطاقة الأولى لإنشاء رتبة لمشاهدة.",
+        "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "اللاعب 2 · اقلب\nالبطاقة التالية تطابق رتبته. البدلات لا يجب أن تتطابق.",
+        "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "اللاعب 1 · سناب\nاتصل بـ Snap لجمع الكومة. رتبة مختلفة على الوجه الثاني ستجعل هذا الادعاء خطأ."
       },
       "client_strings": {
         "title": "Snap",
@@ -1215,5 +1243,32 @@
       "move_ms": 180,
       "easing": "ease-out"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect the cards by spotting two equal ranks at the top of the pile. A mistaken claim costs a card.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Flip\nFlip the first card to establish the rank to watch.",
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "text": "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.",
+        "move": {
+          "action": "flip"
+        }
+      },
+      {
+        "text": "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.",
+        "move": {
+          "action": "snap"
+        }
+      }
+    ],
+    "seed": 14
   }
 }

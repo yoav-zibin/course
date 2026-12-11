@@ -1297,7 +1297,13 @@
       "game_ui_rules": "في دورك اضغط على إجراء مميز لوضع عاملك. تعرض اللوحة سبب إغلاق الخانة، وما فعله اللاعب السابق، وموارد كل لاعب ونقاطه. في النهاية يجمع المجموع بين نقاط الإجراءات ومكافأة الموارد المتبقية.",
       "tutorial_strings": {
         "A simplified worker-placement version of Firefly: The Game: gather resources, build and trade for the most points.": "نسخة مبسطة لوضع العمال من Firefly: The Game: اجمع الموارد وابنِ وتاجر لتنال أكبر عدد من النقاط.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Score the most points by placing workers to collect materials, build and trade.": "يسجل أكبر عدد من النقاط من خلال وضع العمال لجمع المواد والبناء والتجارة.",
+        "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "اللاعب 1 · اجمع الخشب (+2)\nجمع اثنين من الخشب. يحتاج البناء إلى كل من الخشب والحجر.",
+        "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "اللاعب 2 · اجمع الحجر (+2)\nالخصم يختار الحجر. أخذ مساحة يؤثر على ما يمكن للعامل الآخر استخدام هذه الجولة.",
+        "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "اللاعب 1 · اجمع الحجر (+2)\nجمع الحجر المفقود. سوف اثنين من الخشب واثنين من الحجر دفع لبناء خمس نقاط.",
+        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "اللاعب 2 · اجمع الخشب (+2)\nالخصم يجمع الخشب لتجميع نفس المزيج.",
+        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "اللاعب 1 · ابنِ (2 خشب + 2 حجر = 5 نقاط)\nأنفق الموارد المخزنة للبناء. النقاط الخمس مؤمنة الآن."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -1365,7 +1371,13 @@
       "game_ui_rules": "Tippe in deinem Zug auf eine markierte Aktion, um deinen Arbeiter einzusetzen. Das Brett zeigt, warum eine Aktion blockiert ist, was der vorherige Spieler getan hat und welche Rohstoffe und Punkte jeder hat. Im Endstand werden Aktionspunkte und der Bonus für übrige Rohstoffe addiert.",
       "tutorial_strings": {
         "A simplified worker-placement version of Firefly: The Game: gather resources, build and trade for the most points.": "Eine vereinfachte Arbeitereinsatz-Version von Firefly: The Game: Sammle Ressourcen, baue und handle für die meisten Punkte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Score the most points by placing workers to collect materials, build and trade.": "Punkte die meisten Punkte, indem die Arbeiter zu sammeln, Bau und Handel.",
+        "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Spieler 1 · Holz sammeln (+2)\nSammeln Sie zwei Holz. Ein Bau braucht sowohl Holz und Stein.",
+        "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Spieler 2 · Stein sammeln (+2)\nDer Gegner wählt Stein. Die Aufnahme eines Raumes beeinflusst, was der andere Arbeiter diese Runde verwenden kann.",
+        "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Spieler 1 · Stein sammeln (+2)\nSammeln Sie den fehlenden Stein. Zwei Holz und zwei Stein wird für einen Fünf-Punkte-Bau bezahlen.",
+        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "Spieler 2 · Holz sammeln (+2)\nDer Gegner sammelt Holz, um die gleiche Kombination zu montieren.",
+        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "Spieler 1 · Bauen (2 Holz + 2 Stein = 5 Punkte)\nVergeben Sie die gespeicherten Ressourcen zum Bauen. Die fünf Punkte sind jetzt gesichert."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -1433,7 +1445,13 @@
       "game_ui_rules": "En tu turno, toca una acción resaltada para colocar tu trabajador. El tablero muestra por qué una acción está bloqueada, qué hizo el jugador anterior y los recursos y puntos de cada jugador. La puntuación final suma los puntos de acción y la bonificación por recursos sobrantes.",
       "tutorial_strings": {
         "A simplified worker-placement version of Firefly: The Game: gather resources, build and trade for the most points.": "Una versión simplificada de colocación de trabajadores de Firefly: The Game: reúne recursos, construye y comercia para lograr más puntos.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Score the most points by placing workers to collect materials, build and trade.": "Saque la mayor parte de los puntos colocando a los trabajadores para recoger materiales, construir y comerciar.",
+        "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Jugador 1 · Recoger madera (+2)\nRecoge dos maderas. Una construcción necesita tanto madera como piedra.",
+        "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Jugador 2 · Recoger piedra (+2)\nEl oponente elige la piedra. Tomar un espacio afecta lo que el otro trabajador puede utilizar esta ronda.",
+        "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Jugador 1 · Recoger piedra (+2)\nRecoge la piedra que falta. Dos de madera y dos de piedra pagarán por una construcción de cinco puntos.",
+        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "Jugador 2 · Recoger madera (+2)\nEl oponente recoge madera para montar la misma combinación.",
+        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "Jugador 1 · Construir (2 madera + 2 piedra = 5 puntos)\nGasta los recursos almacenados para construirlos. Los cinco puntos están ahora asegurados."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1501,7 +1519,13 @@
       "game_ui_rules": "À votre tour, touchez une action en surbrillance pour placer votre ouvrier. Le plateau indique pourquoi une action est bloquée, ce qu’a fait le joueur précédent et les ressources et points de chacun. Le score final additionne les points d’action et le bonus des ressources restantes.",
       "tutorial_strings": {
         "A simplified worker-placement version of Firefly: The Game: gather resources, build and trade for the most points.": "Une version simplifiée de Firefly: The Game en placement d'ouvriers : récoltez des ressources, construisez et commercez pour marquer le plus de points.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Score the most points by placing workers to collect materials, build and trade.": "Noter le plus de points en plaçant les travailleurs pour collecter des matériaux, construire et commercer.",
+        "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Joueur 1 · Récolter du bois (+2)\nRecueillir deux bois. Une construction a besoin à la fois de bois et de pierre.",
+        "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Joueur 2 · Récolter de la pierre (+2)\nL'adversaire choisit la pierre. Prendre un espace affecte ce que l'autre travailleur peut utiliser ce tour.",
+        "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Joueur 1 · Récolter de la pierre (+2)\nRassemblez la pierre manquante. Deux bois et deux pierres paieront pour une construction en cinq points.",
+        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "Joueur 2 · Récolter du bois (+2)\nL'adversaire collecte du bois pour assembler la même combinaison.",
+        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "Joueur 1 · Construire (2 bois + 2 pierre = 5 points)\nDépensez les ressources stockées à construire. Les cinq points sont maintenant sécurisés."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -1569,7 +1593,13 @@
       "game_ui_rules": "अपनी बारी में कर्मचारी रखने के लिए किसी हाइलाइट की गई चाल पर टैप करें। बोर्ड दिखाता है कि कोई चाल क्यों बंद है, पिछले खिलाड़ी ने क्या किया और किसके पास कितने संसाधन और अंक हैं। अंत में चालों से मिले अंक और बचे संसाधनों के बोनस को जोड़कर कुल अंक मिलते हैं।",
       "tutorial_strings": {
         "A simplified worker-placement version of Firefly: The Game: gather resources, build and trade for the most points.": "Firefly: The Game का सरल कर्मचारी-नियोजन संस्करण: संसाधन जुटाएँ, निर्माण और व्यापार करके सबसे ज़्यादा अंक पाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Score the most points by placing workers to collect materials, build and trade.": "सामग्री इकट्ठा करने, निर्माण और व्यापार के लिए कर्मचारियों को रखकर अधिकतम अंक प्राप्त करें।",
+        "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "खिलाड़ी 1 · लकड़ी जुटाएँ (+2)\nदो पेड़ों को इकट्ठा करें एक इमारत को लकड़ी और पत्थर दोनों की आवश्यकता होती है।",
+        "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "खिलाड़ी 2 · पत्थर जुटाएँ (+2)\nविरोधी पत्थर चुनते हैं। एक स्थान लेने से प्रभावित होता है कि दूसरे श्रमिकों को इस दौर में क्या उपयोग किया जा सकता है।",
+        "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "खिलाड़ी 1 · पत्थर जुटाएँ (+2)\nखोए हुए पत्थर को इकट्ठा करें दो लकड़ी और दो पत्थर एक पांच-पॉइंट निर्माण के लिए भुगतान करेंगे।",
+        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "खिलाड़ी 2 · लकड़ी जुटाएँ (+2)\nविरोधी एक ही संयोजन को इकट्ठा करने के लिए लकड़ी को इकट्ठा करता है।",
+        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "खिलाड़ी 1 · निर्माण (2 लकड़ी + 2 पत्थर = 5 अंक)\nनिर्माण के लिए भंडारित संसाधनों का खर्च करें। अब पांच अंक सुरक्षित हैं।"
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -1637,7 +1667,13 @@
       "game_ui_rules": "Na tua vez, toca numa ação destacada para colocar o teu trabalhador. O tabuleiro mostra por que razão uma ação está bloqueada, o que o jogador anterior fez e os recursos e pontos de cada jogador. A pontuação final soma os pontos das ações e o bónus dos recursos restantes.",
       "tutorial_strings": {
         "A simplified worker-placement version of Firefly: The Game: gather resources, build and trade for the most points.": "Uma versão simplificada de colocação de trabalhadores de Firefly: The Game: recolha recursos, construa e comercie para obter mais pontos.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Score the most points by placing workers to collect materials, build and trade.": "Marcar mais pontos colocando os trabalhadores para coletar materiais, construir e comércio.",
+        "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Jogador 1 · Recolher madeira (+2)\nRecolha duas madeiras. Uma construção precisa de madeira e pedra.",
+        "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Jogador 2 · Recolher pedra (+2)\nO oponente escolhe a pedra. Tomar um espaço afeta o que o outro trabalhador pode usar esta rodada.",
+        "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Jogador 1 · Recolher pedra (+2)\nRecolha a pedra que falta. Duas madeiras e duas pedras vão pagar por uma construção de cinco pontos.",
+        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "Jogador 2 · Recolher madeira (+2)\nO adversário coleta madeira para montar a mesma combinação.",
+        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "Jogador 1 · Construir (2 madeira + 2 pedra = 5 pontos)\nGaste os recursos armazenados para construir. Os cinco pontos agora estão seguros."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1705,7 +1741,13 @@
       "game_ui_rules": "轮到你时，点击高亮行动位来放置工人。面板会显示行动为何不可用、上一位玩家的行动，以及每位玩家的资源和分数。最终得分由行动得分和剩余资源奖励相加得出。",
       "tutorial_strings": {
         "A simplified worker-placement version of Firefly: The Game: gather resources, build and trade for the most points.": "Firefly: The Game的简化工人放置版：采集资源、建造和交易，争取最高分。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Score the most points by placing workers to collect materials, build and trade.": "将工人安置在收集材料、建造和贸易方面,得分最多。",
+        "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "玩家 1 · 采集木材（+2）\n收集两根木头建筑需要木头和石头。",
+        "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "玩家 2 · 采集石头（+2）\n对手选择石头。 占据空间会影响其他工人使用这轮工作的能力。",
+        "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "玩家 1 · 采集石头（+2）\n收集丢失的石头。两块木头和两块石头 将支付一个五点建筑的费用",
+        "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.": "玩家 2 · 采集木材（+2）\n对手收集木柴组装相同的组合。",
+        "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.": "玩家 1 · 建造（2木材+2石头=5分）\n花费储存的资源来建造。五点现已安全。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -1767,5 +1809,43 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-firefly_the_game"
+  "game_addition_request_id_and_secret": "unpublished-example-firefly_the_game",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score the most points by placing workers to collect materials, build and trade.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.",
+        "move": {
+          "spot": 0
+        }
+      },
+      {
+        "text": "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.",
+        "move": {
+          "spot": 1
+        }
+      },
+      {
+        "text": "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.",
+        "move": {
+          "spot": 1
+        }
+      },
+      {
+        "text": "Player 2 · Gather wood (+2)\nThe opponent collects wood to assemble the same combination.",
+        "move": {
+          "spot": 0
+        }
+      },
+      {
+        "text": "Player 1 · Build (2 wood + 2 stone = 5 points)\nSpend the stored resources to build. The five points are now secured.",
+        "move": {
+          "spot": 3
+        }
+      }
+    ]
+  }
 }

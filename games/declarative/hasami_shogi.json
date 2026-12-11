@@ -5818,7 +5818,11 @@
         "How to play": "Cómo jugar",
         "Black's nine men fill the bottom rank and White's nine men fill the top rank. Black moves first. On your turn, slide one of your men any number of empty squares along a row or a column, like a rook in shogi — pieces cannot jump.": "Los nueve hombres de las Negras ocupan la fila inferior y los nueve de las Blancas la fila superior. Las Negras mueven primero. En tu turno, desliza uno de tus hombres cualquier número de casillas vacías a lo largo de una fila o una columna, como una torre en el shogi: las piezas no pueden saltar.",
         "You capture by sandwiching: if your move leaves one or more enemy men in an unbroken line between two of your men, along a row or a column, those men are removed. A man in a corner is captured when you occupy the two squares beside the corner. Moving between two enemy men is safe — only the player who moves captures.": "Capturas por sándwich: si tu jugada deja a uno o más hombres enemigos en una línea ininterrumpida entre dos de tus hombres, a lo largo de una fila o una columna, esos hombres son retirados. Un hombre en una esquina es capturado cuando ocupas las dos casillas junto a la esquina. Moverse entre dos hombres enemigos es seguro: solo captura el jugador que mueve.",
-        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "Ganas capturando a todos menos uno de los hombres de tu oponente: un jugador al que le queda un solo hombre pierde. Un jugador cuyos hombres están completamente bloqueados, sin ninguna jugada legal, también pierde. Si pasan 400 jugadas sin ganador, la partida es un empate."
+        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "Ganas capturando a todos menos uno de los hombres de tu oponente: un jugador al que le queda un solo hombre pierde. Un jugador cuyos hombres están completamente bloqueados, sin ninguna jugada legal, también pierde. Si pasan 400 jugadas sin ganador, la partida es un empate.",
+        "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "Capturar atrapando piezas opuestas entre las suyas a lo largo de una fila o columna. Reducir el oponente a un hombre para ganar.",
+        "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "Deslice a un hombre a lo largo de un archivo abierto. Se convierte en un posible final de un sándwich futuro.",
+        "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "El oponente también utiliza una larga diapositiva recta. Una pieza puede viajar lejos sin capturar nada simplemente por el aterrizaje.",
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Avanzar a un segundo hombre en otro archivo. Para capturar, utilice las dos piezas amistosas para cerrar ambos extremos de una línea enemiga."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5849,7 +5853,11 @@
         "How to play": "Comment jouer",
         "Black's nine men fill the bottom rank and White's nine men fill the top rank. Black moves first. On your turn, slide one of your men any number of empty squares along a row or a column, like a rook in shogi — pieces cannot jump.": "Les neuf hommes des Noirs occupent la rangée du bas et les neuf hommes des Blancs la rangée du haut. Les Noirs jouent en premier. À votre tour, faites glisser un de vos hommes d'un nombre quelconque de cases vides le long d'une rangée ou d'une colonne, comme une tour au shogi — les pièces ne peuvent pas sauter.",
         "You capture by sandwiching: if your move leaves one or more enemy men in an unbroken line between two of your men, along a row or a column, those men are removed. A man in a corner is captured when you occupy the two squares beside the corner. Moving between two enemy men is safe — only the player who moves captures.": "Vous capturez par sandwich : si votre coup laisse un ou plusieurs hommes ennemis dans une ligne ininterrompue entre deux de vos hommes, le long d'une rangée ou d'une colonne, ces hommes sont retirés. Un homme dans un coin est capturé lorsque vous occupez les deux cases à côté du coin. Se placer entre deux hommes ennemis est sans danger — seul le joueur qui joue capture.",
-        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "Vous gagnez en capturant tous les hommes de votre adversaire sauf un : un joueur réduit à un seul homme perd. Un joueur dont les hommes sont complètement bloqués, sans aucun coup légal, perd aussi. Si 400 coups passent sans vainqueur, la partie est nulle."
+        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "Vous gagnez en capturant tous les hommes de votre adversaire sauf un : un joueur réduit à un seul homme perd. Un joueur dont les hommes sont complètement bloqués, sans aucun coup légal, perd aussi. Si 400 coups passent sans vainqueur, la partie est nulle.",
+        "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "Capturez en piégeant des pièces opposées entre les vôtres le long d'une rangée ou d'une colonne. Réduisez l'adversaire à un seul homme pour gagner.",
+        "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "Faites glisser un homme loin sur un fichier ouvert. Il devient une fin possible d'un futur sandwich.",
+        "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "L'adversaire utilise également une longue diapositive droite. Une pièce peut voyager loin sans capturer quoi que ce soit simplement en atterrissant.",
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Pour capturer, utilisez les deux pièces amicales pour fermer les deux extrémités d'une ligne ennemie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5880,7 +5888,11 @@
         "How to play": "So wird gespielt",
         "Black's nine men fill the bottom rank and White's nine men fill the top rank. Black moves first. On your turn, slide one of your men any number of empty squares along a row or a column, like a rook in shogi — pieces cannot jump.": "Die neun Männer von Schwarz besetzen die unterste Reihe und die neun Männer von Weiß die oberste Reihe. Schwarz zieht zuerst. Bewege in deinem Zug einen deiner Männer um beliebig viele leere Felder entlang einer Reihe oder Spalte, wie einen Turm im Shogi — Figuren können nicht springen.",
         "You capture by sandwiching: if your move leaves one or more enemy men in an unbroken line between two of your men, along a row or a column, those men are removed. A man in a corner is captured when you occupy the two squares beside the corner. Moving between two enemy men is safe — only the player who moves captures.": "Du schlägst durch Einklemmen: Lässt dein Zug einen oder mehrere feindliche Männer in einer ununterbrochenen Linie zwischen zwei deiner Männer, entlang einer Reihe oder Spalte, werden diese Männer entfernt. Ein Mann in einer Ecke wird geschlagen, wenn du die beiden Felder neben der Ecke besetzt. Zwischen zwei feindliche Männer zu ziehen ist sicher — nur der ziehende Spieler schlägt.",
-        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "Du gewinnst, indem du alle Männer deines Gegners bis auf einen schlägst: Ein Spieler, dem nur ein Mann bleibt, verliert. Ein Spieler, dessen Männer vollständig blockiert sind und der keinen legalen Zug hat, verliert ebenfalls. Vergehen 400 Züge ohne Sieger, ist das Spiel unentschieden."
+        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "Du gewinnst, indem du alle Männer deines Gegners bis auf einen schlägst: Ein Spieler, dem nur ein Mann bleibt, verliert. Ein Spieler, dessen Männer vollständig blockiert sind und der keinen legalen Zug hat, verliert ebenfalls. Vergehen 400 Züge ohne Sieger, ist das Spiel unentschieden.",
+        "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "Erfassen Sie durch Einfangen von gegnerischen Stücken zwischen Ihren entlang einer Reihe oder Spalte. Reduzieren Sie den Gegner auf einen Mann zu gewinnen.",
+        "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "Schieben Sie einen Mann weit entlang einer offenen Datei. Es wird ein mögliches Ende eines zukünftigen Sandwich.",
+        "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "Der Gegner verwendet auch einen langen geraden Rutsch. Ein Stück kann weit reisen, ohne einfach durch Landung etwas einzufangen.",
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Einen zweiten Mann auf eine andere Datei vorrücken. Um die beiden freundlichen Teile zu erfassen, verwenden Sie beide Enden einer feindlichen Linie zu schließen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht am Zug",
@@ -5911,7 +5923,11 @@
         "How to play": "Como jogar",
         "Black's nine men fill the bottom rank and White's nine men fill the top rank. Black moves first. On your turn, slide one of your men any number of empty squares along a row or a column, like a rook in shogi — pieces cannot jump.": "Os nove homens das Pretas ocupam a fileira inferior e os nove das Brancas a fileira superior. As Pretas jogam primeiro. Na sua vez, deslize um dos seus homens por qualquer número de casas vazias ao longo de uma fileira ou coluna, como uma torre no shogi — as peças não podem pular.",
         "You capture by sandwiching: if your move leaves one or more enemy men in an unbroken line between two of your men, along a row or a column, those men are removed. A man in a corner is captured when you occupy the two squares beside the corner. Moving between two enemy men is safe — only the player who moves captures.": "Você captura por sanduíche: se a sua jogada deixar um ou mais homens inimigos em uma linha ininterrupta entre dois dos seus homens, ao longo de uma fileira ou coluna, esses homens são removidos. Um homem em um canto é capturado quando você ocupa as duas casas ao lado do canto. Mover-se entre dois homens inimigos é seguro — só captura o jogador que move.",
-        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "Você vence capturando todos os homens do oponente, exceto um: um jogador reduzido a um único homem perde. Um jogador cujos homens estão completamente bloqueados, sem nenhuma jogada legal, também perde. Se passarem 400 jogadas sem vencedor, o jogo é um empate."
+        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "Você vence capturando todos os homens do oponente, exceto um: um jogador reduzido a um único homem perde. Um jogador cujos homens estão completamente bloqueados, sem nenhuma jogada legal, também perde. Se passarem 400 jogadas sem vencedor, o jogo é um empate.",
+        "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "Capture por armadilhas de peças opostas entre as suas ao longo de uma linha ou coluna. Reduzir o adversário para um homem para ganhar.",
+        "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "Deslize um homem ao longo de um arquivo aberto. Torna-se um possível fim de uma sanduíche futura.",
+        "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "O oponente também usa um longo slide reto. Uma peça pode viajar longe sem capturar nada simplesmente aterrissando.",
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "Avançar um segundo homem em outro arquivo. Para capturar, use as duas peças amigáveis para fechar ambas as extremidades de uma linha inimiga."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5942,7 +5958,11 @@
         "How to play": "玩法说明",
         "Black's nine men fill the bottom rank and White's nine men fill the top rank. Black moves first. On your turn, slide one of your men any number of empty squares along a row or a column, like a rook in shogi — pieces cannot jump.": "黑方的九个棋子占据最下方一行，白方的九个棋子占据最上方一行。黑方先行。轮到你时，沿一行或一列把你的一个棋子滑动任意多个空格，如同将棋中的飞车——棋子不能跳跃。",
         "You capture by sandwiching: if your move leaves one or more enemy men in an unbroken line between two of your men, along a row or a column, those men are removed. A man in a corner is captured when you occupy the two squares beside the corner. Moving between two enemy men is safe — only the player who moves captures.": "吃子采用夹吃：如果你的一步使一个或多个敌子在同一行或同一列上连成一线、夹在你的两个棋子之间，这些敌子即被移除。角上的棋子在你占领角旁的两个格子时被吃。走到两个敌子之间是安全的——只有行动的一方能吃子。",
-        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "把对手的棋子吃到只剩一个即可获胜：只剩一个棋子的玩家判负。棋子被完全堵住、没有任何合法走法的玩家同样判负。若400步后仍无胜者，则为和棋。"
+        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "把对手的棋子吃到只剩一个即可获胜：只剩一个棋子的玩家判负。棋子被完全堵住、没有任何合法走法的玩家同样判负。若400步后仍无胜者，则为和棋。",
+        "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "将对手减为一人以赢得胜利 。",
+        "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "一个人在开放文件上滑动 成为未来三明治的一个可能结局",
+        "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "对手还使用长长的直滑滑块。 一块可以远行, 而不光靠着陆就能捕捉到任何东西 。",
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "利用两块友好的碎片关闭敌线两端"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5973,7 +5993,11 @@
         "How to play": "कैसे खेलें",
         "Black's nine men fill the bottom rank and White's nine men fill the top rank. Black moves first. On your turn, slide one of your men any number of empty squares along a row or a column, like a rook in shogi — pieces cannot jump.": "काले के नौ मोहरे सबसे निचली पंक्ति में और सफ़ेद के नौ मोहरे सबसे ऊपरी पंक्ति में रहते हैं। काला पहले चलता है। अपनी बारी में, अपने किसी मोहरे को किसी पंक्ति या स्तंभ के साथ-साथ कितने भी खाली खानों तक खिसकाएँ, शोगी के रूक की तरह — मोहरे कूद नहीं सकते।",
         "You capture by sandwiching: if your move leaves one or more enemy men in an unbroken line between two of your men, along a row or a column, those men are removed. A man in a corner is captured when you occupy the two squares beside the corner. Moving between two enemy men is safe — only the player who moves captures.": "पकड़ सैंडविच से होती है: यदि आपकी चाल से एक या अधिक शत्रु मोहरे किसी पंक्ति या स्तंभ के साथ-साथ आपके दो मोहरों के बीच अविच्छिन्न रेखा में रह जाएँ, तो वे मोहरे हटा दिए जाते हैं। कोने में बैठा मोहरा तब पकड़ा जाता है जब आप कोने के पास के दोनों खाने घेर लें। दो शत्रु मोहरों के बीच चलना सुरक्षित है — केवल चलने वाला खिलाड़ी ही पकड़ता है।",
-        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "आप अपने प्रतिद्वंद्वी के सभी मोहरे, एक को छोड़कर, पकड़कर जीतते हैं: जिसके पास केवल एक मोहरा रह जाए, वह हारता है। वह खिलाड़ी भी हारता है जिसके मोहरे पूरी तरह अवरुद्ध हों और जिसके पास कोई वैध चाल न हो। यदि 400 चालों के बाद भी कोई विजेता न हो, तो खेल ड्रॉ होता है।"
+        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "आप अपने प्रतिद्वंद्वी के सभी मोहरे, एक को छोड़कर, पकड़कर जीतते हैं: जिसके पास केवल एक मोहरा रह जाए, वह हारता है। वह खिलाड़ी भी हारता है जिसके मोहरे पूरी तरह अवरुद्ध हों और जिसके पास कोई वैध चाल न हो। यदि 400 चालों के बाद भी कोई विजेता न हो, तो खेल ड्रॉ होता है।",
+        "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "एक पंक्ति या स्तम्भ के बीच विरोधी टुकड़े का सामना करने के लिए कैप्चर करें. विरोधी को एक आदमी को कम करें.",
+        "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "एक आदमी को खुला फ़ाइल के साथ दूर से स्लाइड. यह एक भविष्य के सैंडविच का एक संभव अंत हो जाता है.",
+        "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "विरोधी एक लंबी स्लाइड भी इस्तेमाल करता है ।",
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "दूसरी फ़ाइल में दूसरे आदमी को पहले से ही पता चलता है ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -6004,7 +6028,11 @@
         "How to play": "طريقة اللعب",
         "Black's nine men fill the bottom rank and White's nine men fill the top rank. Black moves first. On your turn, slide one of your men any number of empty squares along a row or a column, like a rook in shogi — pieces cannot jump.": "يحتل رجال الأسود التسعة الصف السفلي ويحتل رجال الأبيض التسعة الصف العلوي. يلعب الأسود أولًا. في دورك، حرّك أحد رجالك أي عدد من المربعات الفارغة على طول صف أو عمود، مثل الرخ في الشوغي — لا تستطيع الأحجار القفز.",
         "You capture by sandwiching: if your move leaves one or more enemy men in an unbroken line between two of your men, along a row or a column, those men are removed. A man in a corner is captured when you occupy the two squares beside the corner. Moving between two enemy men is safe — only the player who moves captures.": "يكون الأخذ بالحصر: إذا تركت نقلتك رجلًا أو أكثر من رجال العدو في خط متصل بين اثنين من رجالك، على طول صف أو عمود، تُزال تلك الرجال. ويُؤخذ الرجل الموجود في الركن عندما تحتل المربعين المجاورين للركن. والتحرك بين رجلين من العدو آمن — فاللاعب الذي يتحرك هو وحده من يأخذ.",
-        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "تفوز بأخذ جميع رجال خصمك ما عدا واحدًا: فاللاعب الذي يتبقى له رجل واحد يخسر. ويخسر أيضًا اللاعب الذي تُحصر رجاله تمامًا دون أي نقلة قانونية. وإذا مرّت 400 نقلة دون فائز، تنتهي المباراة بالتعادل."
+        "You win by capturing all but one of your opponent's men: a player left with a single man loses. A player whose men are completely blocked, with no legal move, also loses. If 400 moves pass with no winner, the game is a draw.": "تفوز بأخذ جميع رجال خصمك ما عدا واحدًا: فاللاعب الذي يتبقى له رجل واحد يخسر. ويخسر أيضًا اللاعب الذي تُحصر رجاله تمامًا دون أي نقلة قانونية. وإذا مرّت 400 نقلة دون فائز، تنتهي المباراة بالتعادل.",
+        "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win.": "القبض عن طريق محاصرة القطع المتعارضة بين يدكم على طول صف أو عمود. تقليل الخصم إلى رجل واحد للفوز.",
+        "Slide a man far along an open file. It becomes one possible end of a future sandwich.": "انزلق رجل على طول ملف مفتوح. يصبح أحد النهاية المحتملة لشطيرة المستقبل.",
+        "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.": "يستخدم الخصم أيضا شريحة مستقيمة طويلة. يمكن لقطعة السفر بعيدا دون التقاط أي شيء ببساطة عن طريق الهبوط.",
+        "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.": "تقدم رجل ثان على ملف آخر. لالتقاط, استخدام قطعتين ودية لإغلاق كلا طرفي خط العدو."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -6027,5 +6055,33 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-hasami_shogi"
+  "game_addition_request_id_and_secret": "unpublished-example-hasami_shogi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture by trapping opposing pieces between yours along a row or column. Reduce the opponent to one man to win."
+      },
+      {
+        "text": "Slide a man far along an open file. It becomes one possible end of a future sandwich.",
+        "move": {
+          "from": 2,
+          "to": 65
+        }
+      },
+      {
+        "text": "The opponent also uses a long straight slide. A piece can travel far without capturing anything simply by landing.",
+        "move": {
+          "from": 75,
+          "to": 12
+        }
+      },
+      {
+        "text": "Advance a second man on another file. To capture, use the two friendly pieces to close both ends of an enemy line.",
+        "move": {
+          "from": 5,
+          "to": 68
+        }
+      }
+    ]
+  }
 }

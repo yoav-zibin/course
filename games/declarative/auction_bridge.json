@@ -3420,7 +3420,12 @@
       "game_logic_rules": "Las parejas se sientan frente a frente. El repartidor abre con una a siete bazas por encima de seis. Una declaración debe valer más puntos sin doblar que la anterior, o igualarla con más bazas. Picas, tréboles, diamantes, corazones y sin triunfo valen 2, 4, 6, 8 y 12 puntos por baza adicional. Los adversarios pueden doblar y la pareja declarante puede redoblar. Tres pases seguidos cierran la subasta. Declara quien primero nombró el palo final dentro de la pareja ganadora. El jugador a su izquierda sale y después el compañero del declarante muestra su mano, que maneja el declarante. Hay que seguir el palo si se puede. Gana la carta de triunfo más alta o, si no hay triunfo, la carta más alta del palo de salida. Quien gana inicia la siguiente baza. Al cumplir se anotan debajo de la línea todas las bazas por encima de seis. Si se falla, los adversarios cobran arriba la penalización por bazas faltantes. En una pica la penalización máxima es 100. Honores, fallo de triunfo, slam y premios por cumplir doblado se anotan arriba. Se gana un juego a 30 puntos debajo de la línea y se reinician ambos parciales. La primera pareja que gana dos juegos recibe 250 puntos de premio. Gana el total más alto.",
       "game_ui_rules": "Elija una declaración resaltada en su turno. Arriba están el contrato y los marcadores de juegos. En el centro se juega la baza. Tras la salida, el muerto tiene su propia fila. Solo el declarante puede jugar las cartas resaltadas del muerto cuando le toca.",
       "tutorial_strings": {
-        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "El repartidor abre la subasta. Compare las declaraciones por su valor en puntos. Siga el palo al jugar y gane dos juegos para obtener el premio de la manga."
+        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "El repartidor abre la subasta. Compare las declaraciones por su valor en puntos. Siga el palo al jugar y gane dos juegos para obtener el premio de la manga.",
+        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "La oferta de un contrato, luego ganar suficientes trucos para cumplirlo. Dos juegos ganan el caucho.",
+        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "Jugador 2 · 1♥\nUna oferta de apertura de uno propone tomar siete trucos con el traje nombrado como triunfo.",
+        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "Jugador 3 · Paso\nEl siguiente jugador pasa. El aumento de la oferta comprometería su lado a un contrato más valioso.",
+        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "Jugador 4 · Paso\nOtro pase deja la oferta original.",
+        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "Jugador 1 · Paso\nEl tercer pase consecutivo cierra la subasta. El contrato ahora establece el objetivo para jugar."
       },
       "client_strings": {
         "seat": "Asiento {n}",
@@ -3458,7 +3463,12 @@
       "game_logic_rules": "Les partenaires se font face. Le donneur ouvre en annonçant une à sept levées au-delà de six. Toute enchère doit dépasser la valeur non contrée de la précédente ou l’égaler avec plus de levées. Pique, trèfle, carreau, cœur et sans-atout valent 2, 4, 6, 8 et 12 points par levée supplémentaire. Les adversaires peuvent contrer et le camp déclarant surcontrer. Trois passes consécutives terminent les enchères. Le premier membre du camp gagnant à nommer la couleur finale devient déclarant. Son voisin de gauche entame et le partenaire du déclarant étale le mort, joué par le déclarant. Il faut fournir si possible. Le plus fort atout gagne, sinon la plus forte carte de la couleur demandée. Le gagnant entame la levée suivante. Un contrat réussi marque sous la ligne toutes les levées au-delà de six. En cas de chute, les adversaires marquent au-dessus la pénalité. À un pique, la pénalité est limitée à 100. Honneurs, chicane, chelem et primes de contrats contrés réussis se marquent au-dessus. À 30 points sous la ligne, la manche est gagnée et les deux compteurs de manche repartent de zéro. Deux manches gagnées rapportent 250 points de robre. Le total le plus élevé gagne.",
       "game_ui_rules": "Choisissez une enchère en surbrillance à votre tour. Le contrat et les décomptes sont en haut, la levée au centre. Le mort a sa propre rangée après l’entame. Seul le déclarant peut jouer ses cartes actives quand c’est au mort de jouer.",
       "tutorial_strings": {
-        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "Le donneur ouvre les enchères. Comparez les annonces par leur valeur. Fournissez à la couleur et gagnez deux manches pour la prime de robre."
+        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "Le donneur ouvre les enchères. Comparez les annonces par leur valeur. Fournissez à la couleur et gagnez deux manches pour la prime de robre.",
+        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "Enchérir pour un contrat, puis gagner assez de trucs pour y arriver. Deux jeux gagnent le caoutchouc.",
+        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "Joueur 2 · 1♥\nUne offre d'ouverture d'un propose de prendre sept tours avec le costume nommé comme atout.",
+        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "Joueur 3 · Passe\nLe prochain joueur passe. L'augmentation de l'offre engagerait leur côté à un contrat plus précieux.",
+        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "Joueur 4 · Passe\nUn autre laissez-passer laisse la position initiale.",
+        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "Joueur 1 · Passe\nLa troisième passe consécutive ferme la vente aux enchères. Le contrat fixe maintenant la cible pour jouer."
       },
       "client_strings": {
         "seat": "Place {n}",
@@ -3496,7 +3506,12 @@
       "game_logic_rules": "Partner sitzen einander gegenüber. Der Geber eröffnet mit einem bis sieben Stichen über sechs. Ein neues Gebot muss den unkontrierten Punktwert übertreffen oder bei Gleichstand mehr Stiche nennen. Pik, Kreuz, Karo, Herz und Ohne Trumpf zählen 2, 4, 6, 8 und 12 je zusätzlichem Stich. Gegner dürfen kontrieren, die bietende Partei rekontrieren. Drei Pässe beenden die Reizung. Wer aus der Siegerpartei die Schlussfarbe zuerst nannte, spielt allein. Links vom Alleinspieler wird ausgespielt; danach legt sein Partner den Tisch offen, den der Alleinspieler mitspielt. Farbe muss bedient werden, wenn möglich. Der höchste Trumpf oder sonst die höchste Karte der angespielten Farbe gewinnt und spielt aus. Wird der Kontrakt erfüllt, zählen alle Stiche über sechs unter dem Strich. Bei Nichterfüllung erhalten die Gegner die Fallerpunkte über dem Strich. Bei einem Pik ist die Strafe auf 100 begrenzt. Figuren, Trumpffreiheit, Schlemm und Prämien für erfüllte kontrierte Kontrakte zählen ebenfalls darüber. 30 Punkte unter dem Strich gewinnen ein Spiel und setzen beide Teilstände zurück. Zwei gewonnene Spiele bringen 250 Rubberpunkte. Die höchste Gesamtsumme gewinnt.",
       "game_ui_rules": "Wählen Sie im eigenen Zug ein hervorgehobenes Gebot. Kontrakt und Punktestände stehen oben. Die Mitte zeigt den aktuellen Stich. Nach dem Ausspiel erscheinen die Karten des Tisches in einer eigenen Reihe. Sie dürfen nur vom Alleinspieler im entsprechenden Zug gespielt werden.",
       "tutorial_strings": {
-        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "Der Geber eröffnet die Reizung. Vergleichen Sie Gebote nach ihrem Stichwert. Bedienen Sie die Farbe und gewinnen Sie zwei Spiele für die Rubberprämie."
+        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "Der Geber eröffnet die Reizung. Vergleichen Sie Gebote nach ihrem Stichwert. Bedienen Sie die Farbe und gewinnen Sie zwei Spiele für die Rubberprämie.",
+        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "Bieten Sie für einen Vertrag, dann gewinnen Sie genug Tricks, um es zu erfüllen. Zwei Spiele gewinnen den Gummi.",
+        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "Spieler 2 · 1♥\nEin Eröffnungsangebot von einem schlägt vor, sieben Tricks mit dem benannten Anzug als Trumpf zu nehmen.",
+        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "Spieler 3 · Passe\nDer nächste Spieler geht. Das Anheben des Angebots würde ihre Seite zu einem wertvolleren Vertrag verpflichten.",
+        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "Spieler 4 · Passe\nEin anderer Pass lässt das ursprüngliche Gebot stehen.",
+        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "Spieler 1 · Passe\nDer dritte aufeinanderfolgende Pass schließt die Auktion. Der Vertrag setzt nun das Ziel für das Spiel."
       },
       "client_strings": {
         "seat": "Platz {n}",
@@ -3534,7 +3549,12 @@
       "game_logic_rules": "Parceiros sentam-se frente a frente. O carteador abre com uma a sete vazas além de seis. O lance seguinte precisa superar o valor em pontos sem dobra ou igualá-lo com mais vazas. Espadas, paus, ouros, copas e sem trunfo valem 2, 4, 6, 8 e 12 por vaza adicional. Os adversários podem dobrar e a dupla declarante pode redobrar. Três passes seguidos encerram o leilão. O primeiro da dupla vencedora a anunciar a modalidade final é o declarante. O jogador à sua esquerda sai e, depois disso, o parceiro abre a mão do morto, que o declarante joga. É obrigatório seguir o naipe quando possível. Ganha o maior trunfo, senão a maior carta do naipe de saída. O vencedor sai na vaza seguinte. No contrato cumprido, todas as vazas além de seis pontuam abaixo da linha. Se o contrato cair, os adversários anotam acima a penalidade pelas vazas faltantes. Em uma espada a penalidade é limitada a 100. Honras, falta de trunfo, slam e prêmios por contratos dobrados cumpridos também são anotados acima. A 30 abaixo da linha vence-se um jogo e os parciais dos dois lados voltam a zero. A primeira dupla com dois jogos ganha 250 pontos de rubber. Vence o maior total.",
       "game_ui_rules": "Escolha um lance em destaque durante sua vez. O contrato e os placares ficam no alto. A vaza fica no centro. Depois da primeira saída, o morto tem sua própria fileira. Só o declarante pode jogar suas cartas em destaque quando chega a vez do morto.",
       "tutorial_strings": {
-        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "O carteador abre o leilão. Compare lances pelo valor das vazas. Siga o naipe durante o jogo e ganhe dois jogos para receber o prêmio do rubber."
+        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "O carteador abre o leilão. Compare lances pelo valor das vazas. Siga o naipe durante o jogo e ganhe dois jogos para receber o prêmio do rubber.",
+        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "Pedir um contrato, e depois ganhar truques suficientes para o cumprir. Dois jogos ganham a borracha.",
+        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "Jogador 2 · 1♥\nUma oferta inicial de um propõe-se a aceitar sete truques com o fato nomeado como trunfo.",
+        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "Jogador 3 · Passe\nO próximo jogador passa. Aumentar a licitação comprometeria o seu lado a um contrato mais valioso.",
+        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "Jogador 4 · Passe\nOutro passe deixa a oferta original em pé.",
+        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "Jogador 1 · Passe\nO terceiro passe consecutivo fecha o leilão. O contrato estabelece agora o alvo para jogar."
       },
       "client_strings": {
         "seat": "Posição {n}",
@@ -3572,7 +3592,12 @@
       "game_logic_rules": "搭档相对而坐。发牌者先叫超过六墩的一至七墩。新叫品的未加倍分值必须更高，或者分值相同但承诺更多墩。黑桃、梅花、方块、红桃及无将的每一超六墩分别值 2、4、6、8、12 分。对手可以加倍，定约方可以再加倍。连续三次不叫后结束竞叫。获胜搭档中最早叫出最终花色或无将的人为庄家。庄家左手首攻，随后明手摊牌，由庄家代打。能跟首攻花色时必须跟。最大将牌赢墩；无将牌时由所领花色最大牌赢墩。赢墩者下一轮领牌。定约完成时，全部超过六墩的分值都记在线下；失败时只给对手计线上的欠墩罚分。一黑桃欠墩罚分最多 100。荣誉牌、无将牌在手、满贯以及完成加倍定约的奖励都记在线上。线下累计 30 分赢一局，双方局内分归零。先赢两局的搭档得 250 分橡皮赛奖励，累计总分较高者胜。",
       "game_ui_rules": "轮到你时选择高亮的叫品。顶部显示定约和双方局分，中央显示当前牌墩。首攻后明手在独立一行亮牌。轮到明手时只有庄家能够打出高亮的明手牌。",
       "tutorial_strings": {
-        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "发牌者开叫。按墩的分值比较叫品。出牌时尽可能跟花色，赢两局获得橡皮赛奖励。"
+        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "发牌者开叫。按墩的分值比较叫品。出牌时尽可能跟花色，赢两局获得橡皮赛奖励。",
+        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "买合同,然后赢得足够的技巧来完成它两场比赛赢得了橡胶奖",
+        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "玩家 2 · 1♥\n开标的一方 提议用七招把戏 以名牌西装为王牌",
+        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "玩家 3 · 不叫\n下一个播放器通过 。提出投标将使他们一方承诺签订更有价值的合同。",
+        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "玩家 4 · 不叫\n另一张通行证留下原始投标的牌子。",
+        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "玩家 1 · 不叫\n连续第三次通过结束拍卖。合同现在规定了游戏的目标。"
       },
       "client_strings": {
         "seat": "座位 {n}",
@@ -3610,7 +3635,12 @@
       "game_logic_rules": "साथी आमने-सामने बैठते हैं। बाँटने वाला छह से एक से सात अधिक बाज़ियों की पहली बोली लगाता है। नई बोली का बिना डबल अंक-मूल्य अधिक होना चाहिए, या बराबरी पर उसमें अधिक बाज़ियाँ होनी चाहिए। स्पेड, क्लब, डायमंड, हार्ट और बिना ट्रंप के प्रति अतिरिक्त बाज़ी 2, 4, 6, 8 और 12 अंक हैं। विरोधी डबल और बोली लगाने वाली जोड़ी रीडबल कर सकती है। लगातार तीन पास नीलामी बंद करते हैं। विजेता जोड़ी में अंतिम सूट पहले बोलने वाला डिक्लेयरर है। उसके बाएँ खिलाड़ी की पहली चाल के बाद साथी की खुली डमी के पत्ते डिक्लेयरर चलाता है। संभव हो तो चाल का सूट दें। सबसे बड़ा ट्रंप, या ट्रंप न हो तो शुरू किए सूट का सबसे बड़ा पत्ता, बाज़ी जीतता है। विजेता अगली चाल शुरू करता है। करार पूरा हो तो छह से ऊपर की सभी बाज़ियाँ रेखा के नीचे गिनी जाती हैं। विफलता पर विरोधियों को कमी के अंक रेखा के ऊपर मिलते हैं। एक स्पेड का दंड अधिकतम 100 है। ऑनर, ट्रंप न होना, स्लैम और सफल डबल की बोनस राशि भी ऊपर गिनी जाती है। रेखा के नीचे 30 अंक पर एक गेम जीतते हैं और दोनों चालू स्कोर रीसेट होते हैं। पहले दो गेम जीतने वाली जोड़ी को 250 रबर बोनस मिलता है। सबसे अधिक कुल अंक जीतते हैं।",
       "game_ui_rules": "अपनी बारी में उभरी हुई बोली चुनें। ऊपर करार और गेम के स्कोर हैं, बीच में चाल है। पहली चाल के बाद डमी अपनी पंक्ति में खुलती है। डमी की बारी में केवल डिक्लेयरर उसके उभरे हुए पत्ते चला सकता है।",
       "tutorial_strings": {
-        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "बाँटने वाला नीलामी खोलता है। बोली की बाज़ियों का अंक-मूल्य देखें। खेल में सूट का पालन करें और रबर बोनस के लिए दो गेम जीतें।"
+        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "बाँटने वाला नीलामी खोलता है। बोली की बाज़ियों का अंक-मूल्य देखें। खेल में सूट का पालन करें और रबर बोनस के लिए दो गेम जीतें।",
+        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "एक अनुबंध के लिए दावा करें, फिर इसे पूरा करने के लिए पर्याप्त चाल जीतें। दो मैच जीतते हैं।",
+        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "खिलाड़ी 2 · 1♥\nएक के उद्घाटन प्रस्ताव में, ट्रम्प नामक सूट के साथ सात ट्रिक्स लेने का प्रस्ताव है।",
+        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "खिलाड़ी 3 · पास\nअगला खिलाड़ी पारित हो जाता है। प्रस्ताव को बढ़ाने से उनके पक्ष को एक अधिक मूल्यवान अनुबंध के लिए प्रतिबद्ध किया जाएगा।",
+        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "खिलाड़ी 4 · पास\nएक और पास मूल प्रस्ताव स्थिरता छोड़ देता है।",
+        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "खिलाड़ी 1 · पास\nतीसरे क्रम में, बिक्री बंद हो जाती है। वर्तमान में खेल के लिए लक्ष्य निर्धारित किया गया है।"
       },
       "client_strings": {
         "seat": "स्थान {n}",
@@ -3648,7 +3678,12 @@
       "game_logic_rules": "يجلس كل شريكين متقابلين. يفتتح الموزع بمزايدة من لمة إلى سبع لمات فوق الست. يجب أن تتجاوز المزايدة الجديدة قيمة السابقة دون مضاعفة، أو تساويها مع لمات أكثر. تساوي البستوني والسباتي والديناري والكبة ودون حكم 2 و4 و6 و8 و12 نقطة لكل لمة إضافية. للخصوم المضاعفة ولأصحاب العقد إعادة المضاعفة. ينتهي المزاد بثلاثة تمريرات متتالية. أول من سمّى النوع الأخير من الشريكين الفائزين يصبح المصرّح. يبدأ اللاعب إلى يساره، ثم يكشف شريك المصرّح أوراق اليد المكشوفة ليلعبها المصرّح. يجب اتباع النوع إن أمكن. يفوز أعلى حكم، أو أعلى ورقة من نوع البداية إن لم يوجد حكم، ويبدأ الفائز اللمة التالية. عند الوفاء بالعقد تُسجّل جميع اللمات فوق الست تحت الخط. عند الإخفاق يسجّل الخصوم عقوبة النقص فوق الخط. عقوبة عقد لمّة بستوني واحدة لا تتجاوز 100. تُسجّل أوراق الشرف وخلو اليد من الحكم والسلام ومكافآت العقود المضاعفة الناجحة فوق الخط كذلك. الفوز بشوط يتطلب 30 نقطة تحت الخط ثم يُصفّر الرصيدان الجزئيان. أول شريكين يفوزان بشوطين يحصلان على 250 نقطة ربر. يفوز أعلى مجموع نهائي.",
       "game_ui_rules": "اختر مزايدة مميزة عندما يحين دورك. يظهر العقد وعداد الشوط في الأعلى واللمة في الوسط. بعد بداية اللعب تظهر اليد المكشوفة في صف مستقل. وحده المصرّح يستطيع لعب أوراقها المميزة عندما يحين دورها.",
       "tutorial_strings": {
-        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "يفتتح الموزع المزاد. قارن المزايدات بقيمة لماتها. اتبع نوع الورقة في اللعب وفُز بشوطين لنيل مكافأة الربر."
+        "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "يفتتح الموزع المزاد. قارن المزايدات بقيمة لماتها. اتبع نوع الورقة في اللعب وفُز بشوطين لنيل مكافأة الربر.",
+        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "محاولة للحصول على عقد ، ثم الفوز ما يكفي من الحيل للوفاء به. مباراتين الفوز المطاط.",
+        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "اللاعب 2 · 1♥\nعرض افتتاحي واحد يقترح اتخاذ سبع حيل مع الدعوى المسماة كما ترامب.",
+        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "اللاعب 3 · تمرير\nاللاعب التالي يمر. رفع العطاء سيلزم جانبهم بعقد أكثر قيمة.",
+        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "اللاعب 4 · تمرير\nتمريرة أخرى تترك العرض الأصلي قائماً.",
+        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "اللاعب 1 · تمرير\nثالث تمريرة متتالية تغلق المزاد. يحدد العقد الآن الهدف للعب."
       },
       "client_strings": {
         "seat": "المقعد {n}",
@@ -3680,5 +3715,38 @@
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.",
+        "move": {
+          "level": 1,
+          "suit": 3
+        }
+      },
+      {
+        "text": "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.",
+        "move": {
+          "call": "pass"
+        }
+      },
+      {
+        "text": "Player 4 · Pass\nAnother pass leaves the original bid standing.",
+        "move": {
+          "call": "pass"
+        }
+      },
+      {
+        "text": "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.",
+        "move": {
+          "call": "pass"
+        }
+      }
+    ]
   }
 }

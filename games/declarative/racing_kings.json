@@ -4320,7 +4320,11 @@
       "game_ui_rules": "اضغط على قطعة عليها علامة، ثم على مربع وجهة عليه علامة. اضغط على القطعة المختارة مرة أخرى لإلغاء الاختيار. تظل النقلة الأخيرة مميزة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Race your king to the far rank on your side of the board.": "سابق بملكك إلى الصف الأبعد من جهتك."
+        "Race your king to the far rank on your side of the board.": "سابق بملكك إلى الصف الأبعد من جهتك.",
+        "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "الحصول على الملك الخاص بك إلى رتبة النهاية. قبل التقدم ، تحقق من المربعات الوجهة آمنة.",
+        "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "اللاعب 1 · اختر ملك في d1 → انتقل إلى d2\nأحضر الملك إلى الأمام من صف البداية.",
+        "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "اللاعب 2 · اختر ملك في d8 → انتقل إلى c7\nيتقدم الملك المنافس قطرياً ، ويحرز تقدماً أثناء اختيار طريق مختلف.",
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "اللاعب 1 · اختر ملك في d2 → انتقل إلى d3\nتقدم رتبة أخرى. يمكن أن تساعد القطع التي تحمي مربعات الهبوط المستقبلية في الحفاظ على الطريق مفتوحًا."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4364,7 +4368,11 @@
       "game_ui_rules": "Tippe auf eine markierte Figur und danach auf ein markiertes Zielfeld. Erneutes Tippen auf die Figur hebt die Auswahl auf. Der letzte Zug bleibt markiert.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Race your king to the far rank on your side of the board.": "Bringe deinen König vor dem anderen König auf die von dir aus letzte Reihe."
+        "Race your king to the far rank on your side of the board.": "Bringe deinen König vor dem anderen König auf die von dir aus letzte Reihe.",
+        "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "Bringen Sie Ihren König in den Rang. Bevor Sie vorankommen, überprüfen Sie, welche Zielplätze sicher sind.",
+        "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "Spieler 1 · König auf d1 wählen → Nach d2 ziehen\nBringt den König von seiner Startreihe her.",
+        "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "Spieler 2 · König auf d8 wählen → Nach c7 ziehen\nDer gegnerische König schreitet diagonal voran und macht Fortschritte, während er eine andere Route wählt.",
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Spieler 1 · König auf d2 wählen → Nach d3 ziehen\nNoch einen Rang vorrücken. Teile, die zukünftige Landeplätze schützen, können helfen, eine Route offen zu halten."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4408,7 +4416,11 @@
       "game_ui_rules": "Toca una pieza marcada y luego una casilla de destino marcada. Toca de nuevo la pieza elegida para cancelar. La última jugada queda resaltada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Race your king to the far rank on your side of the board.": "Lleva tu rey hasta la fila más lejana de tu lado del tablero."
+        "Race your king to the far rank on your side of the board.": "Lleva tu rey hasta la fila más lejana de tu lado del tablero.",
+        "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "Lleve a su rey a la línea de meta. Antes de avanzar, compruebe qué plazas de destino están a salvo.",
+        "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "Jugador 1 · Elige rey en d1 → Mover a d2\nTrae al rey hacia adelante desde su fila de inicio.",
+        "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "Jugador 2 · Elige rey en d8 → Mover a c7\nEl rey contrario avanza diagonalmente, progresando mientras elige una ruta diferente.",
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Jugador 1 · Elige rey en d2 → Mover a d3\nAvance otro rango. Piezas que protegen los futuros cuadrados de aterrizaje pueden ayudar a mantener una ruta abierta."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4452,7 +4464,11 @@
       "game_ui_rules": "Touchez une pièce marquée, puis une case de destination marquée. Retouchez la pièce choisie pour annuler. Le dernier coup reste surligné.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Race your king to the far rank on your side of the board.": "Amenez votre roi à la rangée la plus éloignée de votre côté."
+        "Race your king to the far rank on your side of the board.": "Amenez votre roi à la rangée la plus éloignée de votre côté.",
+        "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "Amenez votre roi au rang d'arrivée. Avant d'avancer, vérifiez quelles places de destination sont sûres.",
+        "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "Joueur 1 · Choisir roi en d1 → Déplacer en d2\nAmenez le roi de son rang de départ.",
+        "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "Joueur 2 · Choisir roi en d8 → Déplacer en c7\nLe roi adverse avance en diagonale, faisant des progrès tout en choisissant une autre voie.",
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Joueur 1 · Choisir roi en d2 → Déplacer en d3\nAvancez un autre grade. Les pièces qui protègent les futures places d'atterrissage peuvent aider à maintenir une route ouverte."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4496,7 +4512,11 @@
       "game_ui_rules": "निशान लगी गोटी पर टैप करें, फिर निशान लगे खाने पर टैप करें। चयन हटाने के लिए उसी गोटी पर फिर टैप करें। पिछली चाल के खाने उभरे रहते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Race your king to the far rank on your side of the board.": "अपने राजा को अपनी तरफ़ से सबसे दूर की पंक्ति तक पहुँचाएँ।"
+        "Race your king to the far rank on your side of the board.": "अपने राजा को अपनी तरफ़ से सबसे दूर की पंक्ति तक पहुँचाएँ।",
+        "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "अपने राजा को अंतिम रैंक में लाओ। आगे बढ़ने से पहले, जांचें कि कौन से डिलीवरी वर्ग सुरक्षित हैं।",
+        "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "खिलाड़ी 1 · d1 पर राजा चुनें → d2 पर चलें\nराजा को अपनी शुरुआती पंक्ति से आगे ले जाओ।",
+        "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "खिलाड़ी 2 · d8 पर राजा चुनें → c7 पर चलें\nविपरीत राजा डायगोनल रूप से आगे बढ़ता है, एक अलग मार्ग चुनते हुए प्रगति करता है।",
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "खिलाड़ी 1 · d2 पर राजा चुनें → d3 पर चलें\nदूसरे रैंक को आगे बढ़ाएं। भविष्य के लैंडिंग वर्गों की रक्षा करने वाले टुकड़े एक मार्ग को खुला रखने में मदद कर सकते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4540,7 +4560,11 @@
       "game_ui_rules": "Toque numa peça marcada e depois numa casa de destino marcada. Toque novamente na peça escolhida para limpar a seleção. O último lance fica destacado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Race your king to the far rank on your side of the board.": "Leve o seu rei à fileira mais distante do seu lado do tabuleiro."
+        "Race your king to the far rank on your side of the board.": "Leve o seu rei à fileira mais distante do seu lado do tabuleiro.",
+        "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "Leve o seu rei para o posto final. Antes de avançar, verifique quais quadrados de destino são seguros.",
+        "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "Jogador 1 · Selecione rei em d1 → Mover para d2\nTraga o rei para a frente desde a sua linha de partida.",
+        "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "Jogador 2 · Selecione rei em d8 → Mover para c7\nO rei oposto avança diagonalmente, fazendo progresso enquanto escolhe uma rota diferente.",
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "Jogador 1 · Selecione rei em d2 → Mover para d3\nAvancem outra posição. Peças que protegem os futuros quadrados de aterragem podem ajudar a manter uma rota aberta."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4584,7 +4608,11 @@
       "game_ui_rules": "先点击有标记的棋子，再点击有标记的目标格。再次点击选中的棋子可取消选择。上一步走法会保持高亮。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Race your king to the far rank on your side of the board.": "让你的王先到达离己方最远的一行。"
+        "Race your king to the far rank on your side of the board.": "让你的王先到达离己方最远的一行。",
+        "Get your king to the finish rank. Before advancing, check which destination squares are safe.": "让你的国王到终点在前进之前,先检查哪个目的地广场是安全的。",
+        "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.": "玩家 1 · 选择d1的王 → 移到 d2\n国王从头开始 将国王带往前",
+        "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.": "玩家 2 · 选择d8的王 → 移到 c7\n对方国王在对立进取 取得进展 选择不同的路线",
+        "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.": "玩家 1 · 选择d2的王 → 移到 d3\n再升一个军衔保护未来着陆方块的碎片 可以帮助保持航线畅通"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4622,5 +4650,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-racing_kings"
+  "game_addition_request_id_and_secret": "unpublished-example-racing_kings",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get your king to the finish rank. Before advancing, check which destination squares are safe.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select king on d1 → Move to d2\nBring the king forward from its starting row.",
+        "move": {
+          "from": 3,
+          "to": 11,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Select king on d8 → Move to c7\nThe opposing king advances diagonally, making progress while choosing a different route.",
+        "move": {
+          "from": 59,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 1 · Select king on d2 → Move to d3\nAdvance another rank. Pieces that protect future landing squares can help keep a route open.",
+        "move": {
+          "from": 11,
+          "to": 19,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

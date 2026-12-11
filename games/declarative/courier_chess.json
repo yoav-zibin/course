@@ -5751,7 +5751,13 @@
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "شطرنج الساعي, اللعبة الوسيطة التي حكمت اللوحات الألمانية ستة قرون, توسّع الشطرنج إلى 12 عمودًا وتضيف الساعي والرجل والجاسوس والفرز الصغير. يقود لاعبان جيوشًا كاملة على لوحة 12 في 8 ذات خانات متناوبة."
+        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "شطرنج الساعي, اللعبة الوسيطة التي حكمت اللوحات الألمانية ستة قرون, توسّع الشطرنج إلى 12 عمودًا وتضيف الساعي والرجل والجاسوس والفرز الصغير. يقود لاعبان جيوشًا كاملة على لوحة 12 في 8 ذات خانات متناوبة.",
+        "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important.": "كش ملك العدو على لوحة من اثني عشر ملفا. الأقطار الطويلة تجعل الملفات المفتوحة والثغرات ذات أهمية خاصة.",
+        "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "ادفع مربعي c-pawn. المسافة الإضافية لفتح مساحة المطالبات على اللوحة الأوسع.",
+        "Black answers with its c-pawn, blocking White's direct advance on that file.": "يجيب الأسود مع ج-الفرس، ومنع تقدم الأبيض مباشرة على هذا الملف.",
+        "White develops another pawn on the j-file, creating room for the pieces behind it.": "يطور الأبيض بيدق آخر على ملف j ، مما يخلق مساحة للقطع وراءه.",
+        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "الأسود يدفع مربعين d-pawn. تهبط قطريا بجانب c-pawn الأبيض.",
+        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "يلتقط الأبيض من c4 إلى d5. يلتقط البيدق ملفات التغيير ، بحيث يمكن لبيدق محظور التحرك إلى الأمام مرة أخرى عندما يظهر عدو قطريا."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5778,7 +5784,13 @@
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "Kurierschach, das mittelalterliche Spiel, das sechs Jahrhunderte lang die deutschen Bretter beherrschte, verbreitert Schach auf 12 Linien und fügt Kurier, Mann, Schleich und den kleinen Fers hinzu. Zwei Spieler befehligen volle Armeen auf einem 12-mal-8-Brett mit abwechselnden Feldern."
+        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "Kurierschach, das mittelalterliche Spiel, das sechs Jahrhunderte lang die deutschen Bretter beherrschte, verbreitert Schach auf 12 Linien und fügt Kurier, Mann, Schleich und den kleinen Fers hinzu. Zwei Spieler befehligen volle Armeen auf einem 12-mal-8-Brett mit abwechselnden Feldern.",
+        "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important.": "Schachmat den feindlichen König auf einem zwölf-File-Board. Die langen Diagonalen machen geöffnete Dateien und Lücken besonders wichtig.",
+        "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Drücken Sie die c-pawn zwei Quadrate. Die zusätzliche Öffnung Abstand beansprucht Platz auf der breiteren Platine.",
+        "Black answers with its c-pawn, blocking White's direct advance on that file.": "Schwarz antwortet mit seinem c-pawn, Whites direkten Fortschritt auf dieser Akte zu blockieren.",
+        "White develops another pawn on the j-file, creating room for the pieces behind it.": "White entwickelt einen weiteren Bauer auf der j-Datei, der Raum für die dahinter liegenden Stücke schafft.",
+        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "Schwarz drückt die d-pawn zwei Quadrate. Es landet diagonal neben der weißen c-pawn.",
+        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "Weiß fängt von c4 zu d5. Pawn fängt Dateien ändern, so dass ein blockierter Bauer kann sich wieder vorwärts bewegen, wenn ein Feind diagonal erscheint."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5805,7 +5817,13 @@
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "El ajedrez del correo, el juego medieval que reinó en los tableros alemanes durante seis siglos, ensancha el ajedrez a 12 columnas y añade el correo, el hombre, el espía y el pequeño alferza. Dos jugadores comandan ejércitos completos en un tablero de 12 por 8 de casillas alternas."
+        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "El ajedrez del correo, el juego medieval que reinó en los tableros alemanes durante seis siglos, ensancha el ajedrez a 12 columnas y añade el correo, el hombre, el espía y el pequeño alferza. Dos jugadores comandan ejércitos completos en un tablero de 12 por 8 de casillas alternas.",
+        "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important.": "Mate al rey enemigo en un tablero de doce archivos. Las diagonales largas hacen que los archivos abiertos y los huecos sean especialmente importantes.",
+        "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "La distancia de apertura extra reclama espacio en el tablero más amplio.",
+        "Black answers with its c-pawn, blocking White's direct advance on that file.": "El negro responde con su bostezo c, bloqueando el avance directo de White en ese archivo.",
+        "White develops another pawn on the j-file, creating room for the pieces behind it.": "White desarrolla otro peón en el archivo j, creando espacio para las piezas detrás de él.",
+        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "El negro empuja el p-p-p-d dos cuadrados. Aterriza diagonalmente al lado del p-p-p-c-blanco.",
+        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "Capturas blancas de c4 a d5. Peón captura archivos de cambio, por lo que un peón bloqueado puede moverse hacia adelante de nuevo cuando un enemigo aparece diagonalmente."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5832,7 +5850,13 @@
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "Les échecs du courrier, le jeu médiéval qui régna sur les plateaux allemands pendant six siècles, élargissent les échecs à 12 colonnes et ajoutent le courrier, l'homme, l'espion et le petit fers. Deux joueurs commandent des armées complètes sur un plateau de 12 sur 8 aux cases alternées."
+        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "Les échecs du courrier, le jeu médiéval qui régna sur les plateaux allemands pendant six siècles, élargissent les échecs à 12 colonnes et ajoutent le courrier, l'homme, l'espion et le petit fers. Deux joueurs commandent des armées complètes sur un plateau de 12 sur 8 aux cases alternées.",
+        "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important.": "Vérifiez le roi ennemi sur une planche à douze fichiers. Les longues diagonales rendent les fichiers ouverts et les lacunes particulièrement importantes.",
+        "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Poussez le c-pawn deux carrés. La distance d'ouverture supplémentaire réclame de l'espace sur le tableau plus large.",
+        "Black answers with its c-pawn, blocking White's direct advance on that file.": "Black répond avec son c-pawn, bloquant l'avance directe de White sur ce fichier.",
+        "White develops another pawn on the j-file, creating room for the pieces behind it.": "White développe un autre pion sur le fichier j, créant de la place pour les pièces derrière.",
+        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "Le noir pousse le d-pawn deux carrés. Il atterrit en diagonale à côté du c-pawn blanc.",
+        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "Les captures blanches de c4 à d5. Pawn capture des fichiers de changement, de sorte qu'un pion bloqué peut avancer à nouveau quand un ennemi apparaît diagonalement."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5859,7 +5883,13 @@
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "कूरियर शतरंज, वह मध्यकालीन खेल जो छह शताब्दियों तक जर्मन बोर्डों पर राज करता रहा, शतरंज को 12 फ़ाइलों तक चौड़ा करता है और कूरियर, मान, श्लाइख और छोटे फ़र्स को जोड़ता है। दो खिलाड़ी 12 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "कूरियर शतरंज, वह मध्यकालीन खेल जो छह शताब्दियों तक जर्मन बोर्डों पर राज करता रहा, शतरंज को 12 फ़ाइलों तक चौड़ा करता है और कूरियर, मान, श्लाइख और छोटे फ़र्स को जोड़ता है। दो खिलाड़ी 12 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important.": "दुश्मन राजा को बारह फ़ाइल बोर्ड पर चेक करें. लंबे आकार के पत्तेों को खासकर महत्वपूर्ण बना देते हैं.",
+        "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "C-plol दो वर्ग को दबाएँ. अतिरिक्त दूरी का दावा है कि व्यापक बोर्ड पर स्थान है.",
+        "Black answers with its c-pawn, blocking White's direct advance on that file.": "ब्लैक उत्तर उनके Caphs के साथ, सफेद के सीधे आगे उस फ़ाइल पर.",
+        "White develops another pawn on the j-file, creating room for the pieces behind it.": "सफेद पैदल एक अन्य पैदल को J- फ़ाइल पर डालता है, उसके पीछे के टुकड़ों के लिए कमरा बनाता है.",
+        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "काला दो वर्ग को ढकेलता है. यह देश सफेद सफेद समुद्री जलसा के बगल में है.",
+        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "C4 से D5 तक सफेद कैप्चर करता है. P आयत 4 से D5. Prol फ़ाइलों को कैप्चर करता है, इसलिए एक बंद पैदल फिर से आगे बढ़ सकता है जब दुश्मनी दिखायी देता है."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5886,7 +5916,13 @@
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "O xadrez do correio, o jogo medieval que reinou nos tabuleiros alemães por seis séculos, alarga o xadrez para 12 colunas e acrescenta o correio, o homem, o espião e o pequeno fers. Dois jogadores comandam exércitos completos num tabuleiro de 12 por 8 de casas alternadas."
+        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "O xadrez do correio, o jogo medieval que reinou nos tabuleiros alemães por seis séculos, alarga o xadrez para 12 colunas e acrescenta o correio, o homem, o espião e o pequeno fers. Dois jogadores comandam exércitos completos num tabuleiro de 12 por 8 de casas alternadas.",
+        "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important.": "Checkmate o rei inimigo em uma placa de doze arquivos. As longas diagonais fazem arquivos abertos e lacunas especialmente importantes.",
+        "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Empurre o c-pawn dois quadrados. A distância extra de abertura reivindica espaço na placa mais ampla.",
+        "Black answers with its c-pawn, blocking White's direct advance on that file.": "Preto responde com o seu c-pawn, bloqueando o avanço directo do White sobre aquele arquivo.",
+        "White develops another pawn on the j-file, creating room for the pieces behind it.": "White desenvolve outro peão no arquivo j, criando espaço para as peças atrás dele.",
+        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "Preto empurra o peão-d dois quadrados. Aterriza diagonalmente ao lado do peão-c branco.",
+        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "Capturas brancas de c4 para d5. Peão capturas mudar arquivos, para que um peão bloqueado pode avançar novamente quando um inimigo aparece diagonalmente."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5913,7 +5949,13 @@
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "信使棋是在德国棋盘上风行六个世纪的中世纪棋类,它把国际象棋扩展到 12 条纵线,并加入了信使、武士、间谍和小小的象后(fers)。 两名玩家在 12 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "Courier Chess, the medieval game that ruled German boards for six centuries, widens chess to 12 files and adds the courier, the mann, the schleich and the little fers. Two players command full armies on an 12 by 8 board of alternating squares.": "信使棋是在德国棋盘上风行六个世纪的中世纪棋类,它把国际象棋扩展到 12 条纵线,并加入了信使、武士、间谍和小小的象后(fers)。 两名玩家在 12 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important.": "将敌国国王在十二页板上进行检查。 长的对角线使打开的文件和空白变得特别重要 。",
+        "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "推开C -bawn两个方形 额外的开口距离要求空间在更大的板上",
+        "Black answers with its c-pawn, blocking White's direct advance on that file.": "黑人用C -bawn回答 阻止White直接推进那份文件",
+        "White develops another pawn on the j-file, creating room for the pieces behind it.": "白的在J文件上又开发了另一个棋子 给后面的碎片创造空间",
+        "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.": "黑色将 d-bawn 推向两个方形。 它在白色 c-bawn 旁边的对角 。",
+        "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.": "白捕获从 C4 到 d5. 。 虾捕获会改变文件, 这样被封住的当面可以再次移动 当敌人出现对角时 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5934,5 +5976,52 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-courier_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-courier_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the enemy king on a twelve-file board. The long diagonals make opened files and gaps especially important."
+      },
+      {
+        "text": "Push the c-pawn two squares. The extra opening distance claims space on the wider board.",
+        "move": {
+          "from": 14,
+          "to": 38,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black answers with its c-pawn, blocking White's direct advance on that file.",
+        "move": {
+          "from": 74,
+          "to": 50,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White develops another pawn on the j-file, creating room for the pieces behind it.",
+        "move": {
+          "from": 21,
+          "to": 33,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black pushes the d-pawn two squares. It lands diagonally next to the white c-pawn.",
+        "move": {
+          "from": 75,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White captures from c4 to d5. Pawn captures change files, so a blocked pawn can move forward again when an enemy appears diagonally.",
+        "move": {
+          "from": 38,
+          "to": 51,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

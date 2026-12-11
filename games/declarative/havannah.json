@@ -2170,7 +2170,10 @@
       "game_ui_rules": "Coloca piedras por turnos. Conecta dos esquinas, toca tres bordes o rodea una zona para ganar.",
       "tutorial_strings": {
         "Havannah": "Havannah",
-        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "Coloca piedras por turnos. Conecta dos esquinas, toca tres bordes o rodea una zona para ganar."
+        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "Coloca piedras por turnos. Conecta dos esquinas, toca tres bordes o rodea una zona para ganar.",
+        "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Jugador 1\nColoca la primera piedra para iniciar una conexión. Una sola piedra puede soportar varias rutas posibles.",
+        "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "Jugador 2\nEl oponente reclama un espacio vecino, cortando una dirección.",
+        "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Jugador 1\nColoca otra piedra para extender tu posición. Mantén disponibles rutas alternativas si el oponente bloquea la más corta."
       },
       "client_strings": {
         "finished": "Partida terminada",
@@ -2211,7 +2214,10 @@
       "game_ui_rules": "Posez des pierres à tour de rôle. Reliez deux coins, touchez trois bords ou entourez une zone pour gagner.",
       "tutorial_strings": {
         "Havannah": "Havannah",
-        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "Posez des pierres à tour de rôle. Reliez deux coins, touchez trois bords ou entourez une zone pour gagner."
+        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "Posez des pierres à tour de rôle. Reliez deux coins, touchez trois bords ou entourez une zone pour gagner.",
+        "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Joueur 1\nPlacez la première pierre pour commencer une connexion. Une seule pierre peut supporter plusieurs itinéraires possibles.",
+        "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "Joueur 2\nL'adversaire revendique un espace voisin, coupant une direction.",
+        "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Joueur 1\nPlacez une autre pierre pour prolonger votre position. Gardez d'autres itinéraires disponibles si l'adversaire bloque le plus court."
       },
       "client_strings": {
         "finished": "Partie terminée",
@@ -2252,7 +2258,10 @@
       "game_ui_rules": "Setzt abwechselnd Steine. Verbinde zwei Ecken, berühre drei Ränder oder umschließe ein Gebiet, um zu gewinnen.",
       "tutorial_strings": {
         "Havannah": "Havannah",
-        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "Setzt abwechselnd Steine. Verbinde zwei Ecken, berühre drei Ränder oder umschließe ein Gebiet, um zu gewinnen."
+        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "Setzt abwechselnd Steine. Verbinde zwei Ecken, berühre drei Ränder oder umschließe ein Gebiet, um zu gewinnen.",
+        "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Spieler 1\nPlatzieren Sie den ersten Stein, um eine Verbindung zu starten. Ein einzelner Stein kann mehrere mögliche Routen unterstützen.",
+        "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "Spieler 2\nDer Gegner behauptet einen benachbarten Raum, eine Richtung abschneidend.",
+        "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Spieler 1\nPlatzieren Sie einen anderen Stein, um Ihre Position zu erweitern. Halten Sie alternative Routen verfügbar, wenn der Gegner die kürzeste blockiert."
       },
       "client_strings": {
         "finished": "Spiel beendet",
@@ -2293,7 +2302,10 @@
       "game_ui_rules": "Coloque pedras alternadamente. Ligue dois cantos, toque três bordas ou cerque uma área para vencer.",
       "tutorial_strings": {
         "Havannah": "Havannah",
-        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "Coloque pedras alternadamente. Ligue dois cantos, toque três bordas ou cerque uma área para vencer."
+        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "Coloque pedras alternadamente. Ligue dois cantos, toque três bordas ou cerque uma área para vencer.",
+        "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Jogador 1\nColoque a primeira pedra para iniciar uma conexão. Uma única pedra pode suportar várias rotas possíveis.",
+        "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "Jogador 2\nO oponente reivindica um espaço vizinho, cortando uma direção.",
+        "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Jogador 1\nColoque outra pedra para estender sua posição. Mantenha rotas alternadas disponíveis se o adversário bloquear a mais curta."
       },
       "client_strings": {
         "finished": "Partida encerrada",
@@ -2334,7 +2346,10 @@
       "game_ui_rules": "轮流放置棋子。连接两个角、接触三个边，或围住一片区域即可获胜。",
       "tutorial_strings": {
         "Havannah": "哈瓦纳",
-        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "轮流放置棋子。连接两个角、接触三个边，或围住一片区域即可获胜。"
+        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "轮流放置棋子。连接两个角、接触三个边，或围住一片区域即可获胜。",
+        "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "玩家 1\n选择第一个开始连接的石头。 单个石头可以支持几种可能的路径 。",
+        "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "玩家 2\n对手声称有邻接空间 切断了一处方向",
+        "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "玩家 1\n选择另一块石头以扩展位置。 如果对手截断最短的, 则保留备用路线 。"
       },
       "client_strings": {
         "finished": "游戏结束",
@@ -2375,7 +2390,10 @@
       "game_ui_rules": "बारी-बारी से पत्थर रखें। दो कोने जोड़ें, तीन किनारे छुएँ या किसी क्षेत्र को घेरें।",
       "tutorial_strings": {
         "Havannah": "हवन्ना",
-        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "बारी-बारी से पत्थर रखें। दो कोने जोड़ें, तीन किनारे छुएँ या किसी क्षेत्र को घेरें।"
+        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "बारी-बारी से पत्थर रखें। दो कोने जोड़ें, तीन किनारे छुएँ या किसी क्षेत्र को घेरें।",
+        "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "खिलाड़ी 1\nएक कनेक्शन शुरू करने के लिए पहला पत्थर रखें। एक ही पत्थर कई संभावित मार्गों का समर्थन कर सकता है।",
+        "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "खिलाड़ी 2\nविरोधी एक पड़ोसी स्थान का दावा करता है, एक दिशा में कटौती करता है।",
+        "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "खिलाड़ी 1\nअपनी स्थिति बढ़ाने के लिए एक और पत्थर रखें। विकल्प मार्ग उपलब्ध रखें यदि विरोधी सबसे छोटा ब्लॉक करता है।"
       },
       "client_strings": {
         "finished": "खेल समाप्त",
@@ -2416,7 +2434,10 @@
       "game_ui_rules": "ضعوا الأحجار بالتناوب. صِل زاويتين أو المس ثلاثة حواف أو أحط بمنطقة للفوز.",
       "tutorial_strings": {
         "Havannah": "هافانا",
-        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "ضعوا الأحجار بالتناوب. صِل زاويتين أو المس ثلاثة حواف أو أحط بمنطقة للفوز."
+        "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.": "ضعوا الأحجار بالتناوب. صِل زاويتين أو المس ثلاثة حواف أو أحط بمنطقة للفوز.",
+        "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "اللاعب 1\nضع الحجر الأول لبدء الاتصال. يمكن أن يدعم حجر واحد عدة طرق ممكنة.",
+        "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "اللاعب 2\nالخصم يدعي مساحة مجاورة، وقطع اتجاه واحد.",
+        "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "اللاعب 1\nضع حجرًا آخر لتمديد موقعك. حافظ على طرق بديلة متاحة إذا كان الخصم يمنع أقصر واحد."
       },
       "client_strings": {
         "finished": "انتهت اللعبة",
@@ -2450,5 +2471,31 @@
         "title": "هافانا"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Take turns placing stones on the hexagonal board. Connect two corners for a bridge, three board edges for a fork, or surround an enclosed region for a ring. The first player to make any one of these shapes wins.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.",
+        "move": {
+          "cell": 16
+        }
+      },
+      {
+        "text": "Player 2\nThe opponent claims a neighboring space, cutting off one direction.",
+        "move": {
+          "cell": 15
+        }
+      },
+      {
+        "text": "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.",
+        "move": {
+          "cell": 17
+        }
+      }
+    ]
   }
 }

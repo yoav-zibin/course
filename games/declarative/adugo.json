@@ -3057,7 +3057,10 @@
         "How to play": "Cómo jugar",
         "The black jaguar starts in the centre of the board; the 14 white dogs fill the half away from the triangular point. The dog player moves first, stepping one dog along a line.": "El jaguar negro empieza en el centro del tablero; los 14 perros blancos ocupan la mitad opuesta al punto triangular. El jugador de los perros mueve primero, desplazando un perro por una línea.",
         "The jaguar steps along the lines too, and captures a dog by leaping over it to the empty point beyond. It may keep leaping in the same turn, or stop whenever it wishes.": "El jaguar también se desplaza por las líneas y captura un perro saltando sobre él hasta el punto vacío que hay más allá. Puede seguir saltando en el mismo turno o detenerse cuando quiera.",
-        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "El jaguar gana capturando cinco perros. Los perros ganan rodeando al jaguar hasta dejarlo sin movimiento. Si pasan 300 jugadas sin ganador, la partida es un empate."
+        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "El jaguar gana capturando cinco perros. Los perros ganan rodeando al jaguar hasta dejarlo sin movimiento. Si pasan 300 jugadas sin ganador, la partida es un empate.",
+        "Player 1 · Select dog at point 12 → Move to point 17. Advance one dog along a line to narrow the jaguar’s routes. Check the landing space beyond each dog before moving it. Dogs captured: 0 of 5.": "Jugador 1 · Elegir perro en el punto 12 → Mover al punto 17. Avanzar un perro a lo largo de una línea para estrechar las rutas del jaguar. Compruebe el espacio de aterrizaje más allá de cada perro antes de moverlo. Perros capturados: 0 de 5.",
+        "Player 2 · Select jaguar at point 13 → Jump to point 21 and capture. The jaguar can jump this dog because the landing point is empty. That is the first of five captures it needs. Dogs captured: 1 of 5.": "Jugador 2 · Elegir jaguar en el punto 13 → Saltar al punto 21 y capturar. El jaguar puede saltar este perro porque el punto de aterrizaje está vacío. Es la primera de cinco capturas que necesita. Perros capturados: 1 de 5.",
+        "Player 1 · Select dog at point 8 → Move to point 13. The dogs win by surrounding the jaguar so it cannot move.": "Jugador 1 · Elegir perro en el punto 8 → Mover al punto 13. Los perros ganan rodeando al jaguar hasta dejarlo sin movimiento."
       },
       "client_strings": {
         "dogs_captured": "Perros capturados: {count} de 5",
@@ -3118,7 +3121,10 @@
         "How to play": "Comment jouer",
         "The black jaguar starts in the centre of the board; the 14 white dogs fill the half away from the triangular point. The dog player moves first, stepping one dog along a line.": "Le jaguar noir commence au centre du plateau ; les 14 chiens blancs occupent la moitié opposée à la pointe triangulaire. Le joueur des chiens joue en premier, en déplaçant un chien le long d'une ligne.",
         "The jaguar steps along the lines too, and captures a dog by leaping over it to the empty point beyond. It may keep leaping in the same turn, or stop whenever it wishes.": "Le jaguar se déplace aussi le long des lignes et capture un chien en sautant par-dessus jusqu'au point libre situé juste au-delà. Il peut continuer à sauter pendant le même tour, ou s'arrêter quand il le souhaite.",
-        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "Le jaguar gagne en capturant cinq chiens. Les chiens gagnent en encerclant le jaguar jusqu'à l'immobiliser. Si 300 coups passent sans vainqueur, la partie est nulle."
+        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "Le jaguar gagne en capturant cinq chiens. Les chiens gagnent en encerclant le jaguar jusqu'à l'immobiliser. Si 300 coups passent sans vainqueur, la partie est nulle.",
+        "Player 1 · Select dog at point 12 → Move to point 17. Advance one dog along a line to narrow the jaguar’s routes. Check the landing space beyond each dog before moving it. Dogs captured: 0 of 5.": "Joueur 1 · Choisir le chien au point 12 → Aller au point 17. Avancez un chien le long d'une ligne pour réduire les routes de jaguar. Vérifiez l'espace d'atterrissage au-delà de chaque chien avant de le déplacer. Chiens capturés : 0 sur 5.",
+        "Player 2 · Select jaguar at point 13 → Jump to point 21 and capture. The jaguar can jump this dog because the landing point is empty. That is the first of five captures it needs. Dogs captured: 1 of 5.": "Joueur 2 · Choisir le jaguar au point 13 → Sauter au point 21 et capturer. Le jaguar peut sauter ce chien parce que le point d'atterrissage est vide. C'est la première des cinq captures dont il a besoin. Chiens capturés : 1 sur 5.",
+        "Player 1 · Select dog at point 8 → Move to point 13. The dogs win by surrounding the jaguar so it cannot move.": "Joueur 1 · Choisir le chien au point 8 → Aller au point 13. Les chiens gagnent en encerclant le jaguar jusqu'à l'immobiliser."
       },
       "client_strings": {
         "dogs_captured": "Chiens capturés : {count} sur 5",
@@ -3179,7 +3185,10 @@
         "How to play": "So wird gespielt",
         "The black jaguar starts in the centre of the board; the 14 white dogs fill the half away from the triangular point. The dog player moves first, stepping one dog along a line.": "Der schwarze Jaguar startet in der Mitte des Bretts; die 14 weißen Hunde füllen die der Dreiecksspitze abgewandte Hälfte. Der Hundespieler zieht zuerst und bewegt einen Hund entlang einer Linie.",
         "The jaguar steps along the lines too, and captures a dog by leaping over it to the empty point beyond. It may keep leaping in the same turn, or stop whenever it wishes.": "Der Jaguar zieht ebenfalls entlang der Linien und schlägt einen Hund, indem er über ihn auf den leeren Punkt direkt dahinter springt. Er darf im selben Zug weiterspringen oder jederzeit aufhören.",
-        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "Der Jaguar gewinnt, indem er fünf Hunde schlägt. Die Hunde gewinnen, indem sie den Jaguar so umstellen, dass er nicht mehr ziehen kann. Vergehen 300 Züge ohne Sieger, ist das Spiel unentschieden."
+        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "Der Jaguar gewinnt, indem er fünf Hunde schlägt. Die Hunde gewinnen, indem sie den Jaguar so umstellen, dass er nicht mehr ziehen kann. Vergehen 300 Züge ohne Sieger, ist das Spiel unentschieden.",
+        "Player 1 · Select dog at point 12 → Move to point 17. Advance one dog along a line to narrow the jaguar’s routes. Check the landing space beyond each dog before moving it. Dogs captured: 0 of 5.": "Spieler 1 · Hund auf Punkt 12 auswählen → Auf Punkt 17 ziehen. Vorrücken Sie einen Hund entlang einer Linie, um die Jaguar-Routen zu verengen. Überprüfen Sie den Landeplatz über jeden Hund hinaus, bevor Sie ihn bewegen. Geschlagene Hunde: 0 von 5.",
+        "Player 2 · Select jaguar at point 13 → Jump to point 21 and capture. The jaguar can jump this dog because the landing point is empty. That is the first of five captures it needs. Dogs captured: 1 of 5.": "Spieler 2 · Jaguar auf Punkt 13 auswählen → Auf Punkt 21 springen und fangen. Der Jaguar kann diesen Hund springen, weil der Landepunkt leer ist. Das ist der erste von fünf Fangen, den er braucht. Geschlagene Hunde: 1 von 5.",
+        "Player 1 · Select dog at point 8 → Move to point 13. The dogs win by surrounding the jaguar so it cannot move.": "Spieler 1 · Hund auf Punkt 8 auswählen → Auf Punkt 13 ziehen. Die Hunde gewinnen, indem sie den Jaguar so umstellen, dass er nicht mehr ziehen kann."
       },
       "client_strings": {
         "dogs_captured": "Geschlagene Hunde: {count} von 5",
@@ -3240,7 +3249,10 @@
         "How to play": "Como jogar",
         "The black jaguar starts in the centre of the board; the 14 white dogs fill the half away from the triangular point. The dog player moves first, stepping one dog along a line.": "A onça preta começa no centro do tabuleiro; os 14 cachorros brancos ocupam a metade oposta à ponta triangular. O jogador dos cachorros joga primeiro, movendo um cachorro por uma linha.",
         "The jaguar steps along the lines too, and captures a dog by leaping over it to the empty point beyond. It may keep leaping in the same turn, or stop whenever it wishes.": "A onça também se move pelas linhas e captura um cachorro pulando sobre ele até o ponto vazio logo além. Ela pode continuar pulando no mesmo turno ou parar quando quiser.",
-        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "A onça vence capturando cinco cachorros. Os cachorros vencem cercando a onça até ela não poder se mover. Se passarem 300 jogadas sem vencedor, o jogo é um empate."
+        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "A onça vence capturando cinco cachorros. Os cachorros vencem cercando a onça até ela não poder se mover. Se passarem 300 jogadas sem vencedor, o jogo é um empate.",
+        "Player 1 · Select dog at point 12 → Move to point 17. Advance one dog along a line to narrow the jaguar’s routes. Check the landing space beyond each dog before moving it. Dogs captured: 0 of 5.": "Jogador 1 · Selecionar cachorro no ponto 12 → Mover para o ponto 17. Avançar um cão ao longo de uma linha para estreitar as rotas Jaguar. Verifique o espaço de aterragem além de cada cão antes de movê-lo. Cachorros capturados: 0 de 5.",
+        "Player 2 · Select jaguar at point 13 → Jump to point 21 and capture. The jaguar can jump this dog because the landing point is empty. That is the first of five captures it needs. Dogs captured: 1 of 5.": "Jogador 2 · Selecionar onça no ponto 13 → Saltar para o ponto 21 e capturar. O jaguar pode saltar este cão porque o ponto de aterragem está vazio. Cachorros capturados: 1 de 5.",
+        "Player 1 · Select dog at point 8 → Move to point 13. The dogs win by surrounding the jaguar so it cannot move.": "Jogador 1 · Selecionar cachorro no ponto 8 → Mover para o ponto 13. Os cachorros vencem cercando a onça até ela não poder se mover."
       },
       "client_strings": {
         "dogs_captured": "Cachorros capturados: {count} de 5",
@@ -3301,7 +3313,10 @@
         "How to play": "玩法说明",
         "The black jaguar starts in the centre of the board; the 14 white dogs fill the half away from the triangular point. The dog player moves first, stepping one dog along a line.": "黑色美洲豹从棋盘中央开始；14 只白犬占据远离三角形尖端的那一半棋盘。犬方先行，沿线移动一只犬。",
         "The jaguar steps along the lines too, and captures a dog by leaping over it to the empty point beyond. It may keep leaping in the same turn, or stop whenever it wishes.": "美洲豹也沿线移动，并通过跳过一只犬落到其后紧邻的空点来捕食它。它可以在同一回合继续跳跃，也可以随时停下。",
-        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "美洲豹捕获五只犬即获胜。犬方把美洲豹围困到无法移动即获胜。如果 300 步之后仍无胜者，则为平局。"
+        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "美洲豹捕获五只犬即获胜。犬方把美洲豹围困到无法移动即获胜。如果 300 步之后仍无胜者，则为平局。",
+        "Player 1 · Select dog at point 12 → Move to point 17. Advance one dog along a line to narrow the jaguar’s routes. Check the landing space beyond each dog before moving it. Dogs captured: 0 of 5.": "玩家 1 · 选择第 12 点的猎犬 → 移动到第 17 点. 这条狗沿着一条线前进,以缩小美洲豹路线。 检查每条狗的着陆空间,然后移动。 这条狗在移动前必须先检查每条狗的着陆空间。 这条狗的着陆空间是一条长线,以缩小美洲豹的路线。 已捕获的犬：0/5.",
+        "Player 2 · Select jaguar at point 13 → Jump to point 21 and capture. The jaguar can jump this dog because the landing point is empty. That is the first of five captures it needs. Dogs captured: 1 of 5.": "玩家 2 · 选择第 13 点的美洲豹 → 跳到第 21 点并吃子. 美洲豹可以跳过这条狗 因为着陆点是空的 这是它需要的五个捕捉中的第一个 已捕获的犬：1/5.",
+        "Player 1 · Select dog at point 8 → Move to point 13. The dogs win by surrounding the jaguar so it cannot move.": "玩家 1 · 选择第 8 点的猎犬 → 移动到第 13 点. 犬方把美洲豹围困到无法移动即获胜。"
       },
       "client_strings": {
         "dogs_captured": "已捕获的犬：{count}/5",
@@ -3362,7 +3377,10 @@
         "How to play": "कैसे खेलें",
         "The black jaguar starts in the centre of the board; the 14 white dogs fill the half away from the triangular point. The dog player moves first, stepping one dog along a line.": "काला जगुआर बोर्ड के केंद्र से शुरू होता है; 14 सफेद कुत्ते त्रिकोणीय नोक से दूर वाला आधा हिस्सा भरते हैं। कुत्तों वाला खिलाड़ी पहले चलता है और एक कुत्ते को रेखा के साथ चलाता है।",
         "The jaguar steps along the lines too, and captures a dog by leaping over it to the empty point beyond. It may keep leaping in the same turn, or stop whenever it wishes.": "जगुआर भी रेखाओं के साथ चलता है और किसी कुत्ते के ऊपर से छलांग लगाकर उसके ठीक आगे वाले खाली बिंदु पर उतरकर उसे पकड़ता है। वह उसी बारी में छलांग जारी रख सकता है या जब चाहे रुक सकता है।",
-        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "जगुआर पाँच कुत्ते पकड़कर जीतता है। कुत्ते जगुआर को घेरकर इतना बेबस करके जीतते हैं कि वह हिल ही न सके। यदि 300 चालों के बाद भी कोई विजेता न हो, तो खेल बराबरी पर समाप्त होता है।"
+        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "जगुआर पाँच कुत्ते पकड़कर जीतता है। कुत्ते जगुआर को घेरकर इतना बेबस करके जीतते हैं कि वह हिल ही न सके। यदि 300 चालों के बाद भी कोई विजेता न हो, तो खेल बराबरी पर समाप्त होता है।",
+        "Player 1 · Select dog at point 12 → Move to point 17. Advance one dog along a line to narrow the jaguar’s routes. Check the landing space beyond each dog before moving it. Dogs captured: 0 of 5.": "खिलाड़ी 1 · बिंदु 12 का कुत्ता चुनें → बिंदु 17 पर जाएँ. एक कुत्ता के साथ एक रेखा पर ले जाता है कि वह जा रहा है, गॉर के मार्ग को तोड़ सकता है । पकड़े गए कुत्ते: 5 में से 0.",
+        "Player 2 · Select jaguar at point 13 → Jump to point 21 and capture. The jaguar can jump this dog because the landing point is empty. That is the first of five captures it needs. Dogs captured: 1 of 5.": "खिलाड़ी 2 · बिंदु 13 का जैगुआर चुनें → बिंदु 21 पर छलाँग लगाकर पकड़ें. यह पाँचों में से पहला है जो उसे पकड़ने की ज़रूरत है । पकड़े गए कुत्ते: 5 में से 1.",
+        "Player 1 · Select dog at point 8 → Move to point 13. The dogs win by surrounding the jaguar so it cannot move.": "खिलाड़ी 1 · बिंदु 8 का कुत्ता चुनें → बिंदु 13 पर जाएँ. कुत्ते जगुआर को घेरकर इतना बेबस करके जीतते हैं कि वह हिल ही न सके।"
       },
       "client_strings": {
         "dogs_captured": "पकड़े गए कुत्ते: 5 में से {count}",
@@ -3423,7 +3441,10 @@
         "How to play": "طريقة اللعب",
         "The black jaguar starts in the centre of the board; the 14 white dogs fill the half away from the triangular point. The dog player moves first, stepping one dog along a line.": "يبدأ اليغور الأسود في وسط اللوحة؛ وتملأ الكلاب البيضاء الأربعة عشر النصف البعيد عن الطرف المثلث. يلعب لاعب الكلاب أولًا، ويحرّك كلبًا واحدًا على طول خط.",
         "The jaguar steps along the lines too, and captures a dog by leaping over it to the empty point beyond. It may keep leaping in the same turn, or stop whenever it wishes.": "يتحرك اليغور أيضًا على طول الخطوط، ويأسر كلبًا بالقفز فوقه إلى النقطة الفارغة التي تليه مباشرة. ويمكنه مواصلة القفز في الدور نفسه، أو التوقف متى شاء.",
-        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "يفوز اليغور بأسر خمسة كلاب. وتفوز الكلاب بمحاصرة اليغور حتى لا يستطيع التحرك. وإذا مرّت 300 نقلة دون فائز، تنتهي اللعبة بالتعادل."
+        "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw.": "يفوز اليغور بأسر خمسة كلاب. وتفوز الكلاب بمحاصرة اليغور حتى لا يستطيع التحرك. وإذا مرّت 300 نقلة دون فائز، تنتهي اللعبة بالتعادل.",
+        "Player 1 · Select dog at point 12 → Move to point 17. Advance one dog along a line to narrow the jaguar’s routes. Check the landing space beyond each dog before moving it. Dogs captured: 0 of 5.": "اللاعب 1 · اختر الكلب عند النقطة 12 → تحرّك إلى النقطة 17. تقدم كلب واحد على طول خط لتضييق طرق جاكوار. تحقق من مساحة الهبوط وراء كل كلب قبل تحريكه. الكلاب المأسورة: 0 من 5.",
+        "Player 2 · Select jaguar at point 13 → Jump to point 21 and capture. The jaguar can jump this dog because the landing point is empty. That is the first of five captures it needs. Dogs captured: 1 of 5.": "اللاعب 2 · اختر اليغور عند النقطة 13 → اقفز إلى النقطة 21 للأسر. يمكن أن يقفز الجاغوار هذا الكلب لأن نقطة الهبوط فارغة. هذا هو الأول من خمسة يلتقط أنه يحتاج. الكلاب المأسورة: 1 من 5.",
+        "Player 1 · Select dog at point 8 → Move to point 13. The dogs win by surrounding the jaguar so it cannot move.": "اللاعب 1 · اختر الكلب عند النقطة 8 → تحرّك إلى النقطة 13. وتفوز الكلاب بمحاصرة اليغور حتى لا يستطيع التحرك."
       },
       "client_strings": {
         "dogs_captured": "الكلاب المأسورة: {count} من 5",
@@ -3476,5 +3497,33 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-adugo"
+  "game_addition_request_id_and_secret": "unpublished-example-adugo",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The jaguar wins by capturing five dogs. The dogs win by surrounding the jaguar so it cannot move. If 300 moves pass with no winner, the game is a draw."
+      },
+      {
+        "text": "Player 1 · Select dog at point 12 → Move to point 17. Advance one dog along a line to narrow the jaguar’s routes. Check the landing space beyond each dog before moving it. Dogs captured: 0 of 5.",
+        "move": {
+          "from": 11,
+          "to": 16
+        }
+      },
+      {
+        "text": "Player 2 · Select jaguar at point 13 → Jump to point 21 and capture. The jaguar can jump this dog because the landing point is empty. That is the first of five captures it needs. Dogs captured: 1 of 5.",
+        "move": {
+          "from": 12,
+          "to": 20
+        }
+      },
+      {
+        "text": "Player 1 · Select dog at point 8 → Move to point 13. The dogs win by surrounding the jaguar so it cannot move.",
+        "move": {
+          "from": 7,
+          "to": 12
+        }
+      }
+    ]
+  }
 }

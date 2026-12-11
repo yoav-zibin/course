@@ -1,0 +1,86 @@
+{
+  "game_id": "7490fc55-5f88-4c05-ac55-f976b024555b",
+  "name": "Carcassonne: The River",
+  "server_code_sha256": "7c6bcb04c5e9ecb525b621c08ba511f565be8557d90cb16cbbad1c1fe5b3595b",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Build connected features for points while placing the river tiles legally."
+      },
+      {
+        "text": "Extend the river and place a follower on the tile's city. That follower can score when the city is completed.",
+        "move": {
+          "action": 0,
+          "row": 3,
+          "col": 2,
+          "rot": 0,
+          "meeple": 1
+        }
+      },
+      {
+        "text": "The opponent extends the shared map without committing a follower. Keeping followers in reserve preserves later choices.",
+        "move": {
+          "action": 0,
+          "row": 3,
+          "col": 1,
+          "rot": 0,
+          "meeple": 0
+        }
+      },
+      {
+        "text": "Place the next tile with a rotation that matches its neighbors. All touching edges must fit, even when only one feature is your scoring target.",
+        "move": {
+          "action": 0,
+          "row": 2,
+          "col": 2,
+          "rot": 2,
+          "meeple": 0
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Build connected features for points while placing the river tiles legally.": "بناء ميزات متصلة للنقاط أثناء وضع بلاط النهر بشكل قانوني.",
+      "Extend the river and place a follower on the tile's city. That follower can score when the city is completed.": "تمديد النهر ووضع أتباع على مدينة البلاط. يمكن أن يسجل هذا التابع عند اكتمال المدينة.",
+      "The opponent extends the shared map without committing a follower. Keeping followers in reserve preserves later choices.": "الخصم يمتد الخريطة المشتركة دون ارتكاب أتباع. حفظ أتباع في الاحتياطي يحفظ الخيارات في وقت لاحق.",
+      "Place the next tile with a rotation that matches its neighbors. All touching edges must fit, even when only one feature is your scoring target.": "ضع البلاط التالي مع دوران يطابق جيرانها. يجب أن تتناسب جميع الحواف التي تلامس ، حتى عندما تكون هناك ميزة واحدة فقط هي هدف التسجيل."
+    },
+    "de": {
+      "Build connected features for points while placing the river tiles legally.": "Bauen Sie verbundene Funktionen für Punkte, während die Flussfliesen legal.",
+      "Extend the river and place a follower on the tile's city. That follower can score when the city is completed.": "Erweitern Sie den Fluss und stellen Sie einen Follower auf die Stadt der Fliesen. Dieser Follower kann punkten, wenn die Stadt fertig ist.",
+      "The opponent extends the shared map without committing a follower. Keeping followers in reserve preserves later choices.": "Der Gegner erweitert die geteilte Karte ohne einen Follower zu begehen. Follower in Reserve zu halten behält spätere Entscheidungen.",
+      "Place the next tile with a rotation that matches its neighbors. All touching edges must fit, even when only one feature is your scoring target.": "Platzieren Sie die nächste Kachel mit einer Rotation, die zu seinen Nachbarn passt. Alle berührenden Kanten müssen passen, auch wenn nur eine Funktion ist Ihr Ziel."
+    },
+    "es": {
+      "Build connected features for points while placing the river tiles legally.": "Construir características conectadas para los puntos mientras que la colocación de las baldosas del río legalmente.",
+      "Extend the river and place a follower on the tile's city. That follower can score when the city is completed.": "Extienda el río y coloque un seguidor en la ciudad de la baldosa. Ese seguidor puede anotar cuando la ciudad se completa.",
+      "The opponent extends the shared map without committing a follower. Keeping followers in reserve preserves later choices.": "El oponente extiende el mapa compartido sin comprometer a un seguidor. Mantener a los seguidores en reserva preserva las opciones posteriores.",
+      "Place the next tile with a rotation that matches its neighbors. All touching edges must fit, even when only one feature is your scoring target.": "Colocar la siguiente ficha con una rotación que coincida con sus vecinos. Todos los bordes que se toquen deben caber, incluso cuando sólo una característica es su objetivo de puntuación."
+    },
+    "fr": {
+      "Build connected features for points while placing the river tiles legally.": "Construisez des fonctionnalités connectées pour les points tout en plaçant les tuiles de rivière légalement.",
+      "Extend the river and place a follower on the tile's city. That follower can score when the city is completed.": "Étendez la rivière et placez un suiveur sur la ville de la tuile. Ce suiveur peut marquer une fois la ville terminée.",
+      "The opponent extends the shared map without committing a follower. Keeping followers in reserve preserves later choices.": "L'adversaire étend la carte partagée sans engager un suiveur. Garder les suiveurs dans la réserve préserve les choix ultérieurs.",
+      "Place the next tile with a rotation that matches its neighbors. All touching edges must fit, even when only one feature is your scoring target.": "Placez la prochaine tuile avec une rotation qui correspond à ses voisins. Tous les bords touchants doivent s'adapter, même si une seule caractéristique est votre cible de notation."
+    },
+    "hi": {
+      "Build connected features for points while placing the river tiles legally.": "उन मुद्दों के लिए जोड़े गए गुण बनाएँ जो कि नदी के टाइल को सीधे रूप से दिखाते हैं.",
+      "Extend the river and place a follower on the tile's city. That follower can score when the city is completed.": "नदी का विस्तार करके टाइल के नगर पर एक अनुयायी को नियुक्त करे. उस अनुयायी को तब अंक मिल सकता है जब शहर का पूरा हो.",
+      "The opponent extends the shared map without committing a follower. Keeping followers in reserve preserves later choices.": "विरोधी, इस साझा नक्शा को एक अनुयायी के बिना चलाता है ।",
+      "Place the next tile with a rotation that matches its neighbors. All touching edges must fit, even when only one feature is your scoring target.": "अगला टाइल उस चक्र के पड़ोसियों से मेल खाती है. सभी को फिट होना चाहिए, तब भी जब केवल एक सुविधा आपका हिसाब है."
+    },
+    "pt": {
+      "Build connected features for points while placing the river tiles legally.": "Construa recursos conectados para pontos enquanto coloca os azulejos do rio legalmente.",
+      "Extend the river and place a follower on the tile's city. That follower can score when the city is completed.": "Estenda o rio e coloque um seguidor na cidade da telha. Esse seguidor pode marcar quando a cidade está completada.",
+      "The opponent extends the shared map without committing a follower. Keeping followers in reserve preserves later choices.": "O oponente estende o mapa compartilhado sem cometer um seguidor. Manter os seguidores na reserva preserva escolhas posteriores.",
+      "Place the next tile with a rotation that matches its neighbors. All touching edges must fit, even when only one feature is your scoring target.": "Coloque a próxima telha com uma rotação que corresponda aos seus vizinhos. Todas as bordas tocantes devem caber, mesmo quando apenas uma característica é o seu alvo de pontuação."
+    },
+    "zh": {
+      "Build connected features for points while placing the river tiles legally.": "建立点点的连接功能, 同时合法地放置河牌 。",
+      "Extend the river and place a follower on the tile's city. That follower can score when the city is completed.": "河河延伸,在瓷砖城上安一个追随者。",
+      "The opponent extends the shared map without committing a follower. Keeping followers in reserve preserves later choices.": "对手在未执行随从的情况下扩展共享地图。 保留追随者在保留地中保留以后的选择。",
+      "Place the next tile with a rotation that matches its neighbors. All touching edges must fit, even when only one feature is your scoring target.": "将下一个牌牌放置一个与其邻居相匹配的旋转牌。 所有触摸边缘都必须适合, 即使只有一个特性是您的评分目标 。"
+    }
+  }
+}

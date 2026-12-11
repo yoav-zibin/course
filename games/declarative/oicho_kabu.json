@@ -2938,7 +2938,11 @@
         "You and your opponent take turns as dealer over six rounds. As the player you get two cards face up; the dealer gets one card face down. Your hand's value is the ones digit of its total: 2 and 9 make 1, and 9 is the best value.": "Tú y tu rival os turnáis como banca durante seis rondas. Como jugador recibes dos cartas boca arriba; la banca recibe una carta boca abajo. El valor de tu mano es la cifra de las unidades de su total: 2 y 9 hacen 1, y 9 es el mejor valor.",
         "Decide whether to draw one more card: on 3 or less you must draw, on 7 or 8 you cannot, and on 4, 5, 6 or 9 the choice is yours. Then the dealer's card is revealed, the dealer takes a second card and may draw a third.": "Decide si robas una carta más: con 3 o menos debes robar, con 7 u 8 no puedes, y con 4, 5, 6 o 9 la elección es tuya. Después se revela la carta de la banca, la banca recibe una segunda carta y puede robar una tercera.",
         "Special hands: three of a kind (arashi) beats everything; the dealer's 9 and 1 (kuppin) beats any ordinary hand; the player's 4 and 1 (shippin) beats the dealer's ordinary hand. Drawing a third card gives up kuppin and shippin.": "Manos especiales: la terna (arashi) vence a todo; el 9 y el 1 de la banca (kuppin) vencen a cualquier mano normal; el 4 y el 1 del jugador (shippin) vencen a la mano normal de la banca. Robar una tercera carta hace perder kuppin y shippin.",
-        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "En los demás casos, el valor mayor gana la ronda, y los empates son para la banca. Gana más rondas de las seis que tu rival para ganar la partida."
+        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "En los demás casos, el valor mayor gana la ronda, y los empates son para la banca. Gana más rondas de las seis que tu rival para ganar la partida.",
+        "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "Acabar lo más cerca posible de nueve. Sólo el dígito de uno de la mano cuenta total.",
+        "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "Jugador 2 · Plantarse\nDe pie para mantener el valor actual de la mano. Una carta extra podría empujar el total pasados nueve y envolverlo alrededor.",
+        "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "Jugador 1 · Robar una carta\nLa siguiente decisión es la de dibujar, asumiendo ese riesgo en busca de un valor más fuerte.",
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Jugador 1 · Plantarse\nPárate con la nueva mano. Compara el último dígito, no la suma bruta de las cartas."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -2985,7 +2989,11 @@
         "You and your opponent take turns as dealer over six rounds. As the player you get two cards face up; the dealer gets one card face down. Your hand's value is the ones digit of its total: 2 and 9 make 1, and 9 is the best value.": "Vous et votre adversaire êtes la banque à tour de rôle pendant six manches. Comme joueur, vous recevez deux cartes face visible ; la banque reçoit une carte face cachée. La valeur de votre main est le chiffre des unités de son total : 2 et 9 font 1, et 9 est la meilleure valeur.",
         "Decide whether to draw one more card: on 3 or less you must draw, on 7 or 8 you cannot, and on 4, 5, 6 or 9 the choice is yours. Then the dealer's card is revealed, the dealer takes a second card and may draw a third.": "Décidez si vous tirez une carte de plus : à 3 ou moins vous devez tirer, à 7 ou 8 vous ne pouvez pas, et à 4, 5, 6 ou 9 le choix vous appartient. Ensuite la carte de la banque est révélée, la banque reçoit une deuxième carte et peut en tirer une troisième.",
         "Special hands: three of a kind (arashi) beats everything; the dealer's 9 and 1 (kuppin) beats any ordinary hand; the player's 4 and 1 (shippin) beats the dealer's ordinary hand. Drawing a third card gives up kuppin and shippin.": "Mains spéciales : le brelan (arashi) bat tout ; le 9 et le 1 de la banque (kuppin) battent toute main ordinaire ; le 4 et le 1 du joueur (shippin) battent la main ordinaire de la banque. Tirer une troisième carte fait perdre kuppin et shippin.",
-        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "Sinon, la valeur la plus élevée gagne la manche, et les égalités reviennent à la banque. Gagnez plus des six manches que votre adversaire pour remporter la partie."
+        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "Sinon, la valeur la plus élevée gagne la manche, et les égalités reviennent à la banque. Gagnez plus des six manches que votre adversaire pour remporter la partie.",
+        "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "Terminez le plus près possible de neuf. Seul le chiffre de la main total compte.",
+        "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "Joueur 2 · Rester\nTenez-vous prêt à garder la valeur courante de la main. Une carte supplémentaire pourrait pousser le total neuf derniers et l'envelopper.",
+        "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "Joueur 1 · Tirer une carte\nLa prochaine décision est de tirer, en prenant ce risque à la recherche d'une valeur plus forte.",
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Joueur 1 · Rester\nTenez-vous avec la nouvelle main. Comparez les chiffres finals, pas la somme brute des cartes."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -3032,7 +3040,11 @@
         "You and your opponent take turns as dealer over six rounds. As the player you get two cards face up; the dealer gets one card face down. Your hand's value is the ones digit of its total: 2 and 9 make 1, and 9 is the best value.": "Du und dein Gegner wechselt euch über sechs Runden als Bank ab. Als Spieler erhältst du zwei offene Karten; die Bank bekommt eine verdeckte Karte. Der Wert deiner Hand ist die Einerziffer ihrer Summe: 2 und 9 ergeben 1, und 9 ist der beste Wert.",
         "Decide whether to draw one more card: on 3 or less you must draw, on 7 or 8 you cannot, and on 4, 5, 6 or 9 the choice is yours. Then the dealer's card is revealed, the dealer takes a second card and may draw a third.": "Entscheide, ob du eine weitere Karte ziehst: Bei 3 oder weniger musst du ziehen, bei 7 oder 8 darfst du nicht, und bei 4, 5, 6 oder 9 hast du die Wahl. Danach wird die Karte der Bank aufgedeckt, die Bank erhält eine zweite Karte und darf eine dritte ziehen.",
         "Special hands: three of a kind (arashi) beats everything; the dealer's 9 and 1 (kuppin) beats any ordinary hand; the player's 4 and 1 (shippin) beats the dealer's ordinary hand. Drawing a third card gives up kuppin and shippin.": "Besondere Hände: Der Drilling (Arashi) schlägt alles; die 9 und 1 der Bank (Kuppin) schlagen jede gewöhnliche Hand; die 4 und 1 des Spielers (Shippin) schlagen die gewöhnliche Hand der Bank. Wer eine dritte Karte zieht, gibt Kuppin und Shippin auf.",
-        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "Ansonsten gewinnt der höhere Wert die Runde, und Gleichstände gehen an die Bank. Gewinne mehr der sechs Runden als dein Gegner, um die Partie zu gewinnen."
+        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "Ansonsten gewinnt der höhere Wert die Runde, und Gleichstände gehen an die Bank. Gewinne mehr der sechs Runden als dein Gegner, um die Partie zu gewinnen.",
+        "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "Beenden Sie so nah wie möglich an neun. Nur die eine Ziffer der Handsumme zählt.",
+        "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "Spieler 2 · Stehen bleiben\nStehen Sie, um den aktuellen Wert der Hand zu halten. Eine zusätzliche Karte könnte die Summe nach neun drücken und sie umwickeln.",
+        "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "Spieler 1 · Karte ziehen\nDie nächste Entscheidung ist, dieses Risiko zu übernehmen, um einen stärkeren Wert zu erreichen.",
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Spieler 1 · Stehen bleiben\nMit der neuen Hand stehen. Vergleichen Sie die letzte Ziffer, nicht die Rohsumme der Karten."
       },
       "client_strings": {
         "waiting_platform": "Warten auf die Plattform…",
@@ -3079,7 +3091,11 @@
         "You and your opponent take turns as dealer over six rounds. As the player you get two cards face up; the dealer gets one card face down. Your hand's value is the ones digit of its total: 2 and 9 make 1, and 9 is the best value.": "Você e seu adversário se alternam como banca ao longo de seis rodadas. Como jogador, você recebe duas cartas viradas para cima; a banca recebe uma carta virada para baixo. O valor da sua mão é o algarismo das unidades do total: 2 e 9 fazem 1, e 9 é o melhor valor.",
         "Decide whether to draw one more card: on 3 or less you must draw, on 7 or 8 you cannot, and on 4, 5, 6 or 9 the choice is yours. Then the dealer's card is revealed, the dealer takes a second card and may draw a third.": "Decida se compra mais uma carta: com 3 ou menos você deve comprar, com 7 ou 8 não pode, e com 4, 5, 6 ou 9 a escolha é sua. Depois a carta da banca é revelada, a banca recebe uma segunda carta e pode comprar uma terceira.",
         "Special hands: three of a kind (arashi) beats everything; the dealer's 9 and 1 (kuppin) beats any ordinary hand; the player's 4 and 1 (shippin) beats the dealer's ordinary hand. Drawing a third card gives up kuppin and shippin.": "Mãos especiais: a trinca (arashi) vence tudo; o 9 e o 1 da banca (kuppin) vencem qualquer mão comum; o 4 e o 1 do jogador (shippin) vencem a mão comum da banca. Comprar uma terceira carta faz perder kuppin e shippin.",
-        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "Nos demais casos, o maior valor vence a rodada, e os empates são da banca. Vença mais das seis rodadas do que o adversário para ganhar a partida."
+        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "Nos demais casos, o maior valor vence a rodada, e os empates são da banca. Vença mais das seis rodadas do que o adversário para ganhar a partida.",
+        "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "Termine o mais perto possível de nove. Apenas os dígitos do total da mão conta.",
+        "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "Jogador 2 · Parar\nFique para manter o valor atual da mão. Um cartão extra pode empurrar o total de nove e enrolá-lo.",
+        "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "Jogador 1 · Comprar uma carta\nA próxima decisão é tirar, assumindo esse risco em busca de um valor mais forte.",
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "Jogador 1 · Parar\nFique com a mão nova. Compare os últimos dígitos, não a soma bruta das cartas."
       },
       "client_strings": {
         "waiting_platform": "Aguardando a plataforma…",
@@ -3126,7 +3142,11 @@
         "You and your opponent take turns as dealer over six rounds. As the player you get two cards face up; the dealer gets one card face down. Your hand's value is the ones digit of its total: 2 and 9 make 1, and 9 is the best value.": "你和对手在六轮中轮流坐庄。作为玩家，你得到两张明牌；庄家得到一张暗牌。你的手牌点数是总和的个位数：2 和 9 合起来是 1，而 9 是最好的点数。",
         "Decide whether to draw one more card: on 3 or less you must draw, on 7 or 8 you cannot, and on 4, 5, 6 or 9 the choice is yours. Then the dealer's card is revealed, the dealer takes a second card and may draw a third.": "决定是否再摸一张牌：点数为 3 或更小时必须摸牌，7 或 8 时不能摸，4、5、6 或 9 时由你选择。之后庄家的牌会被翻开，庄家再拿一张牌，并且可以再摸第三张。",
         "Special hands: three of a kind (arashi) beats everything; the dealer's 9 and 1 (kuppin) beats any ordinary hand; the player's 4 and 1 (shippin) beats the dealer's ordinary hand. Drawing a third card gives up kuppin and shippin.": "特殊牌型：三张同点（岚）胜过一切；庄家的 9 和 1（九一）胜过任何普通牌；玩家的 4 和 1（四一）胜过庄家的普通牌。摸第三张牌就会失去九一和四一。",
-        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "否则点数大的一方赢下这一轮，平局归庄家。六轮中赢得比对手多即可赢得整场比赛。"
+        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "否则点数大的一方赢下这一轮，平局归庄家。六轮中赢得比对手多即可赢得整场比赛。",
+        "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "尽可能完成近九次。 只有手总数的数位数。",
+        "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "玩家 2 · 停牌\n保持手的当前值。 额外的卡片可能会将全部九点推到过去, 并包扎它 。",
+        "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "玩家 1 · 摸牌\n下一个决定是利用这一风险来寻求更强大的价值。",
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "玩家 1 · 停牌\n与新手站在一起。 比较最后的数字, 而不是牌的生价。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -3173,7 +3193,11 @@
         "You and your opponent take turns as dealer over six rounds. As the player you get two cards face up; the dealer gets one card face down. Your hand's value is the ones digit of its total: 2 and 9 make 1, and 9 is the best value.": "छह राउंड में आप और आपका विरोधी बारी-बारी से डीलर बनते हैं। खिलाड़ी के रूप में आपको दो पत्ते खुले मिलते हैं; डीलर को एक पत्ता छिपा मिलता है। आपके हाथ का मान उसके कुल का इकाई अंक है: 2 और 9 मिलकर 1 बनते हैं, और 9 सबसे अच्छा मान है।",
         "Decide whether to draw one more card: on 3 or less you must draw, on 7 or 8 you cannot, and on 4, 5, 6 or 9 the choice is yours. Then the dealer's card is revealed, the dealer takes a second card and may draw a third.": "तय करें कि एक और पत्ता खींचना है या नहीं: 3 या कम पर आपको खींचना होगा, 7 या 8 पर आप नहीं खींच सकते, और 4, 5, 6 या 9 पर चुनाव आपका है। फिर डीलर का पत्ता खुलता है, डीलर दूसरा पत्ता लेता है और तीसरा पत्ता खींच सकता है।",
         "Special hands: three of a kind (arashi) beats everything; the dealer's 9 and 1 (kuppin) beats any ordinary hand; the player's 4 and 1 (shippin) beats the dealer's ordinary hand. Drawing a third card gives up kuppin and shippin.": "विशेष हाथ: तीन एक जैसे पत्ते (अराशि) सबसे ऊपर हैं; डीलर के 9 और 1 (कुप्पिन) किसी भी साधारण हाथ को हराते हैं; खिलाड़ी के 4 और 1 (शिप्पिन) डीलर के साधारण हाथ को हराते हैं। तीसरा पत्ता खींचने से कुप्पिन और शिप्पिन खत्म हो जाते हैं।",
-        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "वरना बड़ा मान राउंड जीतता है, और बराबरी डीलर को जाती है। छह राउंड में से विरोधी से ज़्यादा राउंड जीतकर खेल जीतें।"
+        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "वरना बड़ा मान राउंड जीतता है, और बराबरी डीलर को जाती है। छह राउंड में से विरोधी से ज़्यादा राउंड जीतकर खेल जीतें।",
+        "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "जितना संभव हो उतना करीब नौ तक पहुंचें। केवल हाथ की संख्या कुल गिनती करती है।",
+        "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "खिलाड़ी 2 · रुकें\nहाथ के वर्तमान मूल्य को बनाए रखें। एक अतिरिक्त कार्ड पिछले कुल नौ को धक्का दे सकता है और इसे चारों ओर लपेट सकता है।",
+        "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "खिलाड़ी 1 · पत्ता खींचें\nअगला निर्णय खींचना है, एक मजबूत मूल्य की तलाश में जोखिम लेना है।",
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "खिलाड़ी 1 · रुकें\nनए हाथ के साथ खड़े हो जाओ। अंतिम संख्याओं की तुलना करें, न कि कार्डों की कच्ची राशि।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
@@ -3220,7 +3244,11 @@
         "You and your opponent take turns as dealer over six rounds. As the player you get two cards face up; the dealer gets one card face down. Your hand's value is the ones digit of its total: 2 and 9 make 1, and 9 is the best value.": "تتناوب أنت وخصمك على دور الموزّع عبر ست جولات. بصفتك اللاعب، تحصل على بطاقتين مكشوفتين؛ ويحصل الموزّع على بطاقة واحدة مقلوبة. قيمة يدك هي رقم الآحاد في مجموعها: 2 و9 يساويان 1، و9 هي أفضل قيمة.",
         "Decide whether to draw one more card: on 3 or less you must draw, on 7 or 8 you cannot, and on 4, 5, 6 or 9 the choice is yours. Then the dealer's card is revealed, the dealer takes a second card and may draw a third.": "قرّر ما إذا كنت ستسحب بطاقة أخرى: عند 3 أو أقل يجب أن تسحب، وعند 7 أو 8 لا يمكنك السحب، وعند 4 أو 5 أو 6 أو 9 الخيار لك. بعد ذلك تُكشف بطاقة الموزّع، ويأخذ الموزّع بطاقة ثانية ويمكنه سحب ثالثة.",
         "Special hands: three of a kind (arashi) beats everything; the dealer's 9 and 1 (kuppin) beats any ordinary hand; the player's 4 and 1 (shippin) beats the dealer's ordinary hand. Drawing a third card gives up kuppin and shippin.": "أيادٍ خاصة: ثلاث بطاقات متماثلة (أراشي) تهزم كل شيء؛ والـ9 والـ1 لدى الموزّع (كوبين) يهزمان أي يد عادية؛ والـ4 والـ1 لدى اللاعب (شيبين) يهزمان يد الموزّع العادية. سحب بطاقة ثالثة يُفقد الكوبين والشيبين.",
-        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "وإلا فالقيمة الأعلى تفوز بالجولة، والتعادل يذهب للموزّع. اربح من الجولات الست أكثر من خصمك لتفوز بالمباراة."
+        "Otherwise the higher value wins the round, and ties go to the dealer. Win more of the six rounds than your opponent to win the match.": "وإلا فالقيمة الأعلى تفوز بالجولة، والتعادل يذهب للموزّع. اربح من الجولات الست أكثر من خصمك لتفوز بالمباراة.",
+        "Finish as close to nine as possible. Only the ones digit of the hand total counts.": "انتهي من أقرب ما يمكن من تسعة. فقط عدد الأرقام من مجموع اليد.",
+        "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.": "اللاعب 2 · قف\nالوقوف للحفاظ على القيمة الحالية لليد. بطاقة إضافية قد تدفع إجمالي التسعة الماضية والتفاف حولها.",
+        "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.": "اللاعب 1 · اسحب بطاقة\nالقرار التالي هو الرسم، مع أخذ هذا الخطر بحثا عن قيمة أقوى.",
+        "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.": "اللاعب 1 · قف\nقف مع اليد الجديدة. قارن الأرقام النهائية ، وليس المجموع الخام للبطاقات."
       },
       "client_strings": {
         "waiting_platform": "…في انتظار المنصة",
@@ -3373,5 +3401,31 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-oicho_kabu"
+  "game_addition_request_id_and_secret": "unpublished-example-oicho_kabu",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish as close to nine as possible. Only the ones digit of the hand total counts.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Stand\nStand to keep the hand's current value. An extra card might push the total past nine and wrap it around.",
+        "move": {
+          "action": "stand"
+        }
+      },
+      {
+        "text": "Player 1 · Draw a card\nThe next decision is to draw, taking that risk in search of a stronger value.",
+        "move": {
+          "action": "draw"
+        }
+      },
+      {
+        "text": "Player 1 · Stand\nStand with the new hand. Compare the final ones digit, not the raw sum of the cards.",
+        "move": {
+          "action": "stand"
+        }
+      }
+    ]
+  }
 }

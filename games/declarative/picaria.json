@@ -1942,7 +1942,11 @@
         "How to play": "Cómo jugar",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty point. The centre point is closed until after each player has placed their first piece.": "El tablero empieza vacío. Las negras colocan primero, y los jugadores se turnan para dejar una pieza en un punto vacío. El punto central permanece cerrado hasta que cada jugador ha colocado su primera pieza.",
         "Once all three pieces of each player are on the board, pieces move: on your turn, slide one of your pieces along a line to a neighbouring empty point. Pieces are never jumped or captured.": "Cuando las tres piezas de cada jugador están en el tablero, las piezas se mueven: en tu turno, desliza una de tus piezas a lo largo de una línea hasta un punto vecino vacío. Las piezas nunca se saltan ni se capturan.",
-        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "Sé el primero en alinear tres de tus piezas en fila — en horizontal, vertical o diagonal — en cualquiera de las fases para ganar. Si pasan 200 jugadas sin completar ninguna fila, la partida es un empate."
+        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "Sé el primero en alinear tres de tus piezas en fila — en horizontal, vertical o diagonal — en cualquiera de las fases para ganar. Si pasan 200 jugadas sin completar ninguna fila, la partida es un empate.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "Haga una línea recta de tres. Coloque las piezas primero, luego deslice a lo largo de las conexiones del tablero.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "Jugador 1 · Juega en la posición 3\nReclama un punto abierto que puede contribuir a más de una línea posible.",
+        "Player 2 · Play at position 2\nThe opponent places a piece of their own. Watch which lines have become blocked.": "Jugador 2 · Juega en la posición 2\nEl oponente coloca una pieza de su propia. Mira qué líneas se han bloqueado.",
+        "Player 1 · Play at position 5\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "Jugador 1 · Juega en la posición 5\nAñadir una segunda pieza. Un par puede amenazar un tercer punto y forzar al oponente a defender."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1986,7 +1990,11 @@
         "How to play": "Comment jouer",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty point. The centre point is closed until after each player has placed their first piece.": "Le plateau commence vide. Les Noirs placent en premier, et les joueurs déposent à tour de rôle une pièce sur un point vide. Le point central reste fermé jusqu'à ce que chaque joueur ait placé sa première pièce.",
         "Once all three pieces of each player are on the board, pieces move: on your turn, slide one of your pieces along a line to a neighbouring empty point. Pieces are never jumped or captured.": "Lorsque les trois pièces de chaque joueur sont sur le plateau, les pièces bougent : à votre tour, faites glisser une de vos pièces le long d'une ligne jusqu'à un point voisin vide. Les pièces ne sont jamais sautées ni capturées.",
-        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "Soyez le premier à aligner trois de vos pièces — horizontalement, verticalement ou en diagonale — dans l'une ou l'autre phase pour gagner. Si 200 coups passent sans aucun alignement, la partie est nulle."
+        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "Soyez le premier à aligner trois de vos pièces — horizontalement, verticalement ou en diagonale — dans l'une ou l'autre phase pour gagner. Si 200 coups passent sans aucun alignement, la partie est nulle.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "Faites une ligne droite de trois. Placez les morceaux d'abord, puis glissez-les le long des connexions de la planche.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "Joueur 1 · Jouer en position 3\nDéclarez un point ouvert qui peut contribuer à plus d'une ligne possible.",
+        "Player 2 · Play at position 2\nThe opponent places a piece of their own. Watch which lines have become blocked.": "Joueur 2 · Jouer en position 2\nL'adversaire place un morceau de leur propre. Regardez quelles lignes sont devenues bloquées.",
+        "Player 1 · Play at position 5\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "Joueur 1 · Jouer en position 5\nAjouter une deuxième pièce. Une paire peut menacer un troisième point et forcer l'adversaire à se défendre."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2030,7 +2038,11 @@
         "How to play": "So wird gespielt",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty point. The centre point is closed until after each player has placed their first piece.": "Das Brett beginnt leer. Schwarz setzt zuerst, und die Spieler setzen abwechselnd einen Stein auf einen leeren Punkt. Der Mittelpunkt bleibt geschlossen, bis jeder Spieler seinen ersten Stein gesetzt hat.",
         "Once all three pieces of each player are on the board, pieces move: on your turn, slide one of your pieces along a line to a neighbouring empty point. Pieces are never jumped or captured.": "Sobald alle drei Steine jedes Spielers auf dem Brett sind, bewegen sich die Steine: Bewege in deinem Zug einen deiner Steine entlang einer Linie auf einen benachbarten leeren Punkt. Steine werden nie übersprungen oder geschlagen.",
-        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "Bilde als Erster eine Reihe aus drei eigenen Steinen — waagerecht, senkrecht oder diagonal — in einer der beiden Phasen und gewinne. Vergehen 200 Züge ohne fertige Reihe, ist das Spiel unentschieden."
+        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "Bilde als Erster eine Reihe aus drei eigenen Steinen — waagerecht, senkrecht oder diagonal — in einer der beiden Phasen und gewinne. Vergehen 200 Züge ohne fertige Reihe, ist das Spiel unentschieden.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "Machen Sie eine gerade Linie von drei. Stellen Sie zuerst Stücke, dann schieben Sie sie entlang der Board-Verbindungen.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "Spieler 1 · Auf Feld 3 spielen\nAnspruch auf einen offenen Punkt, der zu mehr als einer möglichen Linie beitragen kann.",
+        "Player 2 · Play at position 2\nThe opponent places a piece of their own. Watch which lines have become blocked.": "Spieler 2 · Auf Feld 2 spielen\nDer Gegner platziert ein Stück ihres eigenen. Beobachten Sie, welche Linien blockiert wurden.",
+        "Player 1 · Play at position 5\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "Spieler 1 · Auf Feld 5 spielen\nFügen Sie ein zweites Stück. Ein Paar kann einen dritten Punkt bedrohen und den Gegner zwingen, zu verteidigen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2074,7 +2086,11 @@
         "How to play": "Como jogar",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty point. The centre point is closed until after each player has placed their first piece.": "O tabuleiro começa vazio. As pretas colocam primeiro, e os jogadores se revezam colocando uma peça em um ponto vazio. O ponto central fica fechado até que cada jogador tenha colocado sua primeira peça.",
         "Once all three pieces of each player are on the board, pieces move: on your turn, slide one of your pieces along a line to a neighbouring empty point. Pieces are never jumped or captured.": "Quando as três peças de cada jogador estão no tabuleiro, as peças se movem: na sua vez, deslize uma de suas peças ao longo de uma linha até um ponto vizinho vazio. As peças nunca são saltadas nem capturadas.",
-        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "Seja o primeiro a alinhar três de suas peças em fila — na horizontal, vertical ou diagonal — em qualquer fase para vencer. Se 200 jogadas passarem sem nenhuma fila completada, o jogo é um empate."
+        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "Seja o primeiro a alinhar três de suas peças em fila — na horizontal, vertical ou diagonal — em qualquer fase para vencer. Se 200 jogadas passarem sem nenhuma fila completada, o jogo é um empate.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "Faça uma linha reta de três. Coloque as peças primeiro, depois deslize-as ao longo das conexões da placa.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "Jogador 1 · Jogar na posição 3\nReclamar um ponto aberto que pode contribuir para mais de uma linha possível.",
+        "Player 2 · Play at position 2\nThe opponent places a piece of their own. Watch which lines have become blocked.": "Jogador 2 · Jogar na posição 2\nO oponente coloca um pedaço deles. Observe quais linhas ficaram bloqueadas.",
+        "Player 1 · Play at position 5\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "Jogador 1 · Jogar na posição 5\nAdicione uma segunda peça. Um par pode ameaçar um terceiro ponto e forçar o adversário a defender."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2118,7 +2134,11 @@
         "How to play": "玩法说明",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty point. The centre point is closed until after each player has placed their first piece.": "棋盘开始时为空。黑方先放，双方轮流把一颗棋子放到一个空点上。中心点在每位玩家放下第一颗棋子之前保持关闭。",
         "Once all three pieces of each player are on the board, pieces move: on your turn, slide one of your pieces along a line to a neighbouring empty point. Pieces are never jumped or captured.": "当每位玩家的三颗棋子都在棋盘上后，棋子开始移动：轮到你时，沿一条线把你的一颗棋子滑到相邻的空点上。棋子从不被跳过或吃掉。",
-        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "在任一阶段率先把自己的三颗棋子连成一线——横、竖或斜——即可获胜。若200步后仍无人连成一线，则为和棋。"
+        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "在任一阶段率先把自己的三颗棋子连成一线——横、竖或斜——即可获胜。若200步后仍无人连成一线，则为和棋。",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "直线直线为三。先放置碎片,然后沿着板的连接滑动它们。",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "玩家 1 · 在位置 3 落子\n提出一个可以促成不止一条可能线的开放点。",
+        "Player 2 · Play at position 2\nThe opponent places a piece of their own. Watch which lines have become blocked.": "玩家 2 · 在位置 2 落子\n对手自找了一块看哪条线被堵住了",
+        "Player 1 · Play at position 5\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "玩家 1 · 在位置 5 落子\n加上第二块。一对可以威胁第三点 迫使对手进行防御"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2162,7 +2182,11 @@
         "How to play": "कैसे खेलें",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty point. The centre point is closed until after each player has placed their first piece.": "बोर्ड खाली शुरू होता है। काला पहले रखता है, और खिलाड़ी बारी-बारी से एक मोहरा किसी खाली बिंदु पर रखते हैं। केंद्र बिंदु तब तक बंद रहता है जब तक हर खिलाड़ी अपना पहला मोहरा न रख ले।",
         "Once all three pieces of each player are on the board, pieces move: on your turn, slide one of your pieces along a line to a neighbouring empty point. Pieces are never jumped or captured.": "जब हर खिलाड़ी के तीनों मोहरे बोर्ड पर आ जाते हैं, तो मोहरे हिलते हैं: अपनी बारी में, अपने किसी मोहरे को किसी रेखा के साथ-साथ पास के खाली बिंदु पर खिसकाएँ। मोहरे कभी कूदे या पकड़े नहीं जाते।",
-        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "किसी भी चरण में अपने तीन मोहरे एक पंक्ति में — आड़े, खड़े या तिरछे — सजाने वाले पहले खिलाड़ी बनकर जीतें। यदि 200 चालों में कोई पंक्ति पूरी न हो, तो खेल ड्रॉ होता है।"
+        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "किसी भी चरण में अपने तीन मोहरे एक पंक्ति में — आड़े, खड़े या तिरछे — सजाने वाले पहले खिलाड़ी बनकर जीतें। यदि 200 चालों में कोई पंक्ति पूरी न हो, तो खेल ड्रॉ होता है।",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "तीनों की एक सीधी रेखा बनाएं। पहले टुकड़ों को रखें, फिर उन्हें बोर्ड के कनेक्शन के साथ स्लाइड करें।",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "खिलाड़ी 1 · स्थान 3 पर खेलें\nएक खुले बिंदु का दावा करें जो एक से अधिक संभावित लाइनों में योगदान दे सकता है।",
+        "Player 2 · Play at position 2\nThe opponent places a piece of their own. Watch which lines have become blocked.": "खिलाड़ी 2 · स्थान 2 पर खेलें\nविरोधी ने अपना एक टुकड़ा लगाया। देखें कि कौन सी लाइनों को अवरुद्ध किया गया है।",
+        "Player 1 · Play at position 5\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "खिलाड़ी 1 · स्थान 5 पर खेलें\nएक दूसरा टुकड़ा जोड़ें। एक जोड़ी तीसरे बिंदु को धमकी दे सकती है और प्रतिद्वंद्वी को बचाने के लिए मजबूर कर सकती है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2206,7 +2230,11 @@
         "How to play": "طريقة اللعب",
         "The board starts empty. Black places first, and the players take turns dropping one piece at a time onto an empty point. The centre point is closed until after each player has placed their first piece.": "تبدأ اللوحة فارغة. يضع الأسود أولًا، ويتناوب اللاعبان على وضع حجر في نقطة فارغة. تبقى نقطة المركز مغلقة حتى يضع كل لاعب حجره الأول.",
         "Once all three pieces of each player are on the board, pieces move: on your turn, slide one of your pieces along a line to a neighbouring empty point. Pieces are never jumped or captured.": "عندما تصبح أحجار كل لاعب الثلاثة على اللوحة، تتحرك الأحجار: في دورك، حرّك أحد أحجارك على طول خط إلى نقطة مجاورة فارغة. لا تُقفز الأحجار ولا تُؤخذ أبدًا.",
-        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "كن أول من يصفّ ثلاثة من أحجاره في خط واحد — أفقيًا أو عموديًا أو قطريًا — في أي مرحلة لتفوز. إذا مرّت 200 نقلة دون إكمال أي صف، تنتهي المباراة بالتعادل."
+        "Be the first to line up three of your pieces in a row — across, down, or diagonally — in either phase to win. If 200 moves pass with no row completed, the game is a draw.": "كن أول من يصفّ ثلاثة من أحجاره في خط واحد — أفقيًا أو عموديًا أو قطريًا — في أي مرحلة لتفوز. إذا مرّت 200 نقلة دون إكمال أي صف، تنتهي المباراة بالتعادل.",
+        "Make a straight line of three. Place pieces first, then slide them along the board's connections.": "اصنع خطًا مستقيمًا من ثلاثة. ضع القطع أولاً ، ثم مررها على طول اتصالات اللوحة.",
+        "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.": "اللاعب 1 · العب في الموضع 3\nالمطالبة بنقطة مفتوحة يمكن أن تسهم في أكثر من سطر واحد ممكن.",
+        "Player 2 · Play at position 2\nThe opponent places a piece of their own. Watch which lines have become blocked.": "اللاعب 2 · العب في الموضع 2\nالخصم يضع قطعة خاصة بهم. مشاهدة الخطوط التي أصبحت محظورة.",
+        "Player 1 · Play at position 5\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.": "اللاعب 1 · العب في الموضع 5\nإضافة قطعة ثانية. يمكن للزوج أن يهدد نقطة ثالثة ويجبر الخصم على الدفاع."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2242,5 +2270,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-picaria"
+  "game_addition_request_id_and_secret": "unpublished-example-picaria",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Make a straight line of three. Place pieces first, then slide them along the board's connections.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Play at position 3\nClaim an open point that can contribute to more than one possible line.",
+        "move": {
+          "to": 2
+        }
+      },
+      {
+        "text": "Player 2 · Play at position 2\nThe opponent places a piece of their own. Watch which lines have become blocked.",
+        "move": {
+          "to": 1
+        }
+      },
+      {
+        "text": "Player 1 · Play at position 5\nAdd a second piece. A pair can threaten a third point and force the opponent to defend.",
+        "move": {
+          "to": 4
+        }
+      }
+    ]
+  }
 }

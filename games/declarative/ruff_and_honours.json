@@ -4528,7 +4528,11 @@
         "How to play": "طريقة اللعب",
         "Score one point for each trick over six, and for honours — the A, K, Q and J of trump held by a partnership: three honours score 2 points, all four score 4. The partnership with the higher total wins the hand.": "نقطة عن كل جولة تزيد على ست، بالإضافة إلى الأونرز — آس الرابح وملكه وملكته وجاكه التي تحملها شراكة: ثلاث أونرز بنقطتين، والأربع بأربع نقاط. الشراكة ذات المجموع الأعلى تفوز بالجولة.",
         "The player to the dealer's left leads. Follow suit if you can; the highest trump wins the trick, otherwise the highest card of the led suit. The winner of a trick leads the next one.": "يبدأ اللاعب على يسار الموزّع. اتبع اللون إن استطعت؛ أعلى ورقة رابحة تفوز بالجولة، وإلا فأعلى بطاقة من اللون المطلوب. الفائز بالجولة يبدأ التالية.",
-        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "من يحمل آس الرابح يأخذ الكومة كلها ويرمي أي أربع بطاقات. إذا كان آس الرابح في الكومة، يأخذها الموزّع بدلًا منه."
+        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "من يحمل آس الرابح يأخذ الكومة كلها ويرمي أي أربع بطاقات. إذا كان آس الرابح في الكومة، يأخذها الموزّع بدلًا منه.",
+        "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "اربح الحيل وسجل نقاطًا مع شريكك. تتغير البدلة الرابحة التي يمكن للبطاقات أن تتغلب على الصدارة.",
+        "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "اللاعب 4\nتجاهل أربع بطاقات بعد أخذ الأسهم. احتفظ بأقوى مجموعات للحيل القادمة.",
+        "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "اللاعب 1 · العب 2♦\nقيادة اثنين من الماس. بدءا منخفضة يمكن الحفاظ على بطاقات عالية للحيل في وقت لاحق.",
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "اللاعب 2 · العب 3♦\nثلاثة من الماس يتبع الدعوى ويتجاوز الاثنين. تحقق من اللاعبين المتبقين قبل منح الخدعة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4584,7 +4588,11 @@
         "How to play": "Spielanleitung",
         "Score one point for each trick over six, and for honours — the A, K, Q and J of trump held by a partnership: three honours score 2 points, all four score 4. The partnership with the higher total wins the hand.": "Ein Punkt für jeden Stich über sechs, plus Honneurs — Ass, König, Dame und Bube in Trumpf, die eine Partnerschaft hält: drei Honneurs zählen 2 Punkte, alle vier 4. Die Partnerschaft mit der höheren Summe gewinnt die Hand.",
         "The player to the dealer's left leads. Follow suit if you can; the highest trump wins the trick, otherwise the highest card of the led suit. The winner of a trick leads the next one.": "Der Spieler links vom Geber spielt aus. Bediene die Farbe, wenn du kannst; der höchste Trumpf gewinnt den Stich, sonst die höchste Karte der ausgespielten Farbe. Der Gewinner eines Stichs spielt zum nächsten aus.",
-        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "Wer das Trumpfass hält, nimmt den ganzen Stock und legt vier Karten ab. Liegt das Trumpfass im Stock, nimmt ihn der Geber."
+        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "Wer das Trumpfass hält, nimmt den ganzen Stock und legt vier Karten ab. Liegt das Trumpfass im Stock, nimmt ihn der Geber.",
+        "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "Gewinnen Sie Tricks und Punkte mit Ihrem Partner. Die Trumpffarbe ändert, welche Karten die Führung schlagen können.",
+        "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "Spieler 4\nVerwerfen Sie vier Karten nach dem Vorrat. Halten Sie die stärksten Kombinationen für die Tricks kommen.",
+        "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "Spieler 1 · 2♦ spielen\nFühren Sie die Diamanten zwei. Ab niedrig kann hohe Karten für spätere Tricks zu bewahren.",
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Spieler 2 · 3♦ spielen\nDie drei Diamanten folgen dem Anzug und überholen die beiden. Überprüfen Sie die restlichen Spieler, bevor der Trick vergeben."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4640,7 +4648,11 @@
         "How to play": "Cómo se juega",
         "Score one point for each trick over six, and for honours — the A, K, Q and J of trump held by a partnership: three honours score 2 points, all four score 4. The partnership with the higher total wins the hand.": "Anota un punto por cada baza que pase de seis, y por los honores — el A, el K, la Q y la J de triunfo que tenga una pareja: tres honores valen 2 puntos, los cuatro valen 4. La pareja con el total más alto gana la mano.",
         "The player to the dealer's left leads. Follow suit if you can; the highest trump wins the trick, otherwise the highest card of the led suit. The winner of a trick leads the next one.": "Abre el jugador a la izquierda del repartidor. Sigue el palo si puedes; el triunfo más alto gana la baza, si no, la carta más alta del palo abierto. Quien gana una baza abre la siguiente.",
-        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "Quien tenga el as de triunfo toma todo el mazo y descarta cuatro cartas. Si el as de triunfo está en el mazo, lo toma el repartidor."
+        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "Quien tenga el as de triunfo toma todo el mazo y descarta cuatro cartas. Si el as de triunfo está en el mazo, lo toma el repartidor.",
+        "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "Ganar trucos y anotar honores con su pareja. El palo de triunfo cambia las cartas que pueden vencer a la ventaja.",
+        "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "Jugador 4\nDeseche cuatro cartas después de tomar el stock. Mantenga las combinaciones más fuertes para los trucos que vienen.",
+        "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "Jugador 1 · Jugar 2♦\nLidera el dos de diamantes. Empezando por abajo puede preservar cartas altas para trucos posteriores.",
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Jugador 2 · Jugar 3♦\nEl tres de diamantes sigue el juego y supera a los dos. Compruebe los jugadores restantes antes de conceder el truco."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4696,7 +4708,11 @@
         "How to play": "Comment jouer",
         "Score one point for each trick over six, and for honours — the A, K, Q and J of trump held by a partnership: three honours score 2 points, all four score 4. The partnership with the higher total wins the hand.": "Marquez un point par levée au-delà de six, plus les honneurs — l'as, le roi, la dame et le valet d'atout tenus par une équipe : trois honneurs valent 2 points, les quatre valent 4. L'équipe au total le plus élevé gagne la main.",
         "The player to the dealer's left leads. Follow suit if you can; the highest trump wins the trick, otherwise the highest card of the led suit. The winner of a trick leads the next one.": "Le joueur à gauche du donneur ouvre. Suivez la couleur si vous le pouvez ; l'atout le plus fort remporte la levée, sinon la carte la plus forte de la couleur demandée. Le gagnant d'une levée ouvre la suivante.",
-        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "Celui qui tient l'as d'atout prend tout le talon et écarte quatre cartes. Si l'as d'atout est dans le talon, c'est le donneur qui le prend."
+        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "Celui qui tient l'as d'atout prend tout le talon et écarte quatre cartes. Si l'as d'atout est dans le talon, c'est le donneur qui le prend.",
+        "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "Gagnez des tours et marquez des honneurs avec votre partenaire. Le costume de prime change quelles cartes peuvent battre le devant.",
+        "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "Joueur 4\nJetez quatre cartes après avoir pris le stock. Gardez les combinaisons les plus fortes pour les tours à venir.",
+        "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "Joueur 1 · Jouer 2♦\nDirigez les deux diamants. Le démarrage bas peut préserver les cartes hautes pour les tours ultérieurs.",
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Joueur 2 · Jouer 3♦\nLes trois diamants suivent la combinaison et dépassent les deux. Vérifiez les joueurs restants avant d'attribuer le tour."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4752,7 +4768,11 @@
         "How to play": "खेलने का तरीका",
         "Score one point for each trick over six, and for honours — the A, K, Q and J of trump held by a partnership: three honours score 2 points, all four score 4. The partnership with the higher total wins the hand.": "छह से अधिक प्रत्येक बाज़ी के लिए एक अंक, और ऑनर्स के लिए — किसी साझेदारी के पास तुरुप के इक्का, बादशाह, बेगम और गुलाम: तीन ऑनर्स पर 2 अंक, चारों पर 4 अंक। जिस साझेदारी का कुल अधिक हो, वह हाथ जीतती है।",
         "The player to the dealer's left leads. Follow suit if you can; the highest trump wins the trick, otherwise the highest card of the led suit. The winner of a trick leads the next one.": "बाँटने वाले के बाईं ओर का खिलाड़ी शुरुआत करता है। यदि हो सके तो उसी रंग का पत्ता खेलें; सबसे बड़ा तुरुप बाज़ी जीतता है, वरना खुले रंग का सबसे बड़ा पत्ता जीतता है। बाज़ी जीतने वाला अगली बाज़ी शुरू करता है।",
-        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "जिसके पास तुरुप का इक्का हो, वह पूरी गड्डी लेता है और कोई चार पत्ते फेंक देता है। यदि तुरुप का इक्का गड्डी में हो, तो बाँटने वाला उसे लेता है।"
+        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "जिसके पास तुरुप का इक्का हो, वह पूरी गड्डी लेता है और कोई चार पत्ते फेंक देता है। यदि तुरुप का इक्का गड्डी में हो, तो बाँटने वाला उसे लेता है।",
+        "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "अपने साथी के साथ ट्रिक्स जीतें और सम्मानों को स्कोर करें। ट्रम्प को बदलने के लिए उपयुक्त है कि कार्ड शीर्ष पर हरा सकते हैं।",
+        "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "खिलाड़ी 4\nस्टॉक लेने के बाद चार कार्ड छोड़ दें। आने वाले ट्रिक्स के लिए सबसे मजबूत संयोजन रखें।",
+        "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "खिलाड़ी 1 · 2♦ खेलें\nदो हीरे का नेतृत्व करें। शुरुआत कम बाद के चालों के लिए उच्च कार्ड बनाए रख सकते हैं।",
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "खिलाड़ी 2 · 3♦ खेलें\nतीन डायमंडों का अनुसरण होता है और दोनों को पार करता है। बाकी खिलाड़ियों को ट्रिक्स देने से पहले जांचें।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4808,7 +4828,11 @@
         "How to play": "Como jogar",
         "Score one point for each trick over six, and for honours — the A, K, Q and J of trump held by a partnership: three honours score 2 points, all four score 4. The partnership with the higher total wins the hand.": "Marque um ponto por cada vaza além de seis, e pelas honras — o Ás, o Rei, a Dama e o Valete de trunfo que uma parceria tiver: três honras valem 2 pontos, as quatro valem 4. A parceria com o total maior vence a mão.",
         "The player to the dealer's left leads. Follow suit if you can; the highest trump wins the trick, otherwise the highest card of the led suit. The winner of a trick leads the next one.": "Abre o jogador à esquerda do carteador. Siga o naipe se puder; o trunfo mais alto vence a vaza, senão a carta mais alta do naipe aberto. Quem vence uma vaza abre a seguinte.",
-        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "Quem tiver o ás de trunfo pega todo o monte e descarta quatro cartas. Se o ás de trunfo estiver no monte, quem pega é o carteador."
+        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "Quem tiver o ás de trunfo pega todo o monte e descarta quatro cartas. Se o ás de trunfo estiver no monte, quem pega é o carteador.",
+        "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "Ganhe truques e marque honras com o seu parceiro. O trunfo muda que cartas podem vencer a liderança.",
+        "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "Jogador 4\nDescarte quatro cartas depois de pegar o estoque. Mantenha as combinações mais fortes para os truques a vir.",
+        "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "Jogador 1 · Jogar 2♦\nLeve o dois de diamantes. Começando baixo pode preservar cartas altas para truques posteriores.",
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "Jogador 2 · Jogar 3♦\nOs três de diamantes segue o traje e ultrapassa os dois. Verifique os jogadores restantes antes de atribuir o truque."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4864,7 +4888,11 @@
         "How to play": "玩法",
         "Score one point for each trick over six, and for honours — the A, K, Q and J of trump held by a partnership: three honours score 2 points, all four score 4. The partnership with the higher total wins the hand.": "每多赢一墩超过六墩得一分；荣誉牌——一队持有的王牌 A、K、Q、J：三张荣誉牌得 2 分，四张得 4 分。总分更高的一队赢得这一手牌。",
         "The player to the dealer's left leads. Follow suit if you can; the highest trump wins the trick, otherwise the highest card of the led suit. The winner of a trick leads the next one.": "庄家左边的玩家领出第一墩。有同花色必须跟牌；最大的王牌赢得这一墩，否则以领出花色的最大牌获胜。赢墩者领出下一墩。",
-        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "持有王牌 A 的玩家拿走整个牌堆，并弃掉任意四张牌。如果王牌 A 在牌堆里，则由庄家拿走。"
+        "Whoever holds the ace of trump takes the whole stock and throws off any four cards. If the ace of trump is in the stock, the dealer takes it instead.": "持有王牌 A 的玩家拿走整个牌堆，并弃掉任意四张牌。如果王牌 A 在牌堆里，则由庄家拿走。",
+        "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.": "和你搭档一起赢球和得分王牌能改变牌能打赢的场景",
+        "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.": "玩家 4\n清盘后丢掉四张牌保持最强的组合 来把戏。",
+        "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.": "玩家 1 · 出 2♦\n引领钻石的两个。开始低能保留高牌 以后的把戏。",
+        "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.": "玩家 2 · 出 3♦\n钻石的三块跟着西装, 超过两块。 检查剩下的玩家, 然后才能授标 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5025,5 +5053,36 @@
       "width": 390,
       "height": 599
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win tricks and score honors with your partner. The trump suit changes which cards can beat the lead.",
+        "move": null
+      },
+      {
+        "text": "Player 4\nDiscard four cards after taking the stock. Keep the strongest combinations for the tricks to come.",
+        "move": {
+          "discard": [
+            "2H",
+            "3H",
+            "4D",
+            "5H"
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Play 2♦\nLead the two of diamonds. Starting low can preserve high cards for later tricks.",
+        "move": {
+          "card": "2D"
+        }
+      },
+      {
+        "text": "Player 2 · Play 3♦\nThe three of diamonds follows suit and overtakes the two. Check the remaining players before awarding the trick.",
+        "move": {
+          "card": "3D"
+        }
+      }
+    ]
   }
 }

@@ -426,7 +426,12 @@
       "game_logic_rules": "غيّر حرفاً واحداً حتى تصل إلى WARM.",
       "game_ui_rules": "في دورك، اضغط على إحدى الكلمات المعروضة. تحل محل الكلمة الحالية بتغيير حرف واحد فقط. يُميّز الحرف المتغيّر. تعرض اللوحة عدد النقلات المتبقية قبل التعادل.",
       "tutorial_strings": {
-        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "غيّر حرفاً واحداً حتى تصل إلى WARM."
+        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "غيّر حرفاً واحداً حتى تصل إلى WARM.",
+        "Change one letter at a time to turn COLD into WARM. Reach WARM to win.": "تغيير حرف واحد في وقت واحد لتحويل البرد إلى دفء. الوصول إلى WARM للفوز.",
+        "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "اللاعب 1 · CORD\nتغيير L. إلى R. COLD يصبح CORD ، كلمة صالحة على بعد حرف واحد.",
+        "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "اللاعب 2 · CARD\nتغيير O إلى A للوصول إلى بطاقة. الكلمة الجديدة تبقي الحروف الثلاثة الأخرى.",
+        "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "اللاعب 1 · WARD\nتغيير C إلى W للوصول إلى WARD. فقط الحرف الأخير يختلف عن الهدف الآن.",
+        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "اللاعب 2 · WARM\nتغيير D إلى M. WARM يلبي الهدف وينتهي اللعبة."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -453,7 +458,12 @@
       "game_logic_rules": "Ändere jeweils einen Buchstaben bis WARM.",
       "game_ui_rules": "Tippe in deinem Zug auf eines der angezeigten Wörter. Es ersetzt das aktuelle Wort, wobei sich genau ein Buchstabe ändert. Dieser Buchstabe ist hervorgehoben. Das Brett zeigt, wie viele Züge bis zum Remis bleiben.",
       "tutorial_strings": {
-        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Ändere jeweils einen Buchstaben bis WARM."
+        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Ändere jeweils einen Buchstaben bis WARM.",
+        "Change one letter at a time to turn COLD into WARM. Reach WARM to win.": "Wechseln Sie einen Buchstaben nach dem anderen, um COLD in WARM zu verwandeln. Erreichen Sie WARM, um zu gewinnen.",
+        "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "Spieler 1 · CORD\nWechseln Sie L in R. COLD wird CORD, ein gültiges Wort ein Buchstabe entfernt.",
+        "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "Spieler 2 · CARD\nWechseln Sie O zu A, um CARD zu erreichen. Das neue Wort hält die anderen drei Buchstaben.",
+        "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "Spieler 1 · WARD\nÄndern Sie C in W, um WARD zu erreichen. Nur der letzte Buchstabe unterscheidet sich jetzt vom Ziel.",
+        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "Spieler 2 · WARM\nÄndern Sie D in M. WARM trifft das Ziel und beendet das Spiel."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -480,7 +490,12 @@
       "game_logic_rules": "Cambia una letra hasta llegar a WARM.",
       "game_ui_rules": "En tu turno, toca una de las palabras que se muestran. Sustituye a la palabra actual cambiando una sola letra. La letra cambiada se resalta. El tablero muestra cuántas jugadas quedan antes del empate.",
       "tutorial_strings": {
-        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Cambia una letra hasta llegar a WARM."
+        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Cambia una letra hasta llegar a WARM.",
+        "Change one letter at a time to turn COLD into WARM. Reach WARM to win.": "Cambiar una letra a la vez para convertir COLD en WARM. Llegar a WARM para ganar.",
+        "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "Jugador 1 · CORD\nCambiar L a R. COLD se convierte en CORD, una palabra válida a una letra de distancia.",
+        "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "Jugador 2 · CARD\nCambia O a A para llegar a la tarjeta. La nueva palabra guarda las otras tres letras.",
+        "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "Jugador 1 · WARD\nCambie C a W para llegar a WARD. Sólo la letra final difiere del objetivo ahora.",
+        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "Jugador 2 · WARM\nCambiar D a M. WARM cumple con el objetivo y termina el juego."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -507,7 +522,12 @@
       "game_logic_rules": "Changez une lettre à la fois pour atteindre WARM.",
       "game_ui_rules": "À votre tour, touchez un des mots affichés. Il remplace le mot actuel en changeant une seule lettre. La lettre modifiée est mise en évidence. Le plateau indique le nombre de coups restants avant le match nul.",
       "tutorial_strings": {
-        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Changez une lettre à la fois pour atteindre WARM."
+        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Changez une lettre à la fois pour atteindre WARM.",
+        "Change one letter at a time to turn COLD into WARM. Reach WARM to win.": "Changez une lettre à la fois pour transformer le SOLD en WARM. Atteindre WARM pour gagner.",
+        "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "Joueur 1 · CORD\nChangez L en R. COLD devient CORD, un mot valide à une lettre.",
+        "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "Joueur 2 · CARD\nChangez de O à A pour atteindre le CARD. Le nouveau mot garde les trois autres lettres.",
+        "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "Joueur 1 · WARD\nChangez C en W pour atteindre WARD. Seule la dernière lettre diffère de la cible maintenant.",
+        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "Joueur 2 · WARM\nChangez D en M. WARM atteint la cible et termine le jeu."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -534,7 +554,12 @@
       "game_logic_rules": "एक बार में एक अक्षर बदलकर WARM तक पहुँचें।",
       "game_ui_rules": "अपनी बारी में दिखाए गए शब्दों में से किसी एक को चुनें। वह मौजूदा शब्द की जगह लेता है और उसका ठीक एक अक्षर बदलता है। बदला हुआ अक्षर उभरकर दिखता है। बोर्ड पर ड्रॉ तक की बाकी चालें दिखती हैं।",
       "tutorial_strings": {
-        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "एक बार में एक अक्षर बदलकर WARM तक पहुँचें।"
+        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "एक बार में एक अक्षर बदलकर WARM तक पहुँचें।",
+        "Change one letter at a time to turn COLD into WARM. Reach WARM to win.": "एक ही समय में एक पत्र बदलकर ठंडा को गर्म में परिवर्तित करें। जीतने के लिए गर्मी पहुंचें।",
+        "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "खिलाड़ी 1 · CORD\nR से L में परिवर्तन करें। COLD CORD बन जाता है, एक वैध शब्द एक पत्र दूर।",
+        "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "खिलाड़ी 2 · CARD\nकार्ड तक पहुंचने के लिए O से A में परिवर्तन करें। नए शब्द में अन्य तीन अक्षरों को रखा जाता है।",
+        "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "खिलाड़ी 1 · WARD\nWARD तक पहुंचने के लिए C से W में बदलें। केवल अंतिम पत्र अब लक्ष्य से अलग है।",
+        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "खिलाड़ी 2 · WARM\nM से D में परिवर्तन वॉर्म लक्ष्य को पूरा करता है और खेल समाप्त होता है।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -561,7 +586,12 @@
       "game_logic_rules": "Muda uma letra de cada vez até WARM.",
       "game_ui_rules": "Na sua vez, toque numa das palavras apresentadas. Ela substitui a palavra atual com a troca de uma única letra. A letra alterada fica destacada. O tabuleiro mostra quantas jogadas faltam para o empate.",
       "tutorial_strings": {
-        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Muda uma letra de cada vez até WARM."
+        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Muda uma letra de cada vez até WARM.",
+        "Change one letter at a time to turn COLD into WARM. Reach WARM to win.": "Mude uma carta de cada vez para transformar o FRO em WARM. Alcance WARM para ganhar.",
+        "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "Jogador 1 · CORD\nMudar L para R. COLD torna-se CORD, uma palavra válida uma letra de distância.",
+        "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "Jogador 2 · CARD\nMude O para A para alcançar o CARD. A nova palavra mantém as outras três letras.",
+        "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "Jogador 1 · WARD\nMude C para W para alcançar WARD. Apenas a letra final difere do alvo agora.",
+        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "Jogador 2 · WARM\nMudar D para M. WARM atinge o alvo e termina o jogo."
       },
       "client_strings": {
         "server_illegal": "Escolha uma jogada válida na sua vez.",
@@ -588,7 +618,12 @@
       "game_logic_rules": "每次改一个字母，先拼到 WARM 获胜。",
       "game_ui_rules": "轮到你时，点选显示的一个词。它与当前词只有一个字母不同。更改的字母会高亮显示。棋盘会显示距离平局还剩多少步。",
       "tutorial_strings": {
-        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "每次改一个字母，先拼到 WARM 获胜。"
+        "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "每次改一个字母，先拼到 WARM 获胜。",
+        "Change one letter at a time to turn COLD into WARM. Reach WARM to win.": "一次换一封信 将COLD变成WARM向暖气进发以赢得胜利",
+        "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.": "玩家 1 · CORD\n将L改为R. COLD变成CORD, 有效单字母。",
+        "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.": "玩家 2 · CARD\n换成O到A 到达CARD。新词保留了其他三个字母",
+        "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.": "玩家 1 · WARD\n更改 C 到 W 以达到向上调。 只有最后字母与目标有差异 。",
+        "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.": "玩家 2 · WARM\nD改为MWARM达到目标,结束比赛"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -680,5 +715,37 @@
       "scene_transitions": true
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-word_ladder"
+  "game_addition_request_id_and_secret": "unpublished-example-word_ladder",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Change one letter at a time to turn COLD into WARM. Reach WARM to win.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · CORD\nChange L to R. COLD becomes CORD, a valid word one letter away.",
+        "move": {
+          "word": "CORD"
+        }
+      },
+      {
+        "text": "Player 2 · CARD\nChange O to A to reach CARD. The new word keeps the other three letters.",
+        "move": {
+          "word": "CARD"
+        }
+      },
+      {
+        "text": "Player 1 · WARD\nChange C to W to reach WARD. Only the final letter differs from the target now.",
+        "move": {
+          "word": "WARD"
+        }
+      },
+      {
+        "text": "Player 2 · WARM\nChange D to M. WARM meets the target and ends the game.",
+        "move": {
+          "word": "WARM"
+        }
+      }
+    ]
+  }
 }

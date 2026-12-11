@@ -4919,7 +4919,12 @@
       "game_logic_rules": "Participan tres jugadores por reparto. Con cuatro, descansa quien precede al repartidor. Cada jugador activo recibe trece cartas y quedan trece en el talón. El palo preferente se elige al azar y, junto con el otro palo del mismo color, afecta a la subasta y a los pagos. Abre la mano y la subasta sigue en sentido horario. Se puede superar el contrato vigente o pasar y abandonar la subasta. En contratos de elección libre, Color compromete a uno de los dos palos preferentes y Preferencia, al preferente principal. Con igual contrato y compromiso, tiene prioridad quien esté antes en el orden de mano. El último postor juega contra los otros dos. En Gask, Gök y Vira puede combinar las cartas que conserva con el talón. En los contratos de cambio, compra primero y a veces puede repetir; luego los defensores compran del resto. En los contratos Solo solo compran los defensores. En Turné, Vingel y Tringel, el triunfo se elige entre cartas del talón que se muestran. En triunfo se exige un mínimo de bazas. En miseria se exige no tomar ninguna y la mano del declarante puede acortarse o mostrarse. Asiste al palo si puedes; si no, juega cualquier carta. Gana el triunfo más alto o, si no hay triunfos, la carta más alta del palo inicial. El ganador abre la siguiente baza y la mano abre la primera. En Gask a miseria, quien tenga los cuatro ases puede jugarlos bajos. Cada reparto liquida puntos entre declarante y defensores y apuestas con el fondo común. Fallar por una baza es una pérdida simple; por más, codille. La tabla de Estocolmo fija los pagos tras un segundo cambio. Tras una vuelta completa de reparto se reparte el fondo y gana el saldo más alto.",
       "game_ui_rules": "Elige un contrato y pulsa su grado de compromiso para pujar. Los botones de navegación muestran otros contratos legales. Para cambiar cartas, púlsalas para seleccionarlas o retirarlas de la selección. El contador inferior indica el intervalo permitido. Confirma la selección para enviarla. En contratos abiertos, el botón de mano abierta muestra las cartas del declarante. Juega una carta resaltada. El registro está arriba y el contrato y el triunfo se muestran sobre la baza.",
       "tutorial_strings": {
-        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "Subasta un contrato que puedas cumplir y luego elige triunfo o miseria. Asiste al palo si puedes. Gana el saldo final más alto."
+        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "Subasta un contrato que puedas cumplir y luego elige triunfo o miseria. Asiste al palo si puedes. Gana el saldo final más alto.",
+        "The highest final ledger wins.": "Gana el saldo final más alto.",
+        "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "Jugador 2 · Begär → Pujar · Cualquier palo. Ofrecer un contrato que se adapte a la mano. Ganar la oferta determina lo que debe ser logrado y expone al postor a la pena del contrato.",
+        "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "Jugador 3 · Paso. Pase en lugar de nombrar un contrato más exigente. Los jugadores restantes todavía tienen su oportunidad de aumentar.",
+        "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "Jugador 1 · Paso. Elige entre 40 contratos, cambia cartas del talón y liquida el registro tras una vuelta de reparto.",
+        "Player 2 · Trump ♥. Follow the led suit when you can.": "Jugador 2 · Triunfo ♥. Asiste al palo si puedes."
       },
       "client_strings": {
         "deal": "Reparto {n}",
@@ -5015,7 +5020,12 @@
       "game_logic_rules": "Trois joueurs participent à chaque donne. À quatre, le joueur qui précède le donneur ne joue pas. On distribue treize cartes à chaque place active et treize cartes restent au talon. La préférence, tirée au sort, et l’autre couleur de même teinte influencent enchères et paiements. Le premier en main ouvre les enchères puis on tourne dans le sens horaire. Chacun surenchérit ou passe définitivement. Si le choix de l’atout est libre, Couleur oblige à choisir l’une des deux couleurs privilégiées; Préférence impose la première. Pour le même contrat avec le même engagement, le premier en main a priorité. Le dernier enchérisseur joue seul contre les deux défenseurs. En Gask, Gök et Vira, le déclarant combine les cartes conservées avec le talon. Dans les contrats à échange, le déclarant achète et peut parfois racheter; les défenseurs achètent ensuite dans le reste. En Solo, seuls les défenseurs achètent. Turné, Vingel et Tringel fixent l’atout parmi des cartes du talon retournées. Les contrats à atout exigent un minimum de plis. La misère impose zéro pli, parfois avec une main raccourcie ou ouverte. Fournissez à la couleur si possible, sinon jouez librement. Le plus fort atout l’emporte, à défaut la plus forte carte de la couleur demandée. Le gagnant entame le pli suivant; le premier en main entame le premier. En Gask misère, les quatre as dans la main du déclarant peuvent être joués bas. Chaque donne règle les points entre déclarant et défenseurs et les mises avec le pot commun. Un pli manquant donne une perte simple; au-delà, c’est la codille. La table de Stockholm fixe les paiements après un rachat. Après un tour complet de donne, le pot est partagé et le meilleur total gagne.",
       "game_ui_rules": "Aux enchères, choisissez un contrat puis son engagement. Les boutons de navigation affichent d’autres enchères légales. Touchez les cartes à sélectionner ou désélectionner. Le compteur inférieur indique l’intervalle requis. Confirmez pour envoyer le choix. En jeu ouvert, le bouton Main ouverte montre la main du déclarant. Une carte surlignée peut être jouée. Les scores sont en haut, le contrat et l’atout au-dessus du pli.",
       "tutorial_strings": {
-        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "Enchérissez sur un contrat réalisable, puis choisissez l’atout ou la misère. Fournissez à la couleur si possible. Le meilleur total final gagne."
+        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "Enchérissez sur un contrat réalisable, puis choisissez l’atout ou la misère. Fournissez à la couleur si possible. Le meilleur total final gagne.",
+        "The highest final ledger wins.": "Le meilleur total final gagne.",
+        "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "Joueur 2 · Begär → Enchérir · Toute couleur. Offrez un contrat qui convient à la main. Gagner l'offre détermine ce qui doit être réalisé et expose le soumissionnaire à la pénalité du contrat.",
+        "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "Joueur 3 · Passe. Passons plutôt que de nommer un contrat plus exigeant. Les joueurs restants ont encore leur chance de soulever.",
+        "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "Joueur 1 · Passe. Choisissez parmi 40 contrats, échangez des cartes au talon et arrêtez les comptes après un tour complet de donne.",
+        "Player 2 · Trump ♥. Follow the led suit when you can.": "Joueur 2 · Atout ♥. Fournissez à la couleur si possible."
       },
       "client_strings": {
         "deal": "Donne {n}",
@@ -5111,7 +5121,12 @@
       "game_logic_rules": "Pro Runde spielen drei Plätze. Bei vier Personen setzt der Platz direkt vor dem Geber aus. Jeder aktive Platz erhält dreizehn Karten, dreizehn bleiben im Talon. Die zufällige Vorzugsfarbe und die gleichfarbige zweite Farbe wirken sich auf Reizen und Abrechnung aus. Vorhand eröffnet; danach geht es im Uhrzeigersinn weiter. Spieler überbieten den höchsten Vertrag oder passen endgültig. Bei freier Farbauswahl verpflichtet Farbe zu einer der beiden Vorzugsfarben und Vorzug zur ersten davon. Bei gleichem Vertrag und gleicher Farbstufe hat der frühere Platz Vorrang. Der letzte Bieter ist Alleinspieler gegen beide Gegenspieler. In Gask, Gök und Vira verbindet er behaltene Karten mit dem Talon. In Tauschverträgen kauft der Alleinspieler zuerst und manchmal erneut; danach kaufen die Gegenspieler aus dem Rest. Bei Solo kaufen nur die Gegenspieler. Turné, Vingel und Tringel bestimmen Trumpf aus aufgedeckten Talonkarten. Trumpfverträge verlangen eine Mindestzahl an Stichen. Bei Misère muss der Alleinspieler ohne Stich bleiben und hat manchmal eine kürzere oder offene Hand. Bediene die ausgespielte Farbe, wenn möglich; sonst ist jede Karte erlaubt. Der höchste Trumpf gewinnt, sonst die höchste Karte der ausgespielten Farbe. Der Gewinner spielt als Nächstes aus, Vorhand spielt zuerst. Wer bei geeignetem Gask-Misère alle vier Asse hat, kann sie niedrig spielen. Pro Runde wechseln Punkte zwischen Alleinspieler und Gegenspielern, außerdem werden Einsätze mit dem gemeinsamen Topf verrechnet. Ein fehlender Stich ist eine einfache Niederlage, mehr sind Codille. Nach einem zweiten Tausch gelten besondere Zahlungen gemäß Stockholmer Tabelle. Nach einer vollen Geberrunde wird der Topf geteilt und das höchste Ergebnis gewinnt.",
       "game_ui_rules": "Wähle beim Reizen einen Vertrag und anschließend eine Farbstufe. Mit den Navigationstasten erreichst du weitere legale Verträge. Tippe Karten an, um sie aus- oder abzuwählen. Unten siehst du den zulässigen Bereich. Bestätige die Auswahl. Bei offenen Verträgen zeigt Offene Hand die Karten des Alleinspielers. Hervorgehobene Karten kannst du zum Stich spielen. Oben stehen die Spielstände, über dem Stich Vertrag und Trumpf.",
       "tutorial_strings": {
-        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "Reize einen erfüllbaren Vertrag, wähle dann Trumpf oder Misère. Bediene die Farbe nach Möglichkeit. Der höchste Endstand gewinnt."
+        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "Reize einen erfüllbaren Vertrag, wähle dann Trumpf oder Misère. Bediene die Farbe nach Möglichkeit. Der höchste Endstand gewinnt.",
+        "The highest final ledger wins.": "Der höchste Endstand gewinnt.",
+        "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "Spieler 2 · Begär → Bieten · Beliebige Farbe. Bieten Sie einen Vertrag, der der Hand entspricht. Gewinnen des Angebots bestimmt, was erreicht werden muss und setzt den Bieter der Vertragsstrafe aus.",
+        "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "Spieler 3 · Passen. Pass statt Namen eines anspruchsvolleren Vertrag. Die restlichen Spieler haben noch ihre Chance, zu erhöhen.",
+        "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "Spieler 1 · Passen. Wähle aus 40 Verträgen, tausche Karten aus dem Talon und rechne nach einer vollen Geberrunde ab.",
+        "Player 2 · Trump ♥. Follow the led suit when you can.": "Spieler 2 · Trumpf ♥. Bediene die Farbe nach Möglichkeit."
       },
       "client_strings": {
         "deal": "Runde {n}",
@@ -5207,7 +5222,12 @@
       "game_logic_rules": "Três jogadores participam de cada distribuição. Com quatro, quem antecede o distribuidor fica de fora. Cada jogador ativo recebe treze cartas e treze ficam no talão. O naipe de preferência é sorteado e, junto com o outro da mesma cor, afeta o leilão e os pagamentos. A primeira mão abre o leilão e os demais seguem no sentido horário. Cada pessoa aumenta a proposta ou passa definitivamente. Nos contratos de escolha livre, Cor compromete a escolher um dos dois naipes preferidos; Preferência exige o primeiro. Com contrato e compromisso iguais, a posição anterior tem prioridade. O último licitante é o declarante contra os dois defensores. Em Gask, Gök e Vira ele combina as cartas que conserva com o talão. Nos contratos de troca ele compra e às vezes pode comprar novamente. Depois, os defensores compram das sobras. Em Solo só os defensores compram. Turné, Vingel e Tringel escolhem o trunfo entre cartas reveladas do talão. Contratos com trunfo exigem um mínimo de vazas. Miséria exige nenhuma e pode reduzir ou revelar a mão do declarante. Siga o naipe de saída se puder; caso contrário, qualquer carta é válida. Vence o maior trunfo ou, sem trunfos, a maior carta do naipe de saída. Quem vence abre a vaza seguinte; a primeira mão abre a primeira. No Gask miséria, o declarante que tem os quatro ases pode jogá-los como menores. Cada rodada acerta pontos entre declarante e defensores e apostas com o fundo comum. Perder por uma vaza é perda simples; por mais, codille. A tabela de Estocolmo prevê outros pagamentos após uma segunda troca. Depois da volta completa, divide-se o fundo e vence o maior total.",
       "game_ui_rules": "No leilão, escolha um contrato e depois um botão de compromisso. Navegue para ver mais lances possíveis. Toque nas cartas para selecioná-las ou desmarcá-las. O contador abaixo indica o intervalo permitido. Confirme para enviar. Nos contratos abertos, use Ver mão aberta para ver a mão do declarante. Jogue uma carta destacada. Os totais ficam no alto, e o contrato e o trunfo, acima da vaza.",
       "tutorial_strings": {
-        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "Escolha um contrato que possa cumprir e depois opte por trunfo ou miséria. Siga o naipe de saída se puder. Vence o maior total final."
+        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "Escolha um contrato que possa cumprir e depois opte por trunfo ou miséria. Siga o naipe de saída se puder. Vence o maior total final.",
+        "The highest final ledger wins.": "Vence o maior total final.",
+        "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "Jogador 2 · Begär → Lance · Qualquer naipe. Oferecer um contrato que se adapte à mão. Ganhar a oferta determina o que deve ser alcançado e expõe o licitante à pena contratual.",
+        "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "Jogador 3 · Passar. Passar em vez de nomear um contrato mais exigente. Os jogadores restantes ainda têm a sua chance de levantar.",
+        "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "Jogador 1 · Passar. Escolha entre 40 contratos, troque cartas do talão e acerte o placar após uma volta completa de distribuição.",
+        "Player 2 · Trump ♥. Follow the led suit when you can.": "Jogador 2 · Trunfo ♥. Siga o naipe de saída se puder."
       },
       "client_strings": {
         "deal": "Rodada {n}",
@@ -5303,7 +5323,12 @@
       "game_logic_rules": "每局三人参与。四人桌由发牌者上一座位轮空。每位在局玩家获十三张，余下十三张为底牌。随机决定首选花色；同色的另一花色为次选，两者影响叫牌和结算。首家先叫，按顺时针继续。玩家可加叫或永久退出本次竞叫。自由选主的定约可加叫为「同色」，此时只能从两种优先花色中选择；加叫为「首选」则必须用首选花色。定约和花色承诺均相同时，座次在前者优先。最后叫牌者成为庄家，对抗两位防守方。Gask、Gök 和 Vira 允许庄家将保留牌与底牌合并。换牌定约由庄家先换，有时可再次换牌，然后防守方从余下底牌换牌。Solo 只有防守方可以换牌。Turné、Vingel 和 Tringel 从翻开的底牌花色中选主。有主定约需达到规定的最少墩数；避墩定约要求一墩不拿，有时须缩减或亮出庄家手牌。能跟首出花色则必须跟牌，否则可打任意牌。最大主牌赢墩；无主牌时首出花色的最大牌赢墩。赢墩者领出下一墩；首家领出第一墩。适用的 Gask 避墩中，庄家如有四张 A，可将 A 作最小牌。每局庄家和防守方结算分数，并与公共池结算投注积分。差一墩为小输，差两墩或更多为大输。第二次换牌按斯德哥尔摩协会的结算表收费。每人轮流发牌一次后分摊公共池，最终积分最高者胜。",
       "game_ui_rules": "叫牌时先选定约，再选花色承诺。用翻页按钮查看其他合法叫牌。点牌可以选中或取消选中。桌面下方的计数显示所需数量范围，点确认提交。明手定约可通过「查看明手」查看庄家已公开的牌。只有高亮牌可以打出。顶部为积分，定约和主牌显示在牌墩上方。",
       "tutorial_strings": {
-        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "叫出能完成的定约，再选主牌或避墩。能跟首出花色时请跟牌。最终积分最高者胜。"
+        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "叫出能完成的定约，再选主牌或避墩。能跟首出花色时请跟牌。最终积分最高者胜。",
+        "The highest final ledger wins.": "最终积分最高者胜。",
+        "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "玩家 2 · Begär → 叫牌 · 任意花色. 提供适合对方的合约。 中标决定了必须实现什么,并让投标人面临合同惩罚。",
+        "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "玩家 3 · 不叫. 剩下的球员还有机会升官",
+        "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "玩家 1 · 不叫. 挑战40种定约，从底牌交换手牌，轮流发牌一整轮后结算。",
+        "Player 2 · Trump ♥. Follow the led suit when you can.": "玩家 2 · 以♥为主. 能跟首出花色时请跟牌。"
       },
       "client_strings": {
         "deal": "第{n}局",
@@ -5399,7 +5424,12 @@
       "game_logic_rules": "हर दौर में तीन खिलाड़ी सक्रिय रहते हैं। चार खिलाड़ी हों तो बाँटने वाले से ठीक पहले का खिलाड़ी उस दौर में नहीं खेलता। हर सक्रिय खिलाड़ी को तेरह पत्ते मिलते हैं और तेरह तालोन में रहते हैं। पसंदीदा सूट बेतरतीब चुना जाता है। उसी रंग का दूसरा सूट भी बोली और हिसाब पर असर डालता है। पहला खिलाड़ी बोली शुरू करता है; बारी घड़ी की दिशा में चलती है। खिलाड़ी ऊँची बोली देते हैं या उस नीलामी से हट जाते हैं। जिन अनुबंधों में सूट चुन सकते हैं, रंग की बोली दोनों पसंदीदा सूटों में से एक और प्राथमिकता की बोली पहले सूट को अनिवार्य करती है। समान अनुबंध और विकल्प पर पहले वाले स्थान को प्राथमिकता है। आखिरी बोलीदाता दोनों रक्षकों के विरुद्ध खेलेगा। Gask, Gök और Vira में रखे हुए पत्ते तालोन से मिलाए जा सकते हैं। बदलाव वाले अनुबंधों में घोषक पहले पत्ते बदलता है, कभी दो बार; फिर दोनों रक्षक बचे पत्तों से बदलते हैं। Solo में केवल रक्षक पत्ते बदलते हैं। Turné, Vingel और Tringel में खुले तालोन पत्तों से तुरुप चुना जाता है। तुरुप वाले अनुबंधों में न्यूनतम बाज़ियाँ चाहिए। मिसेर में कोई बाज़ी नहीं लेनी है और घोषक का हाथ घटाया या खोला जा सकता है। संभव हो तो शुरू का सूट खेलें, नहीं तो कोई भी पत्ता। सबसे बड़ा तुरुप जीतता है; तुरुप न हो तो शुरू के सूट का सबसे बड़ा पत्ता जीतता है। विजेता अगली बाज़ी शुरू करता है; पहला खिलाड़ी पहली बाज़ी चलाता है। योग्य Gask मिसेर में सभी चार इक्के हों तो वे सबसे छोटे माने जा सकते हैं। हर दौर में घोषक और रक्षकों के बीच अंक और साझा कोष से दाँव का हिसाब होता है। एक बाज़ी की कमी साधारण हार है, उससे अधिक कोडिल है। दूसरी बार पत्ते बदलने पर स्टॉकहोम सोसायटी की भुगतान तालिका लागू होती है। बाँटने का एक पूरा चक्र होने पर कोष बाँटते हैं और अधिकतम कुल वाला जीतता है।",
       "game_ui_rules": "नीलामी में अनुबंध चुनकर उसका विकल्प दबाएँ। बाकी वैध बोलियाँ देखने के लिए पन्ने बदलें। चुनने या हटाने के लिए पत्ते पर टैप करें। नीचे ज़रूरी संख्या की सीमा है। चयन की पुष्टि करें। खुले अनुबंध में खुला हाथ बटन से घोषक के दिखाए पत्ते देखें। उभरा पत्ता बाज़ी में खेलें। अंक ऊपर और अनुबंध व तुरुप बाज़ी के ऊपर हैं।",
       "tutorial_strings": {
-        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "वही अनुबंध चुनें जिसे पूरा कर सकें। फिर तुरुप या मिसेर चुनें। संभव हो तो शुरू का सूट खेलें। अधिकतम अंतिम अंक वाला जीतता है।"
+        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "वही अनुबंध चुनें जिसे पूरा कर सकें। फिर तुरुप या मिसेर चुनें। संभव हो तो शुरू का सूट खेलें। अधिकतम अंतिम अंक वाला जीतता है।",
+        "The highest final ledger wins.": "वही अनुबंध चुनें जिसे पूरा कर सकें। फिर तुरुप या मिसेर चुनें। संभव हो तो शुरू का सूट खेलें। अधिकतम अंतिम अंक वाला जीतता है।",
+        "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "खिलाड़ी 2 · Begär → बोली · कोई भी सूट. इस तरह के फैसले कीजिए जिससे पता चलता है कि क्या हासिल किया जाना चाहिए और यह तय करता है कि क्या किया जाना चाहिए और इस मामले में कानून के मुताबिक कदम उठाना चाहिए ।",
+        "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "खिलाड़ी 3 · पास. शेष खिलाड़ी को आज भी अपने जीवन में बड़ा होने का मौका मिलता है ।",
+        "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "खिलाड़ी 1 · पास. 40 अनुबंधों में से चुनें, तालोन से पत्ते बदलें और एक पूरा बँटवारा चक्र होने पर हिसाब करें।",
+        "Player 2 · Trump ♥. Follow the led suit when you can.": "खिलाड़ी 2 · तुरुप ♥. वही अनुबंध चुनें जिसे पूरा कर सकें। फिर तुरुप या मिसेर चुनें। संभव हो तो शुरू का सूट खेलें। अधिकतम अंतिम अंक वाला जीतता है।"
       },
       "client_strings": {
         "deal": "दौर {n}",
@@ -5495,7 +5525,12 @@
       "game_logic_rules": "يلعب ثلاثة مقاعد في كل جولة. عند وجود أربعة، يستريح المقعد الذي يسبق الموزّع مباشرة. يتلقى كل لاعب نشط ثلاث عشرة ورقة، وتبقى ثلاث عشرة في الرزمة الاحتياطية. يُختار النوع المفضّل عشوائيًا؛ وهو والنوع الآخر من اللون نفسه يؤثران في المزايدة والحساب. يفتتح الأول المزايدة ثم تستمر مع عقارب الساعة. يرفع اللاعبون العقد أو يمرّون ويخرجون من المزايدة. عند حرية اختيار الحكم، يلزم خيار اللون بأحد النوعين المفضّلين ويلزم خيار الأفضلية بأولهما. إذا تساوى العقد والالتزام، تكون الأولوية للمقعد الأسبق. آخر مزايد يلعب ضد المدافعين. في Gask وGök وVira يضم المعلن الأوراق التي يحتفظ بها إلى الرزمة الاحتياطية. في عقود الاستبدال يشتري المعلن أولًا، وأحيانًا مرة ثانية، ثم يشتري المدافعان مما تبقى. في عقود Solo لا يشتري إلا المدافعان. تستعمل Turné وVingel وTringel أوراقًا مكشوفة من الرزمة لاختيار الحكم. تتطلب عقود الحكم حدًا أدنى من الأكلات، بينما تتطلب عقود المِيزير ألا يفوز المعلن بأي أكلة، وقد تُقلّص يده أو تُكشف. اتبع النوع المفتتح إن أمكن وإلا فالعب أي ورقة. يفوز أعلى حكم، أو أعلى ورقة من النوع المفتتح عند غياب الحكم. يفتتح الفائز الأكلة التالية، ويفتتح صاحب المقعد الأول الأكلة الأولى. في عقود Gask ميزير المؤهلة، يمكن للمعلن الذي يحمل الآسات الأربعة أن يلعبها كأوراق دنيا. تسوّى نقاط المعلن والمدافعين والحصص مع الصندوق المشترك كل جولة. النقص بأكلة واحدة خسارة بسيطة، والأكثر خسارة كوديل. يحدد جدول جمعية ستوكهولم مدفوعات الاستبدال الثاني. بعد دورة توزيع كاملة يُقسم الصندوق ويفوز أعلى رصيد.",
       "game_ui_rules": "اختر عقدًا ثم زر الالتزام في المزايدة. اعرض العقود المسموح بها في الصفحات الأخرى. اضغط على الأوراق لتحديدها أو إلغاء تحديدها. يوضّح العداد أسفل الطاولة المجال المطلوب. أكّد لإرسال الاختيار. في العقود المكشوفة، يعرض زر اليد المكشوفة أوراق المعلن الظاهرة. العب ورقة مميزة. الحساب في الأعلى والعقد والحكم فوق الأكلة.",
       "tutorial_strings": {
-        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "زايد بعقد تستطيع إنجازه ثم اختر الحكم أو المِيزير. اتبع النوع المفتتح إن أمكن. يفوز أعلى رصيد نهائي."
+        "Bid a contract you can make, then choose trump or play misère. Follow the led suit when you can. The highest final ledger wins.": "زايد بعقد تستطيع إنجازه ثم اختر الحكم أو المِيزير. اتبع النوع المفتتح إن أمكن. يفوز أعلى رصيد نهائي.",
+        "The highest final ledger wins.": "يفوز أعلى رصيد نهائي.",
+        "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.": "اللاعب 2 · Begär → زايد · أي نوع. عرض عقد يناسب اليد. الفوز بالعطاء يحدد ما يجب تحقيقه ويعرض مقدم العرض لعقوبة العقد.",
+        "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.": "اللاعب 3 · تمرير. تمرير بدلا من تسمية عقد أكثر تطلبا. لا يزال لدى اللاعبين المتبقين فرصتهم لرفع.",
+        "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.": "اللاعب 1 · تمرير. اختر من 40 عقدًا، واستبدل الأوراق من الرزمة الاحتياطية، وسوِّ الحساب بعد دورة توزيع كاملة.",
+        "Player 2 · Trump ♥. Follow the led suit when you can.": "اللاعب 2 · الحكم ♥. اتبع النوع المفتتح إن أمكن."
       },
       "client_strings": {
         "deal": "الجولة {n}",
@@ -5585,5 +5620,39 @@
         "skip_exchange": "احتفظ بهذه اليد"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The highest final ledger wins."
+      },
+      {
+        "text": "Player 2 · Begär → Bid · Any suit. Offer a contract that suits the hand. Winning the bid determines what must be achieved and exposes the bidder to the contract’s penalty.",
+        "move": {
+          "kind": "bid",
+          "contract": 1,
+          "tier": 0
+        }
+      },
+      {
+        "text": "Player 3 · Pass. Pass rather than naming a more demanding contract. The remaining players still have their chance to raise.",
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "text": "Player 1 · Pass. Choose from 40 contracts, exchange cards from the talon, and settle the ledger after a full dealer circuit.",
+        "move": {
+          "kind": "pass"
+        }
+      },
+      {
+        "text": "Player 2 · Trump ♥. Follow the led suit when you can.",
+        "move": {
+          "kind": "trump",
+          "suit": 2
+        }
+      }
+    ]
   }
 }

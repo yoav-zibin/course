@@ -3220,7 +3220,11 @@
         "Thirteen cards each from a 33-card deck (ranks 1-11 in Bells, Keys and Moons). The face-up decree card sets the trump suit.": "Trece cartas para cada uno de un mazo de 33 cartas (rangos 1-11 en Campanas, Llaves y Lunas). La carta de decreto boca arriba fija el palo de triunfo.",
         "Lead a card; your opponent must follow suit if able. The highest trump wins the trick, otherwise the highest card of the led suit. Odd cards are special: the Swan leads next if it loses, the Fox swaps the decree, the Woodcutter draws and discards, each 7 scores a point for the trick winner, a lone Witch counts as trump, and a led Monarch forces out the 1 or the highest card of its suit.": "Juega una carta; tu rival debe seguir el palo si puede. El triunfo más alto gana la baza; si no, la carta más alta del palo de salida. Las cartas impares son especiales: el Cisne sale en la siguiente baza si pierde, el Zorro cambia el decreto, el Leñador roba y descarta, cada 7 da un punto al ganador de la baza, una Bruja sola cuenta como triunfo, y un Monarca de salida obliga a jugar el 1 o la carta más alta de su palo.",
         "After 13 tricks, score your trick count: 0-3 or 7-9 tricks score 6, but 10 or more score 0. Do not get greedy.": "Tras 13 bazas, puntúa tus bazas: 0-3 o 7-9 bazas dan 6 puntos, pero 10 o más dan 0. No seas codicioso.",
-        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "La partida dura 3 rondas. Gana la mayor puntuación total; los empates se resuelven con los puntos de la ronda 3."
+        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "La partida dura 3 rondas. Gana la mayor puntuación total; los empates se resuelven con los puntos de la ronda 3.",
+        "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "Apunta a una banda de puntuación en lugar de cada truco. Demasiados trucos no pueden ganar nada.",
+        "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "Jugador 2 · Jugar 2 de Campanas\nDirige las dos campanas. Un bajo plomo puede ayudar a mantener tu cuenta de trucos bajo control.",
+        "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "Jugador 1 · Jugar 4 de Campanas\nEl cuatro de campanas sigue el juego y vence a los dos.",
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Jugador 1 · Jugar 1 de Lunas\nLidera la de las lunas. Su poder especial puede afectar a quién conduce después incluso si el truco se pierde."
       },
       "client_strings": {
         "current_trick_one": "Baza actual: {first}",
@@ -3309,7 +3313,11 @@
         "Thirteen cards each from a 33-card deck (ranks 1-11 in Bells, Keys and Moons). The face-up decree card sets the trump suit.": "Treize cartes chacun d'un jeu de 33 cartes (rangs 1-11 en Cloches, Clés et Lunes). La carte de décret face visible fixe l'atout.",
         "Lead a card; your opponent must follow suit if able. The highest trump wins the trick, otherwise the highest card of the led suit. Odd cards are special: the Swan leads next if it loses, the Fox swaps the decree, the Woodcutter draws and discards, each 7 scores a point for the trick winner, a lone Witch counts as trump, and a led Monarch forces out the 1 or the highest card of its suit.": "Entamez une carte ; votre adversaire doit suivre la couleur si possible. L'atout le plus fort remporte le pli, sinon la plus forte carte de la couleur entamée. Les cartes impaires sont spéciales : le Cygne entame le pli suivant s'il perd, le Renard échange le décret, le Bûcheron pioche et défausse, chaque 7 donne un point au gagnant du pli, une Sorcière seule compte comme atout, et un Monarque entamé force le 1 ou la plus haute carte de sa couleur.",
         "After 13 tricks, score your trick count: 0-3 or 7-9 tricks score 6, but 10 or more score 0. Do not get greedy.": "Après 13 plis, marquez selon vos plis : 0-3 ou 7-9 plis donnent 6 points, mais 10 ou plus donnent 0. Ne soyez pas trop gourmand.",
-        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "La partie dure 3 manches. Le score total le plus élevé gagne ; les égalités sont départagées par les points de la manche 3."
+        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "La partie dure 3 manches. Le score total le plus élevé gagne ; les égalités sont départagées par les points de la manche 3.",
+        "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "Visez un groupe de marquer plutôt que chaque tour. Trop de tours ne peuvent rien gagner.",
+        "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "Joueur 2 · Jouer 2 de Cloches\nDirigez les deux cloches. Une faible avance peut aider à garder votre compte de tour sous contrôle.",
+        "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "Joueur 1 · Jouer 4 de Cloches\nLes quatre cloches suivent la combinaison et battent les deux.",
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Joueur 1 · Jouer 1 de Lunes\nDirigez celle des lunes. Sa puissance spéciale peut affecter qui mène ensuite même si le tour est perdu."
       },
       "client_strings": {
         "current_trick_one": "Pli actuel : {first}",
@@ -3398,7 +3406,11 @@
         "Thirteen cards each from a 33-card deck (ranks 1-11 in Bells, Keys and Moons). The face-up decree card sets the trump suit.": "Jeder erhält 13 Karten aus einem Stapel mit 33 Karten (Ränge 1-11 in Glocken, Schlüssel und Monde). Die offene Dekretkarte bestimmt den Trumpf.",
         "Lead a card; your opponent must follow suit if able. The highest trump wins the trick, otherwise the highest card of the led suit. Odd cards are special: the Swan leads next if it loses, the Fox swaps the decree, the Woodcutter draws and discards, each 7 scores a point for the trick winner, a lone Witch counts as trump, and a led Monarch forces out the 1 or the highest card of its suit.": "Spiele eine Karte aus; dein Gegner muss die Farbe bedienen, wenn er kann. Der höchste Trumpf gewinnt den Stich, sonst die höchste Karte der angespielten Farbe. Ungerade Karten sind besonders: Der Schwan spielt den nächsten Stich an, wenn er verliert, der Fuchs tauscht das Dekret, der Holzfäller zieht und wirft ab, jede 7 gibt dem Stichgewinner einen Punkt, eine einzelne Hexe zählt als Trumpf, und ein angespielter Monarch erzwingt die 1 oder die höchste Karte seiner Farbe.",
         "After 13 tricks, score your trick count: 0-3 or 7-9 tricks score 6, but 10 or more score 0. Do not get greedy.": "Nach 13 Stichen zählen deine Stiche: 0-3 oder 7-9 Stiche geben 6 Punkte, aber 10 oder mehr geben 0. Werde nicht gierig.",
-        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "Das Spiel dauert 3 Runden. Die höhere Gesamtpunktzahl gewinnt; Gleichstände entscheiden die Punkte aus Runde 3."
+        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "Das Spiel dauert 3 Runden. Die höhere Gesamtpunktzahl gewinnt; Gleichstände entscheiden die Punkte aus Runde 3.",
+        "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "Ziel für eine Scoring-Band anstatt jeden Trick. Zu viele Tricks können nichts verdienen.",
+        "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "Spieler 2 · Glocken 2 spielen\nFühre die Glocken zwei. Ein geringer Bleigehalt kann helfen, Ihren Trick unter Kontrolle zu halten.",
+        "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "Spieler 1 · Glocken 4 spielen\nDie Glocken vier folgen dem Anzug und schlagen die beiden.",
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Spieler 1 · Monde 1 spielen\nFühren Sie den Mond. Seine besondere Kraft kann beeinflussen, wer als nächstes führt, auch wenn der Trick verloren geht."
       },
       "client_strings": {
         "current_trick_one": "Aktueller Stich: {first}",
@@ -3487,7 +3499,11 @@
         "Thirteen cards each from a 33-card deck (ranks 1-11 in Bells, Keys and Moons). The face-up decree card sets the trump suit.": "Treze cartas para cada um de um baralho de 33 cartas (valores 1-11 em Sinos, Chaves e Luas). A carta de decreto virada para cima define o trunfo.",
         "Lead a card; your opponent must follow suit if able. The highest trump wins the trick, otherwise the highest card of the led suit. Odd cards are special: the Swan leads next if it loses, the Fox swaps the decree, the Woodcutter draws and discards, each 7 scores a point for the trick winner, a lone Witch counts as trump, and a led Monarch forces out the 1 or the highest card of its suit.": "Jogue uma carta; o oponente deve seguir o naipe se puder. O maior trunfo ganha a vaza; senão, a maior carta do naipe de saída. As cartas ímpares são especiais: o Cisne sai na próxima vaza se perder, a Raposa troca o decreto, o Lenhador compra e descarta, cada 7 dá um ponto ao vencedor da vaza, uma Bruxa sozinha conta como trunfo, e um Monarca de saída força o 1 ou a maior carta do seu naipe.",
         "After 13 tricks, score your trick count: 0-3 or 7-9 tricks score 6, but 10 or more score 0. Do not get greedy.": "Após 13 vazas, conte suas vazas: 0-3 ou 7-9 vazas dão 6 pontos, mas 10 ou mais dão 0. Não seja ganancioso.",
-        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "A partida dura 3 rodadas. Vence a maior pontuação total; empates são resolvidos pelos pontos da rodada 3."
+        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "A partida dura 3 rodadas. Vence a maior pontuação total; empates são resolvidos pelos pontos da rodada 3.",
+        "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "Apontar para uma banda de pontuação em vez de cada truque. Muitos truques não podem ganhar nada.",
+        "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "Jogador 2 · Jogar 2 de Sinos\nLeva os dois sinos. Um chumbo baixo pode ajudar a manter a contagem de truques sob controle.",
+        "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "Jogador 1 · Jogar 4 de Sinos\nO quatro de sinos segue o mesmo e bate os dois.",
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "Jogador 1 · Jogar 1 de Luas\nDirija a lua. Seu poder especial pode afetar quem lidera depois, mesmo que o truque esteja perdido."
       },
       "client_strings": {
         "current_trick_one": "Vaza atual: {first}",
@@ -3576,7 +3592,11 @@
         "Thirteen cards each from a 33-card deck (ranks 1-11 in Bells, Keys and Moons). The face-up decree card sets the trump suit.": "每人从33张牌中发13张（铃铛、钥匙、月亮三种花色，点数1-11）。翻开的诏令牌决定主牌花色。",
         "Lead a card; your opponent must follow suit if able. The highest trump wins the trick, otherwise the highest card of the led suit. Odd cards are special: the Swan leads next if it loses, the Fox swaps the decree, the Woodcutter draws and discards, each 7 scores a point for the trick winner, a lone Witch counts as trump, and a led Monarch forces out the 1 or the highest card of its suit.": "领出一张牌；对手有该花色时必须跟牌。最大的主牌赢墩，否则领出花色中最大的牌赢墩。奇数牌有特殊能力：天鹅输墩后领出下一墩，狐狸交换诏令牌，樵夫抽一张再弃一张，每张7让赢墩者得1分，单独的女巫按主牌计算，领出的君主迫使对方打出该花色的1或最大的牌。",
         "After 13 tricks, score your trick count: 0-3 or 7-9 tricks score 6, but 10 or more score 0. Do not get greedy.": "13墩后按墩数计分：0-3墩或7-9墩得6分，10墩以上得0分。不要贪心。",
-        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "对局共3轮。总分高者获胜；平局时比较第3轮得分。"
+        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "对局共3轮。总分高者获胜；平局时比较第3轮得分。",
+        "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "瞄准一个得分乐队 而不是每个把戏太多的把戏赚不到什么",
+        "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "玩家 2 · 打出 铃铛2\n领头两钟。低铅能帮助控制你的计数",
+        "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "玩家 1 · 打出 铃铛4\n4个钟跟着西装 击败了2个钟",
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "玩家 1 · 打出 月亮1\n领导月亮之一。它的特殊力量 影响谁 领导下一个即使失去了诡计。"
       },
       "client_strings": {
         "current_trick_one": "当前墩：{first}",
@@ -3665,7 +3685,11 @@
         "Thirteen cards each from a 33-card deck (ranks 1-11 in Bells, Keys and Moons). The face-up decree card sets the trump suit.": "33 पत्तों के डेक से हर खिलाड़ी को 13 पत्ते (घंटियाँ, चाबियाँ और चाँद रंगों में 1-11)। खुला फ़रमान पत्ता तुरुप तय करता है।",
         "Lead a card; your opponent must follow suit if able. The highest trump wins the trick, otherwise the highest card of the led suit. Odd cards are special: the Swan leads next if it loses, the Fox swaps the decree, the Woodcutter draws and discards, each 7 scores a point for the trick winner, a lone Witch counts as trump, and a led Monarch forces out the 1 or the highest card of its suit.": "एक पत्ता चलो; विरोधी को यदि संभव हो तो उसी रंग का पत्ता खेलना होगा। सबसे बड़ा तुरुप चाल जीतता है, वरना चले गए रंग का सबसे बड़ा पत्ता। विषम पत्ते विशेष हैं: हंस हारने पर अगली चाल चलता है, लोमड़ी फ़रमान बदलती है, लकड़हारा पत्ता खींचकर हटाता है, हर 7 चाल जीतने वाले को एक अंक देता है, अकेली चुड़ैल तुरुप मानी जाती है, और चला गया बादशाह उसी रंग का 1 या सबसे बड़ा पत्ता मजबूर करता है।",
         "After 13 tricks, score your trick count: 0-3 or 7-9 tricks score 6, but 10 or more score 0. Do not get greedy.": "13 चालों के बाद अपनी चालें गिनो: 0-3 या 7-9 चालों पर 6 अंक, लेकिन 10 या अधिक पर 0। लालची मत बनो।",
-        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "मैच 3 राउंड का है। कुल स्कोर अधिक होने पर जीत; बराबरी पर राउंड 3 के अंक निर्णायक हैं।"
+        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "मैच 3 राउंड का है। कुल स्कोर अधिक होने पर जीत; बराबरी पर राउंड 3 के अंक निर्णायक हैं।",
+        "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "किसी भी ट्रिक्स के बजाय एक स्कोर बैंड के लिए आभारी। बहुत सारे ट्रिक्स कुछ भी नहीं कमा सकते हैं।",
+        "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "खिलाड़ी 2 · घंटियाँ का 2 खेलें\nदो ब्लेडों को ले लो। एक कम लीड आपके ट्रिक्स गिनती को नियंत्रित करने में मदद कर सकता है।",
+        "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "खिलाड़ी 1 · घंटियाँ का 4 खेलें\nचार गेंदबाजों के पास आते हैं और दोनों को हिट करते हैं।",
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "खिलाड़ी 1 · चाँद का 1 खेलें\nचंद्रमा में से एक का नेतृत्व करें। इसकी विशेष शक्ति प्रभावित कर सकती है कि अगले कौन नेतृत्व करता है, भले ही चाल खो जाए।"
       },
       "client_strings": {
         "current_trick_one": "मौजूदा चाल: {first}",
@@ -3754,7 +3778,11 @@
         "Thirteen cards each from a 33-card deck (ranks 1-11 in Bells, Keys and Moons). The face-up decree card sets the trump suit.": "ثلاث عشرة بطاقة لكل لاعب من رزمة من 33 بطاقة (القيم 1-11 في الأجراس والمفاتيح والأقمار). بطاقة المرسوم المكشوفة تحدد نوع الرابح.",
         "Lead a card; your opponent must follow suit if able. The highest trump wins the trick, otherwise the highest card of the led suit. Odd cards are special: the Swan leads next if it loses, the Fox swaps the decree, the Woodcutter draws and discards, each 7 scores a point for the trick winner, a lone Witch counts as trump, and a led Monarch forces out the 1 or the highest card of its suit.": "العب بطاقة؛ يجب على خصمك اتباع النوع إن استطاع. أعلى بطاقة رابحة تفوز بالأكلة، وإلا أعلى بطاقة من النوع المطلوب. البطاقات الفردية خاصة: البجعة تقود الأكلة التالية إذا خسرت، والثعلب يبدل المرسوم، والحطاب يسحب ثم يتخلص من بطاقة، وكل 7 تمنح الفائز بالأكلة نقطة، والساحرة الوحيدة تُحسب رابحة، والملك إذا قاد الأكلة يجبر الخصم على لعب 1 أو أعلى بطاقة من نوعه.",
         "After 13 tricks, score your trick count: 0-3 or 7-9 tricks score 6, but 10 or more score 0. Do not get greedy.": "بعد 13 أكلة، احسب أكلاتك: 0-3 أو 7-9 أكلات تمنح 6 نقاط، لكن 10 أو أكثر تمنح 0. لا تكن طماعًا.",
-        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "المباراة 3 جولات. يفوز صاحب مجموع النقاط الأعلى؛ وعند التعادل تُحسم بنقاط الجولة 3."
+        "The match is 3 rounds. The higher total score wins; ties are broken by round 3 points.": "المباراة 3 جولات. يفوز صاحب مجموع النقاط الأعلى؛ وعند التعادل تُحسم بنقاط الجولة 3.",
+        "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.": "تهدف إلى تسجيل الفرقة بدلا من كل خدعة. الكثير من الحيل لا يمكن أن تكسب شيئا.",
+        "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.": "اللاعب 2 · العب أجراس 2\nقدّم الأجراس. يمكن أن يساعد انخفاض الرصاص في الحفاظ على عدد الخدعة تحت السيطرة.",
+        "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.": "اللاعب 1 · العب أجراس 4\nأربعة أجراس يتبع حذوها ويدق اثنين.",
+        "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.": "اللاعب 1 · العب أقمار 1\nقد تقود القمر. قوتها الخاصة يمكن أن تؤثر على من يقود التالي حتى لو فقدت الحيلة."
       },
       "client_strings": {
         "current_trick_one": "الأكلة الحالية: {first}",
@@ -4001,5 +4029,31 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Aim for a scoring band rather than every trick. Too many tricks can earn nothing.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Play 2 of Bells\nLead the two of bells. A low lead can help keep your trick count under control.",
+        "move": {
+          "card": "2B"
+        }
+      },
+      {
+        "text": "Player 1 · Play 4 of Bells\nThe four of bells follows suit and beats the two.",
+        "move": {
+          "card": "4B"
+        }
+      },
+      {
+        "text": "Player 1 · Play 1 of Moons\nLead the one of moons. Its special power can affect who leads next even if the trick is lost.",
+        "move": {
+          "card": "1M"
+        }
+      }
+    ]
   }
 }

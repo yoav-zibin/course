@@ -5470,7 +5470,11 @@
         "How to play": "طريقة اللعب",
         "The gold centre square decides the game. Ride a knight onto the centre — that alone does not win. If your knight is still there when your next turn comes, ride it off the centre again and you win at once. But beware: a knight on the centre can be captured like any other, and then it counts for nothing.": "المربع الذهبي في المركز يحسم المباراة. أوصل فارسًا إلى المركز — فذلك وحده لا يكفي للفوز. فإذا كان فارسك ما يزال هناك عند حلول دورك التالي، أخرجه من المركز مجددًا وستفوز فورًا. لكن انتبه: الفارس الواقف في المركز يمكن أخذه كأي فارس آخر، وعندها لا قيمة له.",
         "White's nine knights fill the bottom rank and Black's nine fill the top rank. White moves first. Knights move and capture exactly like chess knights: two squares along a rank or file, then one square to the side, jumping over anything in between.": "يملأ فرسان الأبيض التسعة الصف السفلي وفرسان الأسود التسعة الصف العلوي. يلعب الأبيض أولًا. يتحرك الفرسان ويأخذون تمامًا كما في الشطرنج: مربعان على طول صف أو عمود، ثم مربع واحد إلى الجانب، قافزين فوق كل ما بينهما.",
-        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "تفوز أيضًا بأخذ فرسان خصمك التسعة كلهم. وإذا مرّت 400 نقلة دون فائز، تنتهي المباراة بالتعادل."
+        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "تفوز أيضًا بأخذ فرسان خصمك التسعة كلهم. وإذا مرّت 400 نقلة دون فائز، تنتهي المباراة بالتعادل.",
+        "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "ضع فارسًا في الوسط وقم بتحريكه مرة أخرى في منعطف لاحق. الوصول إلى المركز وحده لا يكفي.",
+        "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "انقل فارسًا من المرتبة الخلفية. عد القفزات على شكل حرف L اللازمة للاقتراب من المركز.",
+        "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "الأسود يطور فارس من الجانب الآخر. فارس التي يمكن أن تهاجم المركز قد تمنع الهروب الفوز.",
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "جلب فارس الثاني في اللعب. يمكن أن تدعم الطريق المركزي في حين يقترب الفارس الأول."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -5513,7 +5517,11 @@
         "How to play": "Spielanleitung",
         "The gold centre square decides the game. Ride a knight onto the centre — that alone does not win. If your knight is still there when your next turn comes, ride it off the centre again and you win at once. But beware: a knight on the centre can be captured like any other, and then it counts for nothing.": "Das goldene Mittelfeld entscheidet das Spiel. Reite einen Springer ins Zentrum — das allein gewinnt noch nicht. Steht dein Springer bei deinem nächsten Zug immer noch dort, reite ihn wieder aus dem Zentrum heraus und du gewinnst sofort. Aber Vorsicht: Ein Springer im Zentrum kann wie jeder andere geschlagen werden, und dann zählt er nichts.",
         "White's nine knights fill the bottom rank and Black's nine fill the top rank. White moves first. Knights move and capture exactly like chess knights: two squares along a rank or file, then one square to the side, jumping over anything in between.": "Die neun Springer von Weiß füllen die unterste Reihe und die neun von Schwarz die oberste. Weiß zieht zuerst. Springer ziehen und schlagen genau wie im Schach: zwei Felder entlang einer Reihe oder Linie, dann ein Feld zur Seite, über alles dazwischen hinwegspringend.",
-        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "Du gewinnst auch, indem du alle neun Springer deines Gegners schlägst. Sind 400 Züge ohne Sieger gespielt, ist das Spiel unentschieden."
+        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "Du gewinnst auch, indem du alle neun Springer deines Gegners schlägst. Sind 400 Züge ohne Sieger gespielt, ist das Spiel unentschieden.",
+        "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "Setzen Sie einen Ritter auf die Mitte und bewegen Sie es wieder ab auf eine spätere Kurve. Erreichen der Mitte allein ist nicht genug.",
+        "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "Verschiebe einen Ritter aus dem hinteren Rang. Zählen Sie die L-förmigen Sprünge benötigt, um die Mitte nähern.",
+        "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "Schwarz entwickelt einen Ritter von der gegenüberliegenden Seite. Ein Ritter, der das Zentrum angreifen kann, kann die gewinnende Flucht verhindern.",
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Bringt einen zweiten Ritter ins Spiel. Er kann die zentrale Route unterstützen, während der erste Ritter sich nähert."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -5556,7 +5564,11 @@
         "How to play": "Cómo jugar",
         "The gold centre square decides the game. Ride a knight onto the centre — that alone does not win. If your knight is still there when your next turn comes, ride it off the centre again and you win at once. But beware: a knight on the centre can be captured like any other, and then it counts for nothing.": "La casilla dorada del centro decide la partida. Lleva un caballo al centro: eso por sí solo no gana. Si tu caballo sigue allí cuando llegue tu próximo turno, sácalo del centro de nuevo y ganarás al instante. Pero cuidado: un caballo en el centro puede ser capturado como cualquier otro, y entonces no cuenta para nada.",
         "White's nine knights fill the bottom rank and Black's nine fill the top rank. White moves first. Knights move and capture exactly like chess knights: two squares along a rank or file, then one square to the side, jumping over anything in between.": "Los nueve caballos de las Blancas llenan la fila inferior y los nueve de las Negras la fila superior. Mueven primero las Blancas. Los caballos se mueven y capturan exactamente como en el ajedrez: dos casillas a lo largo de una fila o columna, luego una casilla hacia un lado, saltando sobre lo que haya en medio.",
-        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "También ganas capturando los nueve caballos de tu oponente. Si pasan 400 jugadas sin ganador, la partida es un empate."
+        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "También ganas capturando los nueve caballos de tu oponente. Si pasan 400 jugadas sin ganador, la partida es un empate.",
+        "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "Ponga un caballero en el centro y muévase de nuevo en un giro posterior. Llegar al centro solo no es suficiente.",
+        "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "Saque a un caballero de la fila de atrás.",
+        "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "El negro desarrolla un caballero del lado opuesto. Un caballero que puede atacar el centro puede evitar la fuga ganadora.",
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Pon un segundo caballero en juego. Puede soportar la ruta central mientras el primer caballero se acerca."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5599,7 +5611,11 @@
         "How to play": "Comment jouer",
         "The gold centre square decides the game. Ride a knight onto the centre — that alone does not win. If your knight is still there when your next turn comes, ride it off the centre again and you win at once. But beware: a knight on the centre can be captured like any other, and then it counts for nothing.": "La case dorée du centre décide de la partie. Amenez un cavalier au centre — cela seul ne fait pas gagner. Si votre cavalier y est toujours à votre prochain tour, faites-le quitter le centre et vous gagnez aussitôt. Mais attention : un cavalier au centre peut être capturé comme n'importe quel autre, et alors il ne compte pour rien.",
         "White's nine knights fill the bottom rank and Black's nine fill the top rank. White moves first. Knights move and capture exactly like chess knights: two squares along a rank or file, then one square to the side, jumping over anything in between.": "Les neuf cavaliers des Blancs remplissent la rangée du bas et les neuf des Noirs celle du haut. Les Blancs jouent en premier. Les cavaliers se déplacent et capturent exactement comme aux échecs : deux cases le long d'une rangée ou d'une colonne, puis une case sur le côté, en sautant par-dessus ce qui se trouve entre les deux.",
-        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "Vous gagnez aussi en capturant les neuf cavaliers de votre adversaire. Si 400 coups passent sans vainqueur, la partie est nulle."
+        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "Vous gagnez aussi en capturant les neuf cavaliers de votre adversaire. Si 400 coups passent sans vainqueur, la partie est nulle.",
+        "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "Mettez un chevalier au centre et déplacez-le à nouveau à un tour ultérieur. Atteindre le centre seul ne suffit pas.",
+        "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "Déplacez un chevalier du rang arrière. Comptez les sauts en L nécessaires pour approcher le centre.",
+        "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "Un chevalier qui peut attaquer le centre peut empêcher la victoire.",
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Apportez un deuxième chevalier en jeu. Il peut soutenir la route centrale pendant que le premier chevalier approche."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -5642,7 +5658,11 @@
         "How to play": "कैसे खेलें",
         "The gold centre square decides the game. Ride a knight onto the centre — that alone does not win. If your knight is still there when your next turn comes, ride it off the centre again and you win at once. But beware: a knight on the centre can be captured like any other, and then it counts for nothing.": "सुनहरा केंद्र खाना खेल तय करता है। किसी घोड़े को केंद्र तक ले जाएँ — अकेले इससे जीत नहीं होती। यदि आपकी अगली बारी आने पर आपका घोड़ा वहीं हो, तो उसे फिर से केंद्र से बाहर ले जाएँ और आप तुरंत जीत जाएँगे। लेकिन सावधान: केंद्र पर खड़ा घोड़ा किसी भी घोड़े की तरह पकड़ा जा सकता है, और तब उसका कोई मूल्य नहीं रहता।",
         "White's nine knights fill the bottom rank and Black's nine fill the top rank. White moves first. Knights move and capture exactly like chess knights: two squares along a rank or file, then one square to the side, jumping over anything in between.": "सफ़ेद के नौ घोड़े सबसे निचली पंक्ति भरते हैं और काले के नौ घोड़े सबसे ऊपरी पंक्ति। सफ़ेद पहले चलता है। घोड़े बिल्कुल शतरंज की तरह चलते और पकड़ते हैं: किसी पंक्ति या स्तंभ के साथ दो खाने, फिर बगल में एक खाना, बीच की हर चीज़ के ऊपर से कूदकर।",
-        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "आप अपने प्रतिद्वंद्वी के सभी नौ घोड़े पकड़कर भी जीतते हैं। यदि 400 चालें बिना विजेता के बीत जाएँ, तो खेल ड्रॉ होता है।"
+        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "आप अपने प्रतिद्वंद्वी के सभी नौ घोड़े पकड़कर भी जीतते हैं। यदि 400 चालें बिना विजेता के बीत जाएँ, तो खेल ड्रॉ होता है।",
+        "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "केंद्र में एक घोड़े रखो और उसे बाद में एक बार फिर से वहाँ से ले जाएँ ।",
+        "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "पीछे की ओर से एक घोड़े को बाहर ले जाएँ. केंद्र के पास जाने के लिए L-Taws की जरूरत है.",
+        "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "एक घोड़े जो बीच में हमला कर सकता है, वह शायद जीत से बच निकलने से रोक पाए ।",
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "एक दूसरे घोड़े को खेल में ले आओ. यह केंद्रीय मार्ग का समर्थन कर सकते हैं जब पहले घोड़े पास हो."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5685,7 +5705,11 @@
         "How to play": "Como jogar",
         "The gold centre square decides the game. Ride a knight onto the centre — that alone does not win. If your knight is still there when your next turn comes, ride it off the centre again and you win at once. But beware: a knight on the centre can be captured like any other, and then it counts for nothing.": "A casa dourada do centro decide a partida. Leve um cavalo ao centro — isso, por si só, não vence. Se o seu cavalo ainda lá estiver quando chegar a sua próxima vez, tire-o do centro outra vez e vence de imediato. Mas atenção: um cavalo no centro pode ser capturado como qualquer outro, e então não conta para nada.",
         "White's nine knights fill the bottom rank and Black's nine fill the top rank. White moves first. Knights move and capture exactly like chess knights: two squares along a rank or file, then one square to the side, jumping over anything in between.": "Os nove cavalos das Brancas enchem a fila inferior e os nove das Pretas a fila superior. As Brancas jogam primeiro. Os cavalos movem-se e capturam exatamente como no xadrez: duas casas ao longo de uma fila ou coluna, depois uma casa para o lado, saltando sobre o que estiver pelo meio.",
-        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "Você também vence capturando os nove cavalos do seu oponente. Se passarem 400 jogadas sem vencedor, a partida é um empate."
+        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "Você também vence capturando os nove cavalos do seu oponente. Se passarem 400 jogadas sem vencedor, a partida é um empate.",
+        "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "Coloque um cavaleiro no centro e mova-o novamente em uma volta posterior. Alcancendo o centro sozinho não é suficiente.",
+        "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "Mova um cavaleiro para fora da fila de trás. Contar os saltos em forma de L necessários para se aproximar do centro.",
+        "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "Preto desenvolve um cavaleiro do lado oposto. Um cavaleiro que pode atacar o centro pode impedir a fuga vencedora.",
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "Traga um segundo cavaleiro para o jogo, que pode apoiar a rota central enquanto o primeiro cavaleiro se aproxima."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5728,7 +5752,11 @@
         "How to play": "玩法说明",
         "The gold centre square decides the game. Ride a knight onto the centre — that alone does not win. If your knight is still there when your next turn comes, ride it off the centre again and you win at once. But beware: a knight on the centre can be captured like any other, and then it counts for nothing.": "金色的中心格决定胜负。让一匹马走到中心——单凭这一步并不能获胜。如果轮到你时那匹马仍在中心，把它再次移出中心，你立即获胜。但要注意：位于中心的马和其它马一样可以被吃掉，一旦被吃便毫无作用。",
         "White's nine knights fill the bottom rank and Black's nine fill the top rank. White moves first. Knights move and capture exactly like chess knights: two squares along a rank or file, then one square to the side, jumping over anything in between.": "白方的九匹马排满最下面一行，黑方的九匹马排满最上面一行。白方先行。马的走法和吃法与国际象棋的马完全相同：沿横行或直行走两格，再向侧面走一格，可以越过中间的任何棋子。",
-        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "吃掉对方全部九匹马同样获胜。如果 400 步后仍无胜者，本局和棋。"
+        "You also win by capturing all nine of your opponent's knights. If 400 moves pass with no winner, the game is a draw.": "吃掉对方全部九匹马同样获胜。如果 400 步后仍无胜者，本局和棋。",
+        "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough.": "将骑士放在中心,然后再把它移开,单靠到中心是不够的。",
+        "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.": "将骑士从后排移开。 数一下 L 形跳跃需要的跳跃 来接近中心 。",
+        "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.": "黑人从相反的一边发展出骑士。一个能够攻击中心骑士可以阻止胜利者逃跑。",
+        "Bring a second knight into play. It can support the central route while the first knight approaches.": "它可以支持中心路线,而第一骑士即将到来"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5890,5 +5918,33 @@
       "height": 756
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-jeson_mor"
+  "game_addition_request_id_and_secret": "unpublished-example-jeson_mor",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Put a knight on the center and move it off again on a later turn. Reaching the center alone is not enough."
+      },
+      {
+        "text": "Move a knight out from the back rank. Count the L-shaped jumps needed to approach the center.",
+        "move": {
+          "from": 4,
+          "to": 21
+        }
+      },
+      {
+        "text": "Black develops a knight from the opposite side. A knight that can attack the center may prevent the winning escape.",
+        "move": {
+          "from": 76,
+          "to": 57
+        }
+      },
+      {
+        "text": "Bring a second knight into play. It can support the central route while the first knight approaches.",
+        "move": {
+          "from": 6,
+          "to": 23
+        }
+      }
+    ]
+  }
 }

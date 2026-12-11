@@ -2403,7 +2403,11 @@
       "game_logic_rules": "يبدأ الأبيض. يبدأ اللعب من وضع الشطرنج المعتاد مع صقر (فيل الشطرنج + حصان) وفيل (رخ + حصان) في احتياط كل طرف. عند أول نقلة لقطعة أصلية من الصف الخلفي، يمكنك وضع قطعة احتياط على المربع الذي أخلته. يجب أن تكون النقلة قانونية بذاتها. لا يسمح هذا الإصدار بوضع قطعة احتياط أثناء التبييت. يمكن ترقية البيدق إلى وزير أو رخ أو فيل شطرنج أو حصان أو صقر أو فيل بصرف النظر عن الاحتياط. يفوز من يحقق كش مات. يحصل التعادل تلقائيًا بتكرار الوضع ثلاث مرات أو بعد 70 نصف نقلة.",
       "game_ui_rules": "اختر قطعة مميزة ثم وجهتها. إذا ظهر الخيار، اختر النقل فقط أو ضع قطعة احتياط على المربع الشاغر. عند الترقية اختر القطعة الجديدة.",
       "tutorial_strings": {
-        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling."
+        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.",
+        "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "كش ملك الخصم. بوابة هوك الاحتياطي والفيل على ساحات البداية الشاغرة.",
+        "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "اللاعب 1 · حدد القطعة على b1 → انتقل إلى a3 → ضع فيل على b1\nتطوير فارس ووضع الفيل على الساحة التي يتركها. خطوة واحدة تجلب قطعتين في اللعب.",
+        "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "اللاعب 2 · حدد القطعة على b8 → انتقل إلى a6 → ضع فيل على b8\nالخصم أيضا بوابات الفيل وراء فارس المغادرة.",
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "اللاعب 1 · حدد القطعة على g1 → انتقل إلى f3 → ضع صقر على g1\nحرك الفارس الآخر وبوابة الصقر. إنقاذ البوابة لفترة طويلة جدا يمكن أن تفقد الفرصة لاستخدام مربع البداية."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2451,7 +2455,11 @@
       "game_logic_rules": "Weiß zieht zuerst. Gespielt wird aus der normalen Schachstellung mit je einem Falken (Läufer + Springer) und einem Elefanten (Turm + Springer) in Reserve. Zieht eine ursprüngliche Grundreihenfigur zum ersten Mal, darf eine Reservefigur auf ihr frei gewordenes Feld gesetzt werden. Der Zug muss für sich legal sein. Bei der Rochade wird in dieser Ausgabe keine Reserve eingesetzt. Ein Bauer darf sich unabhängig von der Reserve in Dame, Turm, Läufer, Springer, Falke oder Elefant umwandeln. Schachmatt gewinnt. Dreifache Stellungswiederholung und 70 Halbzüge führen automatisch zum Remis.",
       "game_ui_rules": "Wähle eine markierte Figur und ein Zielfeld. Wähle bei Bedarf Nur ziehen oder setze eine Reservefigur auf das freie Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
-        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling."
+        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.",
+        "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "Schachmat den gegnerischen König. Gate die Reserve Hawk und Elefant auf geräumte Startplätze.",
+        "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "Spieler 1 · Figur auf b1 auswählen → Nach a3 ziehen → Elefant auf b1 einsetzen\nEntwickeln Sie einen Ritter und legen Sie den Elefanten auf den Platz, den er verlässt. Ein Zug bringt zwei Stücke ins Spiel.",
+        "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "Spieler 2 · Figur auf b8 auswählen → Nach a6 ziehen → Elefant auf b8 einsetzen\nDer Gegner tort auch einen Elefanten hinter einem abgehenden Ritter.",
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Spieler 1 · Figur auf g1 auswählen → Nach f3 ziehen → Falke auf g1 einsetzen\nBewegen Sie den anderen Ritter und Tor der Hawk. Speichern eines Tores zu lange kann die Möglichkeit verlieren, den Startplatz zu nutzen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2499,7 +2507,11 @@
       "game_logic_rules": "Empiezan las blancas. Se parte de la posición normal con un Halcón (alfil + caballo) y un Elefante (torre + caballo) en reserva por bando. En el primer movimiento de una pieza original de la última fila, puedes colocar una reserva en la casilla que deja libre. El movimiento debe ser legal por sí solo. En esta edición no se coloca una reserva al enrocar. Un peón puede ascender a dama, torre, alfil, caballo, Halcón o Elefante, independientemente de la reserva. Gana el mate. Hay tablas automáticas por triple repetición o al cabo de 70 medias jugadas.",
       "game_ui_rules": "Elige una pieza marcada y su destino. Si se ofrece la opción, elige Solo mover o coloca una reserva en la casilla libre. Para coronar, elige la nueva pieza.",
       "tutorial_strings": {
-        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling."
+        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.",
+        "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "Jaque mate al rey contrario. Puerta el Hawk y el elefante reserva a plazas de partida desocupadas.",
+        "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "Jugador 1 · Seleccionar pieza en b1 → Mover a a3 → Colocar Elefante en b1\nDesarrolla un caballero y coloca el elefante en la plaza que deja. Un movimiento trae dos piezas en juego.",
+        "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "Jugador 2 · Seleccionar pieza en b8 → Mover a a6 → Colocar Elefante en b8\nEl oponente también pone un elefante detrás de un caballero que sale.",
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Jugador 1 · Seleccionar pieza en g1 → Mover a f3 → Colocar Halcón en g1\nMueva el otro caballero y la puerta del Halcón. Guardar una puerta demasiado tiempo puede perder la oportunidad de utilizar ese cuadrado de partida."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2547,7 +2559,11 @@
       "game_logic_rules": "Les Blancs commencent. La position initiale est celle des échecs, avec un Faucon (fou + cavalier) et un Éléphant (tour + cavalier) en réserve par camp. Au premier déplacement d’une pièce d’origine de la rangée arrière, vous pouvez placer une réserve sur la case libérée. Le déplacement doit être légal à lui seul. Cette édition exclut le placement d’une réserve lors du roque. Un pion peut devenir dame, tour, fou, cavalier, Faucon ou Éléphant, quelle que soit la réserve. Le mat gagne. La nulle est automatique après triple répétition ou 70 demi-coups.",
       "game_ui_rules": "Choisissez une pièce marquée et sa destination. Si le choix est proposé, déplacez-la seule ou placez une réserve sur la case libérée. Pour une promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
-        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling."
+        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.",
+        "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "Vérifiez le roi adverse. Gérez la réserve Hawk et Elephant sur les places de départ évacuées.",
+        "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "Joueur 1 · Choisir la pièce en b1 → Déplacer en a3 → Placer Éléphant en b1\nDéveloppez un chevalier et placez l'éléphant sur la place qu'il laisse. Un mouvement apporte deux pièces en jeu.",
+        "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "Joueur 2 · Choisir la pièce en b8 → Déplacer en a6 → Placer Éléphant en b8\nL'adversaire porte aussi un éléphant derrière un chevalier sortant.",
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Joueur 1 · Choisir la pièce en g1 → Déplacer en f3 → Placer Faucon en g1\nDéplacez l'autre chevalier et portez le Hawk. Sauver une porte trop longtemps peut perdre l'occasion d'utiliser cette place de départ."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2595,7 +2611,11 @@
       "game_logic_rules": "सफ़ेद पहले चलता है। शुरुआत मानक शतरंज की स्थिति से करें। हर पक्ष के पास एक बाज़ (ऊँट + घोड़ा) और एक हाथी (रुख + घोड़ा) आरक्षित हैं। पिछली पंक्ति का कोई मूल मोहरा पहली बार चले तो उसके खाली खाने में एक आरक्षित मोहरा रख सकते हैं। मूल चाल अपने आप में वैध होनी चाहिए। इस संस्करण में कैसलिंग के साथ आरक्षित मोहरा नहीं रखा जा सकता। प्यादा वज़ीर, रुख, ऊँट, घोड़ा, बाज़ या हाथी बन सकता है, चाहे आरक्षित मोहरे उपलब्ध हों या नहीं। शह-मात से जीतें। एक ही स्थिति तीन बार आने या 70 अर्धचालें पूरी होने पर खेल स्वतः बराबर होता है।",
       "game_ui_rules": "चिह्नित मोहरा और गंतव्य चुनें। विकल्प दिखे तो केवल चाल चलें या खाली हुए खाने में आरक्षित मोहरा रखें। पदोन्नति के लिए नया मोहरा चुनें।",
       "tutorial_strings": {
-        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling."
+        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.",
+        "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "विपरीत राजा की जांच करें। खाली प्रारंभिक मैदानों पर हॉक और हाथी के रक्षा स्थल को खोलें।",
+        "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "खिलाड़ी 1 · b1 की गोटी चुनें → a3 पर चलें → b1 पर हाथी रखें\nएक नायक विकसित करें और उस वर्ग पर हाथी रखें जो वह छोड़ देता है। एक कदम दो टुकड़ों को खेल में लाता है।",
+        "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "खिलाड़ी 2 · b8 की गोटी चुनें → a6 पर चलें → b8 पर हाथी रखें\nविरोधी भी एक हाथी के पीछे बंद कर देता है।",
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "खिलाड़ी 1 · g1 की गोटी चुनें → f3 पर चलें → g1 पर बाज़ रखें\nदूसरे राक्षस को स्थानांतरित करें और हॉक को गेट करें। एक गेट को बहुत लंबे समय तक बचाना उस शुरुआती वर्ग का उपयोग करने का अवसर खो सकता है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2643,7 +2663,11 @@
       "game_logic_rules": "As brancas começam. Use a posição normal do xadrez com um Falcão (bispo + cavalo) e um Elefante (torre + cavalo) de reserva por lado. No primeiro lance de uma peça original da última fileira, você pode colocar uma reserva na casa desocupada. O lance deve ser legal por si só. Nesta edição não se coloca reserva no roque. Um peão pode ser promovido a dama, torre, bispo, cavalo, Falcão ou Elefante, independentemente da reserva. Xeque-mate vence. O empate é automático por repetição tripla ou após 70 meios-lances.",
       "game_ui_rules": "Escolha uma peça marcada e seu destino. Se houver opção, selecione Apenas mover ou coloque uma reserva na casa desocupada. Na promoção, escolha a nova peça.",
       "tutorial_strings": {
-        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling."
+        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.",
+        "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "Checkmate o rei oposto. Passe a reserva Hawk e Elephant para quadrados de partida desocupados.",
+        "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "Jogador 1 · Selecionar peça em b1 → Mover para a3 → Colocar Elefante em b1\nDesenvolver um cavaleiro e colocar o Elefante no quadrado que deixa. Um movimento traz duas peças em jogo.",
+        "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "Jogador 2 · Selecionar peça em b8 → Mover para a6 → Colocar Elefante em b8\nO oponente também portaria um Elefante atrás de um cavaleiro partindo.",
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "Jogador 1 · Selecionar peça em g1 → Mover para f3 → Colocar Falcão em g1\nMova o outro cavaleiro e portão o Falcão. Salvar um portão muito tempo pode perder a oportunidade de usar aquele quadrado de partida."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2691,7 +2715,11 @@
       "game_logic_rules": "白方先走。采用标准国际象棋开局，每方另有一枚鹰（主教＋马）和一枚象（车＋马）作为后备。底线上的原始棋子第一次移动时，可将一枚后备棋子放到它腾出的格子上。原走法本身必须合法。本版本王车易位时不可放置后备棋子。兵可以升变为后、车、主教、马、鹰或象，不受后备棋子的限制。将死者获胜。局面重复三次或走满 70 个半回合时自动和棋。",
       "game_ui_rules": "选择已标记的棋子和目标格。如果出现选项，可只走棋，或在腾出的格子放置后备棋子。升变时请选择新棋子。",
       "tutorial_strings": {
-        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling."
+        "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.": "Play chess with a Hawk and Elephant in reserve. Gate one onto the square vacated by an original back-rank piece. Hawk moves as bishop plus knight. Elephant moves as rook plus knight. This edition omits gating on castling.",
+        "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.": "将对立的国王交还将霍克和大象的保留地 开到空空的起始方块上",
+        "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.": "玩家 1 · 选择 b1 上的棋子 → 移到 a3 → 在 b1 放置象\n发展一个骑士,把象放在它离开的广场上。一动就有两个角色。",
+        "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.": "玩家 2 · 选择 b8 上的棋子 → 移到 a6 → 在 b8 放置象\n对手还把大象关在离世骑士的身后",
+        "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.": "玩家 1 · 选择 g1 上的棋子 → 移到 f3 → 在 g1 放置鹰\n移动另一个骑士 并关闭鹰。保存大门太长会失去使用起点的机会。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2965,5 +2993,40 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-seirawan_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-seirawan_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king. Gate the reserve Hawk and Elephant onto vacated starting squares.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select piece on b1 → Move to a3 → Place Elephant on b1\nDevelop a knight and place the Elephant on the square it leaves. One move brings two pieces into play.",
+        "move": {
+          "from": 57,
+          "to": 40,
+          "promote": 0,
+          "gate": 7
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on b8 → Move to a6 → Place Elephant on b8\nThe opponent also gates an Elephant behind a departing knight.",
+        "move": {
+          "from": 1,
+          "to": 16,
+          "promote": 0,
+          "gate": 7
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on g1 → Move to f3 → Place Hawk on g1\nMove the other knight and gate the Hawk. Saving a gate too long can lose the opportunity to use that starting square.",
+        "move": {
+          "from": 62,
+          "to": 45,
+          "promote": 0,
+          "gate": 8
+        }
+      }
+    ]
+  }
 }

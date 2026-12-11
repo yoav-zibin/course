@@ -1230,7 +1230,11 @@
       "game_ui_rules": "اختر «ارمِ» لرمي النردين. اختر «احتفظ» لتثبيت النتيجة، أو اضغط على النرد المميّز أو «أعد رمي أقل نرد» لإعادة رميه وإنهاء دورك. يعرض كل صف نرد اللاعب ومجموعه ونقاط جولاته. تظل الجولة المكتملة الأخيرة ظاهرة حتى احتساب الجولة التالية.",
       "tutorial_strings": {
         "A dice-duel version of Demon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "نسخة مبارزة نرد من Demon Dice: ارمِ النرد وأعد رمي أقل حجر واهزم يد كل منافس لتفوز بالجولات.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "الفوز بجولات من خلال الانتهاء مع مجموعة أقوى من النرد من منافسيك.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "اللاعب 1 · ارمِ\nلفة يد البداية. قارن النرد قبل اختيار النتيجة التي تحتاج إلى تحسين.",
+        "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "اللاعب 1 · أعد رمي أقل نرد\nأعد تدوير أدنى يموت والحفاظ على وجوه أقوى. يمكن أن لا تزال إعادة إنتاج نتيجة أسوأ.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "اللاعب 2 · ارمِ\nاللاعب التالي يد جديدة لتحدي هذا المجموع."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -1268,7 +1272,11 @@
       "game_ui_rules": "Wähle Würfeln, um beide Würfel zu werfen. Wähle Behalten, um das Ergebnis zu bestätigen. Tippe alternativ auf den markierten Würfel oder auf „Niedrigsten Würfel neu würfeln“, um ihn neu zu werfen und deinen Zug zu beenden. Jede Zeile zeigt die Würfel, die Summe und die Rundenpunkte der Person. Die letzte abgeschlossene Runde bleibt bis zur nächsten Wertung sichtbar.",
       "tutorial_strings": {
         "A dice-duel version of Demon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Eine Würfelduell-Version von Demon Dice: Würfle, würfle deinen niedrigsten Würfel neu und schlage jede gegnerische Hand, um Runden zu gewinnen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gewinnen Sie Runden, indem Sie mit einem stärkeren Satz Würfel als Ihre Rivalen beenden.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Spieler 1 · Würfeln\nRollen Sie die Starthand. Vergleichen Sie die Würfel, bevor Sie wählen, welches Ergebnis verbessert werden muss.",
+        "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Spieler 1 · Niedrigsten Würfel neu würfeln\nReroll die niedrigste sterben und erhalten die stärkeren Gesichter. Ein Reroll kann noch ein schlechteres Ergebnis zu produzieren.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Spieler 2 · Würfeln\nDer nächste Spieler rollt eine frische Hand, um diese insgesamt herauszufordern."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -1306,7 +1314,11 @@
       "game_ui_rules": "Pulsa Tirar para lanzar ambos dados. Pulsa Conservar para fijarlos, o toca el dado marcado o «Volver a tirar el dado más bajo» para lanzarlo y terminar tu turno. Cada fila muestra los dados, el total y los puntos de ronda de un jugador. La última ronda completada sigue visible hasta que se puntúe la siguiente.",
       "tutorial_strings": {
         "A dice-duel version of Demon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Una versión de duelo de dados de Demon Dice: tira, repite tu dado más bajo y supera la mano de cada rival para ganar rondas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gana rondas al terminar con un juego de dados más fuerte que tus rivales.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jugador 1 · Tirar\nHaga rodar la mano de partida. Compare los dados antes de elegir qué resultado necesita mejora.",
+        "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jugador 1 · Volver a tirar el dado más bajo\nRerollar la matriz más baja y preservar las caras más fuertes. Un reroll todavía puede producir un resultado peor.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Jugador 2 · Tirar\nEl siguiente jugador hace rodar una mano fresca para desafiar ese total."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -1344,7 +1356,11 @@
       "game_ui_rules": "Sélectionnez Lancer pour lancer les deux dés. Sélectionnez Garder pour valider le résultat, ou touchez le dé marqué ou « Relancer le dé le plus bas » pour le relancer et terminer votre tour. Chaque ligne affiche les dés, le total et les points de manche du joueur. La dernière manche terminée reste visible jusqu’au décompte suivant.",
       "tutorial_strings": {
         "A dice-duel version of Demon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Une version duel de dés de Demon Dice : lancez, relancez votre dé le plus bas et battez la main de chaque rival pour gagner des manches.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gagnez des rounds en terminant avec un jeu de dés plus fort que vos rivaux.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Joueur 1 · Lancer\nRoulez la main de départ. Comparez les dés avant de choisir le résultat qui doit être amélioré.",
+        "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Joueur 1 · Relancer le dé le plus bas\nReroulez le plus bas et conservez les visages plus forts. Un reroulement peut encore produire un résultat pire.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Joueur 2 · Lancer\nLe prochain joueur roule une main fraîche pour défier ce total."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -1382,7 +1398,11 @@
       "game_ui_rules": "दोनों पासे फेंकने के लिए «पासा फेंकें» चुनें। नतीजा तय करने के लिए «रखें» चुनें, या चिह्नित पासे या «सबसे छोटा पासा दोबारा फेंकें» को दबाकर उसे फिर फेंकें और बारी पूरी करें। हर पंक्ति में खिलाड़ी के पासे, उनका कुल और राउंड के अंक दिखते हैं। पिछला पूरा राउंड अगले राउंड की गिनती तक दिखता है।",
       "tutorial_strings": {
         "A dice-duel version of Demon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Demon Dice का पासा-द्वंद्व संस्करण: पासे फेंकें, सबसे छोटा पासा दोबारा फेंकें और हर प्रतिद्वंद्वी के हाथ को हराकर राउंड जीतें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "अपने प्रतिद्वंद्वियों की तुलना में एक मजबूत सेट के साथ समाप्त करके दौर जीतें।",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "खिलाड़ी 1 · पासा फेंकें\nशुरुआती हाथ को मोड़ें। चुनने से पहले कटोरे की तुलना करें जिसके परिणाम में सुधार की आवश्यकता होती है।",
+        "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "खिलाड़ी 1 · सबसे छोटा पासा दोबारा फेंकें\nकम से कम मरने वाले को उतार दें और मजबूत चेहरे बनाए रखें। एक रिरोल अभी भी एक खराब परिणाम पैदा कर सकता है।",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "खिलाड़ी 2 · पासा फेंकें\nअगले खिलाड़ी उस कुल को चुनौती देने के लिए एक ताजा हाथ चलाता है।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1420,7 +1440,11 @@
       "game_ui_rules": "Escolhe Lançar para lançar ambos os dados. Escolhe Manter para confirmar o resultado, ou toca no dado marcado ou em «Voltar a lançar o dado mais baixo» para o lançar e terminar a tua vez. Cada linha mostra os dados, o total e os pontos de ronda do jogador. A última ronda concluída fica visível até à pontuação da próxima.",
       "tutorial_strings": {
         "A dice-duel version of Demon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Uma versão de duelo de dados de Demon Dice: lance, relance o dado mais baixo e vença a mão de cada rival para ganhar rondas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Ganhe rodadas terminando com um conjunto de dados mais forte do que os seus rivais.",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jogador 1 · Lançar\nRole a mão inicial. Compare os dados antes de escolher qual resultado precisa de melhoria.",
+        "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jogador 1 · Voltar a lançar o dado mais baixo\nRerolar o mais baixo morre e preservar os rostos mais fortes. Um rerolar ainda pode produzir um resultado pior.",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "Jogador 2 · Lançar\nO próximo jogador roda uma mão nova para desafiar esse total."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1458,7 +1482,11 @@
       "game_ui_rules": "选择“掷骰”掷出两颗骰子。选择“保留”确认点数，或点按标记的骰子或“重掷最小的骰子”来重掷并结束回合。每一行显示一名玩家的骰子、总点数和轮次得分。最近结束的一轮会显示到下一轮结算。",
       "tutorial_strings": {
         "A dice-duel version of Demon Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Demon Dice的骰子对决版：掷骰、重掷最小的骰子，击败每位对手的牌型赢得回合。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "胜出 以比对手更厉害的骰子结束",
+        "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "玩家 1 · 掷骰\n滚动起始手。 比较骰子后再选择结果需要改进 。",
+        "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "玩家 1 · 重掷最小的骰子\n将最低的死者重新复活,并保护更坚强的面孔。 重新复活仍能产生更糟糕的结果。",
+        "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.": "玩家 2 · 掷骰\n下一个玩家会为挑战这个总数而重新伸出手。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -1490,5 +1518,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-demon_dice"
+  "game_addition_request_id_and_secret": "unpublished-example-demon_dice",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win rounds by finishing with a stronger set of dice than your rivals.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll\nRoll the starting hand. Compare the dice before choosing which result needs improvement.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Player 1 · Re-roll the lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.",
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "text": "Player 2 · Roll\nThe next player rolls a fresh hand to challenge that total.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

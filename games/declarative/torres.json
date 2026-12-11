@@ -1229,7 +1229,11 @@
       "game_ui_rules": "اضغط على منطقة مميزة لوضع وحدة. للهجوم اختر هجوم، ثم اختر منطقة مميزة تملكها وبعدها منطقة عدو متصلة بها. إذا تعذّر وضع الوحدات، تعرض الخريطة خيارات الهجوم تلقائيًا. التمرير ينهي دورك. يعرض الترتيب النقاط والوحدات الاحتياطية.",
       "tutorial_strings": {
         "A simplified area-control version of Torres: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من Torres: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Score is 2 points per star of each region you hold plus its units.": "النتيجة هي نقطتان لكل نجمة من كل منطقة تحتفظ بها مضافًا إليها وحداتها.",
+        "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "اللاعب 1 · وضع وحدة في المنطقة 3 · 3 · ★3 · —. اختر المنطقة 3 لنجومها الثلاثة. يمكن لوحدة واحدة المطالبة بمنطقة فارغة دون المشاركة في معركة. 7 نقطة · 5 احتياط.",
+        "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "اللاعب 2 · وضع وحدة في المنطقة 7 · 7 · ★3 · —. خذ منطقة أخرى ذات قيمة عالية بينما هي غير محمية. كل وحدة احتياطية تنفق التوسع هي واحدة أقل المتاحة للتعزيز. 7 نقطة · 5 احتياط.",
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "اللاعب 1 · وضع وحدة في المنطقة 1 · 1 · ★2 · —. للخريطة 7 مناطق قيمة كل منها من 1 إلى 3 نجوم."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1284,7 +1288,11 @@
       "game_ui_rules": "Tippe auf ein markiertes Gebiet, um eine Einheit zu setzen. Wähle zum Angriff zuerst Angreifen, dann ein markiertes eigenes Gebiet und zuletzt ein verbundenes feindliches Gebiet. Wenn du nicht mehr setzen kannst, zeigt die Karte die Angriffsoptionen. Passen verbraucht deinen Zug. Die Übersicht zeigt Punkte und Reserveeinheiten.",
       "tutorial_strings": {
         "A simplified area-control version of Torres: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von Torres: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Score is 2 points per star of each region you hold plus its units.": "Die Punktzahl ist 2 Punkte pro Stern jedes gehaltenen Gebiets plus dessen Einheiten.",
+        "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "Spieler 1 · Einheit in Gebiet 3 setzen · 3 · ★3 · —. Wählen Sie Region 3 für seine drei Sterne. Eine Einheit kann eine leere Region beanspruchen, ohne an einem Kampf teilzunehmen. 7 Pkt. · 5 in Reserve.",
+        "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "Spieler 2 · Einheit in Gebiet 7 setzen · 7 · ★3 · —. Nehmen Sie eine weitere hochwertige Region, während es unbesiegt ist. Jede Reserveeinheit, die expandiert ist, ist eine weniger für Verstärkung zur Verfügung. 7 Pkt. · 5 in Reserve.",
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Spieler 1 · Einheit in Gebiet 1 setzen · 1 · ★2 · —. Die Karte hat 7 Gebiete im Wert von je 1 bis 3 Sternen."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1339,7 +1347,11 @@
       "game_ui_rules": "Toca una región marcada para colocar una unidad. Para atacar, elige Atacar, selecciona una región tuya marcada y luego una región enemiga conectada. Si ya no puedes colocar unidades, el mapa muestra las opciones de ataque. Pasar consume tu turno. La clasificación muestra los puntos y las unidades en reserva.",
       "tutorial_strings": {
         "A simplified area-control version of Torres: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de Torres: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Score is 2 points per star of each region you hold plus its units.": "La puntuación es 2 puntos por estrella de cada región que tengas más sus unidades.",
+        "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "Jugador 1 · Colocar en la región 3 · 3 · ★3 · —. Elija la región 3 por sus tres estrellas. Una unidad puede reclamar una región vacía sin participar en una pelea. 7 pts · 5 en reserva.",
+        "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "Jugador 2 · Colocar en la región 7 · 7 · ★3 · —. Tome otra región de alto valor mientras que no está defendido. Cada unidad de reserva gastada en expansión es una menos disponible para el refuerzo. 7 pts · 5 en reserva.",
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Jugador 1 · Colocar en la región 1 · 1 · ★2 · —. El mapa tiene 7 regiones que valen de 1 a 3 estrellas cada una."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1394,7 +1406,11 @@
       "game_ui_rules": "Touchez une région marquée pour placer une unité. Pour attaquer, choisissez Attaquer, puis une de vos régions marquées et une région ennemie reliée. Si vous ne pouvez plus placer, la carte affiche les attaques possibles. Passer utilise votre tour. Le classement affiche les points et la réserve.",
       "tutorial_strings": {
         "A simplified area-control version of Torres: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de Torres centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Score is 2 points per star of each region you hold plus its units.": "Le score est de 2 points par étoile de chaque région que vous tenez plus ses unités.",
+        "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "Joueur 1 · Placer dans la région 3 · 3 · ★3 · —. Choisissez la région 3 pour ses trois étoiles. Une unité peut revendiquer une région vide sans prendre part à un combat. 7 pts · 5 en réserve.",
+        "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "Joueur 2 · Placer dans la région 7 · 7 · ★3 · —. Prenez une autre région de grande valeur alors qu'elle n'est pas défendue. Chaque unité de réserve dépensée en expansion est une moins disponible pour le renforcement. 7 pts · 5 en réserve.",
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Joueur 1 · Placer dans la région 1 · 1 · ★2 · —. La carte compte 7 régions valant de 1 à 3 étoiles chacune."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1449,7 +1465,11 @@
       "game_ui_rules": "इकाई रखने के लिए चिह्नित क्षेत्र चुनें। हमला करने के लिए हमला दबाएँ, अपना चिह्नित क्षेत्र चुनें और फिर उससे जुड़ा शत्रु क्षेत्र चुनें। जब इकाई रखना संभव न हो, नक़्शा हमले के विकल्प दिखाएगा। पास करने से बारी समाप्त होती है। तालिका में अंक और आरक्षित इकाइयाँ हैं।",
       "tutorial_strings": {
         "A simplified area-control version of Torres: place units, attack neighbouring regions and hold the most valuable map.": "Torres का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Score is 2 points per star of each region you hold plus its units.": "2 से 4 खिलाड़ी। नक़्शे में 7 क्षेत्र हैं जिनमें हर एक की क़ीमत 1 से 3 सितारे है। हर खिलाड़ी के पास 6 इकाइयाँ आरक्षित हैं। अपनी बारी पर आप एक कार्रवाई करते हैं: ख़ाली या अपने क्षेत्र में एक इकाई रखें; कम से कम 2 इकाइयों वाले अपने क्षेत्र से पास के दुश्मन क्षेत्र पर हमला करें; या पास करें। हर खिलाड़ी 8 कार्रवाइयाँ करता है। स्कोर हर क़ब्ज़े वाले क्षेत्र के हर सितारे पर 2 अंक और उसकी इकाइयाँ हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है। एक को छोड़कर सभी इकाइयाँ हमला करती हैं। दोनों पक्ष अपनी इकाइयों की संख्या में छह-मुँहे पासे का अंक जोड़ते हैं और रक्षक को 1 अतिरिक्त मिलता है। हमले का कुल अधिक हो तो क्षेत्र पर कब्ज़ा होता है। हमला करने वाली एक इकाई घटती है, लेकिन कम से कम एक बचती है। अन्यथा सभी हमलावर इकाइयाँ जाती हैं और रक्षक की एक इकाई घटती है, लेकिन कम से कम एक बचती है।",
+        "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "खिलाड़ी 1 · क्षेत्र 3 में इकाई रखें · 3 · ★3 · —. अपने तीन तारों के लिए क्षेत्र 3 चुनें. एक इकाई एक खाली क्षेत्र का दावा कर सकती है बिना लड़ाई में हिस्सा लेने के. 7 अंक · 5 आरक्षित.",
+        "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "खिलाड़ी 2 · क्षेत्र 7 में इकाई रखें · 7 · ★3 · —. एक अन्य उच्च मूल्यीय क्षेत्र लो जब यह अविकृत है. हर समूह जो विस्तृत हो, वह है समर्थन के लिए कम से कम. 7 अंक · 5 आरक्षित.",
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "खिलाड़ी 1 · क्षेत्र 1 में इकाई रखें · 1 · ★2 · —. 2 से 4 खिलाड़ी। नक़्शे में 7 क्षेत्र हैं जिनमें हर एक की क़ीमत 1 से 3 सितारे है। हर खिलाड़ी के पास 6 इकाइयाँ आरक्षित हैं। अपनी बारी पर आप एक कार्रवाई करते हैं: ख़ाली या अपने क्षेत्र में एक इकाई रखें; कम से कम 2 इकाइयों वाले अपने क्षेत्र से पास के दुश्मन क्षेत्र पर हमला करें; या पास करें। हर खिलाड़ी 8 कार्रवाइयाँ करता है। स्कोर हर क़ब्ज़े वाले क्षेत्र के हर सितारे पर 2 अंक और उसकी इकाइयाँ हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है। एक को छोड़कर सभी इकाइयाँ हमला करती हैं। दोनों पक्ष अपनी इकाइयों की संख्या में छह-मुँहे पासे का अंक जोड़ते हैं और रक्षक को 1 अतिरिक्त मिलता है। हमले का कुल अधिक हो तो क्षेत्र पर कब्ज़ा होता है। हमला करने वाली एक इकाई घटती है, लेकिन कम से कम एक बचती है। अन्यथा सभी हमलावर इकाइयाँ जाती हैं और रक्षक की एक इकाई घटती है, लेकिन कम से कम एक बचती है।"
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1504,7 +1524,11 @@
       "game_ui_rules": "Toque numa região marcada para colocar uma unidade. Para atacar, escolha Atacar, selecione uma região sua marcada e depois uma região inimiga ligada. Se já não puder colocar unidades, o mapa mostra as opções de ataque. Passar gasta a sua vez. A classificação mostra os pontos e a reserva.",
       "tutorial_strings": {
         "A simplified area-control version of Torres: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de Torres: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Score is 2 points per star of each region you hold plus its units.": "A pontuação é 2 pontos por estrela de cada região que tenha mais as suas unidades.",
+        "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "Jogador 1 · Colocar na região 3 · 3 · ★3 · —. Escolha a região 3 para as suas três estrelas. Uma unidade pode reivindicar uma região vazia sem participar de uma luta. 7 pts · 5 na reserva.",
+        "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "Jogador 2 · Colocar na região 7 · 7 · ★3 · —. Tome outra região de alto valor enquanto não for defendida. Cada unidade de reserva gasta expandindo é um menos disponível para reforço. 7 pts · 5 na reserva.",
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "Jogador 1 · Colocar na região 1 · 1 · ★2 · —. O mapa tem 7 regiões que valem de 1 a 3 estrelas cada."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1559,7 +1583,11 @@
       "game_ui_rules": "点按高亮区域放置单位。要进攻，请选择进攻，再选择高亮的己方区域和与之相连的敌方区域。无法放置时，地图会自动显示进攻选项。跳过会消耗本回合。排行榜显示分数和预备单位。",
       "tutorial_strings": {
         "A simplified area-control version of Torres: place units, attack neighbouring regions and hold the most valuable map.": "Torres的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Score is 2 points per star of each region you hold plus its units.": "得分为每个所占区域每颗星2分，再加上该区域的单位数。",
+        "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.": "玩家 1 · 在区域 3 放置单位 · 3 · ★3 · —. 选择区域 3 为其三颗恒星选择区域 。 单位可以声称一个空区域, 但不参与战斗 。 7 分 · 预备 5.",
+        "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.": "玩家 2 · 在区域 7 放置单位 · 7 · ★3 · —. 取另一个高价值区域,而没有防御,每个扩大的储备单位可少一个用于增援。 7 分 · 预备 5.",
+        "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.": "玩家 1 · 在区域 1 放置单位 · 1 · ★2 · —. 地图有7个区域，每个价值1到3颗星。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1608,5 +1636,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-torres"
+  "game_addition_request_id_and_secret": "unpublished-example-torres",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score is 2 points per star of each region you hold plus its units."
+      },
+      {
+        "text": "Player 1 · Place a unit in region 3 · 3 · ★3 · —. Choose region 3 for its three stars. One unit can claim an empty region without taking part in a fight. 7 pts · 5 in reserve.",
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "text": "Player 2 · Place a unit in region 7 · 7 · ★3 · —. Take another high-value region while it is undefended. Each reserve unit spent expanding is one fewer available for reinforcement. 7 pts · 5 in reserve.",
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "text": "Player 1 · Place a unit in region 1 · 1 · ★2 · —. The map has 7 regions worth 1 to 3 stars each.",
+        "move": {
+          "place": 0
+        }
+      }
+    ]
+  }
 }

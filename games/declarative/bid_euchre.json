@@ -2638,7 +2638,12 @@
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "ناد أكلاتك بصدق، ثم العب لتجعل الرقم يتحقق.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The highest bidder's side must win at least its bid in tricks.": "يجب على طرف أعلى مزايدة أن يكسب على الأقل عدد أكلات مزايدته.",
+        "Open with a contract you think your hand can support. This sets the minimum the opponents would have to beat.": "افتح بعقد تعتقد أن يدك يمكن أن تدعمه. هذا يحدد الحد الأدنى الذي يجب على المعارضين التغلب عليه.",
+        "Pass instead of raising. A hand without enough likely winners need not take on the contract.": "تمرير بدلا من رفع. يد دون ما يكفي من الفائزين المحتملين لا تحتاج إلى اتخاذ على العقد.",
+        "Another pass keeps the original bid in front. Count the tricks the bidder must take before deciding how aggressively to defend.": "تمريرة أخرى تبقي العرض الأصلي في المقدمة. عد الحيل التي يجب أن يتخذها المزايد قبل أن يقرر كيف يدافع بقوة.",
+        "With the auction settled or nearly settled, watch the winning side and the trump suit. The bid now becomes a target rather than a price to raise.": "مع تسوية المزاد أو تسويته تقريبًا ، شاهد الجانب الفائز والقضية الرابحة. يصبح العرض الآن هدفًا بدلاً من سعر لرفعه."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2687,7 +2692,12 @@
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Sage deine Stiche ehrlich an und spiele dann so, dass die Zahl wahr wird.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "The highest bidder's side must win at least its bid in tricks.": "Die Seite des Höchstbietenden muss mindestens ihre gebotene Stichzahl gewinnen.",
+        "Open with a contract you think your hand can support. This sets the minimum the opponents would have to beat.": "Öffnen Sie mit einem Vertrag, den Sie denken, Ihre Hand kann unterstützen. Dies setzt das Minimum, das die Gegner schlagen müssten.",
+        "Pass instead of raising. A hand without enough likely winners need not take on the contract.": "Pass statt zu heben. Eine Hand ohne genug wahrscheinliche Gewinner müssen nicht auf den Vertrag zu nehmen.",
+        "Another pass keeps the original bid in front. Count the tricks the bidder must take before deciding how aggressively to defend.": "Ein anderer Pass hält das ursprüngliche Gebot vor. Zählen Sie die Tricks, die der Bieter nehmen muss, bevor Sie entscheiden, wie aggressiv zu verteidigen.",
+        "With the auction settled or nearly settled, watch the winning side and the trump suit. The bid now becomes a target rather than a price to raise.": "Mit der Auktion vereinbart oder fast abgeschlossen, beobachten Sie die Gewinnseite und den Trumpf Anzug. Das Gebot wird jetzt ein Ziel anstatt ein Preis zu erhöhen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2736,7 +2746,12 @@
       "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Llama tus bazas con honestidad y luego juega para que el número se cumpla.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The highest bidder's side must win at least its bid in tricks.": "El lado de la puja más alta debe ganar al menos sus bazas pujadas.",
+        "Open with a contract you think your hand can support. This sets the minimum the opponents would have to beat.": "Abrir con un contrato que usted cree que su mano puede soportar. Esto establece el mínimo que los oponentes tendrían que vencer.",
+        "Pass instead of raising. A hand without enough likely winners need not take on the contract.": "Una mano sin suficientes ganadores probables no necesita asumir el contrato.",
+        "Another pass keeps the original bid in front. Count the tricks the bidder must take before deciding how aggressively to defend.": "Otro pase mantiene la oferta original en frente. Cuenta los trucos que el postor debe tomar antes de decidir con qué agresividad defender.",
+        "With the auction settled or nearly settled, watch the winning side and the trump suit. The bid now becomes a target rather than a price to raise.": "Con la subasta resuelta o casi resuelta, observe el lado ganador y el traje de triunfo. La oferta ahora se convierte en un objetivo en lugar de un precio para subir."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2785,7 +2800,12 @@
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Annoncez vos plis honnêtement, puis jouez pour que le nombre se réalise.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "The highest bidder's side must win at least its bid in tricks.": "Le camp de la plus haute enchère doit gagner au moins le nombre de plis annoncé.",
+        "Open with a contract you think your hand can support. This sets the minimum the opponents would have to beat.": "Ouvrir avec un contrat que vous pensez que votre main peut supporter. Cela définit le minimum que les adversaires devraient battre.",
+        "Pass instead of raising. A hand without enough likely winners need not take on the contract.": "Pass au lieu de lever. Une main sans les gagnants probables ne doit pas prendre le contrat.",
+        "Another pass keeps the original bid in front. Count the tricks the bidder must take before deciding how aggressively to defend.": "Un autre passe garde l'offre initiale en tête. Comptez les tours que le soumissionnaire doit prendre avant de décider à quel point agressivement défendre.",
+        "With the auction settled or nearly settled, watch the winning side and the trump suit. The bid now becomes a target rather than a price to raise.": "Avec l'enchère réglée ou presque, regarder le côté gagnant et le costume de croupe. L'offre devient maintenant une cible plutôt qu'un prix à augmenter."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2834,7 +2854,12 @@
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "अपनी चालों की ईमानदारी से बोली लगाएँ, फिर उस संख्या को सच करने के लिए खेलें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The highest bidder's side must win at least its bid in tricks.": "सबसे ऊँची बोली वाले पक्ष को कम से कम अपनी बोली जितनी चालें जीतनी होंगी।",
+        "Open with a contract you think your hand can support. This sets the minimum the opponents would have to beat.": "एक अनुबंध के साथ खोलें जो आप सोचते हैं कि आपका हाथ समर्थन कर सकता है. यह सेट करता है न्यूनतम विरोधियों को हरा देना होगा.",
+        "Pass instead of raising. A hand without enough likely winners need not take on the contract.": "एक हाथ उठाने के बजाय, शायद जीत हासिल करने के लिए राज़ी होने की ज़रूरत न हो ।",
+        "Another pass keeps the original bid in front. Count the tricks the bidder must take before deciding how aggressively to defend.": "एक और भाग आगे कहता है कि मूल आज्ञा को सामने ही रखा जाता है ।",
+        "With the auction settled or nearly settled, watch the winning side and the trump suit. The bid now becomes a target rather than a price to raise.": "इस तरह, वे अपने आपको एक लक्ष्य के रूप में और भी मज़बूत करते हैं ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2883,7 +2908,12 @@
       "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "Chame suas vazas com honestidade e depois jogue para o número se realizar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The highest bidder's side must win at least its bid in tricks.": "O lado do maior lance deve ganhar pelo menos as vazas apostadas.",
+        "Open with a contract you think your hand can support. This sets the minimum the opponents would have to beat.": "Abrir com um contrato que você acha que sua mão pode suportar. Isto estabelece o mínimo que os adversários teriam de vencer.",
+        "Pass instead of raising. A hand without enough likely winners need not take on the contract.": "Passar em vez de levantar. Uma mão sem o suficiente vencedores prováveis não precisa assumir o contrato.",
+        "Another pass keeps the original bid in front. Count the tricks the bidder must take before deciding how aggressively to defend.": "Outro passe mantém a oferta original na frente. Contar os truques que o licitante deve tomar antes de decidir quão agressivamente defender.",
+        "With the auction settled or nearly settled, watch the winning side and the trump suit. The bid now becomes a target rather than a price to raise.": "Com o leilão resolvido ou quase resolvido, assista ao lado vencedor e o acerto. A oferta agora se torna um alvo em vez de um preço para aumentar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2932,7 +2962,12 @@
       "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
       "tutorial_strings": {
         "Call your tricks honestly, then play to make the number come true.": "诚实地叫出你的墩数，然后努力让数字成真。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The highest bidder's side must win at least its bid in tricks.": "叫牌最高一方的队伍必须至少赢得其所叫墩数。",
+        "Open with a contract you think your hand can support. This sets the minimum the opponents would have to beat.": "与您认为您手能支持的合同打开。 这设定了对手必须击败的最低要求 。",
+        "Pass instead of raising. A hand without enough likely winners need not take on the contract.": "手不能举,而不能举,没有足够可能赢家的手就不必接合同。",
+        "Another pass keeps the original bid in front. Count the tricks the bidder must take before deciding how aggressively to defend.": "另一张通行证将原始出价保留在前面。 计数出价者在决定如何激烈地进行辩护之前必须先玩的把戏。",
+        "With the auction settled or nearly settled, watch the winning side and the trump suit. The bid now becomes a target rather than a price to raise.": "拍卖已经解决或接近解决,看胜者一方和王牌诉讼。 现在,出价成了一个目标而不是一个要提高的价格。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3120,5 +3155,37 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The highest bidder's side must win at least its bid in tricks."
+      },
+      {
+        "text": "Open with a contract you think your hand can support. This sets the minimum the opponents would have to beat.",
+        "move": {
+          "bid": 3,
+          "trump": 3
+        }
+      },
+      {
+        "text": "Pass instead of raising. A hand without enough likely winners need not take on the contract.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Another pass keeps the original bid in front. Count the tricks the bidder must take before deciding how aggressively to defend.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "With the auction settled or nearly settled, watch the winning side and the trump suit. The bid now becomes a target rather than a price to raise.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
   }
 }

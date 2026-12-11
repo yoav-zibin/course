@@ -1970,7 +1970,11 @@
         "Bet on the rank of the next card, then the card is turned over.": "راهن على رتبة البطاقة التالية، ثم تُقلب البطاقة.",
         "How to play Faro": "كيفية لعب الفارو",
         "If the card matches your rank, you win a chip. If not, you lose a chip.": "إذا طابقت البطاقة رتبتك، تربح رقاقة واحدة. وإذا لم تطابق، تخسر رقاقة واحدة.",
-        "Play with 2 to 4 players. Everyone starts with 10 chips.": "العب مع 2 إلى 4 لاعبين. يبدأ الجميع بـ10 رقائق."
+        "Play with 2 to 4 players. Everyone starts with 10 chips.": "العب مع 2 إلى 4 لاعبين. يبدأ الجميع بـ10 رقائق.",
+        "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "إنهاء ثلاثة عشر جولات مع معظم رقائق من خلال التنبؤ رتبة البطاقة التالية.",
+        "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "اللاعب 1 · راهن على 5. 5 (تبقى 4)\nالرهان على خمسة بينما كل أربعة خمسة لا تزال متاحة. مباراة يفوز رقاقة.",
+        "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "اللاعب 2 · راهن على 5. 5 (تبقى 4)\nاللاعب الآخر يدعم أيضا خمسة. يمكن للجميع استخدام التهم المتبقية مرئية لمقارنة فرصهم.",
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "اللاعب 1 · راهن على 4. 4 (تبقى 4)\nالتبديل إلى أربعة. تحقق من عدد النسخ المتبقية قبل ارتكاب رقاقة."
       },
       "client_strings": {
         "card_label": "{rank} من {suit}",
@@ -2013,7 +2017,11 @@
         "Bet on the rank of the next card, then the card is turned over.": "Setze auf den Rang der nächsten Karte, dann wird die Karte aufgedeckt.",
         "How to play Faro": "So spielt man Faro",
         "If the card matches your rank, you win a chip. If not, you lose a chip.": "Passt die Karte zu deinem Rang, gewinnst du einen Chip. Wenn nicht, verlierst du einen Chip.",
-        "Play with 2 to 4 players. Everyone starts with 10 chips.": "Spiele mit 2 bis 4 Spielern. Jeder startet mit 10 Chips."
+        "Play with 2 to 4 players. Everyone starts with 10 chips.": "Spiele mit 2 bis 4 Spielern. Jeder startet mit 10 Chips.",
+        "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "Beenden Sie dreizehn Runden mit den meisten Chips, indem Sie den Rang der nächsten Karte vorhersagen.",
+        "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "Spieler 1 · Auf 5 setzen. 5 (4 übrig)\nWetten Sie auf fünf, während alle vier Fünfen noch verfügbar sind. Ein Spiel gewinnt einen Chip.",
+        "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "Spieler 2 · Auf 5 setzen. 5 (4 übrig)\nDer andere Spieler gibt auch fünf zurück. Jeder kann die sichtbaren Restzahlen verwenden, um seine Chancen zu vergleichen.",
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Spieler 1 · Auf 4 setzen. 4 (4 übrig)\nUmschalten auf 4. Prüfen Sie, wie viele Kopien noch übrig sind, bevor Sie einen Chip besetzen."
       },
       "client_strings": {
         "card_label": "{rank} von {suit}",
@@ -2056,7 +2064,11 @@
         "Bet on the rank of the next card, then the card is turned over.": "Apuesta por el rango de la próxima carta y luego se da la vuelta a la carta.",
         "How to play Faro": "Cómo jugar al Faro",
         "If the card matches your rank, you win a chip. If not, you lose a chip.": "Si la carta coincide con tu rango, ganas una ficha. Si no, pierdes una ficha.",
-        "Play with 2 to 4 players. Everyone starts with 10 chips.": "Juega con 2 a 4 jugadores. Todos empiezan con 10 fichas."
+        "Play with 2 to 4 players. Everyone starts with 10 chips.": "Juega con 2 a 4 jugadores. Todos empiezan con 10 fichas.",
+        "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "Finaliza trece rondas con la mayoría de fichas prediciendo el rango de la siguiente carta.",
+        "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "Jugador 1 · Apostar por 5. 5 (quedan 4)\nApuesta a cinco mientras que los cuatro cincos están todavía disponibles. Un partido gana un chip.",
+        "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "Jugador 2 · Apostar por 5. 5 (quedan 4)\nEl otro jugador también respalda cinco. Todos pueden usar los conteos visibles restantes para comparar sus oportunidades.",
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Jugador 1 · Apostar por 4. 4 (quedan 4)\nCambie a cuatro. Compruebe cuántas copias quedan antes de enviar un chip."
       },
       "client_strings": {
         "card_label": "{rank} de {suit}",
@@ -2099,7 +2111,11 @@
         "Bet on the rank of the next card, then the card is turned over.": "Pariez sur le rang de la prochaine carte, puis la carte est retournée.",
         "How to play Faro": "Comment jouer au faro",
         "If the card matches your rank, you win a chip. If not, you lose a chip.": "Si la carte correspond à votre rang, vous gagnez un jeton. Sinon, vous perdez un jeton.",
-        "Play with 2 to 4 players. Everyone starts with 10 chips.": "Jouez à 2 à 4 joueurs. Tout le monde commence avec 10 jetons."
+        "Play with 2 to 4 players. Everyone starts with 10 chips.": "Jouez à 2 à 4 joueurs. Tout le monde commence avec 10 jetons.",
+        "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "Terminez treize tours avec le plus de jetons en prédisant le rang de la prochaine carte.",
+        "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "Joueur 1 · Parier sur 5. 5 (4 restantes)\nPari sur cinq alors que les quatre cinq sont toujours disponibles. Un match gagne une puce.",
+        "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "Joueur 2 · Parier sur 5. 5 (4 restantes)\nL'autre joueur aussi en dos cinq. Tout le monde peut utiliser les comptes restants visibles pour comparer leurs chances.",
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Joueur 1 · Parier sur 4. 4 (4 restantes)\nPassez à quatre. Vérifiez combien de copies restent avant de commettre une puce."
       },
       "client_strings": {
         "card_label": "{rank} de {suit}",
@@ -2142,7 +2158,11 @@
         "Bet on the rank of the next card, then the card is turned over.": "अगले पत्ते के रैंक पर दांव लगाएं, फिर पत्ता पलटा जाता है।",
         "How to play Faro": "फ़ारो कैसे खेलें",
         "If the card matches your rank, you win a chip. If not, you lose a chip.": "यदि पत्ता आपके रैंक से मिलता है, तो आप एक चिप जीतते हैं। यदि नहीं, तो आप एक चिप हारते हैं।",
-        "Play with 2 to 4 players. Everyone starts with 10 chips.": "2 से 4 खिलाड़ियों के साथ खेलें। सभी 10 चिप्स के साथ शुरू करते हैं।"
+        "Play with 2 to 4 players. Everyone starts with 10 chips.": "2 से 4 खिलाड़ियों के साथ खेलें। सभी 10 चिप्स के साथ शुरू करते हैं।",
+        "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "अगले कार्ड के रैंकिंग की भविष्यवाणी करके सबसे अधिक चिप्स के साथ 13 दौरों को समाप्त करें।",
+        "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "खिलाड़ी 1 · 5 पर दांव लगाएं. 5 (4 बचे हैं)\n5 पर प्रतिस्पर्धा करें, जबकि सभी 4 फीस अभी भी उपलब्ध हैं। एक मैच एक चिप जीतता है।",
+        "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "खिलाड़ी 2 · 5 पर दांव लगाएं. 5 (4 बचे हैं)\nदूसरा खिलाड़ी भी पांच पीछे है। हर कोई अपनी संभावनाओं की तुलना करने के लिए दिखाई देने वाले शेष गिनती का उपयोग कर सकता है।",
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "खिलाड़ी 1 · 4 पर दांव लगाएं. 4 (4 बचे हैं)\nचार में स्विच करें। एक चिप को संभालने से पहले कितने प्रतियां बनी रहती हैं, देखें।"
       },
       "client_strings": {
         "card_label": "{suit} का {rank}",
@@ -2185,7 +2205,11 @@
         "Bet on the rank of the next card, then the card is turned over.": "Aposte no valor da próxima carta e, em seguida, a carta é virada.",
         "How to play Faro": "Como jogar Faro",
         "If the card matches your rank, you win a chip. If not, you lose a chip.": "Se a carta corresponder ao seu valor, você ganha uma ficha. Se não, você perde uma ficha.",
-        "Play with 2 to 4 players. Everyone starts with 10 chips.": "Jogue com 2 a 4 jogadores. Todos começam com 10 fichas."
+        "Play with 2 to 4 players. Everyone starts with 10 chips.": "Jogue com 2 a 4 jogadores. Todos começam com 10 fichas.",
+        "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "Termine treze rodadas com a maioria de fichas, previndo a classificação do próximo cartão.",
+        "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "Jogador 1 · Apostar em 5. 5 (restam 4)\nAposto em cinco enquanto os quatro cincos ainda estão disponíveis. Um jogo ganha um chip.",
+        "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "Jogador 2 · Apostar em 5. 5 (restam 4)\nO outro jogador também apoia cinco. Todos podem usar as contagens visível para comparar suas chances.",
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "Jogador 1 · Apostar em 4. 4 (restam 4)\nMude para quatro. Verifique quantas cópias ainda existem antes de enviar um chip."
       },
       "client_strings": {
         "card_label": "{rank} de {suit}",
@@ -2228,7 +2252,11 @@
         "Bet on the rank of the next card, then the card is turned over.": "押下一张牌的点数，然后翻开这张牌。",
         "How to play Faro": "法罗玩法",
         "If the card matches your rank, you win a chip. If not, you lose a chip.": "如果牌面与你所押的点数相符，你赢得一个筹码；如果不符，你失去一个筹码。",
-        "Play with 2 to 4 players. Everyone starts with 10 chips.": "2至4名玩家参与。每人开始时有10个筹码。"
+        "Play with 2 to 4 players. Everyone starts with 10 chips.": "2至4名玩家参与。每人开始时有10个筹码。",
+        "Finish thirteen rounds with the most chips by predicting the rank of the next card.": "以预测下一张卡片的等级 完成13轮 以最多芯片完成",
+        "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.": "玩家 1 · 押5. 5（还剩4张）\n赌五,而所有四五仍然可用。火柴赢得芯片",
+        "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.": "玩家 2 · 押5. 5（还剩4张）\n另一个玩家也支持 5 。 每个人可以使用可见的剩余计数来比较他们的机会 。",
+        "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.": "玩家 1 · 押4. 4（还剩4张）\n切换到四个。 在投入芯片之前, 请先检查还有多少副本 。"
       },
       "client_strings": {
         "card_label": "{suit}{rank}",
@@ -2390,5 +2418,31 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-faro"
+  "game_addition_request_id_and_secret": "unpublished-example-faro",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish thirteen rounds with the most chips by predicting the rank of the next card.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Bet on 5. 5 (4 left)\nBet on five while all four fives are still available. A match wins a chip.",
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "text": "Player 2 · Bet on 5. 5 (4 left)\nThe other player also backs five. Everyone can use the visible remaining counts to compare their chances.",
+        "move": {
+          "rank": 3
+        }
+      },
+      {
+        "text": "Player 1 · Bet on 4. 4 (4 left)\nSwitch to four. Check how many copies remain before committing a chip.",
+        "move": {
+          "rank": 2
+        }
+      }
+    ]
+  }
 }

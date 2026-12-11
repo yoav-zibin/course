@@ -1344,7 +1344,9 @@
       "short_description": "نسخة مبارزة نرد من Battle Dice: ارمِ النرد وأعد رمي أقل حجر واهزم يد كل منافس لتفوز بالجولات.",
       "tutorial_strings": {
         "A dice-duel version of Battle Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "نسخة مبارزة نرد من Battle Dice: ارمِ النرد وأعد رمي أقل حجر واهزم يد كل منافس لتفوز بالجولات.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Player 1 · Roll 3 dice. The first roll gives a hand to compare. Look for triples and pairs before looking at the total. P1 rolled.": "اللاعب 1 · ارمِ 3 نرود. اللفة الأولى تعطي يد للمقارنة. ابحث عن الثلاثيات والأزواج قبل النظر إلى المجموع. رمى P1 النرود.",
+        "Player 1 · Reroll the die showing 1. Reroll the one and keep the other two dice. This risks only the weakest result while giving the hand a chance to improve. P1 rerolled 1 → 5.": "اللاعب 1 · أعد رمي النرد الذي يظهر 1. أعد لفة واحدة والحفاظ على النرد الآخران. هذا خطر فقط أضعف نتيجة في حين يعطي اليد فرصة لتحسين. أعاد P1 الرمي: 1 ← 5."
       }
     },
     "de": {
@@ -1382,7 +1384,9 @@
       "short_description": "Eine Würfelduell-Version von Battle Dice: Würfle, würfle deinen niedrigsten Würfel neu und schlage jede gegnerische Hand, um Runden zu gewinnen.",
       "tutorial_strings": {
         "A dice-duel version of Battle Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Eine Würfelduell-Version von Battle Dice: Würfle, würfle deinen niedrigsten Würfel neu und schlage jede gegnerische Hand, um Runden zu gewinnen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Player 1 · Roll 3 dice. The first roll gives a hand to compare. Look for triples and pairs before looking at the total. P1 rolled.": "Spieler 1 · 3 Würfel werfen. Die erste Rolle gibt eine Hand zum Vergleich. Suchen Sie nach Dreifachen und Paaren, bevor Sie die Summe betrachten. P1 hat gewürfelt.",
+        "Player 1 · Reroll the die showing 1. Reroll the one and keep the other two dice. This risks only the weakest result while giving the hand a chance to improve. P1 rerolled 1 → 5.": "Spieler 1 · Würfel mit 1 neu werfen. Reroll die eine und halten die anderen zwei Würfel. Dies Risiko nur das schwächste Ergebnis, während die Hand eine Chance, um zu verbessern. P1 hat neu gewürfelt: 1 → 5."
       }
     },
     "es": {
@@ -1420,7 +1424,9 @@
       "short_description": "Una versión de duelo de dados de Battle Dice: tira, repite tu dado más bajo y supera la mano de cada rival para ganar rondas.",
       "tutorial_strings": {
         "A dice-duel version of Battle Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Una versión de duelo de dados de Battle Dice: tira, repite tu dado más bajo y supera la mano de cada rival para ganar rondas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Player 1 · Roll 3 dice. The first roll gives a hand to compare. Look for triples and pairs before looking at the total. P1 rolled.": "Jugador 1 · Tirar 3 dados. El primer rollo da una mano para comparar. Busque triples y pares antes de mirar el total. P1 tiró.",
+        "Player 1 · Reroll the die showing 1. Reroll the one and keep the other two dice. This risks only the weakest result while giving the hand a chance to improve. P1 rerolled 1 → 5.": "Jugador 1 · Repetir el dado que muestra 1. Retirar el uno y mantener los otros dos dados. Esto sólo arriesga el resultado más débil, mientras que da la mano una oportunidad de mejorar. P1 repitió 1 → 5."
       }
     },
     "fr": {
@@ -1458,7 +1464,9 @@
       "short_description": "Une version duel de dés de Battle Dice : lancez, relancez votre dé le plus bas et battez la main de chaque rival pour gagner des manches.",
       "tutorial_strings": {
         "A dice-duel version of Battle Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Une version duel de dés de Battle Dice : lancez, relancez votre dé le plus bas et battez la main de chaque rival pour gagner des manches.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Player 1 · Roll 3 dice. The first roll gives a hand to compare. Look for triples and pairs before looking at the total. P1 rolled.": "Joueur 1 · Lancer 3 dés. Le premier rouleau donne une main à comparer. Recherchez des triples et des paires avant de regarder le total. P1 a lancé.",
+        "Player 1 · Reroll the die showing 1. Reroll the one and keep the other two dice. This risks only the weakest result while giving the hand a chance to improve. P1 rerolled 1 → 5.": "Joueur 1 · Relancer le dé qui affiche 1. Reroulez l'un et gardez les deux autres dés. Cela risque seulement le résultat le plus faible tout en donnant à la main une chance d'améliorer. P1 a relancé : 1 → 5."
       }
     },
     "hi": {
@@ -1496,7 +1504,9 @@
       "short_description": "Battle Dice का पासा-द्वंद्व संस्करण: पासे फेंकें, सबसे छोटा पासा दोबारा फेंकें और हर प्रतिद्वंद्वी के हाथ को हराकर राउंड जीतें।",
       "tutorial_strings": {
         "A dice-duel version of Battle Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Battle Dice का पासा-द्वंद्व संस्करण: पासे फेंकें, सबसे छोटा पासा दोबारा फेंकें और हर प्रतिद्वंद्वी के हाथ को हराकर राउंड जीतें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Player 1 · Roll 3 dice. The first roll gives a hand to compare. Look for triples and pairs before looking at the total. P1 rolled.": "खिलाड़ी 1 · 3 पासे फेंकें. पहले रोल तुलना करने के लिए एक हाथ देता है. ति 3 और जोड़ के लिए कुल देखने से पहले देखें. P1 ने पासे फेंके।",
+        "Player 1 · Reroll the die showing 1. Reroll the one and keep the other two dice. This risks only the weakest result while giving the hand a chance to improve. P1 rerolled 1 → 5.": "खिलाड़ी 1 · 1 वाला पासा फिर फेंकें. एक व्यक्‍ति को दोबारा पाँसे पर नज़र रखिए और दूसरे को दूसरे से दूर रखिए । P1 ने फिर फेंका: 1 → 5।"
       }
     },
     "pt": {
@@ -1534,7 +1544,9 @@
       "short_description": "Uma versão de duelo de dados de Battle Dice: lance, relance o dado mais baixo e vença a mão de cada rival para ganhar rondas.",
       "tutorial_strings": {
         "A dice-duel version of Battle Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Uma versão de duelo de dados de Battle Dice: lance, relance o dado mais baixo e vença a mão de cada rival para ganhar rondas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Player 1 · Roll 3 dice. The first roll gives a hand to compare. Look for triples and pairs before looking at the total. P1 rolled.": "Jogador 1 · Lançar 3 dados. O primeiro rolo dá uma mão para comparar. Procure triplos e pares antes de olhar para o total. P1 lançou.",
+        "Player 1 · Reroll the die showing 1. Reroll the one and keep the other two dice. This risks only the weakest result while giving the hand a chance to improve. P1 rerolled 1 → 5.": "Jogador 1 · Relançar o dado com 1. Rerolar o um e manter os outros dois dados. Isto arrisca apenas o resultado mais fraco, dando à mão uma chance de melhorar. P1 relançou: 1 → 5."
       }
     },
     "zh": {
@@ -1572,9 +1584,31 @@
       "short_description": "Battle Dice的骰子对决版：掷骰、重掷最小的骰子，击败每位对手的牌型赢得回合。",
       "tutorial_strings": {
         "A dice-duel version of Battle Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Battle Dice的骰子对决版：掷骰、重掷最小的骰子，击败每位对手的牌型赢得回合。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Player 1 · Roll 3 dice. The first roll gives a hand to compare. Look for triples and pairs before looking at the total. P1 rolled.": "玩家 1 · 掷3颗骰子. 第一卷可以比较一下,先找三对,再看总和 P1掷出了骰子。",
+        "Player 1 · Reroll the die showing 1. Reroll the one and keep the other two dice. This risks only the weakest result while giving the hand a chance to improve. P1 rerolled 1 → 5.": "玩家 1 · 重掷点数为1的骰子. 将另一两张骰子重新滚动,再保留另一张骰子。 这样做只会危及最弱的结果,同时给手一个改进的机会。 P1重掷：1 → 5。"
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-battle_dice"
+  "game_addition_request_id_and_secret": "unpublished-example-battle_dice",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A dice-duel version of Battle Dice: roll, re-roll your lowest die and beat every rival's hand to win rounds."
+      },
+      {
+        "text": "Player 1 · Roll 3 dice. The first roll gives a hand to compare. Look for triples and pairs before looking at the total. P1 rolled.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Player 1 · Reroll the die showing 1. Reroll the one and keep the other two dice. This risks only the weakest result while giving the hand a chance to improve. P1 rerolled 1 → 5.",
+        "move": {
+          "reroll": 1
+        }
+      }
+    ],
+    "vary_seed": true
+  }
 }

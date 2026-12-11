@@ -2729,7 +2729,11 @@
       "game_ui_rules": "اضغط على قطعة عليها نقطة ثم على مربع مميز، أو اسحب القطعة إليه. تعرض الرقعة صاحب الدور ورقم النقلة في السلسلة. اختر قطعة عند ترقية البيدق. استخدم تخطَّ نقلة واحدة عند ظهور الزر.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "الشطرنج التصاعدي يطيل كل دور: حركة واحدة, ثم اثنتين, ثم ثلاث, ويستمر التسلسل في النمو حتى يُمات أحدهم. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
+        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "الشطرنج التصاعدي يطيل كل دور: حركة واحدة, ثم اثنتين, ثم ثلاث, ويستمر التسلسل في النمو حتى يُمات أحدهم. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+        "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "كش ملك العدو كل دور جديد يحصل على حركة واحدة أكثر من الدور السابق",
+        "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "الأبيض لديه حركة واحدة فقط ويتقدم في البيدق. الآن الأسود يحصل على سلسلة من خطوتين.",
+        "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "يستخدم الأسود الخطوة الأولى لدفع البيدق. يبقى المنعطف مع الأسود لأن السلسلة غير مكتملة.",
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "يستخدم الأسود الخطوة الثانية على الفرس. التخطيط لكلا الحركتين معا هو الفرق الرئيسي من الشطرنج العادي."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2774,7 +2778,11 @@
       "game_ui_rules": "Tippe auf eine Figur mit Punkt und danach auf ein markiertes Feld oder ziehe die Figur dorthin. Das Brett zeigt, wer am Zug ist und welcher Teilzug folgt. Wähle bei der Umwandlung eines Bauern eine Figur. Nutze Einen Teilzug aussetzen, wenn es angezeigt wird.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "Progressives Schach verlängert jeden Zug: ein Teilzug, dann zwei, dann drei, und die Serie wächst weiter, bis jemand matt ist. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
+        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "Progressives Schach verlängert jeden Zug: ein Teilzug, dann zwei, dann drei, und die Serie wächst weiter, bis jemand matt ist. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+        "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "Schachmat der feindliche König. Jede neue Runde bekommt eine mehr Bewegung als die vorherige Runde.",
+        "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "White hat nur einen Zug und bringt die a-pawn voran. Jetzt bekommt Schwarz eine Reihe von zwei Zügen.",
+        "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "Black nutzt den ersten Zug, um die a-pawn. Der Turn bleibt mit Black, weil die Serie unvollendet ist.",
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Schwarz verwendet den zweiten Zug auf dem f-pawn. Beide Bewegungen zusammen zu planen ist der Hauptunterschied zum gewöhnlichen Schach."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2819,7 +2827,11 @@
       "game_ui_rules": "Toca una pieza marcada con un punto y después una casilla resaltada, o arrastra la pieza hasta allí. El tablero indica quién juega y el movimiento dentro de la serie. Elige una pieza al promocionar un peón. Usa Pasar un movimiento cuando aparezca.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez progresivo alarga cada turno: un movimiento, luego dos, luego tres, y la serie sigue creciendo hasta que alguien recibe mate. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
+        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez progresivo alarga cada turno: un movimiento, luego dos, luego tres, y la serie sigue creciendo hasta que alguien recibe mate. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+        "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "Jaque mate al rey enemigo. Cada nuevo turno recibe un movimiento más que el turno anterior.",
+        "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "White tiene un solo movimiento y avanza el bostezo. Ahora Black recibe una serie de dos movimientos.",
+        "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "Black usa el primer movimiento para avanzar el bostezo. El turno se queda con Black porque la serie está inacabada.",
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Black usa el segundo movimiento en el bostezo. Planear ambos movimientos juntos es la principal diferencia con el ajedrez ordinario."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2864,7 +2876,11 @@
       "game_ui_rules": "Touchez une pièce marquée d’un point puis une case mise en évidence, ou faites-y glisser la pièce. L’échiquier indique qui joue et le coup à jouer dans la série. Choisissez une pièce pour promouvoir un pion. Utilisez Passer un coup lorsque le bouton apparaît.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs progressifs allongent chaque tour : un coup, puis deux, puis trois, et la série continue de grandir jusqu'au mat. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
+        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs progressifs allongent chaque tour : un coup, puis deux, puis trois, et la série continue de grandir jusqu'au mat. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+        "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "Vérifiez le roi ennemi, chaque nouveau tour est plus mouvementé que le précédent.",
+        "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "White a juste un mouvement et avance le pion. Maintenant Black obtient une série de deux mouvements.",
+        "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "Black utilise le premier mouvement pour faire avancer le pion. Le tour reste avec Black parce que la série est inachevée.",
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "Black utilise le deuxième mouvement sur le f-pawn. La planification des deux mouvements ensemble est la principale différence avec les échecs ordinaires."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2909,7 +2925,11 @@
       "game_ui_rules": "बिंदु वाले मोहरे पर टैप करें, फिर चिह्नित खाने पर टैप करें या मोहरे को वहाँ खींचें। बोर्ड बताता है कि किसकी बारी है और क्रम की कौन सी चाल अगली है। प्यादे के प्रोमोशन के लिए मोहरा चुनें। विकल्प दिखने पर एक चाल छोड़ें बटन दबाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "प्रोग्रेसिव शतरंज हर बारी को बढ़ाता है: एक चाल, फिर दो, फिर तीन, और यह क्रम तब तक लंबा होता है जब तक कोई मात न खा जाए। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "प्रोग्रेसिव शतरंज हर बारी को बढ़ाता है: एक चाल, फिर दो, फिर तीन, और यह क्रम तब तक लंबा होता है जब तक कोई मात न खा जाए। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "शत्रु राजा को जांचिए ।",
+        "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "सफेद में सिर्फ एक चाल है और एक-पपप की प्रगति. अब काला दो चाल की एक श्रृंखला हो जाता है.",
+        "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "काला पहले चाल का उपयोग करता है एक plape को आगे बढ़ाने के लिए. बारी काला के साथ रहता है क्योंकि क्रम अनवर है.",
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "ब्लैक fphlllls पर दूसरी चाल का उपयोग करता है. दोनों चाल की देखरेख साधारण शतरंज से मुख्य अंतर है."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2954,7 +2974,11 @@
       "game_ui_rules": "Toque numa peça marcada com um ponto e depois numa casa realçada, ou arraste a peça até lá. O tabuleiro indica quem joga e qual é a próxima jogada da série. Escolha uma peça ao promover um peão. Use Passar uma jogada quando aparecer.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez progressivo alonga cada turno: uma jogada, depois duas, depois três, e a série continua a crescer até alguém levar mate. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
+        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez progressivo alonga cada turno: uma jogada, depois duas, depois três, e a série continua a crescer até alguém levar mate. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+        "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "Cada novo giro recebe mais um passo do que o anterior.",
+        "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "White tem apenas um movimento e avança o a-pawn. Agora Black recebe uma série de dois movimentos.",
+        "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "Black usa o primeiro passo para avançar o a-pawn. A volta permanece com Black porque a série está inacabada.",
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "O preto usa o segundo movimento no f-pawn. Planejar ambos movimentos juntos é a principal diferença do xadrez comum."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2999,7 +3023,11 @@
       "game_ui_rules": "点按带圆点的棋子，再点按高亮的格子，也可以把棋子拖到那里。棋盘会显示当前走棋方和回合中的步数。兵升变时请选择棋子。出现“跳过一步”时可使用该按钮。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "渐进棋让每回合不断变长:先走一步,再走两步,然后三步,系列持续增长,直到有人被将杀。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "渐进棋让每回合不断变长:先走一步,再走两步,然后三步,系列持续增长,直到有人被将杀。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the enemy king. Each new turn gets one more move than the preceding turn.": "将敌人的国王将军将军,每转一个新转一个比前转一个转一个多",
+        "White has just one move and advances the a-pawn. Now Black gets a series of two moves.": "白种人只有一个动作 并且推进了一只手当。现在黑种人得到一系列的两步。",
+        "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.": "黑 黑 使用第一个动作推进一个窗帘。 转弯会留在黑 , 因为序列未完成 。",
+        "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.": "黑手党在f-pawn上使用第二步。 计划两者同时移动是普通象棋的主要区别。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3038,5 +3066,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-progressive_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-progressive_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the enemy king. Each new turn gets one more move than the preceding turn."
+      },
+      {
+        "text": "White has just one move and advances the a-pawn. Now Black gets a series of two moves.",
+        "move": {
+          "from": 8,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black uses the first move to advance the a-pawn. The turn stays with Black because the series is unfinished.",
+        "move": {
+          "from": 48,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black uses the second move on the f-pawn. Planning both moves together is the main difference from ordinary chess.",
+        "move": {
+          "from": 53,
+          "to": 37,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

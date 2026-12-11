@@ -1454,7 +1454,12 @@
       "game_logic_rules": "Cuatro jugadores forman parejas opuestas. Reparte trece cartas a cada uno y usa la última carta del repartidor para elegir el triunfo. Sigue el palo inicial si puedes; si no, juega cualquier carta. Gana el triunfo más alto o la carta más alta del palo inicial si no hay triunfo. El ganador inicia la siguiente baza. Tras trece bazas gana la pareja con más bazas en esta mano.",
       "game_ui_rules": "Toca una carta resaltada para jugarla. El triunfo y las bazas de ambos equipos aparecen sobre la mesa.",
       "tutorial_strings": {
-        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "Cuatro jugadores forman parejas opuestas. Reparte trece cartas a cada uno y usa la última carta del repartidor para elegir el triunfo. Sigue el palo inicial si puedes; si no, juega cualquier carta. Gana el triunfo más alto o la carta más alta del palo inicial si no hay triunfo. El ganador inicia la siguiente baza. Tras trece bazas gana la pareja con más bazas en esta mano."
+        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "Cuatro jugadores forman parejas opuestas. Reparte trece cartas a cada uno y usa la última carta del repartidor para elegir el triunfo. Sigue el palo inicial si puedes; si no, juega cualquier carta. Gana el triunfo más alto o la carta más alta del palo inicial si no hay triunfo. El ganador inicia la siguiente baza. Tras trece bazas gana la pareja con más bazas en esta mano.",
+        "After thirteen tricks, the partnership with more tricks wins this single hand.": "Tras trece bazas gana la pareja con más bazas en esta mano.",
+        "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "Jugador 1 · Jugar 10♦. Lidera el diez de diamantes. Los socios comparten trucos, así que mira tanto el juego de tu pareja como el traje de triunfo.",
+        "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "Jugador 2 · Jugar 6♦. Sigue los diamantes con una carta baja para conservar cartas más fuertes para un truco posterior.",
+        "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "Jugador 3 · Jugar A♦. Gana el triunfo más alto o la carta más alta del palo inicial si no hay triunfo.",
+        "Player 4 · Play J♦. The winner leads the next trick.": "Jugador 4 · Jugar J♦. El ganador inicia la siguiente baza."
       },
       "client_strings": {
         "title": "Whist",
@@ -1475,7 +1480,12 @@
       "game_logic_rules": "Quatre joueurs forment deux équipes opposées. Distribuez treize cartes à chacun ; la dernière carte du donneur détermine l’atout. Fournissez la couleur demandée si possible, sinon jouez une carte quelconque. Le plus fort atout gagne, sinon la plus forte carte de la couleur demandée. Le gagnant mène la levée suivante. Après treize levées, l’équipe qui en a le plus gagne cette manche.",
       "game_ui_rules": "Touchez une carte surlignée pour la jouer. L’atout et les levées des deux équipes figurent au-dessus de la table.",
       "tutorial_strings": {
-        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "Quatre joueurs forment deux équipes opposées. Distribuez treize cartes à chacun ; la dernière carte du donneur détermine l’atout. Fournissez la couleur demandée si possible, sinon jouez une carte quelconque. Le plus fort atout gagne, sinon la plus forte carte de la couleur demandée. Le gagnant mène la levée suivante. Après treize levées, l’équipe qui en a le plus gagne cette manche."
+        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "Quatre joueurs forment deux équipes opposées. Distribuez treize cartes à chacun ; la dernière carte du donneur détermine l’atout. Fournissez la couleur demandée si possible, sinon jouez une carte quelconque. Le plus fort atout gagne, sinon la plus forte carte de la couleur demandée. Le gagnant mène la levée suivante. Après treize levées, l’équipe qui en a le plus gagne cette manche.",
+        "After thirteen tricks, the partnership with more tricks wins this single hand.": "Après treize levées, l’équipe qui en a le plus gagne cette manche.",
+        "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "Joueur 1 · Jouer 10♦. Dirigez les dix diamants. Les partenaires partagent des astuces, alors regardez à la fois votre partenaire jouer et le costume de croupion.",
+        "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "Joueur 2 · Jouer 6♦. Suivez les diamants avec une carte basse pour préserver les cartes plus fortes pour un tour ultérieur.",
+        "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "Joueur 3 · Jouer A♦. Le plus fort atout gagne, sinon la plus forte carte de la couleur demandée.",
+        "Player 4 · Play J♦. The winner leads the next trick.": "Joueur 4 · Jouer J♦. Le gagnant mène la levée suivante."
       },
       "client_strings": {
         "title": "Whist",
@@ -1496,7 +1506,12 @@
       "game_logic_rules": "Vier Personen bilden gegenüberliegende Partnerschaften. Jeder erhält dreizehn Karten; die letzte Karte des Gebers bestimmt Trumpf. Bediene die angespielte Farbe, wenn möglich, sonst spiele eine beliebige Karte. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Der Gewinner spielt den nächsten Stich aus. Nach dreizehn Stichen gewinnt das Team mit den meisten Stichen diese Hand.",
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Trumpf und Stiche beider Teams stehen über dem Tisch.",
       "tutorial_strings": {
-        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "Vier Personen bilden gegenüberliegende Partnerschaften. Jeder erhält dreizehn Karten; die letzte Karte des Gebers bestimmt Trumpf. Bediene die angespielte Farbe, wenn möglich, sonst spiele eine beliebige Karte. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Der Gewinner spielt den nächsten Stich aus. Nach dreizehn Stichen gewinnt das Team mit den meisten Stichen diese Hand."
+        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "Vier Personen bilden gegenüberliegende Partnerschaften. Jeder erhält dreizehn Karten; die letzte Karte des Gebers bestimmt Trumpf. Bediene die angespielte Farbe, wenn möglich, sonst spiele eine beliebige Karte. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Der Gewinner spielt den nächsten Stich aus. Nach dreizehn Stichen gewinnt das Team mit den meisten Stichen diese Hand.",
+        "After thirteen tricks, the partnership with more tricks wins this single hand.": "Nach dreizehn Stichen gewinnt das Team mit den meisten Stichen diese Hand.",
+        "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "Spieler 1 · 10♦ spielen. Führen Sie die zehn Diamanten. Partner teilen Tricks, so beobachten Sie sowohl Ihre Partner spielen und den Trumpf Anzug.",
+        "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "Spieler 2 · 6♦ spielen. Folgen Sie Diamanten mit einer niedrigen Karte, um stärkere Karten für einen späteren Stich zu erhalten.",
+        "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "Spieler 3 · A♦ spielen. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe.",
+        "Player 4 · Play J♦. The winner leads the next trick.": "Spieler 4 · J♦ spielen. Der Gewinner spielt den nächsten Stich aus."
       },
       "client_strings": {
         "title": "Whist",
@@ -1517,7 +1532,12 @@
       "game_logic_rules": "Quatro jogadores formam duplas opostas. Distribua treze cartas para cada um; a última carta do carteador define o trunfo. Siga o naipe inicial se possível; caso contrário, jogue qualquer carta. O maior trunfo vence, ou a maior carta do naipe inicial se não houver trunfo. Quem vence inicia a próxima vaza. Após treze vazas, a dupla com mais vazas vence esta mão.",
       "game_ui_rules": "Toque em uma carta destacada para jogá-la. O trunfo e as vazas das duas equipes aparecem acima da mesa.",
       "tutorial_strings": {
-        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "Quatro jogadores formam duplas opostas. Distribua treze cartas para cada um; a última carta do carteador define o trunfo. Siga o naipe inicial se possível; caso contrário, jogue qualquer carta. O maior trunfo vence, ou a maior carta do naipe inicial se não houver trunfo. Quem vence inicia a próxima vaza. Após treze vazas, a dupla com mais vazas vence esta mão."
+        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "Quatro jogadores formam duplas opostas. Distribua treze cartas para cada um; a última carta do carteador define o trunfo. Siga o naipe inicial se possível; caso contrário, jogue qualquer carta. O maior trunfo vence, ou a maior carta do naipe inicial se não houver trunfo. Quem vence inicia a próxima vaza. Após treze vazas, a dupla com mais vazas vence esta mão.",
+        "After thirteen tricks, the partnership with more tricks wins this single hand.": "Após treze vazas, a dupla com mais vazas vence esta mão.",
+        "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "Jogador 1 · Jogar 10♦. Leve o dez de diamantes. Parceiros compartilham truques, então veja o seu parceiro jogar e o fato de triunfo.",
+        "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "Jogador 2 · Jogar 6♦. Siga diamantes com uma carta baixa para preservar cartas mais fortes para um truque posterior.",
+        "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "Jogador 3 · Jogar A♦. O maior trunfo vence, ou a maior carta do naipe inicial se não houver trunfo.",
+        "Player 4 · Play J♦. The winner leads the next trick.": "Jogador 4 · Jogar J♦. Quem vence inicia a próxima vaza."
       },
       "client_strings": {
         "title": "Whist",
@@ -1538,7 +1558,12 @@
       "game_logic_rules": "四名玩家相对组成两队。每人发十三张牌，庄家最后一张牌的花色为主牌。能跟首出的花色时必须跟，否则可出任意牌。有主牌时最大主牌获胜，否则首出花色中最大牌获胜。赢家领出下一墩。十三墩后，赢得墩数较多的队伍赢得本局。",
       "game_ui_rules": "点击高亮的牌出牌。主牌花色和两队的墩数显示在牌桌上方。",
       "tutorial_strings": {
-        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "四名玩家相对组成两队。每人发十三张牌，庄家最后一张牌的花色为主牌。能跟首出的花色时必须跟，否则可出任意牌。有主牌时最大主牌获胜，否则首出花色中最大牌获胜。赢家领出下一墩。十三墩后，赢得墩数较多的队伍赢得本局。"
+        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "四名玩家相对组成两队。每人发十三张牌，庄家最后一张牌的花色为主牌。能跟首出的花色时必须跟，否则可出任意牌。有主牌时最大主牌获胜，否则首出花色中最大牌获胜。赢家领出下一墩。十三墩后，赢得墩数较多的队伍赢得本局。",
+        "After thirteen tricks, the partnership with more tricks wins this single hand.": "十三墩后，赢得墩数较多的队伍赢得本局。",
+        "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "玩家 1 · 打出 10♦. 领导钻石十大。 合伙人分享技巧,所以看好合伙人的戏和王牌。",
+        "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "玩家 2 · 打出 6♦. 跟着低卡钻石 保留更强的牌 以后再耍花招",
+        "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "玩家 3 · 打出 A♦. 有主牌时最大主牌获胜，否则首出花色中最大牌获胜。",
+        "Player 4 · Play J♦. The winner leads the next trick.": "玩家 4 · 打出 J♦. 赢家领出下一墩。"
       },
       "client_strings": {
         "title": "惠斯特",
@@ -1559,7 +1584,12 @@
       "game_logic_rules": "चार खिलाड़ी आमने-सामने की साझेदारियाँ बनाते हैं। प्रत्येक को तेरह पत्ते दें; बाँटने वाले का अंतिम पत्ता तुरुप का सूट तय करता है। संभव हो तो शुरू किया गया सूट चलें, नहीं तो कोई भी पत्ता चलें। सबसे बड़ा तुरुप जीतता है; तुरुप न होने पर शुरू हुए सूट का सबसे बड़ा पत्ता जीतता है। विजेता अगली चाल शुरू करता है। तेरह चालों के बाद अधिक चालें जीतने वाली जोड़ी यह हाथ जीतती है।",
       "game_ui_rules": "चमकते पत्ते को खेलने के लिए टैप करें। तुरुप का सूट और दोनों टीमों की चालें मेज के ऊपर दिखती हैं।",
       "tutorial_strings": {
-        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "चार खिलाड़ी आमने-सामने की साझेदारियाँ बनाते हैं। प्रत्येक को तेरह पत्ते दें; बाँटने वाले का अंतिम पत्ता तुरुप का सूट तय करता है। संभव हो तो शुरू किया गया सूट चलें, नहीं तो कोई भी पत्ता चलें। सबसे बड़ा तुरुप जीतता है; तुरुप न होने पर शुरू हुए सूट का सबसे बड़ा पत्ता जीतता है। विजेता अगली चाल शुरू करता है। तेरह चालों के बाद अधिक चालें जीतने वाली जोड़ी यह हाथ जीतती है।"
+        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "चार खिलाड़ी आमने-सामने की साझेदारियाँ बनाते हैं। प्रत्येक को तेरह पत्ते दें; बाँटने वाले का अंतिम पत्ता तुरुप का सूट तय करता है। संभव हो तो शुरू किया गया सूट चलें, नहीं तो कोई भी पत्ता चलें। सबसे बड़ा तुरुप जीतता है; तुरुप न होने पर शुरू हुए सूट का सबसे बड़ा पत्ता जीतता है। विजेता अगली चाल शुरू करता है। तेरह चालों के बाद अधिक चालें जीतने वाली जोड़ी यह हाथ जीतती है।",
+        "After thirteen tricks, the partnership with more tricks wins this single hand.": "तेरह चालों के बाद अधिक चालें जीतने वाली जोड़ी यह हाथ जीतती है।",
+        "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "खिलाड़ी 1 · 10♦ खेलें. साथ ही, अपने साथी के खेलों और दूसरे लोगों के साथ मिलकर काम कीजिए ।",
+        "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "खिलाड़ी 2 · 6♦ खेलें. एक बाद में चाल के लिए मजबूत कार्ड को सुरक्षित रखने के लिए ईंटों की नक़ल करें.",
+        "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "खिलाड़ी 3 · A♦ खेलें. सबसे बड़ा तुरुप जीतता है; तुरुप न होने पर शुरू हुए सूट का सबसे बड़ा पत्ता जीतता है।",
+        "Player 4 · Play J♦. The winner leads the next trick.": "खिलाड़ी 4 · J♦ खेलें. विजेता अगली चाल शुरू करता है।"
       },
       "client_strings": {
         "title": "व्हिस्ट",
@@ -1580,7 +1610,12 @@
       "game_logic_rules": "يشكل أربعة لاعبين فريقين متقابلين. يوزع ثلاثة عشر ورقة لكل لاعب، ويحدد نوع آخر ورقة للموزع نوع الحكم. اتبع النوع الأول إن استطعت، وإلا العب أي ورقة. تفوز أعلى ورقة حكم، أو أعلى ورقة من النوع الأول إذا لم يُلعب حكم. يبدأ الفائز اللمة التالية. بعد ثلاث عشرة لمة يفوز الفريق صاحب اللمّات الأكثر بهذه الجولة.",
       "game_ui_rules": "اضغط على ورقة مضاءة للعبها. يظهر نوع الحكم وعدد لمّات الفريقين فوق الطاولة.",
       "tutorial_strings": {
-        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "يشكل أربعة لاعبين فريقين متقابلين. يوزع ثلاثة عشر ورقة لكل لاعب، ويحدد نوع آخر ورقة للموزع نوع الحكم. اتبع النوع الأول إن استطعت، وإلا العب أي ورقة. تفوز أعلى ورقة حكم، أو أعلى ورقة من النوع الأول إذا لم يُلعب حكم. يبدأ الفائز اللمة التالية. بعد ثلاث عشرة لمة يفوز الفريق صاحب اللمّات الأكثر بهذه الجولة."
+        "Four players form partnerships across the table. Deal thirteen cards each and use the dealer’s last card to choose trump. Follow the led suit if possible; otherwise play any card. The highest trump wins, or the highest card of the led suit if no trump was played. The winner leads the next trick. After thirteen tricks, the partnership with more tricks wins this single hand.": "يشكل أربعة لاعبين فريقين متقابلين. يوزع ثلاثة عشر ورقة لكل لاعب، ويحدد نوع آخر ورقة للموزع نوع الحكم. اتبع النوع الأول إن استطعت، وإلا العب أي ورقة. تفوز أعلى ورقة حكم، أو أعلى ورقة من النوع الأول إذا لم يُلعب حكم. يبدأ الفائز اللمة التالية. بعد ثلاث عشرة لمة يفوز الفريق صاحب اللمّات الأكثر بهذه الجولة.",
+        "After thirteen tricks, the partnership with more tricks wins this single hand.": "بعد ثلاث عشرة لمة يفوز الفريق صاحب اللمّات الأكثر بهذه الجولة.",
+        "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.": "اللاعب 1 · العب 10♦. قيادة عشرة من الماس. شركاء حصة الحيل, حتى مشاهدة كل من اللعب شريك حياتك وبدلة رابحة.",
+        "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.": "اللاعب 2 · العب 6♦. اتبع الماس مع بطاقة منخفضة للحفاظ على بطاقات أقوى لخدعة في وقت لاحق.",
+        "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.": "اللاعب 3 · العب A♦. تفوز أعلى ورقة حكم، أو أعلى ورقة من النوع الأول إذا لم يُلعب حكم.",
+        "Player 4 · Play J♦. The winner leads the next trick.": "اللاعب 4 · العب J♦. يبدأ الفائز اللمة التالية."
       },
       "client_strings": {
         "title": "ويست",
@@ -1596,5 +1631,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "example-only-whist-replace-before-publishing"
+  "game_addition_request_id_and_secret": "example-only-whist-replace-before-publishing",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "After thirteen tricks, the partnership with more tricks wins this single hand."
+      },
+      {
+        "text": "Player 1 · Play 10♦. Lead the ten of diamonds. Partners share tricks, so watch both your partner’s play and the trump suit.",
+        "move": {
+          "card": "10D"
+        }
+      },
+      {
+        "text": "Player 2 · Play 6♦. Follow diamonds with a low card to preserve stronger cards for a later trick.",
+        "move": {
+          "card": "6D"
+        }
+      },
+      {
+        "text": "Player 3 · Play A♦. The highest trump wins, or the highest card of the led suit if no trump was played.",
+        "move": {
+          "card": "14D"
+        }
+      },
+      {
+        "text": "Player 4 · Play J♦. The winner leads the next trick.",
+        "move": {
+          "card": "11D"
+        }
+      }
+    ]
+  }
 }

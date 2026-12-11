@@ -3312,7 +3312,11 @@
         "How to play 221B Baker Street": "كيفية لعب 221B شارع بيكر",
         "Move around London to collect clues about the murder.": "تنقّل في لندن لجمع الأدلة حول جريمة القتل.",
         "Return to 221B Baker Street and accuse the culprit, the weapon and the motive. A wrong accusation costs a strike; three strikes and you are out.": "عُد إلى 221B شارع بيكر واتهم المجرم والسلاح والدافع. الاتهام الخاطئ يكلفك خطأً؛ وبثلاثة أخطاء تخرج من اللعبة.",
-        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "حلّ القضية أولًا، أو احصل على أقل عدد من الأخطاء بعد 60 نقلة، لتفوز بالرهان."
+        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "حلّ القضية أولًا، أو احصل على أقل عدد من الأخطاء بعد 60 نقلة، لتفوز بالرهان.",
+        "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "جمع الأدلة في لندن، ثم العودة إلى شارع بيكر لتحديد الجاني والسلاح والدافع.",
+        "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "اللاعب 1 · انتقل إلى سكوتلاند يارد\nاترك شارع بيكر إلى موقع مع فكرة. كل اكتشاف يضيق نطاق الاتهام المحتمل.",
+        "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "اللاعب 2 · انتقل إلى البنك\nالمحقق الآخر يزور موقع مختلف لجمع الأدلة الخاصة بهم.",
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "اللاعب 1 · انتقل إلى المستشفى\nقم بزيارة موقع آخر قبل العودة إلى المنزل. الاتهام يحتاج إلى أن تكون الأجزاء الثلاثة صحيحة."
       },
       "client_strings": {
         "accuse_title": "توجيه اتهام",
@@ -3395,7 +3399,11 @@
         "How to play 221B Baker Street": "So spielt man 221B Baker Street",
         "Move around London to collect clues about the murder.": "Bewege dich durch London, um Hinweise auf den Mord zu sammeln.",
         "Return to 221B Baker Street and accuse the culprit, the weapon and the motive. A wrong accusation costs a strike; three strikes and you are out.": "Kehre in die Baker Street 221B zurück und klage den Täter, die Waffe und das Motiv an. Eine falsche Anklage kostet einen Fehler; bei drei Fehlern bist du raus.",
-        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "Löse den Fall zuerst, oder habe nach 60 Zügen die wenigsten Fehler, um den Topf zu gewinnen."
+        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "Löse den Fall zuerst, oder habe nach 60 Zügen die wenigsten Fehler, um den Topf zu gewinnen.",
+        "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "Sammeln Sie Beweise in London, dann kehren Sie in die Baker Street zurück, um den Täter, Waffe und Motiv zu identifizieren.",
+        "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "Spieler 1 · Zu Scotland Yard\nVerlassen Sie die Baker Street für einen Ort mit einem Hinweis. Jede Entdeckung reduziert die mögliche Anschuldigung.",
+        "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "Spieler 2 · Zu Die Bank\nDer andere Ermittler besucht einen anderen Ort, um eigene Beweise zu sammeln.",
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Spieler 1 · Zu Das Krankenhaus\nBesuchen Sie eine andere Website, bevor Sie nach Hause zurückkehren. Ein Vorwurf muss alle drei Teile stimmen."
       },
       "client_strings": {
         "accuse_title": "Eine Anklage erheben",
@@ -3478,7 +3486,11 @@
         "How to play 221B Baker Street": "Cómo jugar a 221B Baker Street",
         "Move around London to collect clues about the murder.": "Muévete por Londres para recoger pistas sobre el asesinato.",
         "Return to 221B Baker Street and accuse the culprit, the weapon and the motive. A wrong accusation costs a strike; three strikes and you are out.": "Vuelve a 221B Baker Street y acusa al culpable, el arma y el motivo. Una acusación errónea cuesta una falta; con tres faltas quedas fuera.",
-        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "Resuelve el caso primero, o ten la menor cantidad de faltas tras 60 movimientos, para ganar el bote."
+        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "Resuelve el caso primero, o ten la menor cantidad de faltas tras 60 movimientos, para ganar el bote.",
+        "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "Recopila pruebas en Londres, y luego regresa a Baker Street para identificar al culpable, arma y móvil.",
+        "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "Jugador 1 · Ir a Scotland Yard\nDeja Baker Street para una ubicación con una pista. Cada descubrimiento reduce la posible acusación.",
+        "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "Jugador 2 · Ir a El banco\nEl otro investigador visita un lugar diferente para recoger pruebas propias.",
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Jugador 1 · Ir a El hospital\nVisita otro sitio antes de regresar a casa. Una acusación necesita las tres partes para estar en lo correcto."
       },
       "client_strings": {
         "accuse_title": "Hacer una acusación",
@@ -3561,7 +3573,11 @@
         "How to play 221B Baker Street": "Comment jouer à 221B Baker Street",
         "Move around London to collect clues about the murder.": "Déplacez-vous dans Londres pour recueillir des indices sur le meurtre.",
         "Return to 221B Baker Street and accuse the culprit, the weapon and the motive. A wrong accusation costs a strike; three strikes and you are out.": "Retournez au 221B Baker Street et accusez le coupable, l'arme et le mobile. Une fausse accusation coûte une faute ; avec trois fautes, vous êtes éliminé.",
-        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "Résolvez l'affaire en premier, ou ayez le moins de fautes après 60 coups, pour remporter la cagnotte."
+        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "Résolvez l'affaire en premier, ou ayez le moins de fautes après 60 coups, pour remporter la cagnotte.",
+        "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "Recueillir des preuves à Londres, puis retourner à Baker Street pour identifier le coupable, l'arme et le mobile.",
+        "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "Joueur 1 · Aller à Scotland Yard\nLaissez Baker Street pour un endroit avec un indice. Chaque découverte réduit l'accusation possible.",
+        "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "Joueur 2 · Aller à La banque\nL'autre enquêteur se rend dans un autre endroit pour recueillir des preuves de sa propre situation.",
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Joueur 1 · Aller à L'hôpital\nVisitez un autre site avant de rentrer chez vous. Une accusation doit être faite pour les trois parties."
       },
       "client_strings": {
         "accuse_title": "Porter une accusation",
@@ -3644,7 +3660,11 @@
         "How to play 221B Baker Street": "221B बेकर स्ट्रीट कैसे खेलें",
         "Move around London to collect clues about the murder.": "हत्या के बारे में सुराग इकट्ठा करने के लिए लंदन में घूमें।",
         "Return to 221B Baker Street and accuse the culprit, the weapon and the motive. A wrong accusation costs a strike; three strikes and you are out.": "221B बेकर स्ट्रीट लौटें और अपराधी, हथियार और मकसद का आरोप लगाएँ। गलत आरोप पर एक गलती मिलती है; तीन गलतियों पर आप बाहर हो जाते हैं।",
-        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "पहले मामला सुलझाएँ, या 60 चालों के बाद सबसे कम गलतियाँ रखकर पॉट जीतें।"
+        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "पहले मामला सुलझाएँ, या 60 चालों के बाद सबसे कम गलतियाँ रखकर पॉट जीतें।",
+        "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "लंदन में सबूत इकट्ठा करें, फिर अपराधी, हथियार और प्रेरणा की पहचान करने के लिए बेकर स्ट्रीट पर वापस जाएं।",
+        "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "खिलाड़ी 1 · स्कॉटलैंड यार्ड जाएँ\nएक संकेत के साथ एक स्थान के लिए बेकर स्ट्रीट छोड़ दें। प्रत्येक खोज संभावित आरोपों को कम करती है।",
+        "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "खिलाड़ी 2 · बैंक जाएँ\nदूसरे जांचकर्ता अपने स्वयं के सबूत इकट्ठा करने के लिए एक अलग स्थान पर जाते हैं।",
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "खिलाड़ी 1 · अस्पताल जाएँ\nघर लौटने से पहले एक और साइट पर जाएं। एक आरोप के सभी तीन भागों को सही होने की आवश्यकता है।"
       },
       "client_strings": {
         "accuse_title": "आरोप लगाएँ",
@@ -3727,7 +3747,11 @@
         "How to play 221B Baker Street": "Como jogar 221B Baker Street",
         "Move around London to collect clues about the murder.": "Mova-se por Londres para coletar pistas sobre o assassinato.",
         "Return to 221B Baker Street and accuse the culprit, the weapon and the motive. A wrong accusation costs a strike; three strikes and you are out.": "Volte a 221B Baker Street e acuse o culpado, a arma e o motivo. Uma acusação errada custa uma falta; com três faltas, você está fora.",
-        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "Resolva o caso primeiro, ou tenha o menor número de faltas após 60 jogadas, para ganhar o pote."
+        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "Resolva o caso primeiro, ou tenha o menor número de faltas após 60 jogadas, para ganhar o pote.",
+        "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "Recolha provas em Londres, depois regressa a Baker Street para identificar o culpado, arma e motivo.",
+        "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "Jogador 1 · Ir para Scotland Yard\nDeixar Baker Street para um local com uma pista. Cada descoberta reduz a possível acusação.",
+        "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "Jogador 2 · Ir para O banco\nO outro investigador visita um local diferente para recolher provas próprias.",
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "Jogador 1 · Ir para O hospital\nVisite outro site antes de voltar para casa. Uma acusação precisa de todas as três partes para estar certo."
       },
       "client_strings": {
         "accuse_title": "Fazer uma acusação",
@@ -3810,7 +3834,11 @@
         "How to play 221B Baker Street": "如何玩贝克街221B",
         "Move around London to collect clues about the murder.": "在伦敦四处走动，收集有关谋杀案的线索。",
         "Return to 221B Baker Street and accuse the culprit, the weapon and the motive. A wrong accusation costs a strike; three strikes and you are out.": "返回贝克街221B，指控凶手、凶器和动机。指控错误计一次失误；三次失误即出局。",
-        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "率先破案，或在60步后失误最少，即可赢得奖池。"
+        "Solve the case first, or have the fewest strikes after 60 moves, to win the pot.": "率先破案，或在60步后失误最少，即可赢得奖池。",
+        "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.": "在伦敦收集证据 然后返回贝克街 查明罪犯 武器和动机",
+        "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.": "玩家 1 · 前往苏格兰场\n离开贝克街找一个有线索的地方每一个发现都缩小了可能的指控范围。",
+        "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.": "玩家 2 · 前往银行\n其他调查员则前往另一地点收集他们自己的证据。",
+        "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.": "玩家 1 · 前往医院\n回家前先访问另一个网站。指控需要三部分都正确。"
       },
       "client_strings": {
         "accuse_title": "提出指控",
@@ -4045,5 +4073,34 @@
       "ended_early": "Match ended early."
     },
     "ui_code": "const WORDS = {\"accusation_eliminated\": \"Wrong accusation · {name} is out.\", \"accusation_wrong\": \"Wrong accusation · {name} has {strikes}/3 strikes.\", \"accuse_title\": \"Make an accusation\", \"all_eliminated\": \"All investigators are out.\", \"back\": \"Back\", \"cancel_accusation\": \"Cancel accusation\", \"case_solution\": \"Case solution\", \"case_solved\": \"Case solved.\", \"choose_route\": \"Choose a highlighted destination.\", \"choose_route_home\": \"Choose a destination or make an accusation.\", \"clue_culprit_is\": \"The culprit is {suspect}.\", \"clue_culprit_not\": \"The culprit is not {suspect}.\", \"clue_line\": \"At {location}: {clue}\", \"clue_motive_is\": \"The motive is {motive}.\", \"clue_motive_not\": \"The motive is not {motive}.\", \"clue_weapon_is\": \"The weapon is {weapon}.\", \"clue_weapon_not\": \"The weapon is not {weapon}.\", \"clues_none\": \"No clues found yet.\", \"clues_progress\": \"Shared clues {count}/9\", \"confirm_accusation\": \"Confirm accusation\", \"ended_early\": \"Match ended early.\", \"last_route\": \"{name} went to {location}.\", \"limit_result\": \"60 moves played · Fewest strikes wins.\", \"loc_0\": \"221B Baker Street\", \"loc_1\": \"Scotland Yard\", \"loc_2\": \"The Bank\", \"loc_3\": \"The Theatre\", \"loc_4\": \"The Docks\", \"loc_5\": \"The Park\", \"loc_6\": \"The Museum\", \"loc_7\": \"The Hospital\", \"loc_8\": \"The Station\", \"loc_9\": \"The Pub\", \"motive_0\": \"Jealousy\", \"motive_1\": \"Money\", \"motive_2\": \"Revenge\", \"motive_3\": \"Secrets\", \"move_limit\": \"Moves {count}/60\", \"move_to\": \"Go to {location}\", \"pick_culprit\": \"Choose the culprit.\", \"pick_motive\": \"Choose the motive.\", \"pick_weapon\": \"Choose the weapon.\", \"player_out\": \"{name} is out of the game.\", \"player_strikes\": \"{name} · {strikes}/3 strikes\", \"replay\": \"Viewing move {index} of {total} · read only\", \"review_accusation\": \"A wrong accusation costs one strike.\", \"server_send_a_move_or_an_accusation\": \"send a move or an accusation\", \"server_that_location_is_not_adjacent\": \"that location is not adjacent\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_you_must_be_at_221b_baker_street_to_accuse\": \"you must be at 221B Baker Street to accuse\", \"suspect_0\": \"The Doctor\", \"suspect_1\": \"The Actress\", \"suspect_2\": \"The Banker\", \"suspect_3\": \"The Sailor\", \"suspect_4\": \"The Professor\", \"suspect_5\": \"The Maid\", \"tie\": \"It's a tie.\", \"timed_out\": \"Time expired.\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"weapon_0\": \"The Knife\", \"weapon_1\": \"The Rope\", \"weapon_2\": \"The Poison\", \"weapon_3\": \"The Candlestick\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\"};\n\nconst LOCATIONS = [[250, 226], [84, 155], [416, 155], [416, 240], [416, 325],\n  [84, 240], [250, 310], [84, 325], [150, 407], [350, 407]];\nconst ADJ = [[1, 2, 5], [0, 2, 7], [0, 1, 3], [2, 4, 6], [3, 5, 9],\n  [0, 4, 6], [3, 5, 8], [1, 8, 9], [6, 7, 9], [4, 7, 8]];\nconst FACTS = ['culprit', 'weapon', 'motive'];\nconst VALUES = ['suspect', 'weapon', 'motive'];\nconst COUNTS = [6, 4, 4];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const turn = state.turn_of_player_indices?.[0];\n    const actor = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && actor != null && actor === turn;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const t = (key, args = {}) => (state.strings?.[key] ?? WORDS[key]).replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const names = state.players.map(p => {\n      const letters = Array.from(p.name);\n      return letters.length <= 17 ? p.name : letters.slice(0, 16).join('') + '…';\n    });\n    const places = LOCATIONS.map((_, i) => t('loc_' + i));\n    const canAccuse = active && v.positions[actor] === 0;\n    const key = state.move_count + ':' + actor;\n    let draft = canAccuse && previous?.key === key ? previous.draft : null;\n    if (canAccuse && tap === 'deduce_start') draft = [];\n    if (tap === 'deduce_clear') draft = null;\n    if (draft && tap === 'deduce_back') draft = draft.slice(0, -1);\n    const pick = /^deduce_pick_(\\d+)$/.exec(tap);\n    if (draft && pick && +pick[1] < COUNTS[draft.length]) draft = [...draft, +pick[1]];\n\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const label = (id, text, x, y, size = 20, width = 460, color = '#fff1d8') => {\n      const length = Array.from(text).length;\n      const font_size = Math.min(size, Math.max(14, Math.floor(width / (Math.max(1, length) * 0.56))));\n      scene.labels.push({id, text, x, y, font_size, color});\n    };\n    const piece = (id, type, x, y, text) => scene.pieces.push({\n      id, type, board: 'main', position: {x, y}, text, actions: [],\n    });\n    const button = (id, text, move) => {\n      scene.controls.push({id, label: text, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n    const player = seat => (seat + 1) + ' · ' + names[seat];\n    const found = new Map(v.foundClues.map(clue => [clue.location, clue]));\n    const last = v.lastMove;\n    const legal = active && !draft ? ADJ[v.positions[actor]] : [];\n    const opt = (kind, value) => t(VALUES[kind] + '_' + value);\n    const fact = clue => {\n      const kind = clue.kind % 3;\n      return t('clue_' + FACTS[kind] + (clue.kind < 3 ? '_not' : '_is'),\n        {[VALUES[kind]]: opt(kind, clue.value)});\n    };\n\n    let status = turn == null ? t('waiting_platform') :\n      t(active ? 'your_move' : 'waiting_for', {name: player(turn), names: player(turn)});\n    if (state.replay) status = t('replay', state.replay);\n    if (state.status === 'over') {\n      if (v.over) status = v.winners.length === 1 ? t('wins', {name: player(v.winners[0])}) : t('tie');\n      else status = t(state.end_reason === 'timed_out' ? 'timed_out' : 'ended_early');\n    }\n    label('status', status, 19, 10, 26, 462, '#ffd78b');\n\n    let guide = draft ? t(['pick_culprit', 'pick_weapon', 'pick_motive', 'review_accusation'][draft.length])\n      : legal.length ? t(canAccuse ? 'choose_route_home' : 'choose_route') : '';\n    if (v.over) guide = t(v.winner >= 0 ? 'case_solved' : v.eliminated.every(Boolean) ? 'all_eliminated' : 'limit_result');\n    if (guide) label('guide', guide, 19, 45, 20);\n    names.forEach((name, i) => {\n      const x = 19 + i % 2 * 245, y = 82 + Math.floor(i / 2) * 24;\n      piece('legend_' + i, 'seat_' + i, x + 9, y + 3, String(i + 1));\n      label('investigator_' + i,\n        t(v.eliminated[i] ? 'player_out' : 'player_strikes',\n          {name, strikes: v.strikes[i]}),\n        x + 26, y - 7, 18, 194, i === turn && !v.over ? '#ffd78b' : '#fff1d8');\n    });\n\n    ADJ.forEach((neighbors, from) => neighbors.filter(to => from < to).forEach(to => {\n      const points = [from, to].map(i => ({x: LOCATIONS[i][0], y: LOCATIONS[i][1]}));\n      const recent = last?.action === 'move' && [from, to].includes(last.from) && [from, to].includes(last.to);\n      const available = (v.positions[actor] === from && legal.includes(to)) ||\n        (v.positions[actor] === to && legal.includes(from));\n      scene.paths.push({id: 'road_' + from + '_' + to, points,\n        color: available ? '#9be0ae' : recent ? '#ffc66b' : '#857762', width: available || recent ? 5 : 2});\n    }));\n    places.forEach((place, i) => {\n      const [x, y] = LOCATIONS[i];\n      const available = legal.includes(i);\n      piece('loc_' + i, available ? 'place_active' : found.has(i) ? 'place_flag' : 'place',\n        x, y, i === 0 ? '221B' : place);\n      if (found.has(i)) piece('searched_' + i, 'searched', x + 67, y - 20, '✓');\n      const occupants = v.positions.map((loc, seat) => loc === i && !v.eliminated[seat] ? seat : -1)\n        .filter(seat => seat >= 0);\n      occupants.forEach((seat, j) => {\n        const offset = (j - (occupants.length - 1) / 2) * 25;\n        piece('pawn_' + seat, 'seat_' + seat, x + offset, y + 30, String(seat + 1));\n      });\n      if (!available) return;\n      const id = 'route_' + i;\n      const move = {action: 'move', to: i};\n      const routeLabel = t('move_to', {location: place});\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label: routeLabel,\n        color: '#00000000', hit_area: {x: -78, y: -26, width: 156, height: 52}});\n      moves.set(id, move);\n      button('to_' + i, routeLabel, move);\n    });\n\n    if (canAccuse && !draft) button('deduce_start', t('accuse_title'));\n    if (draft) {\n      draft.forEach((value, i) => label('selected_' + i, opt(i, value), 19 + i * 161, 446, 21, 148));\n      if (draft.length < FACTS.length) {\n        for (let i = 0; i < COUNTS[draft.length]; i++) button('deduce_pick_' + i, opt(draft.length, i));\n      } else {\n        const [culprit, weapon, motive] = draft;\n        button('deduce_submit', t('confirm_accusation'), {action: 'accuse', culprit, weapon, motive});\n      }\n      if (draft.length) button('deduce_back', t('back'));\n      button('deduce_clear', t('cancel_accusation'));\n    } else if (last?.action === 'move') {\n      label('latest', t('last_route', {name: player(last.seat), location: places[last.to]}), 19, 442);\n      if (last.clue) label('latest_clue', fact(found.get(last.to)), 19, 465, 19, 460, '#ffd78b');\n    } else if (last && v.winner !== last.seat) {\n      const result = v.eliminated[last.seat] ? 'accusation_eliminated' : 'accusation_wrong';\n      label('latest', t(result, {name: player(last.seat), strikes: v.strikes[last.seat]}), 19, 442);\n    }\n\n    if (v.solution) {\n      label('solution_head', t('case_solution'), 19, 475, 21, 460, '#ffd78b');\n      FACTS.forEach((kind, i) => label('solution_' + kind, opt(i, v.solution[kind]), 19 + i * 161, 501, 21, 148));\n    }\n    const notebookTop = v.solution ? 536 : 501;\n    label('clues', t('clues_progress', {count: found.size}), 19, notebookTop, 22, 460, '#ffd78b');\n    label('moves', t('move_limit', {count: v.moves}), 327, notebookTop + 2, 17, 154);\n    if (!found.size) label('empty_clues', t('clues_none'), 19, notebookTop + 28, 19);\n    v.foundClues.forEach((clue, i) => {\n      label('clue_' + clue.location, t('clue_line', {location: places[clue.location], clue: fact(clue)}),\n        19, notebookTop + 28 + 23 * i, 19, 462, last?.clue && last.to === clue.location ? '#ffd78b' : '#fff1d8');\n    });\n\n    const move = active ? moves.get(tap) : null;\n    return {scene, local_state: {key, draft}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect evidence in London, then return to Baker Street to identify the culprit, weapon and motive.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Go to Scotland Yard\nLeave Baker Street for a location with a clue. Each discovery narrows the possible accusation.",
+        "move": {
+          "action": "move",
+          "to": 1
+        }
+      },
+      {
+        "text": "Player 2 · Go to The Bank\nThe other investigator visits a different location to collect evidence of their own.",
+        "move": {
+          "action": "move",
+          "to": 2
+        }
+      },
+      {
+        "text": "Player 1 · Go to The Hospital\nVisit another site before returning home. An accusation needs all three parts to be right.",
+        "move": {
+          "action": "move",
+          "to": 7
+        }
+      }
+    ]
   }
 }

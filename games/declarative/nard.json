@@ -3108,7 +3108,11 @@
       "game_ui_rules": "يبدأ اللاعب الأول بعد رمي النرد آلياً. اضغط على قطعة مميزة ثم على وجهة مميزة أو على زر نقلة أسفل اللوح. يمكنك أيضاً سحب القطعة إلى وجهة لها اختيار واحد. إذا أمكن إخراج القطعة نفسها بحجرين مختلفين، اختر الحجر بأزرار النقلات. أعد القطع من الحاجز أولاً ومرّر إذا تعذر لعب أي حجر.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "انفق نردك، واضرب البلوتات، واجلب الجميع إلى البيت، واخرج أولًا."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "انفق نردك، واضرب البلوتات، واجلب الجميع إلى البيت، واخرج أولًا.",
+        "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "أحضر جميع الداما الخمسة عشر إلى المنزل وحملهم. يمكن ضرب الداما الوحيد ، لذلك يمكن أن تأتي السرعة على حساب السلامة.",
+        "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "أنفقي الإثنان للانتقال من النقطة 19 إلى 21، وبقي موت واحد ليستخدم",
+        "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "أنفق واحد على نفس المدقق للوصول إلى اثنين وعشرين. تقدمت بسرعة ولكن يجلس هناك وحده.",
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "يستخدم الخصم اثنين من أربعة وعشرين لضرب المدقق الوحيد في اثنين وعشرين. يجب أن يعود المدقق الضارب من البار."
       },
       "client_strings": {
         "bar_word": "الحاجز",
@@ -3143,7 +3147,11 @@
       "game_ui_rules": "Die Würfel liegen beim Start bereits bereit. Tippe auf einen markierten Stein und dann auf ein markiertes Ziel oder eine Zugschaltfläche unter dem Brett. Du kannst den Stein auch auf ein eindeutiges Ziel ziehen. Wenn zwei Würfel denselben Stein ausspielen können, wähle den Würfel über die Zugschaltflächen. Setze zuerst Steine von der Bar ein und passe, wenn kein Würfel spielbar ist.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Verbrauche deine Würfel, schlag Blots, bring alle nach Hause und würfle zuerst aus."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Verbrauche deine Würfel, schlag Blots, bring alle nach Hause und würfle zuerst aus.",
+        "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "Bringt alle 15 Dame nach Hause und gebt sie ab. Ein einzelner Dame kann getroffen werden, so dass Geschwindigkeit auf Kosten der Sicherheit kommen kann.",
+        "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "Verbringen Sie die beiden, um von Punkt neunzehn auf einundzwanzig zu bewegen.",
+        "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "Verbringen Sie das eine auf dem gleichen Checker zu erreichen zweiundzwanzig. Es hat sich schnell weiterentwickelt, aber sitzt dort allein.",
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "Der Gegner benutzt zwei von vierundzwanzig, um den Einzelchecker auf zweiundzwanzig zu treffen. Der Trefferchecker muss von der Bar zurückkehren."
       },
       "client_strings": {
         "bar_word": "Bar",
@@ -3178,7 +3186,11 @@
       "game_ui_rules": "El primer jugador empieza con los dados ya tirados. Toca una ficha resaltada y después un destino resaltado o un botón de jugada bajo el tablero. También puedes arrastrar la ficha a un destino sin ambigüedad. Si dos dados permiten sacar la misma ficha, elige el dado con los botones de jugada. Reingresa primero desde la barra y usa Pasar cuando no puedas jugar ningún dado.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gasta tus dados, golpea los blots, trae a todos a casa y sé el primero en sacarlos."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gasta tus dados, golpea los blots, trae a todos a casa y sé el primero en sacarlos.",
+        "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "Lleva a las quince damas a casa y quítatelas. Una sola puede ser golpeada, así que la velocidad puede llegar a costa de la seguridad.",
+        "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "Gasta los dos para pasar del punto diecinueve a veintiuno.",
+        "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "Gasta el uno en la misma chequera para alcanzar veintidós. Ha avanzado rápidamente pero está sentado allí solo.",
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "El oponente utiliza un dos de veinticuatro para golpear el solitario de la verificación en veintidós. El hit checker debe volver de la barra."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -3213,7 +3225,11 @@
       "game_ui_rules": "Le premier joueur commence avec les dés déjà lancés. Touchez un pion surligné, puis une destination surlignée ou un bouton de coup sous le plateau. Vous pouvez aussi faire glisser le pion vers une destination sans ambiguïté. Si deux dés permettent de sortir le même pion, choisissez le dé avec les boutons. Rentrez d’abord depuis la barre et passez si aucun dé ne peut être joué.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Dépensez vos dés, frappez les blots, ramenez tout le monde à la maison et sortez le premier."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Dépensez vos dés, frappez les blots, ramenez tout le monde à la maison et sortez le premier.",
+        "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "Un seul caissier peut être touché, donc la vitesse peut venir au prix de la sécurité.",
+        "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "Dépensez les deux pour passer du point 19 à 21 et il reste un mort à utiliser.",
+        "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "Dépensez celui sur le même checker pour atteindre vingt-deux. Il a progressé rapidement mais est assis là seul.",
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "L'adversaire utilise un deux de vingt-quatre pour frapper le seul cocker sur vingt-deux. Le cocker doit revenir de la barre."
       },
       "client_strings": {
         "bar_word": "barre",
@@ -3248,7 +3264,11 @@
       "game_ui_rules": "पहला खिलाड़ी पहले से फेंके गए पासों से शुरू करता है। चमकता गोटा छुएँ और फिर चमकती जगह या बोर्ड के नीचे चाल का बटन दबाएँ। जहाँ एक ही पासा लागू होता है, वहाँ गोटे को खींच भी सकते हैं। अगर दो पासों से एक ही गोटा बाहर निकल सकता है, तो चाल के बटन से पासा चुनें। पहले बार के गोटे लौटाएँ और कोई पासा न चल सके तो बारी छोड़ें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "अपने पासे खर्च करें, ब्लॉट मारें, सबको घर लाएँ, और सबसे पहले बाहर निकालें।"
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "अपने पासे खर्च करें, ब्लॉट मारें, सबको घर लाएँ, और सबसे पहले बाहर निकालें।",
+        "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "एक अकेला चेक चेकर मारा जा सकता है, तो गति सुरक्षा की कीमत पर आ सकती है.",
+        "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "अब तक के दो भाग को उसपर निर्भर करें. एक मर जाता है उपयोग करने के लिए.",
+        "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "एक ही चेक में दो भाग तक पहुँचने के लिए खर्च करे. यह जल्दी बढ़ गया है लेकिन अकेले बैठे हैं.",
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "विरोधी 24 से एक दो का उपयोग करके उसे दो बार मारा. हिट चेक चेकर से वापस जाना चाहिए."
       },
       "client_strings": {
         "bar_word": "बार",
@@ -3283,7 +3303,11 @@
       "game_ui_rules": "O primeiro jogador começa com os dados já lançados. Toque numa peça destacada e depois num destino destacado ou num botão de jogada abaixo do tabuleiro. Você também pode arrastar a peça para um destino inequívoco. Se dois dados permitirem retirar a mesma peça, escolha o dado pelos botões de jogada. Recoloque primeiro as peças da barra e passe se nenhum dado puder ser jogado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gaste os seus dados, bata nos blots, traga todos para casa e retire-os primeiro."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gaste os seus dados, bata nos blots, traga todos para casa e retire-os primeiro.",
+        "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "Traga os quinze damas para casa e agüente-os. Um dama solitário pode ser atingido, para que a velocidade possa vir ao custo da segurança.",
+        "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "Passa os dois para passar do ponto 19 para 21.",
+        "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "Gaste o um no mesmo dama para atingir vinte e dois. Ele avança rapidamente, mas está sentado lá sozinho.",
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "O oponente usa um dois de vinte e quatro para bater o solitário da verificação em vinte e dois. O batedor deve voltar da barra."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -3318,7 +3342,11 @@
       "game_ui_rules": "先手开局时骰子已经掷好。点按高亮棋子，再点按高亮目标，或使用棋盘下方的走法按钮。也可以把棋子拖到唯一对应骰子的目标。如果两枚骰子都能移出同一枚棋子，请用走法按钮选择骰子。优先让栏上的棋子入场，无骰可用时选择跳过。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "用掉骰子,打击弱点,把所有棋子带回家,并率先移出。"
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "用掉骰子,打击弱点,把所有棋子带回家,并率先移出。",
+        "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety.": "15个棋手都带回家,然后把它们都打下来。单打棋手可以被击中,这样速度可以以安全为代价。",
+        "Spend the two to move from point nineteen to twenty-one. One die remains to use.": "花两块从十九点到二十一点,一个死一个还用",
+        "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.": "在同一张支票上花一块钱, 才能达到22。 它已经快速前进, 却独自坐在那。",
+        "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.": "对手用24的2打22打单打单打单打,打对打必须从酒吧回来"
       },
       "client_strings": {
         "bar_word": "栏",
@@ -3347,5 +3375,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-nard"
+  "game_addition_request_id_and_secret": "unpublished-example-nard",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bring all fifteen checkers home and bear them off. A lone checker can be hit, so speed can come at the cost of safety."
+      },
+      {
+        "text": "Spend the two to move from point nineteen to twenty-one. One die remains to use.",
+        "move": {
+          "from": 18,
+          "to": 20,
+          "die": 2
+        }
+      },
+      {
+        "text": "Spend the one on the same checker to reach twenty-two. It has advanced quickly but is sitting there alone.",
+        "move": {
+          "from": 20,
+          "to": 21,
+          "die": 1
+        }
+      },
+      {
+        "text": "The opponent uses a two from twenty-four to hit the lone checker on twenty-two. The hit checker must return from the bar.",
+        "move": {
+          "from": 0,
+          "to": 2,
+          "die": 2
+        }
+      }
+    ]
+  }
 }

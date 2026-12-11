@@ -4004,7 +4004,11 @@
       "game_logic_rules": "Una adaptación para dos jugadores. Cada una de las doce cartas indica un terreno y una forma. Tú y tu rival colocáis esa forma en vuestro propio mapa de 7 por 7 y se roba la siguiente carta. Gira o voltea la forma antes de colocarla; las montañas y las casillas ocupadas la bloquean. Cada tres cartas se puntúa una estación, y gana quien tenga más estrellas tras cuatro estaciones.",
       "game_ui_rules": "Usa Girar / voltear para cambiar la forma y toca una casilla resaltada de tu mapa. En una pantalla táctil, toca una vez para ver la vista previa y otra vez para colocarla.",
       "tutorial_strings": {
-        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "Una adaptación para dos jugadores. Cada una de las doce cartas indica un terreno y una forma. Tú y tu rival colocáis esa forma en vuestro propio mapa de 7 por 7 y se roba la siguiente carta. Gira o voltea la forma antes de colocarla; las montañas y las casillas ocupadas la bloquean. Cada tres cartas se puntúa una estación, y gana quien tenga más estrellas tras cuatro estaciones."
+        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "Una adaptación para dos jugadores. Cada una de las doce cartas indica un terreno y una forma. Tú y tu rival colocáis esa forma en vuestro propio mapa de 7 por 7 y se roba la siguiente carta. Gira o voltea la forma antes de colocarla; las montañas y las casillas ocupadas la bloquean. Cada tres cartas se puntúa una estación, y gana quien tenga más estrellas tras cuatro estaciones.",
+        "Fit terrain shapes on your map to earn points from the scoring patterns.": "Ajuste las formas del terreno en su mapa para ganar puntos de los patrones de puntuación.",
+        "Player 1 · Place at row 3, column 1\nPlace the first shape without rotating it. Check how much usable space its outline leaves.": "Jugador 1 · Colocar en fila 3, columna 1\nColoca la primera forma sin girarla. Revisa cuánto espacio utilizable deja su contorno.",
+        "Player 2 · Place at row 3, column 1\nThe opponent places that same shape on a separate map. Both players work from the same cards.": "Jugador 2 · Colocar en fila 3, columna 1\nEl oponente coloca esa misma forma en un mapa separado. Ambos jugadores trabajan desde las mismas cartas.",
+        "Player 1 · Rotate / flip shape → Rotate / flip shape → Place at row 1, column 4\nRotate the next shape before placing it. Changing orientation helps fill gaps and build scoring groups.": "Jugador 1 · Girar / voltear forma → Girar / voltear forma → Colocar en fila 1, columna 4\nRotar la siguiente forma antes de colocarla. Cambiar la orientación ayuda a llenar huecos y a crear grupos de puntuación."
       },
       "client_strings": {
         "title": "Cartógrafos",
@@ -4038,7 +4042,11 @@
       "game_logic_rules": "Une adaptation à deux joueurs. Chacune des douze cartes indique un terrain et une forme. Vous et votre adversaire placez cette forme sur votre propre carte de 7 sur 7, puis on tire la carte suivante. Tournez ou retournez la forme avant de la poser ; les montagnes et les cases occupées la bloquent. Une saison est comptée toutes les trois cartes, et le plus d'étoiles après quatre saisons gagne.",
       "game_ui_rules": "Utilisez Tourner / retourner pour changer la forme, puis touchez une case surlignée de votre carte. Sur écran tactile, touchez une fois pour l'aperçu et une seconde fois pour poser.",
       "tutorial_strings": {
-        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "Une adaptation à deux joueurs. Chacune des douze cartes indique un terrain et une forme. Vous et votre adversaire placez cette forme sur votre propre carte de 7 sur 7, puis on tire la carte suivante. Tournez ou retournez la forme avant de la poser ; les montagnes et les cases occupées la bloquent. Une saison est comptée toutes les trois cartes, et le plus d'étoiles après quatre saisons gagne."
+        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "Une adaptation à deux joueurs. Chacune des douze cartes indique un terrain et une forme. Vous et votre adversaire placez cette forme sur votre propre carte de 7 sur 7, puis on tire la carte suivante. Tournez ou retournez la forme avant de la poser ; les montagnes et les cases occupées la bloquent. Une saison est comptée toutes les trois cartes, et le plus d'étoiles après quatre saisons gagne.",
+        "Fit terrain shapes on your map to earn points from the scoring patterns.": "Fixez des formes de terrain sur votre carte pour gagner des points à partir des patrons de notation.",
+        "Player 1 · Place at row 3, column 1\nPlace the first shape without rotating it. Check how much usable space its outline leaves.": "Joueur 1 · Placer ligne 3, colonne 1\nPlacez la première forme sans la tourner. Vérifiez combien d'espace utilisable ses feuilles de contour.",
+        "Player 2 · Place at row 3, column 1\nThe opponent places that same shape on a separate map. Both players work from the same cards.": "Joueur 2 · Placer ligne 3, colonne 1\nL'adversaire place cette même forme sur une carte séparée. Les deux joueurs travaillent à partir des mêmes cartes.",
+        "Player 1 · Rotate / flip shape → Rotate / flip shape → Place at row 1, column 4\nRotate the next shape before placing it. Changing orientation helps fill gaps and build scoring groups.": "Joueur 1 · Tourner / retourner la forme → Tourner / retourner la forme → Placer ligne 1, colonne 4\nRotation de la forme suivante avant de la placer. Changer d'orientation aide à combler les lacunes et à construire des groupes de notation."
       },
       "client_strings": {
         "title": "Cartographes",
@@ -4072,7 +4080,11 @@
       "game_logic_rules": "Eine Anpassung für zwei Personen. Jede der zwölf Karten nennt ein Gelände und eine Form. Du und dein Gegenüber legt die Form auf die eigene 7-mal-7-Karte, dann wird die nächste Karte gezogen. Drehe oder spiegle die Form vor dem Legen; Berge und belegte Felder blockieren sie. Nach jeder dritten Karte wird eine Jahreszeit gewertet; nach vier Jahreszeiten gewinnt, wer die meisten Sterne hat.",
       "game_ui_rules": "Mit Drehen / Spiegeln änderst du die Form; tippe dann auf ein markiertes Feld deiner Karte. Auf Touchscreens tippst du einmal für die Vorschau und noch einmal zum Legen.",
       "tutorial_strings": {
-        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "Eine Anpassung für zwei Personen. Jede der zwölf Karten nennt ein Gelände und eine Form. Du und dein Gegenüber legt die Form auf die eigene 7-mal-7-Karte, dann wird die nächste Karte gezogen. Drehe oder spiegle die Form vor dem Legen; Berge und belegte Felder blockieren sie. Nach jeder dritten Karte wird eine Jahreszeit gewertet; nach vier Jahreszeiten gewinnt, wer die meisten Sterne hat."
+        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "Eine Anpassung für zwei Personen. Jede der zwölf Karten nennt ein Gelände und eine Form. Du und dein Gegenüber legt die Form auf die eigene 7-mal-7-Karte, dann wird die nächste Karte gezogen. Drehe oder spiegle die Form vor dem Legen; Berge und belegte Felder blockieren sie. Nach jeder dritten Karte wird eine Jahreszeit gewertet; nach vier Jahreszeiten gewinnt, wer die meisten Sterne hat.",
+        "Fit terrain shapes on your map to earn points from the scoring patterns.": "Fit Gelände Formen auf Ihrer Karte, um Punkte von den Scoring-Mustern zu verdienen.",
+        "Player 1 · Place at row 3, column 1\nPlace the first shape without rotating it. Check how much usable space its outline leaves.": "Spieler 1 · Platzieren in Zeile 3, Spalte 1\nLegen Sie die erste Form, ohne sie zu drehen. Überprüfen Sie, wie viel nutzbarer Raum seine Umriss Blätter.",
+        "Player 2 · Place at row 3, column 1\nThe opponent places that same shape on a separate map. Both players work from the same cards.": "Spieler 2 · Platzieren in Zeile 3, Spalte 1\nDer Gegner platziert dieselbe Form auf eine separate Karte. Beide Spieler arbeiten von den gleichen Karten.",
+        "Player 1 · Rotate / flip shape → Rotate / flip shape → Place at row 1, column 4\nRotate the next shape before placing it. Changing orientation helps fill gaps and build scoring groups.": "Spieler 1 · Form drehen / spiegeln → Form drehen / spiegeln → Platzieren in Zeile 1, Spalte 4\nDrehen Sie die nächste Form vor der Platzierung. Ändern der Ausrichtung hilft, Lücken zu füllen und erstellen Sie Scoring-Gruppen."
       },
       "client_strings": {
         "title": "Kartografen",
@@ -4106,7 +4118,11 @@
       "game_logic_rules": "Uma adaptação para dois jogadores. Cada uma das doze cartas indica um terreno e uma forma. Você e o adversário colocam essa forma no próprio mapa 7 por 7 e a próxima carta é virada. Gire ou espelhe a forma antes de colocá-la; montanhas e casas ocupadas a bloqueiam. A cada três cartas, uma estação é pontuada, e vence quem tiver mais estrelas após quatro estações.",
       "game_ui_rules": "Use Girar / espelhar para mudar a forma e toque em uma casa destacada do seu mapa. Em telas sensíveis ao toque, toque uma vez para ver a prévia e outra para colocar.",
       "tutorial_strings": {
-        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "Uma adaptação para dois jogadores. Cada uma das doze cartas indica um terreno e uma forma. Você e o adversário colocam essa forma no próprio mapa 7 por 7 e a próxima carta é virada. Gire ou espelhe a forma antes de colocá-la; montanhas e casas ocupadas a bloqueiam. A cada três cartas, uma estação é pontuada, e vence quem tiver mais estrelas após quatro estações."
+        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "Uma adaptação para dois jogadores. Cada uma das doze cartas indica um terreno e uma forma. Você e o adversário colocam essa forma no próprio mapa 7 por 7 e a próxima carta é virada. Gire ou espelhe a forma antes de colocá-la; montanhas e casas ocupadas a bloqueiam. A cada três cartas, uma estação é pontuada, e vence quem tiver mais estrelas após quatro estações.",
+        "Fit terrain shapes on your map to earn points from the scoring patterns.": "Ajuste as formas do terreno no seu mapa para ganhar pontos com os padrões de pontuação.",
+        "Player 1 · Place at row 3, column 1\nPlace the first shape without rotating it. Check how much usable space its outline leaves.": "Jogador 1 · Colocar na linha 3, coluna 1\nColoque a primeira forma sem girar. Verifique quanto espaço utilizável o seu contorno folhas.",
+        "Player 2 · Place at row 3, column 1\nThe opponent places that same shape on a separate map. Both players work from the same cards.": "Jogador 2 · Colocar na linha 3, coluna 1\nO oponente coloca a mesma forma num mapa separado. Ambos os jogadores trabalham a partir das mesmas cartas.",
+        "Player 1 · Rotate / flip shape → Rotate / flip shape → Place at row 1, column 4\nRotate the next shape before placing it. Changing orientation helps fill gaps and build scoring groups.": "Jogador 1 · Girar / espelhar forma → Girar / espelhar forma → Colocar na linha 1, coluna 4\nRote a próxima forma antes de colocá- la. Mudar de orientação ajuda a preencher as lacunas e construir grupos de pontuação."
       },
       "client_strings": {
         "title": "Cartógrafos",
@@ -4140,7 +4156,11 @@
       "game_logic_rules": "双人改编版。十二张牌各自指定一种地形和一个形状。你和对手把该形状放在各自的 7×7 地图上，然后翻开下一张牌。放置前可旋转或翻转形状；山脉和已占格会阻挡它。每三张牌结算一个季节，四个季节后星数最多者获胜。",
       "game_ui_rules": "用“旋转/翻转”改变形状，再点击地图上高亮的格子。触屏设备上点一次预览，再点一次放置。",
       "tutorial_strings": {
-        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "双人改编版。十二张牌各自指定一种地形和一个形状。你和对手把该形状放在各自的 7×7 地图上，然后翻开下一张牌。放置前可旋转或翻转形状；山脉和已占格会阻挡它。每三张牌结算一个季节，四个季节后星数最多者获胜。"
+        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "双人改编版。十二张牌各自指定一种地形和一个形状。你和对手把该形状放在各自的 7×7 地图上，然后翻开下一张牌。放置前可旋转或翻转形状；山脉和已占格会阻挡它。每三张牌结算一个季节，四个季节后星数最多者获胜。",
+        "Fit terrain shapes on your map to earn points from the scoring patterns.": "地图上的地形形状适合 以从评分模式中得分",
+        "Player 1 · Place at row 3, column 1\nPlace the first shape without rotating it. Check how much usable space its outline leaves.": "玩家 1 · 放在第 3 行第 1 列\n放置第一个形状, 不旋转它。 请检查其大纲的空格有多少 。",
+        "Player 2 · Place at row 3, column 1\nThe opponent places that same shape on a separate map. Both players work from the same cards.": "玩家 2 · 放在第 3 行第 1 列\n对手在不同的地图上设置相同的形状。 双方玩家都用相同的牌来工作 。",
+        "Player 1 · Rotate / flip shape → Rotate / flip shape → Place at row 1, column 4\nRotate the next shape before placing it. Changing orientation helps fill gaps and build scoring groups.": "玩家 1 · 旋转 / 翻转形状 → 旋转 / 翻转形状 → 放在第 1 行第 4 列\n插入后旋转下一个形状。 改变方向有助于填补空白并构建评分组 。"
       },
       "client_strings": {
         "title": "制图师",
@@ -4174,7 +4194,11 @@
       "game_logic_rules": "दो खिलाड़ियों के लिए रूपांतरण। बारह कार्डों में से हर एक एक भूभाग और एक आकार बताता है। आप और प्रतिद्वंद्वी उस आकार को अपने-अपने 7×7 नक्शे पर रखते हैं, फिर अगला कार्ड खुलता है। रखने से पहले आकार को घुमाएँ या पलटें; पहाड़ और भरे हुए खाने उसे रोकते हैं। हर तीन कार्ड के बाद एक मौसम के अंक जुड़ते हैं, और चार मौसमों के बाद सबसे ज्यादा सितारों वाला जीतता है।",
       "game_ui_rules": "आकार बदलने के लिए घुमाएँ / पलटें दबाएँ, फिर अपने नक्शे पर चमकते खाने को दबाएँ। टच स्क्रीन पर एक बार दबाने से पूर्वावलोकन दिखता है और दोबारा दबाने से आकार रखा जाता है।",
       "tutorial_strings": {
-        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "दो खिलाड़ियों के लिए रूपांतरण। बारह कार्डों में से हर एक एक भूभाग और एक आकार बताता है। आप और प्रतिद्वंद्वी उस आकार को अपने-अपने 7×7 नक्शे पर रखते हैं, फिर अगला कार्ड खुलता है। रखने से पहले आकार को घुमाएँ या पलटें; पहाड़ और भरे हुए खाने उसे रोकते हैं। हर तीन कार्ड के बाद एक मौसम के अंक जुड़ते हैं, और चार मौसमों के बाद सबसे ज्यादा सितारों वाला जीतता है।"
+        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "दो खिलाड़ियों के लिए रूपांतरण। बारह कार्डों में से हर एक एक भूभाग और एक आकार बताता है। आप और प्रतिद्वंद्वी उस आकार को अपने-अपने 7×7 नक्शे पर रखते हैं, फिर अगला कार्ड खुलता है। रखने से पहले आकार को घुमाएँ या पलटें; पहाड़ और भरे हुए खाने उसे रोकते हैं। हर तीन कार्ड के बाद एक मौसम के अंक जुड़ते हैं, और चार मौसमों के बाद सबसे ज्यादा सितारों वाला जीतता है।",
+        "Fit terrain shapes on your map to earn points from the scoring patterns.": "अपने नक्शे पर फिट भूमि आकारों को स्कोर पैटर्न से अंक प्राप्त करने के लिए।",
+        "Player 1 · Place at row 3, column 1\nPlace the first shape without rotating it. Check how much usable space its outline leaves.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 1 पर रखें\nपहला आकार रखें, इसे घुमाने के बिना। देखें कि कितना उपयोगी स्थान इसकी आउटलाइन शीट है।",
+        "Player 2 · Place at row 3, column 1\nThe opponent places that same shape on a separate map. Both players work from the same cards.": "खिलाड़ी 2 · पंक्ति 3, स्तंभ 1 पर रखें\nविरोधी एक अलग नक्शे पर एक ही आकार डालता है। दोनों खिलाड़ी एक ही कार्ड से काम करते हैं।",
+        "Player 1 · Rotate / flip shape → Rotate / flip shape → Place at row 1, column 4\nRotate the next shape before placing it. Changing orientation helps fill gaps and build scoring groups.": "खिलाड़ी 1 · आकार घुमाएँ / पलटें → आकार घुमाएँ / पलटें → पंक्ति 1, स्तंभ 4 पर रखें\nइसे रखने से पहले अगले आकार को घुमाएं। दिशा बदलने से अंतर को भरने और स्कोर समूहों का निर्माण करने में मदद मिलती है।"
       },
       "client_strings": {
         "title": "मानचित्रकार",
@@ -4208,7 +4232,11 @@
       "game_logic_rules": "تكييف للاعبَين. تحدد كل بطاقة من البطاقات الاثنتي عشرة تضاريس وشكلًا. تضع أنت وخصمك الشكل على خريطتكما الخاصة بحجم 7×7 ثم تُسحب البطاقة التالية. دوّر الشكل أو اقلبه قبل وضعه؛ تمنعه الجبال والمربعات المشغولة. بعد كل ثلاث بطاقات يُحتسب فصل، ويفوز صاحب أكبر عدد من النجوم بعد أربعة فصول.",
       "game_ui_rules": "استخدم تدوير / قلب لتغيير الشكل ثم اضغط مربعًا مميزًا في خريطتك. على شاشة اللمس اضغط مرة للمعاينة ومرة أخرى للوضع.",
       "tutorial_strings": {
-        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "تكييف للاعبَين. تحدد كل بطاقة من البطاقات الاثنتي عشرة تضاريس وشكلًا. تضع أنت وخصمك الشكل على خريطتكما الخاصة بحجم 7×7 ثم تُسحب البطاقة التالية. دوّر الشكل أو اقلبه قبل وضعه؛ تمنعه الجبال والمربعات المشغولة. بعد كل ثلاث بطاقات يُحتسب فصل، ويفوز صاحب أكبر عدد من النجوم بعد أربعة فصول."
+        "A two-player adaptation. Each of twelve cards names a terrain and a shape. You and your opponent place that shape on your own 7 by 7 map, then the next card is drawn. Rotate or flip a shape before placing it; mountains and filled squares block it. After every third card a season is scored, and the player with the most stars after four seasons wins.": "تكييف للاعبَين. تحدد كل بطاقة من البطاقات الاثنتي عشرة تضاريس وشكلًا. تضع أنت وخصمك الشكل على خريطتكما الخاصة بحجم 7×7 ثم تُسحب البطاقة التالية. دوّر الشكل أو اقلبه قبل وضعه؛ تمنعه الجبال والمربعات المشغولة. بعد كل ثلاث بطاقات يُحتسب فصل، ويفوز صاحب أكبر عدد من النجوم بعد أربعة فصول.",
+        "Fit terrain shapes on your map to earn points from the scoring patterns.": "تناسب أشكال التضاريس على الخريطة الخاصة بك لكسب نقاط من أنماط التهديف.",
+        "Player 1 · Place at row 3, column 1\nPlace the first shape without rotating it. Check how much usable space its outline leaves.": "اللاعب 1 · ضع في الصف 3 والعمود 1\nضع الشكل الأول دون تدويره. تحقق من مقدار المساحة القابلة للاستخدام التي يتركها مخططها.",
+        "Player 2 · Place at row 3, column 1\nThe opponent places that same shape on a separate map. Both players work from the same cards.": "اللاعب 2 · ضع في الصف 3 والعمود 1\nيضع الخصم نفس الشكل على خريطة منفصلة. كلا اللاعبين يعملان من نفس البطاقات.",
+        "Player 1 · Rotate / flip shape → Rotate / flip shape → Place at row 1, column 4\nRotate the next shape before placing it. Changing orientation helps fill gaps and build scoring groups.": "اللاعب 1 · تدوير / قلب الشكل → تدوير / قلب الشكل → ضع في الصف 1 والعمود 4\nتدوير الشكل التالي قبل وضعه. تغيير الاتجاه يساعد على سد الثغرات وبناء مجموعات التهديف."
       },
       "client_strings": {
         "title": "رسامو الخرائط",
@@ -4236,5 +4264,34 @@
         "water": "ماء"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Fit terrain shapes on your map to earn points from the scoring patterns.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Place at row 3, column 1\nPlace the first shape without rotating it. Check how much usable space its outline leaves.",
+        "move": {
+          "cell": 14,
+          "rot": 0
+        }
+      },
+      {
+        "text": "Player 2 · Place at row 3, column 1\nThe opponent places that same shape on a separate map. Both players work from the same cards.",
+        "move": {
+          "cell": 14,
+          "rot": 0
+        }
+      },
+      {
+        "text": "Player 1 · Rotate / flip shape → Rotate / flip shape → Place at row 1, column 4\nRotate the next shape before placing it. Changing orientation helps fill gaps and build scoring groups.",
+        "move": {
+          "cell": 3,
+          "rot": 2
+        }
+      }
+    ]
   }
 }

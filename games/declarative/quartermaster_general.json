@@ -1266,7 +1266,10 @@
       "game_ui_rules": "اختر منطقة مميزة لوضع وحدة. للهجوم، اختر هجوم ثم قوة معلّمة، والمس منطقة عدو مميزة أو اسحب القوة إليها. التمرير ينهي دورك. يمكن القتال بين المناطق المتصلة. تعرض لوحة النتائج النقاط والوحدات الاحتياطية.",
       "tutorial_strings": {
         "A simplified area-control version of Quartermaster General: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من Quartermaster General: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Player 1 · Place in region 4. Stars make this region worth holding even with just one unit.": "اللاعب 1 · وضع وحدة في المنطقة 4. تجعل النجوم السيطرة على هذه المنطقة مجدية ولو بوحدة واحدة.",
+        "Player 2 · Place in region 8. Claiming an empty region adds its stars without risking a battle.": "اللاعب 2 · وضع وحدة في المنطقة 8. احتلال منطقة فارغة يمنح نجومها من دون مخاطرة القتال.",
+        "Player 1 · Place in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "اللاعب 1 · وضع وحدة في المنطقة 2. راقب الاحتياط. عندما يقلّ يصبح الحفاظ على هذه المناطق أهم من التوسع."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1318,7 +1321,10 @@
       "game_ui_rules": "Wähle ein markiertes Gebiet, um eine Einheit zu setzen. Wähle zum Angreifen Angreifen, dann eine markierte Truppe. Tippe auf ein markiertes Ziel oder ziehe die Truppe dorthin. Passen beendet deinen Zug. Verbundene Gebiete können kämpfen. Die Anzeige zeigt Punkte und Reserven.",
       "tutorial_strings": {
         "A simplified area-control version of Quartermaster General: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von Quartermaster General: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Player 1 · Place in region 4. Stars make this region worth holding even with just one unit.": "Spieler 1 · Einheit in Gebiet 4 setzen. Dank der Sterne lohnt es sich, diese Region schon mit einer einzigen Einheit zu halten.",
+        "Player 2 · Place in region 8. Claiming an empty region adds its stars without risking a battle.": "Spieler 2 · Einheit in Gebiet 8 setzen. Eine leere Region bringt ihre Sterne ohne Kampfrisiko.",
+        "Player 1 · Place in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Spieler 1 · Einheit in Gebiet 2 setzen. Achte auf die Reserve. Wird sie knapp, ist das Halten dieser Regionen wichtiger als Expansion."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1370,7 +1376,10 @@
       "game_ui_rules": "Elige una región resaltada para colocar una unidad. Para atacar, elige Atacar, selecciona un grupo marcado y toca una región enemiga resaltada o arrastra el grupo hasta ella. Pasar termina tu turno. Las regiones conectadas pueden combatir. El marcador muestra puntos y reservas.",
       "tutorial_strings": {
         "A simplified area-control version of Quartermaster General: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de Quartermaster General: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Player 1 · Place in region 4. Stars make this region worth holding even with just one unit.": "Jugador 1 · Colocar en la región 4. Las estrellas hacen que merezca la pena controlar esta región incluso con una sola unidad.",
+        "Player 2 · Place in region 8. Claiming an empty region adds its stars without risking a battle.": "Jugador 2 · Colocar en la región 8. Ocupar una región vacía suma sus estrellas sin arriesgar una batalla.",
+        "Player 1 · Place in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Jugador 1 · Colocar en la región 2. Vigila la reserva. Cuando escasea, conservar estas regiones importa más que expandirse."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1422,7 +1431,10 @@
       "game_ui_rules": "Choisissez une région en surbrillance pour placer une unité. Pour attaquer, choisissez Attaquer, sélectionnez une troupe marquée, puis touchez une région adverse en surbrillance ou faites-y glisser la troupe. Passer termine votre tour. Les régions reliées peuvent combattre. Le tableau montre les points et les réserves.",
       "tutorial_strings": {
         "A simplified area-control version of Quartermaster General: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de Quartermaster General centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Player 1 · Place in region 4. Stars make this region worth holding even with just one unit.": "Joueur 1 · Placer dans la région 4. Les étoiles rendent cette région précieuse, même avec une seule unité.",
+        "Player 2 · Place in region 8. Claiming an empty region adds its stars without risking a battle.": "Joueur 2 · Placer dans la région 8. Occuper une région vide rapporte ses étoiles sans risquer une bataille.",
+        "Player 1 · Place in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Joueur 1 · Placer dans la région 2. Surveillez la réserve. Quand elle s’épuise, mieux vaut tenir ces régions que s’étendre."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1474,7 +1486,10 @@
       "game_ui_rules": "इकाई रखने के लिए हाइलाइट किया क्षेत्र चुनें। हमले के लिए हमला और चिह्नित टुकड़ी चुनें, फिर हाइलाइट किए शत्रु क्षेत्र को छुएँ या टुकड़ी वहाँ खींचें। बारी छोड़ने से आपकी चाल खत्म होती है। जुड़े क्षेत्र लड़ सकते हैं। स्कोरबोर्ड अंक और बची इकाइयाँ दिखाता है।",
       "tutorial_strings": {
         "A simplified area-control version of Quartermaster General: place units, attack neighbouring regions and hold the most valuable map.": "Quartermaster General का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Player 1 · Place in region 4. Stars make this region worth holding even with just one unit.": "खिलाड़ी 1 · क्षेत्र 4 में इकाई रखें. सितारों की वजह से एक ही इकाई से भी इस क्षेत्र पर कब्ज़ा रखना फ़ायदेमंद है।",
+        "Player 2 · Place in region 8. Claiming an empty region adds its stars without risking a battle.": "खिलाड़ी 2 · क्षेत्र 8 में इकाई रखें. खाली क्षेत्र पर कब्ज़ा करने से बिना लड़ाई के उसके सितारे मिलते हैं।",
+        "Player 1 · Place in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "खिलाड़ी 1 · क्षेत्र 2 में इकाई रखें. रिज़र्व पर नज़र रखें। इसके घटने पर विस्तार से ज़्यादा ज़रूरी इन क्षेत्रों को बचाना है।"
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1526,7 +1541,10 @@
       "game_ui_rules": "Escolha uma região destacada para colocar uma unidade. Para atacar, escolha Atacar e selecione uma tropa marcada. Toque em uma região inimiga destacada ou arraste a tropa até lá. Passar encerra sua vez. Regiões ligadas podem lutar. O placar mostra pontos e reservas.",
       "tutorial_strings": {
         "A simplified area-control version of Quartermaster General: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de Quartermaster General: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Player 1 · Place in region 4. Stars make this region worth holding even with just one unit.": "Jogador 1 · Colocar na região 4. As estrelas fazem valer a pena controlar esta região mesmo com uma só unidade.",
+        "Player 2 · Place in region 8. Claiming an empty region adds its stars without risking a battle.": "Jogador 2 · Colocar na região 8. Ocupar uma região vazia rende suas estrelas sem arriscar uma batalha.",
+        "Player 1 · Place in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "Jogador 1 · Colocar na região 2. Observe a reserva. Quando ela diminui, manter essas regiões importa mais que expandir."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1578,7 +1596,10 @@
       "game_ui_rules": "选择高亮区域部署单位。要进攻，请选择“进攻”和一支标记的部队，再点击高亮的敌方区域或把部队拖过去。跳过会结束你的回合。连线表示可以交战的区域。计分板显示分数及预备单位。",
       "tutorial_strings": {
         "A simplified area-control version of Quartermaster General: place units, attack neighbouring regions and hold the most valuable map.": "Quartermaster General的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Player 1 · Place in region 4. Stars make this region worth holding even with just one unit.": "玩家 1 · 在区域 4 部署. 有了星星，即使只驻扎一个单位，控制这片地区也很划算。",
+        "Player 2 · Place in region 8. Claiming an empty region adds its stars without risking a battle.": "玩家 2 · 在区域 8 部署. 占领无人区可以拿到星星，无须冒险交战。",
+        "Player 1 · Place in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "玩家 1 · 在区域 2 部署. 留意后备单位。所剩不多时，守好这些地区比继续扩张更重要。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1624,5 +1645,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-quartermaster_general"
+  "game_addition_request_id_and_secret": "unpublished-example-quartermaster_general",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A simplified area-control version of Quartermaster General: place units, attack neighbouring regions and hold the most valuable map."
+      },
+      {
+        "text": "Player 1 · Place in region 4. Stars make this region worth holding even with just one unit.",
+        "move": {
+          "place": 3
+        }
+      },
+      {
+        "text": "Player 2 · Place in region 8. Claiming an empty region adds its stars without risking a battle.",
+        "move": {
+          "place": 7
+        }
+      },
+      {
+        "text": "Player 1 · Place in region 2. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.",
+        "move": {
+          "place": 1
+        }
+      }
+    ]
+  }
 }

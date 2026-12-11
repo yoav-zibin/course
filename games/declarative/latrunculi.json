@@ -2775,7 +2775,11 @@
       "game_ui_rules": "الماسان هما قائدا الطرفين. يبدأ الطرف الداكن. اضغط على قطعة محاطة بحلقة أو اسحبها. تُظهر النقاط مربعات الحركة، وتُظهر علامات التقاطع القطع المأسورة. يحدد الإطار آخر نقلة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "حرّك صفاً، واحصر عدواً بين قطعتين لك، وطارد دوكس العدو."
+        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "حرّك صفاً، واحصر عدواً بين قطعتين لك، وطارد دوكس العدو.",
+        "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "القبض على زعيم العدو أو ترك العدو دون تحرك قانوني. فخ الجنود بين قطعتين ودية.",
+        "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "اللاعب 1 · اختر جندي داكن على c2 → انتقل إلى c3\nتقدم جندي الظلام على طول ملفها. مربعها يمكن أن تصبح جانبا واحدا من شطيرة في المستقبل.",
+        "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "اللاعب 2 · اختر جندي فاتح على c7 → انتقل إلى c6\nتقدم لايت الجندي في الرد. راقب الثغرات في الخطوط التي تحمي كلا الزعيمين.",
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "اللاعب 1 · اختر جندي داكن على a2 → انتقل إلى a3\nتقدم جندي مظلم آخر على طول الحافة. القطع الودية على الجانبين المتقابلين للعدو يمكن إزالتها معا."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2813,7 +2817,11 @@
       "game_ui_rules": "Die Rauten sind die beiden Anführer (Duces). Dunkel beginnt. Tippe auf eine umrandete Figur oder ziehe sie. Punkte zeigen ihre Zielfelder und Kreuze die Gefangenen. Der letzte Zug ist umrandet.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Verschiebe eine Reihe, klemme einen Gegner zwischen zwei deiner Steine ein und jage den gegnerischen Dux."
+        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Verschiebe eine Reihe, klemme einen Gegner zwischen zwei deiner Steine ein und jage den gegnerischen Dux.",
+        "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "Erobern Sie den feindlichen Führer oder lassen Sie den Feind ohne legalen Zug. Fallen Soldaten zwischen zwei freundlichen Stücke.",
+        "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "Spieler 1 · Dunkler Soldat auf c2 wählen → Nach c3 ziehen\nVorrücken Sie einen dunklen Soldaten entlang seiner Akte. Sein Quadrat kann eine Seite eines zukünftigen Sandwiches werden.",
+        "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "Spieler 2 · Heller Soldat auf c7 wählen → Nach c6 ziehen\nLicht rückt einen Soldaten in die Antwort. Achten Sie auf Lücken in den Linien, die beide Führer schützen.",
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Spieler 1 · Dunkler Soldat auf a2 wählen → Nach a3 ziehen\nWeiterführen ein weiterer dunkler Soldat entlang der Kante. Freundliche Stücke auf den gegenüberliegenden Seiten eines Feindes können es zusammen entfernen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2851,7 +2859,11 @@
       "game_ui_rules": "Los rombos son los dos líderes (duces). Las negras empiezan. Toca o arrastra una pieza con aro. Los puntos marcan sus destinos y las cruces indican capturas. El último movimiento queda enmarcado.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Desliza una fila, atrapa a un enemigo entre dos de tus piezas y caza al dux enemigo."
+        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Desliza una fila, atrapa a un enemigo entre dos de tus piezas y caza al dux enemigo.",
+        "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "Capturar al líder enemigo o dejar al enemigo sin un movimiento legal. Trampa soldados entre dos piezas amistosas.",
+        "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "Jugador 1 · Elige Soldado negro en c2 → Mover a c3\nAvanzar un soldado oscuro a lo largo de su archivo. Su cuadrado puede convertirse en un lado de un futuro sándwich.",
+        "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "Jugador 2 · Elige Soldado claro en c7 → Mover a c6\nLa luz adelanta a un soldado en respuesta. Observe si hay lagunas en las líneas que protegen a ambos líderes.",
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Jugador 1 · Elige Soldado negro en a2 → Mover a a3\nAvance otro soldado oscuro a lo largo del borde. Piezas amistosas en los lados opuestos de un enemigo pueden quitarlo juntos."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2889,7 +2901,11 @@
       "game_ui_rules": "Les losanges sont les deux chefs (duces). Les foncés commencent. Touchez ou glissez un pion cerclé. Les points indiquent ses destinations et les croix marquent les prises. Le dernier déplacement est encadré.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Faites glisser un rang, coincez un ennemi entre deux de vos pièces et traquez le dux ennemi."
+        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Faites glisser un rang, coincez un ennemi entre deux de vos pièces et traquez le dux ennemi.",
+        "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "Capturer le chef ennemi ou laisser l'ennemi sans mouvement légal. Traquer les soldats entre deux pièces amicales.",
+        "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "Joueur 1 · Choisir Soldat foncé en c2 → Déplacer en c3\nAvancez un soldat noir le long de son dossier. Sa place peut devenir un côté d'un futur sandwich.",
+        "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "Joueur 2 · Choisir Soldat clair en c7 → Déplacer en c6\nLa lumière avance un soldat en réponse. Surveillez les lacunes dans les lignes qui protègent les deux dirigeants.",
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Joueur 1 · Choisir Soldat foncé en a2 → Déplacer en a3\nAdoptez un autre soldat noir le long du bord. Des pièces amicales sur les côtés opposés d'un ennemi peuvent l'enlever ensemble."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2927,7 +2943,11 @@
       "game_ui_rules": "हीरे के निशान दोनों सेनापतियों (डक्स) पर हैं। गहरा पक्ष पहले चलता है। घेरे वाली गोटी छुएँ या खींचें। बिंदु उसके वैध खाने और क्रॉस पकड़ी गई गोटियाँ दिखाते हैं। पिछली चाल के खानों पर चौखटे हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "एक पंक्ति खिसकाएँ, शत्रु को अपने दो मोहरों के बीच फँसाएँ, और शत्रु के डक्स का शिकार करें।"
+        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "एक पंक्ति खिसकाएँ, शत्रु को अपने दो मोहरों के बीच फँसाएँ, और शत्रु के डक्स का शिकार करें।",
+        "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "दुश्मन के नेता को पकड़ो या बिना किसी कानूनी कदम के दुश्मन छोड़ दो। दो मित्रों के बीच में सैनिक फेंक दें।",
+        "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "खिलाड़ी 1 · c2 पर गहरा सैनिक चुनें → c3 पर चलें\nएक अंधेरे सैनिक को अपने फाइल के साथ आगे बढ़ाएं। इसका वर्ग भविष्य के सैंडविच का एक पक्ष बन सकता है।",
+        "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "खिलाड़ी 2 · c7 पर हल्का सैनिक चुनें → c6 पर चलें\nप्रकाश जवाब में एक सैनिक को आगे बढ़ाता है। दोनों नेताओं की रक्षा करने वाली लाइनों में अंतराल पर नजर रखें।",
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "खिलाड़ी 1 · a2 पर गहरा सैनिक चुनें → a3 पर चलें\nएक और अंधेरे सैनिक को किनारे के साथ आगे बढ़ाएं। दुश्मन के विपरीत पक्षों पर दोस्ताना टुकड़े इसे एक साथ हटा सकते हैं।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2965,7 +2985,11 @@
       "game_ui_rules": "Os losangos são os dois líderes (duces). As escuras começam. Toque ou arraste uma peça com aro. Os pontos indicam os seus destinos e as cruzes marcam capturas. O último movimento fica contornado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Deslize uma fileira, prenda um inimigo entre duas das suas peças e cace o dux inimigo."
+        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "Deslize uma fileira, prenda um inimigo entre duas das suas peças e cace o dux inimigo.",
+        "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "Capturar o líder inimigo ou deixar o inimigo sem um movimento legal. Soldados entre duas peças amigáveis.",
+        "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "Jogador 1 · Selecione Soldado escuro em c2 → Mover para c3\nAvance um soldado escuro ao longo do seu arquivo. O seu quadrado pode tornar-se um lado de uma sanduíche futura.",
+        "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "Jogador 2 · Selecione Soldado claro em c7 → Mover para c6\nA luz avança um soldado em resposta. Cuidado com as lacunas nas linhas que protegem ambos os líderes.",
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "Jogador 1 · Selecione Soldado escuro em a2 → Mover para a3\nAvance outro soldado escuro ao longo da borda. Peças amigáveis em lados opostos de um inimigo podem removê-lo juntos."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3003,7 +3027,11 @@
       "game_ui_rules": "菱形代表双方统帅。深色方先走。点击或拖动带外圈的棋子。圆点标出可滑到的格子，叉号标出被吃的棋子。上一步的起点和终点有边框。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "滑动阵线，把敌子夹在你的两枚棋子之间，并猎杀敌方统帅。"
+        "Slide a rank, trap an enemy between two of your pieces, and hunt the enemy dux.": "滑动阵线，把敌子夹在你的两枚棋子之间，并猎杀敌方统帅。",
+        "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.": "抓住敌人头目 或离开敌人 没有合法的行动。士兵在两个友好的碎片之间",
+        "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.": "玩家 1 · 选择c2上的深色士兵 → 移到 c3\n沿着一个黑暗士兵的档案 推进一个黑暗士兵它的方形可以成为未来三明治的一面",
+        "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.": "玩家 2 · 选择c7上的浅色士兵 → 移到 c6\n灯光让士兵回应注意保护双方领导人的路线上的差距。",
+        "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.": "玩家 1 · 选择a2上的深色士兵 → 移到 a3\n沿着边缘再推进一个黑暗士兵敌人对面的友好碎片 可以一起消除它"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -3154,5 +3182,34 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-latrunculi"
+  "game_addition_request_id_and_secret": "unpublished-example-latrunculi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture the enemy leader or leave the enemy without a legal move. Trap soldiers between two friendly pieces.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select Dark soldier on c2 → Move to c3\nAdvance a dark soldier along its file. Its square can become one side of a future sandwich.",
+        "move": {
+          "from": 50,
+          "to": 42
+        }
+      },
+      {
+        "text": "Player 2 · Select Light soldier on c7 → Move to c6\nLight advances a soldier in reply. Watch for gaps in the lines protecting both leaders.",
+        "move": {
+          "from": 10,
+          "to": 18
+        }
+      },
+      {
+        "text": "Player 1 · Select Dark soldier on a2 → Move to a3\nAdvance another dark soldier along the edge. Friendly pieces on opposite sides of an enemy can remove it together.",
+        "move": {
+          "from": 48,
+          "to": 40
+        }
+      }
+    ]
+  }
 }

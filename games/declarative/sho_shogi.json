@@ -2990,7 +2990,11 @@
       "game_logic_rules": "العب على رقعة تسعة في تسعة. القطع المأسورة لا تعود. يمكن للفيل أن يترقى إلى قطعة ملكية ثانية. أسر جميع القطع الملكية أو اترك للخصم القطع الملكية فقط. التكرار أربع مرات أو 150 نقلة تعادل.",
       "game_ui_rules": "يبدأ العاجي ويتقدم نحو الصف 9. ويتقدم الأزرق نحو الصف 1. اختر قطعتك ثم اضغط على مربع مميز. تشير النقاط إلى المربعات الفارغة، وتُحاط القطع التي يمكن أخذها بإطار. قد تتاح الترقية عند دخول أبعد ثلاثة صفوف أو التحرك داخلها أو الخروج منها. تترقى البيادق والرماح والأحصنة تلقائيًا إذا وصلت إلى صف لا يمكنها التحرك منه. تبقى القطع المأخوذة خارج اللوحة. K = الملك، CP = ولي العهد، E = الفيل الثمل، G = لواء الذهب، S = لواء الفضة، R = الرخ، B = الفيل، N = الحصان، L = الرمح، P = البيدق. تشير + إلى قطعة مُرقّاة.",
       "tutorial_strings": {
-        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "العب على رقعة تسعة في تسعة. القطع المأسورة لا تعود. يمكن للفيل أن يترقى إلى قطعة ملكية ثانية. أسر جميع القطع الملكية أو اترك للخصم القطع الملكية فقط. التكرار أربع مرات أو 150 نقلة تعادل."
+        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "العب على رقعة تسعة في تسعة. القطع المأسورة لا تعود. يمكن للفيل أن يترقى إلى قطعة ملكية ثانية. أسر جميع القطع الملكية أو اترك للخصم القطع الملكية فقط. التكرار أربع مرات أو 150 نقلة تعادل.",
+        "Capture all opposing royal pieces or leave the opponent with only royalty.": "أسر جميع القطع الملكية أو اترك للخصم القطع الملكية فقط.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make space and work toward the promotion zone. Captured pieces never return as drops.": "اللاعب 1 · اختر البيدق على a3 → انتقل إلى a4. تقدم بيدق لجعل الفضاء والعمل نحو منطقة الترويج. القطع الملتقطة لا تعود أبدا كقطرات.",
+        "Player 2 · Select Lance on a9 → Move to a8. Bring the lance forward along its file. Its reach depends on the open squares ahead.": "اللاعب 2 · اختر الرمح على a9 → انتقل إلى a8. أحضر الرمح للأمام على طول ملفه. يعتمد مدى وصوله على المربعات المفتوحة أمامه.",
+        "Player 1 · Select Pawn on a4 → Move to a5. A drunk elephant can promote to a second royal piece.": "اللاعب 1 · اختر البيدق على a4 → انتقل إلى a5. يمكن للفيل أن يترقى إلى قطعة ملكية ثانية."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -3042,7 +3046,11 @@
       "game_logic_rules": "Spiele auf 9 mal 9. Geschlagene Figuren bleiben draußen. Der Elefant kann zur zweiten Königsfigur werden. Schlage alle königlichen Figuren oder lasse nur sie übrig. Vier Wiederholungen oder 150 Züge ergeben Remis.",
       "game_ui_rules": "Elfenbein beginnt und zieht in Richtung Reihe 9. Blau zieht in Richtung Reihe 1. Wähle eine Figur und tippe auf ein markiertes Feld. Punkte zeigen freie Zielfelder, Umrandungen schlagbare Figuren. Ein Zug in die letzten drei Reihen, innerhalb dieser Zone oder aus ihr heraus kann eine Beförderung erlauben. Bauern, Lanzen und Springer werden automatisch befördert, wenn sie aus der Zielreihe nicht mehr ziehen könnten. Geschlagene Figuren bleiben vom Brett. K = König, CP = Kronprinz, E = betrunkener Elefant, G = Goldgeneral, S = Silbergeneral, R = Turm, B = Läufer, N = Springer, L = Lanze, P = Bauer. Ein + kennzeichnet beförderte Figuren.",
       "tutorial_strings": {
-        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "Spiele auf 9 mal 9. Geschlagene Figuren bleiben draußen. Der Elefant kann zur zweiten Königsfigur werden. Schlage alle königlichen Figuren oder lasse nur sie übrig. Vier Wiederholungen oder 150 Züge ergeben Remis."
+        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "Spiele auf 9 mal 9. Geschlagene Figuren bleiben draußen. Der Elefant kann zur zweiten Königsfigur werden. Schlage alle königlichen Figuren oder lasse nur sie übrig. Vier Wiederholungen oder 150 Züge ergeben Remis.",
+        "Capture all opposing royal pieces or leave the opponent with only royalty.": "Schlage alle königlichen Figuren oder lasse nur sie übrig.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make space and work toward the promotion zone. Captured pieces never return as drops.": "Spieler 1 · Bauer auf a3 auswählen → Nach a4 ziehen. Vorrücken einer Spielfigur, um Raum zu schaffen und arbeiten in Richtung der Promotion-Zone. Gefangene Stücke nie wieder als Tropfen.",
+        "Player 2 · Select Lance on a9 → Move to a8. Bring the lance forward along its file. Its reach depends on the open squares ahead.": "Spieler 2 · Lanze auf a9 auswählen → Nach a8 ziehen. Bringt die Lanze entlang ihrer Akte. Seine Reichweite hängt von den offenen Plätzen voraus ab.",
+        "Player 1 · Select Pawn on a4 → Move to a5. A drunk elephant can promote to a second royal piece.": "Spieler 1 · Bauer auf a4 auswählen → Nach a5 ziehen. Der Elefant kann zur zweiten Königsfigur werden."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -3094,7 +3102,11 @@
       "game_logic_rules": "Juega en 9 por 9. Las capturas son permanentes. El elefante puede ascender a una segunda pieza real. Captura la realeza rival o deja al rival solo con realeza. Cuatro repeticiones o 150 jugadas son tablas.",
       "game_ui_rules": "Las piezas marfil mueven primero y avanzan hacia la fila 9. Las azules avanzan hacia la fila 1. Elige tu pieza y toca una casilla marcada. Los puntos marcan destinos vacíos y los contornos indican piezas que puedes capturar. Al entrar, salir o moverte dentro de las tres filas más lejanas, puedes optar a una promoción. Los peones, las lanzas y los caballos se promocionan automáticamente si quedarían sin movimientos desde esa fila. Las piezas capturadas quedan fuera del tablero. K = rey, CP = príncipe heredero, E = elefante ebrio, G = general de oro, S = general de plata, R = torre, B = alfil, N = caballo, L = lanza, P = peón. El signo + indica promoción.",
       "tutorial_strings": {
-        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "Juega en 9 por 9. Las capturas son permanentes. El elefante puede ascender a una segunda pieza real. Captura la realeza rival o deja al rival solo con realeza. Cuatro repeticiones o 150 jugadas son tablas."
+        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "Juega en 9 por 9. Las capturas son permanentes. El elefante puede ascender a una segunda pieza real. Captura la realeza rival o deja al rival solo con realeza. Cuatro repeticiones o 150 jugadas son tablas.",
+        "Capture all opposing royal pieces or leave the opponent with only royalty.": "Captura la realeza rival o deja al rival solo con realeza.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make space and work toward the promotion zone. Captured pieces never return as drops.": "Jugador 1 · Elige Peón en a3 → Mover a a4. Avance un peón para hacer espacio y trabajar hacia la zona de promoción. Piezas capturadas nunca regresan como gotas.",
+        "Player 2 · Select Lance on a9 → Move to a8. Bring the lance forward along its file. Its reach depends on the open squares ahead.": "Jugador 2 · Elige Lanza en a9 → Mover a a8. Lleva la lanza hacia adelante a lo largo de su archivo. Su alcance depende de los cuadrados abiertos por delante.",
+        "Player 1 · Select Pawn on a4 → Move to a5. A drunk elephant can promote to a second royal piece.": "Jugador 1 · Elige Peón en a4 → Mover a a5. El elefante puede ascender a una segunda pieza real."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -3146,7 +3158,11 @@
       "game_logic_rules": "Jouez sur 9 par 9. Les prises sont définitives. L’éléphant peut devenir une seconde pièce royale. Capturez la royauté adverse ou laissez-la seule. Quatre répétitions ou 150 coups donnent la nulle.",
       "game_ui_rules": "Les pièces ivoire commencent et avancent vers la rangée 9. Les bleues avancent vers la rangée 1. Choisissez votre pièce, puis touchez une case marquée. Les points indiquent les cases vides et les contours signalent les pièces à prendre. Une promotion peut être proposée en entrant dans les trois rangées les plus éloignées, en y jouant ou en en sortant. Les pions, lances et cavaliers sont promus automatiquement s’ils ne pourraient plus bouger depuis cette rangée. Les pièces prises restent hors du plateau. K = roi, CP = prince héritier, E = éléphant ivre, G = général d’or, S = général d’argent, R = tour, B = fou, N = cavalier, L = lance, P = pion. Le signe + indique une promotion.",
       "tutorial_strings": {
-        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "Jouez sur 9 par 9. Les prises sont définitives. L’éléphant peut devenir une seconde pièce royale. Capturez la royauté adverse ou laissez-la seule. Quatre répétitions ou 150 coups donnent la nulle."
+        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "Jouez sur 9 par 9. Les prises sont définitives. L’éléphant peut devenir une seconde pièce royale. Capturez la royauté adverse ou laissez-la seule. Quatre répétitions ou 150 coups donnent la nulle.",
+        "Capture all opposing royal pieces or leave the opponent with only royalty.": "Capturez la royauté adverse ou laissez-la seule.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make space and work toward the promotion zone. Captured pieces never return as drops.": "Joueur 1 · Choisir Pion en a3 → Déplacer en a4. Avancez un pion pour faire de l'espace et travailler vers la zone de promotion.",
+        "Player 2 · Select Lance on a9 → Move to a8. Bring the lance forward along its file. Its reach depends on the open squares ahead.": "Joueur 2 · Choisir Lance en a9 → Déplacer en a8. Amenez la lance en avant le long de son fichier. Sa portée dépend des carrés ouverts en avant.",
+        "Player 1 · Select Pawn on a4 → Move to a5. A drunk elephant can promote to a second royal piece.": "Joueur 1 · Choisir Pion en a4 → Déplacer en a5. L’éléphant peut devenir une seconde pièce royale."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -3198,7 +3214,11 @@
       "game_logic_rules": "9 गुणा 9 पट पर खेलें। पकड़े मोहरे वापस नहीं आते। हाथी दूसरी शाही गोटी बन सकता है। सभी विरोधी शाही मोहरे लें या केवल शाही मोहरे छोड़ें। चार दोहराव या 150 चाल पर बराबरी।",
       "game_ui_rules": "हाथीदाँती रंग पहले खेलता है और पंक्ति 9 की ओर बढ़ता है। नीला रंग पंक्ति 1 की ओर बढ़ता है। अपनी गोटी चुनें और फिर चिह्नित खाने पर टैप करें। बिंदु खाली खाने दिखाते हैं और घेरा बताता है कि किस गोटी को मार सकते हैं। सबसे दूर की तीन पंक्तियों में जाने, उनके भीतर चलने या उनसे बाहर आने पर पदोन्नति मिल सकती है। प्यादा, भाला या घोड़ा ऐसी पंक्ति में पहुँचने पर अपने आप पदोन्नत हो जाता है जहाँ से वह आगे कोई चाल नहीं चल सकता। मारी गई गोटियाँ बोर्ड से बाहर रहती हैं। K = राजा, CP = युवराज, E = मत्त हाथी, G = स्वर्ण सेनापति, S = रजत सेनापति, R = हाथी, B = ऊँट, N = घोड़ा, L = भाला, P = प्यादा। + पदोन्नत गोटी दिखाता है।",
       "tutorial_strings": {
-        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "9 गुणा 9 पट पर खेलें। पकड़े मोहरे वापस नहीं आते। हाथी दूसरी शाही गोटी बन सकता है। सभी विरोधी शाही मोहरे लें या केवल शाही मोहरे छोड़ें। चार दोहराव या 150 चाल पर बराबरी।"
+        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "9 गुणा 9 पट पर खेलें। पकड़े मोहरे वापस नहीं आते। हाथी दूसरी शाही गोटी बन सकता है। सभी विरोधी शाही मोहरे लें या केवल शाही मोहरे छोड़ें। चार दोहराव या 150 चाल पर बराबरी।",
+        "Capture all opposing royal pieces or leave the opponent with only royalty.": "सभी विरोधी शाही मोहरे लें या केवल शाही मोहरे छोड़ें।",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make space and work toward the promotion zone. Captured pieces never return as drops.": "खिलाड़ी 1 · a3 पर प्यादा चुनें → a4 पर चलें. छवि क्षेत्र की ओर स्थान बनाने के लिए कतार में उन्नत एक किनारा बदल गया. इन टुकड़ों को बार- बार बार बार पलटा नहीं जाता.",
+        "Player 2 · Select Lance on a9 → Move to a8. Bring the lance forward along its file. Its reach depends on the open squares ahead.": "खिलाड़ी 2 · a9 पर भाला चुनें → a8 पर चलें. इसके फ़ाइल के साथ मेना आगे लाए. इसकी पहुँच खुली वर्ग पर निर्भर है.",
+        "Player 1 · Select Pawn on a4 → Move to a5. A drunk elephant can promote to a second royal piece.": "खिलाड़ी 1 · a4 पर प्यादा चुनें → a5 पर चलें. हाथी दूसरी शाही गोटी बन सकता है।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -3250,7 +3270,11 @@
       "game_logic_rules": "Joga em 9 por 9. As capturas são permanentes. O elefante pode tornar-se uma segunda peça real. Captura toda a realeza ou deixa só a realeza adversária. Quatro repetições ou 150 lances empatam.",
       "game_ui_rules": "As peças marfim jogam primeiro e avançam em direção à fileira 9. As azuis avançam em direção à fileira 1. Escolha uma peça sua e toque em uma casa marcada. Pontos indicam casas vazias, e contornos indicam peças que podem ser capturadas. Entrar, sair ou mover-se dentro das três fileiras mais distantes pode permitir promoção. Peões, lanças e cavalos são promovidos automaticamente se ficariam sem movimentos nessa fileira. Peças capturadas ficam fora do tabuleiro. K = rei, CP = príncipe herdeiro, E = elefante bêbado, G = general de ouro, S = general de prata, R = torre, B = bispo, N = cavalo, L = lança, P = peão. O sinal + indica promoção.",
       "tutorial_strings": {
-        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "Joga em 9 por 9. As capturas são permanentes. O elefante pode tornar-se uma segunda peça real. Captura toda a realeza ou deixa só a realeza adversária. Quatro repetições ou 150 lances empatam."
+        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "Joga em 9 por 9. As capturas são permanentes. O elefante pode tornar-se uma segunda peça real. Captura toda a realeza ou deixa só a realeza adversária. Quatro repetições ou 150 lances empatam.",
+        "Capture all opposing royal pieces or leave the opponent with only royalty.": "Captura toda a realeza ou deixa só a realeza adversária.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make space and work toward the promotion zone. Captured pieces never return as drops.": "Jogador 1 · Selecionar Peão em a3 → Mover para a4. Avance um peão para fazer espaço e trabalhar para a zona de promoção. Peças capturadas nunca retornam como gotas.",
+        "Player 2 · Select Lance on a9 → Move to a8. Bring the lance forward along its file. Its reach depends on the open squares ahead.": "Jogador 2 · Selecionar Lança em a9 → Mover para a8. Traga a lança para a frente ao longo do seu arquivo. O seu alcance depende dos quadrados abertos à frente.",
+        "Player 1 · Select Pawn on a4 → Move to a5. A drunk elephant can promote to a second royal piece.": "Jogador 1 · Selecionar Peão em a4 → Mover para a5. O elefante pode tornar-se uma segunda peça real."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -3302,7 +3326,11 @@
       "game_logic_rules": "在 9×9 棋盘上对弈。被吃的棋子不再入场。醉象可升变成第二枚王棋。吃掉对方所有王棋，或让对方只剩王棋即可获胜。四次重复或 150 步和棋。",
       "game_ui_rules": "象牙色先走，向第9行前进；蓝色向第1行前进。选择己方棋子，再点击标记的格子。圆点表示空格，描边表示可以吃掉的棋子。进入、离开或在对方一侧最远三行内走子时，可以选择升变。步兵、香车和桂马若到达无法再走的行，则自动升变。被吃掉的棋子留在棋盘外。K = 王，CP = 太子，E = 醉象，G = 金将，S = 银将，R = 飞车，B = 角行，N = 桂马，L = 香车，P = 步兵。+ 表示已升变。",
       "tutorial_strings": {
-        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "在 9×9 棋盘上对弈。被吃的棋子不再入场。醉象可升变成第二枚王棋。吃掉对方所有王棋，或让对方只剩王棋即可获胜。四次重复或 150 步和棋。"
+        "Move your pieces on a nine by nine board. Captures are permanent. A drunk elephant can promote to a second royal piece. Capture all opposing royal pieces or leave the opponent with only royalty. Fourfold repetition or 150 moves draws.": "在 9×9 棋盘上对弈。被吃的棋子不再入场。醉象可升变成第二枚王棋。吃掉对方所有王棋，或让对方只剩王棋即可获胜。四次重复或 150 步和棋。",
+        "Capture all opposing royal pieces or leave the opponent with only royalty.": "吃掉对方所有王棋，或让对方只剩王棋即可获胜。",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make space and work toward the promotion zone. Captured pieces never return as drops.": "玩家 1 · 选择 a3 的步兵 → 移到 a4. 推进一个棋子,让空间进入升级区, 并努力前进。 被捕获的碎片永远不会像滴水一样返回。",
+        "Player 2 · Select Lance on a9 → Move to a8. Bring the lance forward along its file. Its reach depends on the open squares ahead.": "玩家 2 · 选择 a9 的香车 → 移到 a8. 将长矛随文件一起带过去 其范围取决于前面的开阔方形",
+        "Player 1 · Select Pawn on a4 → Move to a5. A drunk elephant can promote to a second royal piece.": "玩家 1 · 选择 a4 的步兵 → 移到 a5. 醉象可升变成第二枚王棋。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -3349,5 +3377,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-sho_shogi"
+  "game_addition_request_id_and_secret": "unpublished-example-sho_shogi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture all opposing royal pieces or leave the opponent with only royalty."
+      },
+      {
+        "text": "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make space and work toward the promotion zone. Captured pieces never return as drops.",
+        "move": {
+          "from": 54,
+          "to": 45,
+          "promote": false
+        }
+      },
+      {
+        "text": "Player 2 · Select Lance on a9 → Move to a8. Bring the lance forward along its file. Its reach depends on the open squares ahead.",
+        "move": {
+          "from": 0,
+          "to": 9,
+          "promote": false
+        }
+      },
+      {
+        "text": "Player 1 · Select Pawn on a4 → Move to a5. A drunk elephant can promote to a second royal piece.",
+        "move": {
+          "from": 45,
+          "to": 36,
+          "promote": false
+        }
+      }
+    ]
+  }
 }

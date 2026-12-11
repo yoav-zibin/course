@@ -1444,7 +1444,11 @@
       "game_logic_rules": "En un tablero de 6 por 6, el primero coloca dominós verticales y el segundo horizontales. Cada uno cubre dos casillas vacías. Pierde quien no pueda colocar.",
       "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
       "tutorial_strings": {
-        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "En un tablero de 6 por 6, el primero coloca dominós verticales y el segundo horizontales. Cada uno cubre dos casillas vacías. Pierde quien no pueda colocar."
+        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "En un tablero de 6 por 6, el primero coloca dominós verticales y el segundo horizontales. Cada uno cubre dos casillas vacías. Pierde quien no pueda colocar.",
+        "Place the last domino you can. One player uses only vertical dominoes and the other only horizontal ones.": "Coloca el último dominó que puedas. Un jugador utiliza sólo dominó vertical y el otro sólo horizontal.",
+        "Player 1 · Cell 8\nCover two adjacent empty squares vertically. Those squares can no longer support a horizontal domino.": "Jugador 1 · Casilla 8\nCubre dos cuadrados vacíos adyacentes verticalmente. Esos cuadrados ya no pueden soportar un dominó horizontal.",
+        "Player 2 · Cell 10\nCover a different pair horizontally. Watch which vertical spaces this blocks.": "Jugador 2 · Casilla 10\nCubre un par diferente horizontalmente. Observa qué espacios verticales este bloque.",
+        "Player 1 · Cell 13\nAdd a second vertical domino while a neighboring pair remains empty. Isolated single squares will be unusable.": "Jugador 1 · Casilla 13\nAñadir un segundo dominó vertical mientras un par vecino permanece vacío. Plazas individuales aisladas serán inutilizables."
       },
       "client_strings": {
         "title": "Domineering",
@@ -1465,7 +1469,11 @@
       "game_logic_rules": "Sur une grille de 6 sur 6, le premier place des dominos verticaux, le second horizontaux. Chacun couvre deux cases vides. Sans placement, on perd.",
       "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
       "tutorial_strings": {
-        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "Sur une grille de 6 sur 6, le premier place des dominos verticaux, le second horizontaux. Chacun couvre deux cases vides. Sans placement, on perd."
+        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "Sur une grille de 6 sur 6, le premier place des dominos verticaux, le second horizontaux. Chacun couvre deux cases vides. Sans placement, on perd.",
+        "Place the last domino you can. One player uses only vertical dominoes and the other only horizontal ones.": "Placez le dernier domino que vous pouvez. Un joueur n'utilise que des dominos verticaux et l'autre que des dominos horizontaux.",
+        "Player 1 · Cell 8\nCover two adjacent empty squares vertically. Those squares can no longer support a horizontal domino.": "Joueur 1 · Case 8\nCouvrez deux carrés vides adjacents verticalement. Ces carrés ne peuvent plus supporter un domino horizontal.",
+        "Player 2 · Cell 10\nCover a different pair horizontally. Watch which vertical spaces this blocks.": "Joueur 2 · Case 10\nCouvrez une paire différente horizontalement. Regardez quels espaces verticaux ce bloc.",
+        "Player 1 · Cell 13\nAdd a second vertical domino while a neighboring pair remains empty. Isolated single squares will be unusable.": "Joueur 1 · Case 13\nAjoutez un deuxième domino vertical alors qu'une paire voisine reste vide. Les carrés isolés seront inutilisables."
       },
       "client_strings": {
         "title": "Domineering",
@@ -1486,7 +1494,11 @@
       "game_logic_rules": "Auf einem 6-mal-6-Brett legt Spieler eins senkrechte und Spieler zwei waagerechte Dominosteine. Jeder belegt zwei freie Felder. Wer nicht legen kann, verliert.",
       "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
       "tutorial_strings": {
-        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "Auf einem 6-mal-6-Brett legt Spieler eins senkrechte und Spieler zwei waagerechte Dominosteine. Jeder belegt zwei freie Felder. Wer nicht legen kann, verliert."
+        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "Auf einem 6-mal-6-Brett legt Spieler eins senkrechte und Spieler zwei waagerechte Dominosteine. Jeder belegt zwei freie Felder. Wer nicht legen kann, verliert.",
+        "Place the last domino you can. One player uses only vertical dominoes and the other only horizontal ones.": "Platzieren Sie das letzte Domino, das Sie können. Ein Spieler verwendet nur vertikale Dominosteine und die andere nur horizontale.",
+        "Player 1 · Cell 8\nCover two adjacent empty squares vertically. Those squares can no longer support a horizontal domino.": "Spieler 1 · Feld 8\nBedecken Sie zwei nebeneinander liegende leere Quadrate vertikal. Diese Quadrate können kein horizontales Domino mehr unterstützen.",
+        "Player 2 · Cell 10\nCover a different pair horizontally. Watch which vertical spaces this blocks.": "Spieler 2 · Feld 10\nBedecken Sie ein anderes Paar horizontal. Sehen Sie, welche vertikalen Räume diese Blöcke.",
+        "Player 1 · Cell 13\nAdd a second vertical domino while a neighboring pair remains empty. Isolated single squares will be unusable.": "Spieler 1 · Feld 13\nFügen Sie ein zweites vertikales Domino hinzu, während ein Nachbarpaar leer bleibt. Isolierte einzelne Quadrate sind unbrauchbar."
       },
       "client_strings": {
         "title": "Domineering",
@@ -1507,7 +1519,11 @@
       "game_logic_rules": "Num tabuleiro 6 por 6, o primeiro coloca dominós verticais e o segundo horizontais. Cada um cobre duas casas vazias. Quem não puder colocar perde.",
       "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
       "tutorial_strings": {
-        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "Num tabuleiro 6 por 6, o primeiro coloca dominós verticais e o segundo horizontais. Cada um cobre duas casas vazias. Quem não puder colocar perde."
+        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "Num tabuleiro 6 por 6, o primeiro coloca dominós verticais e o segundo horizontais. Cada um cobre duas casas vazias. Quem não puder colocar perde.",
+        "Place the last domino you can. One player uses only vertical dominoes and the other only horizontal ones.": "Coloque o último dominó que você pode. Um jogador usa apenas dominós verticais e o outro apenas os horizontais.",
+        "Player 1 · Cell 8\nCover two adjacent empty squares vertically. Those squares can no longer support a horizontal domino.": "Jogador 1 · Casa 8\nCubra dois quadrados vazios adjacentes verticalmente. Esses quadrados não podem mais suportar um dominó horizontal.",
+        "Player 2 · Cell 10\nCover a different pair horizontally. Watch which vertical spaces this blocks.": "Jogador 2 · Casa 10\nCobrir um par diferente horizontalmente. Observe quais espaços verticais este blocos.",
+        "Player 1 · Cell 13\nAdd a second vertical domino while a neighboring pair remains empty. Isolated single squares will be unusable.": "Jogador 1 · Casa 13\nAdicione um segundo dominó vertical enquanto um par vizinho permanece vazio. Os quadrados isolados serão inutilizáveis."
       },
       "client_strings": {
         "title": "Domineering",
@@ -1528,7 +1544,11 @@
       "game_logic_rules": "在6乘6棋盘上，玩家一竖放骨牌，玩家二横放。每块覆盖两个空格。无处可放者输。",
       "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
       "tutorial_strings": {
-        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "在6乘6棋盘上，玩家一竖放骨牌，玩家二横放。每块覆盖两个空格。无处可放者输。"
+        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "在6乘6棋盘上，玩家一竖放骨牌，玩家二横放。每块覆盖两个空格。无处可放者输。",
+        "Place the last domino you can. One player uses only vertical dominoes and the other only horizontal ones.": "放置您可以使用的最后一个多米诺。 一个玩家只使用垂直多米诺, 而另一个只使用水平。",
+        "Player 1 · Cell 8\nCover two adjacent empty squares vertically. Those squares can no longer support a horizontal domino.": "玩家 1 · 格8\n垂直覆盖两个相邻空方形。 这些方形无法再支持水平多米诺 。",
+        "Player 2 · Cell 10\nCover a different pair horizontally. Watch which vertical spaces this blocks.": "玩家 2 · 格10\n横向覆盖不同的一对。 查看这些区块的垂直空格 。",
+        "Player 1 · Cell 13\nAdd a second vertical domino while a neighboring pair remains empty. Isolated single squares will be unusable.": "玩家 1 · 格13\n添加第二个垂直多米诺, 而相邻的一对仍然空着。 孤立的单方形将无法使用 。"
       },
       "client_strings": {
         "title": "多米诺占地",
@@ -1549,7 +1569,11 @@
       "game_logic_rules": "6 गुणा 6 बोर्ड पर पहला खिलाड़ी लंबवत और दूसरा क्षैतिज डोमिनो रखता है। हर टुकड़ा दो खाली खाने ढकता है। जगह न मिलने पर हारें।",
       "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
       "tutorial_strings": {
-        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "6 गुणा 6 बोर्ड पर पहला खिलाड़ी लंबवत और दूसरा क्षैतिज डोमिनो रखता है। हर टुकड़ा दो खाली खाने ढकता है। जगह न मिलने पर हारें।"
+        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "6 गुणा 6 बोर्ड पर पहला खिलाड़ी लंबवत और दूसरा क्षैतिज डोमिनो रखता है। हर टुकड़ा दो खाली खाने ढकता है। जगह न मिलने पर हारें।",
+        "Place the last domino you can. One player uses only vertical dominoes and the other only horizontal ones.": "अंतिम डोमिनो आप कर सकते हैं। एक खिलाड़ी केवल ऊर्ध्वाधर डोमिनो का उपयोग करता है और दूसरा केवल क्षैतिज है।",
+        "Player 1 · Cell 8\nCover two adjacent empty squares vertically. Those squares can no longer support a horizontal domino.": "खिलाड़ी 1 · खाना 8\nदो आस-पास के खाली वर्गों को ऊर्ध्वाधर रूप से कवर करें। ये वर्ग अब एक क्षैतिज डोमिनो का समर्थन नहीं कर सकते हैं।",
+        "Player 2 · Cell 10\nCover a different pair horizontally. Watch which vertical spaces this blocks.": "खिलाड़ी 2 · खाना 10\nएक अलग जोड़ी को क्षैतिज रूप से कवर करें। देखें कि इन ब्लॉकों में कौन सी ऊर्ध्वाधर स्थान हैं।",
+        "Player 1 · Cell 13\nAdd a second vertical domino while a neighboring pair remains empty. Isolated single squares will be unusable.": "खिलाड़ी 1 · खाना 13\nएक दूसरा ऊर्ध्वाधर डोमिनो जोड़ें जबकि एक पड़ोसी जोड़ी खाली रहती है। अलग-अलग वर्गों का उपयोग करना असंभव होगा।"
       },
       "client_strings": {
         "title": "डॉमिनियरिंग",
@@ -1570,7 +1594,11 @@
       "game_logic_rules": "على لوحة 6 في 6، يضع الأول قطعًا عمودية والثاني أفقية. كل قطعة تغطي خانتين فارغتين. من يعجز عن الوضع يخسر.",
       "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
       "tutorial_strings": {
-        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "على لوحة 6 في 6، يضع الأول قطعًا عمودية والثاني أفقية. كل قطعة تغطي خانتين فارغتين. من يعجز عن الوضع يخسر."
+        "On a 6 by 6 board, player one places vertical dominoes and player two horizontal dominoes. Each covers two empty cells. A player with no placement loses.": "على لوحة 6 في 6، يضع الأول قطعًا عمودية والثاني أفقية. كل قطعة تغطي خانتين فارغتين. من يعجز عن الوضع يخسر.",
+        "Place the last domino you can. One player uses only vertical dominoes and the other only horizontal ones.": "ضع الدومينو الأخير الذي يمكنك. يستخدم لاعب واحد الدومينو العمودي فقط والآخر الأفقي فقط.",
+        "Player 1 · Cell 8\nCover two adjacent empty squares vertically. Those squares can no longer support a horizontal domino.": "اللاعب 1 · الخانة 8\nتغطية اثنين من المربعات الفارغة المجاورة عموديا. تلك المربعات لم تعد قادرة على دعم الدومينو الأفقي.",
+        "Player 2 · Cell 10\nCover a different pair horizontally. Watch which vertical spaces this blocks.": "اللاعب 2 · الخانة 10\nتغطية زوج مختلف أفقيا. مشاهدة أي المسافات العمودية هذه الكتل.",
+        "Player 1 · Cell 13\nAdd a second vertical domino while a neighboring pair remains empty. Isolated single squares will be unusable.": "اللاعب 1 · الخانة 13\nأضف دومينو عمودي ثاني بينما يظل الزوج المجاور فارغًا. ستكون المربعات الفردية المعزولة غير صالحة للاستخدام."
       },
       "client_strings": {
         "title": "دومينيرينغ",
@@ -1585,5 +1613,31 @@
         "score": "{a} : {b}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Place the last domino you can. One player uses only vertical dominoes and the other only horizontal ones.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Cell 8\nCover two adjacent empty squares vertically. Those squares can no longer support a horizontal domino.",
+        "move": {
+          "cell": 7
+        }
+      },
+      {
+        "text": "Player 2 · Cell 10\nCover a different pair horizontally. Watch which vertical spaces this blocks.",
+        "move": {
+          "cell": 9
+        }
+      },
+      {
+        "text": "Player 1 · Cell 13\nAdd a second vertical domino while a neighboring pair remains empty. Isolated single squares will be unusable.",
+        "move": {
+          "cell": 12
+        }
+      }
+    ]
   }
 }

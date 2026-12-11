@@ -7771,7 +7771,11 @@
         "How to play": "Cómo jugar",
         "The king starts in the centre of the board with twelve defenders in a diamond around him; twenty-four attackers wait in four groups of six at the middle of each edge. The attackers move first.": "El rey empieza en el centro del tablero con doce defensores en rombo a su alrededor; veinticuatro atacantes esperan en cuatro grupos de seis en el centro de cada borde. Los atacantes mueven primero.",
         "Move one of your pieces any number of squares in a straight line, horizontally or vertically, without jumping. An enemy piece caught between two of yours on opposite sides is captured — and in tawlbwrdd the king himself is captured in just the same way, between two attackers.": "Mueve una de tus piezas cualquier número de casillas en línea recta, horizontal o vertical, sin saltar. Una pieza enemiga atrapada entre dos de las tuyas en lados opuestos es capturada, y en tawlbwrdd el propio rey se captura exactamente igual, entre dos atacantes.",
-        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "El bando del rey gana en el momento en que el rey alcanza cualquier casilla del borde del tablero. Los atacantes ganan capturando al rey o rodeando a su bando tan por completo que no tenga ninguna jugada. Después de 300 jugadas, la partida es empate."
+        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "El bando del rey gana en el momento en que el rey alcanza cualquier casilla del borde del tablero. Los atacantes ganan capturando al rey o rodeando a su bando tan por completo que no tenga ninguna jugada. Después de 300 jugadas, la partida es empate.",
+        "Guide the king to the edge, or use the attackers to close his escape routes.": "Guía al rey hasta el borde, o utiliza a los atacantes para cerrar sus rutas de escape.",
+        "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "Jugador 1 · Atacante en H1 → Mover a I1\nDeslice a un atacante a lo largo del rango exterior para reposicionar el bloqueo.",
+        "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "Jugador 2 · Defensor en F4 → Mover a F3\nUn defensor se mueve para crear una habitación cerca del rey. Compruebe qué carriles ahora conducen hacia el borde.",
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Jugador 1 · Atacante en A4 → Mover a F4\nCambiar a otro atacante a través de una larga línea abierta. Un estrecho hueco puede convertirse en una ruta de escape si se deja sin vigilancia."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -7817,7 +7821,11 @@
         "How to play": "Comment jouer",
         "The king starts in the centre of the board with twelve defenders in a diamond around him; twenty-four attackers wait in four groups of six at the middle of each edge. The attackers move first.": "Le roi commence au centre du plateau avec douze défenseurs en losange autour de lui ; vingt-quatre attaquants attendent en quatre groupes de six au milieu de chaque bord. Les attaquants jouent en premier.",
         "Move one of your pieces any number of squares in a straight line, horizontally or vertically, without jumping. An enemy piece caught between two of yours on opposite sides is captured — and in tawlbwrdd the king himself is captured in just the same way, between two attackers.": "Déplacez une de vos pièces d'un nombre quelconque de cases en ligne droite, horizontalement ou verticalement, sans sauter. Une pièce ennemie prise entre deux des vôtres sur des côtés opposés est capturée — et dans le tawlbwrdd, le roi lui-même est capturé exactement de la même façon, entre deux attaquants.",
-        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "Le camp du roi gagne dès que le roi atteint n'importe quelle case du bord du plateau. Les attaquants gagnent en capturant le roi, ou en encerclant son camp si complètement qu'il n'a plus aucun coup. Après 300 coups, la partie est nulle."
+        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "Le camp du roi gagne dès que le roi atteint n'importe quelle case du bord du plateau. Les attaquants gagnent en capturant le roi, ou en encerclant son camp si complètement qu'il n'a plus aucun coup. Après 300 coups, la partie est nulle.",
+        "Guide the king to the edge, or use the attackers to close his escape routes.": "Guidez le roi jusqu'au bord, ou utilisez les attaquants pour fermer ses voies d'évasion.",
+        "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "Joueur 1 · Attaquant en H1 → Déplacer en I1\nFaites glisser un attaquant le long du rang externe pour repositionner le blocus.",
+        "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "Joueur 2 · Défenseur en F4 → Déplacer en F3\nUn défenseur se déplace pour créer de la place près du roi. Vérifiez quelles voies mènent maintenant vers le bord.",
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Joueur 1 · Attaquant en A4 → Déplacer en F4\nPassez un autre attaquant sur une longue ligne ouverte. Un écart étroit peut devenir une voie d'évacuation si laissé sans surveillance."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -7863,7 +7871,11 @@
         "How to play": "So wird gespielt",
         "The king starts in the centre of the board with twelve defenders in a diamond around him; twenty-four attackers wait in four groups of six at the middle of each edge. The attackers move first.": "Der König beginnt in der Mitte des Bretts mit zwölf Verteidigern in einer Raute um ihn herum; vierundzwanzig Angreifer warten in vier Gruppen zu je sechs in der Mitte jeder Kante. Die Angreifer ziehen zuerst.",
         "Move one of your pieces any number of squares in a straight line, horizontally or vertically, without jumping. An enemy piece caught between two of yours on opposite sides is captured — and in tawlbwrdd the king himself is captured in just the same way, between two attackers.": "Ziehen Sie einen Ihrer Steine beliebig viele Felder in gerader Linie, waagerecht oder senkrecht, ohne zu springen. Ein gegnerischer Stein, der zwischen zwei Ihrer Steine auf gegenüberliegenden Seiten gefangen ist, wird geschlagen — und beim Tawlbwrdd wird der König selbst genauso geschlagen, zwischen zwei Angreifern.",
-        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "Die Seite des Königs gewinnt in dem Moment, in dem der König irgendein Feld am Rand des Bretts erreicht. Die Angreifer gewinnen, indem sie den König schlagen oder seine Seite so vollständig einkreisen, dass sie keinen Zug hat. Nach 300 Zügen ist das Spiel unentschieden."
+        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "Die Seite des Königs gewinnt in dem Moment, in dem der König irgendein Feld am Rand des Bretts erreicht. Die Angreifer gewinnen, indem sie den König schlagen oder seine Seite so vollständig einkreisen, dass sie keinen Zug hat. Nach 300 Zügen ist das Spiel unentschieden.",
+        "Guide the king to the edge, or use the attackers to close his escape routes.": "Leite den König zum Rand oder benutze die Angreifer, um seine Fluchtwege zu schließen.",
+        "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "Spieler 1 · Angreifer auf H1 → Nach I1 ziehen\nSchieben Sie einen Angreifer entlang des äußeren Ranges, um die Blockade neu zu positionieren.",
+        "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "Spieler 2 · Verteidiger auf F4 → Nach F3 ziehen\nEin Verteidiger bewegt sich, um Raum in der Nähe des Königs zu schaffen. Überprüfen Sie, welche Spuren führen nun in Richtung der Kante.",
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Spieler 1 · Angreifer auf A4 → Nach F4 ziehen\nVerschieben Sie einen anderen Angreifer über eine lange offene Linie. Eine schmale Lücke kann eine Fluchtroute werden, wenn unbewacht."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "Sie sind nicht am Zug",
@@ -7909,7 +7921,11 @@
         "How to play": "Como jogar",
         "The king starts in the centre of the board with twelve defenders in a diamond around him; twenty-four attackers wait in four groups of six at the middle of each edge. The attackers move first.": "O rei começa no centro do tabuleiro com doze defensores em losango ao seu redor; vinte e quatro atacantes esperam em quatro grupos de seis no meio de cada borda. Os atacantes jogam primeiro.",
         "Move one of your pieces any number of squares in a straight line, horizontally or vertically, without jumping. An enemy piece caught between two of yours on opposite sides is captured — and in tawlbwrdd the king himself is captured in just the same way, between two attackers.": "Mova uma de suas peças qualquer número de casas em linha reta, horizontal ou verticalmente, sem pular. Uma peça inimiga presa entre duas das suas em lados opostos é capturada — e no tawlbwrdd o próprio rei é capturado exatamente da mesma forma, entre dois atacantes.",
-        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "O lado do rei vence no momento em que o rei alcança qualquer casa da borda do tabuleiro. Os atacantes vencem capturando o rei ou cercando o lado dele tão completamente que não tenha nenhuma jogada. Depois de 300 jogadas, o jogo termina empatado."
+        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "O lado do rei vence no momento em que o rei alcança qualquer casa da borda do tabuleiro. Os atacantes vencem capturando o rei ou cercando o lado dele tão completamente que não tenha nenhuma jogada. Depois de 300 jogadas, o jogo termina empatado.",
+        "Guide the king to the edge, or use the attackers to close his escape routes.": "Guia o rei até a borda, ou usa os atacantes para fechar suas rotas de fuga.",
+        "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "Jogador 1 · Atacante em H1 → Mover para I1\nDeslize um atacante ao longo da posição externa para reposicioná-lo.",
+        "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "Jogador 2 · Defensor em F4 → Mover para F3\nUm defensor se move para criar espaço perto do rei. Verifique quais faixas agora levam para a borda.",
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "Jogador 1 · Atacante em A4 → Mover para F4\nMude outro atacante para uma longa linha aberta. Uma pequena brecha pode tornar-se uma rota de fuga se deixada desprotegida."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -7955,7 +7971,11 @@
         "How to play": "玩法",
         "The king starts in the centre of the board with twelve defenders in a diamond around him; twenty-four attackers wait in four groups of six at the middle of each edge. The attackers move first.": "国王位于棋盘中央，十二名守卫在他周围排成菱形；二十四名进攻者分成四组，每组六人，守在每条边的中部。进攻方先走。",
         "Move one of your pieces any number of squares in a straight line, horizontally or vertically, without jumping. An enemy piece caught between two of yours on opposite sides is captured — and in tawlbwrdd the king himself is captured in just the same way, between two attackers.": "将你的一枚棋子沿直线（横向或纵向）移动任意格数，不得跳越。被你的两枚棋子从相对两侧夹住的敌子会被吃掉——而在 tawlbwrdd 中，国王本人也是以完全相同的方式被吃掉，即被夹在两名进攻者之间。",
-        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "国王一方的胜利条件是国王到达棋盘边缘的任意格子。进攻方则通过吃掉国王获胜，或将国王一方围困到无棋可走。300 步之后仍无胜负则为平局。"
+        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "国王一方的胜利条件是国王到达棋盘边缘的任意格子。进攻方则通过吃掉国王获胜，或将国王一方围困到无棋可走。300 步之后仍无胜负则为平局。",
+        "Guide the king to the edge, or use the attackers to close his escape routes.": "引导国王到边缘 或利用攻击者关闭他的逃跑路线",
+        "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "玩家 1 · H1 的进攻棋子 → 移到 I1\n沿着外排的进攻者滑动 重新定位封锁。",
+        "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "玩家 2 · F4 的防守棋子 → 移到 F3\n维权者移动 创造空间靠近国王。检查哪个车道现在通往边缘",
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "玩家 1 · A4 的进攻棋子 → 移到 F4\n将另一攻击者移到长长的开关上。 如果无人守卫, 缩小的缺口可能成为逃生通道。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -8001,7 +8021,11 @@
         "How to play": "कैसे खेलें",
         "The king starts in the centre of the board with twelve defenders in a diamond around him; twenty-four attackers wait in four groups of six at the middle of each edge. The attackers move first.": "राजा बोर्ड के केंद्र में शुरू होता है, उसके चारों ओर हीरे के आकार में बारह रक्षक होते हैं; चौबीस आक्रामक हर किनारे के मध्य में छह-छह के चार समूहों में प्रतीक्षा करते हैं। आक्रामक पहले चलते हैं।",
         "Move one of your pieces any number of squares in a straight line, horizontally or vertically, without jumping. An enemy piece caught between two of yours on opposite sides is captured — and in tawlbwrdd the king himself is captured in just the same way, between two attackers.": "अपने किसी एक मोहरे को सीधी रेखा में, क्षैतिज या ऊर्ध्वाधर, बिना कूदे कोई भी संख्या के खानों तक चलें। आपके दो मोहरों के बीच विपरीत दिशाओं में फँसा शत्रु मोहरा मारा जाता है — और tawlbwrdd में राजा स्वयं भी बिल्कुल इसी तरह मारा जाता है, दो आक्रामकों के बीच।",
-        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "राजा का पक्ष उसी क्षण जीतता है जब राजा बोर्ड के किनारे के किसी भी खाने तक पहुँच जाता है। आक्रामक राजा को मारकर जीतते हैं, या उसके पक्ष को इतनी पूरी तरह घेरकर कि उसके पास कोई चाल न रहे। 300 चालों के बाद खेल बराबरी पर समाप्त होता है।"
+        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "राजा का पक्ष उसी क्षण जीतता है जब राजा बोर्ड के किनारे के किसी भी खाने तक पहुँच जाता है। आक्रामक राजा को मारकर जीतते हैं, या उसके पक्ष को इतनी पूरी तरह घेरकर कि उसके पास कोई चाल न रहे। 300 चालों के बाद खेल बराबरी पर समाप्त होता है।",
+        "Guide the king to the edge, or use the attackers to close his escape routes.": "राजा को किनारे की ओर मार्गदर्शन करें, या हमलावरों का उपयोग अपने भागने के मार्गों को बंद करने के लिए करें।",
+        "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "खिलाड़ी 1 · H1 पर हमलावर → I1 पर चलें\nब्लॉक को पुनर्स्थापित करने के लिए बाहरी रैंकिंग के साथ एक हमलावर को स्लाइडिंग करें।",
+        "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "खिलाड़ी 2 · F4 पर रक्षक → F3 पर चलें\nएक रक्षक राजा के पास एक कमरा बनाने के लिए आगे बढ़ता है। देखें कि कौन सी लकड़ी अब किनारे की ओर ले जाती है।",
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "खिलाड़ी 1 · A4 पर हमलावर → F4 पर चलें\nएक लंबी खुली लाइन के माध्यम से एक और हमलावर स्थानांतरित करें। एक संकीर्ण अंतराल एक भागने का रास्ता बन सकता है यदि बाईं ओर पतला हो जाता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी चाल नहीं है",
@@ -8047,7 +8071,11 @@
         "How to play": "طريقة اللعب",
         "The king starts in the centre of the board with twelve defenders in a diamond around him; twenty-four attackers wait in four groups of six at the middle of each edge. The attackers move first.": "يبدأ الملك في وسط اللوحة مع اثني عشر مدافعًا حوله على شكل معين؛ وينتظر أربعة وعشرون مهاجمًا في أربع مجموعات من ستة في منتصف كل حافة. يتحرك المهاجمون أولًا.",
         "Move one of your pieces any number of squares in a straight line, horizontally or vertically, without jumping. An enemy piece caught between two of yours on opposite sides is captured — and in tawlbwrdd the king himself is captured in just the same way, between two attackers.": "حرّك إحدى قطعك أي عدد من المربعات في خط مستقيم، أفقيًا أو عموديًا، دون قفز. تُؤسر القطعة المعادية المحصورة بين قطعتين من قطعك على جانبين متقابلين — وفي التاولبورد يُؤسر الملك نفسه بالطريقة ذاتها تمامًا، بين مهاجمين اثنين.",
-        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "يفوز جانب الملك في اللحظة التي يصل فيها الملك إلى أي مربع على حافة اللوحة. ويفوز المهاجمون بأسر الملك، أو بمحاصرة جانبه بالكامل بحيث لا يبقى لديه أي حركة. وبعد 300 حركة تنتهي اللعبة بالتعادل."
+        "The king's side wins the moment the king reaches any square on the edge of the board. The attackers win by capturing the king, or by surrounding the king's side so completely that it has no move. After 300 moves the game is a draw.": "يفوز جانب الملك في اللحظة التي يصل فيها الملك إلى أي مربع على حافة اللوحة. ويفوز المهاجمون بأسر الملك، أو بمحاصرة جانبه بالكامل بحيث لا يبقى لديه أي حركة. وبعد 300 حركة تنتهي اللعبة بالتعادل.",
+        "Guide the king to the edge, or use the attackers to close his escape routes.": "أو توجيه الملك إلى الحافة، أو استخدام المهاجمين لإغلاق طرق الهروب له.",
+        "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.": "اللاعب 1 · مهاجم في H1 → انتقل إلى I1\nانزلق مهاجم على طول الرتبة الخارجية لإعادة وضع الحصار.",
+        "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.": "اللاعب 2 · مدافع في F4 → انتقل إلى F3\nيتحرك المدافع لخلق غرفة بالقرب من الملك. تحقق من الممرات التي تؤدي الآن نحو الحافة.",
+        "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.": "اللاعب 1 · مهاجم في A4 → انتقل إلى F4\nنقل مهاجم آخر عبر خط مفتوح طويل. يمكن أن تصبح الفجوة الضيقة طريق هروب إذا تركت دون حراسة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -8085,5 +8113,34 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-tawlbwrdd"
+  "game_addition_request_id_and_secret": "unpublished-example-tawlbwrdd",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Guide the king to the edge, or use the attackers to close his escape routes.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Attacker on H1 → Move to I1\nSlide an attacker along the outer rank to reposition the blockade.",
+        "move": {
+          "from": 117,
+          "to": 118
+        }
+      },
+      {
+        "text": "Player 2 · Defender on F4 → Move to F3\nA defender moves to create room near the king. Check which lanes now lead toward the edge.",
+        "move": {
+          "from": 82,
+          "to": 93
+        }
+      },
+      {
+        "text": "Player 1 · Attacker on A4 → Move to F4\nShift another attacker across a long open line. A narrow gap can become an escape route if left unguarded.",
+        "move": {
+          "from": 77,
+          "to": 82
+        }
+      }
+    ]
+  }
 }

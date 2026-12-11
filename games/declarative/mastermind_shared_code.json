@@ -2804,7 +2804,13 @@
       "game_ui_rules": "اختر أربعة ألوان مرقمة ثم اضغط أرسل. تراجع يزيل آخر قطعة. سجل التخمينات مشترك. في مكانها يحصي الألوان الصحيحة في مواضعها. في مكان آخر يحصي الألوان الصحيحة في مواضع مختلفة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "المس الألوان لبناء صف واقرأ الأوتاد السوداء والبيضاء لتضييق الخناق على الشفرة."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "المس الألوان لبناء صف واقرأ الأوتاد السوداء والبيضاء لتضييق الخناق على الشفرة.",
+        "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.": "اكتشاف رمز أربعة ألوان. أسود أوتاد ردود الفعل العد المواقف بالضبط وأوتاد الأبيض عد الألوان الصحيحة في مواقف أخرى.",
+        "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "اللاعب 1\nالنمط الأول يكسب ربط أسود واحد وليس أبيض. بالضبط واحدة من هذه المواضع الأربعة مباريات.",
+        "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "اللاعب 1\nالنمط الثاني يكسب واحد أسود وأبيض واحد. لونين موجودة، ولكن يتم وضع واحد فقط بشكل صحيح.",
+        "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "اللاعب 1\nالتخمين الثالث يكسب أيضا واحد أسود وواحد أبيض. استخدم جميع الصفوف الثلاثة لاستبعاد الترتيبات غير المتناسقة.",
+        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "اللاعب 1\nالتخمين الرابع يكسب ثلاثة أوتاد سوداء. ثلاثة ألوان بالفعل في مواقعها بالضبط.",
+        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "اللاعب 1\nتغيير الوتد الأخير فقط. أربعة أوتاد سوداء تؤكد الرمز وتنتهي اللعبة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2834,7 +2840,13 @@
       "game_ui_rules": "Wähle vier nummerierte Farben und tippe auf Raten. Zurück entfernt den letzten Stift. Alle sehen dieselben Versuche. Exakt zählt die richtigen Farben am richtigen Platz. Versetzt zählt die richtigen Farben an anderer Stelle.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Tippe Farben an, um eine Zeile zu bauen, und lies die schwarzen und weißen Stifte, um den Code einzukreisen."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Tippe Farben an, um eine Zeile zu bauen, und lies die schwarzen und weißen Stifte, um den Code einzukreisen.",
+        "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.": "Entdecken Sie den Vier-Farben-Code. Schwarze Rückkopplungs-Pegs zählen exakte Positionen und weiße Pegs zählen korrekte Farben in anderen Positionen.",
+        "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "Spieler 1\nDas erste Muster verdient einen schwarzen Stift und kein Weiß. Genau eine dieser vier Platzierungen entspricht.",
+        "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "Spieler 1\nDas zweite Muster verdient ein Schwarz und ein Weiß. Zwei Farben sind vorhanden, aber nur eine ist korrekt platziert.",
+        "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "Spieler 1\nDie dritte Vermutung verdient auch eine schwarze und eine weiße. Verwenden Sie alle drei Zeilen, um inkonsequente Arrangements auszuschließen.",
+        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "Spieler 1\nDie vierte Vermutung verdient drei schwarze Stifte. Drei Farben sind bereits in ihrer genauen Position.",
+        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "Spieler 1\nÄndern Sie nur den letzten Peg. Vier schwarze Pegs bestätigen den Code und beenden das Spiel."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2864,7 +2876,13 @@
       "game_ui_rules": "Elige cuatro colores numerados y pulsa Enviar. Deshacer retira la última ficha. El historial es común. Exactos cuenta los colores en su sitio. Desplazados cuenta los colores correctos en otro sitio.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toca colores para formar una fila y lee las clavijas negras y blancas para acorralar el código."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toca colores para formar una fila y lee las clavijas negras y blancas para acorralar el código.",
+        "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.": "Descubre el código de cuatro colores. Las clavijas negras cuentan posiciones exactas y las clavijas blancas cuentan colores correctos en otras posiciones.",
+        "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "Jugador 1\nEl primer patrón gana una estaca negra y no blanca. Exactamente una de estas cuatro colocaciones coincide.",
+        "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "Jugador 1\nEl segundo patrón gana un negro y un blanco. Dos colores están presentes, pero sólo uno se coloca correctamente.",
+        "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "Jugador 1\nLa tercera suposición también gana un negro y un blanco. Utilice las tres filas para descartar arreglos inconsistentes.",
+        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "Jugador 1\nLa cuarta suposición gana tres clavijas negras. Tres colores ya están en sus posiciones exactas.",
+        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "Jugador 1\nCambia sólo la última clavija. Cuatro clavijas negras confirman el código y terminan el juego."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2894,7 +2912,13 @@
       "game_ui_rules": "Choisissez quatre couleurs numérotées et appuyez sur Valider. Annuler retire le dernier pion. L’historique est partagé. Exacts compte les couleurs bien placées. Mal placés compte les bonnes couleurs ailleurs.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Touchez des couleurs pour composer une rangée, puis lisez les pions noirs et blancs pour cerner le code."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Touchez des couleurs pour composer une rangée, puis lisez les pions noirs et blancs pour cerner le code.",
+        "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.": "Découvrez le code quatre couleurs. Les pegs de retour noir comptent les positions exactes et les pegs blancs comptent les couleurs correctes dans d'autres positions.",
+        "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "Joueur 1\nLe premier motif gagne un peg noir et pas de blanc. Exactement un de ces quatre placements correspond.",
+        "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "Joueur 1\nLe second motif gagne un noir et un blanc. Deux couleurs sont présentes, mais une seule est correctement placée.",
+        "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "Joueur 1\nLa troisième supposition rapporte également un noir et un blanc. Utilisez les trois lignes pour exclure les arrangements incohérents.",
+        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "Joueur 1\nLa quatrième supposition gagne trois pattes noires. Trois couleurs sont déjà dans leurs positions exactes.",
+        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "Joueur 1\nChanger seulement le dernier peg. Quatre pegs noirs confirment le code et terminent le jeu."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2924,7 +2948,13 @@
       "game_ui_rules": "चार नंबर वाले रंग चुनें और भेजें दबाएँ। हटाएँ से आखिरी गोटी हटती है। अनुमान सभी को दिखते हैं। सही जगह में सही रंग और सही स्थान गिने जाते हैं। गलत जगह में सही रंग और अलग स्थान गिने जाते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "रंग छूकर पंक्ति बनाएँ और काली-सफेद खूंटियाँ पढ़कर कोड को घेरें।"
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "रंग छूकर पंक्ति बनाएँ और काली-सफेद खूंटियाँ पढ़कर कोड को घेरें।",
+        "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.": "चार रंगों का कोड खोजें। ब्लैक फीडर पिक सटीक पदों की गिनती करते हैं और सफेद पिक अन्य पदों में सही रंगों की गिनती करते हैं।",
+        "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "खिलाड़ी 1\nपहला पैटर्न एक काला पिक और कोई सफेद नहीं कमाता है। इन चार स्थानों में से एक ही मैच है।",
+        "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "खिलाड़ी 1\nदूसरा पैटर्न एक काला और एक सफेद कमाता है। दो रंग मौजूद हैं, लेकिन केवल एक को सही ढंग से रखा जाता है।",
+        "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "खिलाड़ी 1\nतीसरा अनुमान भी एक काला और एक सफेद कमाता है। असंगत व्यवस्थाओं को बाहर निकालने के लिए सभी तीन पंक्तियों का उपयोग करें।",
+        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "खिलाड़ी 1\nचौथा अनुमान तीन काले पिक जीतता है। तीन रंग पहले से ही अपनी सटीक स्थिति में हैं।",
+        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "खिलाड़ी 1\nकेवल अंतिम पिक को बदल दें। चार ब्लैक पेग कोड की पुष्टि करते हैं और खेल को समाप्त करते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2954,7 +2984,13 @@
       "game_ui_rules": "Escolha quatro cores numeradas e toque em Enviar. Desfazer remove a última peça. O histórico é compartilhado. Exatas conta as cores na posição certa. Deslocadas conta as cores certas em outra posição.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toque nas cores para montar uma fileira e leia os pinos pretos e brancos para cercar o código."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toque nas cores para montar uma fileira e leia os pinos pretos e brancos para cercar o código.",
+        "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.": "Descubra o código de quatro cores. Os pinos pretos contam posições exatas e os pinos brancos contam cores corretas em outras posições.",
+        "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "Jogador 1\nO primeiro padrão ganha um preto e nenhum branco. Exatamente um destes quatro posicionamentos coincide.",
+        "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "Jogador 1\nO segundo padrão ganha um preto e um branco. Duas cores estão presentes, mas apenas uma é colocada corretamente.",
+        "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "Jogador 1\nO terceiro palpite também ganha um preto e um branco. Use as três linhas para descartar arranjos inconsistentes.",
+        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "Jogador 1\nO quarto palpite ganha três pinos pretos. Três cores já estão em suas posições exatas.",
+        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "Jogador 1\nMude apenas o último pino. Quatro pinos pretos confirmam o código e terminam o jogo."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2984,7 +3020,13 @@
       "game_ui_rules": "选择四个带编号的颜色，然后点提交。撤销会移除最后一枚钉。所有玩家共享猜测记录。位置正确统计颜色和位置都对的钉。位置错误统计颜色对但位置不对的钉。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "点选颜色组成一排，阅读黑白棋子，逐步锁定密码。"
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "点选颜色组成一排，阅读黑白棋子，逐步锁定密码。",
+        "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.": "发现四色代码。 黑色反馈密格数准确的位置, 白色密格数其他位置的颜色正确 。",
+        "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.": "玩家 1\n第一个模式只赚一个黑钉子,没有白。 正好是这四个位置中的一个匹配。",
+        "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.": "玩家 1\n第二个图案的颜色为黑色和白色。 两种颜色存在, 但只有一个位置正确 。",
+        "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.": "玩家 1\n第三猜想也赚了一黑一白。 使用所有三排来排除不一致的安排。",
+        "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.": "玩家 1\n第四个猜想挣了三个黑钉子三种颜色已经处于他们的确切位置。",
+        "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.": "玩家 1\n只更改最后一个标签。 四个黑色标签确认代码, 结束游戏 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3182,5 +3224,68 @@
       "guess_draw": "Draw · All guesses used"
     },
     "ui_code": "const SOURCE_STRINGS = {\"won\": \"{name} cracked the code!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"guess_previous\": \"Earlier guesses\", \"guess_next\": \"Later guesses\", \"guess_color\": \"Color {n}\", \"guess_solution\": \"Solution\", \"guess_turn\": \"{name} to guess\", \"guess_remaining\": \"Guesses left: {n}\", \"guess_hint\": \"Pick four colors. Colors can repeat.\", \"guess_undo\": \"Undo\", \"guess_send\": \"Guess\", \"guess_history\": \"Shared guesses\", \"guess_exact\": \"Exact\", \"guess_misplaced\": \"Misplaced\", \"guess_empty\": \"No guesses yet\", \"guess_draw\": \"Draw · All guesses used\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) => (state.strings?.[key] ?? SOURCE_STRINGS[key]).replace(/\\{(\\w+)\\}/g,\n      (token, arg) => String(values[arg] ?? token));\n    const names = state.players.map(({name}) => {\n      const chars = Array.from(name);\n      return chars.length > 14 ? chars.slice(0, 13).join('') + '…' : name;\n    });\n    const over = state.status === 'over' || view.over;\n    const ongoing = state.status === 'ongoing' && !over;\n    const active = ongoing && !state.replay && state.acting_for_player_index === view.seat;\n    const key = (state.move_count ?? view.guesses.length) + ':' + view.seat;\n    const old = previous?.key === key ? previous : null;\n    let draft = active ? old?.draft ?? [] : [];\n\n    const pageSize = 4;\n    const lastPage = Math.max(0, Math.ceil(view.guesses.length / pageSize) - 1);\n    let page = old?.page ?? 0;\n    const tap = event?.type === 'tap' ? event.id : '';\n    if (active && tap === 'guess_previous') page = Math.min(lastPage, page + 1);\n    if (active && tap === 'guess_next') page = Math.max(0, page - 1);\n    if (active && tap === 'guess_erase') draft = draft.slice(0, -1);\n    if (active && draft.length < view.pegs && /^guess_peg_[0-5]$/.test(tap)) {\n      draft = [...draft, Number(tap.slice(-1))];\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#eaf2fa') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, aria_label, actions: []});\n    const peg = (id, color, x, y, type = 'peg_') => piece(id, type + color, x, y,\n      String(color + 1), t('guess_color', {n: color + 1}));\n    const target = (id, text, x, y, width) => scene.targets.push({\n      id, board: 'main', position: {x, y}, aria_label: text, color: '#ffcf7600',\n      hit_area: {x: -width / 2, y: -23, width, height: 46},\n    });\n    const button = (id, text, x, enabled) => {\n      piece(id + '_face', enabled ? 'button' : 'button_disabled', x, 118, text);\n      if (enabled) target(id, text, x, 118, 76);\n    };\n    const pager = (id) => scene.controls.push({id, kind: 'button', label: t(id)});\n\n    if (view.over) {\n      label('status', view.draw ? t('guess_draw') : t('won', {name: names[view.winner]}),\n        16, 14, 19, '#ffcf76');\n      if (view.secret) {\n        label('solution', t('guess_solution'), 16, 63, 17);\n        view.secret.forEach((color, i) => peg('solution_' + i, color, 36 + 42 * i, 116, 'pick_'));\n      }\n    } else if (ongoing) {\n      const left = view.max_rounds - view.guesses.filter(guess => guess.seat === view.seat).length;\n      label('status', t('guess_turn', {name: names[view.seat]}), 16, 14, 19, '#ffcf76');\n      label('remaining', t('guess_remaining', {n: left}), 16, 43, 16);\n      if (active) {\n        label('hint', t('guess_hint'), 16, 68, 15);\n        for (let i = 0; i < view.pegs; i++) {\n          const x = 33 + 37 * i;\n          if (i < draft.length) peg('draft_' + i, draft[i], x, 118);\n          else piece('draft_' + i, 'slot', x, 118, '·');\n        }\n        button('guess_erase', t('guess_undo'), 218, draft.length > 0);\n        button('guess_submit', t('guess_send'), 305, draft.length === view.pegs);\n        for (let color = 0; color < view.colors; color++) {\n          const x = 36 + 57 * color;\n          peg('palette_' + color, color, x, 174, 'pick_');\n          if (draft.length < view.pegs) {\n            target('guess_peg_' + color, t('guess_color', {n: color + 1}), x, 174, 46);\n          }\n        }\n      }\n    }\n\n    label('history', t('guess_history'), 16, 225, 17, '#ffcf76');\n    label('exact_heading', t('guess_exact'), 185, 227, 15);\n    label('misplaced_heading', t('guess_misplaced'), 263, 227, 15);\n    if (!view.guesses.length) label('empty', t('guess_empty'), 16, 263, 16);\n    const end = view.guesses.length - page * pageSize;\n    for (let index = end - 1; index >= Math.max(0, end - pageSize); index--) {\n      const guess = view.guesses[index];\n      const y = 284 + 47 * (end - 1 - index);\n      label('player_' + index, '#' + (index + 1) + '  ' + names[guess.seat], 16, y - 31, 14, '#b6cce0');\n      guess.code.forEach((color, i) => peg('history_' + index + '_' + i, color, 33 + 37 * i, y));\n      label('exact_' + index, String(guess.black), 213, y - 12, 19);\n      label('misplaced_' + index, String(guess.white), 294, y - 12, 19);\n    }\n    if (active && page < lastPage) pager('guess_previous');\n    if (active && page > 0) pager('guess_next');\n\n    const submitted = active && tap === 'guess_submit' && draft.length === view.pegs;\n    return {scene, local_state: {key, draft, page}, ...(submitted ? {make_move: {guess: draft}} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Discover the four-color code. Black feedback pegs count exact positions and white pegs count correct colors in other positions.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nThe first pattern earns one black peg and no white. Exactly one of these four placements matches.",
+        "move": {
+          "guess": [
+            1,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "text": "Player 1\nThe second pattern earns one black and one white. Two colors are present, but only one is correctly placed.",
+        "move": {
+          "guess": [
+            1,
+            1,
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "text": "Player 1\nThe third guess also earns one black and one white. Use all three rows to rule out inconsistent arrangements.",
+        "move": {
+          "guess": [
+            1,
+            2,
+            0,
+            2
+          ]
+        }
+      },
+      {
+        "text": "Player 1\nThe fourth guess earns three black pegs. Three colors are already in their exact positions.",
+        "move": {
+          "guess": [
+            1,
+            0,
+            1,
+            4
+          ]
+        }
+      },
+      {
+        "text": "Player 1\nChange only the last peg. Four black pegs confirm the code and end the game.",
+        "move": {
+          "guess": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    ]
   }
 }

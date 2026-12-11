@@ -4953,7 +4953,11 @@
         "Six cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock; if you hold the seven of trumps you may swap it for that card.": "Seis cartas para cada uno de un mazo de 32 cartas (del as al 7). La siguiente carta se descubre como triunfo y queda al fondo del mazo; si tienes el siete de triunfos, puedes cambiarlo por esa carta.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "Gana bazas para capturar cartas: los ases valen 11, los dieces 10, los reyes 4, las reinas 3 y las jotas 2. Tras cada baza, el ganador roba primero una carta del mazo y luego el perdedor.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps, and the ace and ten of trumps (the amour) score 40 if declared before any marriage. While the stock lasts you may play any card; once it is gone you must follow suit, or play a trump if you cannot follow.": "Al salir, una vez que hayas ganado una baza, puedes declarar un rey y una reina del mismo palo: un matrimonio vale 20, o 40 si es de triunfos, y el as y el diez de triunfos (el amour) valen 40 si se declaran antes que cualquier matrimonio. Mientras dure el mazo puedes jugar cualquier carta; cuando se acabe, debes asistir al palo o jugar un triunfo si no puedes asistir.",
-        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "La última baza vale 10. El primer jugador que llegue a 101 puntos gana la mano al instante; si no, gana el total más alto tras la última baza."
+        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "La última baza vale 10. El primer jugador que llegue a 101 puntos gana la mano al instante; si no, gana el total más alto tras la última baza.",
+        "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "El primer jugador que llegue a 101 puntos gana la mano al instante; si no, gana el total más alto tras la última baza.",
+        "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 1 · Jugar 8♣. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza.",
+        "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "Jugador 2 · Jugar 7♣. Gana bazas para capturar cartas: los ases valen 11, los dieces 10, los reyes 4, las reinas 3 y las jotas 2.",
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Jugador 1 · Jugar 9♣. Tras cada baza, el ganador roba primero una carta del mazo y luego el perdedor."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5045,7 +5049,11 @@
         "Six cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock; if you hold the seven of trumps you may swap it for that card.": "Six cartes chacun d'un jeu de 32 cartes (de l'as au 7). La carte suivante est retournée pour l'atout et se place au bas du talon ; si vous tenez le sept d'atout, vous pouvez l'échanger contre cette carte.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "Remportez des levées pour capturer des cartes : les as valent 11, les dix 10, les rois 4, les dames 3 et les valets 2. Après chaque levée, le gagnant pioche une carte du talon en premier, puis le perdant.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps, and the ace and ten of trumps (the amour) score 40 if declared before any marriage. While the stock lasts you may play any card; once it is gone you must follow suit, or play a trump if you cannot follow.": "En entamant, une fois que vous avez remporté une levée, vous pouvez annoncer un roi et une dame de la même couleur : un mariage vaut 20, ou 40 à l'atout, et l'as et le dix d'atout (l'amour) valent 40 s'ils sont annoncés avant tout mariage. Tant que le talon dure, vous pouvez jouer n'importe quelle carte ; quand il est épuisé, vous devez fournir la couleur, ou jouer un atout si vous ne pouvez pas fournir.",
-        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "La dernière levée vaut 10. Le premier joueur à atteindre 101 points gagne la donne aussitôt ; sinon, le total le plus élevé gagne après la dernière levée."
+        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "La dernière levée vaut 10. Le premier joueur à atteindre 101 points gagne la donne aussitôt ; sinon, le total le plus élevé gagne après la dernière levée.",
+        "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "Le premier joueur à atteindre 101 points gagne la donne aussitôt ; sinon, le total le plus élevé gagne après la dernière levée.",
+        "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 1 · Jouer 8♣. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit.",
+        "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "Joueur 2 · Jouer 7♣. Remportez des levées pour capturer des cartes : les as valent 11, les dix 10, les rois 4, les dames 3 et les valets 2.",
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Joueur 1 · Jouer 9♣. Après chaque levée, le gagnant pioche une carte du talon en premier, puis le perdant."
       },
       "client_strings": {
         "cards_score": "Cartes : {mine} – {theirs}",
@@ -5137,7 +5145,11 @@
         "Six cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock; if you hold the seven of trumps you may swap it for that card.": "Jeder erhält sechs Karten aus einem 32-Blatt (Ass bis 7). Die nächste Karte wird als Trumpf aufgedeckt und liegt unten auf dem Stapel; wer die Trumpf-Sieben hat, darf sie gegen diese Karte tauschen.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "Gewinne Stiche, um Karten einzusammeln: Asse zählen 11, Zehner 10, Könige 4, Damen 3, Buben 2. Nach jedem Stich zieht der Gewinner zuerst eine Stapelkarte, dann der Verlierer.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps, and the ace and ten of trumps (the amour) score 40 if declared before any marriage. While the stock lasts you may play any card; once it is gone you must follow suit, or play a trump if you cannot follow.": "Beim Ausspielen kannst du, sobald du einen Stich gewonnen hast, König und Dame derselben Farbe ansagen: eine Hochzeit zählt 20, in Trumpf 40, und Ass und Zehn in Trumpf (die Amour) zählen 40, wenn sie vor jeder Hochzeit angesagt werden. Solange der Stapel reicht, darfst du jede Karte spielen; ist er aufgebraucht, musst du Farbe bekennen oder einen Trumpf spielen, wenn du nicht bekennen kannst.",
-        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "Der letzte Stich zählt 10. Wer zuerst 101 Punkte erreicht, gewinnt das Spiel sofort; sonst gewinnt nach dem letzten Stich die höhere Summe."
+        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "Der letzte Stich zählt 10. Wer zuerst 101 Punkte erreicht, gewinnt das Spiel sofort; sonst gewinnt nach dem letzten Stich die höhere Summe.",
+        "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "Wer zuerst 101 Punkte erreicht, gewinnt das Spiel sofort; sonst gewinnt nach dem letzten Stich die höhere Summe.",
+        "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 1 · 8♣ spielen. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich.",
+        "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "Spieler 2 · 7♣ spielen. Gewinne Stiche, um Karten einzusammeln: Asse zählen 11, Zehner 10, Könige 4, Damen 3, Buben 2.",
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Spieler 1 · 9♣ spielen. Nach jedem Stich zieht der Gewinner zuerst eine Stapelkarte, dann der Verlierer."
       },
       "client_strings": {
         "cards_score": "Karten: {mine} – {theirs}",
@@ -5229,7 +5241,11 @@
         "Six cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock; if you hold the seven of trumps you may swap it for that card.": "Seis cartas para cada um de um baralho de 32 cartas (do ás ao 7). A carta seguinte é virada como triunfo e fica no fundo do monte; se você tiver o sete de triunfos, pode trocá-lo por essa carta.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "Vença vazas para capturar cartas: ases valem 11, dez valem 10, reis 4, rainhas 3 e valetes 2. Após cada vaza, o vencedor compra primeiro uma carta do monte e depois o perdedor.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps, and the ace and ten of trumps (the amour) score 40 if declared before any marriage. While the stock lasts you may play any card; once it is gone you must follow suit, or play a trump if you cannot follow.": "Ao sair, depois de vencer uma vaza, você pode declarar um rei e uma rainha do mesmo naipe: um casamento vale 20, ou 40 em triunfos, e o ás e o dez de triunfos (o amour) valem 40 se declarados antes de qualquer casamento. Enquanto houver monte, você pode jogar qualquer carta; quando ele acabar, deve acompanhar o naipe ou jogar um triunfo se não puder acompanhar.",
-        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "A última vaza vale 10. O primeiro jogador a chegar a 101 pontos vence a mão na hora; senão, o total mais alto vence após a última vaza."
+        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "A última vaza vale 10. O primeiro jogador a chegar a 101 pontos vence a mão na hora; senão, o total mais alto vence após a última vaza.",
+        "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "O primeiro jogador a chegar a 101 pontos vence a mão na hora; senão, o total mais alto vence após a última vaza.",
+        "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 1 · Jogar 8♣. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa.",
+        "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "Jogador 2 · Jogar 7♣. Vença vazas para capturar cartas: ases valem 11, dez valem 10, reis 4, rainhas 3 e valetes 2.",
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "Jogador 1 · Jogar 9♣. Após cada vaza, o vencedor compra primeiro uma carta do monte e depois o perdedor."
       },
       "client_strings": {
         "cards_score": "Cartas: {mine} – {theirs}",
@@ -5321,7 +5337,11 @@
         "Six cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock; if you hold the seven of trumps you may swap it for that card.": "每人六张牌，牌组共 32 张（从 A 到 7）。下一张牌翻开作为王牌，放在牌堆底部；如果你持有王牌 7，可以用它换取那张牌。",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "赢下牌墩以抓取牌张：A 记 11 分，10 记 10 分，K 记 4 分，Q 记 3 分，J 记 2 分。每墩之后，赢家先从牌堆摸一张牌，然后输家摸牌。",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps, and the ace and ten of trumps (the amour) score 40 if declared before any marriage. While the stock lasts you may play any card; once it is gone you must follow suit, or play a trump if you cannot follow.": "出牌领出时，赢下一墩后，你可以宣布同花色的 K 和 Q：一组婚牌记 20 分，若为王牌花色则记 40 分；王牌花色的 A 和 10（amour）在宣布任何婚牌之前宣布可记 40 分。牌堆存在时可以任意出牌；牌堆摸完后，必须跟花色，若无法跟牌则必须出王牌。",
-        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "最后一墩记 10 分。率先达到 101 分的玩家立即赢得本局；否则在最后一墩后总分更高者获胜。"
+        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "最后一墩记 10 分。率先达到 101 分的玩家立即赢得本局；否则在最后一墩后总分更高者获胜。",
+        "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "率先达到 101 分的玩家立即赢得本局；否则在最后一墩后总分更高者获胜。",
+        "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 1 · 打出 8♣. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。",
+        "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "玩家 2 · 打出 7♣. 赢下牌墩以抓取牌张：A 记 11 分，10 记 10 分，K 记 4 分，Q 记 3 分，J 记 2 分。",
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "玩家 1 · 打出 9♣. 每墩之后，赢家先从牌堆摸一张牌，然后输家摸牌。"
       },
       "client_strings": {
         "cards_score": "牌张：{mine} – {theirs}",
@@ -5413,7 +5433,11 @@
         "Six cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock; if you hold the seven of trumps you may swap it for that card.": "32 पत्तों की गड्डी (इक्के से 7 तक) से प्रत्येक को छह पत्ते। अगला पत्ता तुरुप के लिए खुलता है और गड्डी के नीचे रहता है; यदि आपके पास तुरुप का सात है, तो आप उसे उस पत्ते से बदल सकते हैं।",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "पत्ते बटोरने के लिए बाज़ियाँ जीतें: इक्के 11, दस 10, राजा 4, रानी 3, गुलाम 2 अंक के होते हैं। प्रत्येक बाज़ी के बाद विजेता पहले गड्डी से पत्ता उठाता है, फिर हारने वाला।",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps, and the ace and ten of trumps (the amour) score 40 if declared before any marriage. While the stock lasts you may play any card; once it is gone you must follow suit, or play a trump if you cannot follow.": "नेतृत्व करते समय, एक बाज़ी जीतने के बाद, आप एक ही रंग के राजा और रानी की घोषणा कर सकते हैं: विवाह के 20 अंक, या तुरुप में 40 अंक, और तुरुप के इक्के और दस (amour) के 40 अंक, यदि किसी भी विवाह से पहले घोषणा की जाए। जब तक गड्डी है, आप कोई भी पत्ता खेल सकते हैं; गड्डी समाप्त होने पर आपको रंग का पालन करना होगा, या यदि पालन न कर सकें तो तुरुप खेलना होगा।",
-        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "अंतिम बाज़ी के 10 अंक होते हैं। 101 अंक तक पहुँचने वाला पहला खिलाड़ी बाज़ी तुरंत जीतता है; अन्यथा अंतिम बाज़ी के बाद अधिक कुल अंक वाला जीतता है।"
+        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "अंतिम बाज़ी के 10 अंक होते हैं। 101 अंक तक पहुँचने वाला पहला खिलाड़ी बाज़ी तुरंत जीतता है; अन्यथा अंतिम बाज़ी के बाद अधिक कुल अंक वाला जीतता है।",
+        "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "101 अंक तक पहुँचने वाला पहला खिलाड़ी बाज़ी तुरंत जीतता है; अन्यथा अंतिम बाज़ी के बाद अधिक कुल अंक वाला जीतता है।",
+        "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 1 · 8♣ खेलें. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।",
+        "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "खिलाड़ी 2 · 7♣ खेलें. पत्ते बटोरने के लिए बाज़ियाँ जीतें: इक्के 11, दस 10, राजा 4, रानी 3, गुलाम 2 अंक के होते हैं।",
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "खिलाड़ी 1 · 9♣ खेलें. प्रत्येक बाज़ी के बाद विजेता पहले गड्डी से पत्ता उठाता है, फिर हारने वाला।"
       },
       "client_strings": {
         "cards_score": "पत्ते: {mine} – {theirs}",
@@ -5505,7 +5529,11 @@
         "Six cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock; if you hold the seven of trumps you may swap it for that card.": "ست بطاقات لكل لاعب من مجموعة من 32 بطاقة (من الآس إلى 7). تُقلب البطاقة التالية لتكون الورقة الرابحة وتوضع أسفل الرزمة؛ إذا كنت تحمل سبعة الورقة الرابحة فيمكنك استبدالها بتلك البطاقة.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. After each trick the winner draws a stock card first, then the loser.": "اربح الجولات لجمع البطاقات: الآس بـ11، والعشرة بـ10، والملك بـ4، والملكة بـ3، والولد بـ2. بعد كل جولة يسحب الفائز بطاقة من الرزمة أولًا، ثم الخاسر.",
         "On a lead, once you have won a trick, you may declare a king and queen of the same suit: a marriage scores 20, or 40 in trumps, and the ace and ten of trumps (the amour) score 40 if declared before any marriage. While the stock lasts you may play any card; once it is gone you must follow suit, or play a trump if you cannot follow.": "عند القيادة، بعد أن تربح جولة، يمكنك الإعلان عن ملك وملكة من نفس النوع: الزواج بـ20 نقطة، أو 40 إذا كان من الورقة الرابحة، والآس والعشرة من الورقة الرابحة (amour) بـ40 نقطة إذا أُعلنا قبل أي زواج. ما دامت الرزمة موجودة يمكنك لعب أي بطاقة؛ وعند نفادها يجب اتباع النوع، أو لعب ورقة رابحة إذا تعذر الاتباع.",
-        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "الجولة الأخيرة بـ10 نقاط. أول لاعب يصل إلى 101 نقطة يفوز بالجولة فورًا؛ وإلا يفوز صاحب المجموع الأعلى بعد الجولة الأخيرة."
+        "The last trick scores 10. The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "الجولة الأخيرة بـ10 نقاط. أول لاعب يصل إلى 101 نقطة يفوز بالجولة فورًا؛ وإلا يفوز صاحب المجموع الأعلى بعد الجولة الأخيرة.",
+        "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick.": "أول لاعب يصل إلى 101 نقطة يفوز بالجولة فورًا؛ وإلا يفوز صاحب المجموع الأعلى بعد الجولة الأخيرة.",
+        "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 1 · العب 8♣. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة.",
+        "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.": "اللاعب 2 · العب 7♣. اربح الجولات لجمع البطاقات: الآس بـ11، والعشرة بـ10، والملك بـ4، والملكة بـ3، والولد بـ2.",
+        "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.": "اللاعب 1 · العب 9♣. بعد كل جولة يسحب الفائز بطاقة من الرزمة أولًا، ثم الخاسر."
       },
       "client_strings": {
         "cards_score": "البطاقات: {mine} – {theirs}",
@@ -5742,5 +5770,30 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to reach 101 points wins the deal at once; otherwise the higher total wins after the last trick."
+      },
+      {
+        "text": "Player 1 · Play 8♣. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
+        "move": {
+          "card": "8C"
+        }
+      },
+      {
+        "text": "Player 2 · Play 7♣. Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2.",
+        "move": {
+          "card": "7C"
+        }
+      },
+      {
+        "text": "Player 1 · Play 9♣. After each trick the winner draws a stock card first, then the loser.",
+        "move": {
+          "card": "9C"
+        }
+      }
+    ]
   }
 }

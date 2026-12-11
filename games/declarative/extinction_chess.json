@@ -9998,7 +9998,14 @@
       "game_ui_rules": "اضغط على قطعة مميزة ثم على نقطة للتحرك أو مربع أحمر للأسر. اختر القطعة الجديدة عند الترقية. تظهر آخر نقلة أسفل الرقعة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "للفوز، اسر جميع قطع الخصم من نوع واحد. لا يوجد كش أو كش مات. يمكن أسر الملوك وترقية البيادق إلى ملوك. احتفظ ببيدق واحد على الأقل: ترقية آخر بيدق تؤدي إلى الخسارة إلا إذا أزالت النقلة نفسها نوعاً من قطع الخصم أيضاً. يُسمح بالتبييت والأخذ بالتجاوز. اضغط على قطعة مميزة ثم على نقطة للتحرك أو مربع أحمر للأسر. اختر القطعة الجديدة عند الترقية. تظهر آخر نقلة أسفل الرقعة."
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "للفوز، اسر جميع قطع الخصم من نوع واحد. لا يوجد كش أو كش مات. يمكن أسر الملوك وترقية البيادق إلى ملوك. احتفظ ببيدق واحد على الأقل: ترقية آخر بيدق تؤدي إلى الخسارة إلا إذا أزالت النقلة نفسها نوعاً من قطع الخصم أيضاً. يُسمح بالتبييت والأخذ بالتجاوز. اضغط على قطعة مميزة ثم على نقطة للتحرك أو مربع أحمر للأسر. اختر القطعة الجديدة عند الترقية. تظهر آخر نقلة أسفل الرقعة.",
+        "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it.": "إزالة كل قطعة العدو من أي نوع واحد. قطعة واحدة على قيد الحياة المسائل حتى عندما قطع أخرى يفوق عدده.",
+        "Advance the a-pawn to open space for the rook behind it.": "تقدموا بالدببة لفتح مساحة للرخ خلفها",
+        "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "الأسود يدفع مربعين من البيدق للحصول على الأرض. كلا الجانبين لا يزال لديهم كل أنواع القطع الخاصة بهم.",
+        "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "الأبيض السلف بي-الثعبان لدعم queenside. التقاط قطري يغطي الآن a4.",
+        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "الأسود السلف على a4، ووضع بيدقها في متناول بيدق b3.",
+        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "الأبيض يلتقط على a4. إزالة بيدق واحد يساعد ، ولكن الأسود لا يزال لديه الآخرين من نفس النوع.",
+        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "الغراب الأسود يستعيد أسفل فتح ملف. التحركات البيدق في وقت سابق هي ما أعطاها خط واضح."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -10048,7 +10055,14 @@
       "game_ui_rules": "Tippe auf eine markierte Figur und dann auf einen Punkt zum Ziehen oder ein rotes Feld zum Schlagen. Wähle bei der Umwandlung die neue Figur. Der letzte Zug steht unter dem Brett.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Schlage alle gegnerischen Figuren einer Art, um zu gewinnen. Es gibt weder Schach noch Matt. Könige können geschlagen und Bauern in Könige umgewandelt werden. Behalte mindestens einen Bauern: Die Umwandlung des letzten verliert, außer wenn der Zug auch eine gegnerische Art auslöscht. Rochade und en passant sind erlaubt. Tippe auf eine markierte Figur und dann auf einen Punkt zum Ziehen oder ein rotes Feld zum Schlagen. Wähle bei der Umwandlung die neue Figur. Der letzte Zug steht unter dem Brett."
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Schlage alle gegnerischen Figuren einer Art, um zu gewinnen. Es gibt weder Schach noch Matt. Könige können geschlagen und Bauern in Könige umgewandelt werden. Behalte mindestens einen Bauern: Die Umwandlung des letzten verliert, außer wenn der Zug auch eine gegnerische Art auslöscht. Rochade und en passant sind erlaubt. Tippe auf eine markierte Figur und dann auf einen Punkt zum Ziehen oder ein rotes Feld zum Schlagen. Wähle bei der Umwandlung die neue Figur. Der letzte Zug steht unter dem Brett.",
+        "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it.": "Entfernen Sie jedes feindliche Stück jeder Art. Ein einziges überlebendes Stück zählt auch dann, wenn andere Stücke in der Überzahl sind.",
+        "Advance the a-pawn to open space for the rook behind it.": "Vorrücken Sie die a-pawn Raum für den Hahn dahinter zu öffnen.",
+        "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Schwarz schiebt seine a-pawn zwei Quadrate, um Boden zu gewinnen. Beide Seiten haben immer noch alle ihre Stücktypen.",
+        "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Weiß rückt die B-Pawn zur Unterstützung der Queenside. Seine Diagonale Erfassung umfasst jetzt a4.",
+        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "Schwarz rückt auf a4, indem er seine Spielfigur in die Reichweite des b3 Spielfigur.",
+        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "Weiß fängt auf a4. Entfernen eines Bauers hilft, aber Schwarz hat noch andere der gleichen Art.",
+        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "Blacks Schacht rekapituliert die offene a-Datei. Die früheren Spielfiguren bewegten sich, was ihm eine klare Linie gab."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -10098,7 +10112,14 @@
       "game_ui_rules": "Toca una pieza marcada y luego un punto para mover o una casilla roja para capturar. Elige la nueva pieza al promocionar. Debajo del tablero se muestra la última jugada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Captura todas las piezas enemigas de un tipo para ganar. No hay jaque ni jaque mate. Los reyes pueden capturarse y los peones pueden coronar como reyes. Conserva al menos un peón: coronar el último pierde, salvo que esa jugada también elimine un tipo enemigo. Se permiten el enroque y la captura al paso. Toca una pieza marcada y luego un punto para mover o una casilla roja para capturar. Elige la nueva pieza al promocionar. Debajo del tablero se muestra la última jugada."
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Captura todas las piezas enemigas de un tipo para ganar. No hay jaque ni jaque mate. Los reyes pueden capturarse y los peones pueden coronar como reyes. Conserva al menos un peón: coronar el último pierde, salvo que esa jugada también elimine un tipo enemigo. Se permiten el enroque y la captura al paso. Toca una pieza marcada y luego un punto para mover o una casilla roja para capturar. Elige la nueva pieza al promocionar. Debajo del tablero se muestra la última jugada.",
+        "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it.": "Retire cada pieza enemiga de cualquier tipo. Una sola pieza sobreviviente importa incluso cuando otras piezas superan en número.",
+        "Advance the a-pawn to open space for the rook behind it.": "Avanzar el bostezo para abrir espacio para la torre detrás de él.",
+        "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "El negro empuja su bosteza dos cuadrados para ganar terreno. Ambos lados todavía tienen todos sus tipos de piezas.",
+        "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Blanco avanza el b-pawn para apoyar a la reina. Su captura diagonal ahora cubre a4.",
+        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "Black avanza hacia a4, poniendo su peón al alcance del peón b3.",
+        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "Capturas blancas en un4. Quitar un peón ayuda, pero Negro todavía tiene otros del mismo tipo.",
+        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "Los primeros movimientos de peón fueron lo que le dio una línea clara."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -10148,7 +10169,14 @@
       "game_ui_rules": "Touchez une pièce marquée, puis un point pour avancer ou une case rouge pour prendre. Choisissez la nouvelle pièce lors de la promotion. Le dernier coup apparaît sous le plateau.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Capturez toutes les pièces adverses d'un même type pour gagner. Il n'y a ni échec ni mat. Les rois peuvent être capturés et les pions promus en rois. Gardez au moins un pion : promouvoir le dernier fait perdre, sauf si ce coup élimine aussi un type adverse. Le roque et la prise en passant sont autorisés. Touchez une pièce marquée, puis un point pour avancer ou une case rouge pour prendre. Choisissez la nouvelle pièce lors de la promotion. Le dernier coup apparaît sous le plateau."
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Capturez toutes les pièces adverses d'un même type pour gagner. Il n'y a ni échec ni mat. Les rois peuvent être capturés et les pions promus en rois. Gardez au moins un pion : promouvoir le dernier fait perdre, sauf si ce coup élimine aussi un type adverse. Le roque et la prise en passant sont autorisés. Touchez une pièce marquée, puis un point pour avancer ou une case rouge pour prendre. Choisissez la nouvelle pièce lors de la promotion. Le dernier coup apparaît sous le plateau.",
+        "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it.": "Enlever chaque morceau ennemi d'un type. Une seule pièce survivante compte même lorsque les autres pièces sont plus nombreuses.",
+        "Advance the a-pawn to open space for the rook behind it.": "Avancez le pion pour ouvrir l'espace pour le rook derrière.",
+        "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Black pousse son a-pawn deux carrés pour gagner du terrain. Les deux côtés ont encore tous leurs types de pièces.",
+        "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "White avance le b-pion pour soutenir le côté queen. Sa capture diagonale couvre maintenant a4.",
+        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "Le noir avance sur a4, plaçant son pion à la portée du pion b3.",
+        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "Captures blanches sur a4. Enlever un pion aide, mais Black a encore d'autres du même type.",
+        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "Les coups de pion plus tôt ont donné une ligne claire."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -10198,7 +10226,14 @@
       "game_ui_rules": "चिह्नित गोटी पर टैप करें, फिर चलने के लिए बिंदु या पकड़ने के लिए लाल खाना चुनें। पदोन्नति पर नई गोटी चुनें। पिछली चाल बोर्ड के नीचे दिखती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "जीतने के लिए विरोधी के किसी एक प्रकार के सभी मोहरे पकड़ें। शह या मात नहीं होती। राजा पकड़ा जा सकता है और प्यादा राजा बन सकता है। कम से कम एक प्यादा बचाएँ: आखिरी प्यादे को बदलना हार है, जब तक उसी चाल से विरोधी का एक प्रकार भी समाप्त न हो। कैसलिंग और एन पासां मान्य हैं। चिह्नित गोटी पर टैप करें, फिर चलने के लिए बिंदु या पकड़ने के लिए लाल खाना चुनें। पदोन्नति पर नई गोटी चुनें। पिछली चाल बोर्ड के नीचे दिखती है।"
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "जीतने के लिए विरोधी के किसी एक प्रकार के सभी मोहरे पकड़ें। शह या मात नहीं होती। राजा पकड़ा जा सकता है और प्यादा राजा बन सकता है। कम से कम एक प्यादा बचाएँ: आखिरी प्यादे को बदलना हार है, जब तक उसी चाल से विरोधी का एक प्रकार भी समाप्त न हो। कैसलिंग और एन पासां मान्य हैं। चिह्नित गोटी पर टैप करें, फिर चलने के लिए बिंदु या पकड़ने के लिए लाल खाना चुनें। पदोन्नति पर नई गोटी चुनें। पिछली चाल बोर्ड के नीचे दिखती है।",
+        "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it.": "प्रत्येक शत्रु का एक भाग किसी भी प्रकार का हटाएँ. जब अन्य भाग में से किसी एक के टुकड़े का भाग निकल जाए तो भी उसे मिटा दें.",
+        "Advance the a-pawn to open space for the rook behind it.": "उसके पीछे की जगह खोलने के लिए एक फिरौन को आगे बढ़ा.",
+        "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "काला अपने दो वर्ग को उड़ाता है ताकि भूमि को प्राप्त करे. दोनों पक्षों में अब भी एक प्रकार की टुकड़ा है.",
+        "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "व्हाइट प्रेस ने रानी के बगल में काम किया। इसका कवर अब एक 4 कवरिंग।",
+        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "काला प्रगति एक 4 में है, अपने पैदल को ब3 पैदल तक रखने के लिए.",
+        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "सफेद कैप्चर एक4 पर ले जाता है. एक पैदल को हटाना मदद करता है, लेकिन काला अभी भी अन्य एक ही तरह का है.",
+        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "काला हाथी फिर से खुले फ़ाइल को नीचे रखता है. पहले की पैदल चल रही है जो उसे स्पष्ट पंक्ति दी गई."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -10248,7 +10283,14 @@
       "game_ui_rules": "Toque numa peça marcada e depois num ponto para mover ou numa casa vermelha para capturar. Na promoção, escolha a nova peça. O último lance aparece abaixo do tabuleiro.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Capture todas as peças adversárias de um tipo para vencer. Não há xeque nem xeque-mate. Reis podem ser capturados e peões podem promover a reis. Conserve pelo menos um peão: promover o último perde, exceto se essa jogada também eliminar um tipo adversário. Roque e en passant são permitidos. Toque numa peça marcada e depois num ponto para mover ou numa casa vermelha para capturar. Na promoção, escolha a nova peça. O último lance aparece abaixo do tabuleiro."
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Capture todas as peças adversárias de um tipo para vencer. Não há xeque nem xeque-mate. Reis podem ser capturados e peões podem promover a reis. Conserve pelo menos um peão: promover o último perde, exceto se essa jogada também eliminar um tipo adversário. Roque e en passant são permitidos. Toque numa peça marcada e depois num ponto para mover ou numa casa vermelha para capturar. Na promoção, escolha a nova peça. O último lance aparece abaixo do tabuleiro.",
+        "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it.": "Remova cada peça inimiga de qualquer tipo. Uma única peça sobrevivente importa mesmo quando outras peças superam o número.",
+        "Advance the a-pawn to open space for the rook behind it.": "Avance o peão a abrir espaço para a torre atrás dele.",
+        "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Preto empurra seus dois quadrados a-pawn para ganhar terreno. Ambos os lados ainda têm todos os seus tipos de peça.",
+        "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Branco avança o b-pawn para apoiar o Queenside. Sua captura diagonal agora cobre a4.",
+        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "Black avança em a4, colocando seu peão no alcance do peão b3.",
+        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "Capturas brancas em a4. Remover um peão ajuda, mas Black ainda tem outros do mesmo tipo.",
+        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "A torre do preto recupera o arquivo aberto, os movimentos anteriores de peões são os que lhe deram uma linha clara."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -10298,7 +10340,14 @@
       "game_ui_rules": "点选有标记的棋子，再点圆点移动或点红色方格吃子。升变时选择新棋子。棋盘下方会显示上一步。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "吃掉对方某一种类的全部棋子即可获胜。没有将军或将死。王可以被吃掉，兵也可以升变为王。至少保留一个兵：升变最后一个兵会输棋，除非同一步也消灭了对方的某种棋子。允许王车易位和吃过路兵。点选有标记的棋子，再点圆点移动或点红色方格吃子。升变时选择新棋子。棋盘下方会显示上一步。"
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "吃掉对方某一种类的全部棋子即可获胜。没有将军或将死。王可以被吃掉，兵也可以升变为王。至少保留一个兵：升变最后一个兵会输棋，除非同一步也消灭了对方的某种棋子。允许王车易位和吃过路兵。点选有标记的棋子，再点圆点移动或点红色方格吃子。升变时选择新棋子。棋盘下方会显示上一步。",
+        "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it.": "删除任何类型中的每一个敌人。一个幸存的碎片即使其他碎片的数量超过它,也很重要。",
+        "Advance the a-pawn to open space for the rook behind it.": "将一只手当前 开开它后面的公鸡的空间",
+        "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "黑方推着它的两个角角来打地。 双方仍然拥有所有类型的碎片。",
+        "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "白白的推进了支持皇后侧的b-bawn。 其对角捕捉现在覆盖 A4 。",
+        "Black advances onto a4, placing its pawn in reach of the b3 pawn.": "黑进注到A4 将它的当子 放在B3当子的手里",
+        "White captures on a4. Removing one pawn helps, but Black still has others of the same type.": "A4 上的白捕获。 移除一个当当头有帮助, 但Black 仍然有其他同类的。",
+        "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.": "黑的马车从打开的文件里重新抓回 较早的当兵动作就是给它一个清晰的线条"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -10342,5 +10391,60 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-extinction_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-extinction_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Remove every enemy piece of any one type. A single surviving piece matters even when other pieces outnumber it."
+      },
+      {
+        "text": "Advance the a-pawn to open space for the rook behind it.",
+        "move": {
+          "from": 8,
+          "to": 16,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.",
+        "move": {
+          "from": 48,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.",
+        "move": {
+          "from": 9,
+          "to": 17,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black advances onto a4, placing its pawn in reach of the b3 pawn.",
+        "move": {
+          "from": 32,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White captures on a4. Removing one pawn helps, but Black still has others of the same type.",
+        "move": {
+          "from": 17,
+          "to": 24,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black's rook recaptures down the open a-file. The earlier pawn moves are what gave it a clear line.",
+        "move": {
+          "from": 56,
+          "to": 24,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

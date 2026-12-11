@@ -2686,7 +2686,11 @@
         "How to play": "Cómo jugar",
         "The goat player moves first and places one goat per turn on an empty point. The tiger player steps one tiger along a line each turn. The three tigers start on the apex and the two middle points of the first row.": "El jugador de las cabras juega primero y coloca una cabra por turno en un punto vacío. El jugador de los tigres mueve un tigre a lo largo de una línea en cada turno. Los tres tigres empiezan en el vértice y en los dos puntos centrales de la primera fila.",
         "A tiger captures a goat by jumping over it along a line to the empty point just beyond, but capturing is never forced. Once all fifteen goats are placed, the goats slide along the lines too.": "Un tigre captura una cabra saltando sobre ella a lo largo de una línea hasta el punto vacío justo detrás, pero capturar nunca es obligatorio. Cuando las quince cabras están colocadas, las cabras también se desplazan a lo largo de las líneas.",
-        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "Los tigres ganan capturando cinco cabras. Las cabras ganan atrapando a los tres tigres para que ninguno pueda moverse. Si pasan 300 movimientos sin ganador, la partida es un empate."
+        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "Los tigres ganan capturando cinco cabras. Las cabras ganan atrapando a los tres tigres para que ninguno pueda moverse. Si pasan 300 movimientos sin ganador, la partida es un empate.",
+        "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "Las cabras tratan de atrapar a todos los tigres. Los tigres tratan de saltar y capturar cinco cabras antes de que sean enjaulados.",
+        "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "Colocar una cabra en el punto 12. Colocar una cabra en un punto vacío. Las cabras tempranas reclaman espacio, pero dejar un punto de aterrizaje vacío más allá de una cabra puede invitar a un salto.",
+        "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "Seleccionar tigre en el punto 1 → Mover al punto 6. Escalona un tigre a lo largo de una línea hasta un punto vacío. Mantener rutas abiertas importa más que perseguir a una sola cabra en una esquina.",
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Colocar una cabra en el punto 18. Agregue una segunda cabra a la manada. Mire a lo largo de las líneas dibujadas para ambas rutas de escape para cerrar y saltos que los tigres podrían hacer."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "Un tigre solo puede saltar sobre una cabra.",
@@ -2744,7 +2748,11 @@
         "How to play": "Comment jouer",
         "The goat player moves first and places one goat per turn on an empty point. The tiger player steps one tiger along a line each turn. The three tigers start on the apex and the two middle points of the first row.": "Le joueur des chèvres joue en premier et place une chèvre par tour sur un point vide. Le joueur des tigres déplace un tigre le long d'une ligne à chaque tour. Les trois tigres commencent au sommet et aux deux points centraux de la première rangée.",
         "A tiger captures a goat by jumping over it along a line to the empty point just beyond, but capturing is never forced. Once all fifteen goats are placed, the goats slide along the lines too.": "Un tigre capture une chèvre en sautant par-dessus le long d'une ligne jusqu'au point vide juste au-delà, mais la capture n'est jamais obligatoire. Une fois les quinze chèvres placées, les chèvres glissent aussi le long des lignes.",
-        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "Les tigres gagnent en capturant cinq chèvres. Les chèvres gagnent en piégeant les trois tigres pour qu'aucun ne puisse bouger. Si 300 coups passent sans vainqueur, la partie est nulle."
+        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "Les tigres gagnent en capturant cinq chèvres. Les chèvres gagnent en piégeant les trois tigres pour qu'aucun ne puisse bouger. Si 300 coups passent sans vainqueur, la partie est nulle.",
+        "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "Les chèvres essaient de piéger tous les tigres. Les tigres essaient de sauter et de capturer cinq chèvres avant qu'elles ne soient en boîte.",
+        "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "Poser une chèvre au point 12. Placez une chèvre sur un point vide. Les chèvres précoces revendiquent de l'espace, mais laisser un point d'atterrissage vide au-delà d'une chèvre peut inviter un saut.",
+        "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "Sélectionner le tigre au point 1 → Aller au point 6. Étape un tigre le long d'une ligne à un point vide. Garder des routes ouvertes importe plus que de chasser une seule chèvre dans un coin.",
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Poser une chèvre au point 18. Ajoutez une seconde chèvre au troupeau. Regardez le long des lignes tracées pour les deux voies de fuite pour fermer et saute les tigres pourraient faire."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "Un tigre ne peut sauter que par-dessus une chèvre.",
@@ -2802,7 +2810,11 @@
         "How to play": "Spielanleitung",
         "The goat player moves first and places one goat per turn on an empty point. The tiger player steps one tiger along a line each turn. The three tigers start on the apex and the two middle points of the first row.": "Der Ziegenspieler beginnt und setzt pro Zug eine Ziege auf einen leeren Punkt. Der Tigerspieler zieht in jedem Zug einen Tiger entlang einer Linie. Die drei Tiger starten auf der Spitze und den beiden mittleren Punkten der ersten Reihe.",
         "A tiger captures a goat by jumping over it along a line to the empty point just beyond, but capturing is never forced. Once all fifteen goats are placed, the goats slide along the lines too.": "Ein Tiger schlägt eine Ziege, indem er entlang einer Linie über sie auf den leeren Punkt direkt dahinter springt, aber Schlagen ist nie Pflicht. Sobald alle fünfzehn Ziegen gesetzt sind, ziehen auch die Ziegen entlang der Linien.",
-        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "Die Tiger gewinnen, indem sie fünf Ziegen schlagen. Die Ziegen gewinnen, indem sie alle drei Tiger so einschließen, dass keiner ziehen kann. Vergehen 300 Züge ohne Sieger, ist das Spiel unentschieden."
+        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "Die Tiger gewinnen, indem sie fünf Ziegen schlagen. Die Ziegen gewinnen, indem sie alle drei Tiger so einschließen, dass keiner ziehen kann. Vergehen 300 Züge ohne Sieger, ist das Spiel unentschieden.",
+        "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "Die Ziegen versuchen, alle Tiger zu fangen. Die Tiger versuchen, zu springen und fünf Ziegen zu fangen, bevor sie eingeboxt sind.",
+        "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "Ziege auf Punkt 12 setzen. Legen Sie eine Ziege auf einen leeren Punkt. Frühe Ziegen beanspruchen Raum, aber einen leeren Landepunkt hinter einer Ziege verlassen kann einen Sprung einladen.",
+        "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "Tiger auf Punkt 1 wählen → Auf Punkt 6 ziehen. Treten Sie einen Tiger entlang einer Linie zu einem leeren Punkt. Halten offene Routen zählt mehr als eine einzelne Ziege in eine Ecke zu jagen.",
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Ziege auf Punkt 18 setzen. Fügen Sie eine zweite Ziege zur Herde. Schauen Sie entlang der gezeichneten Linien für beide Fluchtwege zu schließen und springt die Tiger machen könnte."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "Ein Tiger kann nur über eine Ziege springen.",
@@ -2860,7 +2872,11 @@
         "How to play": "Como jogar",
         "The goat player moves first and places one goat per turn on an empty point. The tiger player steps one tiger along a line each turn. The three tigers start on the apex and the two middle points of the first row.": "O jogador das cabras joga primeiro e coloca uma cabra por vez em um ponto vazio. O jogador dos tigres move um tigre ao longo de uma linha a cada turno. Os três tigres começam no ápice e nos dois pontos centrais da primeira fileira.",
         "A tiger captures a goat by jumping over it along a line to the empty point just beyond, but capturing is never forced. Once all fifteen goats are placed, the goats slide along the lines too.": "Um tigre captura uma cabra pulando sobre ela ao longo de uma linha até o ponto vazio logo além, mas capturar nunca é obrigatório. Quando as quinze cabras estão colocadas, as cabras também deslizam ao longo das linhas.",
-        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "Os tigres vencem capturando cinco cabras. As cabras vencem prendendo os três tigres para que nenhum possa se mover. Se passarem 300 jogadas sem vencedor, o jogo é um empate."
+        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "Os tigres vencem capturando cinco cabras. As cabras vencem prendendo os três tigres para que nenhum possa se mover. Se passarem 300 jogadas sem vencedor, o jogo é um empate.",
+        "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "Os cabritos tentam prender todos os tigres, os tigres tentam saltar e capturar cinco cabritos antes de serem encaixados.",
+        "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "Colocar uma cabra no ponto 12. Coloque uma cabra num ponto vazio. As cabras cedo reclamam espaço, mas deixando um ponto de aterrissagem vazio além de uma cabra pode convidar um salto.",
+        "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "Selecionar tigre no ponto 1 → Mover para o ponto 6. Passar um tigre ao longo de uma linha para um ponto vazio. Mantendo rotas abertas importa mais do que perseguir uma única cabra em um canto.",
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "Colocar uma cabra no ponto 18. Adicione uma segunda cabra ao rebanho. Olhe ao longo das linhas traçadas para ambas as rotas de fuga para fechar e saltos os tigres poderiam fazer."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "Um tigre só pode pular sobre uma cabra.",
@@ -2918,7 +2934,11 @@
         "How to play": "玩法说明",
         "The goat player moves first and places one goat per turn on an empty point. The tiger player steps one tiger along a line each turn. The three tigers start on the apex and the two middle points of the first row.": "山羊方先行，每回合在一个空点放一只山羊。老虎方每回合沿一条线移动一只老虎。三只老虎从顶点和第一排的两个中间点出发。",
         "A tiger captures a goat by jumping over it along a line to the empty point just beyond, but capturing is never forced. Once all fifteen goats are placed, the goats slide along the lines too.": "老虎沿一条线跳过一只山羊、落到其后紧邻的空点即可吃掉它，但吃子从来不是强制的。十五只山羊全部放下后，山羊也可以沿线滑动。",
-        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "老虎吃掉五只山羊获胜。山羊把三只老虎全部困住、使其无路可走则获胜。若300步后仍无胜者，本局为和棋。"
+        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "老虎吃掉五只山羊获胜。山羊把三只老虎全部困住、使其无路可走则获胜。若300步后仍无胜者，本局为和棋。",
+        "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "山羊试图困住所有的老虎 老虎试图跳下去抓5只山羊",
+        "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "在点 12 放山羊. 早期山羊要求有空间,但离开山羊以外的空着陆点可以引起跳跃。",
+        "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "选择点 1 上的老虎 → 移动到点 6. 老虎沿着一条线走到一个空点。 保持开放路线比把一只山羊赶到角落更重要。",
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "在点 18 放山羊. 沿着这条线看 这两条逃生路线都能够 关闭和跳跃老虎们可以做的。"
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "老虎只能跳过山羊。",
@@ -2976,7 +2996,11 @@
         "How to play": "कैसे खेलें",
         "The goat player moves first and places one goat per turn on an empty point. The tiger player steps one tiger along a line each turn. The three tigers start on the apex and the two middle points of the first row.": "बकरी वाला खिलाड़ी पहले खेलता है और हर बारी किसी खाली बिंदु पर एक बकरी रखता है। बाघ वाला खिलाड़ी हर बारी एक बाघ को किसी रेखा के साथ चलता है। तीनों बाघ शीर्ष बिंदु और पहली पंक्ति के दो मध्य बिंदुओं से शुरू होते हैं।",
         "A tiger captures a goat by jumping over it along a line to the empty point just beyond, but capturing is never forced. Once all fifteen goats are placed, the goats slide along the lines too.": "बाघ किसी रेखा के साथ बकरी के ऊपर से कूदकर ठीक पीछे के खाली बिंदु पर उतरकर उसे मारता है, लेकिन मारना कभी अनिवार्य नहीं है। जब सभी पंद्रह बकरियाँ रखी जा चुकी हों, तो बकरियाँ भी रेखाओं के साथ खिसकती हैं।",
-        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "बाघ पाँच बकरियाँ मारकर जीतते हैं। बकरियाँ तीनों बाघों को इस तरह फँसाकर जीतती हैं कि कोई चल न सके। यदि 300 चालों तक कोई विजेता न हो, तो खेल बराबर रहता है।"
+        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "बाघ पाँच बकरियाँ मारकर जीतते हैं। बकरियाँ तीनों बाघों को इस तरह फँसाकर जीतती हैं कि कोई चल न सके। यदि 300 चालों तक कोई विजेता न हो, तो खेल बराबर रहता है।",
+        "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "ये शेर, पाँच बकरे पकड़ने की कोशिश करते हैं ।",
+        "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "बिंदु 12 पर बकरी रखें. बकरी को एक खाली जगह पर रखिए ।",
+        "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "बिंदु 1 पर बाघ चुनें → बिंदु 6 पर जाएँ. एक शेर को एक जगह पर एक नज़र डालने के लिए कदम उठाइए ।",
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "बिंदु 18 पर बकरी रखें. झुंड में एक और बकरी जोड़िए ।"
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "बाघ केवल बकरी के ऊपर से कूद सकता है।",
@@ -3034,7 +3058,11 @@
         "How to play": "طريقة اللعب",
         "The goat player moves first and places one goat per turn on an empty point. The tiger player steps one tiger along a line each turn. The three tigers start on the apex and the two middle points of the first row.": "يلعب لاعب الماعز أولًا ويضع عنزة واحدة في كل دور على نقطة فارغة. يحرّك لاعب النمور نمرًا واحدًا على طول خط في كل دور. تبدأ النمور الثلاثة من القمة ومن النقطتين الوسطيين في الصف الأول.",
         "A tiger captures a goat by jumping over it along a line to the empty point just beyond, but capturing is never forced. Once all fifteen goats are placed, the goats slide along the lines too.": "يأسر النمر عنزة بالقفز فوقها على طول خط إلى النقطة الفارغة التي تليها مباشرة، لكن الأسر ليس إلزاميًا أبدًا. وبمجرد وضع الماعز الخمس عشرة كلها، تنزلق الماعز أيضًا على طول الخطوط.",
-        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "تفوز النمور بأسر خمس عنزات. وتفوز الماعز بحصار النمور الثلاثة كلها بحيث لا يستطيع أي منها التحرك. وإذا مرت 300 نقلة دون فائز، تكون اللعبة تعادلًا."
+        "Tigers win by capturing five goats. Goats win by trapping all three tigers so none can move. If 300 moves pass without a winner, the game is a draw.": "تفوز النمور بأسر خمس عنزات. وتفوز الماعز بحصار النمور الثلاثة كلها بحيث لا يستطيع أي منها التحرك. وإذا مرت 300 نقلة دون فائز، تكون اللعبة تعادلًا.",
+        "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in.": "تحاول الماعز فخ جميع النمور. تحاول النمور القفز والقبض على خمسة ماعز قبل أن يتم محاصرتهم.",
+        "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.": "ضع ماعزًا عند النقطة 12. ضع عنزة على نقطة فارغة. تطالب الماعز المبكرة بمساحة ، لكن ترك نقطة هبوط فارغة وراء الماعز يمكن أن يدعو إلى القفز.",
+        "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.": "اختر النمر عند النقطة 1 → انتقل إلى النقطة 6. خطوة نمر على طول خط إلى نقطة فارغة. الحفاظ على الطرق المفتوحة أكثر أهمية من مطاردة عنزة واحدة في الزاوية.",
+        "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.": "ضع ماعزًا عند النقطة 18. أضف عنزة ثانية إلى القطيع. انظر على طول الخطوط المرسومة لكل من طرق الهروب لإغلاق والقفزات التي يمكن أن يصنعها النمور."
       },
       "client_strings": {
         "server_a_tiger_can_only_jump_over_a_goat": "لا يستطيع النمر القفز إلا فوق عنزة.",
@@ -3084,5 +3112,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-aadu_puli_attam"
+  "game_addition_request_id_and_secret": "unpublished-example-aadu_puli_attam",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The goats try to trap all the tigers. The tigers try to jump and capture five goats before they are boxed in."
+      },
+      {
+        "text": "Place a goat at point 12. Place a goat on an empty point. Early goats claim space, but leaving an empty landing point beyond a goat can invite a jump.",
+        "move": {
+          "to": 11
+        }
+      },
+      {
+        "text": "Select tiger at point 1 → Move to point 6. Step a tiger along a line to an empty point. Keeping open routes matters more than chasing a single goat into a corner.",
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "text": "Place a goat at point 18. Add a second goat to the herd. Look along the drawn lines for both escape routes to close and jumps the tigers could make.",
+        "move": {
+          "to": 17
+        }
+      }
+    ]
+  }
 }

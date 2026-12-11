@@ -1517,7 +1517,11 @@
       "game_logic_rules": "يجلس الشريكان متقابلين. المزايدة العالية تتطلب سبع لفات على الأقل. إن مر الجميع فتجنب اللفات. اتبع النوع. لا نوع رابح. يفوز أول فريق يبلغ 7 نقطة.",
       "game_ui_rules": "زايد لأخذ الأكلات أو مرّر. إذا مرّر الجميع فحاول أخذ أكلات أقل. اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
-        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "يجلس الشريكان متقابلين. المزايدة العالية تتطلب سبع لفات على الأقل. إن مر الجميع فتجنب اللفات. اتبع النوع. لا نوع رابح. يفوز أول فريق يبلغ 7 نقطة."
+        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "يجلس الشريكان متقابلين. المزايدة العالية تتطلب سبع لفات على الأقل. إن مر الجميع فتجنب اللفات. اتبع النوع. لا نوع رابح. يفوز أول فريق يبلغ 7 نقطة.",
+        "Use the bidding to set the goal. In a high contract, your partnership wants at least seven tricks.": "استخدم المزايدة لتحديد الهدف. في عقد مرتفع ، تريد شراكتك سبع حيل على الأقل.",
+        "Player 1 · Bid high\nBid high to commit the partnership to winning tricks.": "اللاعب 1 · زايد عالياً\nالمزايدة عالية لإلزام الشراكة للفوز الحيل.",
+        "Player 4 · Play 2♦\nLead the two of diamonds. A low lead can reveal how strong the other players are in that suit.": "اللاعب 4 · العب 2♦\nقود اثنين من الماس. يمكن للرصاص المنخفض أن يكشف عن مدى قوة اللاعبين الآخرين في هذه الدعوى.",
+        "Player 1 · Play J♦\nThe jack follows diamonds and takes the lead for now. Remember that the partner sits opposite.": "اللاعب 1 · العب J♦\nيتبع جاك الماس ويأخذ زمام المبادرة في الوقت الحالي. تذكر أن الشريك يجلس عكس ذلك."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1564,7 +1568,11 @@
       "game_logic_rules": "Partner sitzen gegenüber. Ein Hochgebot verlangt mindestens sieben Stiche. Passen alle, vermeidet Stiche. Bediene die Farbe. Es gibt keinen Trumpf. Das erste Team mit 7 Punkten gewinnt.",
       "game_ui_rules": "Biete auf Stiche oder passe. Wenn alle passen, versuche, möglichst wenige Stiche zu machen. Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
-        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "Partner sitzen gegenüber. Ein Hochgebot verlangt mindestens sieben Stiche. Passen alle, vermeidet Stiche. Bediene die Farbe. Es gibt keinen Trumpf. Das erste Team mit 7 Punkten gewinnt."
+        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "Partner sitzen gegenüber. Ein Hochgebot verlangt mindestens sieben Stiche. Passen alle, vermeidet Stiche. Bediene die Farbe. Es gibt keinen Trumpf. Das erste Team mit 7 Punkten gewinnt.",
+        "Use the bidding to set the goal. In a high contract, your partnership wants at least seven tricks.": "Verwenden Sie das Gebot, um das Ziel zu setzen. In einem hohen Vertrag, Ihre Partnerschaft will mindestens sieben Tricks.",
+        "Player 1 · Bid high\nBid high to commit the partnership to winning tricks.": "Spieler 1 · Hoch bieten\nBieten Sie hoch, um die Partnerschaft zu gewinnen Tricks zu verpflichten.",
+        "Player 4 · Play 2♦\nLead the two of diamonds. A low lead can reveal how strong the other players are in that suit.": "Spieler 4 · 2♦ spielen\nFühren Sie die Diamanten zwei. Ein niedriger Blei kann zeigen, wie stark die anderen Spieler in diesem Anzug sind.",
+        "Player 1 · Play J♦\nThe jack follows diamonds and takes the lead for now. Remember that the partner sits opposite.": "Spieler 1 · J♦ spielen\nDer Bube folgt Diamanten und übernimmt die Führung für den Moment. Denken Sie daran, dass der Partner gegenüber sitzt."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1611,7 +1619,11 @@
       "game_logic_rules": "Los compañeros se sientan enfrente. Una puja alta fija siete bazas o más. Si todos pasan, evita bazas. Sigue el palo. No hay triunfo. Gana el primer equipo con 7 puntos.",
       "game_ui_rules": "Puja para ganar bazas o pasa. Si todos pasan, intenta ganar menos bazas. Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
-        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "Los compañeros se sientan enfrente. Una puja alta fija siete bazas o más. Si todos pasan, evita bazas. Sigue el palo. No hay triunfo. Gana el primer equipo con 7 puntos."
+        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "Los compañeros se sientan enfrente. Una puja alta fija siete bazas o más. Si todos pasan, evita bazas. Sigue el palo. No hay triunfo. Gana el primer equipo con 7 puntos.",
+        "Use the bidding to set the goal. In a high contract, your partnership wants at least seven tricks.": "Usa la puja para establecer el objetivo. En un contrato alto, su asociación quiere al menos siete trucos.",
+        "Player 1 · Bid high\nBid high to commit the partnership to winning tricks.": "Jugador 1 · Pujar alto\nOferta alta para comprometer la asociación a ganar trucos.",
+        "Player 4 · Play 2♦\nLead the two of diamonds. A low lead can reveal how strong the other players are in that suit.": "Jugador 4 · Jugar 2♦\nLidera el dos de diamantes. Una baja ventaja puede revelar lo fuertes que son los otros jugadores en ese traje.",
+        "Player 1 · Play J♦\nThe jack follows diamonds and takes the lead for now. Remember that the partner sits opposite.": "Jugador 1 · Jugar J♦\nEl gato sigue diamantes y toma la delantera por ahora. Recuerde que el compañero se sienta frente."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1658,7 +1670,11 @@
       "game_logic_rules": "Les partenaires se font face. Une annonce haute engage à prendre au moins sept plis. Si tous passent, évitez les plis. Suivez la couleur. Sans atout. La première équipe à 7 gagne.",
       "game_ui_rules": "Enchérissez pour prendre des plis, ou passez. Si tout le monde passe, visez le moins de plis. Touchez une carte marquée pour la jouer.",
       "tutorial_strings": {
-        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "Les partenaires se font face. Une annonce haute engage à prendre au moins sept plis. Si tous passent, évitez les plis. Suivez la couleur. Sans atout. La première équipe à 7 gagne."
+        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "Les partenaires se font face. Une annonce haute engage à prendre au moins sept plis. Si tous passent, évitez les plis. Suivez la couleur. Sans atout. La première équipe à 7 gagne.",
+        "Use the bidding to set the goal. In a high contract, your partnership wants at least seven tricks.": "Utilisez les enchères pour fixer l'objectif. Dans un contrat élevé, votre partenariat veut au moins sept tours.",
+        "Player 1 · Bid high\nBid high to commit the partnership to winning tricks.": "Joueur 1 · Annoncer haut\nOffrez-vous haut pour engager le partenariat à gagner des tours.",
+        "Player 4 · Play 2♦\nLead the two of diamonds. A low lead can reveal how strong the other players are in that suit.": "Joueur 4 · Jouer 2♦\nDirigez les deux diamants. Une faible avance peut révéler à quel point les autres joueurs sont forts dans ce costume.",
+        "Player 1 · Play J♦\nThe jack follows diamonds and takes the lead for now. Remember that the partner sits opposite.": "Joueur 1 · Jouer J♦\nLe jack suit les diamants et prend la tête pour l'instant. Rappelez-vous que le partenaire est assis en face."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1705,7 +1721,11 @@
       "game_logic_rules": "साथी आमने-सामने बैठते हैं। ऊँची बोली में कम से कम सात बाज़ियाँ लें। सभी पास हों तो बाज़ियाँ बचाएँ। सूट का पालन करें। तुरुप नहीं है। 7 अंक पाने वाली पहली टीम जीतती है।",
       "game_ui_rules": "चालें जीतने के लिए ऊँची बोली लगाएँ या पास करें। अगर सब पास करें, तो कम चालें जीतें। खेलने के लिए हाइलाइट किया पत्ता चुनें।",
       "tutorial_strings": {
-        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "साथी आमने-सामने बैठते हैं। ऊँची बोली में कम से कम सात बाज़ियाँ लें। सभी पास हों तो बाज़ियाँ बचाएँ। सूट का पालन करें। तुरुप नहीं है। 7 अंक पाने वाली पहली टीम जीतती है।"
+        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "साथी आमने-सामने बैठते हैं। ऊँची बोली में कम से कम सात बाज़ियाँ लें। सभी पास हों तो बाज़ियाँ बचाएँ। सूट का पालन करें। तुरुप नहीं है। 7 अंक पाने वाली पहली टीम जीतती है।",
+        "Use the bidding to set the goal. In a high contract, your partnership wants at least seven tricks.": "लक्ष्य निर्धारित करने के लिए बंडल का उपयोग करें। एक उच्च अनुबंध में, आपका साझेदारी कम से कम सात चाल चाहता है।",
+        "Player 1 · Bid high\nBid high to commit the partnership to winning tricks.": "खिलाड़ी 1 · ऊँची बोली\nजीतने के लिए साझेदारी को जोड़ने के लिए उच्च योगदान।",
+        "Player 4 · Play 2♦\nLead the two of diamonds. A low lead can reveal how strong the other players are in that suit.": "खिलाड़ी 4 · 2♦ खेलें\nदो हीरे का नेतृत्व करें। एक कम लीड दिखा सकता है कि अन्य खिलाड़ी इस पोशाक में कितने मजबूत हैं।",
+        "Player 1 · Play J♦\nThe jack follows diamonds and takes the lead for now. Remember that the partner sits opposite.": "खिलाड़ी 1 · J♦ खेलें\nजैक डायमंड का पालन करता है और अब के लिए नेतृत्व लेता है। याद रखें कि साथी इसके विपरीत बैठता है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1752,7 +1772,11 @@
       "game_logic_rules": "Os parceiros sentam-se frente a frente. Uma proposta alta exige sete vazas. Se todos passarem, evita vazas. Segue o naipe. Não há trunfo. Vence a primeira equipa com 7 pontos.",
       "game_ui_rules": "Licite para ganhar vazas ou passe. Se todos passarem, tente fazer menos vazas. Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
-        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "Os parceiros sentam-se frente a frente. Uma proposta alta exige sete vazas. Se todos passarem, evita vazas. Segue o naipe. Não há trunfo. Vence a primeira equipa com 7 pontos."
+        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "Os parceiros sentam-se frente a frente. Uma proposta alta exige sete vazas. Se todos passarem, evita vazas. Segue o naipe. Não há trunfo. Vence a primeira equipa com 7 pontos.",
+        "Use the bidding to set the goal. In a high contract, your partnership wants at least seven tricks.": "Use o lance para definir o objetivo. Em um contrato alto, sua parceria quer pelo menos sete truques.",
+        "Player 1 · Bid high\nBid high to commit the partnership to winning tricks.": "Jogador 1 · Proposta alta\nOferece-se para comprometer a parceria com truques de vitória.",
+        "Player 4 · Play 2♦\nLead the two of diamonds. A low lead can reveal how strong the other players are in that suit.": "Jogador 4 · Jogar 2♦\nConduz os dois de diamantes. Um lead baixo pode revelar como os outros jogadores são fortes naquele fato.",
+        "Player 1 · Play J♦\nThe jack follows diamonds and takes the lead for now. Remember that the partner sits opposite.": "Jogador 1 · Jogar J♦\nO valete segue diamantes e toma a liderança por enquanto. Lembre-se que o parceiro fica em frente."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1799,7 +1823,11 @@
       "game_logic_rules": "对坐为队友。叫高意味着争取至少七墩。若全员跳过，则尽量少拿墩。能跟花色时必须跟。无将牌。先到 7 分的队伍获胜。",
       "game_ui_rules": "叫牌争取多拿墩，或选择过牌。如果所有人过牌，就尽量少拿墩。点击高亮的牌出牌。",
       "tutorial_strings": {
-        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "对坐为队友。叫高意味着争取至少七墩。若全员跳过，则尽量少拿墩。能跟花色时必须跟。无将牌。先到 7 分的队伍获胜。"
+        "Partners sit opposite. A high bid sets a contract to take seven or more tricks. If all pass, take as few tricks as possible. Follow suit. There are no trumps. The first team to 7 points wins.": "对坐为队友。叫高意味着争取至少七墩。若全员跳过，则尽量少拿墩。能跟花色时必须跟。无将牌。先到 7 分的队伍获胜。",
+        "Use the bidding to set the goal. In a high contract, your partnership wants at least seven tricks.": "利用投标来设定目标在高合同中 你们的合伙人至少要七招",
+        "Player 1 · Bid high\nBid high to commit the partnership to winning tricks.": "玩家 1 · 叫高\n高赌把伙伴关系承诺为赢取花招。",
+        "Player 4 · Play 2♦\nLead the two of diamonds. A low lead can reveal how strong the other players are in that suit.": "玩家 4 · 打出 2♦\n引领钻石的两个。低铅能揭示其他球员在那个西装上有多强大",
+        "Player 1 · Play J♦\nThe jack follows diamonds and takes the lead for now. Remember that the partner sits opposite.": "玩家 1 · 打出 J♦\n杰克跟着钻石走 暂时领先记住合伙人坐在对面"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1938,5 +1966,31 @@
       "width": 440
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-swedish_whist"
+  "game_addition_request_id_and_secret": "unpublished-example-swedish_whist",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Use the bidding to set the goal. In a high contract, your partnership wants at least seven tricks.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Bid high\nBid high to commit the partnership to winning tricks.",
+        "move": {
+          "bid": "high"
+        }
+      },
+      {
+        "text": "Player 4 · Play 2♦\nLead the two of diamonds. A low lead can reveal how strong the other players are in that suit.",
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "text": "Player 1 · Play J♦\nThe jack follows diamonds and takes the lead for now. Remember that the partner sits opposite.",
+        "move": {
+          "card": 22
+        }
+      }
+    ]
+  }
 }

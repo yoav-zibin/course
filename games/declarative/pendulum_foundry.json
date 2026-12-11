@@ -5091,7 +5091,11 @@
         "server_choose": "Elige una acción válida."
       },
       "tutorial_strings": {
-        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "Coloca un sello normal o el único pesado y gira ese eje al menos dos vueltas. Cuatro en línea ganan. Si ambos completan línea gana el rival. En bastidor dividido no se cruza el centro."
+        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "Coloca un sello normal o el único pesado y gira ese eje al menos dos vueltas. Cuatro en línea ganan. Si ambos completan línea gana el rival. En bastidor dividido no se cruza el centro.",
+        "After a qualifying spin, make a straight line of four seals in your color. A line for both players favors the opponent.": "Después de una tirada clasificatoria, haz una línea recta de cuatro sellos en tu color. Una línea para ambos jugadores favorece al oponente.",
+        "Player 1 · Start shift\nStart the beginner shift before choosing a seal.": "Jugador 1 · Empezar turno\nComience el cambio de principiante antes de elegir un sello.",
+        "Player 1 · Fit a seal 4 / 3\nFit the first seal into an open socket. Its starting position determines how the shaft can move it.": "Jugador 1 · Colocar sello 4 / 3\nAjuste el primer sello en un enchufe abierto. Su posición de inicio determina cómo el eje puede moverlo.",
+        "Player 1 · Turn shaft 90% ↻\nSpin the shaft and inspect the final arrangement. A spin must complete at least two rotations to qualify.": "Jugador 1 · Girar eje 90% ↻\nGirar el eje e inspeccionar el arreglo final. Una vuelta debe completar al menos dos rotaciones para calificar."
       }
     },
     "fr": {
@@ -5119,7 +5123,11 @@
         "server_choose": "Choisissez une action valide."
       },
       "tutorial_strings": {
-        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "Posez un sceau normal ou votre unique sceau lesté puis faites tourner son axe au moins deux tours. Quatre alignés gagnent. Si les deux joueurs alignent quatre sceaux, l’adversaire gagne. En bâti divisé la ligne reste du même côté."
+        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "Posez un sceau normal ou votre unique sceau lesté puis faites tourner son axe au moins deux tours. Quatre alignés gagnent. Si les deux joueurs alignent quatre sceaux, l’adversaire gagne. En bâti divisé la ligne reste du même côté.",
+        "After a qualifying spin, make a straight line of four seals in your color. A line for both players favors the opponent.": "Après un tour de qualification, faites une ligne droite de quatre sceaux dans votre couleur. Une ligne pour les deux joueurs favorise l'adversaire.",
+        "Player 1 · Start shift\nStart the beginner shift before choosing a seal.": "Joueur 1 · Commencer\nCommencez le changement de débutant avant de choisir un sceau.",
+        "Player 1 · Fit a seal 4 / 3\nFit the first seal into an open socket. Its starting position determines how the shaft can move it.": "Joueur 1 · Placer un sceau 4 / 3\nPlacer le premier joint dans une prise ouverte. Sa position de départ détermine comment l'arbre peut le déplacer.",
+        "Player 1 · Turn shaft 90% ↻\nSpin the shaft and inspect the final arrangement. A spin must complete at least two rotations to qualify.": "Joueur 1 · Tourner l’axe 90% ↻\nTourner l'arbre et inspecter l'arrangement final. Un tour doit compléter au moins deux rotations pour se qualifier."
       }
     },
     "de": {
@@ -5147,7 +5155,11 @@
         "server_choose": "Wähle eine gültige Aktion."
       },
       "tutorial_strings": {
-        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "Setze ein normales oder dein einziges schweres Siegel. Drehe seine Welle mindestens zweimal. Vier in einer Reihe gewinnen. Bei zwei Reihen gewinnt der Gegner. Im geteilten Gestell darf die Reihe die Mitte nicht kreuzen."
+        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "Setze ein normales oder dein einziges schweres Siegel. Drehe seine Welle mindestens zweimal. Vier in einer Reihe gewinnen. Bei zwei Reihen gewinnt der Gegner. Im geteilten Gestell darf die Reihe die Mitte nicht kreuzen.",
+        "After a qualifying spin, make a straight line of four seals in your color. A line for both players favors the opponent.": "Nach einem qualifizierenden Spin, machen Sie eine gerade Linie von vier Siegel in Ihrer Farbe. Eine Linie für beide Spieler begünstigt den Gegner.",
+        "Player 1 · Start shift\nStart the beginner shift before choosing a seal.": "Spieler 1 · Beginnen\nBeginnen Sie die Anfängerschicht, bevor Sie ein Siegel wählen.",
+        "Player 1 · Fit a seal 4 / 3\nFit the first seal into an open socket. Its starting position determines how the shaft can move it.": "Spieler 1 · Siegel einsetzen 4 / 3\nDie erste Dichtung in eine offene Buchse einbauen. Seine Ausgangsposition bestimmt, wie die Welle sie bewegen kann.",
+        "Player 1 · Turn shaft 90% ↻\nSpin the shaft and inspect the final arrangement. A spin must complete at least two rotations to qualify.": "Spieler 1 · Welle drehen 90% ↻\nDrehen Sie den Schaft und inspizieren Sie die endgültige Anordnung. Ein Spin muss mindestens zwei Rotationen zu qualifizieren."
       }
     },
     "pt": {
@@ -5175,7 +5187,11 @@
         "server_choose": "Escolha uma ação válida."
       },
       "tutorial_strings": {
-        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "Coloque um selo comum ou o único pesado e gire o eixo pelo menos duas voltas. Quatro em linha vencem. Se ambos alinharem quatro, o adversário vence. No suporte dividido a linha fica em um lado."
+        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "Coloque um selo comum ou o único pesado e gire o eixo pelo menos duas voltas. Quatro em linha vencem. Se ambos alinharem quatro, o adversário vence. No suporte dividido a linha fica em um lado.",
+        "After a qualifying spin, make a straight line of four seals in your color. A line for both players favors the opponent.": "Depois de uma rotação de qualificação, fazer uma linha reta de quatro selos na sua cor. Uma linha para ambos os jogadores favorece o adversário.",
+        "Player 1 · Start shift\nStart the beginner shift before choosing a seal.": "Jogador 1 · Começar\nComece o turno de iniciante antes de escolher um selo.",
+        "Player 1 · Fit a seal 4 / 3\nFit the first seal into an open socket. Its starting position determines how the shaft can move it.": "Jogador 1 · Colocar selo 4 / 3\nEncaixe o primeiro selo em uma tomada aberta. Sua posição inicial determina como o eixo pode movê-lo.",
+        "Player 1 · Turn shaft 90% ↻\nSpin the shaft and inspect the final arrangement. A spin must complete at least two rotations to qualify.": "Jogador 1 · Girar eixo 90% ↻\nGire o eixo e inspecione o arranjo final. Um giro deve completar pelo menos duas rotações para se qualificar."
       }
     },
     "zh": {
@@ -5203,7 +5219,11 @@
         "server_choose": "请选择有效行动。"
       },
       "tutorial_strings": {
-        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "放置普通印记或唯一的加重印记，把该轴旋转至少两整圈。四枚连线获胜。双方同时连线则对手获胜。分区轴架要求连线位于同侧。"
+        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "放置普通印记或唯一的加重印记，把该轴旋转至少两整圈。四枚连线获胜。双方同时连线则对手获胜。分区轴架要求连线位于同侧。",
+        "After a qualifying spin, make a straight line of four seals in your color. A line for both players favors the opponent.": "测试后, 以您的颜色做成一条直线, 由四条密封组成。 两个玩家的直线都支持对手 。",
+        "Player 1 · Start shift\nStart the beginner shift before choosing a seal.": "玩家 1 · 开工\n开始转换开始后再选择封条 。",
+        "Player 1 · Fit a seal 4 / 3\nFit the first seal into an open socket. Its starting position determines how the shaft can move it.": "玩家 1 · 放置印记 4 / 3\n第一个封条可以装在一个开口的套座。 它的起始位置决定着轴如何移动它。",
+        "Player 1 · Turn shaft 90% ↻\nSpin the shaft and inspect the final arrangement. A spin must complete at least two rotations to qualify.": "玩家 1 · 旋转轴 90% ↻\n旋转轴并检查最后安排。 旋转必须至少完成两次旋转才能符合条件 。"
       }
     },
     "hi": {
@@ -5231,7 +5251,11 @@
         "server_choose": "मान्य चाल चुनें।"
       },
       "tutorial_strings": {
-        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "साधारण या अपनी एक भारी मुहर रखें और उसी अक्ष को कम से कम दो पूरे चक्कर घुमाएँ। चार एक सीध में जीतते हैं। दोनों की पंक्ति बने तो विरोधी जीतेगा। विभाजित ढाँचे में रेखा बीच से नहीं गुजरती।"
+        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "साधारण या अपनी एक भारी मुहर रखें और उसी अक्ष को कम से कम दो पूरे चक्कर घुमाएँ। चार एक सीध में जीतते हैं। दोनों की पंक्ति बने तो विरोधी जीतेगा। विभाजित ढाँचे में रेखा बीच से नहीं गुजरती।",
+        "After a qualifying spin, make a straight line of four seals in your color. A line for both players favors the opponent.": "एक योग्य स्पिन के बाद, अपने रंग में चार सील की एक सीधी रेखा बनाएं। दोनों खिलाड़ियों के लिए एक लाइन विरोधी को पसंद करती है।",
+        "Player 1 · Start shift\nStart the beginner shift before choosing a seal.": "खिलाड़ी 1 · शुरू करें\nएक सील चुनने से पहले शुरुआती स्विच शुरू करें।",
+        "Player 1 · Fit a seal 4 / 3\nFit the first seal into an open socket. Its starting position determines how the shaft can move it.": "खिलाड़ी 1 · मुहर रखें 4 / 3\nपहले सील को एक खुली सॉकेट में फिट करें। इसकी प्रारंभिक स्थिति यह निर्धारित करती है कि कैनवास इसे कैसे स्थानांतरित कर सकता है।",
+        "Player 1 · Turn shaft 90% ↻\nSpin the shaft and inspect the final arrangement. A spin must complete at least two rotations to qualify.": "खिलाड़ी 1 · अक्ष घुमाएँ 90% ↻\nशेफ्ट को घुमाएं और अंतिम व्यवस्था की जांच करें। एक स्पिन को योग्य होने के लिए कम से कम दो मोड़ों को पूरा करना होगा।"
       }
     },
     "ar": {
@@ -5259,8 +5283,44 @@
         "server_choose": "اختر حركة صالحة."
       },
       "tutorial_strings": {
-        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "ضع ختمًا عاديًا أو ختمك الثقيل الوحيد وأدر محوره دورتين كاملتين على الأقل. يفوز صف من أربعة أختام. إذا اكتمل صفان يفوز الخصم. في الحامل المقسوم يبقى الصف على جانب واحد."
+        "Fit one of your nineteen standard seals or your single weighted seal into any open socket. Spin its shaft until it completes at least two full rotations. A half turn at rest reverses the order of the seals. After a qualifying spin, four of your seals in a straight line wins. A line for both players awards victory to your opponent. Open rack allows lines across the middle. Split rack requires all four on one side of the axis. A full rack without a winning line is a draw. Digital spin outcomes use simulated mass and friction.": "ضع ختمًا عاديًا أو ختمك الثقيل الوحيد وأدر محوره دورتين كاملتين على الأقل. يفوز صف من أربعة أختام. إذا اكتمل صفان يفوز الخصم. في الحامل المقسوم يبقى الصف على جانب واحد.",
+        "After a qualifying spin, make a straight line of four seals in your color. A line for both players favors the opponent.": "بعد اللفة المؤهلة ، اصنع خطًا مستقيمًا من أربعة أختام بلونك. خط لكلا اللاعبين يفضل الخصم.",
+        "Player 1 · Start shift\nStart the beginner shift before choosing a seal.": "اللاعب 1 · ابدأ\nبدء التحول المبتدئين قبل اختيار ختم.",
+        "Player 1 · Fit a seal 4 / 3\nFit the first seal into an open socket. Its starting position determines how the shaft can move it.": "اللاعب 1 · ضع الختم 4 / 3\nضع الختم الأول في مقبس مفتوح. يحدد موضع البداية كيف يمكن للعمود تحريكه.",
+        "Player 1 · Turn shaft 90% ↻\nSpin the shaft and inspect the final arrangement. A spin must complete at least two rotations to qualify.": "اللاعب 1 · أدر المحور 90% ↻\nتدور رمح وفحص الترتيب النهائي. يجب أن تدور تدور إكمال اثنين على الأقل من التناوب للتأهل."
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "After a qualifying spin, make a straight line of four seals in your color. A line for both players favors the opponent.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Start shift\nStart the beginner shift before choosing a seal.",
+        "move": {
+          "type": "start",
+          "mode": "beginner",
+          "starter": 0
+        }
+      },
+      {
+        "text": "Player 1 · Fit a seal 4 / 3\nFit the first seal into an open socket. Its starting position determines how the shaft can move it.",
+        "move": {
+          "type": "place",
+          "cell": 17,
+          "heavy": false
+        }
+      },
+      {
+        "text": "Player 1 · Turn shaft 90% ↻\nSpin the shaft and inspect the final arrangement. A spin must complete at least two rotations to qualify.",
+        "move": {
+          "type": "spin",
+          "strength": 90,
+          "direction": 1
+        }
+      }
+    ]
   }
 }

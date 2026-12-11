@@ -2876,7 +2876,11 @@
         "Bid in turn, raising by 10 florins, or pass. The highest bidder pays and takes the item.": "زايدوا بالتناوب، برفع العرض بمقدار 10 فلورين، أو مرّروا. أعلى مزايد يدفع ويأخذ العنصر.",
         "Buildings only score if your estate has a landscape of the same type. Professions score 2 points per matching building. Leftover florins score 1 point per 10.": "المباني لا تسجّل إلا إذا كان في ملكيتك منظر طبيعي من النوع نفسه. المهن تمنح نقطتين لكل مبنى مطابق. الفلورينات المتبقية تمنح نقطة واحدة لكل 10.",
         "How to play The Princes of Florence": "كيفية لعب أمراء فلورنسا",
-        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "سبع جولات. في كل جولة، يُعرض مبنى أو منظر طبيعي أو مهنة في مزاد."
+        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "سبع جولات. في كل جولة، يُعرض مبنى أو منظر طبيعي أو مهنة في مزاد.",
+        "Most prestige after 7 rounds wins.": "أكبر هيبة بعد 7 جولات تفوز.",
+        "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "اللاعب 1 · زايد بمبلغ 10 فلورين. فتح في عشرة فلورين للتنافس على ميزة المزاد دون إنفاق أكثر من اللازم.",
+        "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "اللاعب 2 · زايد بمبلغ 20 فلورين. رفع إلى عشرين للبقاء في الخلاف. يجب على أعلى مزايد دفع ، لذلك رفع الأموال الصفقات للحصول على فرصة للسيطرة على الكثير.",
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "اللاعب 1 · زايد بمبلغ 30 فلورين. أعلى مزايد يدفع ويأخذ العنصر."
       },
       "client_strings": {
         "bid_button": "زايد بمبلغ {amount} فلورين",
@@ -2954,7 +2958,11 @@
         "Bid in turn, raising by 10 florins, or pass. The highest bidder pays and takes the item.": "Bietet abwechselnd und erhöht um 10 Florin, oder passt. Der Höchstbietende zahlt und nimmt den Gegenstand.",
         "Buildings only score if your estate has a landscape of the same type. Professions score 2 points per matching building. Leftover florins score 1 point per 10.": "Gebäude punkten nur, wenn euer Anwesen eine Landschaft desselben Typs hat. Berufe geben 2 Punkte pro passendem Gebäude. Übrige Florin geben 1 Punkt pro 10.",
         "How to play The Princes of Florence": "So spielt man Die Fürsten von Florenz",
-        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "Sieben Runden. In jeder Runde wird ein Gebäude, eine Landschaft oder ein Beruf versteigert."
+        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "Sieben Runden. In jeder Runde wird ein Gebäude, eine Landschaft oder ein Beruf versteigert.",
+        "Most prestige after 7 rounds wins.": "Nach 7 Runden gewinnt, wer das meiste Prestige hat.",
+        "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "Spieler 1 · 10 Florin bieten. Offen bei zehn Florinen, um um die Auktionsvorteile zu konkurrieren, ohne mehr als nötig.",
+        "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "Spieler 2 · 20 Florin bieten. Der Meistbietende muss zahlen, also Geld für die Chance, das Los zu kontrollieren, sammeln.",
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Spieler 1 · 30 Florin bieten. Der Höchstbietende zahlt und nimmt den Gegenstand."
       },
       "client_strings": {
         "bid_button": "{amount} Florin bieten",
@@ -3032,7 +3040,11 @@
         "Bid in turn, raising by 10 florins, or pass. The highest bidder pays and takes the item.": "Puja por turnos, subiendo 10 florines, o pasa. El mayor postor paga y se queda el objeto.",
         "Buildings only score if your estate has a landscape of the same type. Professions score 2 points per matching building. Leftover florins score 1 point per 10.": "Los edificios solo puntúan si tu finca tiene un paisaje del mismo tipo. Las profesiones dan 2 puntos por cada edificio coincidente. Los florines sobrantes dan 1 punto por cada 10.",
         "How to play The Princes of Florence": "Cómo jugar a Los Príncipes de Florencia",
-        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "Siete rondas. En cada ronda se subasta un edificio, un paisaje o una profesión."
+        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "Siete rondas. En cada ronda se subasta un edificio, un paisaje o una profesión.",
+        "Most prestige after 7 rounds wins.": "Gana quien tenga más prestigio tras 7 rondas.",
+        "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "Jugador 1 · Pujar 10 florines. Abierto a diez florines para competir por el beneficio de la subasta sin gastar más de lo necesario.",
+        "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "Jugador 2 · Pujar 20 florines. El mayor postor debe pagar, así que recauda dinero para la oportunidad de controlar el lote.",
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Jugador 1 · Pujar 30 florines. El mayor postor paga y se queda el objeto."
       },
       "client_strings": {
         "bid_button": "Pujar {amount} florines",
@@ -3110,7 +3122,11 @@
         "Bid in turn, raising by 10 florins, or pass. The highest bidder pays and takes the item.": "Enchérissez à tour de rôle, en augmentant de 10 florins, ou passez. Le plus offrant paie et prend l'objet.",
         "Buildings only score if your estate has a landscape of the same type. Professions score 2 points per matching building. Leftover florins score 1 point per 10.": "Les bâtiments ne marquent que si votre domaine possède un paysage du même type. Les professions rapportent 2 points par bâtiment correspondant. Les florins restants rapportent 1 point par tranche de 10.",
         "How to play The Princes of Florence": "Comment jouer aux Princes de Florence",
-        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "Sept manches. À chaque manche, un bâtiment, un paysage ou une profession est mis aux enchères."
+        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "Sept manches. À chaque manche, un bâtiment, un paysage ou une profession est mis aux enchères.",
+        "Most prestige after 7 rounds wins.": "Le plus de prestige après 7 manches gagne.",
+        "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "Joueur 1 · Enchérir 10 florins. Ouvert à dix fleurons pour se battre pour l'avantage de l'enchère sans dépenser plus que nécessaire.",
+        "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "Joueur 2 · Enchérir 20 florins. Le plus offrant doit payer, donc lever des trades d'argent pour la chance de contrôler le lot.",
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Joueur 1 · Enchérir 30 florins. Le plus offrant paie et prend l'objet."
       },
       "client_strings": {
         "bid_button": "Enchérir {amount} florins",
@@ -3188,7 +3204,11 @@
         "Bid in turn, raising by 10 florins, or pass. The highest bidder pays and takes the item.": "बारी-बारी से 10 फ्लोरिन बढ़ाकर बोली लगाएँ, या पास करें। सबसे ऊँची बोली लगाने वाला भुगतान करता है और वस्तु लेता है।",
         "Buildings only score if your estate has a landscape of the same type. Professions score 2 points per matching building. Leftover florins score 1 point per 10.": "भवन तभी अंक देते हैं जब आपकी संपत्ति में उसी प्रकार का परिदृश्य हो। पेशे प्रत्येक मेल खाते भवन पर 2 अंक देते हैं। बचे हुए फ्लोरिन प्रति 10 पर 1 अंक देते हैं।",
         "How to play The Princes of Florence": "फ्लोरेंस के राजकुमार कैसे खेलें",
-        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "सात दौर। प्रत्येक दौर में एक भवन, परिदृश्य या पेशा नीलाम होता है।"
+        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "सात दौर। प्रत्येक दौर में एक भवन, परिदृश्य या पेशा नीलाम होता है।",
+        "Most prestige after 7 rounds wins.": "7 दौर के बाद सबसे ज़्यादा प्रतिष्ठा वाला जीतता है।",
+        "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "खिलाड़ी 1 · 10 फ्लोरिन की बोली लगाएँ. दस मिनट में, जब आप इस बात को समझते हैं कि कामयाबी पाने के लिए मेहनत करना ज़रूरी नहीं है, तो सोचिए कि आप क्या करेंगे ।",
+        "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "खिलाड़ी 2 · 20 फ्लोरिन की बोली लगाएँ. सबसे ऊँची बोली देने के लिए 20 तक पैसा कमाना ज़रूरी है, इसलिए इससे लोगों को अपने काबू में रखने का मौका मिलता है ।",
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "खिलाड़ी 1 · 30 फ्लोरिन की बोली लगाएँ. सबसे ऊँची बोली लगाने वाला भुगतान करता है और वस्तु लेता है।"
       },
       "client_strings": {
         "bid_button": "{amount} फ्लोरिन की बोली लगाएँ",
@@ -3266,7 +3286,11 @@
         "Bid in turn, raising by 10 florins, or pass. The highest bidder pays and takes the item.": "Dê lances por turno, aumentando 10 florins, ou passe. O maior lance paga e fica com o item.",
         "Buildings only score if your estate has a landscape of the same type. Professions score 2 points per matching building. Leftover florins score 1 point per 10.": "Os edifícios só pontuam se sua propriedade tiver uma paisagem do mesmo tipo. As profissões dão 2 pontos por edifício correspondente. Os florins restantes dão 1 ponto por cada 10.",
         "How to play The Princes of Florence": "Como jogar Os Príncipes de Florença",
-        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "Sete rodadas. Em cada rodada, um edifício, uma paisagem ou uma profissão é leiloado."
+        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "Sete rodadas. Em cada rodada, um edifício, uma paisagem ou uma profissão é leiloado.",
+        "Most prestige after 7 rounds wins.": "Mais prestígio após 7 rodadas vence.",
+        "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "Jogador 1 · Dar lance de 10 florins. Abrir em dez florins para competir para o benefício do leilão sem gastar mais do que necessário.",
+        "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "Jogador 2 · Dar lance de 20 florins. Levante para vinte para permanecer em disputa. O licitante mais alto deve pagar, então levantar dinheiro de comércio para a chance de controlar o lote.",
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "Jogador 1 · Dar lance de 30 florins. O maior lance paga e fica com o item."
       },
       "client_strings": {
         "bid_button": "Dar lance de {amount} florins",
@@ -3344,7 +3368,11 @@
         "Bid in turn, raising by 10 florins, or pass. The highest bidder pays and takes the item.": "轮流出价，每次至少提高 10 弗罗林，或跳过。出价最高者付款并获得该物品。",
         "Buildings only score if your estate has a landscape of the same type. Professions score 2 points per matching building. Leftover florins score 1 point per 10.": "建筑只有在你的庄园拥有同类型景观时才得分。职业按每座匹配建筑得 2 分。剩余弗罗林每 10 得 1 分。",
         "How to play The Princes of Florence": "如何玩佛罗伦萨王子",
-        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "共 7 轮。每轮拍卖一件建筑、景观或职业。"
+        "Seven rounds. Each round, one building, landscape or profession is auctioned.": "共 7 轮。每轮拍卖一件建筑、景观或职业。",
+        "Most prestige after 7 rounds wins.": "7 轮后声望最高者获胜。",
+        "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.": "玩家 1 · 出价 10 弗罗林. 开放10弗罗林,以竞争拍卖利益,而无需花费超过必要的开支。",
+        "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.": "玩家 2 · 出价 20 弗罗林. 高价者必须支付,因此为了获得控制货源的机会而募集交易资金。",
+        "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.": "玩家 1 · 出价 30 弗罗林. 出价最高者付款并获得该物品。"
       },
       "client_strings": {
         "bid_button": "出价 {amount} 弗罗林",
@@ -3507,5 +3535,33 @@
       "estate_title": "Estate · {name}"
     },
     "ui_code": "const WORDS = {\"title\": \"The Princes of Florence\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"{name}\", \"round_label\": \"Round {round} of 7\", \"kind_building\": \"Building\", \"kind_landscape\": \"Landscape\", \"kind_profession\": \"Profession\", \"type_chapel\": \"Chapel\", \"type_tower\": \"Tower\", \"type_library\": \"Library\", \"type_workshop\": \"Workshop\", \"item_points\": \"{points} prestige\", \"item_profession\": \"2 prestige per {type} building\", \"current_bid\": \"Current bid: {amount} florins\", \"current_bidder\": \"Highest bidder: {name}\", \"no_bid\": \"No bids yet\", \"bid_button\": \"Bid {amount} florins\", \"pass_button\": \"Pass\", \"player_line\": \"{name}: {florins} florins · {points} prestige\", \"estate_empty\": \"No items yet\", \"item_0\": \"Grand Chapel\", \"item_1\": \"Small Chapel\", \"item_2\": \"High Tower\", \"item_3\": \"Watch Tower\", \"item_4\": \"Great Library\", \"item_5\": \"Reading Room\", \"item_6\": \"Master Workshop\", \"item_7\": \"Craft Workshop\", \"item_8\": \"Rose Garden\", \"item_9\": \"Hill Park\", \"item_10\": \"Marble Courtyard\", \"item_11\": \"River Terrace\", \"item_12\": \"Master Architect\", \"item_13\": \"Famous Painter\", \"item_14\": \"Wise Scholar\", \"item_15\": \"Great Sculptor\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_bid_or_a_pass\": \"send a bid or a pass\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_have_already_passed\": \"you have already passed\", \"server_a_pass_has_no_amount\": \"a pass has no amount\", \"server_raise_the_bid_by_at_least_10\": \"raise the bid by at least 10\", \"server_the_bid_must_be_a_multiple_of_10\": \"the bid must be a multiple of 10\", \"server_you_cannot_afford_that_bid\": \"you cannot afford that bid\", \"bid_amount\": \"Your bid\", \"building_value\": \"{points} prestige with a matching landscape\", \"opening_bid\": \"Opening bid: 10 florins\", \"leading_bid\": \"{name} leads · {amount} florins\", \"short_funds\": \"No affordable raise. Pass to continue.\", \"bid_by\": \"{name} bid {amount} florins.\", \"passed_by\": \"{name} passed.\", \"sold\": \"{name} bought it for {amount} florins.\", \"unsold\": \"Unsold · everyone passed.\", \"final_scores\": \"Final standings\", \"score_line\": \"{florins} florins · {points} prestige\", \"estate_title\": \"Estate · {name}\"};\n\nconst BUILDING_POINTS = [5, 4, 5, 4, 4, 3, 4, 3];\nconst ESTATE_TYPES = ['chapel', 'tower', 'library', 'workshop'];\nconst INK = '#fff7e9';\nconst MUTED = '#e2d0c6';\nconst GOLD = '#ffd18d';\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed ?? message;\n    const v = state.view;\n    const event = message.event;\n    const tap = event?.type === 'tap' ? event.id : null;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = INK) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    if (!v?.estates) {\n      label('status', t('waiting_platform'), 20, 16, 24);\n      return {scene, local_state: {}};\n    }\n\n    const names = state.players.map((p, i) => {\n      const chars = Array.from(p.name || String(i + 1));\n      return chars.length > 14 ? chars.slice(0, 13).join('') + '…' : chars.join('');\n    });\n    const item = id => t('item_' + id);\n    const over = v.over || state.status === 'over';\n    const turn = state.turn_of_player_indices?.[0] ?? v.toMove;\n    const actor = state.acting_for_player_index;\n    const active = !over && !state.replay && state.status === 'ongoing' && actor === turn;\n    const key = state.move_count + ':' + actor;\n    const local = previous?.key === key ? {...previous} : {key, amount: null, estate: previous?.estate ?? null};\n    const inspection = /^estate_(\\d+)$/.exec(tap ?? '');\n    if (inspection && Number(inspection[1]) < names.length) local.estate = Number(inspection[1]);\n    const seat = local.estate ?? actor ?? state.my_player_index ?? turn;\n    const status = over\n      ? v.winners.length === 1 ? t('wins', {name: names[v.winners[0]]}) : t('tie')\n      : active ? t('your_move', {name: names[turn]}) : t('waiting_for', {names: names[turn]});\n    label('status', status, 20, 13, 25, GOLD);\n    label('round', over ? t('over') : t('round_label', {round: v.round, total: 7}), 20, 47, 20, MUTED);\n\n    const last = v.last_action;\n    if (last?.sale) {\n      const {winner, amount} = last.sale;\n      label('settled_item', item(last.item), 20, 81, 19);\n      label('settlement', winner < 0 ? t('unsold') : t('sold', {name: names[winner], amount}), 20, 106, 19, GOLD);\n    } else if (last) {\n      label('last_action', last.action === 'pass' ? t('passed_by', {name: names[last.seat]})\n        : t('bid_by', {name: names[last.seat], amount: last.amount}), 20, 93, 20, MUTED);\n    }\n\n    scene.pieces.push({id: 'lot_panel', type: 'lot', board: 'main', position: {x: 260, y: 212}, actions: []});\n    if (!over && v.item >= 0) {\n      const id = v.item;\n      const kind = id < 8 ? 'building' : id < 12 ? 'landscape' : 'profession';\n      const type = t('type_' + ESTATE_TYPES[id < 8 ? Math.floor(id / 2) : (id - 8) % 4]);\n      const dark = '#2d2029';\n      label('lot', item(id), 27, 151, 27, dark);\n      label('kind', t('kind_' + kind) + ' · ' + type, 27, 185, 20, dark);\n      const rule = kind === 'building' ? t('building_value', {points: BUILDING_POINTS[id]})\n        : kind === 'landscape' ? t('item_points', {points: 3}) : t('item_profession', {type});\n      label('value', rule, 27, 212, 18, dark);\n      label('high_bid', v.bidder < 0 ? t('opening_bid') : t('leading_bid', {name: names[v.bidder], amount: v.bid}),\n        27, 242, 20, dark);\n    } else if (over) {\n      label('final_scores', t('final_scores'), 27, 171, 27, '#2d2029');\n    }\n\n    names.forEach((name, i) => {\n      const y = 288 + i * 36;\n      const highlight = over ? v.winners.includes(i) : i === turn;\n      const color = highlight ? GOLD : MUTED;\n      label('seat_' + i, (highlight ? '▸ ' : '') + name, 20, y, 20, color);\n      label('score_' + i, t('score_line', {florins: v.florins[i], points: v.points[i]}), 237, y, 19, color);\n      if (!over && v.passed[i]) label('passed_' + i, '×', 215, y, 20, MUTED);\n      label('estate_arrow_' + i, seat === i ? '▾' : '›', 493, y, 20, color);\n      if (seat !== i) scene.targets.push({id: 'estate_' + i, board: 'main', position: {x: 260, y: y + 15},\n        hit_area: {x: -248, y: -17, width: 496, height: 34}, color: '#00000000',\n        aria_label: t('estate_title', {name})});\n    });\n\n    label('estate_title', t('estate_title', {name: names[seat]}), 20, 440, 20, GOLD);\n    const estate = v.estates[seat] ?? [];\n    if (!estate.length) label('empty', t('estate_empty'), 20, 466, 19, MUTED);\n    estate.forEach((id, i) => label('owned_' + id, item(id), 20 + (i % 2) * 255,\n      466 + Math.floor(i / 2) * 23, 18));\n\n    let makeMove;\n    if (active) {\n      const min = v.bid + 10;\n      const max = v.florins[actor];\n      if (min <= max) {\n        if (event?.type === 'change' && event.id === 'amount' && Number.isFinite(event.value)) {\n          local.amount = Math.max(min, Math.min(max, Math.floor(event.value / 10) * 10));\n        }\n        const amount = local.amount ?? min;\n        if (min < max) scene.controls.push({id: 'amount', kind: 'number', label: t('bid_amount'), value: amount, min, max, step: 10});\n        scene.controls.push({id: 'bid', kind: 'button', label: t('bid_button', {amount})});\n        if (tap === 'bid') makeMove = {action: 'bid', amount};\n      } else {\n        label('short_funds', t('short_funds'), 27, 264, 17, '#2d2029');\n      }\n      scene.controls.push({id: 'pass', kind: 'button', label: t('pass_button')});\n      if (tap === 'pass') makeMove = {action: 'pass', amount: 0};\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Most prestige after 7 rounds wins."
+      },
+      {
+        "text": "Player 1 · Bid 10 florins. Open at ten florins to compete for the auction benefit without spending more than necessary.",
+        "move": {
+          "action": "bid",
+          "amount": 10
+        }
+      },
+      {
+        "text": "Player 2 · Bid 20 florins. Raise to twenty to remain in contention. The highest bidder must pay, so raising trades money for the chance to control the lot.",
+        "move": {
+          "action": "bid",
+          "amount": 20
+        }
+      },
+      {
+        "text": "Player 1 · Bid 30 florins. The highest bidder pays and takes the item.",
+        "move": {
+          "action": "bid",
+          "amount": 30
+        }
+      }
+    ]
   }
 }

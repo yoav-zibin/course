@@ -1366,7 +1366,11 @@
       "game_ui_rules": "في دورك اختر زر الشراء أو البيع المميّز لتداول سهم واحد بالسعر المعروض، أو اختر التمرير. تحتاج إلى نقد كافٍ للشراء وإلى سهم من النوع نفسه للبيع. تتغيّر الأسعار بعد أن يلعب الجميع. تُبيّن الأرقام المسبوقة بإشارة آخر تغيّرات الأسعار. القيمة الإجمالية هي مجموع النقد والقيمة الحالية لأسهمك. بعد ست جولات يفوز صاحب أعلى قيمة، وإذا تساوى أكثر من لاعب في أعلى قيمة تنتهي المباراة بالتعادل.",
       "tutorial_strings": {
         "A stock-market version of Stock Ticker: buy and sell shares as prices move and finish the richest.": "نسخة سوق الأسهم من Stock Ticker: اشترِ وبع الأسهم مع تغير الأسعار وانهِ اللعبة كأغنى لاعب.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "بعد الجولة الأخيرة يفوز من يملك أكثر نقد مع الأسهم بالسعر الحالي؛ وفي التعادل يتشارك اللاعبون الفوز.",
+        "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "اللاعب 1 · اشترِ السهم 1 بسعر 10. اشتر سهم واحد بسعر عشرة. سينخفض رصيدك، ولكن يمكن أن تكتسب السهم قيمة إذا ارتفع سعره.",
+        "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "اللاعب 2 · اشترِ السهم 1 بسعر 10. لاعب آخر يشتري نفس الأسهم. قارن السعر التالي مع سعر الشراء قبل أن تقرر ما إذا كنت ستحتفظ أو تبيع.",
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "اللاعب 1 · اشترِ السهم 1 بسعر 8. تبدأ ثلاثة أسهم بسعر 10 ولدى كل لاعب 30 نقدًا."
       },
       "client_strings": {
         "buy_stock": "اشترِ السهم {stock} بسعر {price}",
@@ -1419,7 +1423,11 @@
       "game_ui_rules": "Wähle in deinem Zug die hervorgehobene Schaltfläche Kaufen oder Verkaufen, um eine Aktie zum angezeigten Kurs zu handeln, oder wähle Passen. Zum Kaufen brauchst du ausreichend Bargeld, zum Verkaufen eine Aktie der Sorte. Sobald alle am Zug waren, ändern sich die Kurse. Zahlen mit Vorzeichen zeigen die letzten Kursänderungen. Der Gesamtwert ist dein Bargeld plus der aktuelle Wert deiner Aktien. Nach sechs Runden gewinnt der höchste Gesamtwert. Bei gleichem Höchstwert gibt es ein Unentschieden.",
       "tutorial_strings": {
         "A stock-market version of Stock Ticker: buy and sell shares as prices move and finish the richest.": "Eine Börsenversion von Stock Ticker: Kaufe und verkaufe Aktien, während sich die Kurse ändern, und beende das Spiel als Reichster.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "Nach der letzten Runde gewinnt, wer das meiste Bargeld plus Aktien zum aktuellen Kurs hat; bei Gleichstand teilen sich die Spieler den Sieg.",
+        "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "Spieler 1 · Aktie 1 für 10 kaufen. Kaufen Sie eine Aktie zu zehn. Ihr Bargeld fällt, aber die Aktie kann Wert gewinnen, wenn ihr Preis steigt.",
+        "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "Spieler 2 · Aktie 1 für 10 kaufen. Ein anderer Spieler kauft den gleichen Aktienbestand. Vergleichen Sie den nächsten Preis mit dem Kaufpreis, bevor Sie entscheiden, ob Sie halten oder verkaufen.",
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Spieler 1 · Aktie 1 für 8 kaufen. Drei Aktien starten bei Kurs 10 und jeder Spieler hat 30 Bargeld."
       },
       "client_strings": {
         "buy_stock": "Aktie {stock} für {price} kaufen",
@@ -1472,7 +1480,11 @@
       "game_ui_rules": "En tu turno, pulsa Comprar o Vender si el botón está resaltado para negociar una acción al precio indicado, o pulsa Pasar. Para comprar necesitas efectivo suficiente y para vender debes tener una acción de ese tipo. Los precios cambian cuando todos han jugado. Los números con signo indican las últimas variaciones. El valor suma el efectivo y el valor actual de todas tus acciones. Gana quien tenga el mayor valor al cabo de seis rondas; si varios igualan ese valor, empatan.",
       "tutorial_strings": {
         "A stock-market version of Stock Ticker: buy and sell shares as prices move and finish the richest.": "Una versión bursátil de Stock Ticker: compra y vende acciones mientras cambian los precios y termina siendo el más rico.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "Tras la última ronda gana quien tenga más efectivo más acciones a precio actual; los empates comparten la victoria.",
+        "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "Jugador 1 · Comprar acción 1 por 10. Compra una acción a diez. Tu efectivo cae, pero la acción puede ganar valor si su precio sube.",
+        "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "Jugador 2 · Comprar acción 1 por 10. Otro jugador compra la misma acción. Compare el siguiente precio con el precio de compra antes de decidir si mantener o vender.",
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Jugador 1 · Comprar acción 1 por 8. Tres acciones empiezan a precio 10 y cada jugador tiene 30 de efectivo."
       },
       "client_strings": {
         "buy_stock": "Comprar acción {stock} por {price}",
@@ -1525,7 +1537,11 @@
       "game_ui_rules": "À votre tour, choisissez Acheter ou Vendre si le bouton est mis en évidence pour échanger une action au prix affiché, ou choisissez Passer. Pour acheter, il faut assez d’argent. Pour vendre, il faut posséder une action du titre. Les cours changent quand tout le monde a joué. Les nombres signés indiquent les dernières variations. La valeur totale est la somme de l’argent et de la valeur actuelle de vos actions. Après six manches, la valeur la plus élevée l’emporte. Les meilleurs scores identiques sont ex æquo.",
       "tutorial_strings": {
         "A stock-market version of Stock Ticker: buy and sell shares as prices move and finish the richest.": "Une version bourse de Stock Ticker : achetez et vendez des actions au gré des cours et finissez le plus riche.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "Après la dernière manche, le joueur avec le plus d'argent plus les actions au cours actuel gagne ; les égalités partagent la victoire.",
+        "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "Joueur 1 · Acheter l'action 1 à 10. Achetez une part à dix. Votre argent chute, mais l'action peut gagner en valeur si son prix augmente.",
+        "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "Joueur 2 · Acheter l'action 1 à 10. Un autre joueur achète le même stock. Comparez le prix suivant avec le prix d'achat avant de décider s'il faut tenir ou vendre.",
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Joueur 1 · Acheter l'action 1 à 8. Trois actions démarrent au cours de 10 et chaque joueur a 30 d'argent."
       },
       "client_strings": {
         "buy_stock": "Acheter l'action {stock} à {price}",
@@ -1578,7 +1594,11 @@
       "game_ui_rules": "अपनी बारी पर दिखाई गई कीमत पर एक शेयर का सौदा करने के लिए हाइलाइट किया गया खरीदें या बेचें बटन चुनें, या पास करें। खरीदने के लिए पर्याप्त नकद चाहिए और बेचने के लिए उस स्टॉक का एक शेयर होना चाहिए। सभी के खेलने के बाद भाव बदलते हैं। चिह्न वाली संख्याएँ भाव में पिछला बदलाव दिखाती हैं। कुल मूल्य में नकद और आपके शेयरों का मौजूदा मूल्य जुड़ता है। छह दौर के बाद सबसे अधिक कुल मूल्य वाला खिलाड़ी जीतता है। बराबर अधिकतम मूल्य पर मुकाबला बराबरी पर छूटता है।",
       "tutorial_strings": {
         "A stock-market version of Stock Ticker: buy and sell shares as prices move and finish the richest.": "Stock Ticker का शेयर-बाज़ार संस्करण: क़ीमतें बदलते ही शेयर खरीदें-बेचें और सबसे अमीर बनकर ख़त्म करें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "आख़िरी राउंड के बाद सबसे ज़्यादा नकद और मौजूदा क़ीमत पर शेयरों वाला खिलाड़ी जीतता है; बराबरी पर जीत साझा होती है।",
+        "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "खिलाड़ी 1 · 10 में शेयर 1 खरीदें. दस में से एक को खरीद लीजिए ।",
+        "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "खिलाड़ी 2 · 10 में शेयर 1 खरीदें. एक और खिलाड़ी एक ही पैसा खरीदता है ।",
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "खिलाड़ी 1 · 8 में शेयर 1 खरीदें. तीन शेयर 10 की क़ीमत से शुरू होते हैं और हर खिलाड़ी के पास 30 नकद है।"
       },
       "client_strings": {
         "buy_stock": "{price} में शेयर {stock} खरीदें",
@@ -1631,7 +1651,11 @@
       "game_ui_rules": "Na sua vez, escolha Comprar ou Vender se o botão estiver destacado para negociar uma ação pelo preço indicado, ou escolha Passar. Para comprar, você precisa de saldo suficiente. Para vender, precisa ter uma ação desse tipo. Os preços mudam depois que todos jogam. Os números com sinal indicam as últimas variações. O valor é a soma do saldo com o valor atual de todas as suas ações. Após seis rodadas, vence quem tem o maior valor. Valores máximos iguais dão empate.",
       "tutorial_strings": {
         "A stock-market version of Stock Ticker: buy and sell shares as prices move and finish the richest.": "Uma versão de bolsa de Stock Ticker: compre e venda ações à medida que os preços mudam e termine como o mais rico.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "Após a última ronda ganha quem tiver mais dinheiro mais ações ao preço atual; os empates partilham a vitória.",
+        "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "Jogador 1 · Comprar ação 1 por 10. Compre uma ação a dez. O seu dinheiro cai, mas a ação pode ganhar valor se o seu preço subir.",
+        "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "Jogador 2 · Comprar ação 1 por 10. Outro jogador compra o mesmo estoque. Compare o próximo preço com o preço de compra antes de decidir se deter ou vender.",
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "Jogador 1 · Comprar ação 1 por 8. Três ações começam ao preço 10 e cada jogador tem 30 de dinheiro."
       },
       "client_strings": {
         "buy_stock": "Comprar ação {stock} por {price}",
@@ -1684,7 +1708,11 @@
       "game_ui_rules": "轮到你时，点按高亮的“买入”或“卖出”按钮，按标价交易一股，也可以选择“跳过”。买入需要足够的现金，卖出需要持有该股票。所有玩家行动后，价格就会变动。带符号的数字表示最近一次涨跌。总值是现金加上所持股票的当前市值。六轮后总值最高者获胜，最高总值相同则并列。",
       "tutorial_strings": {
         "A stock-market version of Stock Ticker: buy and sell shares as prices move and finish the richest.": "Stock Ticker的股市版：随股价变动买卖股票，最终成为最富有的人。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "After the last round the player with the most cash plus shares at current prices wins; ties share the win.": "最后一轮后，现金加按当前股价计算的股份最多的玩家获胜；平局时共同获胜。",
+        "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.": "玩家 1 · 以 10 买入股票 1. 10点买一股,你现金跌了,但如果价格上涨,股价会增加价值",
+        "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.": "玩家 2 · 以 10 买入股票 1. 其它玩家购买同样的股票。 在决定持有还是出售之前, 比较下一张价格与购买价格 。",
+        "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.": "玩家 1 · 以 8 买入股票 1. 三只股票起始价格为10，每位玩家有30现金。"
       },
       "client_strings": {
         "buy_stock": "以 {price} 买入股票 {stock}",
@@ -1731,5 +1759,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-stock_ticker"
+  "game_addition_request_id_and_secret": "unpublished-example-stock_ticker",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "After the last round the player with the most cash plus shares at current prices wins; ties share the win."
+      },
+      {
+        "text": "Player 1 · Buy stock 1 for 10. Buy one share at ten. Your cash falls, but the share can gain value if its price rises.",
+        "move": {
+          "buy": 0
+        }
+      },
+      {
+        "text": "Player 2 · Buy stock 1 for 10. Another player buys the same stock. Compare the next price with the purchase price before deciding whether to hold or sell.",
+        "move": {
+          "buy": 0
+        }
+      },
+      {
+        "text": "Player 1 · Buy stock 1 for 8. Three stocks start at price 10 and each player has 30 cash.",
+        "move": {
+          "buy": 0
+        }
+      }
+    ]
+  }
 }

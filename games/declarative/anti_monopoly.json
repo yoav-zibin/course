@@ -1385,7 +1385,11 @@
       "game_ui_rules": "ارمِ النرد عندما يحين دورك. إذا استطعت شراء العقار الذي وصلت إليه، فاختر الشراء أو التخطي. تعرض كل خانة السعر والإيجار ورمز المالك إن كان العقار مباعًا والقطع الموجودة فيها. طابق الرموز وأرقام القطع مع أسماء اللاعبين في جدول الثروة. تظهر آخر رمية والدفعة فوق الخانات. يعرض الجدول النهائي النقد وقيمة العقارات والمجموع.",
       "tutorial_strings": {
         "A property-trading version of Anti-Monopoly: roll, buy properties, collect rent and finish the richest.": "نسخة تداول عقارات من Anti-Monopoly: ارمِ النرد واشترِ الملكيات وحصّل الإيجارات وانهِ اللعبة كأغنى لاعب.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "الانتهاء مع أعلى صافي القيمة. شراء الأراضي يمكن أن تحول زيارة الخصم في المستقبل إلى الإيجار.",
+        "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "لفة للانتقال من الكثير البداية. يموت يرسل لك إلى الممتلكات غير المملوكة، لذلك تحصل على قرار الشراء.",
+        "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "اشتري الكثير. يترك المال رصيدك الآن ، لكن العقار له قيمة ويمكنه تحصيل الإيجار.",
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "اللاعب الآخر يتدحرج على الممتلكات الخاصة بك. مشاهدة اثنين من الأرصدة النقدية لمعرفة من يدفع ومن الذي يجمع."
       },
       "client_strings": {
         "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
@@ -1432,7 +1436,11 @@
       "game_ui_rules": "Würfle, wenn dein Zug angezeigt wird. Kannst du das erreichte Grundstück kaufen, wähle Kaufen oder Passen. Jedes Feld zeigt Preis und Miete, bei verkauften Grundstücken das Kürzel des Besitzers und die anwesenden Spielfiguren. Kürzel und Figurennummern stehen in der Vermögenstabelle. Der letzte Wurf und die Zahlung stehen über den Feldern. Die Schlusstabelle zeigt Bargeld, Grundstückswert und Gesamtvermögen.",
       "tutorial_strings": {
         "A property-trading version of Anti-Monopoly: roll, buy properties, collect rent and finish the richest.": "Eine Immobilienhandels-Version von Anti-Monopoly: Würfle, kaufe Grundstücke, kassiere Mieten und beende das Spiel als Reichster.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "Beenden Sie mit dem höchsten Nettowert. Land kaufen kann einen zukünftigen Besuch eines Gegners in Miete verwandeln.",
+        "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "Roll, um vom Startplatz zu bewegen. Der Stempel sendet Sie zu einem nicht gehörenden Grundstück, so dass Sie eine Kaufentscheidung erhalten.",
+        "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "Kaufen Sie das Los. Bargeld verlässt jetzt Ihr Guthaben, aber die Immobilie hat Wert und kann Miete sammeln.",
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "Der andere Spieler rollt auf Ihr Grundstück. Beobachten Sie die beiden Bargeldsalden, um zu sehen, wer zahlt und wer sammelt."
       },
       "client_strings": {
         "replay": "Zug {index} von {total} · nur Ansicht",
@@ -1479,7 +1487,11 @@
       "game_ui_rules": "Tira cuando aparezca tu turno. Si puedes comprar la propiedad donde caíste, elige Comprar o Pasar. Cada casilla muestra el precio y el alquiler, el identificador del dueño si está vendida y las fichas presentes. Busca esos identificadores y números en la tabla de patrimonio. La última tirada y el pago aparecen sobre las propiedades. La tabla final muestra el efectivo, el valor de las propiedades y el total.",
       "tutorial_strings": {
         "A property-trading version of Anti-Monopoly: roll, buy properties, collect rent and finish the richest.": "Una versión de compraventa de propiedades de Anti-Monopoly: tira, compra propiedades, cobra alquileres y termina siendo el más rico.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "Terminar con el mayor valor neto. Comprar tierra puede convertir la visita de un futuro oponente en alquiler.",
+        "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "El dado te envía a una propiedad sin propiedad, así que tienes una decisión de compra.",
+        "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "Comprar el lote. El efectivo deja su saldo ahora, pero la propiedad tiene valor y puede cobrar el alquiler.",
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "El otro jugador rueda en su propiedad. Observe los dos saldos de efectivo para ver quién paga y quién cobra."
       },
       "client_strings": {
         "replay": "Viendo la jugada {index} de {total} · solo lectura",
@@ -1526,7 +1538,11 @@
       "game_ui_rules": "Lancez le dé quand votre tour est indiqué. Si vous pouvez acheter la propriété, choisissez Acheter ou Passer. Chaque case indique le prix, le loyer, le numéro du propriétaire si elle est vendue et les pions présents. Retrouvez les numéros des joueurs dans le tableau du patrimoine. Le dernier lancer et le paiement figurent au-dessus des cases. Le tableau final indique les liquidités, la valeur des biens et le total.",
       "tutorial_strings": {
         "A property-trading version of Anti-Monopoly: roll, buy properties, collect rent and finish the richest.": "Une version commerce immobilier de Anti-Monopoly : lancez, achetez des propriétés, percevez des loyers et finissez le plus riche.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "Terminer avec la plus haute valeur nette. Acheter un terrain peut transformer la visite d'un futur adversaire en loyer.",
+        "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "Le die vous envoie à un bien inhabité, donc vous avez une décision d'achat.",
+        "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "Achetez le lot. L'argent liquide quitte votre solde maintenant, mais la propriété a de la valeur et peut percevoir un loyer.",
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "L'autre joueur roule sur votre propriété. Regardez les deux soldes de trésorerie pour voir qui paie et qui perçoit."
       },
       "client_strings": {
         "replay": "Coup {index} sur {total} · lecture seule",
@@ -1573,7 +1589,11 @@
       "game_ui_rules": "अपनी बारी दिखने पर पासा फेंकें। जिस संपत्ति पर पहुँचे हैं उसे खरीद सकते हैं तो खरीदें या छोड़ें चुनें। हर खाने में कीमत, किराया, बेची गई संपत्ति के मालिक का संकेत और वहाँ मौजूद गोटियाँ दिखती हैं। खिलाड़ी के संकेत और गोटी संख्या संपत्ति तालिका में देखें। पिछला पासा और भुगतान खानों के ऊपर दिखते हैं। अंतिम तालिका नकद, संपत्ति मूल्य और कुल संपत्ति दिखाती है।",
       "tutorial_strings": {
         "A property-trading version of Anti-Monopoly: roll, buy properties, collect rent and finish the richest.": "Anti-Monopoly का संपत्ति-व्यापार संस्करण: पासा फेंकें, संपत्तियाँ खरीदें, किराया वसूलें और सबसे अमीर बनकर ख़त्म करें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "उच्चजाल के लायक खत्म हो जाओ. ज़मीन खरीदने वाला एक भविष्य विरोधी की यात्रा को किराए पर कर सकता है.",
+        "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "शुरू करने के लिए बहुत से हिलाने की कोशिश करें. मौत आपको एक अज्ञात संपत्ति के लिए भेजता है, इसलिए आपको एक खरीद का निर्णय मिलता है.",
+        "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "बहुत ज्यादा खरीद लो. कैश आपके संतुलन छोड़, लेकिन संपत्ति मूल्य है और किराए ले सकते हैं.",
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "दूसरे खिलाड़ी अपनी संपत्ति पर पाँसा डालते हैं. ध्यान से देखें कि कौन भुगतान करता और जमा करता है."
       },
       "client_strings": {
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
@@ -1620,7 +1640,11 @@
       "game_ui_rules": "Lance o dado quando for a sua vez. Se puder comprar a propriedade onde parou, escolha Comprar ou Passar. Cada casa mostra o preço, o aluguel, o identificador do dono se estiver vendida e os peões presentes. Confira os identificadores e números dos peões na tabela de patrimônio. A última jogada e o pagamento aparecem acima das casas. A tabela final mostra dinheiro, valor dos imóveis e patrimônio total.",
       "tutorial_strings": {
         "A property-trading version of Anti-Monopoly: roll, buy properties, collect rent and finish the richest.": "Uma versão de negociação de propriedades de Anti-Monopoly: lance, compre propriedades, cobre rendas e termine como o mais rico.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "Termine com o maior valor líquido. Comprando terra pode transformar a visita de um futuro oponente em aluguel.",
+        "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "A morte manda-te para uma propriedade desproporcionada, por isso tens uma decisão de compra.",
+        "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "Compre o lote. O dinheiro deixa o seu saldo agora, mas a propriedade tem valor e pode coletar aluguel.",
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "O outro jogador rola em sua propriedade. Assista aos dois saldos de caixa para ver quem paga e quem cobra."
       },
       "client_strings": {
         "replay": "A ver a jogada {index} de {total} · só leitura",
@@ -1667,7 +1691,11 @@
       "game_ui_rules": "轮到你时掷骰子。若可以买下落脚的地产，可选择购买或跳过。每格显示价格和租金、已售地产的业主编号，以及停留在这里的棋子。可在资产表中查看编号对应的玩家。最近的掷骰结果和付款显示在地产上方。最终表格列出现金、地产价值和资产总额。",
       "tutorial_strings": {
         "A property-trading version of Anti-Monopoly: roll, buy properties, collect rent and finish the richest.": "Anti-Monopoly的地产交易版：掷骰、购买地产、收取租金，最终成为最富有的人。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent.": "买地可以让未来的对手 将访问变成房租",
+        "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.": "滚动从起点移动。 死亡会把你送到一个未拥有的财产, 所以你得到一个购买决定。",
+        "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.": "现金现在留下你的余额,但财产有价值,可以收取租金。",
+        "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.": "其它玩家滚到你的财产上。 注意两个现金余额, 看看谁付账谁收账。"
       },
       "client_strings": {
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
@@ -1708,5 +1736,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-anti_monopoly"
+  "game_addition_request_id_and_secret": "unpublished-example-anti_monopoly",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish with the highest net worth. Buying land can turn a future opponent's visit into rent."
+      },
+      {
+        "text": "Roll to move from the starting lot. The die sends you to an unowned property, so you get a buying decision.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Buy the lot. Cash leaves your balance now, but the property has value and can collect rent.",
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "text": "The other player rolls onto your property. Watch the two cash balances to see who pays and who collects.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

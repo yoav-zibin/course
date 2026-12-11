@@ -2741,7 +2741,11 @@
         "How to play": "Cómo jugar",
         "The board starts full except the centre. White moves first: a man steps forward only, straight or diagonally, one point along a line.": "El tablero empieza lleno excepto el centro. Las blancas mueven primero: un peón avanza solo hacia adelante, recto o en diagonal, un punto por una línea.",
         "Captures are leaps over an enemy piece to the empty point beyond, in any direction, and they are compulsory: you must take the line that captures the most pieces, leaping on with the same piece until it is done.": "Las capturas son saltos sobre una pieza enemiga hasta el punto vacío siguiente, en cualquier dirección, y son obligatorias: debes tomar la línea que capture más piezas, saltando con la misma pieza hasta terminarla.",
-        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "Un peón que termina su jugada en la última fila se convierte en Mulá, que vuela cualquier distancia por una línea y captura desde lejos. Captura todas las piezas enemigas, o deja a tu rival sin jugada, para ganar."
+        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "Un peón que termina su jugada en la última fila se convierte en Mulá, que vuela cualquier distancia por una línea y captura desde lejos. Captura todas las piezas enemigas, o deja a tu rival sin jugada, para ganar.",
+        "Capture every enemy piece, or leave your opponent no move, to win.": "Captura todas las piezas enemigas, o deja a tu rival sin jugada, para ganar.",
+        "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "Jugador 1 · Seleccionar pieza en b4 → Mover a c3. Entra en la única abertura central para mover las piezas. Revisa el cuadrado más allá de tu pieza antes de comprometerte. Blancas 12 · Negras 12.",
+        "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "Jugador 2 · Seleccionar pieza en d2 → Salta a b4. El hombre opuesto puede saltar sobre la pieza avanzada. El punto de aterrizaje vacío hace de esto una captura. Blancas 11 · Negras 12.",
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Seleccionar pieza en a5 → Salta a c3. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2792,7 +2796,11 @@
         "How to play": "Comment jouer",
         "The board starts full except the centre. White moves first: a man steps forward only, straight or diagonally, one point along a line.": "Le plateau commence plein, sauf le centre. Les Blancs jouent en premier : un pion n'avance que vers l'avant, tout droit ou en diagonale, d'un point le long d'une ligne.",
         "Captures are leaps over an enemy piece to the empty point beyond, in any direction, and they are compulsory: you must take the line that captures the most pieces, leaping on with the same piece until it is done.": "Les prises sont des sauts par-dessus une pièce adverse jusqu'au point libre situé juste au-delà, dans n'importe quelle direction, et elles sont obligatoires : vous devez prendre la ligne qui capture le plus de pièces, en sautant avec la même pièce jusqu'au bout.",
-        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "Un pion qui termine son coup sur la dernière rangée devient un Mullah, qui vole de n'importe quelle distance le long d'une ligne et prend de loin. Prenez toutes les pièces adverses, ou laissez votre adversaire sans coup, pour gagner."
+        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "Un pion qui termine son coup sur la dernière rangée devient un Mullah, qui vole de n'importe quelle distance le long d'une ligne et prend de loin. Prenez toutes les pièces adverses, ou laissez votre adversaire sans coup, pour gagner.",
+        "Capture every enemy piece, or leave your opponent no move, to win.": "Prenez toutes les pièces adverses, ou laissez votre adversaire sans coup, pour gagner.",
+        "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "Joueur 1 · Choisir la pièce en b4 → Déplacer en c3. Entrez dans la seule ouverture centrale pour faire bouger les pièces. Vérifiez le carré au-delà de votre pièce avant de vous engager. Blancs 12 · Noirs 12.",
+        "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "Joueur 2 · Choisir la pièce en d2 → Sauter en b4. L'homme adverse peut sauter sur la pièce avancée. Le point d'atterrissage vide fait de cela une capture. Blancs 11 · Noirs 12.",
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Choisir la pièce en a5 → Sauter en c3. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2843,7 +2851,11 @@
         "How to play": "So wird gespielt",
         "The board starts full except the centre. White moves first: a man steps forward only, straight or diagonally, one point along a line.": "Das Brett ist am Anfang voll bis auf die Mitte. Weiß zieht zuerst: Ein Stein zieht nur vorwärts, gerade oder diagonal, einen Punkt entlang einer Linie.",
         "Captures are leaps over an enemy piece to the empty point beyond, in any direction, and they are compulsory: you must take the line that captures the most pieces, leaping on with the same piece until it is done.": "Schlagen heißt, über einen gegnerischen Stein auf den leeren Punkt direkt dahinter zu springen, in beliebiger Richtung, und es ist Pflicht: Du musst die Linie nehmen, die die meisten Steine schlägt, und mit demselben Stein weiterspringen, bis sie zu Ende ist.",
-        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "Ein Stein, der seinen Zug auf der letzten Reihe beendet, wird zum Mullah, der beliebig weit entlang einer Linie fliegt und aus der Ferne schlägt. Schlage alle gegnerischen Steine oder lasse deinen Gegner ohne Zug zurück, um zu gewinnen."
+        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "Ein Stein, der seinen Zug auf der letzten Reihe beendet, wird zum Mullah, der beliebig weit entlang einer Linie fliegt und aus der Ferne schlägt. Schlage alle gegnerischen Steine oder lasse deinen Gegner ohne Zug zurück, um zu gewinnen.",
+        "Capture every enemy piece, or leave your opponent no move, to win.": "Schlage alle gegnerischen Steine oder lasse deinen Gegner ohne Zug zurück, um zu gewinnen.",
+        "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "Spieler 1 · Figur auf b4 auswählen → Nach c3 ziehen. Treten Sie in die einzige zentrale Öffnung, um die Stücke in Bewegung zu bringen. Überprüfen Sie das Quadrat über Ihr Stück vor dem Begehen. Weiß 12 · Schwarz 12.",
+        "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "Spieler 2 · Figur auf d2 auswählen → Nach b4 springen. Der gegnerische Mann kann über das fortgeschrittene Stück springen. Weiß 11 · Schwarz 12.",
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Figur auf a5 auswählen → Nach c3 springen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2894,7 +2906,11 @@
         "How to play": "Como jogar",
         "The board starts full except the centre. White moves first: a man steps forward only, straight or diagonally, one point along a line.": "O tabuleiro começa cheio, exceto o centro. As brancas jogam primeiro: um peão só avança para a frente, reto ou na diagonal, um ponto por uma linha.",
         "Captures are leaps over an enemy piece to the empty point beyond, in any direction, and they are compulsory: you must take the line that captures the most pieces, leaping on with the same piece until it is done.": "As capturas são saltos sobre uma peça inimiga até o ponto vazio logo além, em qualquer direção, e são obrigatórias: você deve pegar a linha que captura mais peças, saltando com a mesma peça até ela terminar.",
-        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "Um peão que termina sua jogada na última fileira vira um Mulá, que voa qualquer distância por uma linha e captura de longe. Capture todas as peças inimigas, ou deixe seu oponente sem jogada, para vencer."
+        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "Um peão que termina sua jogada na última fileira vira um Mulá, que voa qualquer distância por uma linha e captura de longe. Capture todas as peças inimigas, ou deixe seu oponente sem jogada, para vencer.",
+        "Capture every enemy piece, or leave your opponent no move, to win.": "Capture todas as peças inimigas, ou deixe seu oponente sem jogada, para vencer.",
+        "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "Jogador 1 · Selecionar peça em b4 → Mover para c3. Entre na única abertura central para mover as peças. Verifique o quadrado além da peça antes de cometer. Brancas 12 · Pretas 12.",
+        "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "Jogador 2 · Selecionar peça em d2 → Saltar para b4. O homem oposto pode saltar sobre a peça avançada. O ponto de aterragem vazio faz com que isto seja uma captura. Brancas 11 · Pretas 12.",
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Selecionar peça em a5 → Saltar para c3. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2945,7 +2961,11 @@
         "How to play": "玩法说明",
         "The board starts full except the centre. White moves first: a man steps forward only, straight or diagonally, one point along a line.": "开局时棋盘除中心外全部占满。白方先行：兵只能向前走，直行或斜行，沿线走一格。",
         "Captures are leaps over an enemy piece to the empty point beyond, in any direction, and they are compulsory: you must take the line that captures the most pieces, leaping on with the same piece until it is done.": "吃子是越过一枚敌子跳到其后紧邻的空点，方向不限，而且是强制的：必须走吃子最多的路线，用同一枚棋子连续跳吃直到吃完。",
-        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "兵在底线结束其一步时升为穆拉，可沿线任意距离飞行并远程吃子。吃掉对方所有棋子，或让对方无棋可走，即获胜。"
+        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "兵在底线结束其一步时升为穆拉，可沿线任意距离飞行并远程吃子。吃掉对方所有棋子，或让对方无棋可走，即获胜。",
+        "Capture every enemy piece, or leave your opponent no move, to win.": "吃掉对方所有棋子，或让对方无棋可走，即获胜。",
+        "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "玩家 1 · 选择 b4 上的棋子 → 移到 c3. 进入唯一的中央开口, 使碎片移动。 在投入前检查您片段以外的方块 。 白方 12 · 黑方 12.",
+        "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "玩家 2 · 选择 d2 上的棋子 → 跳到 b4. 对方可以跳过先进的部分 空着陆点可以让这个被俘虏 白方 11 · 黑方 12.",
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · 选择 a5 上的棋子 → 跳到 c3. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2996,7 +3016,11 @@
         "How to play": "कैसे खेलें",
         "The board starts full except the centre. White moves first: a man steps forward only, straight or diagonally, one point along a line.": "बोर्ड शुरू में केंद्र को छोड़कर पूरा भरा होता है। सफेद पहले चलता है: सिपाही केवल आगे बढ़ता है, सीधा या तिरछा, किसी रेखा के साथ एक बिंदु।",
         "Captures are leaps over an enemy piece to the empty point beyond, in any direction, and they are compulsory: you must take the line that captures the most pieces, leaping on with the same piece until it is done.": "पकड़ किसी शत्रु गोटी के ऊपर से छलांग लगाकर उसके ठीक आगे वाले खाली बिंदु पर उतरना है, किसी भी दिशा में, और यह अनिवार्य है: आपको वह पंक्ति लेनी होगी जो सबसे अधिक गोटियाँ पकड़े, और उसी गोटी से छलांग जारी रखनी होगी जब तक वह पूरी न हो जाए।",
-        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "जो सिपाही अपनी चाल अंतिम पंक्ति पर समाप्त करता है वह मुल्ला बन जाता है, जो किसी रेखा के साथ कितनी भी दूरी उड़ सकता है और दूर से पकड़ सकता है। सभी शत्रु गोटियाँ पकड़ो, या प्रतिद्वंद्वी को बिना चाल के छोड़ दो, जीतने के लिए।"
+        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "जो सिपाही अपनी चाल अंतिम पंक्ति पर समाप्त करता है वह मुल्ला बन जाता है, जो किसी रेखा के साथ कितनी भी दूरी उड़ सकता है और दूर से पकड़ सकता है। सभी शत्रु गोटियाँ पकड़ो, या प्रतिद्वंद्वी को बिना चाल के छोड़ दो, जीतने के लिए।",
+        "Capture every enemy piece, or leave your opponent no move, to win.": "सभी शत्रु गोटियाँ पकड़ो, या प्रतिद्वंद्वी को बिना चाल के छोड़ दो, जीतने के लिए।",
+        "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "खिलाड़ी 1 · b4 की गोटी चुनें → c3 पर चलें. टुकड़े को खिसकाने के लिए सिर्फ मध्य में चरण. वर्ग को अपने टुकड़े के बाहर जाँचें पहले सफ़ेद 12 · काला 12.",
+        "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "खिलाड़ी 2 · d2 की गोटी चुनें → b4 पर छलाँग लगाएँ. यह एक ऐसा कदम है जो हमें उस वक्‍त तक पहुँचने में मदद देता है जब तक कि हम उस पर भरोसा नहीं कर पाते । सफ़ेद 11 · काला 12.",
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · a5 की गोटी चुनें → c3 पर छलाँग लगाएँ. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -3047,7 +3071,11 @@
         "How to play": "طريقة اللعب",
         "The board starts full except the centre. White moves first: a man steps forward only, straight or diagonally, one point along a line.": "تبدأ اللوحة ممتلئة إلا المركز. يلعب الأبيض أولًا: الجندي يتقدم إلى الأمام فقط، مستقيمًا أو قطريًا، نقطة واحدة على طول خط.",
         "Captures are leaps over an enemy piece to the empty point beyond, in any direction, and they are compulsory: you must take the line that captures the most pieces, leaping on with the same piece until it is done.": "الأسر هو القفز فوق قطعة عدو إلى النقطة الفارغة التي تليها مباشرة، في أي اتجاه، وهو إلزامي: يجب أن تأخذ الخط الذي يأسر أكبر عدد من القطع، وتواصل القفز بالقطعة نفسها حتى ينتهي.",
-        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "الجندي الذي ينهي نقلته على الصف الأخير يصبح ملا، يطير أي مسافة على طول خط ويأسر من بعيد. اسر كل قطع العدو، أو اترك خصمك دون أي نقلة، لتفوز."
+        "A man that ends its move on the far rank becomes a Mullah, flying any distance along a line and capturing from afar. Capture every enemy piece, or leave your opponent no move, to win.": "الجندي الذي ينهي نقلته على الصف الأخير يصبح ملا، يطير أي مسافة على طول خط ويأسر من بعيد. اسر كل قطع العدو، أو اترك خصمك دون أي نقلة، لتفوز.",
+        "Capture every enemy piece, or leave your opponent no move, to win.": "اسر كل قطع العدو، أو اترك خصمك دون أي نقلة، لتفوز.",
+        "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.": "اللاعب 1 · حدد القطعة على b4 → انتقل إلى c3. خطوة إلى فتحة مركزية فقط للحصول على القطع تتحرك. تحقق مربع وراء قطعة الخاص بك قبل ارتكاب. الأبيض 12 · الأسود 12.",
+        "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.": "اللاعب 2 · حدد القطعة على d2 → اقفز إلى b4. الرجل الخصم يمكنه القفز فوق القطعة المتقدمة نقطة الهبوط الفارغة تجعل هذا التقاط الأبيض 11 · الأسود 12.",
+        "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · حدد القطعة على a5 → اقفز إلى c3. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -3216,5 +3244,33 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-kharbaga"
+  "game_addition_request_id_and_secret": "unpublished-example-kharbaga",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture every enemy piece, or leave your opponent no move, to win."
+      },
+      {
+        "text": "Player 1 · Select piece on b4 → Move to c3. Step into the only central opening to get the pieces moving. Check the square beyond your piece before committing. White 12 · Black 12.",
+        "move": {
+          "from": 6,
+          "to": 12
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on d2 → Jump to b4. The opposing man can leap over the advanced piece. The empty landing point makes this a capture. White 11 · Black 12.",
+        "move": {
+          "from": 18,
+          "to": 6
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on a5 → Jump to c3. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
+        "move": {
+          "from": 0,
+          "to": 12
+        }
+      }
+    ]
+  }
 }

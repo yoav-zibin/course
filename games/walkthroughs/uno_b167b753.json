@@ -1,0 +1,74 @@
+{
+  "game_id": "b167b753-0bde-4ce8-960b-063b658bcce4",
+  "name": "Uno",
+  "server_code_sha256": "a607551f0ffe76ff51d2aebf6f1c2889156e5a93fb14e1b3c6ea4d5f907cf3bf",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get rid of your hand by matching colors or symbols. Watch the top discard after every play."
+      },
+      {
+        "text": "Play the green six. The new top gives the next player a green card or a six to match.",
+        "move": {
+          "play": 3
+        }
+      },
+      {
+        "text": "Follow with the green eight. The color stays green, but the rank that can be matched changes.",
+        "move": {
+          "play": 3
+        }
+      },
+      {
+        "text": "Draw when your hand cannot continue the discard. Check whether the newly drawn card gives you a playable match.",
+        "move": {
+          "draw": true
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Get rid of your hand by matching colors or symbols. Watch the top discard after every play.": "تخلص من يدك عن طريق مطابقة الألوان أو الرموز. مشاهدة أعلى تجاهل بعد كل لعب.",
+      "Play the green six. The new top gives the next player a green card or a six to match.": "العب الأخضر ستة. يعطي الجزء العلوي الجديد اللاعب التالي بطاقة خضراء أو ستة لتتطابق.",
+      "Follow with the green eight. The color stays green, but the rank that can be matched changes.": "اتبع مع ثمانية الأخضر. يبقى اللون الأخضر، ولكن الترتيب الذي يمكن أن تكون مطابقة التغييرات.",
+      "Draw when your hand cannot continue the discard. Check whether the newly drawn card gives you a playable match.": "ارسم عندما لا تستطيع يدك الاستمرار في التجاهل. تحقق مما إذا كانت البطاقة المسحوبة حديثًا تمنحك مباراة قابلة للعب."
+    },
+    "de": {
+      "Get rid of your hand by matching colors or symbols. Watch the top discard after every play.": "Befreien Sie sich von Ihrer Hand durch passende Farben oder Symbole. Beobachten Sie die obere werfen nach jedem Spiel.",
+      "Play the green six. The new top gives the next player a green card or a six to match.": "Spielen Sie die grüne Sechs. Das neue Top gibt dem nächsten Spieler eine grüne Karte oder eine sechs zu passen.",
+      "Follow with the green eight. The color stays green, but the rank that can be matched changes.": "Folgen Sie mit der grünen Acht. Die Farbe bleibt grün, aber der Rang, der angepasst werden kann, ändert sich.",
+      "Draw when your hand cannot continue the discard. Check whether the newly drawn card gives you a playable match.": "Ziehen Sie, wenn Ihre Hand den Abwurf nicht fortsetzen kann. Prüfen Sie, ob die neu gezogene Karte Ihnen ein spielbares Spiel gibt."
+    },
+    "es": {
+      "Get rid of your hand by matching colors or symbols. Watch the top discard after every play.": "Deshazte de tu mano emparejando colores o símbolos. Observa el descarte superior después de cada juego.",
+      "Play the green six. The new top gives the next player a green card or a six to match.": "Juega el seis verde. La nueva parte superior le da al siguiente jugador una tarjeta verde o un seis para igualar.",
+      "Follow with the green eight. The color stays green, but the rank that can be matched changes.": "Siga con el verde ocho. El color permanece verde, pero el rango que se puede igualar cambia.",
+      "Draw when your hand cannot continue the discard. Check whether the newly drawn card gives you a playable match.": "Dibuja cuando tu mano no pueda continuar con el descarte. Compruebe si la carta recién dibujada te da un partido jugable."
+    },
+    "fr": {
+      "Get rid of your hand by matching colors or symbols. Watch the top discard after every play.": "Débarrassez-vous de votre main en assortissant les couleurs ou les symboles. Regardez le haut jeter après chaque jeu.",
+      "Play the green six. The new top gives the next player a green card or a six to match.": "Jouez le six vert. Le nouveau top donne au prochain joueur une carte verte ou un six à correspondre.",
+      "Follow with the green eight. The color stays green, but the rank that can be matched changes.": "Suivez avec le vert huit. La couleur reste verte, mais le rang qui peut être assorti change.",
+      "Draw when your hand cannot continue the discard. Check whether the newly drawn card gives you a playable match.": "Dessinez lorsque votre main ne peut pas continuer la défausse. Vérifiez si la carte nouvellement tirée vous donne un match jouable."
+    },
+    "hi": {
+      "Get rid of your hand by matching colors or symbols. Watch the top discard after every play.": "अपने हाथ से रंगीन अथवा चिह्नों से हटाये. प्रति खेले जाने के बाद उपर दिये.",
+      "Play the green six. The new top gives the next player a green card or a six to match.": "हरा छक्का खेलें. नया शीर्ष अगला खिलाड़ी एक हरा कार्ड या छक्का को मैच करने देता है.",
+      "Follow with the green eight. The color stays green, but the rank that can be matched changes.": "हरा 8 के साथ का पालन करें. रंग हरा रहता है, लेकिन वह स्थान जो बदल सकता है.",
+      "Draw when your hand cannot continue the discard. Check whether the newly drawn card gives you a playable match.": "जब आपका हाथ छोड़ा नहीं जा सकता तब आप निकाले बिना कार्ड को निकाल दें. जाँचें कि नए प्राप्त कार्ड से आप एक खेलने के योग्य मिलान कर सकते हैं."
+    },
+    "pt": {
+      "Get rid of your hand by matching colors or symbols. Watch the top discard after every play.": "Livre-se da mão combinando cores ou símbolos. Assista ao topo de descartar após cada jogo.",
+      "Play the green six. The new top gives the next player a green card or a six to match.": "Jogue o verde seis. O novo topo dá ao próximo jogador um cartão verde ou um seis para combinar.",
+      "Follow with the green eight. The color stays green, but the rank that can be matched changes.": "Siga com o verde oito. A cor permanece verde, mas o ranking que pode ser correspondente mudanças.",
+      "Draw when your hand cannot continue the discard. Check whether the newly drawn card gives you a playable match.": "Desenhe quando a sua mão não puder continuar a descarte. Verifique se a carta recém- desencadeada lhe dá uma correspondência jogável."
+    },
+    "zh": {
+      "Get rid of your hand by matching colors or symbols. Watch the top discard after every play.": "使用匹配的颜色或符号除去你的手。 注意每场比赛后最顶端的丢弃物 。",
+      "Play the green six. The new top gives the next player a green card or a six to match.": "播放绿色 6。 新上方给下一个玩家一张绿卡或一张匹配的 6 。",
+      "Follow with the green eight. The color stays green, but the rank that can be matched changes.": "与绿色 8 相随。 颜色保持绿色, 但级别可以匹配的变化 。",
+      "Draw when your hand cannot continue the discard. Check whether the newly drawn card gives you a playable match.": "当你的手不能继续丢弃时绘制。 请检查新抽取的牌是否给您播放匹配 。"
+    }
+  }
+}

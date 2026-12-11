@@ -3111,7 +3111,11 @@
         "How to play Königrufen": "كيفية لعب Königrufen",
         "Play tricks in turn. You must follow the suit that was led if you can. A trump beats any other suit.": "العبوا الجولات بالتناوب. يجب أن تتبع اللون الملعوب إذا استطعت. الورقة الرابحة تتغلب على أي لون آخر.",
         "Play with 4 players and 36 cards. Each player is dealt 9 cards and there are 9 tricks.": "العب مع 4 لاعبين و36 بطاقة. يحصل كل لاعب على 9 بطاقات وهناك 9 جولات.",
-        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "ينادي القائد ملكًا. ومن يحمل ذلك الملك فهو الشريك السري للقائد."
+        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "ينادي القائد ملكًا. ومن يحمل ذلك الملك فهو الشريك السري للقائد.",
+        "Find your secret partner and win enough card points together in tricks.": "العثور على شريك سري الخاص بك والفوز بما يكفي من نقاط بطاقة معا في الحيل.",
+        "Player 1 · Call the ♥ king\nCall the king of hearts. Its holder becomes the partner without having to announce it.": "اللاعب 1 · نادِ ملك ♥\nاستدعاء ملك القلوب. يصبح صاحبها الشريك دون الحاجة إلى الإعلان عنه.",
+        "Player 1 · Play 8♠\nLead the eight of spades to begin the first trick. The called king remains hidden.": "اللاعب 1 · العب 8♠\nقيادة ثمانية من البستوني لبدء الخدعة الأولى. الملك الملقب يبقى مخفياً",
+        "Player 2 · Play Q♠\nFollow with the queen of spades. Winning the lead can let a player choose the next suit.": "اللاعب 2 · العب Q♠\nاتبع مع ملكة البستوني. الفوز في الصدارة يمكن أن يسمح للاعب باختيار الدعوى التالية."
       },
       "client_strings": {
         "call_button": "نادِ ملك {suit}",
@@ -3190,7 +3194,11 @@
         "How to play Königrufen": "So spielt man Königrufen",
         "Play tricks in turn. You must follow the suit that was led if you can. A trump beats any other suit.": "Spielt abwechselnd Stiche. Man muss die angespielte Farbe bedienen, wenn man kann. Ein Trumpf schlägt jede andere Farbe.",
         "Play with 4 players and 36 cards. Each player is dealt 9 cards and there are 9 tricks.": "Spielt mit 4 Spielern und 36 Karten. Jeder Spieler erhält 9 Karten und es gibt 9 Stiche.",
-        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "Der Anspieler ruft einen König. Wer diesen König hält, ist der geheime Partner des Anspielers."
+        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "Der Anspieler ruft einen König. Wer diesen König hält, ist der geheime Partner des Anspielers.",
+        "Find your secret partner and win enough card points together in tricks.": "Finden Sie Ihren geheimen Partner und gewinnen Sie genug Kartenpunkte zusammen in Tricks.",
+        "Player 1 · Call the ♥ king\nCall the king of hearts. Its holder becomes the partner without having to announce it.": "Spieler 1 · Den König von ♥ rufen\nRuft den König der Herzen. Sein Halter wird der Partner, ohne es bekannt geben zu müssen.",
+        "Player 1 · Play 8♠\nLead the eight of spades to begin the first trick. The called king remains hidden.": "Spieler 1 · 8♠ spielen\nFühren Sie die Pik-Acht, um den ersten Trick zu beginnen. Der genannte König bleibt verborgen.",
+        "Player 2 · Play Q♠\nFollow with the queen of spades. Winning the lead can let a player choose the next suit.": "Spieler 2 · Q♠ spielen\nFolgen Sie mit der Königin der Pik. Gewinnen der Führung kann ein Spieler den nächsten Anzug wählen lassen."
       },
       "client_strings": {
         "call_button": "Den König von {suit} rufen",
@@ -3269,7 +3277,11 @@
         "How to play Königrufen": "Cómo jugar a Königrufen",
         "Play tricks in turn. You must follow the suit that was led if you can. A trump beats any other suit.": "Jueguen bazas por turnos. Hay que seguir el palo jugado si se puede. Un triunfo gana a cualquier otro palo.",
         "Play with 4 players and 36 cards. Each player is dealt 9 cards and there are 9 tricks.": "Jueguen con 4 jugadores y 36 cartas. Cada jugador recibe 9 cartas y hay 9 bazas.",
-        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "El líder llama a un rey. Quien tenga ese rey es el compañero secreto del líder."
+        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "El líder llama a un rey. Quien tenga ese rey es el compañero secreto del líder.",
+        "Find your secret partner and win enough card points together in tricks.": "Encuentra a tu pareja secreta y gana suficientes puntos juntos en trucos.",
+        "Player 1 · Call the ♥ king\nCall the king of hearts. Its holder becomes the partner without having to announce it.": "Jugador 1 · Llamar al rey de ♥\nLlama al rey de corazones. Su titular se convierte en el socio sin tener que anunciarlo.",
+        "Player 1 · Play 8♠\nLead the eight of spades to begin the first trick. The called king remains hidden.": "Jugador 1 · Jugar 8♠\nLleva al ocho de picas a comenzar el primer truco. El llamado rey permanece oculto.",
+        "Player 2 · Play Q♠\nFollow with the queen of spades. Winning the lead can let a player choose the next suit.": "Jugador 2 · Jugar Q♠\nSiga con la reina de picas. Ganar el plomo puede dejar que un jugador elija el siguiente palo."
       },
       "client_strings": {
         "call_button": "Llamar al rey de {suit}",
@@ -3348,7 +3360,11 @@
         "How to play Königrufen": "Comment jouer à Königrufen",
         "Play tricks in turn. You must follow the suit that was led if you can. A trump beats any other suit.": "Jouez des plis à tour de rôle. Vous devez suivre la couleur entamée si vous le pouvez. Un atout bat toute autre couleur.",
         "Play with 4 players and 36 cards. Each player is dealt 9 cards and there are 9 tricks.": "Jouez à 4 joueurs avec 36 cartes. Chaque joueur reçoit 9 cartes et il y a 9 plis.",
-        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "Le meneur appelle un roi. Celui qui détient ce roi est le partenaire secret du meneur."
+        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "Le meneur appelle un roi. Celui qui détient ce roi est le partenaire secret du meneur.",
+        "Find your secret partner and win enough card points together in tricks.": "Trouvez votre partenaire secret et gagnez assez de points de carte ensemble dans les tours.",
+        "Player 1 · Call the ♥ king\nCall the king of hearts. Its holder becomes the partner without having to announce it.": "Joueur 1 · Appeler le roi de ♥\nAppelez le roi des cœurs. Son porteur devient le partenaire sans avoir à l'annoncer.",
+        "Player 1 · Play 8♠\nLead the eight of spades to begin the first trick. The called king remains hidden.": "Joueur 1 · Jouer 8♠\nConduisez les huit piques pour commencer le premier tour. Le roi appelé reste caché.",
+        "Player 2 · Play Q♠\nFollow with the queen of spades. Winning the lead can let a player choose the next suit.": "Joueur 2 · Jouer Q♠\nSuivez la reine des piques. Gagner le plomb peut laisser un joueur choisir le costume suivant."
       },
       "client_strings": {
         "call_button": "Appeler le roi de {suit}",
@@ -3427,7 +3443,11 @@
         "How to play Königrufen": "Königrufen कैसे खेलें",
         "Play tricks in turn. You must follow the suit that was led if you can. A trump beats any other suit.": "बारी-बारी से चालें खेलें। यदि आप कर सकते हैं तो आपको खेले गए रंग का ही पत्ता खेलना होगा। ट्रम्प किसी भी अन्य रंग को हरा देता है।",
         "Play with 4 players and 36 cards. Each player is dealt 9 cards and there are 9 tricks.": "4 खिलाड़ियों और 36 पत्तों के साथ खेलें। हर खिलाड़ी को 9 पत्ते मिलते हैं और कुल 9 चालें होती हैं।",
-        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "नेता एक राजा बुलाता है। जिसके पास वह राजा होता है, वह नेता का गुप्त साथी होता है।"
+        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "नेता एक राजा बुलाता है। जिसके पास वह राजा होता है, वह नेता का गुप्त साथी होता है।",
+        "Find your secret partner and win enough card points together in tricks.": "अपने गुप्त साथी को ढूंढें और ट्रिक्स में एक साथ पर्याप्त कार्ड अंक जीतें।",
+        "Player 1 · Call the ♥ king\nCall the king of hearts. Its holder becomes the partner without having to announce it.": "खिलाड़ी 1 · ♥ के राजा को बुलाएँ\nदिल के राजा को बुलाओ। उसके मालिक को यह घोषणा करने के बिना भागीदार बन जाता है।",
+        "Player 1 · Play 8♠\nLead the eight of spades to begin the first trick. The called king remains hidden.": "खिलाड़ी 1 · 8♠ खेलें\nपहला ट्रिक्स शुरू करने के लिए आठ स्पाइड्स का नेतृत्व करें। कहा जाता है कि राजा छिपा रहता है।",
+        "Player 2 · Play Q♠\nFollow with the queen of spades. Winning the lead can let a player choose the next suit.": "खिलाड़ी 2 · Q♠ खेलें\nस्पाइड्स की रानी के साथ जुड़ें। लीड जीतने से खिलाड़ी को अगले सूट का चयन करने की अनुमति मिल सकती है।"
       },
       "client_strings": {
         "call_button": "{suit} के राजा को बुलाएँ",
@@ -3506,7 +3526,11 @@
         "How to play Königrufen": "Como jogar Königrufen",
         "Play tricks in turn. You must follow the suit that was led if you can. A trump beats any other suit.": "Joguem vazas por turnos. É preciso seguir o naipe jogado, se possível. Um trunfo vence qualquer outro naipe.",
         "Play with 4 players and 36 cards. Each player is dealt 9 cards and there are 9 tricks.": "Joguem com 4 jogadores e 36 cartas. Cada jogador recebe 9 cartas e há 9 vazas.",
-        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "O líder chama um rei. Quem tiver esse rei é o parceiro secreto do líder."
+        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "O líder chama um rei. Quem tiver esse rei é o parceiro secreto do líder.",
+        "Find your secret partner and win enough card points together in tricks.": "Encontre seu parceiro secreto e ganhar pontos de cartas suficientes juntos em truques.",
+        "Player 1 · Call the ♥ king\nCall the king of hearts. Its holder becomes the partner without having to announce it.": "Jogador 1 · Chamar o rei de ♥\nChama o rei dos corações. O seu detentor torna-se o parceiro sem ter de anunciar.",
+        "Player 1 · Play 8♠\nLead the eight of spades to begin the first trick. The called king remains hidden.": "Jogador 1 · Jogar 8♠\nLeve o oito de espadas para começar o primeiro truque. O chamado rei permanece escondido.",
+        "Player 2 · Play Q♠\nFollow with the queen of spades. Winning the lead can let a player choose the next suit.": "Jogador 2 · Jogar Q♠\nSiga com a rainha de espadas. Ganhar o líder pode deixar um jogador escolher o próximo fato."
       },
       "client_strings": {
         "call_button": "Chamar o rei de {suit}",
@@ -3585,7 +3609,11 @@
         "How to play Königrufen": "如何玩 Königrufen",
         "Play tricks in turn. You must follow the suit that was led if you can. A trump beats any other suit.": "轮流出墩。如果能跟出领出的花色，就必须跟牌。王牌胜过其他任何花色。",
         "Play with 4 players and 36 cards. Each player is dealt 9 cards and there are 9 tricks.": "4 名玩家，36 张牌。每位玩家发 9 张牌，共 9 墩。",
-        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "领牌者叫一位国王，持有该国王的人即为领牌者的秘密搭档。"
+        "The leader calls a king. Whoever holds that king is the leader's secret partner.": "领牌者叫一位国王，持有该国王的人即为领牌者的秘密搭档。",
+        "Find your secret partner and win enough card points together in tricks.": "找到你的秘密搭档 一起赢得足够的牌分",
+        "Player 1 · Call the ♥ king\nCall the king of hearts. Its holder becomes the partner without having to announce it.": "玩家 1 · 叫♥的国王\n呼叫红心王其持有者无需宣布即可成为伴侣。",
+        "Player 1 · Play 8♠\nLead the eight of spades to begin the first trick. The called king remains hidden.": "玩家 1 · 打出 8♠\n黑桃 8 带领黑桃 8 开始第一场戏。 被称为国王的国王仍然隐藏着 。",
+        "Player 2 · Play Q♠\nFollow with the queen of spades. Winning the lead can let a player choose the next suit.": "玩家 2 · 打出 Q♠\n跟随黑桃 Q。 赢得领先可以让玩家选择下一套西装 。"
       },
       "client_strings": {
         "call_button": "叫{suit}的国王",
@@ -3780,5 +3808,31 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Find your secret partner and win enough card points together in tricks.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Call the ♥ king\nCall the king of hearts. Its holder becomes the partner without having to announce it.",
+        "move": {
+          "king": 1
+        }
+      },
+      {
+        "text": "Player 1 · Play 8♠\nLead the eight of spades to begin the first trick. The called king remains hidden.",
+        "move": {
+          "card": 1
+        }
+      },
+      {
+        "text": "Player 2 · Play Q♠\nFollow with the queen of spades. Winning the lead can let a player choose the next suit.",
+        "move": {
+          "card": 5
+        }
+      }
+    ]
   }
 }

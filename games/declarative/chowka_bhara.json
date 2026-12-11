@@ -1151,7 +1151,11 @@
       "game_ui_rules": "تظهر الرمية تلقائيًا. اضغط على بيدق مميز ثم على مربعه المحدد أو خانته في الهدف. يمكنك أيضًا سحب البيدق إلى وجهته. إذا تعذّر تحريك أي بيدق، اختر «مرّر». تشير الأسهم الملونة إلى زوايا البداية واتجاه السير. الزوايا الأربع آمنة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "سابق الحلقة، واحتمِ بالخانات الموسومة، وأعد المنافسين إلى اليد."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "سابق الحلقة، واحتمِ بالخانات الموسومة، وأعد المنافسين إلى اليد.",
+        "The first side to bring all four pieces home wins.": "أول جانب يعيد قطعه الأربع إلى البيت يفوز.",
+        "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "حرّك اللاعب 1 البيدق 1. في كل جولة تظهر الرمية (من 1 إلى 4)؛ اضغط إحدى قطعك لتحريكها بذلك العدد من الخانات على الحلقة.",
+        "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "حرّك اللاعب 2 البيدق 4. القطعة التي ما زالت في اليد تدخل عند خانة بدايتك، وتُحسب تلك الخانة الخطوة الأولى، ولا تنهي القطعة إلا برمية دقيقة على خطوة الوصول.",
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "حرّك اللاعب 1 البيدق 2. رمي 4 أو الأسر يمنح رمية أخرى."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1187,7 +1191,11 @@
       "game_ui_rules": "Der Wurf erscheint automatisch. Tippe auf eine markierte Figur und dann auf ihr markiertes Feld oder ihren Zielplatz. Du kannst die Figur auch dorthin ziehen. Wenn keine Figur ziehen kann, wähle Passen. Farbige Pfeile zeigen die Startecken und Laufrichtung. Alle vier Ecken sind sicher.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Renne die Schleife, schütze dich auf den markierten Feldern und schicke Rivalen zurück in die Hand."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Renne die Schleife, schütze dich auf den markierten Feldern und schicke Rivalen zurück in die Hand.",
+        "The first side to bring all four pieces home wins.": "Wer zuerst alle vier Steine nach Hause bringt, gewinnt.",
+        "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "Spieler 1 zog Figur 1. Jede Runde wird der Wurf (1 bis 4) gezeigt; tippe einen deiner Steine, um ihn um so viele Felder auf der Schleife zu bewegen.",
+        "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "Spieler 2 zog Figur 4. Ein Stein noch in der Hand tritt auf deinem Startfeld ein, das als erster Schritt zählt, und ein Stein kommt nur mit einem genauen Wurf auf dem Zielfeld ins Ziel.",
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Spieler 1 zog Figur 2. Eine 4 oder ein Schlag gibt einen weiteren Wurf."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1223,7 +1231,11 @@
       "game_ui_rules": "La tirada se muestra automáticamente. Toca un peón resaltado y luego su casilla o lugar marcado en la meta. También puedes arrastrarlo allí. Si ningún peón puede moverse, elige Pasar. Las flechas de color marcan las esquinas de salida y el sentido del recorrido. Las cuatro esquinas son seguras.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Corre el circuito, refúgiate en las casillas marcadas y devuelve a los rivales a la mano."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Corre el circuito, refúgiate en las casillas marcadas y devuelve a los rivales a la mano.",
+        "The first side to bring all four pieces home wins.": "El primer bando que lleve sus cuatro piezas a casa gana.",
+        "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "Jugador 1 movió el peón 1. En cada turno se muestra la tirada (de 1 a 4); toca una de tus piezas para moverla ese número de casillas por el circuito.",
+        "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "Jugador 2 movió el peón 4. Una pieza aún en la mano entra en tu casilla de salida, contándola como el primer paso, y una pieza termina solo con una tirada exacta sobre el paso de llegada.",
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Jugador 1 movió el peón 2. Sacar un 4 o capturar otorga otra tirada."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1259,7 +1271,11 @@
       "game_ui_rules": "Le résultat du lancer apparaît automatiquement. Touchez un pion surligné, puis sa case marquée ou son emplacement à l’arrivée. Vous pouvez aussi y glisser le pion. Si aucun pion ne peut avancer, choisissez Passer. Les flèches colorées indiquent les coins de départ et le sens du parcours. Les quatre coins sont protégés.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Courez la boucle, abritez-vous sur les cases marquées et renvoyez les rivaux en main."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Courez la boucle, abritez-vous sur les cases marquées et renvoyez les rivaux en main.",
+        "The first side to bring all four pieces home wins.": "Le premier camp à ramener ses quatre pièces gagne.",
+        "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "Joueur 1 a joué le pion 1. À chaque tour, le lancer (de 1 à 4) s'affiche ; touchez l'une de vos pièces pour la déplacer d'autant de cases sur la boucle.",
+        "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "Joueur 2 a joué le pion 4. Une pièce encore en main entre sur votre case de départ, comptée comme le premier pas, et une pièce ne finit que par un lancer exact sur le pas d'arrivée.",
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Joueur 1 a joué le pion 2. Un lancer de 4 ou une capture donne un autre lancer."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1295,7 +1311,11 @@
       "game_ui_rules": "फेंक अपने आप दिखाई देती है। चिह्नित गोटी पर टैप करें, फिर उसके चिह्नित खाने या घर पर टैप करें। गोटी को वहाँ खींच भी सकते हैं। कोई गोटी न चल सके तो पास चुनें। रंगीन तीर शुरुआती कोने और चलने की दिशा बताते हैं। चारों कोने सुरक्षित हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "घेरे में दौड़ें, चिह्नित घरों में शरण लें, और प्रतिद्वंद्वियों को हाथ में वापस भेजें।"
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "घेरे में दौड़ें, चिह्नित घरों में शरण लें, और प्रतिद्वंद्वियों को हाथ में वापस भेजें।",
+        "The first side to bring all four pieces home wins.": "पहले अपने चारों मोहरे घर लाने वाला दल जीतता है।",
+        "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "खिलाड़ी 1 ने गोटी 1 चलाई. हर बारी फेंक (1 से 4) दिखता है; अपने किसी मोहरे को दबाकर उसे घेरे पर उतने ही घर चलें।",
+        "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "खिलाड़ी 2 ने गोटी 4 चलाई. हाथ में मौजूद मोहरा आपके प्रारंभ घर से प्रवेश करता है, उसे पहला कदम गिनते हुए, और मोहरा केवल सटीक फेंक से अंतिम कदम पर पहुँचकर पूरा होता है।",
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "खिलाड़ी 1 ने गोटी 2 चलाई. 4 फेंकने या मारने पर एक और फेंक मिलता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1331,7 +1351,11 @@
       "game_ui_rules": "O resultado do lançamento aparece automaticamente. Toque num peão destacado e depois na sua casa ou posição marcada na chegada. Também pode arrastar o peão até lá. Quando nenhum peão puder andar, escolha Passar. As setas coloridas indicam os cantos de partida e o sentido do percurso. Os quatro cantos são seguros.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Corra o circuito, abrigue-se nas casas marcadas e devolva os rivais à mão."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Corra o circuito, abrigue-se nas casas marcadas e devolva os rivais à mão.",
+        "The first side to bring all four pieces home wins.": "O primeiro lado a levar as quatro peças para casa vence.",
+        "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "Jogador 1 moveu o peão 1. Em cada turno o lançamento (de 1 a 4) é mostrado; toque numa das suas peças para a mover esse número de casas no circuito.",
+        "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "Jogador 2 moveu o peão 4. Uma peça ainda na mão entra na sua casa de partida, contando-a como o primeiro passo, e uma peça só termina com um lançamento exato sobre o passo de chegada.",
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "Jogador 1 moveu o peão 2. Lançar um 4 ou capturar dá outro lançamento."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1367,7 +1391,11 @@
       "game_ui_rules": "点数会自动显示。点击高亮棋子，再点击标记的落点或终点槽。也可以直接拖动棋子到该处。没有棋子可走时，选择跳过。彩色箭头标出起始角和行进方向。四个角格都是安全格。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "绕环竞速,在标记格上避难,把对手送回手中。"
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "绕环竞速,在标记格上避难,把对手送回手中。",
+        "The first side to bring all four pieces home wins.": "先把四枚棋子全部带回家的一方获胜。",
+        "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.": "玩家 1 移动了棋子 1. 每回合会显示掷数(1 至 4);点击你的一枚棋子,沿环道移动相应格数。",
+        "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.": "玩家 2 移动了棋子 4. 还在手中的棋子从你的起点格进入,该格算第一步;棋子只有以精确掷数到达终点步才能完成。",
+        "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.": "玩家 1 移动了棋子 2. 掷出 4 或吃子可再掷一次。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1570,5 +1598,30 @@
       "move_ms": 200
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-chowka_bhara"
+  "game_addition_request_id_and_secret": "unpublished-example-chowka_bhara",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first side to bring all four pieces home wins."
+      },
+      {
+        "text": "Player 1 moved pawn 1. Each turn the throw (1 to 4) is shown; tap one of your pieces to move it that many squares along the loop.",
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "text": "Player 2 moved pawn 4. A piece still in hand enters at your start square, counting it as the first step, and a piece finishes only by an exact throw onto the home step.",
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "text": "Player 1 moved pawn 2. Rolling a 4 or capturing wins another throw.",
+        "move": {
+          "piece": 1
+        }
+      }
+    ]
+  }
 }

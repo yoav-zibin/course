@@ -1562,7 +1562,11 @@
       "game_logic_rules": "اسحب الأرقام حتى يكتمل صف.",
       "game_ui_rules": "اسحب الأرقام حتى يكتمل صف.",
       "tutorial_strings": {
-        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "اسحب الأرقام حتى يكتمل صف."
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "اسحب الأرقام حتى يكتمل صف.",
+        "Complete any row of five on your ticket to win.": "اسحب الأرقام حتى يكتمل صف.",
+        "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "اللاعب 1 · اسحب رقماً. ارسم رقمًا من الحقيبة المشتركة. يتم وضع علامة على كل تذكرة تحتوي عليها تلقائيًا ، حتى عندما يرسمها لاعب آخر. المسحوبة: 35.",
+        "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "اللاعب 2 · اسحب رقماً. سحب آخر يمكن أن يساعد عدة تذاكر في وقت واحد. تحقق صفوف كاملة من خمسة بدلا من عد علامات متناثرة. المسحوبة: 35 · 70.",
+        "Player 1 · Draw number. Simultaneous winners share the win.": "اللاعب 1 · اسحب رقماً. اسحب الأرقام حتى يكتمل صف."
       },
       "client_strings": {
         "draw": "اسحب رقماً",
@@ -1590,7 +1594,11 @@
       "game_logic_rules": "Ziehe Zahlen bis eine Reihe vollständig ist.",
       "game_ui_rules": "Ziehe Zahlen bis eine Reihe vollständig ist.",
       "tutorial_strings": {
-        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Ziehe Zahlen bis eine Reihe vollständig ist."
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Ziehe Zahlen bis eine Reihe vollständig ist.",
+        "Complete any row of five on your ticket to win.": "Ziehe Zahlen bis eine Reihe vollständig ist.",
+        "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "Spieler 1 · Zahl ziehen. Zeichnen Sie eine Nummer aus der geteilten Tasche. Jedes Ticket, das es enthält, wird automatisch markiert, auch wenn ein anderer Spieler es gezeichnet hat. Gezogen: 35.",
+        "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "Spieler 2 · Zahl ziehen. Ein weiteres Ziehen kann mehreren Tickets auf einmal helfen. Überprüfen Sie komplette Reihen von fünf anstatt Zählen verstreute Markierungen. Gezogen: 35 · 70.",
+        "Player 1 · Draw number. Simultaneous winners share the win.": "Spieler 1 · Zahl ziehen. Ziehe Zahlen bis eine Reihe vollständig ist."
       },
       "client_strings": {
         "draw": "Zahl ziehen",
@@ -1618,7 +1626,11 @@
       "game_logic_rules": "Saca números hasta completar una fila.",
       "game_ui_rules": "Saca números hasta completar una fila.",
       "tutorial_strings": {
-        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Saca números hasta completar una fila."
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Saca números hasta completar una fila.",
+        "Complete any row of five on your ticket to win.": "Saca números hasta completar una fila.",
+        "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "Jugador 1 · Sacar número. Dibuja un número de la bolsa compartida. Cada ticket que lo contiene se marca automáticamente, incluso cuando otro jugador lo dibuja. Sorteados: 35.",
+        "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "Jugador 2 · Sacar número. Otro sorteo puede ayudar a varios tickets a la vez. Compruebe filas completas de cinco en lugar de contar marcas dispersas. Sorteados: 35 · 70.",
+        "Player 1 · Draw number. Simultaneous winners share the win.": "Jugador 1 · Sacar número. Saca números hasta completar una fila."
       },
       "client_strings": {
         "draw": "Sacar número",
@@ -1646,7 +1658,11 @@
       "game_logic_rules": "Tirez des nombres pour compléter une ligne.",
       "game_ui_rules": "Tirez des nombres pour compléter une ligne.",
       "tutorial_strings": {
-        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Tirez des nombres pour compléter une ligne."
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Tirez des nombres pour compléter une ligne.",
+        "Complete any row of five on your ticket to win.": "Tirez des nombres pour compléter une ligne.",
+        "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "Joueur 1 · Tirer un numéro. Dessinez un numéro du sac partagé. Chaque billet contenant ce dernier est marqué automatiquement, même quand un autre joueur l'a dessiné. Tirés : 35.",
+        "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "Joueur 2 · Tirer un numéro. Un autre tirage peut aider plusieurs tickets à la fois. Vérifiez les rangées complètes de cinq plutôt que de compter les marques dispersées. Tirés : 35 · 70.",
+        "Player 1 · Draw number. Simultaneous winners share the win.": "Joueur 1 · Tirer un numéro. Tirez des nombres pour compléter une ligne."
       },
       "client_strings": {
         "draw": "Tirer un numéro",
@@ -1674,7 +1690,11 @@
       "game_logic_rules": "एक पंक्ति पूरी होने तक नंबर निकालें।",
       "game_ui_rules": "एक पंक्ति पूरी होने तक नंबर निकालें।",
       "tutorial_strings": {
-        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "एक पंक्ति पूरी होने तक नंबर निकालें।"
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "एक पंक्ति पूरी होने तक नंबर निकालें।",
+        "Complete any row of five on your ticket to win.": "एक पंक्ति पूरी होने तक नंबर निकालें।",
+        "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "खिलाड़ी 1 · नंबर निकालें. साझा बैग से कई टिकट निकाले. हर टिकट जिसमें से प्राप्त होते हैं, तब भी जब अन्य खिलाड़ी इसे आकर्षित करते हैं. निकले: 35.",
+        "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "खिलाड़ी 2 · नंबर निकालें. एक और चित्र से कई टिकट एक साथ लगाने में मदद मिल सकती है । निकले: 35 · 70.",
+        "Player 1 · Draw number. Simultaneous winners share the win.": "खिलाड़ी 1 · नंबर निकालें. एक पंक्ति पूरी होने तक नंबर निकालें।"
       },
       "client_strings": {
         "draw": "नंबर निकालें",
@@ -1702,7 +1722,11 @@
       "game_logic_rules": "Sorteia números até completar uma linha.",
       "game_ui_rules": "Sorteia números até completar uma linha.",
       "tutorial_strings": {
-        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Sorteia números até completar uma linha."
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "Sorteia números até completar uma linha.",
+        "Complete any row of five on your ticket to win.": "Sorteia números até completar uma linha.",
+        "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "Jogador 1 · Sortear número. Desenhar um número da bolsa partilhada. Cada bilhete que o contém é marcado automaticamente, mesmo quando outro jogador o desenhou. Sorteados: 35.",
+        "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "Jogador 2 · Sortear número. Outro sorteio pode ajudar vários tickets de uma só vez. Verifique linhas completas de cinco em vez de contar marcas dispersas. Sorteados: 35 · 70.",
+        "Player 1 · Draw number. Simultaneous winners share the win.": "Jogador 1 · Sortear número. Sorteia números até completar uma linha."
       },
       "client_strings": {
         "draw": "Sortear número",
@@ -1730,7 +1754,11 @@
       "game_logic_rules": "轮流抽号，最先填满一行获胜。",
       "game_ui_rules": "轮流抽号，最先填满一行获胜。",
       "tutorial_strings": {
-        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "轮流抽号，最先填满一行获胜。"
+        "Take turns drawing numbers from 1 to 90. Drawn numbers are marked automatically. Complete any row of five on your ticket to win. Simultaneous winners share the win.": "轮流抽号，最先填满一行获胜。",
+        "Complete any row of five on your ticket to win.": "轮流抽号，最先填满一行获胜。",
+        "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.": "玩家 1 · 抽号. 从共享的包中绘制数字。 包含该套的每张票都会自动标记, 即使当另一个玩家绘制时 。 已抽出：35.",
+        "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.": "玩家 2 · 抽号. 另一张抽奖可以同时帮助几张票。 检查5行的整排, 而不是计算零散的标记 。 已抽出：35 · 70.",
+        "Player 1 · Draw number. Simultaneous winners share the win.": "玩家 1 · 抽号. 轮流抽号，最先填满一行获胜。"
       },
       "client_strings": {
         "draw": "抽号",
@@ -1860,5 +1888,30 @@
     },
     "ui_code": "const WORDS = {\"title\": \"Tombola\", \"winner\": \"Winner: {name}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"draw\": \"Draw number\", \"drawn\": \"Drawn: {drawn}\", \"ticket\": \"Ticket {seat}: {ticket}\", \"board_turn\": \"Your turn to draw\", \"board_wait\": \"{name} draws next\", \"ticket_prev\": \"Previous ticket\", \"ticket_next\": \"Next ticket\", \"goal\": \"First full row wins\", \"last_ball\": \"Latest number: {number}\", \"draw_count\": \"Numbers drawn: {count}/90\", \"row_progress\": \"Row {row}: {count} of 5 marked\", \"shared_win\": \"Shared win\", \"best_rows\": \"Best row on each ticket\", \"results\": \"✓ Winning tickets\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && seat != null && seat === turn;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const cards = view.cards || [];\n    const draws = view.drawn || [];\n    const last = draws[draws.length - 1];\n    const marked = new Set(draws);\n    const winners = view.winners || [];\n    const viewer = state.my_player_index ?? seat ?? turn ?? 0;\n    let ticketSeat = winners[0] ?? (active && previous?.viewer === viewer ? previous.ticketSeat : viewer);\n    if (active && cards.length) {\n      if (event === 'next') ticketSeat = (ticketSeat + 1) % cards.length;\n      if (event === 'previous') ticketSeat = (ticketSeat + cards.length - 1) % cards.length;\n    }\n    const scene = {pieces: [], labels: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f9f0dc') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, x, y, value, aria) => scene.pieces.push({\n      id, type, board: 'table', position: {x, y}, actions: [],\n      ...(value === undefined ? {} : {text: String(value)}),\n      ...(aria ? {aria_label: aria} : {}),\n    });\n    const control = (id, key) => scene.controls.push({id, kind: 'button', label: text(key)});\n    const name = (i, limit) => {\n      const full = state.players?.[i]?.name || String(i + 1);\n      const chars = Array.from(full);\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : full;\n    };\n\n    if (winners.length > 1) label('status', text('shared_win'), 16, 15, 24);\n    else if (winners.length) label('status', text('winner', {name: name(winners[0], 10)}), 16, 15, 22);\n    else if (active) label('status', text('board_turn'), 16, 15, 24);\n    else if (turn != null && state.status === 'ongoing') {\n      label('status', text('board_wait', {name: name(turn, 8)}), 16, 15, 19);\n    }\n    label('goal', text('goal'), 16, 48, 17);\n    piece('last_draw', 'ball', 48, 115, last ?? '—', last === undefined ? undefined : text('last_ball', {number: last}));\n    label('draw_count', text('draw_count', {count: draws.length}), 92, 89, 16, '#f3d698');\n    label('recent', text('drawn', {drawn: draws.slice(-5).join(' · ') || '—'}), 92, 114, 17);\n\n    const ticket = cards[ticketSeat];\n    if (ticket) {\n      const winningTicket = winners.includes(ticketSeat);\n      piece('ticket', winningTicket ? 'winning_ticket' : 'ticket', 192, 241);\n      label('ticket_name', text('ticket', {seat: ticketSeat + 1, ticket: name(ticketSeat, 12)}),\n        26, 161, 19, '#192f2b');\n      for (const [r, row] of ticket.entries()) {\n        const count = row.filter(number => marked.has(number)).length;\n        const sorted = [...row].sort((a, b) => a - b);\n        for (const [c, number] of sorted.entries()) {\n          const type = number === last ? 'latest' : marked.has(number) ? 'hit' : 'number';\n          piece(`number_${ticketSeat}_${r}_${number}`, type, 48 + c * 56, 205 + r * 45, number);\n        }\n        piece('row_' + r, count === row.length ? 'row_complete' : 'row_progress',\n          330, 205 + r * 45, count + '/5', text('row_progress', {row: r + 1, count}));\n      }\n    }\n\n    if (cards.length) label('overview', text(winners.length ? 'results' : 'best_rows'), 16, 334, 17);\n    for (const [i, card] of cards.entries()) {\n      const best = Math.max(...card.map(row => row.filter(number => marked.has(number)).length));\n      const x = 16 + (i % 2) * 184;\n      const y = 361 + Math.floor(i / 2) * 26;\n      const lead = winners.includes(i) ? '✓' : i === turn ? '›' : ' ';\n      label('seat_' + i, `${lead} ${i + 1} · ${name(i, 7)}`, x, y, 15,\n        winners.includes(i) ? '#f3d698' : '#f9f0dc');\n      label('best_' + i, best + '/5', x + 144, y, 15, '#f3d698');\n    }\n\n    if (active) {\n      control('draw', 'draw');\n      if (cards.length > 2) control('previous', 'ticket_prev');\n      if (cards.length > 1) control('next', 'ticket_next');\n    }\n    return {scene, local_state: {ticketSeat, viewer}, ...(active && event === 'draw' ? {make_move: {draw: true}} : {})};\n  }\n};\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-tombola"
+  "game_addition_request_id_and_secret": "unpublished-example-tombola",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Complete any row of five on your ticket to win."
+      },
+      {
+        "text": "Player 1 · Draw number. Draw a number from the shared bag. Every ticket containing it is marked automatically, even when another player drew it. Drawn: 35.",
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "text": "Player 2 · Draw number. Another draw can help several tickets at once. Check complete rows of five rather than counting scattered marks. Drawn: 35 · 70.",
+        "move": {
+          "draw": true
+        }
+      },
+      {
+        "text": "Player 1 · Draw number. Simultaneous winners share the win.",
+        "move": {
+          "draw": true
+        }
+      }
+    ]
+  }
 }

@@ -1,0 +1,79 @@
+{
+  "game_id": "7a9c31eb-99d9-449a-9559-15ad22987610",
+  "name": "Spirit Island: Feather and Flame",
+  "server_code_sha256": "e8c216381832d6022852a608313800c3f2619d05fa0808128e1fafa4d3308943",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Use the spirits' powers together to drive invaders off the island before blight wins.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Strike, cost 1. Blazing Presence: your Strike deals 3 damage → Land 1: 2 invaders, 0 Dahan\nStrike the group in the first land. The spirit's special ability increases the damage here.",
+        "move": {
+          "play": 0,
+          "land": 0
+        }
+      },
+      {
+        "text": "Player 1 · Push, cost 1. Push 1 invader to an adjacent land → Land 9: 2 invaders, 0 Dahan → Land 6: 0 invaders, 2 Dahan\nPush an invader into an adjacent land. Moving a threat can keep a vulnerable land safe.",
+        "move": {
+          "play": 1,
+          "land": 8,
+          "dest": 5
+        }
+      },
+      {
+        "text": "Player 1 · Call Dahan, cost 0. Add 1 Dahan to a land → Land 5: 1 invaders, 0 Dahan\nCall a Dahan into a threatened land. The spirits can combine movement, defense and damage across turns.",
+        "move": {
+          "play": 3,
+          "land": 4
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Use the spirits' powers together to drive invaders off the island before blight wins.": "استخدم قوى الأرواح معاً لطرد الغزاة من الجزيرة قبل أن يفوز البلاء.",
+      "Player 1 · Strike, cost 1. Blazing Presence: your Strike deals 3 damage → Land 1: 2 invaders, 0 Dahan\nStrike the group in the first land. The spirit's special ability increases the damage here.": "اللاعب 1 · ضربة، التكلفة 1. الحضور المتوهج: ضربتك تُلحق ضررًا بمقدار 3 → الأرض 1: 2 غزاة، 0 داهان\nضرب المجموعة في الأرض الأولى. قدرة الروح الخاصة تزيد من الضرر هنا.",
+      "Player 1 · Push, cost 1. Push 1 invader to an adjacent land → Land 9: 2 invaders, 0 Dahan → Land 6: 0 invaders, 2 Dahan\nPush an invader into an adjacent land. Moving a threat can keep a vulnerable land safe.": "اللاعب 1 · دفع، التكلفة 1. ادفع غازيًا واحدًا إلى أرض مجاورة → الأرض 9: 2 غزاة، 0 داهان → الأرض 6: 0 غزاة، 2 داهان\nدفع الغزاة إلى أرض مجاورة. يمكن أن تتحرك التهديد الحفاظ على الأرض الضعيفة آمنة.",
+      "Player 1 · Call Dahan, cost 0. Add 1 Dahan to a land → Land 5: 1 invaders, 0 Dahan\nCall a Dahan into a threatened land. The spirits can combine movement, defense and damage across turns.": "اللاعب 1 · استدعاء الداهان، التكلفة 0. أضف داهانًا واحدًا إلى أرض → الأرض 5: 1 غزاة، 0 داهان\nاستدعاء داهان في أرض مهددة. يمكن للأرواح الجمع بين الحركة والدفاع والأضرار عبر المنعطفات."
+    },
+    "de": {
+      "Use the spirits' powers together to drive invaders off the island before blight wins.": "Benutze die Kräfte der Geister zusammen, um Eindringlinge von der Insel zu vertreiben, bevor die Brandung gewinnt.",
+      "Player 1 · Strike, cost 1. Blazing Presence: your Strike deals 3 damage → Land 1: 2 invaders, 0 Dahan\nStrike the group in the first land. The spirit's special ability increases the damage here.": "Spieler 1 · Schlag, Kosten 1. Lodernde Präsenz: dein Schlag fügt 3 Schaden zu → Land 1: 2 Eindringlinge, 0 Dahan\nSchlagen Sie die Gruppe im ersten Land. Die besondere Fähigkeit des Geistes erhöht den Schaden hier.",
+      "Player 1 · Push, cost 1. Push 1 invader to an adjacent land → Land 9: 2 invaders, 0 Dahan → Land 6: 0 invaders, 2 Dahan\nPush an invader into an adjacent land. Moving a threat can keep a vulnerable land safe.": "Spieler 1 · Schub, Kosten 1. Schiebt 1 Eindringling in ein angrenzendes Land → Land 9: 2 Eindringlinge, 0 Dahan → Land 6: 0 Eindringlinge, 2 Dahan\nSchieben Sie einen Eindringling in ein angrenzendes Land. Eine Bedrohung kann ein gefährdetes Land schützen.",
+      "Player 1 · Call Dahan, cost 0. Add 1 Dahan to a land → Land 5: 1 invaders, 0 Dahan\nCall a Dahan into a threatened land. The spirits can combine movement, defense and damage across turns.": "Spieler 1 · Dahan rufen, Kosten 0. Fügt einem Land 1 Dahan hinzu → Land 5: 1 Eindringlinge, 0 Dahan\nRuf einen Dahan in ein bedrohtes Land. Die Geister können Bewegung, Verteidigung und Schaden über Drehungen miteinander verbinden."
+    },
+    "es": {
+      "Use the spirits' powers together to drive invaders off the island before blight wins.": "Usad los poderes de los espíritus juntos para expulsar a los invasores de la isla antes de que gane la plaga.",
+      "Player 1 · Strike, cost 1. Blazing Presence: your Strike deals 3 damage → Land 1: 2 invaders, 0 Dahan\nStrike the group in the first land. The spirit's special ability increases the damage here.": "Jugador 1 · Golpe, coste 1. Presencia ardiente: tu Golpe inflige 3 de daño → Tierra 1: 2 invasores, 0 Dahan\nGolpea al grupo en la primera tierra. La habilidad especial del espíritu aumenta el daño aquí.",
+      "Player 1 · Push, cost 1. Push 1 invader to an adjacent land → Land 9: 2 invaders, 0 Dahan → Land 6: 0 invaders, 2 Dahan\nPush an invader into an adjacent land. Moving a threat can keep a vulnerable land safe.": "Jugador 1 · Empujón, coste 1. Empuja 1 invasor a una tierra adyacente → Tierra 9: 2 invasores, 0 Dahan → Tierra 6: 0 invasores, 2 Dahan\nEmpujen a un invasor a una tierra adyacente. Mover una amenaza puede mantener a salvo una tierra vulnerable.",
+      "Player 1 · Call Dahan, cost 0. Add 1 Dahan to a land → Land 5: 1 invaders, 0 Dahan\nCall a Dahan into a threatened land. The spirits can combine movement, defense and damage across turns.": "Jugador 1 · Llamar a los Dahan, coste 0. Añade 1 Dahan a una tierra → Tierra 5: 1 invasores, 0 Dahan\nLlama a un Dahan a una tierra amenazada. Los espíritus pueden combinar movimiento, defensa y daño a través de vueltas."
+    },
+    "fr": {
+      "Use the spirits' powers together to drive invaders off the island before blight wins.": "Utilisez les pouvoirs des esprits ensemble pour chasser les envahisseurs de l'île avant que la brûlure ne gagne.",
+      "Player 1 · Strike, cost 1. Blazing Presence: your Strike deals 3 damage → Land 1: 2 invaders, 0 Dahan\nStrike the group in the first land. The spirit's special ability increases the damage here.": "Joueur 1 · Frappe, coût 1. Présence ardente : votre Frappe inflige 3 dégâts → Terre 1 : 2 envahisseurs, 0 Dahan\nFrappez le groupe dans la première terre. La capacité spéciale de l'esprit augmente les dommages ici.",
+      "Player 1 · Push, cost 1. Push 1 invader to an adjacent land → Land 9: 2 invaders, 0 Dahan → Land 6: 0 invaders, 2 Dahan\nPush an invader into an adjacent land. Moving a threat can keep a vulnerable land safe.": "Joueur 1 · Poussée, coût 1. Pousse 1 envahisseur vers une terre adjacente → Terre 9 : 2 envahisseurs, 0 Dahan → Terre 6 : 0 envahisseurs, 2 Dahan\nPoussez un envahisseur dans une terre adjacente. Déplacer une menace peut garder une terre vulnérable en sécurité.",
+      "Player 1 · Call Dahan, cost 0. Add 1 Dahan to a land → Land 5: 1 invaders, 0 Dahan\nCall a Dahan into a threatened land. The spirits can combine movement, defense and damage across turns.": "Joueur 1 · Appeler les Dahan, coût 0. Ajoute 1 Dahan à une terre → Terre 5 : 1 envahisseurs, 0 Dahan\nAppelez un Dahan dans une terre menacée. Les esprits peuvent combiner mouvement, défense et dommages à travers les virages."
+    },
+    "hi": {
+      "Use the spirits' powers together to drive invaders off the island before blight wins.": "आत्माओं की शक्तियों का उपयोग द्वीप से बाहर आक्रमणकारियों को ड्राइव करने के लिए एक साथ करें, इससे पहले कि ब्लाइट जीत जाए।",
+      "Player 1 · Strike, cost 1. Blazing Presence: your Strike deals 3 damage → Land 1: 2 invaders, 0 Dahan\nStrike the group in the first land. The spirit's special ability increases the damage here.": "खिलाड़ी 1 · प्रहार, लागत 1। धधकती उपस्थिति: आपका प्रहार 3 क्षति पहुँचाता है → भूमि 1: 2 आक्रमणकारी, 0 दाहन\nपहले देश में समूह की हड़ताल करें। आत्मा की विशेष क्षमता यहां नुकसान को बढ़ाती है।",
+      "Player 1 · Push, cost 1. Push 1 invader to an adjacent land → Land 9: 2 invaders, 0 Dahan → Land 6: 0 invaders, 2 Dahan\nPush an invader into an adjacent land. Moving a threat can keep a vulnerable land safe.": "खिलाड़ी 1 · धक्का, लागत 1। 1 आक्रमणकारी को पड़ोसी भूमि पर धकेलें → भूमि 9: 2 आक्रमणकारी, 0 दाहन → भूमि 6: 0 आक्रमणकारी, 2 दाहन\nएक आक्रमणकारक को पड़ोसी भूमि में धकेल दें। एक खतरे को स्थानांतरित करना एक कमजोर भूमि को सुरक्षित रख सकता है।",
+      "Player 1 · Call Dahan, cost 0. Add 1 Dahan to a land → Land 5: 1 invaders, 0 Dahan\nCall a Dahan into a threatened land. The spirits can combine movement, defense and damage across turns.": "खिलाड़ी 1 · दाहन को बुलाएँ, लागत 0। एक भूमि पर 1 दाहन जोड़ें → भूमि 5: 1 आक्रमणकारी, 0 दाहन\nएक डहेन को खतरे में डालने के लिए बुलाओ। आत्माएं आंदोलन, रक्षा और क्षति को दौरों के माध्यम से जोड़ सकती हैं।"
+    },
+    "pt": {
+      "Use the spirits' powers together to drive invaders off the island before blight wins.": "Usem os poderes dos espíritos juntos para expulsar os invasores da ilha antes que a queimadura ganhe.",
+      "Player 1 · Strike, cost 1. Blazing Presence: your Strike deals 3 damage → Land 1: 2 invaders, 0 Dahan\nStrike the group in the first land. The spirit's special ability increases the damage here.": "Jogador 1 · Golpe, custo 1. Presença ardente: seu Golpe causa 3 de dano → Terra 1: 2 invasores, 0 Dahan\nAtacar o grupo na primeira terra. A habilidade especial do espírito aumenta os danos aqui.",
+      "Player 1 · Push, cost 1. Push 1 invader to an adjacent land → Land 9: 2 invaders, 0 Dahan → Land 6: 0 invaders, 2 Dahan\nPush an invader into an adjacent land. Moving a threat can keep a vulnerable land safe.": "Jogador 1 · Empurrão, custo 1. Empurra 1 invasor para uma terra adjacente → Terra 9: 2 invasores, 0 Dahan → Terra 6: 0 invasores, 2 Dahan\nEmpurre um invasor para uma terra adjacente. Mover uma ameaça pode manter uma terra vulnerável seguro.",
+      "Player 1 · Call Dahan, cost 0. Add 1 Dahan to a land → Land 5: 1 invaders, 0 Dahan\nCall a Dahan into a threatened land. The spirits can combine movement, defense and damage across turns.": "Jogador 1 · Chamar os Dahan, custo 0. Adiciona 1 Dahan a uma terra → Terra 5: 1 invasores, 0 Dahan\nChame um Dahan para uma terra ameaçada. Os espíritos podem combinar movimento, defesa e danos através de turnos."
+    },
+    "zh": {
+      "Use the spirits' powers together to drive invaders off the island before blight wins.": "趁鬼魂的威力 一起驱赶入侵者 赶在灰烬获胜前离开小岛",
+      "Player 1 · Strike, cost 1. Blazing Presence: your Strike deals 3 damage → Land 1: 2 invaders, 0 Dahan\nStrike the group in the first land. The spirit's special ability increases the damage here.": "玩家 1 · 打击，耗费 1。炽热存在：你的打击造成 3 点伤害 → 土地 1：2 个入侵者，0 个达汗\n击打第一批人灵魂的特殊能力 增加了这里的破坏力",
+      "Player 1 · Push, cost 1. Push 1 invader to an adjacent land → Land 9: 2 invaders, 0 Dahan → Land 6: 0 invaders, 2 Dahan\nPush an invader into an adjacent land. Moving a threat can keep a vulnerable land safe.": "玩家 1 · 推动，耗费 1。将 1 个入侵者推到相邻土地 → 土地 9：2 个入侵者，0 个达汗 → 土地 6：0 个入侵者，2 个达汗\n将入侵者推入邻近的土地。移动威胁可以保护脆弱的土地的安全。",
+      "Player 1 · Call Dahan, cost 0. Add 1 Dahan to a land → Land 5: 1 invaders, 0 Dahan\nCall a Dahan into a threatened land. The spirits can combine movement, defense and damage across turns.": "玩家 1 · 召唤达汗，耗费 0。在一片土地上增加 1 个达汗 → 土地 5：1 个入侵者，0 个达汗\n召唤达汉人进入危险地带灵魂可以把移动、防御和破坏 紧密地结合起来"
+    }
+  }
+}

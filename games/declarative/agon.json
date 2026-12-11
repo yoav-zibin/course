@@ -4902,7 +4902,11 @@
       "game_ui_rules": "اختر قطعة محددة بإطار ثم خانة معلّمة. لإعادة قطعة مأسورة اختر إعادة حارس أو إعادة الملكة ثم خانة معلّمة على الحلقة الخارجية. تشير الماسة إلى الملكة. تعرض لوحتا اللاعبين القطع خارج اللوح.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "أوصل ملكتك إلى العرش وأحطها بستة حراس — وحاصر الأعداء لالتقاطهم."
+        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "أوصل ملكتك إلى العرش وأحطها بستة حراس — وحاصر الأعداء لالتقاطهم.",
+        "Bring your queen to the central throne and surround her with six of your guards.": "أحضر ملكتك إلى العرش المركزي واحيطها بستة من حراسك.",
+        "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "اللاعب 1 · اختر الحارس في h11 → انتقل إلى h10\nحرك حارسًا من إسفين البداية. خلية مجاورة فارغة تقربها من العرش.",
+        "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "اللاعب 2 · اختر الحارس في a4 → انتقل إلى b5\nيتقدم الحارس المنافس من الجانب الآخر. يحتاج كلا اللاعبين إلى مساحة لجلب حراسهم إلى الأمام.",
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "اللاعب 1 · اختر الحارس في i11 → انتقل إلى i10\nالحارس الثاني يخرج بجانب الأول. يمكن للحراس القريبين لاحقًا أن يحاصروا عدوًا بينهما."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4946,7 +4950,11 @@
       "game_ui_rules": "Wähle einen umrandeten Stein und danach ein markiertes Feld. Wähle zum Zurückbringen einer Figur die Wache oder Dame und dann ein markiertes Feld am Rand. Die Raute kennzeichnet die Dame. Die Anzeigen zeigen die Steine außerhalb des Bretts.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Bringe deine Königin zum Thron und umgebe sie mit sechs Wachen — flankiere Gegner, um sie zu schlagen."
+        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Bringe deine Königin zum Thron und umgebe sie mit sechs Wachen — flankiere Gegner, um sie zu schlagen.",
+        "Bring your queen to the central throne and surround her with six of your guards.": "Bringt eure Königin auf den zentralen Thron und umgibt sie mit sechs eurer Wachen.",
+        "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "Spieler 1 · Wache auf h11 wählen → Nach h10 ziehen\nBewegt eine Wache aus dem Anfangskeil. Eine leere Nachbarzelle bringt sie näher an den Thron.",
+        "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "Spieler 2 · Wache auf a4 wählen → Nach b5 ziehen\nDie gegnerische Wache rückt von der anderen Seite. Beide Spieler brauchen Platz, um ihre Wachen nach vorne zu bringen.",
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Spieler 1 · Wache auf i11 wählen → Nach i10 ziehen\nEine zweite Wache tritt neben die erste. Nahestehende Wachen können später einen Feind zwischen ihnen fangen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4990,7 +4998,11 @@
       "game_ui_rules": "Elige una ficha marcada y luego un hexágono señalado. Para devolver una ficha capturada, elige devolver un guardia o la reina y toca un hexágono señalado del anillo exterior. El rombo identifica a la reina. Los paneles muestran las fichas fuera del tablero.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Lleva a tu reina al trono y rodéala con seis guardias — flanquea enemigos para capturarlos."
+        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Lleva a tu reina al trono y rodéala con seis guardias — flanquea enemigos para capturarlos.",
+        "Bring your queen to the central throne and surround her with six of your guards.": "Lleva a tu reina al trono central y rodeala con seis de tus guardias.",
+        "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "Jugador 1 · Seleccionar guardia en h11 → Mover a h10\nMueve un guardia fuera de la cuña inicial. Una celda vecina vacía la acerca al trono.",
+        "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "Jugador 2 · Seleccionar guardia en a4 → Mover a b5\nLa guardia contraria avanza desde el otro lado. Ambos jugadores necesitan espacio para llevar a sus guardias hacia adelante.",
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Jugador 1 · Seleccionar guardia en i11 → Mover a i10\nUn segundo guardia sale al lado del primero. Los guardias cercanos pueden luego atrapar a un enemigo entre ellos."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5034,7 +5046,11 @@
       "game_ui_rules": "Sélectionnez une pièce entourée, puis un hexagone marqué. Pour ramener une pièce capturée, choisissez un garde ou la reine, puis un hexagone marqué du bord. Le losange identifie la reine. Les panneaux indiquent les pièces hors du plateau.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Menez votre reine au trône et entourez-la de six gardes — flanquez les ennemis pour les capturer."
+        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Menez votre reine au trône et entourez-la de six gardes — flanquez les ennemis pour les capturer.",
+        "Bring your queen to the central throne and surround her with six of your guards.": "Amenez votre reine sur le trône central et entourez-la de six de vos gardes.",
+        "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "Joueur 1 · Sélectionner le garde en h11 → Déplacer en h10\nDéplacez un garde hors du coin de départ. Une cellule voisine vide le rapproche du trône.",
+        "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "Joueur 2 · Sélectionner le garde en a4 → Déplacer en b5\nLa garde adverse avance de l'autre côté. Les deux joueurs ont besoin de place pour faire avancer leurs gardes.",
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Joueur 1 · Sélectionner le garde en i11 → Déplacer en i10\nUn deuxième garde s'élance à côté du premier. Les gardes proches peuvent ensuite piéger un ennemi entre eux."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -5078,7 +5094,11 @@
       "game_ui_rules": "घेरे वाला मोहरा, फिर निशान वाला षट्कोण चुनें। पकड़े गए मोहरे को लौटाने के लिए रक्षक या रानी चुनें, फिर बाहरी घेरे का निशान वाला षट्कोण चुनें। हीरे का निशान रानी का है। पटल बोर्ड से बाहर के मोहरे दिखाते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "अपनी रानी को सिंहासन तक ले जाएँ और उसके चारों ओर छह पहरेदार लगाएँ — शत्रुओं को घेरकर पकड़ें।"
+        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "अपनी रानी को सिंहासन तक ले जाएँ और उसके चारों ओर छह पहरेदार लगाएँ — शत्रुओं को घेरकर पकड़ें।",
+        "Bring your queen to the central throne and surround her with six of your guards.": "अपनी रानी को केंद्रीय सिंहासन में लाओ और उसे छह गार्डों के साथ घेरो।",
+        "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "खिलाड़ी 1 · h11 पर रक्षक चुनें → h10 पर चलें\nएक गार्ड को प्रारंभिक जुआ से बाहर ले जाएं। एक खाली पड़ोसी कोशिका इसे सिंहासन के करीब लाती है।",
+        "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "खिलाड़ी 2 · a4 पर रक्षक चुनें → b5 पर चलें\nविपरीत गार्ड दूसरी तरफ से आगे बढ़ता है। दोनों खिलाड़ियों को अपने गार्ड को आगे बढ़ाने के लिए जगह की जरूरत है।",
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "खिलाड़ी 1 · i11 पर रक्षक चुनें → i10 पर चलें\nदूसरा गार्ड पहले के बगल में बाहर निकलता है। निकट गार्ड बाद में उनके बीच एक दुश्मन को पकड़ सकते हैं।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5122,7 +5142,11 @@
       "game_ui_rules": "Selecione uma peça contornada e depois um hexágono marcado. Para retornar uma peça capturada, escolha o guarda ou a rainha e um hexágono marcado do anel externo. O losango identifica a rainha. Os painéis mostram as peças fora do tabuleiro.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Leve sua rainha ao trono e cerque-a com seis guardas — flanqueie inimigos para capturá-los."
+        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "Leve sua rainha ao trono e cerque-a com seis guardas — flanqueie inimigos para capturá-los.",
+        "Bring your queen to the central throne and surround her with six of your guards.": "Traga a sua rainha ao trono central e cerque-a com seis dos seus guardas.",
+        "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "Jogador 1 · Selecionar guarda em h11 → Mover para h10\nMova um guarda para fora da cunha de partida. Uma célula vizinha vazia a aproxima do trono.",
+        "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "Jogador 2 · Selecionar guarda em a4 → Mover para b5\nO guarda oposto avança do outro lado. Ambos os jogadores precisam de espaço para trazer seus guardas para frente.",
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "Jogador 1 · Selecionar guarda em i11 → Mover para i10\nUm segundo guarda sai ao lado do primeiro. Os guardas próximos podem mais tarde prender um inimigo entre eles."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5166,7 +5190,11 @@
       "game_ui_rules": "先选择带外圈的棋子，再选择带标记的六角格。要让被俘棋子回场，先选择让卫兵或女王回场，再选择外圈带标记的六角格。菱形标识女王。玩家栏显示离场棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "把王后送上王座，用六名卫兵环绕她——夹击敌人来吃子。"
+        "Walk your queen to the throne and ring her with six guards — flank enemies to capture them.": "把王后送上王座，用六名卫兵环绕她——夹击敌人来吃子。",
+        "Bring your queen to the central throne and surround her with six of your guards.": "带女王到中央王位 把她围在6个卫兵身边",
+        "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.": "玩家 1 · 选择 h11 的卫兵 → 移到 h10\n将警卫从起始的下方移动。空的邻里牢房将它拉近王位。",
+        "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.": "玩家 2 · 选择 a4 的卫兵 → 移到 b5\n对方的警卫从另一边进军两个球员都需要空间 让他们的卫兵前进",
+        "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.": "玩家 1 · 选择 i11 的卫兵 → 移到 i10\n另一支卫兵站在第一支的旁边近旁的警卫后来可以困住他们之间的敌人。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5351,5 +5379,34 @@
       "camera_controls": true
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-agon"
+  "game_addition_request_id_and_secret": "unpublished-example-agon",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bring your queen to the central throne and surround her with six of your guards.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select guard on h11 → Move to h10\nMove a guard out of the starting wedge. An empty neighboring cell brings it closer to the throne.",
+        "move": {
+          "from": 7,
+          "to": 18
+        }
+      },
+      {
+        "text": "Player 2 · Select guard on a4 → Move to b5\nThe opposing guard advances from the other side. Both players need room to bring their guards forward.",
+        "move": {
+          "from": 77,
+          "to": 67
+        }
+      },
+      {
+        "text": "Player 1 · Select guard on i11 → Move to i10\nA second guard steps out beside the first. Nearby guards can later trap an enemy between them.",
+        "move": {
+          "from": 8,
+          "to": 19
+        }
+      }
+    ]
+  }
 }

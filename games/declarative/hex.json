@@ -1915,7 +1915,10 @@
       "game_logic_rules": "En un tablero hexagonal de 7 por 7, el jugador uno conecta arriba y abajo; el dos, izquierda y derecha. Las piedras adyacentes forman caminos. La primera conexión gana.",
       "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
       "tutorial_strings": {
-        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "En un tablero hexagonal de 7 por 7, el jugador uno conecta arriba y abajo; el dos, izquierda y derecha. Las piedras adyacentes forman caminos. La primera conexión gana."
+        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "En un tablero hexagonal de 7 por 7, el jugador uno conecta arriba y abajo; el dos, izquierda y derecha. Las piedras adyacentes forman caminos. La primera conexión gana.",
+        "Player 1 · Cell 14\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Jugador 1 · Casilla 14\nColoca la primera piedra para iniciar una conexión. Una sola piedra puede soportar varias rutas posibles.",
+        "Player 2 · Cell 13\nThe opponent claims a neighboring space, cutting off one direction.": "Jugador 2 · Casilla 13\nEl oponente reclama un espacio vecino, cortando una dirección.",
+        "Player 1 · Cell 15\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Jugador 1 · Casilla 15\nColoca otra piedra para extender tu posición. Mantén disponibles rutas alternativas si el oponente bloquea la más corta."
       },
       "client_strings": {
         "title": "Hex",
@@ -1936,7 +1939,10 @@
       "game_logic_rules": "Sur un plateau hexagonal de 7 sur 7, le premier relie le haut au bas, le second la gauche à la droite. Les pierres voisines forment un chemin. La première liaison gagne.",
       "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
       "tutorial_strings": {
-        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "Sur un plateau hexagonal de 7 sur 7, le premier relie le haut au bas, le second la gauche à la droite. Les pierres voisines forment un chemin. La première liaison gagne."
+        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "Sur un plateau hexagonal de 7 sur 7, le premier relie le haut au bas, le second la gauche à la droite. Les pierres voisines forment un chemin. La première liaison gagne.",
+        "Player 1 · Cell 14\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Joueur 1 · Case 14\nPlacez la première pierre pour commencer une connexion. Une seule pierre peut supporter plusieurs itinéraires possibles.",
+        "Player 2 · Cell 13\nThe opponent claims a neighboring space, cutting off one direction.": "Joueur 2 · Case 13\nL'adversaire revendique un espace voisin, coupant une direction.",
+        "Player 1 · Cell 15\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Joueur 1 · Case 15\nPlacez une autre pierre pour prolonger votre position. Gardez d'autres itinéraires disponibles si l'adversaire bloque le plus court."
       },
       "client_strings": {
         "title": "Hex",
@@ -1957,7 +1963,10 @@
       "game_logic_rules": "Auf dem 7-mal-7-Hexbrett verbindet Spieler eins oben mit unten, Spieler zwei links mit rechts. Benachbarte Steine bilden Wege. Die erste Verbindung gewinnt.",
       "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
       "tutorial_strings": {
-        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "Auf dem 7-mal-7-Hexbrett verbindet Spieler eins oben mit unten, Spieler zwei links mit rechts. Benachbarte Steine bilden Wege. Die erste Verbindung gewinnt."
+        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "Auf dem 7-mal-7-Hexbrett verbindet Spieler eins oben mit unten, Spieler zwei links mit rechts. Benachbarte Steine bilden Wege. Die erste Verbindung gewinnt.",
+        "Player 1 · Cell 14\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Spieler 1 · Feld 14\nPlatzieren Sie den ersten Stein, um eine Verbindung zu starten. Ein einzelner Stein kann mehrere mögliche Routen unterstützen.",
+        "Player 2 · Cell 13\nThe opponent claims a neighboring space, cutting off one direction.": "Spieler 2 · Feld 13\nDer Gegner behauptet einen benachbarten Raum, eine Richtung abschneidend.",
+        "Player 1 · Cell 15\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Spieler 1 · Feld 15\nPlatzieren Sie einen anderen Stein, um Ihre Position zu erweitern. Halten Sie alternative Routen verfügbar, wenn der Gegner die kürzeste blockiert."
       },
       "client_strings": {
         "title": "Hex",
@@ -1978,7 +1987,10 @@
       "game_logic_rules": "Num tabuleiro hexagonal 7 por 7, o primeiro liga cima a baixo e o segundo esquerda a direita. Pedras vizinhas formam caminhos. A primeira ligação vence.",
       "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
       "tutorial_strings": {
-        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "Num tabuleiro hexagonal 7 por 7, o primeiro liga cima a baixo e o segundo esquerda a direita. Pedras vizinhas formam caminhos. A primeira ligação vence."
+        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "Num tabuleiro hexagonal 7 por 7, o primeiro liga cima a baixo e o segundo esquerda a direita. Pedras vizinhas formam caminhos. A primeira ligação vence.",
+        "Player 1 · Cell 14\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Jogador 1 · Casa 14\nColoque a primeira pedra para iniciar uma conexão. Uma única pedra pode suportar várias rotas possíveis.",
+        "Player 2 · Cell 13\nThe opponent claims a neighboring space, cutting off one direction.": "Jogador 2 · Casa 13\nO oponente reivindica um espaço vizinho, cortando uma direção.",
+        "Player 1 · Cell 15\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Jogador 1 · Casa 15\nColoque outra pedra para estender sua posição. Mantenha rotas alternadas disponíveis se o adversário bloquear a mais curta."
       },
       "client_strings": {
         "title": "Hex",
@@ -1999,7 +2011,10 @@
       "game_logic_rules": "在7乘7六角棋盘上，玩家一连接上下边，玩家二连接左右边。相邻棋子组成路径。先连通者获胜。",
       "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
       "tutorial_strings": {
-        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "在7乘7六角棋盘上，玩家一连接上下边，玩家二连接左右边。相邻棋子组成路径。先连通者获胜。"
+        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "在7乘7六角棋盘上，玩家一连接上下边，玩家二连接左右边。相邻棋子组成路径。先连通者获胜。",
+        "Player 1 · Cell 14\nPlace the first stone to start a connection. A single stone can support several possible routes.": "玩家 1 · 格14\n选择第一个开始连接的石头。 单个石头可以支持几种可能的路径 。",
+        "Player 2 · Cell 13\nThe opponent claims a neighboring space, cutting off one direction.": "玩家 2 · 格13\n对手声称有邻接空间 切断了一处方向",
+        "Player 1 · Cell 15\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "玩家 1 · 格15\n选择另一块石头以扩展位置。 如果对手截断最短的, 则保留备用路线 。"
       },
       "client_strings": {
         "title": "六角棋",
@@ -2020,7 +2035,10 @@
       "game_logic_rules": "7 गुणा 7 षट्भुज बोर्ड पर पहला खिलाड़ी ऊपर से नीचे, दूसरा बाएँ से दाएँ जोड़ता है। पास की गोटियाँ रास्ता बनाती हैं। पहला जुड़ाव जीतता है।",
       "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
       "tutorial_strings": {
-        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "7 गुणा 7 षट्भुज बोर्ड पर पहला खिलाड़ी ऊपर से नीचे, दूसरा बाएँ से दाएँ जोड़ता है। पास की गोटियाँ रास्ता बनाती हैं। पहला जुड़ाव जीतता है।"
+        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "7 गुणा 7 षट्भुज बोर्ड पर पहला खिलाड़ी ऊपर से नीचे, दूसरा बाएँ से दाएँ जोड़ता है। पास की गोटियाँ रास्ता बनाती हैं। पहला जुड़ाव जीतता है।",
+        "Player 1 · Cell 14\nPlace the first stone to start a connection. A single stone can support several possible routes.": "खिलाड़ी 1 · खाना 14\nएक कनेक्शन शुरू करने के लिए पहला पत्थर रखें। एक ही पत्थर कई संभावित मार्गों का समर्थन कर सकता है।",
+        "Player 2 · Cell 13\nThe opponent claims a neighboring space, cutting off one direction.": "खिलाड़ी 2 · खाना 13\nविरोधी एक पड़ोसी स्थान का दावा करता है, एक दिशा में कटौती करता है।",
+        "Player 1 · Cell 15\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "खिलाड़ी 1 · खाना 15\nअपनी स्थिति बढ़ाने के लिए एक और पत्थर रखें। विकल्प मार्ग उपलब्ध रखें यदि विरोधी सबसे छोटा ब्लॉक करता है।"
       },
       "client_strings": {
         "title": "हेक्स",
@@ -2041,7 +2059,10 @@
       "game_logic_rules": "على لوحة سداسية 7 في 7، يصل الأول الأعلى بالأسفل، والثاني اليسار باليمين. الحجارة المتجاورة تكوّن مسارًا. أول اتصال يفوز.",
       "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
       "tutorial_strings": {
-        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "على لوحة سداسية 7 في 7، يصل الأول الأعلى بالأسفل، والثاني اليسار باليمين. الحجارة المتجاورة تكوّن مسارًا. أول اتصال يفوز."
+        "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.": "على لوحة سداسية 7 في 7، يصل الأول الأعلى بالأسفل، والثاني اليسار باليمين. الحجارة المتجاورة تكوّن مسارًا. أول اتصال يفوز.",
+        "Player 1 · Cell 14\nPlace the first stone to start a connection. A single stone can support several possible routes.": "اللاعب 1 · الخانة 14\nضع الحجر الأول لبدء الاتصال. يمكن أن يدعم حجر واحد عدة طرق ممكنة.",
+        "Player 2 · Cell 13\nThe opponent claims a neighboring space, cutting off one direction.": "اللاعب 2 · الخانة 13\nالخصم يدعي مساحة مجاورة، وقطع اتجاه واحد.",
+        "Player 1 · Cell 15\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "اللاعب 1 · الخانة 15\nضع حجرًا آخر لتمديد موقعك. حافظ على طرق بديلة متاحة إذا كان الخصم يمنع أقصر واحد."
       },
       "client_strings": {
         "title": "هكس",
@@ -2056,5 +2077,31 @@
         "score": "{a} : {b}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "On a 7 by 7 hex board, player one connects top to bottom; player two connects left to right. Adjacent stones join a path. The first connection wins.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Cell 14\nPlace the first stone to start a connection. A single stone can support several possible routes.",
+        "move": {
+          "cell": 13
+        }
+      },
+      {
+        "text": "Player 2 · Cell 13\nThe opponent claims a neighboring space, cutting off one direction.",
+        "move": {
+          "cell": 12
+        }
+      },
+      {
+        "text": "Player 1 · Cell 15\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.",
+        "move": {
+          "cell": 14
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,77 @@
+{
+  "game_id": "096152e8-296d-49cc-b662-23a006f7c2ce",
+  "name": "Beat the Landlord",
+  "server_code_sha256": "4aaaf07fcac64cc779ad7bae22dd80e1fd33be99b8c9715e5d38a36162b4f64f",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Empty your hand first. One landlord plays against the other two players, so the opening auction decides the sides."
+      },
+      {
+        "text": "Bid two to seek the landlord role. A successful bid gives access to the extra cards but leaves you playing against a pair.",
+        "move": {
+          "kind": "bid",
+          "bid": 2
+        }
+      },
+      {
+        "text": "Pass rather than outbid two. A passing player can still help the other defender once play starts.",
+        "move": {
+          "kind": "bid",
+          "bid": 0
+        }
+      },
+      {
+        "text": "The final pass settles the auction. The bidder becomes landlord and can start looking for combinations to shed cards.",
+        "move": {
+          "kind": "bid",
+          "bid": 0
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Empty your hand first. One landlord plays against the other two players, so the opening auction decides the sides.": "أفرغ يدك أولاً. يلعب مالك واحد ضد لاعبين آخرين ، وبالتالي فإن المزاد الافتتاحي يقرر الجانبين.",
+      "Bid two to seek the landlord role. A successful bid gives access to the extra cards but leaves you playing against a pair.": "المزايدة اثنين للبحث عن دور المالك. يتيح العرض الناجح الوصول إلى البطاقات الإضافية ولكنه يتركك تلعب ضد زوج.",
+      "Pass rather than outbid two. A passing player can still help the other defender once play starts.": "تمرير بدلا من المزايدة اثنين. لاعب يمر لا يزال يمكن أن تساعد المدافع الآخر بمجرد بدء اللعب.",
+      "The final pass settles the auction. The bidder becomes landlord and can start looking for combinations to shed cards.": "التمريرة النهائية تسوي المزاد. يصبح المزايد مالكًا ويمكنه البدء في البحث عن مجموعات لإلقاء البطاقات."
+    },
+    "de": {
+      "Empty your hand first. One landlord plays against the other two players, so the opening auction decides the sides.": "Leeren Sie zuerst Ihre Hand. Ein Vermieter spielt gegen die anderen beiden Spieler, so dass die Eröffnungsauktion entscheidet die Seiten.",
+      "Bid two to seek the landlord role. A successful bid gives access to the extra cards but leaves you playing against a pair.": "Bieten Sie zwei, um die Vermieterrolle zu suchen. Ein erfolgreiches Gebot gibt Zugang zu den zusätzlichen Karten, aber lässt Sie gegen ein Paar spielen.",
+      "Pass rather than outbid two. A passing player can still help the other defender once play starts.": "Pass statt überbietet zwei. Ein vorbeiziehender Spieler kann immer noch helfen, den anderen Verteidiger, sobald das Spiel beginnt.",
+      "The final pass settles the auction. The bidder becomes landlord and can start looking for combinations to shed cards.": "Der letzte Pass begleicht die Auktion. Der Bieter wird Vermieter und kann nach Kombinationen suchen, um Karten zu vergießen."
+    },
+    "es": {
+      "Empty your hand first. One landlord plays against the other two players, so the opening auction decides the sides.": "Vacíe su mano primero. Un propietario juega contra los otros dos jugadores, por lo que la subasta de apertura decide los lados.",
+      "Bid two to seek the landlord role. A successful bid gives access to the extra cards but leaves you playing against a pair.": "Una oferta exitosa da acceso a las cartas extra, pero te deja jugando contra un par.",
+      "Pass rather than outbid two. A passing player can still help the other defender once play starts.": "Pase en lugar de pujar dos. Un jugador que pasa todavía puede ayudar al otro defensor una vez que comience el juego.",
+      "The final pass settles the auction. The bidder becomes landlord and can start looking for combinations to shed cards.": "El pase final se resuelve la subasta. El postor se convierte en propietario y puede empezar a buscar combinaciones para deshacerse de las tarjetas."
+    },
+    "fr": {
+      "Empty your hand first. One landlord plays against the other two players, so the opening auction decides the sides.": "Un propriétaire joue contre les deux autres joueurs, donc l'enchère d'ouverture décide des côtés.",
+      "Bid two to seek the landlord role. A successful bid gives access to the extra cards but leaves you playing against a pair.": "Offrez deux pour chercher le rôle de propriétaire. Une offre réussie donne accès aux cartes supplémentaires mais vous laisse jouer contre une paire.",
+      "Pass rather than outbid two. A passing player can still help the other defender once play starts.": "Passons plutôt que surenchérir deux. Un joueur qui passe peut encore aider l'autre défenseur une fois que la pièce commence.",
+      "The final pass settles the auction. The bidder becomes landlord and can start looking for combinations to shed cards.": "Le laissez-passer final règle l'enchère. Le soumissionnaire devient propriétaire et peut commencer à chercher des combinaisons pour verser des cartes."
+    },
+    "hi": {
+      "Empty your hand first. One landlord plays against the other two players, so the opening auction decides the sides.": "पहले अपना हाथ खाली करो. एक मालिक दूसरे दो खिलाड़ियों के खिलाफ खेलता है, इसलिए खोलने का निर्णय करता है.",
+      "Bid two to seek the landlord role. A successful bid gives access to the extra cards but leaves you playing against a pair.": "एक सफल बोली अतिरिक्‍त कार्ड तक पहुँच देती है लेकिन आप एक जोड़े के विरुद्ध खेल छोड़ देती हैं ।",
+      "Pass rather than outbid two. A passing player can still help the other defender once play starts.": "दो से अधिक आगे बढ़ना. एक पास- तरफा खिलाड़ी एक बार प्रारंभ होने पर भी दूसरे रक्षक की मदद कर सकता है.",
+      "The final pass settles the auction. The bidder becomes landlord and can start looking for combinations to shed cards.": "अंतिम पास ही यह होता है कि यह माननेवाला मकान मालिक बन जाता है और मिश्रणों को जोड़ने के लिए मिश्रण का पता लगाने लगता है ।"
+    },
+    "pt": {
+      "Empty your hand first. One landlord plays against the other two players, so the opening auction decides the sides.": "Esvazia a mão primeiro. Um proprietário joga contra os outros dois jogadores, por isso o leilão de abertura decide os lados.",
+      "Bid two to seek the landlord role. A successful bid gives access to the extra cards but leaves you playing against a pair.": "Oferece dois para procurar o papel do proprietário. Uma oferta bem sucedida dá acesso aos cartões extra, mas deixa você jogar contra um par.",
+      "Pass rather than outbid two. A passing player can still help the other defender once play starts.": "Passar em vez de ultrapassar dois. Um jogador de passagem ainda pode ajudar o outro defensor quando a jogada começar.",
+      "The final pass settles the auction. The bidder becomes landlord and can start looking for combinations to shed cards.": "O passe final estabelece o leilão. O licitante torna-se proprietário e pode começar a procurar combinações para derramar cartões."
+    },
+    "zh": {
+      "Empty your hand first. One landlord plays against the other two players, so the opening auction decides the sides.": "一位房东对另外两个球员比赛,所以开场拍卖决定了双方",
+      "Bid two to seek the landlord role. A successful bid gives access to the extra cards but leaves you playing against a pair.": "成功出价让您有机会获得额外卡片,但让你与一对对手竞争。",
+      "Pass rather than outbid two. A passing player can still help the other defender once play starts.": "过球者可以帮助其他辩护人",
+      "The final pass settles the auction. The bidder becomes landlord and can start looking for combinations to shed cards.": "最后的通行证解决了拍卖问题。投标人成为房东,可以开始寻找打卡的密码。"
+    }
+  }
+}

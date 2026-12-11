@@ -2982,7 +2982,11 @@
       "game_logic_rules": "Elige una calle vacía de cinco letras y coloca una palabra del mercado común en inglés. Las letras de cruce deben coincidir. Suma dos puntos por la calle, dos por cada letra que ya esté y dos extras por la estrella. El mercado se repone al colocar. Si nada encaja, renueva hasta cuatro palabras sin perder el turno. Acaba al llenar todas las calles o cuando ya no haya jugada ni renovación. Gana la mayor puntuación.",
       "game_ui_rules": "Toca una línea verde y luego una palabra resaltada. La línea muestra sus puntos antes de jugar. La estrella suma dos puntos.",
       "tutorial_strings": {
-        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "Elige una calle vacía de cinco letras y coloca una palabra del mercado común en inglés. Las letras de cruce deben coincidir. Suma dos puntos por la calle, dos por cada letra que ya esté y dos extras por la estrella. El mercado se repone al colocar. Si nada encaja, renueva hasta cuatro palabras sin perder el turno. Acaba al llenar todas las calles o cuando ya no haya jugada ni renovación. Gana la mayor puntuación."
+        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "Elige una calle vacía de cinco letras y coloca una palabra del mercado común en inglés. Las letras de cruce deben coincidir. Suma dos puntos por la calle, dos por cada letra que ya esté y dos extras por la estrella. El mercado se repone al colocar. Si nada encaja, renueva hasta cuatro palabras sin perder el turno. Acaba al llenar todas las calles o cuando ya no haya jugada ni renovación. Gana la mayor puntuación.",
+        "High score wins.": "Gana la mayor puntuación.",
+        "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "Jugador 1 · D1 ★ · 4 puntos → KOALA. Colocar KOALA en el carril marcado para ganar los puntos mostrados. Sus letras de cruce ahora limitan los carriles vecinos. J1 puso KOALA en D1 · +4.",
+        "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "Jugador 2 · A2 · 4 puntos → APPLE. APLE encaja con los cruces existentes de este carril. Compruebe todas las intersecciones ocupadas antes de cometer una palabra de mercado. J2 puso APPLE en A2 · +4.",
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Jugador 1 · D3 · 4 puntos → DREAM. El mercado se repone al colocar. Puntuación 8 · 4."
       },
       "client_strings": {
         "turn": "Turno del jugador {n}",
@@ -3010,7 +3014,11 @@
       "game_logic_rules": "Choisissez une ligne libre de cinq lettres et placez un mot du marché commun en anglais. Les lettres croisées doivent correspondre. Marquez deux points pour la ligne, deux par lettre déjà présente et deux de plus pour l’étoile. Le marché se remplit après chaque pose. Si aucun mot ne convient, renouvelez jusqu’à quatre mots sans perdre votre tour. La partie finit quand les lignes sont pleines ou qu’aucune pose ni pioche n’est possible. Le meilleur score gagne.",
       "game_ui_rules": "Touchez une ligne verte, puis un mot surligné. Les points de la ligne sont indiqués avant la pose. L’étoile ajoute deux points.",
       "tutorial_strings": {
-        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "Choisissez une ligne libre de cinq lettres et placez un mot du marché commun en anglais. Les lettres croisées doivent correspondre. Marquez deux points pour la ligne, deux par lettre déjà présente et deux de plus pour l’étoile. Le marché se remplit après chaque pose. Si aucun mot ne convient, renouvelez jusqu’à quatre mots sans perdre votre tour. La partie finit quand les lignes sont pleines ou qu’aucune pose ni pioche n’est possible. Le meilleur score gagne."
+        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "Choisissez une ligne libre de cinq lettres et placez un mot du marché commun en anglais. Les lettres croisées doivent correspondre. Marquez deux points pour la ligne, deux par lettre déjà présente et deux de plus pour l’étoile. Le marché se remplit après chaque pose. Si aucun mot ne convient, renouvelez jusqu’à quatre mots sans perdre votre tour. La partie finit quand les lignes sont pleines ou qu’aucune pose ni pioche n’est possible. Le meilleur score gagne.",
+        "High score wins.": "Le meilleur score gagne.",
+        "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "Joueur 1 · D1 ★ · 4 points → KOALA. Placez KOALA dans la voie marquée pour gagner les points affichés. Ses lettres de croisement limitent maintenant les voies voisines. J1 a posé KOALA en D1 · +4.",
+        "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "Joueur 2 · A2 · 4 points → APPLE. APPLE correspond à cette voie, c'est les passages à niveau existants. Vérifiez toutes les intersections occupées avant de lancer un mot de marché. J2 a posé APPLE en A2 · +4.",
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Joueur 1 · D3 · 4 points → DREAM. Le marché se remplit après chaque pose. Score 8 · 4."
       },
       "client_strings": {
         "turn": "Au tour du joueur {n}",
@@ -3038,7 +3046,11 @@
       "game_logic_rules": "Wähle eine freie Bahn mit fünf Buchstaben und ein Wort vom gemeinsamen englischen Markt. Kreuzungsbuchstaben müssen passen. Es gibt zwei Punkte für die Bahn, zwei pro vorhandenem Buchstaben und zwei extra für den Stern. Nach dem Legen wird aufgefüllt. Passt nichts, tausche bis zu vier Wörter ohne Zugverlust. Sind alle Bahnen belegt oder ist kein Legen oder Tauschen möglich, gewinnt die höchste Punktzahl.",
       "game_ui_rules": "Tippe auf eine grüne Bahn und dann auf ein markiertes Wort. Vor dem Legen siehst du die Punkte der Bahn. Der Stern bringt zwei Zusatzpunkte.",
       "tutorial_strings": {
-        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "Wähle eine freie Bahn mit fünf Buchstaben und ein Wort vom gemeinsamen englischen Markt. Kreuzungsbuchstaben müssen passen. Es gibt zwei Punkte für die Bahn, zwei pro vorhandenem Buchstaben und zwei extra für den Stern. Nach dem Legen wird aufgefüllt. Passt nichts, tausche bis zu vier Wörter ohne Zugverlust. Sind alle Bahnen belegt oder ist kein Legen oder Tauschen möglich, gewinnt die höchste Punktzahl."
+        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "Wähle eine freie Bahn mit fünf Buchstaben und ein Wort vom gemeinsamen englischen Markt. Kreuzungsbuchstaben müssen passen. Es gibt zwei Punkte für die Bahn, zwei pro vorhandenem Buchstaben und zwei extra für den Stern. Nach dem Legen wird aufgefüllt. Passt nichts, tausche bis zu vier Wörter ohne Zugverlust. Sind alle Bahnen belegt oder ist kein Legen oder Tauschen möglich, gewinnt die höchste Punktzahl.",
+        "High score wins.": "Wähle eine freie Bahn mit fünf Buchstaben und ein Wort vom gemeinsamen englischen Markt. Kreuzungsbuchstaben müssen passen. Es gibt zwei Punkte für die Bahn, zwei pro vorhandenem Buchstaben und zwei extra für den Stern. Nach dem Legen wird aufgefüllt. Passt nichts, tausche bis zu vier Wörter ohne Zugverlust. Sind alle Bahnen belegt oder ist kein Legen oder Tauschen möglich, gewinnt die höchste Punktzahl.",
+        "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "Spieler 1 · D1 ★ · 4 Punkte → KOALA. Platzieren Sie KOALA in der markierten Spur, um die angezeigten Punkte zu verdienen. S1 legte KOALA auf D1 · +4.",
+        "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "Spieler 2 · A2 · 4 Punkte → APPLE. APPLES passt zu dieser Spur. Überprüfen Sie alle belegten Kreuzungen, bevor Sie ein Marktwort begehen. S2 legte APPLE auf A2 · +4.",
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Spieler 1 · D3 · 4 Punkte → DREAM. Wähle eine freie Bahn mit fünf Buchstaben und ein Wort vom gemeinsamen englischen Markt. Kreuzungsbuchstaben müssen passen. Es gibt zwei Punkte für die Bahn, zwei pro vorhandenem Buchstaben und zwei extra für den Stern. Nach dem Legen wird aufgefüllt. Passt nichts, tausche bis zu vier Wörter ohne Zugverlust. Sind alle Bahnen belegt oder ist kein Legen oder Tauschen möglich, gewinnt die höchste Punktzahl. Punktestand 8 · 4."
       },
       "client_strings": {
         "turn": "Spieler {n} ist am Zug",
@@ -3066,7 +3078,11 @@
       "game_logic_rules": "Escolha uma linha livre de cinco letras e uma palavra do mercado compartilhado em inglês. As letras dos cruzamentos devem coincidir. Ganhe dois pontos pela linha, dois por letra já presente e mais dois pela estrela. O mercado é reabastecido após a jogada. Se nada couber, renove até quatro palavras sem perder a vez. A partida termina quando todas as linhas estiverem completas ou não houver jogada nem renovação. Vence a maior pontuação.",
       "game_ui_rules": "Toque numa linha verde e depois numa palavra destacada. A linha mostra seus pontos antes da jogada. A estrela vale dois pontos extras.",
       "tutorial_strings": {
-        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "Escolha uma linha livre de cinco letras e uma palavra do mercado compartilhado em inglês. As letras dos cruzamentos devem coincidir. Ganhe dois pontos pela linha, dois por letra já presente e mais dois pela estrela. O mercado é reabastecido após a jogada. Se nada couber, renove até quatro palavras sem perder a vez. A partida termina quando todas as linhas estiverem completas ou não houver jogada nem renovação. Vence a maior pontuação."
+        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "Escolha uma linha livre de cinco letras e uma palavra do mercado compartilhado em inglês. As letras dos cruzamentos devem coincidir. Ganhe dois pontos pela linha, dois por letra já presente e mais dois pela estrela. O mercado é reabastecido após a jogada. Se nada couber, renove até quatro palavras sem perder a vez. A partida termina quando todas as linhas estiverem completas ou não houver jogada nem renovação. Vence a maior pontuação.",
+        "High score wins.": "Vence a maior pontuação.",
+        "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "Jogador 1 · D1 ★ · 4 pontos → KOALA. Coloque KOALA na faixa marcada para ganhar os pontos exibidos. Suas cartas cruzando agora limitam as faixas vizinhas. J1 jogou KOALA em D1 · +4.",
+        "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "Jogador 2 · A2 · 4 pontos → APPLE. APLICAÇÃO se encaixa nesta pista de cruzamentos existentes. Verifique todas as intersecciones ocupadas antes de cometer uma palavra de mercado. J2 jogou APPLE em A2 · +4.",
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "Jogador 1 · D3 · 4 pontos → DREAM. O mercado é reabastecido após a jogada. Pontuação 8 · 4."
       },
       "client_strings": {
         "turn": "Vez do jogador {n}",
@@ -3094,7 +3110,11 @@
       "game_logic_rules": "选一个空的五字母词槽，从共享英语词库选词放入。交叉处字母必须一致。填槽得两分，每重复利用一个字母得两分，星标槽另加两分。放词后词库补充。没有合适词时可最多刷新四个词，且保留回合。所有槽填完或无法放词且不能刷新时结束，最高分获胜。",
       "game_ui_rules": "点击绿色词槽，再点击高亮单词。落词前会显示该槽的得分。星号额外加两分。",
       "tutorial_strings": {
-        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "选一个空的五字母词槽，从共享英语词库选词放入。交叉处字母必须一致。填槽得两分，每重复利用一个字母得两分，星标槽另加两分。放词后词库补充。没有合适词时可最多刷新四个词，且保留回合。所有槽填完或无法放词且不能刷新时结束，最高分获胜。"
+        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "选一个空的五字母词槽，从共享英语词库选词放入。交叉处字母必须一致。填槽得两分，每重复利用一个字母得两分，星标槽另加两分。放词后词库补充。没有合适词时可最多刷新四个词，且保留回合。所有槽填完或无法放词且不能刷新时结束，最高分获胜。",
+        "High score wins.": "选一个空的五字母词槽，从共享英语词库选词放入。交叉处字母必须一致。填槽得两分，每重复利用一个字母得两分，星标槽另加两分。放词后词库补充。没有合适词时可最多刷新四个词，且保留回合。所有槽填完或无法放词且不能刷新时结束，最高分获胜。",
+        "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "玩家 1 · D1 ★ · 4 分 → KOALA. KOALA在标记的通道上放置, 以赢得显示的点。 其交叉信件现在约束了邻近的通道 。 玩家 1 在 D1 放入 KOALA · +4.",
+        "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "玩家 2 · A2 · 4 分 → APPLE. APLE 符合这条通道现有的交叉点。 检查所有被占领的交叉点,然后输入市场单词。 玩家 2 在 A2 放入 APPLE · +4.",
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "玩家 1 · D3 · 4 分 → DREAM. 选一个空的五字母词槽，从共享英语词库选词放入。交叉处字母必须一致。填槽得两分，每重复利用一个字母得两分，星标槽另加两分。放词后词库补充。没有合适词时可最多刷新四个词，且保留回合。所有槽填完或无法放词且不能刷新时结束，最高分获胜。 得分 8 · 4."
       },
       "client_strings": {
         "turn": "玩家 {n} 的回合",
@@ -3122,7 +3142,11 @@
       "game_logic_rules": "पाँच अक्षरों की खाली पंक्ति चुनें और साझा अंग्रेज़ी शब्द बाज़ार से शब्द रखें। मिलान वाले अक्षर समान हों। पंक्ति के दो अंक, हर पहले से भरे अक्षर के दो अंक और सितारे वाली पंक्ति के दो अतिरिक्त अंक मिलते हैं। शब्द रखने पर बाज़ार भरता है। कोई शब्द न जमे तो बारी गँवाए बिना अधिकतम चार शब्द बदलें। सभी पंक्तियाँ भरने या कोई चाल और बदलाव न बचने पर खेल खत्म। सबसे अधिक अंक जीतते हैं।",
       "game_ui_rules": "हरी पंक्ति पर टैप करें, फिर किसी चिह्नित शब्द पर टैप करें। चाल से पहले पंक्ति के अंक दिखते हैं। सितारे से दो अतिरिक्त अंक मिलते हैं।",
       "tutorial_strings": {
-        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "पाँच अक्षरों की खाली पंक्ति चुनें और साझा अंग्रेज़ी शब्द बाज़ार से शब्द रखें। मिलान वाले अक्षर समान हों। पंक्ति के दो अंक, हर पहले से भरे अक्षर के दो अंक और सितारे वाली पंक्ति के दो अतिरिक्त अंक मिलते हैं। शब्द रखने पर बाज़ार भरता है। कोई शब्द न जमे तो बारी गँवाए बिना अधिकतम चार शब्द बदलें। सभी पंक्तियाँ भरने या कोई चाल और बदलाव न बचने पर खेल खत्म। सबसे अधिक अंक जीतते हैं।"
+        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "पाँच अक्षरों की खाली पंक्ति चुनें और साझा अंग्रेज़ी शब्द बाज़ार से शब्द रखें। मिलान वाले अक्षर समान हों। पंक्ति के दो अंक, हर पहले से भरे अक्षर के दो अंक और सितारे वाली पंक्ति के दो अतिरिक्त अंक मिलते हैं। शब्द रखने पर बाज़ार भरता है। कोई शब्द न जमे तो बारी गँवाए बिना अधिकतम चार शब्द बदलें। सभी पंक्तियाँ भरने या कोई चाल और बदलाव न बचने पर खेल खत्म। सबसे अधिक अंक जीतते हैं।",
+        "High score wins.": "सबसे अधिक अंक जीतते हैं।",
+        "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "खिलाड़ी 1 · D1 ★ · 4 अंक → KOALA. अब यह गाड़ी अपने पड़ोसी के सफर पर टिकी है । खिलाड़ी 1 ने D1 में KOALA रखा · +4.",
+        "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "खिलाड़ी 2 · A2 · 4 अंक → APPLE. बाजार शब्द लेने से पहले सभी पर रोक लगा दी गयी है । खिलाड़ी 2 ने A2 में APPLE रखा · +4.",
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "खिलाड़ी 1 · D3 · 4 अंक → DREAM. शब्द रखने पर बाज़ार भरता है। स्कोर 8 · 4."
       },
       "client_strings": {
         "turn": "खिलाड़ी {n} की बारी",
@@ -3150,7 +3174,11 @@
       "game_logic_rules": "اختر مسارًا فارغًا من خمسة أحرف وضع كلمة من سوق الكلمات الإنجليزية المشترك. يجب أن تتطابق الحروف عند التقاطع. تسجل نقطتين للمسار ونقطتين لكل حرف موجود ونقطتين للمسار المميز بنجمة. يُعاد ملء السوق بعد الوضع. إن لم تلائم أي كلمة، جدّد ما يصل إلى أربع كلمات مع الاحتفاظ بدورك. تنتهي المباراة بملء المسارات أو تعذّر الوضع والتجديد. يفوز أعلى رصيد.",
       "game_ui_rules": "المس مسارًا أخضر ثم كلمة مميزة. تظهر نقاط المسار قبل اللعب. تضيف النجمة نقطتين.",
       "tutorial_strings": {
-        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "اختر مسارًا فارغًا من خمسة أحرف وضع كلمة من سوق الكلمات الإنجليزية المشترك. يجب أن تتطابق الحروف عند التقاطع. تسجل نقطتين للمسار ونقطتين لكل حرف موجود ونقطتين للمسار المميز بنجمة. يُعاد ملء السوق بعد الوضع. إن لم تلائم أي كلمة، جدّد ما يصل إلى أربع كلمات مع الاحتفاظ بدورك. تنتهي المباراة بملء المسارات أو تعذّر الوضع والتجديد. يفوز أعلى رصيد."
+        "Choose an empty five-letter lane and place a word from the shared English word market. Every crossing letter must agree. Score two for the lane, two for each letter already present and two more for the starred lane. The market refills after a placement. If no word fits, refresh up to four words without losing your turn. The match ends when all lanes are filled or no fit or refresh remains. High score wins.": "اختر مسارًا فارغًا من خمسة أحرف وضع كلمة من سوق الكلمات الإنجليزية المشترك. يجب أن تتطابق الحروف عند التقاطع. تسجل نقطتين للمسار ونقطتين لكل حرف موجود ونقطتين للمسار المميز بنجمة. يُعاد ملء السوق بعد الوضع. إن لم تلائم أي كلمة، جدّد ما يصل إلى أربع كلمات مع الاحتفاظ بدورك. تنتهي المباراة بملء المسارات أو تعذّر الوضع والتجديد. يفوز أعلى رصيد.",
+        "High score wins.": "يفوز أعلى رصيد.",
+        "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.": "اللاعب 1 · D1 ★ · 4 نقاط → KOALA. ضع كوالا في حارة مميزة لكسب النقاط المعروضة. تقيد الحروف المعبرة الآن الممرات المجاورة. وضع اللاعب 1 كلمة KOALA في D1 · +4.",
+        "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.": "اللاعب 2 · A2 · 4 نقاط → APPLE. APPLE يناسب المعابر الحالية لهذا الممر. تحقق من جميع التقاطعات المحتلة قبل ارتكاب كلمة السوق. وضع اللاعب 2 كلمة APPLE في A2 · +4.",
+        "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.": "اللاعب 1 · D3 · 4 نقاط → DREAM. يُعاد ملء السوق بعد الوضع. النتيجة 8 · 4."
       },
       "client_strings": {
         "turn": "دور اللاعب {n}",
@@ -3173,5 +3201,33 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "example-only-junction_words-replace-before-publishing"
+  "game_addition_request_id_and_secret": "example-only-junction_words-replace-before-publishing",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "High score wins."
+      },
+      {
+        "text": "Player 1 · D1 ★ · 4 points → KOALA. Place KOALA in the marked lane to earn the displayed points. Its crossing letters now constrain neighboring lanes. P1 played KOALA in D1 · +4.",
+        "move": {
+          "slot": 4,
+          "word": "KOALA"
+        }
+      },
+      {
+        "text": "Player 2 · A2 · 4 points → APPLE. APPLE fits this lane’s existing crossings. Check all occupied intersections before committing a market word. P2 played APPLE in A2 · +4.",
+        "move": {
+          "slot": 1,
+          "word": "APPLE"
+        }
+      },
+      {
+        "text": "Player 1 · D3 · 4 points → DREAM. The market refills after a placement. Score 8 · 4.",
+        "move": {
+          "slot": 6,
+          "word": "DREAM"
+        }
+      }
+    ]
+  }
 }

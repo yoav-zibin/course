@@ -1338,7 +1338,11 @@
       "game_logic_rules": "العب جولة بوريه. انسحب أو بدّل البطاقات. اتبع النوع أو العب حكماً إن أمكن. تغلب على اللفة إن أتاح لك اللعب القانوني ذلك. يفوز من يأخذ أكثر اللفات.",
       "game_ui_rules": "العب جولة بوريه. انسحب أو بدّل البطاقات. اتبع النوع أو العب حكماً إن أمكن. تغلب على اللفة إن أتاح لك اللعب القانوني ذلك. يفوز من يأخذ أكثر اللفات.",
       "tutorial_strings": {
-        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "العب جولة بوريه. انسحب أو بدّل البطاقات. اتبع النوع أو العب حكماً إن أمكن. تغلب على اللفة إن أتاح لك اللعب القانوني ذلك. يفوز من يأخذ أكثر اللفات."
+        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "العب جولة بوريه. انسحب أو بدّل البطاقات. اتبع النوع أو العب حكماً إن أمكن. تغلب على اللفة إن أتاح لك اللعب القانوني ذلك. يفوز من يأخذ أكثر اللفات.",
+        "Exchange weak cards before trick play, then use trump and high cards to win tricks.": "تبادل بطاقات ضعيفة قبل اللعب خدعة، ثم استخدام بطاقات رابحة وعالية للفوز الحيل.",
+        "Player 1 · Discard 6♠ → Exchange 1\nDiscard the selected cards to seek a stronger hand. Unselected cards stay in hand.": "اللاعب 1 · استبعد 6♠ → بدّل 1\nتجاهل البطاقات المختارة للحصول على يد أقوى. تبقى البطاقات غير المختارة في متناول اليد.",
+        "Player 2 · Discard 6♥ → Discard 7♥ → Discard 4♠ → Exchange 3\nThe next player exchanges a different number. More replacements mean giving up more known cards.": "اللاعب 2 · استبعد 6♥ → استبعد 7♥ → استبعد 4♠ → بدّل 3\nاللاعب التالي يتبادل رقم مختلف. المزيد من الاستبدال يعني التخلي عن المزيد من البطاقات المعروفة.",
+        "Player 3 · Discard 7♦ → Discard 10♥ → Discard J♥ → Exchange 3\nThe next choice completes another step toward trick play. Keep track of the trump suit.": "اللاعب 3 · استبعد 7♦ → استبعد 10♥ → استبعد J♥ → بدّل 3\nالخيار التالي يكمل خطوة أخرى نحو اللعب خدعة. تتبع دعوى ترامب."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1384,7 +1388,11 @@
       "game_logic_rules": "Spiele eine Runde Bourré. Passe oder tausche Karten. Bediene die Farbe, sonst trumpfe wenn möglich. Überstich, wenn erlaubt und möglich. Die meisten Stiche gewinnen.",
       "game_ui_rules": "Spiele eine Runde Bourré. Passe oder tausche Karten. Bediene die Farbe, sonst trumpfe wenn möglich. Überstich, wenn erlaubt und möglich. Die meisten Stiche gewinnen.",
       "tutorial_strings": {
-        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "Spiele eine Runde Bourré. Passe oder tausche Karten. Bediene die Farbe, sonst trumpfe wenn möglich. Überstich, wenn erlaubt und möglich. Die meisten Stiche gewinnen."
+        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "Spiele eine Runde Bourré. Passe oder tausche Karten. Bediene die Farbe, sonst trumpfe wenn möglich. Überstich, wenn erlaubt und möglich. Die meisten Stiche gewinnen.",
+        "Exchange weak cards before trick play, then use trump and high cards to win tricks.": "Tausche schwache Karten vor dem Stich aus, dann benutze Trumpf und hohe Karten, um Stiche zu gewinnen.",
+        "Player 1 · Discard 6♠ → Exchange 1\nDiscard the selected cards to seek a stronger hand. Unselected cards stay in hand.": "Spieler 1 · 6♠ abwerfen → 1 tauschen\nVerwerfen Sie die ausgewählten Karten, um eine stärkere Hand zu suchen. Nicht ausgewählte Karten bleiben in der Hand.",
+        "Player 2 · Discard 6♥ → Discard 7♥ → Discard 4♠ → Exchange 3\nThe next player exchanges a different number. More replacements mean giving up more known cards.": "Spieler 2 · 6♥ abwerfen → 7♥ abwerfen → 4♠ abwerfen → 3 tauschen\nDer nächste Spieler tauscht eine andere Zahl aus. Mehr Ersatz bedeutet, dass er bekanntere Karten aufgeben muss.",
+        "Player 3 · Discard 7♦ → Discard 10♥ → Discard J♥ → Exchange 3\nThe next choice completes another step toward trick play. Keep track of the trump suit.": "Spieler 3 · 7♦ abwerfen → 10♥ abwerfen → J♥ abwerfen → 3 tauschen\nDie nächste Wahl schließt einen weiteren Schritt in Richtung Trickspiel. Halten Sie den Trumpfanzug im Auge."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1430,7 +1438,11 @@
       "game_logic_rules": "Juega una mano de Bourré. Retírate o cambia cartas. Sigue el palo o juega triunfo si puedes. Supera la baza si tus opciones legales lo permiten. Gana quien tome más bazas.",
       "game_ui_rules": "Juega una mano de Bourré. Retírate o cambia cartas. Sigue el palo o juega triunfo si puedes. Supera la baza si tus opciones legales lo permiten. Gana quien tome más bazas.",
       "tutorial_strings": {
-        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "Juega una mano de Bourré. Retírate o cambia cartas. Sigue el palo o juega triunfo si puedes. Supera la baza si tus opciones legales lo permiten. Gana quien tome más bazas."
+        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "Juega una mano de Bourré. Retírate o cambia cartas. Sigue el palo o juega triunfo si puedes. Supera la baza si tus opciones legales lo permiten. Gana quien tome más bazas.",
+        "Exchange weak cards before trick play, then use trump and high cards to win tricks.": "Intercambio de cartas débiles antes de jugar al truco, luego utilice cartas de triunfo y altas para ganar trucos.",
+        "Player 1 · Discard 6♠ → Exchange 1\nDiscard the selected cards to seek a stronger hand. Unselected cards stay in hand.": "Jugador 1 · Descartar 6♠ → Cambiar 1\nDeseche las cartas seleccionadas para buscar una mano más fuerte. Las cartas no seleccionadas permanecen en la mano.",
+        "Player 2 · Discard 6♥ → Discard 7♥ → Discard 4♠ → Exchange 3\nThe next player exchanges a different number. More replacements mean giving up more known cards.": "Jugador 2 · Descartar 6♥ → Descartar 7♥ → Descartar 4♠ → Cambiar 3\nEl siguiente jugador cambia un número diferente. Más reemplazos significan renunciar a las cartas más conocidas.",
+        "Player 3 · Discard 7♦ → Discard 10♥ → Discard J♥ → Exchange 3\nThe next choice completes another step toward trick play. Keep track of the trump suit.": "Jugador 3 · Descartar 7♦ → Descartar 10♥ → Descartar J♥ → Cambiar 3\nLa siguiente opción completa otro paso hacia el juego de truco. Mantenga un registro del traje de triunfo."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1476,7 +1488,11 @@
       "game_logic_rules": "Jouez une donne de Bourré. Passez ou échangez des cartes. Fournissez ou coupez si possible. Montez si vos choix légaux le permettent. Le plus de plis gagne.",
       "game_ui_rules": "Jouez une donne de Bourré. Passez ou échangez des cartes. Fournissez ou coupez si possible. Montez si vos choix légaux le permettent. Le plus de plis gagne.",
       "tutorial_strings": {
-        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "Jouez une donne de Bourré. Passez ou échangez des cartes. Fournissez ou coupez si possible. Montez si vos choix légaux le permettent. Le plus de plis gagne."
+        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "Jouez une donne de Bourré. Passez ou échangez des cartes. Fournissez ou coupez si possible. Montez si vos choix légaux le permettent. Le plus de plis gagne.",
+        "Exchange weak cards before trick play, then use trump and high cards to win tricks.": "Échangez des cartes faibles avant de jouer un tour, puis utilisez le trump et les cartes hautes pour gagner des tours.",
+        "Player 1 · Discard 6♠ → Exchange 1\nDiscard the selected cards to seek a stronger hand. Unselected cards stay in hand.": "Joueur 1 · Écarter 6♠ → Échanger 1\nJetez les cartes sélectionnées pour chercher une main plus forte. Les cartes non sélectionnées restent en main.",
+        "Player 2 · Discard 6♥ → Discard 7♥ → Discard 4♠ → Exchange 3\nThe next player exchanges a different number. More replacements mean giving up more known cards.": "Joueur 2 · Écarter 6♥ → Écarter 7♥ → Écarter 4♠ → Échanger 3\nLe prochain joueur échange un nombre différent. Plus de remplacements signifie abandonner les cartes plus connues.",
+        "Player 3 · Discard 7♦ → Discard 10♥ → Discard J♥ → Exchange 3\nThe next choice completes another step toward trick play. Keep track of the trump suit.": "Joueur 3 · Écarter 7♦ → Écarter 10♥ → Écarter J♥ → Échanger 3\nLe prochain choix complète une autre étape vers le jeu de tours. Gardez la trace du costume de croupe."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1522,7 +1538,11 @@
       "game_logic_rules": "बूरे का एक दौर खेलें। छोड़ें या पत्ते बदलें। सूट का पालन करें, वरना संभव हो तो तुरुप खेलें। कानूनी विकल्प हो तो चाल जीतने वाला पत्ता खेलें। सबसे अधिक चालें जीतें।",
       "game_ui_rules": "बूरे का एक दौर खेलें। छोड़ें या पत्ते बदलें। सूट का पालन करें, वरना संभव हो तो तुरुप खेलें। कानूनी विकल्प हो तो चाल जीतने वाला पत्ता खेलें। सबसे अधिक चालें जीतें।",
       "tutorial_strings": {
-        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "बूरे का एक दौर खेलें। छोड़ें या पत्ते बदलें। सूट का पालन करें, वरना संभव हो तो तुरुप खेलें। कानूनी विकल्प हो तो चाल जीतने वाला पत्ता खेलें। सबसे अधिक चालें जीतें।"
+        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "बूरे का एक दौर खेलें। छोड़ें या पत्ते बदलें। सूट का पालन करें, वरना संभव हो तो तुरुप खेलें। कानूनी विकल्प हो तो चाल जीतने वाला पत्ता खेलें। सबसे अधिक चालें जीतें।",
+        "Exchange weak cards before trick play, then use trump and high cards to win tricks.": "ट्रिक्स खेलने से पहले कमजोर कार्ड का आदान-प्रदान करें, फिर ट्रिक्स जीतने के लिए ट्रम्प और उच्च कार्ड का उपयोग करें।",
+        "Player 1 · Discard 6♠ → Exchange 1\nDiscard the selected cards to seek a stronger hand. Unselected cards stay in hand.": "खिलाड़ी 1 · 6♠ छोड़ें → 1 पत्ते बदलें\nएक मजबूत हाथ की तलाश करने के लिए चुने गए कार्ड को छोड़ दें। अनदेखा कार्ड हाथ में रहते हैं।",
+        "Player 2 · Discard 6♥ → Discard 7♥ → Discard 4♠ → Exchange 3\nThe next player exchanges a different number. More replacements mean giving up more known cards.": "खिलाड़ी 2 · 6♥ छोड़ें → 7♥ छोड़ें → 4♠ छोड़ें → 3 पत्ते बदलें\nअगले खिलाड़ी एक अलग संख्या का आदान-प्रदान करता है। अधिक प्रतिस्थापन का मतलब अधिक ज्ञात कार्ड छोड़ना है।",
+        "Player 3 · Discard 7♦ → Discard 10♥ → Discard J♥ → Exchange 3\nThe next choice completes another step toward trick play. Keep track of the trump suit.": "खिलाड़ी 3 · 7♦ छोड़ें → 10♥ छोड़ें → J♥ छोड़ें → 3 पत्ते बदलें\nअगला विकल्प चाल खेलने की दिशा में एक और कदम पूरा करता है। ट्रम्प के कपड़े का पालन करें।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1568,7 +1588,11 @@
       "game_logic_rules": "Joga uma mão de Bourré. Desiste ou troca cartas. Segue o naipe ou joga trunfo se puderes. Supera a vaza se as opções legais permitirem. Vence quem ganhar mais vazas.",
       "game_ui_rules": "Joga uma mão de Bourré. Desiste ou troca cartas. Segue o naipe ou joga trunfo se puderes. Supera a vaza se as opções legais permitirem. Vence quem ganhar mais vazas.",
       "tutorial_strings": {
-        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "Joga uma mão de Bourré. Desiste ou troca cartas. Segue o naipe ou joga trunfo se puderes. Supera a vaza se as opções legais permitirem. Vence quem ganhar mais vazas."
+        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "Joga uma mão de Bourré. Desiste ou troca cartas. Segue o naipe ou joga trunfo se puderes. Supera a vaza se as opções legais permitirem. Vence quem ganhar mais vazas.",
+        "Exchange weak cards before trick play, then use trump and high cards to win tricks.": "Troque cartas fracas antes de jogar truque, em seguida, use trunfo e cartas altas para ganhar truques.",
+        "Player 1 · Discard 6♠ → Exchange 1\nDiscard the selected cards to seek a stronger hand. Unselected cards stay in hand.": "Jogador 1 · Descartar 6♠ → Trocar 1\nDescarte as cartas seleccionadas para procurar uma mão mais forte. As cartas não seleccionadas ficam na mão.",
+        "Player 2 · Discard 6♥ → Discard 7♥ → Discard 4♠ → Exchange 3\nThe next player exchanges a different number. More replacements mean giving up more known cards.": "Jogador 2 · Descartar 6♥ → Descartar 7♥ → Descartar 4♠ → Trocar 3\nO próximo jogador troca um número diferente. Mais substituições significam desistir de cartas mais conhecidas.",
+        "Player 3 · Discard 7♦ → Discard 10♥ → Discard J♥ → Exchange 3\nThe next choice completes another step toward trick play. Keep track of the trump suit.": "Jogador 3 · Descartar 7♦ → Descartar 10♥ → Descartar J♥ → Trocar 3\nA próxima escolha completa outro passo para o jogo de truque. Mantenha o controle do fato de truque."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1614,7 +1638,11 @@
       "game_logic_rules": "打一局 Bourré。可以弃权或换牌。能跟花色则跟，否则有主牌则出主牌。合法选项中有能赢当前墩的牌就必须压过。赢墩最多者获胜。",
       "game_ui_rules": "打一局 Bourré。可以弃权或换牌。能跟花色则跟，否则有主牌则出主牌。合法选项中有能赢当前墩的牌就必须压过。赢墩最多者获胜。",
       "tutorial_strings": {
-        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "打一局 Bourré。可以弃权或换牌。能跟花色则跟，否则有主牌则出主牌。合法选项中有能赢当前墩的牌就必须压过。赢墩最多者获胜。"
+        "Play one deal of Bourré. Fold or select cards to exchange. Follow suit when possible, otherwise play trump if you can. Play a winning card when your legal choices allow it. The most tricks wins.": "打一局 Bourré。可以弃权或换牌。能跟花色则跟，否则有主牌则出主牌。合法选项中有能赢当前墩的牌就必须压过。赢墩最多者获胜。",
+        "Exchange weak cards before trick play, then use trump and high cards to win tricks.": "玩把戏之前先交换弱卡 然后用王牌和高卡来赢",
+        "Player 1 · Discard 6♠ → Exchange 1\nDiscard the selected cards to seek a stronger hand. Unselected cards stay in hand.": "玩家 1 · 弃掉 6♠ → 换1张\n丢弃选中的牌以寻找更强的手。 非选中的牌将留在手边 。",
+        "Player 2 · Discard 6♥ → Discard 7♥ → Discard 4♠ → Exchange 3\nThe next player exchanges a different number. More replacements mean giving up more known cards.": "玩家 2 · 弃掉 6♥ → 弃掉 7♥ → 弃掉 4♠ → 换3张\n下一个玩家交换不同的数字。 更多的替换意味着放弃更多已知的牌。",
+        "Player 3 · Discard 7♦ → Discard 10♥ → Discard J♥ → Exchange 3\nThe next choice completes another step toward trick play. Keep track of the trump suit.": "玩家 3 · 弃掉 7♦ → 弃掉 10♥ → 弃掉 J♥ → 换3张\n下一个选择是完成另一步的 骗术游戏。追踪王牌西装"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1767,5 +1795,41 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Exchange weak cards before trick play, then use trump and high cards to win tricks.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Discard 6♠ → Exchange 1\nDiscard the selected cards to seek a stronger hand. Unselected cards stay in hand.",
+        "move": {
+          "discard": [
+            43
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Discard 6♥ → Discard 7♥ → Discard 4♠ → Exchange 3\nThe next player exchanges a different number. More replacements mean giving up more known cards.",
+        "move": {
+          "discard": [
+            30,
+            31,
+            41
+          ]
+        }
+      },
+      {
+        "text": "Player 3 · Discard 7♦ → Discard 10♥ → Discard J♥ → Exchange 3\nThe next choice completes another step toward trick play. Keep track of the trump suit.",
+        "move": {
+          "discard": [
+            35,
+            34,
+            18
+          ]
+        }
+      }
+    ]
   }
 }

@@ -189,7 +189,11 @@
       "short_description": "ريثموماكي: لعبة الفلاسفة في العصور الوسطى — جيوش من دوائر ومثلثات ومربعات مرقّمة وهرم يأسر بعضها بعضاً بالحساب.",
       "tutorial_strings": {
         "Count before you land: every capture is an equation.": "عُدّ قبل أن تهبط: كل أسرٍ معادلة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Capture at least one hundred in value or seven enemy pieces. The numbers determine whether a capture works.": "التقاط ما لا يقل عن مائة في القيمة أو سبع قطع العدو. تحدد الأرقام ما إذا كان التقاط يعمل.",
+        "Player 1 · △16 on E2 → Move to G4\nAdvance a triangle marked sixteen. Its shape fixes how far it can move.": "اللاعب 1 · △16 في E2 → انتقل إلى G4\nتقدم مثلث ملحوظ ستة عشر. شكله يحدد إلى أي مدى يمكن أن تتحرك.",
+        "Player 2 · △16 on D11 → Move to B9\nThe opposing sixteen advances on a different diagonal. Compare the numbers as well as the potential landing squares.": "اللاعب 2 · △16 في D11 → انتقل إلى B9\nتقدم ستة عشر معارضة على قطري مختلف. قارن الأرقام وكذلك مربعات الهبوط المحتملة.",
+        "Player 1 · ◇64 on D2 → Move to G5\nMove a square marked sixty-four. It travels a different distance from the triangle, creating a new arithmetic threat.": "اللاعب 1 · ◇64 في D2 → انتقل إلى G5\nحرك مربعاً عليه أربعة وستون. وهو يقطع مسافة مختلفة عن المثلث، مما يخلق تهديداً حسابياً جديداً."
       }
     },
     "de": {
@@ -219,7 +223,11 @@
       "short_description": "Rithmomachie: das mittelalterliche Philosophenspiel — Armeen nummerierter Kreise, Dreiecke, Quadrate und eine Pyramide schlagen einander durch Arithmetik.",
       "tutorial_strings": {
         "Count before you land: every capture is an equation.": "Zähle, bevor du landest: Jeder Schlag ist eine Gleichung.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Capture at least one hundred in value or seven enemy pieces. The numbers determine whether a capture works.": "Erfassen Sie mindestens hundert oder sieben feindliche Stücke. Die Zahlen bestimmen, ob eine Ergreifung funktioniert.",
+        "Player 1 · △16 on E2 → Move to G4\nAdvance a triangle marked sixteen. Its shape fixes how far it can move.": "Spieler 1 · △16 auf E2 → Nach G4 ziehen\nVorrücken Sie ein Dreieck markiert sechzehn. Seine Form korrigiert, wie weit es sich bewegen kann.",
+        "Player 2 · △16 on D11 → Move to B9\nThe opposing sixteen advances on a different diagonal. Compare the numbers as well as the potential landing squares.": "Spieler 2 · △16 auf D11 → Nach B9 ziehen\nDie gegensätzlichen sechzehn Fortschritte auf einer anderen Diagonale. Vergleichen Sie die Zahlen sowie die potenziellen Landung Quadrate.",
+        "Player 1 · ◇64 on D2 → Move to G5\nMove a square marked sixty-four. It travels a different distance from the triangle, creating a new arithmetic threat.": "Spieler 1 · ◇64 auf D2 → Nach G5 ziehen\nBewegen Sie ein Quadrat markiert vierundsechzig. Es bewegt sich eine andere Entfernung vom Dreieck, wodurch eine neue arithmetische Bedrohung."
       }
     },
     "es": {
@@ -249,7 +257,11 @@
       "short_description": "Ritmomaquia: el juego medieval de los filósofos — ejércitos de círculos, triángulos y cuadrados numerados y una pirámide se capturan por aritmética.",
       "tutorial_strings": {
         "Count before you land: every capture is an equation.": "Cuenta antes de aterrizar: cada captura es una ecuación.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Capture at least one hundred in value or seven enemy pieces. The numbers determine whether a capture works.": "Capturar al menos cien en valor o siete piezas enemigas. Los números determinan si una captura funciona.",
+        "Player 1 · △16 on E2 → Move to G4\nAdvance a triangle marked sixteen. Its shape fixes how far it can move.": "Jugador 1 · △16 en E2 → Mover a G4\nAvance un triángulo marcado dieciséis. Su forma fija lo lejos que puede moverse.",
+        "Player 2 · △16 on D11 → Move to B9\nThe opposing sixteen advances on a different diagonal. Compare the numbers as well as the potential landing squares.": "Jugador 2 · △16 en D11 → Mover a B9\nLos dieciséis opuestos avanzan en una diagonal diferente. Compare los números así como los posibles cuadrados de aterrizaje.",
+        "Player 1 · ◇64 on D2 → Move to G5\nMove a square marked sixty-four. It travels a different distance from the triangle, creating a new arithmetic threat.": "Jugador 1 · ◇64 en D2 → Mover a G5\nMueve un cuadrado marcado sesenta y cuatro. Viaja una distancia diferente del triángulo, creando una nueva amenaza aritmética."
       }
     },
     "fr": {
@@ -279,7 +291,11 @@
       "short_description": "Rithmomachie : le jeu médiéval des philosophes — des armées de cercles, triangles et carrés numérotés et une pyramide se capturent par l'arithmétique.",
       "tutorial_strings": {
         "Count before you land: every capture is an equation.": "Comptez avant d'atterrir : chaque capture est une équation.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Capture at least one hundred in value or seven enemy pieces. The numbers determine whether a capture works.": "Capturer au moins une centaine de pièces ennemies. Les chiffres déterminent si une capture fonctionne.",
+        "Player 1 · △16 on E2 → Move to G4\nAdvance a triangle marked sixteen. Its shape fixes how far it can move.": "Joueur 1 · △16 en E2 → Aller en G4\nAvancez un triangle marqué seize. Sa forme fixe la distance qu'il peut parcourir.",
+        "Player 2 · △16 on D11 → Move to B9\nThe opposing sixteen advances on a different diagonal. Compare the numbers as well as the potential landing squares.": "Joueur 2 · △16 en D11 → Aller en B9\nLes seize adversaires avancent sur une diagonale différente. Comparez les nombres ainsi que les carrés d'atterrissage potentiels.",
+        "Player 1 · ◇64 on D2 → Move to G5\nMove a square marked sixty-four. It travels a different distance from the triangle, creating a new arithmetic threat.": "Joueur 1 · ◇64 en D2 → Aller en G5\nDéplacez un carré marqué soixante-quatre. Il voyage une distance différente du triangle, créant une nouvelle menace arithmétique."
       }
     },
     "hi": {
@@ -309,7 +325,11 @@
       "short_description": "रिथमोमैकी: मध्यकालीन दार्शनिकों का खेल — संख्यांकित वृत्तों, त्रिभुजों, वर्गों और एक पिरामिड की सेनाएँ अंकगणित से एक-दूसरे को मारती हैं।",
       "tutorial_strings": {
         "Count before you land: every capture is an equation.": "उतरने से पहले गिनें: हर मार एक समीकरण है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Capture at least one hundred in value or seven enemy pieces. The numbers determine whether a capture works.": "कम से कम एक सौ मूल्य या सात दुश्मन टुकड़े पकड़ो। आंकड़े यह निर्धारित करते हैं कि एक पकड़ काम करता है या नहीं।",
+        "Player 1 · △16 on E2 → Move to G4\nAdvance a triangle marked sixteen. Its shape fixes how far it can move.": "खिलाड़ी 1 · E2 पर △16 → G4 पर जाएँ\nआगे एक त्रिकोण 16 चिह्नित है। इसका आकार तय करता है कि यह कितनी दूर चल सकता है।",
+        "Player 2 · △16 on D11 → Move to B9\nThe opposing sixteen advances on a different diagonal. Compare the numbers as well as the potential landing squares.": "खिलाड़ी 2 · D11 पर △16 → B9 पर जाएँ\nविपरीत छह एक अलग डायग्नल पर आगे बढ़ते हैं। संख्याओं की तुलना करें और संभावित लैंडिंग वर्गों की तुलना करें।",
+        "Player 1 · ◇64 on D2 → Move to G5\nMove a square marked sixty-four. It travels a different distance from the triangle, creating a new arithmetic threat.": "खिलाड़ी 1 · D2 पर ◇64 → G5 पर जाएँ\nएक चौराहे को छह-चार चिह्नित करें। यह त्रिकोण से एक अलग दूरी पर यात्रा करता है, एक नया आरिथमिक खतरा पैदा करता है।"
       }
     },
     "pt": {
@@ -339,7 +359,11 @@
       "short_description": "Ritmomaquia: o jogo medieval dos filósofos — exércitos de círculos, triângulos e quadrados numerados e uma pirâmide capturam-se por aritmética.",
       "tutorial_strings": {
         "Count before you land: every capture is an equation.": "Conte antes de pousar: cada captura é uma equação.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Capture at least one hundred in value or seven enemy pieces. The numbers determine whether a capture works.": "Capture pelo menos cem em valor ou sete peças inimigas. Os números determinam se uma captura funciona.",
+        "Player 1 · △16 on E2 → Move to G4\nAdvance a triangle marked sixteen. Its shape fixes how far it can move.": "Jogador 1 · △16 em E2 → Mover para G4\nAvance um triângulo marcado dezesseis. Sua forma fixa o quão longe ele pode se mover.",
+        "Player 2 · △16 on D11 → Move to B9\nThe opposing sixteen advances on a different diagonal. Compare the numbers as well as the potential landing squares.": "Jogador 2 · △16 em D11 → Mover para B9\nOs dezesseis opostos avançam em uma diagonal diferente. Compare os números, bem como os quadrados de pouso potenciais.",
+        "Player 1 · ◇64 on D2 → Move to G5\nMove a square marked sixty-four. It travels a different distance from the triangle, creating a new arithmetic threat.": "Jogador 1 · ◇64 em D2 → Mover para G5\nMova um quadrado marcado sessenta e quatro. Viaja uma distância diferente do triângulo, criando uma nova ameaça aritmética."
       }
     },
     "zh": {
@@ -369,7 +393,11 @@
       "short_description": "律数棋：中世纪哲学家的游戏——由编号的圆、三角形、正方形和一座金字塔组成的军队，以算术彼此吃子。",
       "tutorial_strings": {
         "Count before you land: every capture is an equation.": "落子前先算：每次吃子都是一道方程。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Capture at least one hundred in value or seven enemy pieces. The numbers determine whether a capture works.": "捕获至少100个值或7个敌人碎片。 数字决定捕获是否有效 。",
+        "Player 1 · △16 on E2 → Move to G4\nAdvance a triangle marked sixteen. Its shape fixes how far it can move.": "玩家 1 · E2 的 △16 → 移动到 G4\n前进一个三角形,标记十六它的形状固定了它能移动多远。",
+        "Player 2 · △16 on D11 → Move to B9\nThe opposing sixteen advances on a different diagonal. Compare the numbers as well as the potential landing squares.": "玩家 2 · D11 的 △16 → 移动到 B9\n对立的16个进步 在不同的对角上。比较数字和潜在的着陆方。",
+        "Player 1 · ◇64 on D2 → Move to G5\nMove a square marked sixty-four. It travels a different distance from the triangle, creating a new arithmetic threat.": "玩家 1 · D2 的 ◇64 → 移动到 G5\n移动一个标有64的方形。它与三角形相距不远,产生新的算术威胁。"
       }
     }
   },
@@ -3607,5 +3635,34 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture at least one hundred in value or seven enemy pieces. The numbers determine whether a capture works.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · △16 on E2 → Move to G4\nAdvance a triangle marked sixteen. Its shape fixes how far it can move.",
+        "move": {
+          "from": 84,
+          "to": 70
+        }
+      },
+      {
+        "text": "Player 2 · △16 on D11 → Move to B9\nThe opposing sixteen advances on a different diagonal. Compare the numbers as well as the potential landing squares.",
+        "move": {
+          "from": 11,
+          "to": 25
+        }
+      },
+      {
+        "text": "Player 1 · ◇64 on D2 → Move to G5\nMove a square marked sixty-four. It travels a different distance from the triangle, creating a new arithmetic threat.",
+        "move": {
+          "from": 83,
+          "to": 62
+        }
+      }
+    ]
   }
 }

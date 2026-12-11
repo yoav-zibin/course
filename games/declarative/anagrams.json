@@ -890,7 +890,11 @@
       "game_ui_rules": "اقرأ الأحرف واكتب كلمة لأخذها أو مرّر. تبقى الكلمات المأخوذة والنقاط على الشاشة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Spot a word in the letters and claim it before a rival types it first.": "اكتشف كلمة في الأحرف وخذها قبل أن يكتبها منافس."
+        "Spot a word in the letters and claim it before a rival types it first.": "اكتشف كلمة في الأحرف وخذها قبل أن يكتبها منافس.",
+        "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "كسب المزيد من النقاط من خلال العثور على الكلمات في الحروف المشتركة. الكلمات الأطول تستحق أكثر ، ويمكن المطالبة بكل كلمة مرة واحدة فقط.",
+        "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "صناعة المطالبة. ويستخدم جميع الرسائل ثمانية رف ويكسب أحد عشر نقطة، أكبر مكافأة طول.",
+        "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "يبقى الرف في مكانه. يأخذ الخصم DIRTI من نفس الحروف لنقطة ؛ الصناعة مطالبة بالفعل.",
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "المطالبة دراسة لمدة سنتين أخرى. يمكنك إعادة ترتيب وإعادة استخدام الرف عبر المنعطفات ، ولكن لا يمكنك تكرار كلمة مُطالب بها."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -942,7 +946,11 @@
       "game_ui_rules": "Lies die Buchstaben, tippe ein Wort, um es zu nehmen, oder passe. Genommene Wörter und Punkte bleiben sichtbar.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Spot a word in the letters and claim it before a rival types it first.": "Entdecke ein Wort in den Buchstaben und nimm es, bevor ein Rivale es tippt."
+        "Spot a word in the letters and claim it before a rival types it first.": "Entdecke ein Wort in den Buchstaben und nimm es, bevor ein Rivale es tippt.",
+        "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "Verdienen Sie mehr Punkte, indem Sie Wörter in den geteilten Buchstaben finden. Längere Wörter sind mehr wert, und jedes Wort kann nur einmal beansprucht werden.",
+        "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "Anspruchs-INDUSTRIE. Es verwendet alle acht Rack-Buchstaben und verdient elf Punkte, die größte Länge Bonus.",
+        "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "Der Rack bleibt an seinem Platz. Der Gegner nimmt DIRTY aus den gleichen Buchstaben für zwei Punkte; die Industrie wird bereits beansprucht.",
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Fordern Sie STUDY für zwei weitere. Sie können den Rack über Drehungen neu ordnen und wiederverwenden, aber kein beanspruchtes Wort wiederholen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -994,7 +1002,11 @@
       "game_ui_rules": "Lee las letras, escribe una palabra para reclamarla o pasa. Las palabras reclamadas y los puntos quedan en pantalla.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Spot a word in the letters and claim it before a rival types it first.": "Detecta una palabra entre las letras y reclámala antes de que un rival la escriba."
+        "Spot a word in the letters and claim it before a rival types it first.": "Detecta una palabra entre las letras y reclámala antes de que un rival la escriba.",
+        "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "Gana más puntos encontrando palabras en las letras compartidas. Las palabras más largas valen más, y cada palabra puede ser reclamada sólo una vez.",
+        "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "Reclamación INDUSTRIA. Utiliza las ocho letras de rack y gana once puntos, el bono de longitud más grande.",
+        "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "El rack se mantiene en su lugar. El oponente toma DIRTY de las mismas letras durante dos puntos; INDUSTRIA ya se ha reclamado.",
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Reclama ESTUDIO por dos más. Puedes reorganizar y reutilizar el rack a través de giros, pero no puedes repetir una palabra reclamada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1046,7 +1058,11 @@
       "game_ui_rules": "Lisez les lettres, tapez un mot pour le prendre, ou passez. Les mots pris et les scores restent affichés.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Spot a word in the letters and claim it before a rival types it first.": "Repérez un mot dans les lettres et prenez-le avant qu'un rival ne le tape."
+        "Spot a word in the letters and claim it before a rival types it first.": "Repérez un mot dans les lettres et prenez-le avant qu'un rival ne le tape.",
+        "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "Gagnez plus de points en trouvant des mots dans les lettres partagées. Les mots plus longs valent plus, et chaque mot ne peut être réclamé qu'une seule fois.",
+        "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "Réclamation INDUSTRIE. Il utilise les huit lettres rack et gagne onze points, le bonus de longueur le plus grand.",
+        "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "Le rack reste en place. L'adversaire prend DIRTY des mêmes lettres pour deux points; INDUSTRIE est déjà revendiquée.",
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "ÉTUDE DE DEMANDE pour deux autres. Vous pouvez réarranger et réutiliser le rack à travers les virages, mais ne pouvez pas répéter un mot revendiqué."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1098,7 +1114,11 @@
       "game_ui_rules": "अक्षर पढ़ें, शब्द लिखकर उसे लें, या पास करें। लिए गए शब्द और स्कोर स्क्रीन पर रहते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Spot a word in the letters and claim it before a rival types it first.": "अक्षरों में शब्द खोजें और प्रतिद्वंद्वी के लिखने से पहले उसे ले लें।"
+        "Spot a word in the letters and claim it before a rival types it first.": "अक्षरों में शब्द खोजें और प्रतिद्वंद्वी के लिखने से पहले उसे ले लें।",
+        "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "इन चिट्ठियों में लिखे शब्दों को ढूँढ़ने के लिए कान और भी मुद्दे हैं ।",
+        "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "यह आठ SICTIINES में चर्चा करता है और 11 बार काम करता है, जो कि सबसे बड़ी लंबाई तिबिरुस है ।",
+        "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "विरोधी दो मुद्दों के लिए उसी पत्र से ब्लूता लेता है; एनीतमीमी का दावा पहले ही किया जा चुका है ।",
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "आप फिर से उस तनाव को फिर से ठीक कर सकते हैं, लेकिन एक दावा करनेवाले शब्द को दोहरा नहीं सकते ।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1150,7 +1170,11 @@
       "game_ui_rules": "Leia as letras, digite uma palavra para pegá-la ou passe. Palavras pegas e pontos ficam na tela.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Spot a word in the letters and claim it before a rival types it first.": "Encontre uma palavra nas letras e pegue-a antes que um rival a digite."
+        "Spot a word in the letters and claim it before a rival types it first.": "Encontre uma palavra nas letras e pegue-a antes que um rival a digite.",
+        "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "Ganhe mais pontos encontrando palavras nas cartas compartilhadas. Palavras mais longas valem mais, e cada palavra pode ser reivindicada apenas uma vez.",
+        "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "Reclamar INDUSTRIA. Usa todas as oito letras de rack e ganha onze pontos, o maior bônus de comprimento.",
+        "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "O rack permanece no lugar. O adversário tira o DIRTY das mesmas letras para dois pontos; INDUSTRIA já é reivindicado.",
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "Reclamar ESTUDO por mais dois. Você pode reorganizar e reutilizar o rack através de turnos, mas não pode repetir uma palavra reivindicada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1202,7 +1226,11 @@
       "game_ui_rules": "阅读字母，输入单词认领它，或跳过。已认领的单词和分数会留在屏幕上。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Spot a word in the letters and claim it before a rival types it first.": "在字母中发现单词，抢在对手输入之前认领它。"
+        "Spot a word in the letters and claim it before a rival types it first.": "在字母中发现单词，抢在对手输入之前认领它。",
+        "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once.": "换句话说,“在共同的信中找到词句,就能赚更多点。 ”更长的词句更值钱,每个词只能要求一次。",
+        "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.": "工匠公司 使用所有八个书架字母",
+        "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.": "架子保持原位。 对手从同一封信中取DIRTTY, 有两个点; 已经要求工业 。",
+        "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.": "要求再修读两个。 您可以重新排列和重新使用架子, 但不能重复一个要求的单词 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1329,5 +1357,30 @@
       "height": 344
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-anagrams"
+  "game_addition_request_id_and_secret": "unpublished-example-anagrams",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Earn more points by finding words in the shared letters. Longer words are worth more, and each word can be claimed only once."
+      },
+      {
+        "text": "Claim INDUSTRY. It uses all eight rack letters and earns eleven points, the largest length bonus.",
+        "move": {
+          "word": "INDUSTRY"
+        }
+      },
+      {
+        "text": "The rack stays in place. The opponent takes DIRTY from the same letters for two points; INDUSTRY is already claimed.",
+        "move": {
+          "word": "DIRTY"
+        }
+      },
+      {
+        "text": "Claim STUDY for two more. You can rearrange and reuse the rack across turns, but cannot repeat a claimed word.",
+        "move": {
+          "word": "STUDY"
+        }
+      }
+    ]
+  }
 }

@@ -1074,7 +1074,11 @@
       "game_logic_rules": "يتناوب اللاعبون على أخذ مجموعة من ثلاث بطاقات مختلفة مقابل نقطة. يجب أن يكون كل من العدد والشكل واللون والتعبئة متطابقًا في البطاقات الثلاث أو مختلفًا في كل بطاقة. تبدأ الطاولة بـ 12 بطاقة وتعود إلى 12 بعد أخذ مجموعة إن أمكن. إذا لم توجد مجموعة تضاف ثلاث بطاقات في كل مرة. عندما ينفد الرصيد ولا تبقى أي مجموعة يفوز صاحب أعلى رصيد. تساوي أعلى الأرصدة يعني التعادل.",
       "game_ui_rules": "في دورك اضغط على ثلاث بطاقات. اضغط على البطاقة المحددة مرة أخرى لإلغاء تحديدها أو امسح الاختيار كله. إذا كانت المجموعة غير صالحة تظهر سمة تحتاج إلى مراجعة. أكد المجموعة لتسجل نقطة وتمرر الدور. تظهر آخر مجموعة مأخوذة فوق الطاولة.",
       "tutorial_strings": {
-        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "اختر ثلاث بطاقات. يجب أن يكون العدد والشكل واللون والتعبئة إما متطابقاً أو مختلفاً بالكامل. تناوبوا على إيجاد المجموعات. تضاف بطاقات عند الحاجة. يفوز صاحب أكبر عدد من المجموعات."
+        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "اختر ثلاث بطاقات. يجب أن يكون العدد والشكل واللون والتعبئة إما متطابقاً أو مختلفاً بالكامل. تناوبوا على إيجاد المجموعات. تضاف بطاقات عند الحاجة. يفوز صاحب أكبر عدد من المجموعات.",
+        "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "البحث عن مجموعات من ثلاث بطاقات. يجب أن تكون كل ميزة متشابهة أو مختلفة عبر البطاقات الثلاث.",
+        "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "اللاعب 1\nخذ ثلاث بطاقات تلبي قاعدة الرقم والشكل واللون والتظليل. تحقق من كل ميزة على حدة.",
+        "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "اللاعب 2\nالعثور على مجموعة أخرى بين البطاقات الآن على الشاشة. ميزة مع اثنين بالضبط مباريات يبطل الثلاثي.",
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "اللاعب 1\nالمطالبة مجموعة ثالثة. بدءا من اثنين من بطاقات يتيح لك التنبؤ ما يجب أن تكون كل ميزة من سمات الثالث."
       },
       "client_strings": {
         "claim": "أعلن المجموعة",
@@ -1116,7 +1120,11 @@
       "game_logic_rules": "Reihum beansprucht jede Person ein Set aus drei verschiedenen Karten für einen Punkt. Anzahl, Form, Farbe und Füllung müssen je auf allen drei Karten gleich oder auf jeder Karte anders sein. Zu Beginn liegen 12 Karten aus. Nach einem Set wird nach Möglichkeit auf 12 ergänzt. Gibt es kein Set, kommen jeweils drei Karten dazu. Sind der Stapel leer und keine Sets mehr möglich, gewinnt die höchste Punktzahl. Gleiche Höchstpunktzahlen ergeben ein Unentschieden.",
       "game_ui_rules": "Wähle in deinem Zug drei Karten. Tippe erneut auf eine gewählte Karte oder hebe die ganze Auswahl auf. Bei einem ungültigen Set zeigt das Spiel ein Merkmal zum Prüfen. Bestätige das Set, um einen Punkt zu erhalten und den Zug weiterzugeben. Das letzte Set erscheint über dem Tisch.",
       "tutorial_strings": {
-        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Wähle drei Karten. Anzahl, Form, Farbe und Füllung müssen jeweils gleich oder verschieden sein. Spielt abwechselnd. Bei Bedarf kommen Karten hinzu. Die meisten Sets gewinnen."
+        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Wähle drei Karten. Anzahl, Form, Farbe und Füllung müssen jeweils gleich oder verschieden sein. Spielt abwechselnd. Bei Bedarf kommen Karten hinzu. Die meisten Sets gewinnen.",
+        "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "Finde Sets von drei Karten. Jedes Feature muss alle gleich oder alle unterschiedlich auf den drei Karten sein.",
+        "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "Spieler 1\nNehmen Sie drei Karten, die die Regel für Zahl, Form, Farbe und Schattierung erfüllen. Überprüfen Sie jede Funktion separat.",
+        "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "Spieler 2\nFinde jetzt einen weiteren Satz unter den Karten. Eine Funktion mit genau zwei Matches entkräftet das Trio.",
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Spieler 1\nBeanspruchen Sie einen dritten Satz. Beginnend mit zwei Karten können Sie vorhersagen, was jede Eigenschaft des dritten sein muss."
       },
       "client_strings": {
         "claim": "Set beanspruchen",
@@ -1158,7 +1166,11 @@
       "game_logic_rules": "Por turnos, cada jugador reclama un trío de cartas distintas y gana un punto. En las tres cartas, el número, la forma, el color y el relleno deben ser, por separado, iguales en todas o distintos en cada una. Se empieza con 12 cartas y se repone hasta 12 cuando se puede. Si no hay tríos, se añaden cartas de tres en tres. Cuando se acaba el mazo y no quedan tríos, gana quien tiene más puntos. Si se iguala la mejor puntuación, hay empate.",
       "game_ui_rules": "En tu turno, toca tres cartas. Toca otra vez una carta seleccionada para quitarla o borra toda la selección. Si el trío no es válido, el juego indica un rasgo que debes revisar. Confirma el trío para sumar un punto y pasar el turno. El último trío aparece sobre la mesa.",
       "tutorial_strings": {
-        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Elige tres cartas. Número, forma, color y relleno deben ser todos iguales o todos distintos. Se juega por turnos y se añaden cartas si no hay tríos. Gana quien consigue más."
+        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Elige tres cartas. Número, forma, color y relleno deben ser todos iguales o todos distintos. Se juega por turnos y se añaden cartas si no hay tríos. Gana quien consigue más.",
+        "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "Buscar juegos de tres cartas. Cada característica debe ser la misma o la misma en las tres cartas.",
+        "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "Jugador 1\nTome tres cartas que cumplan la regla para el número, la forma, el color y el sombreado. Compruebe cada característica por separado.",
+        "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "Jugador 2\nEncontrar otro conjunto entre las tarjetas que ahora se muestran. Una característica con exactamente dos coincidencias invalida el trío.",
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Jugador 1\nReclama un tercer set. A partir de dos cartas, puedes predecir qué función debe tener cada uno de los tres."
       },
       "client_strings": {
         "claim": "Reclamar el trío",
@@ -1200,7 +1212,11 @@
       "game_logic_rules": "À tour de rôle, chaque joueur prend un trio de cartes distinctes pour un point. Le nombre, la forme, la couleur et le remplissage doivent chacun être identiques sur les trois cartes ou différents sur chacune. On commence avec 12 cartes et on complète à 12 après un trio si possible. En l’absence de trio, on ajoute les cartes par trois. Quand la pioche est vide et qu’il ne reste aucun trio, le meilleur score l’emporte. Les meilleurs scores identiques donnent une égalité.",
       "game_ui_rules": "À votre tour, touchez trois cartes. Touchez à nouveau une carte sélectionnée pour la retirer ou effacez la sélection. Si le trio est invalide, le jeu indique un attribut à vérifier. Validez le trio pour marquer un point et passer la main. Le dernier trio apparaît au-dessus de la table.",
       "tutorial_strings": {
-        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Choisissez trois cartes. Nombre, forme, couleur et remplissage doivent être identiques ou tous différents. Jouez à tour de rôle. Des cartes sont ajoutées si nécessaire. Le plus de trios gagne."
+        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Choisissez trois cartes. Nombre, forme, couleur et remplissage doivent être identiques ou tous différents. Jouez à tour de rôle. Des cartes sont ajoutées si nécessaire. Le plus de trios gagne.",
+        "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "Trouver des jeux de trois cartes. Chaque fonction doit être la même ou toute différente sur les trois cartes.",
+        "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "Joueur 1\nPrenez trois cartes qui satisfont à la règle du nombre, de la forme, de la couleur et de l'ombrage. Vérifiez chaque fonction séparément.",
+        "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "Joueur 2\nTrouver un autre jeu parmi les cartes maintenant sur l'affichage. Une fonctionnalité avec exactement deux matches invalide le trio.",
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Joueur 1\nDemander un troisième jeu. En commençant par deux cartes vous permet de prédire ce que chaque fonction du troisième doit être."
       },
       "client_strings": {
         "claim": "Valider le trio",
@@ -1242,7 +1258,11 @@
       "game_logic_rules": "खिलाड़ी बारी-बारी से तीन अलग पत्तों का एक सेट बनाकर एक अंक पाते हैं। संख्या, आकार, रंग और भराव में से हर विशेषता तीनों पत्तों पर समान या हर पत्ते पर अलग होनी चाहिए। मेज़ पर शुरुआत में 12 पत्ते हैं। सेट लेने पर संभव हो तो फिर 12 पत्ते करें। कोई सेट न हो तो तीन-तीन पत्ते जुड़ते हैं। गड्डी खाली होने और कोई सेट न बचने पर सबसे ज़्यादा अंक वाला जीतता है। शीर्ष अंकों में बराबरी पर मैच ड्रॉ है।",
       "game_ui_rules": "अपनी बारी में तीन पत्ते चुनें। किसी चुने हुए पत्ते को हटाने के लिए उसे फिर छुएँ, या पूरा चयन हटाएँ। ग़लत सेट होने पर खेल एक विशेषता बताता है जिसे जाँचना है। अंक पाने और बारी आगे बढ़ाने के लिए सेट का दावा करें। पिछला सेट मेज़ के ऊपर दिखता है।",
       "tutorial_strings": {
-        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "तीन पत्ते चुनें। संख्या, आकार, रंग और भराव अलग-अलग या समान हों। बारी से सेट खोजें। ज़रूरत पर पत्ते जुड़ते हैं। सबसे अधिक सेट जीतते हैं।"
+        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "तीन पत्ते चुनें। संख्या, आकार, रंग और भराव अलग-अलग या समान हों। बारी से सेट खोजें। ज़रूरत पर पत्ते जुड़ते हैं। सबसे अधिक सेट जीतते हैं।",
+        "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "तीन कार्डों के सेट खोजें। प्रत्येक विशेषता तीन कार्डों पर सभी एक ही या सभी अलग होना चाहिए।",
+        "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "खिलाड़ी 1\nतीन कार्ड लें जो संख्या, आकार, रंग और छाया के नियम को पूरा करते हैं। प्रत्येक कार्य को अलग से देखें।",
+        "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "खिलाड़ी 2\nअब प्रदर्शित कार्डों के बीच एक और सेट ढूंढें। दो मैचों के साथ एक विशेषता ट्रिओ को अक्षम करती है।",
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "खिलाड़ी 1\nएक तीसरे सेट का दावा करें। दो कार्ड के साथ शुरू करने से आपको यह भविष्यवाणी करने की अनुमति मिलती है कि तीसरे के प्रत्येक विशेषता को क्या होना चाहिए।"
       },
       "client_strings": {
         "claim": "सेट का दावा करें",
@@ -1284,7 +1304,11 @@
       "game_logic_rules": "Em cada turno, um jogador confirma um trio de cartas distintas e ganha um ponto. Número, forma, cor e preenchimento devem ser, separadamente, iguais nas três cartas ou diferentes em cada uma. A mesa começa com 12 cartas e volta a 12 após um trio, quando possível. Se não houver trios, são acrescentadas três cartas de cada vez. Quando o baralho acabar e não houver mais trios, vence quem tiver mais pontos. Pontuações máximas iguais dão empate.",
       "game_ui_rules": "Na sua vez, toque em três cartas. Toque novamente numa carta selecionada para a remover ou limpe toda a seleção. Se o trio for inválido, o jogo indica uma característica a rever. Confirme o trio para pontuar e passar a vez. O último trio aparece acima da mesa.",
       "tutorial_strings": {
-        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Escolhe três cartas. Quantidade, forma, cor e preenchimento devem ser iguais ou todos diferentes. Joguem à vez. Acrescentam-se cartas se necessário. Vence quem conseguir mais conjuntos."
+        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Escolhe três cartas. Quantidade, forma, cor e preenchimento devem ser iguais ou todos diferentes. Joguem à vez. Acrescentam-se cartas se necessário. Vence quem conseguir mais conjuntos.",
+        "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "Encontre conjuntos de três cartas. Cada característica deve ser toda a mesma ou toda diferente nas três cartas.",
+        "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "Jogador 1\nTome três cartas que satisfazem a regra para número, forma, cor e sombreamento. Verifique cada recurso separadamente.",
+        "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "Jogador 2\nEncontrar outro conjunto entre as cartas agora em exibição. Um recurso com exatamente dois jogos invalida o trio.",
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "Jogador 1\nReclamar um terceiro conjunto. Começando com duas cartas permite prever o que cada característica do terceiro deve ser."
       },
       "client_strings": {
         "claim": "Confirmar o trio",
@@ -1326,7 +1350,11 @@
       "game_logic_rules": "玩家轮流认领由三张不同牌组成的一组，每组得一分。数量、形状、颜色和填充分别判断，每个特征必须在三张牌上完全相同或各不相同。桌面最初有 12 张牌，认领后尽可能补到 12 张。没有可用组合时每次加三张。牌堆用完且桌面无组合时，得分最高者获胜。最高分相同则打平。",
       "game_ui_rules": "轮到你时，点选三张牌。再次点击已选牌可取消，也可清空全部选择。如果组合无效，棋盘会提示需要检查的特征。确认组合即可得分并交给下一位。上一组牌显示在桌面上方。",
       "tutorial_strings": {
-        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "选三张牌。数量、形状、颜色和填充分别必须全相同或全不同。轮流找组。无组时补牌。组数最多者获胜。"
+        "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "选三张牌。数量、形状、颜色和填充分别必须全相同或全不同。轮流找组。无组时补牌。组数最多者获胜。",
+        "Find sets of three cards. Each feature must be all the same or all different across the three cards.": "查找三张牌。 每一个特性必须全部相同, 或者在三个牌上都不同 。",
+        "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.": "玩家 1\n使用符合数字、 形状、 颜色和阴影规则的三张牌。 分别检查每个特性 。",
+        "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.": "玩家 2\n在现在显示的牌中另找一组牌。 具有两个匹配的特性使三重牌失效 。",
+        "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.": "玩家 1\n要求第三组。从两张卡开始,你就可以预测第三组的每个特征。"
       },
       "client_strings": {
         "claim": "确认组合",
@@ -1612,5 +1640,43 @@
         "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9IiM1YzM2OWEiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Find sets of three cards. Each feature must be all the same or all different across the three cards.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nTake three cards that satisfy the rule for number, shape, color and shading. Check each feature separately.",
+        "move": {
+          "cards": [
+            9,
+            63,
+            36
+          ]
+        }
+      },
+      {
+        "text": "Player 2\nFind another set among the cards now on display. A feature with exactly two matches invalidates the trio.",
+        "move": {
+          "cards": [
+            65,
+            13,
+            42
+          ]
+        }
+      },
+      {
+        "text": "Player 1\nClaim a third set. Starting with two cards lets you predict what every feature of the third must be.",
+        "move": {
+          "cards": [
+            23,
+            29,
+            71
+          ]
+        }
+      }
+    ]
   }
 }

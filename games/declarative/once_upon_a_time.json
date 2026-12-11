@@ -2832,7 +2832,11 @@
         "Continue the story by playing a card that shares its theme or number with the last one; first to play every card wins.": "تابع القصة بلعب بطاقة تشترك مع الأخيرة في الموضوع أو الرقم؛ يفوز أول من يلعب كل بطاقاته.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Be first to play every story card. Each new card must match the theme or number on top.": "كن أول من يلعب كل بطاقة قصة. يجب أن تتطابق كل بطاقة جديدة مع السمة أو الرقم الموجود في الأعلى.",
+        "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "اللاعب 1 · ☘2\nالعب البرسيم اثنين لتعيين حالة مطابقة المقبل.",
+        "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "اللاعب 2 · ☁2\nالسحابة اثنين من المباريات من حيث العدد في حين تغيير موضوع نشط.",
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "اللاعب 1 · ☁1\nسحابة واحدة يتبع حسب الموضوع. أي نوع من المباراة يبقي القصة مستمرة."
       },
       "client_strings": {
         "cards_count": "{count} بطاقات",
@@ -2871,7 +2875,11 @@
         "Continue the story by playing a card that shares its theme or number with the last one; first to play every card wins.": "Setze die Geschichte fort, indem du eine Karte mit gleichem Motiv oder gleicher Zahl wie die letzte spielst; wer zuerst alle Karten los ist, gewinnt.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Be first to play every story card. Each new card must match the theme or number on top.": "Spielt zuerst jede Story-Karte. Jede neue Karte muss mit dem Thema oder der Nummer oben übereinstimmen.",
+        "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "Spieler 1 · ☘2\nSpielen Sie den Klee zwei, um die nächste passende Bedingung zu setzen.",
+        "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "Spieler 2 · ☁2\nDie Cloud zwei entspricht nach Nummer beim Ändern des aktiven Themas.",
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Spieler 1 · ☁1\nDie Wolke folgt einem Thema. Jede Art von Übereinstimmung hält die Geschichte am Laufen."
       },
       "client_strings": {
         "cards_count": "{count} Karten",
@@ -2910,7 +2918,11 @@
         "Continue the story by playing a card that shares its theme or number with the last one; first to play every card wins.": "Continúa el cuento jugando una carta que comparta tema o número con la última; gana quien juegue todas sus cartas primero.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Be first to play every story card. Each new card must match the theme or number on top.": "Sé el primero en jugar cada carta de historia. Cada nueva carta debe coincidir con el tema o número en la parte superior.",
+        "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "Jugador 1 · ☘2\nJuega el trébol dos para establecer la siguiente condición de coincidencia.",
+        "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "Jugador 2 · ☁2\nLa nube dos coincide por número mientras cambia el tema activo.",
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Jugador 1 · ☁1\nLa nube sigue por tema. Cualquier tipo de coincidencia mantiene la historia en marcha."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -2949,7 +2961,11 @@
         "Continue the story by playing a card that shares its theme or number with the last one; first to play every card wins.": "Continuez l'histoire en jouant une carte de même thème ou même nombre que la dernière ; le premier à jouer toutes ses cartes gagne.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Be first to play every story card. Each new card must match the theme or number on top.": "Soyez le premier à jouer chaque carte d'histoire. Chaque nouvelle carte doit correspondre au thème ou au numéro en haut.",
+        "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "Joueur 1 · ☘2\nJouez le trèfle deux pour régler la prochaine condition correspondante.",
+        "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "Joueur 2 · ☁2\nLe nuage deux correspond par nombre tout en changeant le thème actif.",
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Joueur 1 · ☁1\nLe nuage suit par thème. Soit le match continue l'histoire."
       },
       "client_strings": {
         "cards_count": "{count} cartes",
@@ -2988,7 +3004,11 @@
         "Continue the story by playing a card that shares its theme or number with the last one; first to play every card wins.": "पिछले पत्ते के समान थीम या संख्या वाला पत्ता खेलकर कहानी आगे बढ़ाएँ; अपने सारे पत्ते सबसे पहले खेलने वाला जीतता है।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Be first to play every story card. Each new card must match the theme or number on top.": "हर कहानी कार्ड खेलने के लिए पहले हो जाओ। प्रत्येक नया कार्ड शीर्ष पर विषय या संख्या के अनुरूप होना चाहिए।",
+        "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "खिलाड़ी 1 · ☘2\nअगले मैच की स्थिति सेट करने के लिए क्लॉवर दो खेलते हैं।",
+        "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "खिलाड़ी 2 · ☁2\nक्लाउड संख्या के आधार पर दो मैच करता है, जबकि सक्रिय विषय को बदलता है।",
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "खिलाड़ी 1 · ☁1\nक्लाउड एक विषय के अनुसार चलता है। किसी भी तरह का मैच कहानी को आगे बढ़ाता है।"
       },
       "client_strings": {
         "cards_count": "{count} पत्ते",
@@ -3027,7 +3047,11 @@
         "Continue the story by playing a card that shares its theme or number with the last one; first to play every card wins.": "Continue a história jogando uma carta com o mesmo tema ou número da última; ganha quem jogar todas as cartas primeiro.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Be first to play every story card. Each new card must match the theme or number on top.": "Seja o primeiro a jogar cada carta de história. Cada nova carta deve coincidir com o tema ou número no topo.",
+        "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "Jogador 1 · ☘2\nJogue o trêmulo dois para definir a próxima condição de correspondência.",
+        "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "Jogador 2 · ☁2\nA nuvem duas combina por número, mudando o tema ativo.",
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "Jogador 1 · ☁1\nA nuvem segue-se por tema. Qualquer tipo de partida mantém a história a funcionar."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -3066,7 +3090,11 @@
         "Continue the story by playing a card that shares its theme or number with the last one; first to play every card wins.": "打出与上一张主题或数字相同的牌来延续故事；最先出完手牌的玩家获胜。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Be first to play every story card. Each new card must match the theme or number on top.": "首选播放每个故事卡。 每张新卡必须匹配上面的主题或数字 。",
+        "Player 1 · ☘2\nPlay the clover two to set the next matching condition.": "玩家 1 · ☘2\n播放三叶草 2 以设定下一个匹配条件 。",
+        "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.": "玩家 2 · ☁2\n云层 2 匹配数, 并同时更改活动主题 。",
+        "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.": "玩家 1 · ☁1\n云层依主题而变化。任何一种比赛都能让故事继续下去"
       },
       "client_strings": {
         "cards_count": "{count} 张牌",
@@ -3097,5 +3125,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-once_upon_a_time"
+  "game_addition_request_id_and_secret": "unpublished-example-once_upon_a_time",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be first to play every story card. Each new card must match the theme or number on top.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · ☘2\nPlay the clover two to set the next matching condition.",
+        "move": {
+          "play": 3
+        }
+      },
+      {
+        "text": "Player 2 · ☁2\nThe cloud two matches by number while changing the active theme.",
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "text": "Player 1 · ☁1\nThe cloud one follows by theme. Either kind of match keeps the story going.",
+        "move": {
+          "play": 0
+        }
+      }
+    ]
+  }
 }

@@ -1750,7 +1750,11 @@
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
         "Unwrap a layer of the parcel to win its hidden prize, or pass it on. The biggest prize total wins.": "افتح طبقة من الطرد لتربح جائزتها المخفية، أو مرّره. يفوز أكبر مجموع جوائز.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "The biggest prize total wins.": "يفوز أكبر مجموع جوائز.",
+        "Player 1 · Unwrap a layer. Unwrap a layer to take the prize hidden beneath it. Passing would give up this chance while avoiding a poor result. 7 layers left.": "اللاعب 1 · افتح طبقة. فك طبقة لأخذ الجائزة مخبأة تحتها. من شأن المرور التخلي عن هذه الفرصة مع تجنب نتيجة سيئة. بقيت 7 طبقات.",
+        "Player 2 · Unwrap a layer. Another layer has a different hidden prize. The biggest total at the end matters more than simply unwrapping last. 6 layers left.": "اللاعب 2 · افتح طبقة. طبقة أخرى لديها جائزة مخفية مختلفة. أكبر مجموع في النهاية يهم أكثر من مجرد فك اللف الماضي. بقيت 6 طبقات.",
+        "Player 1 · Unwrap a layer. Each player may pass only once in the whole match.": "اللاعب 1 · افتح طبقة. يحق لكل لاعب التمرير مرة واحدة فقط في المباراة كلها."
       },
       "client_strings": {
         "layers_left": "بقيت {count} طبقات",
@@ -1787,7 +1791,11 @@
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
         "Unwrap a layer of the parcel to win its hidden prize, or pass it on. The biggest prize total wins.": "Packe eine Schicht des Pakets aus, um ihren versteckten Preis zu gewinnen, oder gib es weiter. Die größte Preissumme gewinnt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "The biggest prize total wins.": "Die größte Preissumme gewinnt.",
+        "Player 1 · Unwrap a layer. Unwrap a layer to take the prize hidden beneath it. Passing would give up this chance while avoiding a poor result. 7 layers left.": "Spieler 1 · Eine Schicht auspacken. Entpacken Sie eine Ebene, um den Preis unter ihm versteckt nehmen. Passing würde diese Chance aufgeben, während ein schlechtes Ergebnis zu vermeiden. 7 Schichten übrig.",
+        "Player 2 · Unwrap a layer. Another layer has a different hidden prize. The biggest total at the end matters more than simply unwrapping last. 6 layers left.": "Spieler 2 · Eine Schicht auspacken. Eine andere Schicht hat einen anderen versteckten Preis. Die größte Summe am Ende zählt mehr als nur auspackend zuletzt. 6 Schichten übrig.",
+        "Player 1 · Unwrap a layer. Each player may pass only once in the whole match.": "Spieler 1 · Eine Schicht auspacken. Jeder Spieler darf in der ganzen Partie nur einmal weitergeben."
       },
       "client_strings": {
         "layers_left": "{count} Schichten übrig",
@@ -1824,7 +1832,11 @@
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
         "Unwrap a layer of the parcel to win its hidden prize, or pass it on. The biggest prize total wins.": "Desenvuelve una capa del paquete para ganar su premio oculto, o pásalo. Gana el mayor total de premios.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "The biggest prize total wins.": "Gana el mayor total de premios.",
+        "Player 1 · Unwrap a layer. Unwrap a layer to take the prize hidden beneath it. Passing would give up this chance while avoiding a poor result. 7 layers left.": "Jugador 1 · Desenvolver una capa. Desenvolver una capa para llevar el premio escondido debajo de ella. Pasar daría esta oportunidad mientras evita un resultado pobre. 7 capas restantes.",
+        "Player 2 · Unwrap a layer. Another layer has a different hidden prize. The biggest total at the end matters more than simply unwrapping last. 6 layers left.": "Jugador 2 · Desenvolver una capa. Otra capa tiene un premio oculto diferente. El total más grande al final importa más que simplemente desenvolverse por última vez. 6 capas restantes.",
+        "Player 1 · Unwrap a layer. Each player may pass only once in the whole match.": "Jugador 1 · Desenvolver una capa. Cada jugador solo puede pasar una vez en toda la partida."
       },
       "client_strings": {
         "layers_left": "{count} capas restantes",
@@ -1861,7 +1873,11 @@
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
         "Unwrap a layer of the parcel to win its hidden prize, or pass it on. The biggest prize total wins.": "Déballez une couche du paquet pour gagner son lot caché, ou passez-le. Le plus gros total de lots gagne.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "The biggest prize total wins.": "Le plus gros total de lots gagne.",
+        "Player 1 · Unwrap a layer. Unwrap a layer to take the prize hidden beneath it. Passing would give up this chance while avoiding a poor result. 7 layers left.": "Joueur 1 · Déballer une couche. Déposez une couche pour prendre le prix caché sous elle. Passer donnerait cette chance tout en évitant un mauvais résultat. 7 couches restantes.",
+        "Player 2 · Unwrap a layer. Another layer has a different hidden prize. The biggest total at the end matters more than simply unwrapping last. 6 layers left.": "Joueur 2 · Déballer une couche. Un autre calque a un autre prix caché. Le plus grand total à la fin importe plus que simplement déballer le dernier. 6 couches restantes.",
+        "Player 1 · Unwrap a layer. Each player may pass only once in the whole match.": "Joueur 1 · Déballer une couche. Chaque joueur ne peut passer qu'une fois pendant toute la partie."
       },
       "client_strings": {
         "layers_left": "{count} couches restantes",
@@ -1898,7 +1914,11 @@
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
         "Unwrap a layer of the parcel to win its hidden prize, or pass it on. The biggest prize total wins.": "पार्सल की एक परत खोलकर उसका छिपा इनाम जीतें, या उसे आगे बढ़ा दें। सबसे बड़े इनाम का कुल जीतता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "The biggest prize total wins.": "सबसे बड़े इनाम का कुल जीतता है।",
+        "Player 1 · Unwrap a layer. Unwrap a layer to take the prize hidden beneath it. Passing would give up this chance while avoiding a poor result. 7 layers left.": "खिलाड़ी 1 · एक परत खोलें. इसके नीचे छिपे इनाम को थामे रहने के लिए एक परत नहीं है । 7 परतें बची.",
+        "Player 2 · Unwrap a layer. Another layer has a different hidden prize. The biggest total at the end matters more than simply unwrapping last. 6 layers left.": "खिलाड़ी 2 · एक परत खोलें. एक और परत में एक अलग ही छिपा हुआ इनाम है । 6 परतें बची.",
+        "Player 1 · Unwrap a layer. Each player may pass only once in the whole match.": "खिलाड़ी 1 · एक परत खोलें. हर खिलाड़ी पूरे खेल में सिर्फ़ एक बार पास कर सकता है।"
       },
       "client_strings": {
         "layers_left": "{count} परतें बची",
@@ -1935,7 +1955,11 @@
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
         "Unwrap a layer of the parcel to win its hidden prize, or pass it on. The biggest prize total wins.": "Desembrulhe uma camada do pacote para ganhar o prémio escondido, ou passe-o. Ganha o maior total de prémios.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "The biggest prize total wins.": "Ganha o maior total de prémios.",
+        "Player 1 · Unwrap a layer. Unwrap a layer to take the prize hidden beneath it. Passing would give up this chance while avoiding a poor result. 7 layers left.": "Jogador 1 · Desembrulhar uma camada. Desembrulhar uma camada para pegar o prêmio escondido abaixo dela. Passar iria desistir desta oportunidade, evitando um resultado ruim. 7 camadas restantes.",
+        "Player 2 · Unwrap a layer. Another layer has a different hidden prize. The biggest total at the end matters more than simply unwrapping last. 6 layers left.": "Jogador 2 · Desembrulhar uma camada. Outra camada tem um prêmio oculto diferente. O maior total no final importa mais do que simplesmente desembrulhar o último. 6 camadas restantes.",
+        "Player 1 · Unwrap a layer. Each player may pass only once in the whole match.": "Jogador 1 · Desembrulhar uma camada. Cada jogador só pode passar uma vez em toda a partida."
       },
       "client_strings": {
         "layers_left": "{count} camadas restantes",
@@ -1972,7 +1996,11 @@
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
         "Unwrap a layer of the parcel to win its hidden prize, or pass it on. The biggest prize total wins.": "拆开包裹的一层赢得隐藏的奖品，或者传给下一位。奖品总数最高者获胜。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "The biggest prize total wins.": "奖品总数最高者获胜。",
+        "Player 1 · Unwrap a layer. Unwrap a layer to take the prize hidden beneath it. Passing would give up this chance while avoiding a poor result. 7 layers left.": "玩家 1 · 拆一层. 解开一层以获取隐藏在下面的奖项。 传递会放弃这个机会, 同时避免失败的结果 。 还剩 7 层.",
+        "Player 2 · Unwrap a layer. Another layer has a different hidden prize. The biggest total at the end matters more than simply unwrapping last. 6 layers left.": "玩家 2 · 拆一层. 另一个层有不同的隐藏奖项。 结尾处的最大总数比仅仅最后解开的要重要得多。 还剩 6 层.",
+        "Player 1 · Unwrap a layer. Each player may pass only once in the whole match.": "玩家 1 · 拆一层. 每位玩家整场比赛只能传一次。"
       },
       "client_strings": {
         "layers_left": "还剩 {count} 层",
@@ -2001,5 +2029,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-pass_the_parcel"
+  "game_addition_request_id_and_secret": "unpublished-example-pass_the_parcel",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The biggest prize total wins."
+      },
+      {
+        "text": "Player 1 · Unwrap a layer. Unwrap a layer to take the prize hidden beneath it. Passing would give up this chance while avoiding a poor result. 7 layers left.",
+        "move": {
+          "unwrap": 1
+        }
+      },
+      {
+        "text": "Player 2 · Unwrap a layer. Another layer has a different hidden prize. The biggest total at the end matters more than simply unwrapping last. 6 layers left.",
+        "move": {
+          "unwrap": 1
+        }
+      },
+      {
+        "text": "Player 1 · Unwrap a layer. Each player may pass only once in the whole match.",
+        "move": {
+          "unwrap": 1
+        }
+      }
+    ]
+  }
 }

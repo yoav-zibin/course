@@ -2407,7 +2407,11 @@
       "game_ui_rules": "من 3 إلى 4 لاعبين، 6 جولات. تعرض كل جولة سؤالًا بخيارين. يجيب اللاعبون واحدًا تلو الآخر بترتيب المقاعد وتبقى الإجابات مخفية حتى يجيب الجميع. ثم تُكشف الإجابات ويكسب كل لاعب اختار الخيار الأكثر شعبية نقطة واحدة (وعند تعادل الأصوات يكسب الجميع نقطة). بعد 6 جولات تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
       "tutorial_strings": {
         "Everyone secretly picks one of two options each round; players who join the majority score a point.": "في كل جولة يختار الجميع سرًا أحد خيارين؛ ومن ينضم إلى الأغلبية يكسب نقطة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Earn points by choosing the answer that most players pick.": "كسب النقاط عن طريق اختيار الإجابة التي يختارها معظم اللاعبين.",
+        "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. كلب. اختر الإجابة الأولى في السر. قيمتها تعتمد على كيفية تصويت الآخرين.",
+        "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. كلب. هناك تصويت آخر يذهب إلى نفس الخيار. لا أحد يستطيع رؤية النتيجة حتى يتم التصويت.",
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. كلب. التصويت الثالث يكمل الجولة. قارن الإجابات التي تم الكشف عنها لمعرفة أي جانب سجل."
       },
       "client_strings": {
         "over_none": "انتهت المباراة.",
@@ -2463,7 +2467,11 @@
       "game_ui_rules": "3 oder 4 Spieler, 6 Runden. Jede Runde zeigt eine Frage mit zwei Optionen. Die Spieler antworten nacheinander in der Reihenfolge der Plätze, die Antworten bleiben verdeckt, bis alle geantwortet haben. Dann werden sie aufgedeckt, und jeder, der die beliebtere Option gewählt hat, erhält 1 Punkt (bei Gleichstand bekommen alle 1). Nach 6 Runden gewinnt die höchste Punktzahl; bei Gleichstand teilen sich die Spieler den Sieg.",
       "tutorial_strings": {
         "Everyone secretly picks one of two options each round; players who join the majority score a point.": "In jeder Runde wählt jeder heimlich eine von zwei Optionen; wer zur Mehrheit gehört, bekommt einen Punkt.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Earn points by choosing the answer that most players pick.": "Verdienen Sie Punkte, indem Sie die Antwort, die die meisten Spieler wählen.",
+        "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. Einen Hund. Wählen Sie die erste Antwort im Geheimen. Ihr Wert hängt davon ab, wie die anderen wählen.",
+        "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. Einen Hund. Eine weitere Abstimmung geht auf dieselbe Option. Niemand kann das Ergebnis sehen, bis jede Abstimmung erfolgt ist.",
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Einen Hund. Die dritte Stimme rundet die Runde ab. Vergleichen Sie die offenbarten Antworten, um zu sehen, welche Seite punktet."
       },
       "client_strings": {
         "over_none": "Die Partie ist beendet.",
@@ -2519,7 +2527,11 @@
       "game_ui_rules": "3 o 4 jugadores, 6 rondas. Cada ronda muestra una pregunta con dos opciones. Los jugadores responden uno tras otro por orden de asiento y las respuestas quedan ocultas hasta que todos han respondido. Luego se revelan y cada jugador que eligió la opción más popular gana 1 punto (si hay empate, todos ganan 1). Tras 6 rondas gana la puntuación más alta; los empates comparten la victoria.",
       "tutorial_strings": {
         "Everyone secretly picks one of two options each round; players who join the majority score a point.": "Cada ronda todos eligen en secreto una de dos opciones; quienes están con la mayoría ganan un punto.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Earn points by choosing the answer that most players pick.": "Gana puntos eligiendo la respuesta que la mayoría de los jugadores elijan.",
+        "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. Un perro. Escoja la primera respuesta en secreto. Su valor depende de cómo voten los demás.",
+        "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. Un perro. Otra votación va a la misma opción, nadie puede ver el resultado hasta que cada votación esté en.",
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Un perro. El tercer voto completa la ronda. Compare las respuestas reveladas para ver qué lado anotó."
       },
       "client_strings": {
         "over_none": "La partida terminó.",
@@ -2575,7 +2587,11 @@
       "game_ui_rules": "3 ou 4 joueurs, 6 manches. Chaque manche présente une question à deux options. Les joueurs répondent l'un après l'autre dans l'ordre des sièges et les réponses restent cachées jusqu'à ce que tous aient répondu. Puis elles sont révélées et chaque joueur ayant choisi l'option la plus populaire marque 1 point (en cas d'égalité, tout le monde marque 1). Après 6 manches, le meilleur score gagne ; les égalités partagent la victoire.",
       "tutorial_strings": {
         "Everyone secretly picks one of two options each round; players who join the majority score a point.": "À chaque manche, chacun choisit en secret l'une des deux options ; ceux de la majorité marquent un point.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Earn points by choosing the answer that most players pick.": "Gagnez des points en choisissant la réponse que la plupart des joueurs choisissent.",
+        "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. Un chien. Choisissez la première réponse en secret. Sa valeur dépend de la façon dont les autres votent.",
+        "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. Un chien. Un autre vote est soumis à la même option, et personne ne peut voir le résultat tant que chaque vote n'est pas terminé.",
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Un chien. La troisième voix complète le tour. Comparez les réponses révélées pour voir quel côté a marqué."
       },
       "client_strings": {
         "over_none": "La partie est terminée.",
@@ -2631,7 +2647,11 @@
       "game_ui_rules": "3 या 4 खिलाड़ी, 6 राउंड। हर राउंड में दो विकल्पों वाला एक प्रश्न दिखता है। खिलाड़ी सीट के क्रम में एक के बाद एक उत्तर देते हैं और सबके उत्तर देने तक उत्तर छिपे रहते हैं। फिर उत्तर दिखाए जाते हैं और ज़्यादा लोकप्रिय विकल्प चुनने वाले हर खिलाड़ी को 1 अंक मिलता है (वोट बराबर हों तो सबको 1)। 6 राउंड के बाद सबसे ऊँचा अंक जीतता है; बराबरी पर जीत साझा होती है।",
       "tutorial_strings": {
         "Everyone secretly picks one of two options each round; players who join the majority score a point.": "हर राउंड में सब गुप्त रूप से दो विकल्पों में से एक चुनते हैं; बहुमत में आने वाले खिलाड़ी को एक अंक मिलता है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Earn points by choosing the answer that most players pick.": "अधिकांश खिलाड़ियों के चुनाव के द्वारा कान वाले बिन्दुओं को चुनने के लिए पास्तर.",
+        "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. कुत्ता. गुप्त में पहला जवाब चुनें. इसका मूल्य यह निर्भर करता है कि दूसरे वोट कैसे देते हैं.",
+        "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. कुत्ता. एक और वोट एक ही विकल्प पर जाता है. कोई भी परिणाम देख नहीं सकता जब तक कि हर वोट शामिल है.",
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. कुत्ता. तीसरा वोट गोल पूरा होता है. प्रकट उत्तर देखने के लिए कि कौन सा पहलू अंक रखा है की तुलना करें."
       },
       "client_strings": {
         "over_none": "खेल समाप्त हो गया।",
@@ -2687,7 +2707,11 @@
       "game_ui_rules": "3 ou 4 jogadores, 6 rondas. Cada ronda mostra uma pergunta com duas opções. Os jogadores respondem um após o outro pela ordem dos assentos e as respostas ficam escondidas até todos responderem. Depois são reveladas e cada jogador que escolheu a opção mais popular marca 1 ponto (em caso de empate, todos marcam 1). Após 6 rondas ganha a pontuação mais alta; os empates partilham a vitória.",
       "tutorial_strings": {
         "Everyone secretly picks one of two options each round; players who join the majority score a point.": "Em cada ronda todos escolhem em segredo uma de duas opções; quem estiver na maioria marca um ponto.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Earn points by choosing the answer that most players pick.": "Ganhe pontos escolhendo a resposta que a maioria dos jogadores escolher.",
+        "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. Um cão. Escolha a primeira resposta em segredo. O seu valor depende de como os outros votam.",
+        "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. Um cão. Uma outra votação é feita na mesma opção, e ninguém pode ver o resultado até que cada votação esteja pronta.",
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. Um cão. O terceiro voto completa a rodada. Compare as respostas reveladas para ver qual lado marcou."
       },
       "client_strings": {
         "over_none": "A partida terminou.",
@@ -2743,7 +2767,11 @@
       "game_ui_rules": "3或4名玩家，共6轮。每轮出示一道两选项的问题。玩家按座位顺序依次回答，所有人答完之前答案保持隐藏。然后揭晓答案，选择更受欢迎选项的玩家各得1分（票数相同则所有人得1分）。6轮后得分最高者获胜；平局时共同获胜。",
       "tutorial_strings": {
         "Everyone secretly picks one of two options each round; players who join the majority score a point.": "每轮每个人秘密选择两个选项之一；与多数人一致的玩家得一分。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Earn points by choosing the answer that most players pick.": "选择多数球员选择的答案 来赢得收益",
+        "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.": "A. 狗. 秘密选择第一个答案。 其值取决于其他人如何投票 。",
+        "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.": "A. 狗. 另一票投到同一个选项上,在每次投票之前,没有人能看到结果。",
+        "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.": "A. 狗. 第三张选票完成回合。比较所披露的答案,看哪一边得分。"
       },
       "client_strings": {
         "over_none": "比赛已结束。",
@@ -2793,5 +2821,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-would_you_rather"
+  "game_addition_request_id_and_secret": "unpublished-example-would_you_rather",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Earn points by choosing the answer that most players pick."
+      },
+      {
+        "text": "A. A dog. Choose the first answer in secret. Its value depends on how the others vote.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "A. A dog. Another vote goes to the same option. Nobody can see the result until every vote is in.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "A. A dog. The third vote completes the round. Compare the revealed answers to see which side scored.",
+        "move": {
+          "pick": 0
+        }
+      }
+    ]
+  }
 }

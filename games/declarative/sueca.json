@@ -3227,7 +3227,11 @@
         "Scoring": "التسجيل",
         "The cards": "الأوراق",
         "The dealer's last card sets the trump suit.": "الورقة الأخيرة للموزّع تحدد لون الحكم.",
-        "The first team to reach 4 game points wins the match.": "أول فريق يصل إلى 4 نقاط لعب يفوز بالمباراة."
+        "The first team to reach 4 game points wins the match.": "أول فريق يصل إلى 4 نقاط لعب يفوز بالمباراة.",
+        "Score card points with your partner by winning valuable tricks. Aces and sevens are especially valuable.": "نقاط بطاقة نقاط مع شريك حياتك عن طريق الفوز الحيل القيمة. الآسات والسباعيات ذات قيمة خاصة.",
+        "Player 1 · Play A♣\nLead the ace of clubs to try to collect the trick immediately.": "اللاعب 1 · العب A♣\nقيادة الآس من الأندية في محاولة لجمع خدعة على الفور.",
+        "Player 2 · Play 3♣\nFollow with the three of clubs. Following suit is required when possible.": "اللاعب 2 · العب 3♣\nاتبع مع ثلاثة من الأندية. مطلوب متابعة الدعوى كلما كان ذلك ممكنا.",
+        "Player 3 · Play K♣\nThe king of clubs adds value to the trick but cannot beat the ace in the same suit.": "اللاعب 3 · العب K♣\nيضيف ملك النوادي قيمة إلى الخدعة ولكن لا يمكنه التغلب على الآس في نفس الدعوى."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3276,7 +3280,11 @@
         "Scoring": "Wertung",
         "The cards": "Die Karten",
         "The dealer's last card sets the trump suit.": "Die letzte Karte des Gebers bestimmt die Trumpffarbe.",
-        "The first team to reach 4 game points wins the match.": "Das erste Team mit 4 Spielpunkten gewinnt die Partie."
+        "The first team to reach 4 game points wins the match.": "Das erste Team mit 4 Spielpunkten gewinnt die Partie.",
+        "Score card points with your partner by winning valuable tricks. Aces and sevens are especially valuable.": "Punktekartenpunkte mit Ihrem Partner durch den Gewinn wertvoller Tricks. Asse und Siebener sind besonders wertvoll.",
+        "Player 1 · Play A♣\nLead the ace of clubs to try to collect the trick immediately.": "Spieler 1 · A♣ spielen\nFühren Sie das Ass der Vereine, um zu versuchen, den Trick sofort zu sammeln.",
+        "Player 2 · Play 3♣\nFollow with the three of clubs. Following suit is required when possible.": "Spieler 2 · 3♣ spielen\nFolgen Sie mit den drei Clubs. Folgende Anzug ist erforderlich, wenn möglich.",
+        "Player 3 · Play K♣\nThe king of clubs adds value to the trick but cannot beat the ace in the same suit.": "Spieler 3 · K♣ spielen\nDer König der Vereine fügt dem Trick Wert hinzu, kann aber das Ass nicht im gleichen Anzug schlagen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht an der Reihe",
@@ -3325,7 +3333,11 @@
         "Scoring": "Puntuación",
         "The cards": "Las cartas",
         "The dealer's last card sets the trump suit.": "La última carta del repartidor fija el palo de triunfo.",
-        "The first team to reach 4 game points wins the match.": "El primer equipo que llega a 4 puntos de juego gana la partida."
+        "The first team to reach 4 game points wins the match.": "El primer equipo que llega a 4 puntos de juego gana la partida.",
+        "Score card points with your partner by winning valuable tricks. Aces and sevens are especially valuable.": "Puntos de la tarjeta de puntuación con su pareja al ganar trucos valiosos. Ases y sietes son especialmente valiosos.",
+        "Player 1 · Play A♣\nLead the ace of clubs to try to collect the trick immediately.": "Jugador 1 · Jugar A♣\nLiderar el as de tréboles para tratar de recoger el truco inmediatamente.",
+        "Player 2 · Play 3♣\nFollow with the three of clubs. Following suit is required when possible.": "Jugador 2 · Jugar 3♣\nSiga con el tres de tréboles. Se requiere seguir el traje cuando sea posible.",
+        "Player 3 · Play K♣\nThe king of clubs adds value to the trick but cannot beat the ace in the same suit.": "Jugador 3 · Jugar K♣\nEl rey de tréboles añade valor al truco, pero no puede vencer al as con el mismo palo."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3374,7 +3386,11 @@
         "Scoring": "Le décompte",
         "The cards": "Les cartes",
         "The dealer's last card sets the trump suit.": "La dernière carte du donneur fixe la couleur d'atout.",
-        "The first team to reach 4 game points wins the match.": "La première équipe à atteindre 4 points de partie gagne la partie."
+        "The first team to reach 4 game points wins the match.": "La première équipe à atteindre 4 points de partie gagne la partie.",
+        "Score card points with your partner by winning valuable tricks. Aces and sevens are especially valuable.": "Points de la carte de score avec votre partenaire en gagnant des tours précieux. As et sept sont particulièrement précieux.",
+        "Player 1 · Play A♣\nLead the ace of clubs to try to collect the trick immediately.": "Joueur 1 · Jouer A♣\nDirigez l'as des clubs pour essayer de recueillir l'as immédiatement.",
+        "Player 2 · Play 3♣\nFollow with the three of clubs. Following suit is required when possible.": "Joueur 2 · Jouer 3♣\nSuivez les trois clubs. Le costume suivant est requis lorsque c'est possible.",
+        "Player 3 · Play K♣\nThe king of clubs adds value to the trick but cannot beat the ace in the same suit.": "Joueur 3 · Jouer K♣\nLe roi des clubs ajoute de la valeur à l'as, mais ne peut pas battre l'as dans le même costume."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3423,7 +3439,11 @@
         "Scoring": "अंक गिनना",
         "The cards": "पत्ते",
         "The dealer's last card sets the trump suit.": "बाँटने वाले का आख़िरी पत्ता तुरुप का रंग तय करता है।",
-        "The first team to reach 4 game points wins the match.": "जो टीम पहले 4 खेल-अंक तक पहुँचती है वह मैच जीतती है।"
+        "The first team to reach 4 game points wins the match.": "जो टीम पहले 4 खेल-अंक तक पहुँचती है वह मैच जीतती है।",
+        "Score card points with your partner by winning valuable tricks. Aces and sevens are especially valuable.": "अपने साथी के साथ स्कोर कार्ड अंक मूल्यवान चाल जीतकर। एसी और सात विशेष रूप से मूल्यवान हैं।",
+        "Player 1 · Play A♣\nLead the ace of clubs to try to collect the trick immediately.": "खिलाड़ी 1 · A♣ खेलें\nक्लबों के एसी का नेतृत्व करें और तुरंत चाल को इकट्ठा करने की कोशिश करें।",
+        "Player 2 · Play 3♣\nFollow with the three of clubs. Following suit is required when possible.": "खिलाड़ी 2 · 3♣ खेलें\nइन तीनों क्लबों का पालन करें। यदि संभव हो तो अनुसरण की आवश्यकता होती है।",
+        "Player 3 · Play K♣\nThe king of clubs adds value to the trick but cannot beat the ace in the same suit.": "खिलाड़ी 3 · K♣ खेलें\nक्लबों के राजा को चाल में मूल्य जोड़ता है लेकिन एक ही सूट में एसी को हरा नहीं सकता।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "अभी आपकी बारी नहीं है",
@@ -3472,7 +3492,11 @@
         "Scoring": "Pontuação",
         "The cards": "As cartas",
         "The dealer's last card sets the trump suit.": "A última carta de quem dá as cartas define o naipe de trunfo.",
-        "The first team to reach 4 game points wins the match.": "A primeira equipe a chegar a 4 pontos de jogo vence a partida."
+        "The first team to reach 4 game points wins the match.": "A primeira equipe a chegar a 4 pontos de jogo vence a partida.",
+        "Score card points with your partner by winning valuable tricks. Aces and sevens are especially valuable.": "Pontuação pontos de cartão com o seu parceiro, ganhando truques valiosos. Ases e setes são especialmente valiosos.",
+        "Player 1 · Play A♣\nLead the ace of clubs to try to collect the trick immediately.": "Jogador 1 · Jogar A♣\nLiderar o ás de clubes para tentar recolher o truque imediatamente.",
+        "Player 2 · Play 3♣\nFollow with the three of clubs. Following suit is required when possible.": "Jogador 2 · Jogar 3♣\nSeguir com os três de clubes. Seguir o traje é necessário quando possível.",
+        "Player 3 · Play K♣\nThe king of clubs adds value to the trick but cannot beat the ace in the same suit.": "Jogador 3 · Jogar K♣\nO rei de clubes adiciona valor ao truque, mas não pode vencer o ás no mesmo fato."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3521,7 +3545,11 @@
         "Scoring": "计分",
         "The cards": "纸牌",
         "The dealer's last card sets the trump suit.": "发牌人的最后一张牌决定王牌花色。",
-        "The first team to reach 4 game points wins the match.": "最先得到4个局分的队伍赢得比赛。"
+        "The first team to reach 4 game points wins the match.": "最先得到4个局分的队伍赢得比赛。",
+        "Score card points with your partner by winning valuable tricks. Aces and sevens are especially valuable.": "与你的搭档通过赢得有价值的技巧获得分数。 A和7特别宝贵。",
+        "Player 1 · Play A♣\nLead the ace of clubs to try to collect the trick immediately.": "玩家 1 · 打出 A♣\n带领梅花 A 试图立即收集诡计。",
+        "Player 2 · Play 3♣\nFollow with the three of clubs. Following suit is required when possible.": "玩家 2 · 打出 3♣\n跟随俱乐部 3 。 可能时需要跟进。",
+        "Player 3 · Play K♣\nThe king of clubs adds value to the trick but cannot beat the ace in the same suit.": "玩家 3 · 打出 K♣\n梅花王会增加诡计的价值,但不能在同一西装中击败王牌。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3555,5 +3583,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-sueca"
+  "game_addition_request_id_and_secret": "unpublished-example-sueca",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score card points with your partner by winning valuable tricks. Aces and sevens are especially valuable.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Play A♣\nLead the ace of clubs to try to collect the trick immediately.",
+        "move": {
+          "card": "Ac"
+        }
+      },
+      {
+        "text": "Player 2 · Play 3♣\nFollow with the three of clubs. Following suit is required when possible.",
+        "move": {
+          "card": "3c"
+        }
+      },
+      {
+        "text": "Player 3 · Play K♣\nThe king of clubs adds value to the trick but cannot beat the ace in the same suit.",
+        "move": {
+          "card": "Kc"
+        }
+      }
+    ]
+  }
 }

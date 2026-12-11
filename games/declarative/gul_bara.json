@@ -250,7 +250,11 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting diagonally opposite and moving the same way round. One checker holds a point; there is no hitting. Your first checker must travel past the opponent's start before others leave. Doubles give four moves, and after your first three turns a double continues with each higher double up to six, as far as you can play. First to bear off all 15 wins.": "لاعبان لكل منهما 15 حجرًا من ركنين متقابلين يسيران بالاتجاه نفسه. حجر واحد يحجز الخانة ولا ضرب. يجب أن يتجاوز حجرك الأول بداية الخصم قبل خروج غيره. الدبل أربع حركات، وبعد أدوارك الثلاثة الأولى يتسلسل إلى الدبلات الأعلى حتى ستة. يفوز من يُخرج أحجاره أولًا.",
         "How to play": "كيفية اللعب",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "عند دورك اضغط شيئًا مميزًا أو استخدم زرًا. تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "عند دورك اضغط شيئًا مميزًا أو استخدم زرًا. تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
+        "First to bear off all 15 wins.": "يفوز من يُخرج أحجاره أولًا.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Send the first checker forward to begin clearing the opening restriction. A single checker already blocks its point.": "اللاعب 1 · P1: عدد القطع 15 عند النقطة 1 → تحرك 2 إلى النقطة 3. أرسل المدقق الأول إلى الأمام للبدء في إزالة قيود الافتتاح. يقوم مدقق واحد بالفعل بحظر نقطته.",
+        "Player 1 · P1: 1 at point 3 → Move 1 to point 4. Spend the second die on the same checker to move it closer to passing the opposing starting stack.": "اللاعب 1 · P1: عدد القطع 1 عند النقطة 3 → تحرك 1 إلى النقطة 4. قضاء يموت الثاني على نفس المدقق لنقله أقرب إلى تمرير كومة البداية المعارضة.",
+        "Player 2 · P2: 15 at point 13 → Move 2 to point 15. One checker holds a point; there is no hitting.": "اللاعب 2 · P2: عدد القطع 15 عند النقطة 13 → تحرك 2 إلى النقطة 15. حجر واحد يحجز الخانة ولا ضرب."
       }
     },
     "de": {
@@ -321,7 +325,11 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting diagonally opposite and moving the same way round. One checker holds a point; there is no hitting. Your first checker must travel past the opponent's start before others leave. Doubles give four moves, and after your first three turns a double continues with each higher double up to six, as far as you can play. First to bear off all 15 wins.": "2 Spieler, je 15 Steine, gegenüberliegende Starts, gleiche Richtung. Ein Stein hält ein Feld; kein Schlagen. Der erste Stein muss am Gegnerstart vorbei, bevor andere starten. Pasch gibt vier Züge und nach den ersten drei Runden folgen alle höheren Pasche bis sechs. Wer zuerst alle 15 auswürfelt, gewinnt.",
         "How to play": "So wird gespielt",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Wenn du dran bist, tippe auf etwas Markiertes oder eine Taste. Die Partie endet von selbst und der Sieger steht oben."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Wenn du dran bist, tippe auf etwas Markiertes oder eine Taste. Die Partie endet von selbst und der Sieger steht oben.",
+        "First to bear off all 15 wins.": "Wer zuerst alle 15 auswürfelt, gewinnt.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Send the first checker forward to begin clearing the opening restriction. A single checker already blocks its point.": "Spieler 1 · P1: 15 auf Feld 1 → Mit 2 auf Feld 3 ziehen. Senden Sie den ersten Checker nach vorne, um die Öffnungsbeschränkung zu löschen. Ein einziger Checker blockiert bereits seinen Punkt.",
+        "Player 1 · P1: 1 at point 3 → Move 1 to point 4. Spend the second die on the same checker to move it closer to passing the opposing starting stack.": "Spieler 1 · P1: 1 auf Feld 3 → Mit 1 auf Feld 4 ziehen. Verbringen Sie den zweiten sterben auf dem gleichen Checker, um es näher an der vorbei den gegnerischen Startstapel zu bewegen.",
+        "Player 2 · P2: 15 at point 13 → Move 2 to point 15. One checker holds a point; there is no hitting.": "Spieler 2 · P2: 15 auf Feld 13 → Mit 2 auf Feld 15 ziehen. Ein Stein hält ein Feld; kein Schlagen."
       }
     },
     "es": {
@@ -392,7 +400,11 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting diagonally opposite and moving the same way round. One checker holds a point; there is no hitting. Your first checker must travel past the opponent's start before others leave. Doubles give four moves, and after your first three turns a double continues with each higher double up to six, as far as you can play. First to bear off all 15 wins.": "2 jugadores con 15 fichas, salidas opuestas y mismo sentido. Una ficha ocupa la casilla; no se come. Tu primera ficha debe pasar la salida rival antes de sacar otras. Los dobles dan cuatro movimientos y, tras tus tres primeros turnos, siguen con cada doble superior hasta seis. Gana quien saque primero las 15.",
         "How to play": "Cómo jugar",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "En tu turno, toca algo resaltado o usa un botón. La partida termina sola y el ganador aparece arriba."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "En tu turno, toca algo resaltado o usa un botón. La partida termina sola y el ganador aparece arriba.",
+        "First to bear off all 15 wins.": "Gana quien saque primero las 15.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Send the first checker forward to begin clearing the opening restriction. A single checker already blocks its point.": "Jugador 1 · P1: 15 en el punto 1 → Avanza 2 al punto 3. Envía la primera comprobación hacia adelante para comenzar a limpiar la restricción de apertura. Una sola verificación ya bloquea su punto.",
+        "Player 1 · P1: 1 at point 3 → Move 1 to point 4. Spend the second die on the same checker to move it closer to passing the opposing starting stack.": "Jugador 1 · P1: 1 en el punto 3 → Avanza 1 al punto 4. Gasta el segundo dado en la misma verificación para moverlo más cerca de pasar la pila de salida contraria.",
+        "Player 2 · P2: 15 at point 13 → Move 2 to point 15. One checker holds a point; there is no hitting.": "Jugador 2 · P2: 15 en el punto 13 → Avanza 2 al punto 15. Una ficha ocupa la casilla; no se come."
       }
     },
     "fr": {
@@ -463,7 +475,11 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting diagonally opposite and moving the same way round. One checker holds a point; there is no hitting. Your first checker must travel past the opponent's start before others leave. Doubles give four moves, and after your first three turns a double continues with each higher double up to six, as far as you can play. First to bear off all 15 wins.": "2 joueurs, 15 pions, départs opposés, même sens. Un pion tient une case ; on ne frappe pas. Le premier pion doit dépasser le départ adverse avant les autres. Les doubles donnent quatre coups et, après vos trois premiers tours, enchaînent les doubles supérieurs jusqu'à six. Le premier à sortir ses 15 pions gagne.",
         "How to play": "Comment jouer",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "À votre tour, touchez un élément en surbrillance ou un bouton. La partie se termine seule et le gagnant s'affiche en haut."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "À votre tour, touchez un élément en surbrillance ou un bouton. La partie se termine seule et le gagnant s'affiche en haut.",
+        "First to bear off all 15 wins.": "Le premier à sortir ses 15 pions gagne.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Send the first checker forward to begin clearing the opening restriction. A single checker already blocks its point.": "Joueur 1 · P1 : 15 sur la flèche 1 → Avancer de 2 vers la flèche 3. Envoyer le premier checker en avant pour commencer à effacer la restriction d'ouverture. Un seul checker bloque déjà son point.",
+        "Player 1 · P1: 1 at point 3 → Move 1 to point 4. Spend the second die on the same checker to move it closer to passing the opposing starting stack.": "Joueur 1 · P1 : 1 sur la flèche 3 → Avancer de 1 vers la flèche 4. Déplacez la deuxième matrice sur le même vérificateur pour la rapprocher de la pile de départ adverse.",
+        "Player 2 · P2: 15 at point 13 → Move 2 to point 15. One checker holds a point; there is no hitting.": "Joueur 2 · P2 : 15 sur la flèche 13 → Avancer de 2 vers la flèche 15. Un pion tient une case ; on ne frappe pas."
       }
     },
     "hi": {
@@ -534,7 +550,11 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting diagonally opposite and moving the same way round. One checker holds a point; there is no hitting. Your first checker must travel past the opponent's start before others leave. Doubles give four moves, and after your first three turns a double continues with each higher double up to six, as far as you can play. First to bear off all 15 wins.": "2 खिलाड़ी, 15-15 गोटियाँ, आमने-सामने के कोनों से एक ही दिशा में। एक गोटी खाना रोकती है; मार नहीं होती। पहली गोटी के विरोधी के शुरुआती खाने को पार करने तक बाकी नहीं निकलतीं। डबल पर चार चालें, और पहली तीन बारियों के बाद डबल 6 तक के बड़े डबलों में आगे चलता है। पहले 15 निकालने वाला जीतता है।",
         "How to play": "कैसे खेलें",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "आपकी बारी पर कोई चमकती चीज़ या बटन दबाएँ। खेल अपने आप खत्म होता है और विजेता ऊपर दिखता है।"
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "आपकी बारी पर कोई चमकती चीज़ या बटन दबाएँ। खेल अपने आप खत्म होता है और विजेता ऊपर दिखता है।",
+        "First to bear off all 15 wins.": "पहले 15 निकालने वाला जीतता है।",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Send the first checker forward to begin clearing the opening restriction. A single checker already blocks its point.": "खिलाड़ी 1 · P1: खाने 1 पर 15 गोटियाँ → 2 चलकर खाने 3 पर जाएँ. खोलने की विधि को साफ करने के लिए पहला चेक आगे भेजें. एक एकल चेक पहले से ही अपनी बिन्दु को पिण्डों से बदल देता है.",
+        "Player 1 · P1: 1 at point 3 → Move 1 to point 4. Spend the second die on the same checker to move it closer to passing the opposing starting stack.": "खिलाड़ी 1 · P1: खाने 3 पर 1 गोटियाँ → 1 चलकर खाने 4 पर जाएँ. एक ही चेक पर दूसरी मृत्यु को यह करने के लिए किचक के साथ विरोधी ढेर पार करने के लिए इसे करीब से खर्च करें.",
+        "Player 2 · P2: 15 at point 13 → Move 2 to point 15. One checker holds a point; there is no hitting.": "खिलाड़ी 2 · P2: खाने 13 पर 15 गोटियाँ → 2 चलकर खाने 15 पर जाएँ. एक गोटी खाना रोकती है; मार नहीं होती।"
       }
     },
     "pt": {
@@ -605,7 +625,11 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting diagonally opposite and moving the same way round. One checker holds a point; there is no hitting. Your first checker must travel past the opponent's start before others leave. Doubles give four moves, and after your first three turns a double continues with each higher double up to six, as far as you can play. First to bear off all 15 wins.": "2 jogadores, 15 peças, saídas opostas, mesmo sentido. Uma peça segura a casa; não há captura. A primeira peça deve passar a saída adversária antes das outras. Duplos dão quatro jogadas e, após as três primeiras vezes, seguem com os duplos maiores até seis. Vence quem retirar as 15 primeiro.",
         "How to play": "Como jogar",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Na sua vez, toque em algo destacado ou num botão. A partida termina sozinha e o vencedor aparece no topo."
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "Na sua vez, toque em algo destacado ou num botão. A partida termina sozinha e o vencedor aparece no topo.",
+        "First to bear off all 15 wins.": "Vence quem retirar as 15 primeiro.",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Send the first checker forward to begin clearing the opening restriction. A single checker already blocks its point.": "Jogador 1 · P1: 15 na casa 1 → Avance 2 até à casa 3. Envie o primeiro verificador para a frente para começar a limpar a restrição de abertura. Um único verificador já bloqueia o seu ponto.",
+        "Player 1 · P1: 1 at point 3 → Move 1 to point 4. Spend the second die on the same checker to move it closer to passing the opposing starting stack.": "Jogador 1 · P1: 1 na casa 3 → Avance 1 até à casa 4. Gaste o segundo morrer no mesmo dama para movê-lo mais perto de passar a pilha inicial oposta.",
+        "Player 2 · P2: 15 at point 13 → Move 2 to point 15. One checker holds a point; there is no hitting.": "Jogador 2 · P2: 15 na casa 13 → Avance 2 até à casa 15. Uma peça segura a casa; não há captura."
       }
     },
     "zh": {
@@ -676,7 +700,11 @@
       "tutorial_strings": {
         "2 players with 15 checkers each, starting diagonally opposite and moving the same way round. One checker holds a point; there is no hitting. Your first checker must travel past the opponent's start before others leave. Doubles give four moves, and after your first three turns a double continues with each higher double up to six, as far as you can play. First to bear off all 15 wins.": "2人各15子，起点对角相对，同向行进。一子即占点，没有打子。你的首子须越过对方起点后其他子才可出发。对子走四次；前三回合之后，对子会依次接着走更大的对子直到6（能走多少走多少）。先移出全部15子者胜。",
         "How to play": "玩法",
-        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "轮到你时，点击高亮内容或使用按钮。比赛自动结束，胜者显示在顶部。"
+        "When it is your turn, tap something highlighted or use a button. The match ends by itself and the winner is shown at the top.": "轮到你时，点击高亮内容或使用按钮。比赛自动结束，胜者显示在顶部。",
+        "First to bear off all 15 wins.": "先移出全部15子者胜。",
+        "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Send the first checker forward to begin clearing the opening restriction. A single checker already blocks its point.": "玩家 1 · P1在第1点有15枚棋子 → 用2走到第3点. 向前发送第一个检查器以开始清除打开限制。 单一个检查器已经屏蔽了它的位置 。",
+        "Player 1 · P1: 1 at point 3 → Move 1 to point 4. Spend the second die on the same checker to move it closer to passing the opposing starting stack.": "玩家 1 · P1在第3点有1枚棋子 → 用1走到第4点. 第二人死在同一把棋上 让它更接近通过对立的起跑堆",
+        "Player 2 · P2: 15 at point 13 → Move 2 to point 15. One checker holds a point; there is no hitting.": "玩家 2 · P2在第13点有15枚棋子 → 用2走到第15点. 一子即占点，没有打子。"
       }
     }
   },
@@ -4662,5 +4690,33 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "First to bear off all 15 wins."
+      },
+      {
+        "text": "Player 1 · P1: 15 at point 1 → Move 2 to point 3. Send the first checker forward to begin clearing the opening restriction. A single checker already blocks its point.",
+        "move": {
+          "from": 0,
+          "die": 2
+        }
+      },
+      {
+        "text": "Player 1 · P1: 1 at point 3 → Move 1 to point 4. Spend the second die on the same checker to move it closer to passing the opposing starting stack.",
+        "move": {
+          "from": 2,
+          "die": 1
+        }
+      },
+      {
+        "text": "Player 2 · P2: 15 at point 13 → Move 2 to point 15. One checker holds a point; there is no hitting.",
+        "move": {
+          "from": 12,
+          "die": 2
+        }
+      }
+    ]
   }
 }

@@ -4357,7 +4357,11 @@
         "Move a smuggler back to the closest square behind it with 1 or 2 smugglers, and draw 1 or 2 cards.": "Mueve un contrabandista hacia atrás a la casilla más cercana con 1 o 2 contrabandistas y roba 1 o 2 cartas.",
         "Your turn": "Tu turno",
         "Make 1 to 3 moves. If you cannot move at all, you pass and draw 1 card.": "Haz de 1 a 3 movimientos. Si no puedes moverte, pasas y robas 1 carta.",
-        "The first player with all six smugglers in the boat wins.": "Gana el primer jugador con sus seis contrabandistas en el bote."
+        "The first player with all six smugglers in the boat wins.": "Gana el primer jugador con sus seis contrabandistas en el bote.",
+        "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "Mueve a los seis contrabandistas al barco.",
+        "Play the anchor to move a smuggler from the start to the first open anchor space.": "Juega el ancla para mover a un contrabandista desde el principio hasta el primer espacio abierto de anclaje.",
+        "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "Juega a una estrella para traer a un segundo contrabandista a la ruta. Diferentes símbolos dan acceso a diferentes puntos de parada.",
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "La primera estrella está ocupada, así que este contrabandista alcanza la siguiente estrella abierta más adelante."
       },
       "client_strings": {
         "boat": "Bote",
@@ -4415,7 +4419,11 @@
         "Move a smuggler back to the closest square behind it with 1 or 2 smugglers, and draw 1 or 2 cards.": "Ramenez un contrebandier sur la case la plus proche derrière lui avec 1 ou 2 contrebandiers, et piochez 1 ou 2 cartes.",
         "Your turn": "Votre tour",
         "Make 1 to 3 moves. If you cannot move at all, you pass and draw 1 card.": "Faites 1 à 3 actions. Si vous ne pouvez pas bouger du tout, vous passez et piochez 1 carte.",
-        "The first player with all six smugglers in the boat wins.": "Le premier joueur avec ses six contrebandiers dans la barque gagne."
+        "The first player with all six smugglers in the boat wins.": "Le premier joueur avec ses six contrebandiers dans la barque gagne.",
+        "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "Déplacez les six passeurs vers le bateau. Une carte envoie un passeur au prochain symbole correspondant inoccupé.",
+        "Play the anchor to move a smuggler from the start to the first open anchor space.": "Jouez l'ancre pour déplacer un passeur du début au premier espace ouvert.",
+        "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "Jouer une étoile pour amener un deuxième passeur sur le parcours. Différents symboles donnent accès à différents points d'arrêt.",
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Jouez une autre étoile dès le départ. La première étoile est occupée, donc ce passeur atteint la prochaine étoile ouverte plus loin."
       },
       "client_strings": {
         "boat": "Barque",
@@ -4473,7 +4481,11 @@
         "Move a smuggler back to the closest square behind it with 1 or 2 smugglers, and draw 1 or 2 cards.": "Ziehe einen Schmuggler zurück auf das nächste Feld hinter ihm mit 1 oder 2 Schmugglern und ziehe 1 oder 2 Karten.",
         "Your turn": "Dein Zug",
         "Make 1 to 3 moves. If you cannot move at all, you pass and draw 1 card.": "Mach 1 bis 3 Aktionen. Kannst du dich gar nicht bewegen, passt du und ziehst 1 Karte.",
-        "The first player with all six smugglers in the boat wins.": "Wer zuerst alle sechs Schmuggler im Boot hat, gewinnt."
+        "The first player with all six smugglers in the boat wins.": "Wer zuerst alle sechs Schmuggler im Boot hat, gewinnt.",
+        "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "Verschieben Sie alle sechs Schmuggler auf das Boot. Eine Karte sendet einen Schmuggler zum nächsten unbesetzten passenden Symbol.",
+        "Play the anchor to move a smuggler from the start to the first open anchor space.": "Spielen Sie den Anker, um einen Schmuggler vom Start in den ersten offenen Ankerplatz zu bewegen.",
+        "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "Spielen Sie einen Stern, um einen zweiten Schmuggler auf die Route zu bringen. Verschiedene Symbole geben Zugang zu verschiedenen Haltepunkten.",
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Spielen Sie einen anderen Stern von Anfang an. Der erste Stern ist besetzt, so dass dieser Schmuggler den nächsten offenen Stern weiter voraus erreicht."
       },
       "client_strings": {
         "boat": "Boot",
@@ -4531,7 +4543,11 @@
         "Move a smuggler back to the closest square behind it with 1 or 2 smugglers, and draw 1 or 2 cards.": "Mova um contrabandista para trás até a casa mais próxima com 1 ou 2 contrabandistas e compre 1 ou 2 cartas.",
         "Your turn": "Sua vez",
         "Make 1 to 3 moves. If you cannot move at all, you pass and draw 1 card.": "Faça de 1 a 3 jogadas. Se não puder se mover, você passa e compra 1 carta.",
-        "The first player with all six smugglers in the boat wins.": "Vence o primeiro jogador com os seis contrabandistas no barco."
+        "The first player with all six smugglers in the boat wins.": "Vence o primeiro jogador com os seis contrabandistas no barco.",
+        "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "Movam os seis contrabandistas para o barco, e um cartão manda um contrabandista para o próximo símbolo de correspondência desocupado.",
+        "Play the anchor to move a smuggler from the start to the first open anchor space.": "Jogue a âncora para mover um contrabandista do início para o primeiro espaço aberto.",
+        "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "Jogue uma estrela para trazer um segundo contrabandista para a rota. Diferentes símbolos dão acesso a diferentes pontos de parada.",
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "Toque outra estrela desde o início. A primeira estrela está ocupada, então este contrabandista chega à próxima estrela aberta mais à frente."
       },
       "client_strings": {
         "boat": "Barco",
@@ -4589,7 +4605,11 @@
         "Move a smuggler back to the closest square behind it with 1 or 2 smugglers, and draw 1 or 2 cards.": "把一名走私者移回身后最近的有 1 或 2 名走私者的格子，并抽 1 或 2 张牌。",
         "Your turn": "你的回合",
         "Make 1 to 3 moves. If you cannot move at all, you pass and draw 1 card.": "进行 1 到 3 次行动。如果完全无法移动，你就跳过并抽 1 张牌。",
-        "The first player with all six smugglers in the boat wins.": "最先让六名走私者全部登船的玩家获胜。"
+        "The first player with all six smugglers in the boat wins.": "最先让六名走私者全部登船的玩家获胜。",
+        "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "将所有六个走私犯都移到船上,一张卡将走私犯送到下一个未占用的匹配符号处。",
+        "Play the anchor to move a smuggler from the start to the first open anchor space.": "玩锚,将走私者从头移动到第一个打开的锚空间。",
+        "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "播放一个明星, 将第二个走私者带到路线上。 不同的符号允许进入不同的停止点 。",
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "从一开始就播放另一个恒星。 第一个恒星被占用, 所以这个走私者会到达前面更远的下一个恒星。"
       },
       "client_strings": {
         "boat": "小船",
@@ -4647,7 +4667,11 @@
         "Move a smuggler back to the closest square behind it with 1 or 2 smugglers, and draw 1 or 2 cards.": "किसी तस्कर को पीछे 1 या 2 तस्करों वाले सबसे नज़दीकी खाने पर ले जाइए, और 1 या 2 पत्ते उठाइए।",
         "Your turn": "आपकी बारी",
         "Make 1 to 3 moves. If you cannot move at all, you pass and draw 1 card.": "1 से 3 चालें चलिए। अगर आप बिल्कुल नहीं चल सकते, तो पास करके 1 पत्ता उठाइए।",
-        "The first player with all six smugglers in the boat wins.": "जिसके छहों तस्कर सबसे पहले नाव में हों, वह जीतता है।"
+        "The first player with all six smugglers in the boat wins.": "जिसके छहों तस्कर सबसे पहले नाव में हों, वह जीतता है।",
+        "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "सभी छह प्रेरितों को नाव पर ले जाएँ. एक कार्ड को एक कप्पर अगले मेल खाते चिन्ह पर भेजता है.",
+        "Play the anchor to move a smuggler from the start to the first open anchor space.": "एंकर को प्रारंभ से लेकर प्रथम ओपन- पीजीपी जगह तक ले जाने के लिए खेलें.",
+        "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "एक अन्य तस्कर को रास्ते पर लाने के लिए एक तारा बजाएँ. भिन्न चिह्नों को रोक सकते हैं.",
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "प्रारंभ से एक और तारा बजाएँ. पहला तारा रोक रखा है, इसलिए यह थोर्निया अगले खुले तारे तक पहुँच जाता है."
       },
       "client_strings": {
         "boat": "नाव",
@@ -4705,7 +4729,11 @@
         "Move a smuggler back to the closest square behind it with 1 or 2 smugglers, and draw 1 or 2 cards.": "أعِد مهرّبًا إلى أقرب خانة خلفه عليها مهرّب أو اثنان، واسحب ورقة أو ورقتين.",
         "Your turn": "دورك",
         "Make 1 to 3 moves. If you cannot move at all, you pass and draw 1 card.": "قم بحركة إلى ثلاث حركات. إن لم تستطع الحركة إطلاقًا، تتخطّى وتسحب ورقة واحدة.",
-        "The first player with all six smugglers in the boat wins.": "يفوز أول لاعب يصل مهرّبوه الستة إلى القارب."
+        "The first player with all six smugglers in the boat wins.": "يفوز أول لاعب يصل مهرّبوه الستة إلى القارب.",
+        "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol.": "انقلوا المهربين الستة إلى القارب. ترسل البطاقة مهربًا إلى رمز المطابقة غير المشغول التالي.",
+        "Play the anchor to move a smuggler from the start to the first open anchor space.": "لعب مرساة لنقل مهرب من البداية إلى أول مساحة مرساة مفتوحة.",
+        "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.": "تلعب نجمة لجلب مهرب الثاني على الطريق. رموز مختلفة تعطي الوصول إلى نقاط توقف مختلفة.",
+        "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.": "لعب نجم آخر من البداية. يتم احتلال النجم الأول ، لذلك يصل هذا المهرب إلى النجم المفتوح التالي في الأمام."
       },
       "client_strings": {
         "boat": "القارب",
@@ -4951,5 +4979,36 @@
       "finish_reason": "All six smugglers reached the boat."
     },
     "ui_code": "const WORDS = {\"boat\": \"Boat\", \"cave\": \"Sea cave\", \"deck\": \"Draw pile: {count}\", \"end_turn\": \"End turn\", \"no_move\": \"You have no move left: end your turn.\", \"no_move_pass\": \"You cannot move: pass and draw 1 card.\", \"pass_draw\": \"Pass and draw 1 card\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_make_at_least_one_move_before_ending_your_turn\": \"make at least one move before ending your turn\", \"server_send_a_forward_move_a_back_move_or_end_your_turn\": \"send a forward move, a back move or end your turn\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_square_to_move_back_to\": \"there is no square to move back to\", \"server_you_do_not_have_that_card\": \"you do not have that card\", \"server_you_have_no_smuggler_there\": \"you have no smuggler there\", \"server_you_have_used_all_three_moves\": \"you have used all three moves\", \"square_label\": \"Square {number}, {symbol}, smugglers here: {count}\", \"sym_A\": \"anchor\", \"sym_C\": \"compass\", \"sym_L\": \"lantern\", \"sym_S\": \"shell\", \"sym_T\": \"star\", \"sym_W\": \"wave\", \"title\": \"Smugglers' Tide\", \"watching\": \"You are watching this match.\", \"your_hand\": \"Your cards\", \"turn_status\": \"{name} · Moves left: {left}\", \"card_hint\": \"Choose a card or switch to another blue stack.\", \"destination_hint\": \"Tap the gold space to move.\", \"back_hint\": \"Move back to draw cards.\", \"forward_to\": \"Play {symbol} → {place}\", \"back_to\": \"Back to {place} · Draw {draw}\", \"latest\": \"Last: {name} · {action}\", \"last_back\": \"Back · Drew {draw}\", \"last_pass\": \"Passed · Drew {draw}\", \"match_ended\": \"Match ended\", \"winner\": \"{name} wins\", \"won\": \"You win!\", \"finish_reason\": \"All six smugglers reached the boat.\"};\n\nconst MARKS = {A:'⚓', C:'✥', L:'◈', S:'◓', T:'★', W:'≋'};\nconst CAVE = -1, BOAT = 36;\nconst COLORS = ['#a7bbeb', '#e09f94', '#eac979', '#a0ccb0', '#d1b2da'];\n\nfunction trackPosition(square) {\n  if (square === CAVE) return {x:55, y:186};\n  if (square === BOAT) return {x:55, y:641};\n  const row = Math.floor(square / 6), col = square % 6;\n  return {x:55 + (row % 2 ? 5 - col : col) * 98, y:249 + row * 66};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const turn = state.turn_of_player_indices?.[0];\n    const actor = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && actor != null && actor === turn;\n    const names = state.players.map(p => Array.from(p.name).slice(0, 18).join(''));\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const place = square => square === CAVE ? t('cave') : square === BOAT ? t('boat') : '#' + (square + 1);\n    const tap = event?.type === 'tap' ? event.id : '';\n    const key = state.move_count + ':' + (active ? actor : '-');\n    const local = previous?.key === key ? {...previous} : {key, from:null, card:null};\n    const choices = active ? v.moves : [];\n    const origins = new Set(choices.flatMap(move => move.from == null ? [] : [move.from]));\n    const pickedOrigin = /^smuggle_from_(-?\\d+)$/.exec(tap);\n    if (pickedOrigin && origins.has(+pickedOrigin[1])) {\n      local.from = +pickedOrigin[1];\n      local.card = null;\n    }\n    if (!origins.has(local.from)) local.from = origins.values().next().value ?? null;\n    const moves = choices.filter(move => move.from === local.from);\n    const forwards = moves.filter(move => move.kind === 'forward');\n    const back = moves.find(move => move.kind === 'back');\n    const pickedCard = /^smuggle_card_([ACLSTW])$/.exec(tap);\n    if (pickedCard && forwards.some(move => move.card === pickedCard[1])) {\n      local.card = local.card === pickedCard[1] ? null : pickedCard[1];\n    }\n    const preview = forwards.filter(move => !local.card || move.card === local.card);\n    const last = v.last[v.last.length - 1];\n\n    const scene = {pieces:[], targets:[], controls:[], labels:[], paths:[]};\n    const intents = new Map();\n    const label = (id, text, x, y, font_size, color = '#f5eedf') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, z) =>\n      scene.pieces.push({id, type, board:'main', position:{x, y}, text, z, actions:[]});\n    const hit = (id, x, y, width, height, aria_label, move) => {\n      scene.targets.push({id, board:'main', position:{x, y}, aria_label, color:'#00000000',\n        hit_area:{x:-width/2, y:-height/2, width, height}});\n      if (move) intents.set(id, move);\n    };\n    const button = (id, label, move) => {\n      scene.controls.push({id, kind:'button', label});\n      intents.set(id, move);\n    };\n\n    const over = state.status === 'over';\n    let status = t('watching');\n    if (over) {\n      status = v.winner == null ? t('match_ended') :\n        v.winner === v.my_seat ? t('won') : t('winner', {name:names[v.winner]});\n    } else if (turn != null) {\n      status = t('turn_status', {name:names[turn], left:3-v.actions});\n    }\n    label('status', status, 15, 10, 22, COLORS[turn ?? v.winner] ?? '#f5eedf');\n    if (over && v.winner != null) label('finish_reason', t('finish_reason'), 15, 43, 19);\n    if (active) {\n      const hint = origins.size === 0 ? (v.actions ? 'no_move' : 'no_move_pass') :\n        forwards.length === 0 ? 'back_hint' : local.card ? 'destination_hint' : 'card_hint';\n      label('hint', t(hint), 15, 43, 19);\n    }\n    if (last) {\n      const action = last.kind === 'pass' ? t('last_pass', {draw:last.draw}) :\n        last.kind === 'back' ? t('last_back', {draw:last.draw ?? 0}) : MARKS[last.card];\n      const route = last.kind === 'pass' ? '' : ' · ' + place(last.from) + ' → ' + place(last.to);\n      label('latest', t('latest', {name:names[last.seat], action}) + route, 15, 71, 18, '#ffc1ae');\n    }\n    v.pieces.forEach((list, seat) => {\n      const x = 16 + seat % 3 * 195, y = 110 + Math.floor(seat / 3) * 29;\n      const progress = list.filter(square => square === BOAT).length;\n      const name = Array.from(names[seat]).slice(0, 8).join('');\n      piece('crew_badge_' + seat, 'team_' + seat, x + 11, y + 10, String(seat + 1), 2);\n      label('crew_' + seat, (seat === turn && !over ? '▸ ' : '') +\n        name + '  ' + progress + '/6  ▤' + v.hand_counts[seat], x + 26, y, 17, COLORS[seat]);\n    });\n    label('stock', t('deck', {count:v.deck_count}), 335, 174, 18);\n\n    scene.paths.push({id:'tunnel', points:Array.from({length:38}, (_, i) => trackPosition(i - 1)),\n      color:'#779ba2', width:11});\n    for (let square = CAVE; square <= BOAT; square++) {\n      const {x, y} = trackPosition(square);\n      const special = square === CAVE || square === BOAT;\n      const symbol = v.track[square];\n      const candidates = preview.filter(move => move.to === square);\n      const retreat = !local.card && back?.to === square;\n      const marked = square === local.from ? 'origin_selected' : candidates.length ? 'destination' :\n        retreat ? 'retreat' : origins.has(square) ? 'origin' : null;\n      const type = marked ?? (special ? 'harbor' : square % 2 ? 'track_light' : 'track_dark');\n      piece('island_' + square, type, x, y, special ? undefined : MARKS[symbol], 1);\n      if (special) label('harbor_' + square, place(square), x + 54, y - 12, 21);\n      else label('number_' + square, String(square + 1), x - 34, y - 22, 13, '#203742');\n\n      const counts = v.pieces.map(list => list.filter(p => p === square).length);\n      const crews = counts.flatMap((count, seat) => count ? [{seat, count}] : []);\n      crews.forEach(({seat, count}, i) => {\n        const tokenX = special ? x - 40 + i * 20 : x + (i - (crews.length - 1) / 2) * 22;\n        piece('token_' + square + '_' + seat, 'team_' + seat, tokenX,\n          y + (special ? 0 : 20), String(count), 2);\n      });\n      if (last?.to === square) piece('last_landing', 'last_marker', x + 33, y - 16, '●', 3);\n      if (origins.has(square)) {\n        const name = special ? place(square) :\n          t('square_label', {number:square+1, symbol:t('sym_' + symbol), count:counts.reduce((a,b) => a+b, 0)});\n        hit('smuggle_from_' + square, x, y, 88, 58, name);\n      }\n      if (candidates.length === 1) {\n        const move = candidates[0];\n        hit('smuggle_to_' + square, x, y, 88, 58,\n          t('forward_to', {symbol:t('sym_' + move.card), place:place(square)}),\n          {kind:'forward', from:move.from, card:move.card});\n      }\n    }\n\n    if (back) button('smuggle_back', t('back_to', {place:place(back.to), draw:back.draw}),\n      {kind:'back', from:back.from});\n    if (choices.some(move => move.kind === 'end')) {\n      button('smuggle_end', t(v.actions ? 'end_turn' : 'pass_draw'), {kind:'end'});\n    }\n    if (v.hand.length) label('hand', t('your_hand'), 15, 689, 19);\n    [...new Set(v.hand)].forEach((card, i) => {\n      const x = 55 + i * 98, y = 747;\n      const move = forwards.find(move => move.card === card);\n      const count = v.hand.filter(value => value === card).length;\n      piece('hand_' + card, move ? local.card === card ? 'card_selected' : 'card' : 'card_disabled',\n        x, y, MARKS[card] + (count > 1 ? ' ×' + count : ''), 1);\n      if (move) hit('smuggle_card_' + card, x, y, 88, 60,\n        t('forward_to', {symbol:t('sym_' + card), place:place(move.to)}));\n    });\n\n    const move = intents.get(tap);\n    return {scene, local_state:local, ...(move ? {make_move:move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Move all six smugglers to the boat. A card sends a smuggler to the next unoccupied matching symbol."
+      },
+      {
+        "text": "Play the anchor to move a smuggler from the start to the first open anchor space.",
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "A"
+        }
+      },
+      {
+        "text": "Play a star to bring a second smuggler onto the route. Different symbols give access to different stopping points.",
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "T"
+        }
+      },
+      {
+        "text": "Play another star from the start. The first star is occupied, so this smuggler reaches the next open star farther ahead.",
+        "move": {
+          "kind": "forward",
+          "from": -1,
+          "card": "T"
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,92 @@
+{
+  "game_id": "df547d72-4116-4a25-b3ae-44e3b4e44a7d",
+  "name": "Mini Golf Duels (Declarative)",
+  "server_code_sha256": "61c9c409d1afb2a17ba7c26240084491b3def9cfa9c4647dbb7044609dbf79cc",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.",
+        "move": null
+      },
+      {
+        "text": "Aim nearly straight across the course and use high power. The long first putt covers most of the distance to the cup.",
+        "move": {
+          "angle": 0.2,
+          "power": 11
+        }
+      },
+      {
+        "text": "Player 2 aims from a slightly different starting spot. Their ball finishes even closer, but both players have used one stroke.",
+        "move": {
+          "angle": 0.4,
+          "power": 11
+        }
+      },
+      {
+        "text": "Use much less power for the short approach. Player 1 sinks the ball on the second stroke.",
+        "move": {
+          "angle": 0.3,
+          "power": 3.75
+        }
+      },
+      {
+        "text": "Player 2 needs an even softer putt. Both finish the first hole in two, so neither has a lead going into hole two.",
+        "move": {
+          "angle": 359,
+          "power": 2.75
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.": "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.",
+      "Aim nearly straight across the course and use high power. The long first putt covers most of the distance to the cup.": "直直瞄准方向,使用高功率, 最远的一格覆盖杯子的大部分距离。",
+      "Player 2 aims from a slightly different starting spot. Their ball finishes even closer, but both players have used one stroke.": "玩家 2 的瞄准点稍有不同 开始点。他们的球球比他们更接近, 但两个玩家都用过一次中风。",
+      "Use much less power for the short approach. Player 1 sinks the ball on the second stroke.": "短距离接近时用更小的能量。 玩家 1 击球, 第二次中风时会沉入球体 。",
+      "Player 2 needs an even softer putt. Both finish the first hole in two, so neither has a lead going into hole two.": "玩家 2 需要一个更软的板块。 双方在两个洞中完成第一个洞, 所以也没有铅进入第二个洞。"
+    },
+    "ar": {
+      "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.": "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.",
+      "Aim nearly straight across the course and use high power. The long first putt covers most of the distance to the cup.": "تهدف مباشرة تقريبا عبر مسار واستخدام قوة عالية. أول طويلة قذف يغطي معظم المسافة إلى الكأس.",
+      "Player 2 aims from a slightly different starting spot. Their ball finishes even closer, but both players have used one stroke.": "لاعب 2 يهدف من نقطة انطلاق مختلفة قليلا. تنتهي الكرة أقرب، ولكن كلا اللاعبين قد استخدمت ضربة واحدة.",
+      "Use much less power for the short approach. Player 1 sinks the ball on the second stroke.": "استخدم طاقة أقل بكثير للنهج القصير. اللاعب 1 يغرق الكرة في السكتة الدماغية الثانية.",
+      "Player 2 needs an even softer putt. Both finish the first hole in two, so neither has a lead going into hole two.": "لاعب 2 يحتاج إلى ضربة أكثر ليونة. كلاهما ينهيان الثقب الأول في اثنين ، لذلك لا يوجد أي منهما في حفرة اثنين."
+    },
+    "fr": {
+      "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.": "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.",
+      "Aim nearly straight across the course and use high power. The long first putt covers most of the distance to the cup.": "Visez presque tout droit sur le parcours et utilisez une puissance élevée. Le long premier putt couvre la plupart de la distance à la tasse.",
+      "Player 2 aims from a slightly different starting spot. Their ball finishes even closer, but both players have used one stroke.": "Le joueur 2 vise un point de départ légèrement différent. Leur balle se termine encore plus près, mais les deux joueurs ont utilisé un seul coup.",
+      "Use much less power for the short approach. Player 1 sinks the ball on the second stroke.": "Utilisez beaucoup moins de puissance pour la courte approche. Le joueur 1 coule la balle sur la deuxième course.",
+      "Player 2 needs an even softer putt. Both finish the first hole in two, so neither has a lead going into hole two.": "Le joueur 2 a besoin d'un putt encore plus doux. Les deux terminent le premier trou en deux, donc ni l'un ni l'autre n'a une avance dans le trou deux."
+    },
+    "hi": {
+      "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.": "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.",
+      "Aim nearly straight across the course and use high power. The long first putt covers most of the distance to the cup.": "सबसे पहले, इसे कटोरे में सबसे ज़्यादा जगह दीजिए ।",
+      "Player 2 aims from a slightly different starting spot. Their ball finishes even closer, but both players have used one stroke.": "खिलाड़ी 2 लक्ष्य है कि एक छोटे से शुरू होने वाली जगह से कुछ ही समय पहले उनकी गेंद और भी करीब आ जाए, लेकिन दोनों खिलाड़ी एक - दूसरे के हाथ में मस्तिष्क - आघात का इस्तेमाल करते हैं ।",
+      "Use much less power for the short approach. Player 1 sinks the ball on the second stroke.": "छोटे - छोटे कदम उठाने की ताकत का इस्तेमाल कीजिए ।",
+      "Player 2 needs an even softer putt. Both finish the first hole in two, so neither has a lead going into hole two.": "खिलाड़ी 2 को एक और नरम बैग की ज़रूरत है. दोनों ही दो में से पहले छेद खत्म करो, तो न तो एक छेद में प्रवेश करने के लिए."
+    },
+    "pt": {
+      "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.": "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.",
+      "Aim nearly straight across the course and use high power. The long first putt covers most of the distance to the cup.": "Apontar quase em linha reta através do curso e usar alta potência. O primeiro putt longo cobre a maior parte da distância para o copo.",
+      "Player 2 aims from a slightly different starting spot. Their ball finishes even closer, but both players have used one stroke.": "O jogador 2 tem como objetivo um ponto de partida um pouco diferente. A bola termina ainda mais perto, mas ambos os jogadores usaram um golpe.",
+      "Use much less power for the short approach. Player 1 sinks the ball on the second stroke.": "Use muito menos energia para a aproximação curta. Jogador 1 afunda a bola no segundo golpe.",
+      "Player 2 needs an even softer putt. Both finish the first hole in two, so neither has a lead going into hole two.": "O jogador 2 precisa de um putt ainda mais suave. Ambos terminam o primeiro buraco em dois, então nem uma pista vai para o buraco dois."
+    },
+    "de": {
+      "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.": "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.",
+      "Aim nearly straight across the course and use high power. The long first putt covers most of the distance to the cup.": "Zielt fast gerade über den Kurs und nutzt hohe Leistung. Der lange erste Putt deckt den größten Teil der Distanz zum Becher ab.",
+      "Player 2 aims from a slightly different starting spot. Their ball finishes even closer, but both players have used one stroke.": "Spieler 2 zielt von einem etwas anderen Startpunkt. Ihr Ball endet noch näher, aber beide Spieler haben einen Schlag verwendet.",
+      "Use much less power for the short approach. Player 1 sinks the ball on the second stroke.": "Verwenden Sie viel weniger Leistung für den kurzen Ansatz. Spieler 1 sinkt den Ball auf den zweiten Schlag.",
+      "Player 2 needs an even softer putt. Both finish the first hole in two, so neither has a lead going into hole two.": "Spieler 2 braucht einen noch weicheren Putt. Beide beenden das erste Loch in zwei, so dass weder eine Spur in Loch zwei geht."
+    },
+    "es": {
+      "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.": "Take turns putting through five miniature holes. Walls, sand, ice, and portals affect each shot; the lower total stroke count wins.",
+      "Aim nearly straight across the course and use high power. The long first putt covers most of the distance to the cup.": "Apunta casi directamente a través del curso y usa alta potencia. El primer putt largo cubre la mayor parte de la distancia a la taza.",
+      "Player 2 aims from a slightly different starting spot. Their ball finishes even closer, but both players have used one stroke.": "Jugador 2 apunta desde un punto de partida ligeramente diferente. Su bola termina aún más cerca, pero ambos jugadores han utilizado un golpe.",
+      "Use much less power for the short approach. Player 1 sinks the ball on the second stroke.": "Utilice mucho menos potencia para el enfoque corto. Jugador 1 hunde la pelota en el segundo golpe.",
+      "Player 2 needs an even softer putt. Both finish the first hole in two, so neither has a lead going into hole two.": "El jugador 2 necesita un putt aún más suave. Ambos terminan el primer agujero en dos, por lo que tampoco tiene una pista que va en el agujero dos."
+    }
+  }
+}

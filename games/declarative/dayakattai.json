@@ -2188,7 +2188,14 @@
       "game_logic_rules": "Zwei Personen beginnen mit je sechs Steinen neben der Eintrittsleiste. Jede Seite der beiden Messingstäbe zeigt null bis drei Punkte. Addiere die Augen. Zwei leere Seiten zählen zwölf. Der höhere Eröffnungswurf beginnt. Bei Gleichstand werfen beide erneut. Eine Eins heißt Dayam und bringt einen Stein aufs Brett oder bewegt einen Stein um einen Schritt. Bei Eins, Fünf, Sechs oder Zwölf wirfst du erneut. Sammle alle Werte der Wurfserie und spiele jeden nutzbaren Wert einzeln in beliebiger Reihenfolge. Landest du genau auf einem gewöhnlichen Feld, schickst du alle gegnerischen Steine darauf zurück. Ein besetztes gegnerisches X-Feld darfst du nicht betreten. Eigene Steine dürfen ein Feld teilen. Beide laufen in entgegengesetzter Richtung um das Brett. Erst nach einem Schlag darfst du über dein inneres Flankenfeld hinaus. Ein Schlag oder ein Ankommen gibt nach dem Verbrauch der aktuellen Werte einen Extrawurf. Das Ziel verlangt die genaue Augenzahl. Wer zuerst alle sechs Steine ins Oval bringt, gewinnt. Hat niemand geschlagen und eine Seite bringt alle sechs Steine auf ihr privates Flankenfeld, endet die Partie unentschieden.",
       "game_ui_rules": "Wirf beide Stäbe. Unter dem Brett stehen die gesammelten Werte. Tippe auf einen Stein oder wähle ihn über eine Schaltfläche. Wähle dann eine verfügbare Schrittzahl oder das markierte Zielfeld. Oben stehen die fertigen Steine und der Zustand der inneren Bahn. X kennzeichnet sichere Felder.",
       "tutorial_strings": {
-        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "Wirf eine Eins, um einen Stein einzusetzen. Nutze jeden Wurfwert einzeln. Schlage einen anderen Stein, bevor du die Innenbahn betrittst. Bringe alle sechs Steine mit genauer Augenzahl ins Ziel."
+        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "Wirf eine Eins, um einen Stein einzusetzen. Nutze jeden Wurfwert einzeln. Schlage einen anderen Stein, bevor du die Innenbahn betrittst. Bringe alle sechs Steine mit genauer Augenzahl ins Ziel.",
+        "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play.": "Wetten sechs Zähler nach Hause mit Stock wirft. Ein Zähler warten auf das Brett braucht einen Dayam, einen Wurf von einem, um ins Spiel.",
+        "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "Werfen Sie fünf, um die erste Spieler-Eröffnungsnummer. Dieser Wurf entscheidet Initiative statt einen Zähler bewegen.",
+        "The other player throws four. Five is higher, so the first player gets the opening turn.": "Der andere Spieler wirft vier. Fünf ist höher, so dass der erste Spieler die Eröffnungsrunde bekommt.",
+        "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "Werfen Sie einen Dayam von einem. Dies kann einen Zähler freigeben und verdient einen zusätzlichen Wurf, bevor Sie die Werte ausgeben.",
+        "The bonus throw is three. You now have two values to spend, one and three.": "Der Bonuswurf ist drei. Sie haben jetzt zwei Werte zu verbringen, eins und drei.",
+        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "Verbringen Sie den einen zuerst, um einen Zähler auf seinen Startplatz zu bringen. Die drei allein konnten es nicht freigegeben haben.",
+        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "Verwenden Sie die drei, um diesen Zähler zu fördern. Die Reihenfolge war wichtig: die Eingabe zuerst machte den verbleibenden Wurf nützlich."
       },
       "client_strings": {
         "title": "Dayakattai",
@@ -2237,7 +2244,14 @@
       "game_logic_rules": "Dos personas empiezan con seis fichas junto a la barra de entrada. Cada una de las dos varillas tiene caras de cero a tres. Suma las caras, salvo que dos caras en blanco valen doce. Sale el valor inicial más alto y, si hay empate, se repite. Un uno es Dayam y permite entrar con una ficha o mover una que ya esté en juego. Uno, cinco, seis o doce dan otra tirada. Reúne los valores de la cadena antes de mover. Juega cada valor posible por separado, en cualquier orden, con cualquiera de tus fichas. Si aterrizas exactamente en una casilla común, devuelve a casa todas las fichas rivales que estén allí. Una casilla X ocupada por el rival bloquea la llegada. Tus fichas pueden compartir casilla. Los recorridos exteriores van en sentidos opuestos. Debes capturar una ficha antes de ir más allá de tu desvío interior. Una captura o llegada da otra tirada después de gastar los valores actuales. La entrada al Óvalo exige la cuenta exacta. Gana quien lleve primero sus seis fichas al Óvalo. Si nadie ha capturado y las seis fichas de un lado quedan en su desvío privado, el juego termina en empate.",
       "game_ui_rules": "Lanza las varillas. Los valores reunidos aparecen bajo el tablero. Toca una ficha o elígela con un botón. Después elige un paso disponible o el destino resaltado. Arriba se muestran las llegadas y si la ruta interior está abierta. Las casillas con X son seguras.",
       "tutorial_strings": {
-        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "Lanza un Dayam de uno para entrar con una ficha. Usa cada valor por separado. Captura una ficha rival antes de subir al interior y llega al Óvalo con las seis fichas por cuenta exacta."
+        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "Lanza un Dayam de uno para entrar con una ficha. Usa cada valor por separado. Captura una ficha rival antes de subir al interior y llega al Óvalo con las seis fichas por cuenta exacta.",
+        "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play.": "Un contador que espera fuera del tablero necesita un Dayam, un lanzamiento de uno, para entrar en juego.",
+        "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "Lanza cinco para establecer el número de apertura del primer jugador. Este lanzamiento decide la iniciativa en lugar de mover un contador.",
+        "The other player throws four. Five is higher, so the first player gets the opening turn.": "El otro jugador lanza cuatro. Cinco es más alto, por lo que el primer jugador obtiene el turno de apertura.",
+        "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "Tira un Dayam de uno. Esto puede liberar un contador y gana un lanzamiento extra antes de gastar los valores.",
+        "The bonus throw is three. You now have two values to spend, one and three.": "El lanzamiento de bonificación es tres. Ahora tienes dos valores para gastar, uno y tres.",
+        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "Gasta el primero en traer un contador a su plaza de partida. Los tres solos no podrían haberlo liberado.",
+        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "Utilice los tres para avanzar ese contador. El orden importaba: entrar primero hizo útil el lanzamiento restante."
       },
       "client_strings": {
         "title": "Dayakattai",
@@ -2286,7 +2300,14 @@
       "game_logic_rules": "Deux personnes commencent avec six pions près de la barre d’entrée. Les deux bâtonnets ont des faces de zéro à trois. Additionnez-les, sauf que deux faces blanches valent douze. Le plus haut lancer initial commence. Relancez à égalité. Un vaut Dayam et permet d’entrer un pion ou de déplacer un pion déjà en jeu. Les valeurs un, cinq, six et douze donnent un nouveau lancer. Accumulez la série avant de jouer. Utilisez chaque valeur possible séparément, dans l’ordre souhaité, avec n’importe lequel de vos pions. Un atterrissage exact sur une case commune renvoie tous les pions adverses qui s’y trouvent. Une case X occupée par l’adversaire bloque l’arrivée. Vos pions peuvent partager une case. Les parcours extérieurs se parcourent en sens opposés. Faites une capture avant de dépasser votre case d’accès à la piste intérieure. Une capture ou une arrivée donne un nouveau lancer une fois les valeurs actuelles jouées. L’Ovale exige le nombre exact. Le premier à y amener ses six pions gagne. Si personne n’a capturé et qu’un côté a tous ses pions sur sa case d’accès privée, la partie est nulle.",
       "game_ui_rules": "Lancez les bâtonnets. Les valeurs accumulées figurent sous le plateau. Touchez un pion ou choisissez-le avec un bouton. Sélectionnez ensuite un déplacement disponible ou sa destination surlignée. En haut figurent les pions arrivés et l’accès à la piste intérieure. Les cases X sont sûres.",
       "tutorial_strings": {
-        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "Un lancer de un, dit Dayam, permet d’entrer un pion. Jouez chaque valeur séparément. Capturez un pion adverse avant de prendre la piste intérieure. Amenez les six pions à l’Ovale avec un compte exact."
+        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "Un lancer de un, dit Dayam, permet d’entrer un pion. Jouez chaque valeur séparément. Capturez un pion adverse avant de prendre la piste intérieure. Amenez les six pions à l’Ovale avec un compte exact.",
+        "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play.": "Course six compteurs à la maison en utilisant des lancers de bâton. Un compteur en attente du plateau a besoin d'un Dayam, un lancer d'un, pour entrer dans le jeu.",
+        "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "Lancez cinq pour définir le numéro d'ouverture du premier joueur. Ce lancer décide de l'initiative plutôt que de déplacer un compteur.",
+        "The other player throws four. Five is higher, so the first player gets the opening turn.": "L'autre joueur lance quatre. Cinq est plus élevé, donc le premier joueur obtient le tour d'ouverture.",
+        "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "Lancez un Dayam d'un. Cela peut libérer un compteur et gagne un lancer supplémentaire avant que vous dépensiez les valeurs.",
+        "The bonus throw is three. You now have two values to spend, one and three.": "Le bonus est trois. Vous avez maintenant deux valeurs à dépenser, un et trois.",
+        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "Passez le premier à apporter un compteur sur sa place de départ. Les trois seuls n'auraient pas pu le libérer.",
+        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "Utilisez les trois pour faire avancer ce compteur. L'ordre important: entrer d'abord rendu le lancer restant utile."
       },
       "client_strings": {
         "title": "Dayakattai",
@@ -2335,7 +2356,14 @@
       "game_logic_rules": "Duas pessoas começam com seis peças junto à barra de entrada. As duas varetas têm lados de zero a três. Some os lados, mas duas faces brancas valem doze. A maior soma inicial começa. Se empatar, as duas lançam novamente. Um é Dayam e permite colocar uma peça no tabuleiro ou mover uma que já está em jogo. Um, cinco, seis e doze dão outro lançamento. Junte os valores da sequência antes de mover. Use cada valor possível separadamente, em qualquer ordem, com qualquer uma das suas peças. Ao cair exatamente numa casa comum, mande todas as peças rivais que estiverem nela para casa. Uma casa X ocupada pelo adversário impede a chegada. Suas peças podem dividir a mesma casa. Os percursos externos seguem em sentidos opostos. Capture ao menos uma peça antes de cruzar seu acesso à rota interna. Uma captura ou chegada dá um lançamento adicional depois de usar os valores atuais. Entre no Oval com o valor exato. Ganha quem levar suas seis peças primeiro. Se ninguém tiver capturado e as seis peças de um lado estiverem no seu acesso privado, há empate.",
       "game_ui_rules": "Lance as varetas. Os valores acumulados ficam abaixo do tabuleiro. Toque numa peça ou selecione-a com um botão. Em seguida, selecione um deslocamento disponível ou seu destino destacado. No alto aparecem as peças que chegaram e o acesso à rota interna. As casas X são seguras.",
       "tutorial_strings": {
-        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "Lance um Dayam de um para colocar uma peça no tabuleiro. Use cada valor separadamente. Capture uma peça rival antes da rota interna e leve suas seis peças ao Oval com o valor exato."
+        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "Lance um Dayam de um para colocar uma peça no tabuleiro. Use cada valor separadamente. Capture uma peça rival antes da rota interna e leve suas seis peças ao Oval com o valor exato.",
+        "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play.": "Corrida seis contadores para casa usando tiros de pau. Um contador esperando fora do tabuleiro precisa de um Dayam, um tiro de um, para entrar no jogo.",
+        "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "Jogue cinco para definir o número de abertura do primeiro jogador. Este lançamento decide iniciativa em vez de mover um contador.",
+        "The other player throws four. Five is higher, so the first player gets the opening turn.": "O outro jogador joga quatro. Cinco é mais alto, então o primeiro jogador recebe a curva de abertura.",
+        "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "Lançar um Dayam de um. Isto pode liberar um contador e ganha um lance extra antes de gastar os valores.",
+        "The bonus throw is three. You now have two values to spend, one and three.": "O bônus é três. Agora você tem dois valores para gastar, um e três.",
+        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "Gaste o primeiro a trazer um contador para o seu quadrado de partida. Os três sozinhos não poderiam ter libertado.",
+        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "Use os três para avançar aquele contador. A ordem importava: entrar primeiro tornou o lançamento restante útil."
       },
       "client_strings": {
         "title": "Dayakattai",
@@ -2384,7 +2412,14 @@
       "game_logic_rules": "两名玩家各有六枚棋子，从入场横道的两端起步。两根黄铜骰棒的各面为零到三点，两面都空白则计十二点。开局点数高者先走，平局重掷。一点称为达亚姆，可让一枚棋子进场，也可移动场上的棋子。掷出一、五、六或十二点可以再掷。收集一系列点数后再移动，各点数分开使用，顺序自定。恰好落在普通共享格时，把该格所有对方棋子送回起点。X安全格有对手棋子时不能落在该格，己方棋子可以叠放。双方沿棋盘外圈反向前进。先吃掉至少一枚对方棋子，才能越过内道入口。吃子或到达终点后，在用完当前点数时获得一次额外掷骰。必须以准确点数进入椭圆终点。先走完六枚棋子者胜。若两人都没吃子，一方所有棋子都进入其专用内道入口时，无法再吃子，算平局。",
       "game_ui_rules": "掷两根骰棒，棋盘下方显示可用点数。点击棋盘上的棋子或用按钮选择棋子，再选择可用步数或高亮落点。上方显示已到终点的枚数和内道是否已开启。X表示安全格。",
       "tutorial_strings": {
-        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "掷出一点达亚姆可让棋子进场。每个点数分别使用。吃过对手棋子才能进入内道。六枚棋子均需以准确点数抵达终点。"
+        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "掷出一点达亚姆可让棋子进场。每个点数分别使用。吃过对手棋子才能进入内道。六枚棋子均需以准确点数抵达终点。",
+        "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play.": "6次用棍子踢打比赛 6次在家中比赛 6 次在球场上打球",
+        "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "扔 5 键以设定第一个玩家的开点编号。 此投出决定主动性, 而不是移动计数器 。",
+        "The other player throws four. Five is higher, so the first player gets the opening turn.": "另一玩家投四球,五球高,第一个玩家就得到开球",
+        "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "抛出一个 Dayam 。 这样可以释放一个计数器, 在你花费数值之前, 额外赚到一个投出 。",
+        "The bonus throw is three. You now have two values to spend, one and three.": "奖金投出是3,现在你有两个价值,1和3",
+        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "花一个钱先把一个计数器放在开始方。 仅靠三个人不可能释放它 。",
+        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "使用三号来推进该柜台。 命令很重要: 先入先出, 剩下的投出有用 。"
       },
       "client_strings": {
         "title": "达亚卡泰",
@@ -2433,7 +2468,14 @@
       "game_logic_rules": "दो खिलाड़ी प्रवेश की पट्टी के पास छह-छह गोटियों से शुरू करते हैं। दोनों छड़ियों के फलकों पर शून्य से तीन हैं। अंक जोड़ें; दो खाली फलक बारह गिने जाते हैं। शुरुआती बड़ा कुल पहले खेलता है। बराबरी पर फिर फेंकें। एक को दायम कहते हैं। इससे नई गोटी ला सकते हैं या पहले से चल रही गोटी बढ़ा सकते हैं। एक, पाँच, छह और बारह पर फिर फेंकें। चलने से पहले पूरी श्रृंखला के अंक इकट्ठा करें। हर उपयोगी अंक अलग चलें, किसी भी क्रम और किसी भी अपनी गोटी से। सामान्य साझा खाने पर ठीक पहुँचने से वहाँ की सभी विरोधी गोटियाँ घर जाती हैं। विरोधी गोटी खड़े X खाने में नहीं उतर सकते। अपनी गोटियाँ एक खाना साझा कर सकती हैं। दोनों खिलाड़ी बाहरी रास्ते पर विपरीत दिशाओं में चलते हैं। अंदर के मोड़ से आगे जाने से पहले कम से कम एक विरोधी गोटी काटें। काटने या मंज़िल पर पहुँचने पर सभी वर्तमान अंक चलने के बाद एक अतिरिक्त फेंक मिलती है। मंज़िल में जाने के लिए ठीक अंक चाहिए। छह गोटियाँ पहले पहुँचाने वाला जीतता है। यदि किसी ने नहीं काटा और एक तरफ की सभी गोटियाँ उसके निजी मोड़ पर हैं, तो खेल बराबर है।",
       "game_ui_rules": "दोनों छड़ियाँ फेंकें। जमा अंक पट के नीचे हैं। किसी गोटी पर टैप करें या बटन से चुनें। फिर उपलब्ध कदम या चमकता गंतव्य चुनें। ऊपर मंज़िल पहुँची गोटियाँ और अंदर का रास्ता दिखता है। X सुरक्षित खाना है।",
       "tutorial_strings": {
-        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "एक का दायम फेंककर गोटी उतारें। हर अंक अलग चलें। अंदर जाने से पहले विरोधी गोटी काटें और ठीक अंकों से सभी छह गोटियाँ मंज़िल तक लाएँ।"
+        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "एक का दायम फेंककर गोटी उतारें। हर अंक अलग चलें। अंदर जाने से पहले विरोधी गोटी काटें और ठीक अंकों से सभी छह गोटियाँ मंज़िल तक लाएँ।",
+        "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play.": "दौड़ छ: भाग में से एक व्यक्‍ति को एक लाइन में जाने के लिए एक दिन का एक टुकड़ा की ज़रूरत होती है ।",
+        "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "पहले खिलाड़ी के खोलने की संख्या नियत करने के लिए पांच चुनें. यह कार्य टालता है बजाए आगे बढ़ने के.",
+        "The other player throws four. Five is higher, so the first player gets the opening turn.": "दूसरे खिलाड़ी चार को फेंकता है. पांच बड़ा है, इसलिए पहले खिलाड़ी को चालू करता है.",
+        "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "एक दिन का एक टुकड़ा फेंक दो. यह एक प्रतियों को छोड़ सकते हैं और एक अतिरिक्त फेंक सकते हैं जो आप मूल्य खर्च करने से पहले.",
+        "The bonus throw is three. You now have two values to spend, one and three.": "Bonus फेंक तीन है. अब आपके पास दो मूल्य हैं, एक और तीन.",
+        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "एक व्यक्‍ति को पहले उसके आरंभक पर एक नंबर लाने के लिए खर्च कीजिए ।",
+        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "उस हिसाब से आगे बढ़ने के लिए तीन का इस्तेमाल कीजिए ।"
       },
       "client_strings": {
         "title": "दयाकट्टै",
@@ -2482,7 +2524,14 @@
       "game_logic_rules": "يبدأ لاعبان بست قطع لكل منهما قرب مسار الدخول. على كل عصا أوجه من صفر إلى ثلاثة. اجمع النقط، والوجهان الفارغان يساويان اثنتي عشرة. يبدأ صاحب أعلى رمية أولى وتُعاد عند التعادل. الواحد يسمى دايام ويُدخل قطعة أو يحرك قطعة موجودة. الواحد والخمسة والستة والاثنا عشر تمنح رمية أخرى. اجمع نتائج السلسلة قبل التحريك. استعمل كل قيمة ممكنة منفردة بأي ترتيب ومع أي قطعة لك. عند الوقوف بدقة على خانة مشتركة عادية، تعود كل قطع الخصم الموجودة إلى البيت. لا يمكنك الوقوف على خانة X يشغلها الخصم. يمكن لقطعك مشاركة خانة. يسير الطرفان حول اللوح في اتجاهين متعاكسين. التقط قطعة خصم قبل تجاوز مدخل مسارك الداخلي. يعطي الالتقاط أو الوصول رمية إضافية بعد استعمال قيمك الحالية. الوصول إلى البيضاوي يتطلب عدداً دقيقاً. يفوز أول من يوصل قطعه الست. إذا لم يحدث التقاط ووصلت كل قطع طرف إلى مدخله الخاص، تنتهي المباراة بالتعادل.",
       "game_ui_rules": "ارمِ العصوين. تظهر القيم المجمعة تحت اللوح. المس قطعة أو اخترها بزر، ثم اختر مسافة ممكنة أو الوجهة المميزة. يظهر في الأعلى عدد القطع الواصلة وهل المسار الداخلي مفتوح. علامة X تدل على الأمان.",
       "tutorial_strings": {
-        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "ارمِ دايام بقيمة واحد لإدخال قطعة. استعمل كل قيمة وحدها. التقط قطعة للخصم قبل المسار الداخلي، ثم أوصل القطع الست إلى البيضاوي بعدّ دقيق."
+        "Roll a Dayam of one to enter a counter. Use each rolled value separately. Cut a rival before entering the inner lane, then finish all six counters by exact count.": "ارمِ دايام بقيمة واحد لإدخال قطعة. استعمل كل قيمة وحدها. التقط قطعة للخصم قبل المسار الداخلي، ثم أوصل القطع الست إلى البيضاوي بعدّ دقيق.",
+        "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play.": "سباق ستة عدادات المنزل باستخدام رمي العصا. يحتاج عداد ينتظر قبالة المجلس إلى Dayam ، رمية واحدة ، لدخول اللعب.",
+        "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.": "رمي خمسة لتعيين أول رقم افتتاح اللاعب. هذا رمي يقرر المبادرة بدلا من تحريك عداد.",
+        "The other player throws four. Five is higher, so the first player gets the opening turn.": "اللاعب الآخر يرمي أربعة. خمسة أعلى ، وبالتالي فإن اللاعب الأول يحصل على الدور الافتتاحي.",
+        "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.": "رمي دايام واحد. هذا يمكن أن يطلق عداد ويكسب رمية إضافية قبل أن تنفق القيم.",
+        "The bonus throw is three. You now have two values to spend, one and three.": "رمي المكافأة هو ثلاثة. لديك الآن قيمتين للإنفاق ، واحد وثلاثة.",
+        "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.": "أنفق أول واحد لجلب عداد على مربع البداية. الثلاثة وحدهم لا يمكن أن يكون قد صدر.",
+        "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.": "استخدم الثلاثة للمضي قدما في هذا العداد. الأمر مهم: الدخول أولا جعل رمي المتبقية مفيدة."
       },
       "client_strings": {
         "title": "داياكاتاي",
@@ -2525,5 +2574,52 @@
         "rethrow": "ارمِ مجددًا"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Race six counters home using stick throws. A counter waiting off the board needs a Dayam, a throw of one, to enter play."
+      },
+      {
+        "text": "Throw five to set the first player's opening number. This throw decides initiative rather than moving a counter.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "The other player throws four. Five is higher, so the first player gets the opening turn.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "Throw a Dayam of one. This can release a counter and earns an extra throw before you spend the values.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "The bonus throw is three. You now have two values to spend, one and three.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "Spend the one first to bring a counter onto its starting square. The three alone could not have released it.",
+        "move": {
+          "pawn": 0,
+          "steps": 1
+        }
+      },
+      {
+        "text": "Use the three to advance that counter. The order mattered: entering first made the remaining throw useful.",
+        "move": {
+          "pawn": 0,
+          "steps": 3
+        }
+      }
+    ],
+    "seed": 9,
+    "vary_seed": true
   }
 }

@@ -3930,7 +3930,11 @@
         "On your turn, draw the top stock card or take the face-up discard. Then discard one card — or close, if you can.": "En tu turno, roba la carta superior del mazo o coge el descarte boca arriba. Después descarta una carta — o cierra, si puedes.",
         "Seven cards each from the 40-card Spanish pack (suits Oros, Copas, Espadas, Bastos; ranks 1 to 7, then Sota, Caballo and Rey). Court cards count 10 points of deadwood, the rest face value.": "Siete cartas para cada uno de la baraja española de 40 cartas (palos Oros, Copas, Espadas y Bastos; números del 1 al 7, luego Sota, Caballo y Rey). Las figuras cuentan 10 puntos de cartas muertas; el resto, su valor.",
         "When you close, your opponent lays off any unmatched cards that extend your melds. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. A single run of all seven cards is Chinchón and wins outright.": "Cuando cierras, tu oponente acopla las cartas sin combinar que prolonguen tus combinaciones. Ganan las cartas muertas menores; el empate es para el defensor — salvo que cierres con cero cartas muertas. Una única escalera con las siete cartas es Chinchón y gana directamente.",
-        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "Puedes cerrar cuando tus siete cartas restantes formen tríos o cuartetos de un número, o escaleras de tres o más de un palo, con un máximo de 5 puntos de cartas sin combinar (cartas muertas)."
+        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "Puedes cerrar cuando tus siete cartas restantes formen tríos o cuartetos de un número, o escaleras de tres o más de un palo, con un máximo de 5 puntos de cartas sin combinar (cartas muertas).",
+        "Make sets and runs so the cards left over have as little deadwood value as possible.": "Haga conjuntos y corridas para que las cartas que quedan tengan el menor valor de madera muerta posible.",
+        "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "Recoge el cuatro visible de tazas. A diferencia de un sorteo a ciegas, esta opción le permite juzgar si la tarjeta se ajusta a una combinación por adelantado.",
+        "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "Deseche el diez de tazas para traer la mano de nuevo en tamaño. Una tarjeta alta sin igual es caro de mantener.",
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "El otro jugador dibuja una carta de stock oculta. La carta desconocida puede completar una fusión sin recoger el descarte visible."
       },
       "client_strings": {
         "title": "Chinchón",
@@ -4018,7 +4022,11 @@
         "On your turn, draw the top stock card or take the face-up discard. Then discard one card — or close, if you can.": "À votre tour, piochez la carte du dessus ou prenez la défausse face visible. Puis défaussez une carte — ou fermez, si vous le pouvez.",
         "Seven cards each from the 40-card Spanish pack (suits Oros, Copas, Espadas, Bastos; ranks 1 to 7, then Sota, Caballo and Rey). Court cards count 10 points of deadwood, the rest face value.": "Sept cartes chacun du jeu espagnol de 40 cartes (couleurs Oros, Copas, Espadas, Bastos ; rangs de 1 à 7, puis Sota, Caballo et Rey). Les figures comptent 10 points de bois mort, les autres leur valeur nominale.",
         "When you close, your opponent lays off any unmatched cards that extend your melds. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. A single run of all seven cards is Chinchón and wins outright.": "Quand vous fermez, votre adversaire pose les cartes non combinées qui prolongent vos combinaisons. Le plus petit bois mort gagne ; l'égalité va au défenseur — sauf si vous avez fermé à zéro bois mort. Une seule suite de vos sept cartes est un Chinchón et gagne sur-le-champ.",
-        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "Vous pouvez fermer lorsque vos sept cartes restantes forment des brelans ou des carrés d'un rang, ou des suites de trois cartes ou plus d'une couleur, avec au plus 5 points de cartes non combinées (bois mort)."
+        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "Vous pouvez fermer lorsque vos sept cartes restantes forment des brelans ou des carrés d'un rang, ou des suites de trois cartes ou plus d'une couleur, avec au plus 5 points de cartes non combinées (bois mort).",
+        "Make sets and runs so the cards left over have as little deadwood value as possible.": "Faites des jeux et des pistes pour que les cartes restantes aient la valeur de bois mort la plus faible possible.",
+        "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "Prenez les quatre tasses visibles. Contrairement à un dessin aveugle, ce choix vous permet de juger si la carte correspond à une combinaison à l'avance.",
+        "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "Jeter les dix tasses pour ramener la main en bas de la taille. Une carte haute non assortie est coûteux à conserver.",
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "L'autre joueur dessine une carte de stock cachée. La carte inconnue peut compléter une mélèze sans ramasser la défausse visible."
       },
       "client_strings": {
         "title": "Chinchón",
@@ -4106,7 +4114,11 @@
         "On your turn, draw the top stock card or take the face-up discard. Then discard one card — or close, if you can.": "In Ihrem Zug ziehen Sie die oberste Karte des Stocks oder nehmen den offenen Abwurf. Danach werfen Sie eine Karte ab — oder schließen, wenn Sie können.",
         "Seven cards each from the 40-card Spanish pack (suits Oros, Copas, Espadas, Bastos; ranks 1 to 7, then Sota, Caballo and Rey). Court cards count 10 points of deadwood, the rest face value.": "Jeder erhält sieben Karten aus dem spanischen 40-Karten-Blatt (Farben Oros, Copas, Espadas, Bastos; Ränge 1 bis 7, dann Sota, Caballo und Rey). Bildkarten zählen 10 Punkte totes Holz, der Rest seinen Nennwert.",
         "When you close, your opponent lays off any unmatched cards that extend your melds. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. A single run of all seven cards is Chinchón and wins outright.": "Wenn Sie schließen, legt Ihr Gegner alle nicht kombinierten Karten an, die Ihre Kombinationen verlängern. Das kleinere tote Holz gewinnt; Gleichstand geht an den Verteidiger — außer Sie haben mit null totem Holz geschlossen. Eine einzige Folge aus allen sieben Karten ist ein Chinchón und gewinnt sofort.",
-        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "Sie dürfen schließen, wenn Ihre sieben verbleibenden Karten Sätze aus drei oder vier Karten eines Rangs oder Folgen aus drei oder mehr Karten einer Farbe bilden und höchstens 5 Punkte nicht kombinierter Karten (totes Holz) übrig bleiben."
+        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "Sie dürfen schließen, wenn Ihre sieben verbleibenden Karten Sätze aus drei oder vier Karten eines Rangs oder Folgen aus drei oder mehr Karten einer Farbe bilden und höchstens 5 Punkte nicht kombinierter Karten (totes Holz) übrig bleiben.",
+        "Make sets and runs so the cards left over have as little deadwood value as possible.": "Stellen Sie Sätze und läuft, so dass die Karten übrig haben so wenig Totholz Wert wie möglich.",
+        "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "Nimm die sichtbaren vier Tassen auf. Im Gegensatz zu einem Blinden-Draw kannst du anhand dieser Wahl beurteilen, ob die Karte im Voraus zu einer Kombination passt.",
+        "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "Verwerfen Sie die zehn Tassen, um die Hand wieder in der Größe. Eine hohe unerreichte Karte ist teuer zu halten.",
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "Der andere Spieler zieht eine verdeckte Aktienkarte. Die unbekannte Karte könnte eine Meldung abschließen, ohne den sichtbaren Abwurf zu erfassen."
       },
       "client_strings": {
         "title": "Chinchón",
@@ -4194,7 +4206,11 @@
         "On your turn, draw the top stock card or take the face-up discard. Then discard one card — or close, if you can.": "No seu turno, compre a carta do topo do monte ou pegue o descarte virado para cima. Depois descarte uma carta — ou feche, se puder.",
         "Seven cards each from the 40-card Spanish pack (suits Oros, Copas, Espadas, Bastos; ranks 1 to 7, then Sota, Caballo and Rey). Court cards count 10 points of deadwood, the rest face value.": "Sete cartas para cada um do baralho espanhol de 40 cartas (naipes Oros, Copas, Espadas, Bastos; valores de 1 a 7, depois Sota, Caballo e Rey). As figuras contam 10 pontos de cartas mortas; as restantes, o seu valor facial.",
         "When you close, your opponent lays off any unmatched cards that extend your melds. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. A single run of all seven cards is Chinchón and wins outright.": "Quando fecha, o seu oponente baixa todas as cartas não combinadas que prolonguem as suas combinações. As cartas mortas menores ganham; o empate é do defensor — exceto se fechar com zero cartas mortas. Uma única sequência com as sete cartas é Chinchón e ganha de imediato.",
-        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "Pode fechar quando as suas sete cartas restantes formarem trincas ou quadras de um valor, ou sequências de três ou mais cartas do mesmo naipe, com no máximo 5 pontos de cartas não combinadas (cartas mortas)."
+        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "Pode fechar quando as suas sete cartas restantes formarem trincas ou quadras de um valor, ou sequências de três ou mais cartas do mesmo naipe, com no máximo 5 pontos de cartas não combinadas (cartas mortas).",
+        "Make sets and runs so the cards left over have as little deadwood value as possible.": "Faça conjuntos e rodas para que as cartas sobrassem têm o menor valor de madeira morta possível.",
+        "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "Pegue o visível quatro de copos. Ao contrário de um empate cego, esta escolha permite-lhe julgar se o cartão se encaixa numa combinação com antecedência.",
+        "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "Descarte os dez copos para trazer a mão de volta para baixo em tamanho. Um cartão alto incomparável é caro de manter.",
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "O outro jogador desenhar um cartão de estoque escondido. O cartão desconhecido pode completar uma mistura sem pegar a descarte visível."
       },
       "client_strings": {
         "title": "Chinchón",
@@ -4282,7 +4298,11 @@
         "On your turn, draw the top stock card or take the face-up discard. Then discard one card — or close, if you can.": "轮到您时，摸取牌堆顶部的牌或拿取面朝上的弃牌。然后弃掉一张牌——或者在可以时收牌。",
         "Seven cards each from the 40-card Spanish pack (suits Oros, Copas, Espadas, Bastos; ranks 1 to 7, then Sota, Caballo and Rey). Court cards count 10 points of deadwood, the rest face value.": "每人从40张西班牙牌中发七张（花色为 Oros、Copas、Espadas、Bastos；点数为1至7，然后是 Sota、Caballo 和 Rey）。人头牌每张计10点废牌，其余按牌面点数计。",
         "When you close, your opponent lays off any unmatched cards that extend your melds. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. A single run of all seven cards is Chinchón and wins outright.": "当您收牌时，对手会贴掉所有能延长您组合的未组合牌。废牌较少者获胜；平局时防守方获胜——除非您以零废牌收牌。七张牌组成一条顺子即为钦琼，直接获胜。",
-        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "当您剩下的七张牌能组成同点数的三张或四张刻子，或同花色三张以上的顺子，且未组合的牌（废牌）不超过5点时，您可以收牌。"
+        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "当您剩下的七张牌能组成同点数的三张或四张刻子，或同花色三张以上的顺子，且未组合的牌（废牌）不超过5点时，您可以收牌。",
+        "Make sets and runs so the cards left over have as little deadwood value as possible.": "制作和运行,这样剩下的卡片 尽可能少的枯木价值。",
+        "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "拾起可见的四杯杯。 与盲画不同, 此选择可以让您判断卡片是否符合预先组合 。",
+        "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "丢弃十杯杯子, 使手缩回大小。 高不匹配的卡片要保存昂贵 。",
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "另一个玩家绘制隐藏的股票卡。 未知的牌可以完成焊接, 而不采集可见的丢弃 。"
       },
       "client_strings": {
         "title": "钦琼",
@@ -4370,7 +4390,11 @@
         "On your turn, draw the top stock card or take the face-up discard. Then discard one card — or close, if you can.": "अपनी बारी पर, स्टॉक का सबसे ऊपर का पत्ता खींचें या खुला डिस्कार्ड लें। फिर एक पत्ता फेंकें — या यदि संभव हो तो बंद करें।",
         "Seven cards each from the 40-card Spanish pack (suits Oros, Copas, Espadas, Bastos; ranks 1 to 7, then Sota, Caballo and Rey). Court cards count 10 points of deadwood, the rest face value.": "40 पत्तों के स्पेनिश डेक से प्रत्येक को सात पत्ते (रंग Oros, Copas, Espadas, Bastos; रैंक 1 से 7, फिर Sota, Caballo और Rey)। तस्वीर वाले पत्ते 10 अंक डेडवुड गिनते हैं, बाक़ी अपने अंकित मान के बराबर।",
         "When you close, your opponent lays off any unmatched cards that extend your melds. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. A single run of all seven cards is Chinchón and wins outright.": "जब आप बंद करते हैं, तो आपका प्रतिद्वंद्वी वे सभी बिना-मेल पत्ते लगा देता है जो आपके संयोजनों को बढ़ाते हैं। कम डेडवुड जीतता है; बराबरी रक्षक को जाती है — सिवाय तब जब आपने शून्य डेडवुड के साथ बंद किया हो। सभी सात पत्तों का एक ही रन चिंचोन है और तुरंत जीतता है।",
-        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "आप तब बंद कर सकते हैं जब आपके बचे हुए सात पत्ते एक रैंक के तीन या चार के सेट, या एक रंग के तीन या अधिक के रन बनाएँ, और अधिकतम 5 अंकों के बिना-मेल पत्ते (डेडवुड) बचें।"
+        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "आप तब बंद कर सकते हैं जब आपके बचे हुए सात पत्ते एक रैंक के तीन या चार के सेट, या एक रंग के तीन या अधिक के रन बनाएँ, और अधिकतम 5 अंकों के बिना-मेल पत्ते (डेडवुड) बचें।",
+        "Make sets and runs so the cards left over have as little deadwood value as possible.": "सेट करें और चलाता है ताकि ताश के ऊपर छोड़ दिया है छोटे से अधिक मृतवुड मूल्य के रूप में संभव है.",
+        "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "एक अंधे आकर्षित से विपरीत, यह चुनाव आपको निर्णय करने देता है कि कार्ड पहले से ही कैसे लागू होता है ।",
+        "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "एक ऊँची - सी कार्ड रखना बहुत महँगा होता है ।",
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "अन्य खिलाड़ी ने एक छुपे स्टॉक कार्ड खींचा है. अज्ञात पत्ता बिना दिखाई दिए अदृश्य हो सकता है."
       },
       "client_strings": {
         "title": "चिंचोन",
@@ -4458,7 +4482,11 @@
         "On your turn, draw the top stock card or take the face-up discard. Then discard one card — or close, if you can.": "في دورك، اسحب الورقة العليا من الرزمة أو خذ الورقة المرمية المكشوفة. ثم ارمِ ورقة — أو أغلق إن استطعت.",
         "Seven cards each from the 40-card Spanish pack (suits Oros, Copas, Espadas, Bastos; ranks 1 to 7, then Sota, Caballo and Rey). Court cards count 10 points of deadwood, the rest face value.": "سبع أوراق لكل لاعب من الورق الإسباني ذي الأربعين ورقة (الأنواع Oros وCopas وEspadas وBastos؛ الرتب من ١ إلى ٧ ثم Sota وCaballo وRey). أوراق الصور بعشر نقاط من الأوراق الميتة، والباقي بقيمته الاسمية.",
         "When you close, your opponent lays off any unmatched cards that extend your melds. Lower deadwood wins; a tie goes to the defender — unless you closed with zero deadwood. A single run of all seven cards is Chinchón and wins outright.": "عندما تُغلق، يُلحق خصمك كل الأوراق غير المجمّعة التي تُطيل مجموعاتك. الأوراق الميتة الأقل تربح؛ والتساوي للمدافع — إلا إذا أغلقت بصفر أوراق ميتة. تسلسل واحد من الأوراق السبع كلها هو تشينتشون ويربح فورًا.",
-        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "يجوز لك الإغلاق عندما تشكّل أوراقك السبع المتبقية ثلاثيات أو رباعيات من رتبة واحدة، أو تسلسلات من ثلاث أوراق أو أكثر من نوع واحد، مع بقاء ما لا يزيد عن ٥ نقاط من الأوراق غير المجمّعة (الأوراق الميتة)."
+        "You may close when your seven remaining cards form sets of three or four of a rank, or runs of three or more in a suit, with at most 5 points of unmatched cards (deadwood) left over.": "يجوز لك الإغلاق عندما تشكّل أوراقك السبع المتبقية ثلاثيات أو رباعيات من رتبة واحدة، أو تسلسلات من ثلاث أوراق أو أكثر من نوع واحد، مع بقاء ما لا يزيد عن ٥ نقاط من الأوراق غير المجمّعة (الأوراق الميتة).",
+        "Make sets and runs so the cards left over have as little deadwood value as possible.": "جعل مجموعات وتشغيل بحيث بطاقات تركت لديها أقل قيمة الخشب الميت ممكن.",
+        "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.": "التقط أربعة أكواب مرئية. على عكس السحب الأعمى ، يتيح لك هذا الخيار الحكم على ما إذا كانت البطاقة تناسب تركيبة مقدما.",
+        "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.": "تخلص من عشرة أكواب لإعادة اليد إلى الحجم. بطاقة لا مثيل لها عالية مكلفة للحفاظ عليها.",
+        "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.": "اللاعب الآخر يرسم بطاقة مخزون مخفية. قد تكمل البطاقة المجهولة عملية الخلط دون التقاط التجاهل المرئي."
       },
       "client_strings": {
         "title": "تشينتشون",
@@ -4680,5 +4708,31 @@
       "height": 435,
       "width": 400
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Make sets and runs so the cards left over have as little deadwood value as possible."
+      },
+      {
+        "text": "Pick up the visible four of cups. Unlike a blind draw, this choice lets you judge whether the card fits a combination in advance.",
+        "move": {
+          "action": "draw_discard"
+        }
+      },
+      {
+        "text": "Discard the ten of cups to bring the hand back down in size. A high unmatched card is expensive to keep.",
+        "move": {
+          "action": "discard",
+          "card": "10C"
+        }
+      },
+      {
+        "text": "The other player draws a hidden stock card. The unknown card might complete a meld without picking up the visible discard.",
+        "move": {
+          "action": "draw_stock"
+        }
+      }
+    ]
   }
 }

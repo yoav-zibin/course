@@ -2116,7 +2116,11 @@
         "Go back to the nearest free tortoise square to earn 10 carrots per square, or stay on a carrot square and take 10.": "Retrocede a la casilla tortuga libre más cercana para ganar 10 zanahorias por casilla, o quédate en una casilla zanahoria y toma 10.",
         "Number squares pay you when the number equals your place in the race. Salad squares pay you for eating.": "Las casillas con número te pagan cuando el número es igual a tu puesto en la carrera. Las casillas lechuga te pagan por comer.",
         "Finishing": "Llegar a la meta",
-        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "Cómete primero las tres lechugas y luego salta a la meta con 10 zanahorias como máximo. Gana la primera liebre en llegar."
+        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "Cómete primero las tres lechugas y luego salta a la meta con 10 zanahorias como máximo. Gana la primera liebre en llegar.",
+        "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "Llegar al final después de comer las tres ensaladas, llevando no más que las zanahorias permitidas. La distancia tiene un costo.",
+        "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "Hop once espacios para una plaza de ensaladas para sesenta y seis zanahorias. El gran gasto de apertura lleva a la liebre a una parada necesaria.",
+        "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "La siguiente liebre gasta cincuenta y cinco para alcanzar el cuadrado diez. Compare el costo de cada espacio adicional antes de elegir un largo lúpulo.",
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "La tercera liebre alcanza el cuadrado nueve por cuarenta y cinco. Tomar un lúpulo más corto deja más zanahorias para las vueltas posteriores."
       },
       "client_strings": {
         "title": "Carrera de Zanahorias",
@@ -2186,7 +2190,11 @@
         "Go back to the nearest free tortoise square to earn 10 carrots per square, or stay on a carrot square and take 10.": "Reculez jusqu'à la case tortue libre la plus proche pour gagner 10 carottes par case, ou restez sur une case carottes et prenez-en 10.",
         "Number squares pay you when the number equals your place in the race. Salad squares pay you for eating.": "Les cases numérotées vous paient quand le numéro est égal à votre place dans la course. Les cases salade vous paient pour manger.",
         "Finishing": "Arriver",
-        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "Mangez d'abord vos trois salades, puis sautez sur l'arrivée avec au plus 10 carottes. Le premier lièvre arrivé gagne."
+        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "Mangez d'abord vos trois salades, puis sautez sur l'arrivée avec au plus 10 carottes. Le premier lièvre arrivé gagne.",
+        "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "Atteindre la finale après avoir mangé les trois salades, ne portant pas plus que les carottes autorisées. Distance a un coût.",
+        "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "Hop onze espaces à une place de salade pour soixante-six carottes. La grande dépense d'ouverture amène le lièvre à un arrêt nécessaire.",
+        "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "Le lièvre suivant dépense cinquante-cinq pour atteindre la case 10. Comparez le coût de chaque espace supplémentaire avant de choisir un long houblon.",
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "Le troisième lièvre atteint la case 9, pour quarante-cinq. Prendre un houblon plus court laisse plus de carottes pour les tours ultérieurs."
       },
       "client_strings": {
         "title": "Course aux Carottes",
@@ -2256,7 +2264,11 @@
         "Go back to the nearest free tortoise square to earn 10 carrots per square, or stay on a carrot square and take 10.": "Geh zurück auf das nächste freie Igelfeld und bekomme 10 Karotten pro Feld, oder bleib auf einem Karottenfeld und nimm 10.",
         "Number squares pay you when the number equals your place in the race. Salad squares pay you for eating.": "Zahlenfelder zahlen, wenn die Zahl deinem Platz im Rennen entspricht. Salatfelder zahlen dich fürs Fressen.",
         "Finishing": "Ins Ziel kommen",
-        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "Friss zuerst alle drei Salate und springe dann mit höchstens 10 Karotten ins Ziel. Der erste Hase im Ziel gewinnt."
+        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "Friss zuerst alle drei Salate und springe dann mit höchstens 10 Karotten ins Ziel. Der erste Hase im Ziel gewinnt.",
+        "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "Erreichen Sie das Ziel nach dem Essen alle drei Salate, tragen nicht mehr als die erlaubten Karotten. Entfernung hat einen Preis.",
+        "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "Hop elf Plätze auf einen Salatplatz für sechsundsechzig Karotten. Die große Öffnungskosten bringt den Hasen zu einem erforderlichen Stop.",
+        "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "Der nächste Hase verbringt fünfundfünfzig, um das Quadrat zehn zu erreichen. Vergleichen Sie die Kosten für jeden zusätzlichen Raum, bevor Sie einen langen Hopfen wählen.",
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "Der dritte Hase erreicht Quadrat neun für fünfundvierzig. Unter einem kürzeren Hopfen Blätter mehr Karotten für spätere Runden."
       },
       "client_strings": {
         "title": "Karottenhatz",
@@ -2326,7 +2338,11 @@
         "Go back to the nearest free tortoise square to earn 10 carrots per square, or stay on a carrot square and take 10.": "Volte para a casa tartaruga livre mais próxima para ganhar 10 cenouras por casa, ou fique numa casa cenoura e pegue 10.",
         "Number squares pay you when the number equals your place in the race. Salad squares pay you for eating.": "As casas com número pagam quando o número é igual à sua posição na corrida. As casas alface pagam por comer.",
         "Finishing": "Chegando",
-        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "Coma primeiro as três alfaces e depois pule para a chegada com no máximo 10 cenouras. A primeira lebre a chegar vence."
+        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "Coma primeiro as três alfaces e depois pule para a chegada com no máximo 10 cenouras. A primeira lebre a chegar vence.",
+        "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "Alcance o final depois de comer as três saladas, carregando não mais do que as cenouras permitidas. Distância tem um custo.",
+        "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "Hop onze espaços para um quadrado de salada para sessenta e seis cenouras. A grande despesa de abertura leva a lebre a uma parada necessária.",
+        "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "A próxima lebre gasta cinqüenta e cinco para alcançar o quadrado dez. Compare o custo de cada espaço extra antes de escolher um longo salto.",
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "A terceira lebre alcança o quadrado nove para quarenta e cinco. Tomando um lúpulo mais curto folhas de cenouras para as voltas posteriores."
       },
       "client_strings": {
         "title": "Corrida das Cenouras",
@@ -2396,7 +2412,11 @@
         "Go back to the nearest free tortoise square to earn 10 carrots per square, or stay on a carrot square and take 10.": "退回最近的空乌龟格，每格获得 10 根胡萝卜；或者留在胡萝卜格拿 10 根。",
         "Number squares pay you when the number equals your place in the race. Salad squares pay you for eating.": "数字格在数字等于你的名次时给你奖励。生菜格会为你吃生菜付钱。",
         "Finishing": "到达终点",
-        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "先吃完三棵生菜，再带着最多 10 根胡萝卜跳到终点。第一个到达的兔子获胜。"
+        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "先吃完三棵生菜，再带着最多 10 根胡萝卜跳到终点。第一个到达的兔子获胜。",
+        "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "吃了所有三个沙拉后就到了终点, 带的只够允许的胡萝卜。距离有成本。",
+        "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "11个空位乘666个胡萝卜沙拉广场 开销大到需要停的兔子",
+        "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "下一只兔子花55块才能到达10平方。在选择长途旅行前,比较每个额外空间的成本。",
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "第三只兔子45岁时到达9号角。用短的树叶叶来做后转。"
       },
       "client_strings": {
         "title": "胡萝卜冲刺",
@@ -2466,7 +2486,11 @@
         "Go back to the nearest free tortoise square to earn 10 carrots per square, or stay on a carrot square and take 10.": "सबसे नज़दीकी ख़ाली कछुआ-खाने पर लौटकर हर खाने के 10 गाजर पाइए, या गाजर-खाने पर रुककर 10 लीजिए।",
         "Number squares pay you when the number equals your place in the race. Salad squares pay you for eating.": "संख्या-खाने तब पैसे देते हैं जब संख्या दौड़ में आपके स्थान के बराबर हो। सलाद-खाने खाने के बदले पैसे देते हैं।",
         "Finishing": "फ़िनिश तक पहुँचना",
-        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "पहले तीनों सलाद खाइए, फिर ज़्यादा से ज़्यादा 10 गाजरों के साथ फ़िनिश पर कूदिए। पहला पहुँचने वाला खरगोश जीतता है।"
+        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "पहले तीनों सलाद खाइए, फिर ज़्यादा से ज़्यादा 10 गाजरों के साथ फ़िनिश पर कूदिए। पहला पहुँचने वाला खरगोश जीतता है।",
+        "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "तीन किस्म के खाने के बाद, गाड़ी की अनुमति से गाड़ी चलाते वक्‍त, पूरा दिन खत्म होने तक पहुँच जाना एक भारी कीमत है ।",
+        "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "11 जगह पर एक चौथाई वर्ग के लिए एक चौथाई के लिए 11 आयामी , छह मिरोट. बड़ी कीमत के लिए एक जरूरी बंद करने के लिए सरदार को.",
+        "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "अगला सरदार वर्ग दस तक पहुँचने के लिए पचास बार खर्च करता है. एक लंबे टर्टव चुनने से पहले प्रत्येक अतिरिक्त जगह की कीमत की तुलना करें.",
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "तीसरी ओर काफ 40 के लिए वर्ग 9 तक पहुँचता है. बाद में बारी के लिए थोड़ा बिस्कुट और अधिक sods लेने के लिए एक छोटे से छोटे छोटे छोटे छोटे छोटे छोटे ssss."
       },
       "client_strings": {
         "title": "गाजर दौड़",
@@ -2536,7 +2560,11 @@
         "Go back to the nearest free tortoise square to earn 10 carrots per square, or stay on a carrot square and take 10.": "ارجع إلى أقرب خانة سلحفاة شاغرة لتكسب 10 جزرات عن كل خانة، أو ابقَ على خانة جزر وخذ 10.",
         "Number squares pay you when the number equals your place in the race. Salad squares pay you for eating.": "خانات الأرقام تدفع لك حين يساوي الرقم ترتيبك في السباق. وخانات الخس تدفع لك مقابل الأكل.",
         "Finishing": "الوصول إلى النهاية",
-        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "كُل الخسّات الثلاث أولًا، ثم اقفز إلى النهاية ومعك 10 جزرات على الأكثر. يفوز أول أرنب يصل."
+        "Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.": "كُل الخسّات الثلاث أولًا، ثم اقفز إلى النهاية ومعك 10 جزرات على الأكثر. يفوز أول أرنب يصل.",
+        "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost.": "الوصول إلى النهاية بعد تناول جميع السلطات الثلاث ، لا تحمل أكثر من الجزر المسموح به. المسافة لها تكلفة.",
+        "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.": "هوب أحد عشر مساحات إلى ساحة سلطة لستة وستين الجزر. نفقات الافتتاح الكبيرة يحصل الأرنب إلى المحطة المطلوبة.",
+        "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.": "تنفق الأرنبة التالية 55 للوصول إلى المربع العاشر. قارن تكلفة كل مساحة إضافية قبل اختيار قفزة طويلة.",
+        "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.": "الأرنب الثالث يصل إلى المربع التاسع لمدة خمسة وأربعين. أخذ قفزة أقصر يترك المزيد من الجزر لدورات لاحقة."
       },
       "client_strings": {
         "title": "سباق الجزر",
@@ -2867,5 +2895,30 @@
       "move_ms": 220
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-carrot_dash"
+  "game_addition_request_id_and_secret": "unpublished-example-carrot_dash",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach the finish after eating all three salads, carrying no more than the allowed carrots. Distance has a cost."
+      },
+      {
+        "text": "Hop eleven spaces to a salad square for sixty-six carrots. The big opening expense gets the hare to a required stop.",
+        "move": {
+          "to": 11
+        }
+      },
+      {
+        "text": "The next hare spends fifty-five to reach square ten. Compare the cost of each extra space before choosing a long hop.",
+        "move": {
+          "to": 10
+        }
+      },
+      {
+        "text": "The third hare reaches square nine for forty-five. Taking a shorter hop leaves more carrots for later turns.",
+        "move": {
+          "to": 9
+        }
+      }
+    ]
+  }
 }

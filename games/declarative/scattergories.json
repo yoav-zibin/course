@@ -4884,7 +4884,11 @@
     "Type one answer per category and submit all six at once. Empty answers score nothing.": "Escribe una respuesta por categoría y envía las seis a la vez. Las respuestas vacías no valen nada.",
     "Scoring": "Puntuación",
     "An answer scores 1 point when its first word starts with the letter and nobody else gave the same answer.": "Una respuesta vale 1 punto cuando su primera palabra empieza con la letra y nadie más dio la misma respuesta.",
-    "Use each answer only once per round. Choose answers that fit their categories.": "Usa cada respuesta una sola vez por ronda. Elige respuestas que encajen en sus categorías."
+    "Use each answer only once per round. Choose answers that fit their categories.": "Usa cada respuesta una sola vez por ronda. Elige respuestas que encajen en sus categorías.",
+    "Most points after three rounds wins.": "Gana quien tenga más puntos tras tres rondas.",
+    "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "Jugador 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Llenar cada categoría con una respuesta que comienza con la carta de la ronda. Las respuestas válidas inusuales tienen una mejor oportunidad de ser únicos.",
+    "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "Jugador 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. El siguiente jugador responde de forma independiente. Compare respuestas duplicadas cuando se anote la ronda: igualar a otro jugador puede costar el punto. Resultado de la ronda 1 · J.",
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Jugador 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Las respuestas vacías no valen nada."
    },
    "client_strings": {
     "turn_player": "Turno del jugador {n}",
@@ -4954,7 +4958,11 @@
     "Type one answer per category and submit all six at once. Empty answers score nothing.": "Tapez une réponse par catégorie et envoyez les six à la fois. Les réponses vides ne valent rien.",
     "Scoring": "Score",
     "An answer scores 1 point when its first word starts with the letter and nobody else gave the same answer.": "Une réponse vaut 1 point quand son premier mot commence par la lettre et que personne d'autre n'a donné la même réponse.",
-    "Use each answer only once per round. Choose answers that fit their categories.": "Utilisez chaque réponse une seule fois par manche. Choisissez des réponses qui correspondent à leur catégorie."
+    "Use each answer only once per round. Choose answers that fit their categories.": "Utilisez chaque réponse une seule fois par manche. Choisissez des réponses qui correspondent à leur catégorie.",
+    "Most points after three rounds wins.": "Le plus de points après trois manches gagne.",
+    "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "Joueur 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Remplissez chaque catégorie avec une réponse commençant par la lettre round. Les réponses non habituelles valides ont une meilleure chance d'être uniques.",
+    "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "Joueur 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. Le joueur suivant répond de façon indépendante. Comparez les réponses dupliquées lorsque le tour est marqué : la correspondance avec un autre joueur peut coûter le point. Score de la manche 1 · J.",
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Joueur 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Les réponses vides ne valent rien."
    },
    "client_strings": {
     "turn_player": "Au joueur {n} de répondre",
@@ -5024,7 +5032,11 @@
     "Type one answer per category and submit all six at once. Empty answers score nothing.": "Tippe eine Antwort pro Kategorie und reiche alle sechs auf einmal ein. Leere Antworten zählen nichts.",
     "Scoring": "Wertung",
     "An answer scores 1 point when its first word starts with the letter and nobody else gave the same answer.": "Eine Antwort gibt 1 Punkt, wenn ihr erstes Wort mit dem Buchstaben beginnt und niemand sonst dieselbe Antwort gegeben hat.",
-    "Use each answer only once per round. Choose answers that fit their categories.": "Verwende jede Antwort nur einmal pro Runde. Wähle passende Antworten für jede Kategorie."
+    "Use each answer only once per round. Choose answers that fit their categories.": "Verwende jede Antwort nur einmal pro Runde. Wähle passende Antworten für jede Kategorie.",
+    "Most points after three rounds wins.": "Die meisten Punkte nach drei Runden gewinnen.",
+    "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "Spieler 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Füllen Sie jede Kategorie mit einer Antwort beginnend mit dem runden . Ungewöhnliche gültige Antworten haben eine bessere Chance, einzigartig zu sein.",
+    "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "Spieler 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. Der nächste Spieler antwortet unabhängig. Vergleichen Sie doppelte Antworten, wenn die Runde gepunktet wird: Ein anderer Spieler kann den Punkt kosten. Wertung für Runde 1 · J.",
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Spieler 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Leere Antworten zählen nichts."
    },
    "client_strings": {
     "turn_player": "Spieler {n} antwortet",
@@ -5094,7 +5106,11 @@
     "Type one answer per category and submit all six at once. Empty answers score nothing.": "Digite uma resposta por categoria e envie as seis de uma vez. Respostas vazias não valem nada.",
     "Scoring": "Pontuação",
     "An answer scores 1 point when its first word starts with the letter and nobody else gave the same answer.": "Uma resposta vale 1 ponto quando sua primeira palavra começa com a letra e ninguém mais deu a mesma resposta.",
-    "Use each answer only once per round. Choose answers that fit their categories.": "Use cada resposta apenas uma vez por rodada. Escolha respostas que se encaixem nas categorias."
+    "Use each answer only once per round. Choose answers that fit their categories.": "Use cada resposta apenas uma vez por rodada. Escolha respostas que se encaixem nas categorias.",
+    "Most points after three rounds wins.": "Mais pontos após três rodadas vence.",
+    "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "Jogador 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Preencha cada categoria com uma resposta começando com a carta redonda. As respostas válidas incomum têm uma melhor chance de ser único.",
+    "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "Jogador 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. O próximo jogador responde independentemente. Compare respostas duplicadas quando a rodada é marcada: igualar outro jogador pode custar o ponto. Pontos da rodada 1 · J.",
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "Jogador 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Respostas vazias não valem nada."
    },
    "client_strings": {
     "turn_player": "Jogador {n} responde",
@@ -5164,7 +5180,11 @@
     "Type one answer per category and submit all six at once. Empty answers score nothing.": "每个类别输入一个答案，一次提交全部六个。空答案不得分。",
     "Scoring": "计分",
     "An answer scores 1 point when its first word starts with the letter and nobody else gave the same answer.": "当答案的第一个词以该字母开头且无人给出相同答案时，该答案得1分。",
-    "Use each answer only once per round. Choose answers that fit their categories.": "每个答案每轮只能使用一次。请填写符合类别的答案。"
+    "Use each answer only once per round. Choose answers that fit their categories.": "每个答案每轮只能使用一次。请填写符合类别的答案。",
+    "Most points after three rounds wins.": "三轮后分数最高者获胜。",
+    "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "玩家 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. 以该回合字母开始的答案填充每个类别。 异常有效的答案更有可能成为独一无二的答案。",
+    "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "玩家 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. 下一个玩家独立回答。 当回合得分时比较重复的答案: 匹配另一个玩家可以计算点 。 第 1 轮得分 · J.",
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "玩家 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. 空答案不得分。"
    },
    "client_strings": {
     "turn_player": "玩家{n}作答",
@@ -5234,7 +5254,11 @@
     "Type one answer per category and submit all six at once. Empty answers score nothing.": "हर श्रेणी के लिए एक उत्तर लिखें और सभी छह एक साथ भेजें। खाली उत्तरों का कोई अंक नहीं।",
     "Scoring": "स्कोरिंग",
     "An answer scores 1 point when its first word starts with the letter and nobody else gave the same answer.": "उत्तर को 1 अंक तब मिलता है जब उसका पहला शब्द अक्षर से शुरू हो और किसी और ने वही उत्तर न दिया हो।",
-    "Use each answer only once per round. Choose answers that fit their categories.": "एक राउंड में हर जवाब केवल एक बार इस्तेमाल करें। श्रेणियों से मेल खाने वाले जवाब चुनें।"
+    "Use each answer only once per round. Choose answers that fit their categories.": "एक राउंड में हर जवाब केवल एक बार इस्तेमाल करें। श्रेणियों से मेल खाने वाले जवाब चुनें।",
+    "Most points after three rounds wins.": "तीन राउंड के बाद सबसे अधिक अंक जीतते हैं।",
+    "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "खिलाड़ी 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. हर वर्ग को एक साथ मिलकर एक साथ एक साथ मिलकर भरें ।",
+    "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "खिलाड़ी 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. अगला खिलाड़ी स्वतंत्र रूप से उत्तर देता है. जब दौर अंक रखे हों तो दोहरे उत्तरों की तुलना करें: अन्य खिलाड़ी से जोड़ना बिंदु को ख़र्च करेगा. राउंड 1 के अंक · J.",
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "खिलाड़ी 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. खाली उत्तरों का कोई अंक नहीं।"
    },
    "client_strings": {
     "turn_player": "खिलाड़ी {n} उत्तर दे",
@@ -5304,7 +5328,11 @@
     "Type one answer per category and submit all six at once. Empty answers score nothing.": "اكتب إجابة واحدة لكل فئة وأرسل الست دفعة واحدة. الإجابات الفارغة لا تسجل شيئًا.",
     "Scoring": "التسجيل",
     "An answer scores 1 point when its first word starts with the letter and nobody else gave the same answer.": "تسجل الإجابة نقطة واحدة عندما تبدأ كلمتها الأولى بالحرف ولم يعطِ أحد آخر الإجابة نفسها.",
-    "Use each answer only once per round. Choose answers that fit their categories.": "استخدم كل إجابة مرة واحدة في الجولة. اختر إجابات تناسب فئاتها."
+    "Use each answer only once per round. Choose answers that fit their categories.": "استخدم كل إجابة مرة واحدة في الجولة. اختر إجابات تناسب فئاتها.",
+    "Most points after three rounds wins.": "الأعلى نقاطًا بعد ثلاث جولات يفوز.",
+    "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.": "اللاعب 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. املأ كل فئة بإجابة تبدأ بحرف الجولة. الإجابات الصالحة غير العادية لديها فرصة أفضل لتكون فريدة من نوعها.",
+    "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.": "اللاعب 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. اللاعب التالي يجيب بشكل مستقل. قارن الإجابات المكررة عندما يتم تسجيل الجولة: مطابقة لاعب آخر يمكن أن تكلف النقطة. نقاط الجولة 1 · J.",
+    "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.": "اللاعب 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. الإجابات الفارغة لا تسجل شيئًا."
    },
    "client_strings": {
     "turn_player": "اللاعب {n} يجيب",
@@ -5362,5 +5390,54 @@
     "category_superhero": "بطل خارق"
    }
   }
+ },
+ "walkthrough": {
+  "steps": [
+   {
+    "text": "Most points after three rounds wins."
+   },
+   {
+    "text": "Player 1 · “Japanese New Year / journalist / Jessica Jones / Java Sea / Jurassic Park / Jordan”. Fill each category with an answer beginning with the round’s letter. Unusual valid answers have a better chance of being unique.",
+    "move": {
+     "type": "answer",
+     "answers": [
+      "Japanese New Year",
+      "journalist",
+      "Jessica Jones",
+      "Java Sea",
+      "Jurassic Park",
+      "Jordan"
+     ]
+    }
+   },
+   {
+    "text": "Player 2 · “Juneteenth / judge / Jubilee / Java Sea / Jaws / James”. The next player answers independently. Compare duplicate answers when the round is scored: matching another player can cost the point. Round 1 scores · J.",
+    "move": {
+     "type": "answer",
+     "answers": [
+      "Juneteenth",
+      "judge",
+      "Jubilee",
+      "Java Sea",
+      "Jaws",
+      "James"
+     ]
+    }
+   },
+   {
+    "text": "Player 1 · “finger / flat white / Frida Kahlo / feijoa / fir / finger puppet”. Empty answers score nothing.",
+    "move": {
+     "type": "answer",
+     "answers": [
+      "finger",
+      "flat white",
+      "Frida Kahlo",
+      "feijoa",
+      "fir",
+      "finger puppet"
+     ]
+    }
+   }
+  ]
  }
 }

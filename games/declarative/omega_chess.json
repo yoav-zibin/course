@@ -4470,7 +4470,14 @@
       "game_ui_rules": "يبدأ الأبيض. المس قطعة عليها علامة ثم مربعًا مميزًا. اختر قطعة جديدة عند ترقية البيدق. تبيّن الرقعة النقلة الأخيرة وأي ملك في كش.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "شطرنج أوميغا يكبّر اللوحة إلى 10 في 10 مع أربع خانات ساحر إضافية خارج الزوايا, ويضيف قطعتين خياليتين: البطل والساحر. يقود لاعبان جيوشًا كاملة على لوحة 10 في 10 ذات خانات متناوبة."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "شطرنج أوميغا يكبّر اللوحة إلى 10 في 10 مع أربع خانات ساحر إضافية خارج الزوايا, ويضيف قطعتين خياليتين: البطل والساحر. يقود لاعبان جيوشًا كاملة على لوحة 10 في 10 ذات خانات متناوبة.",
+        "Checkmate the opposing king. The large board includes special corner squares used by the wizards.": "كش ملك الملك الخصم. يتضمن المجلس الكبير مربعات الزاوية الخاصة المستخدمة من قبل المعالجات.",
+        "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "جلب قطعة بيضاء من i1 إلى i2. فإنه يترك رتبة الظهر ويخلق مساحة لقطعة أخرى لتطوير.",
+        "Black advances from c8 to c6, claiming space toward the middle.": "الأسود يتقدم من c8 إلى c6، مدعيا الفضاء نحو الوسط.",
+        "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "الأبيض يتطور من c1 إلى c2. على هذا المجلس واسعة، عدة قطع تحتاج إلى ترك المربعات البداية قبل أن يتمكنوا من التعاون.",
+        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "تقدم الأسود على ملف g. تحقق من مدى وصول كل من القطع العادية والخاصة على اللوحة المتضخمة.",
+        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "الأبيض يتحرك من a1 إلى a2. اللعبة لديها أيضا مربعات وراء الزوايا الظاهرة. مشاهدة الخطوة السوداء التالية.",
+        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "يقفز الأسود من مربع المعالج w4 إلى a7. يمكن للمعالج دخول اللوحة الرئيسية بقفزة مختلفة من الفارس."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4512,7 +4519,14 @@
       "game_ui_rules": "Weiß beginnt. Tippe auf eine markierte Figur und dann auf ein hervorgehobenes Feld. Wähle bei der Bauernumwandlung eine neue Figur. Das Brett zeigt den letzten Zug und einen König im Schach an.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "Omega-Schach vergrößert das Brett auf 10 mal 10 mit vier zusätzlichen Zaubererfeldern außerhalb der Ecken und fügt zwei Feenfiguren hinzu: den Champion und den Zauberer. Zwei Spieler befehligen volle Armeen auf einem 10-mal-10-Brett mit abwechselnden Feldern."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "Omega-Schach vergrößert das Brett auf 10 mal 10 mit vier zusätzlichen Zaubererfeldern außerhalb der Ecken und fügt zwei Feenfiguren hinzu: den Champion und den Zauberer. Zwei Spieler befehligen volle Armeen auf einem 10-mal-10-Brett mit abwechselnden Feldern.",
+        "Checkmate the opposing king. The large board includes special corner squares used by the wizards.": "Schachmat der gegnerische König. Das große Brett enthält spezielle Eckquadrate, die von den Zauberern verwendet werden.",
+        "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "Bringen Sie das weiße Stück von i1 zu i2. Es verlässt den hinteren Rank und schafft Raum für ein anderes Stück zu entwickeln.",
+        "Black advances from c8 to c6, claiming space toward the middle.": "Schwarz rückt von c8 bis c6 vor, indem er Raum in die Mitte beansprucht.",
+        "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "Weiß entwickelt sich von c1 bis c2. Auf diesem breiten Brett müssen mehrere Stücke ihre Ausgangsplätze verlassen, bevor sie kooperieren können.",
+        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "Schwarz geht auf die g-Datei. Überprüfen Sie die Reichweite sowohl von gewöhnlichen als auch von speziellen Stücken auf der vergrößerten Platte.",
+        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "Weiß bewegt sich von a1 zu a2. Das Spiel hat auch Quadrate jenseits der scheinbaren Ecken; beobachten Sie den nächsten schwarzen Zug.",
+        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "Schwarz springt vom Zauberer Quadrat w4 bis a7. Ein Zauberer kann mit einem anderen Sprung als ein Ritter in das Hauptbrett eintreten."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4554,7 +4568,14 @@
       "game_ui_rules": "Las blancas empiezan. Toca una pieza marcada y luego una casilla resaltada. Elige una nueva pieza al coronar un peón. El tablero marca la última jugada y el rey en jaque.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "El ajedrez omega agranda el tablero a 10 por 10 con cuatro casillas de mago extra fuera de las esquinas, y añade dos piezas mágicas: el campeón y el mago. Dos jugadores comandan ejércitos completos en un tablero de 10 por 10 de casillas alternas."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "El ajedrez omega agranda el tablero a 10 por 10 con cuatro casillas de mago extra fuera de las esquinas, y añade dos piezas mágicas: el campeón y el mago. Dos jugadores comandan ejércitos completos en un tablero de 10 por 10 de casillas alternas.",
+        "Checkmate the opposing king. The large board includes special corner squares used by the wizards.": "Jaque mate el rey contrario. La tabla grande incluye cuadrados especiales de esquina utilizados por los magos.",
+        "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "Llevar la pieza blanca de i1 a i2. Deja el rango de atrás y crea espacio para que otra pieza se desarrolle.",
+        "Black advances from c8 to c6, claiming space toward the middle.": "Los avances negros de c8 a c6, reclamando espacio hacia el medio.",
+        "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "White se desarrolla de c1 a c2. En esta amplia tabla, varias piezas necesitan dejar sus cuadrados de partida antes de que puedan cooperar.",
+        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "Avances negros en el archivo g. Compruebe el alcance de las piezas ordinarias y especiales en el tablero ampliado.",
+        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "Blanco se mueve de a1 a a2. El juego también tiene cuadrados más allá de las esquinas aparentes; ver el siguiente movimiento negro.",
+        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "Saltos negros desde el cuadrado w4 a a7. Un mago puede entrar en el tablero principal con un salto diferente de un caballero."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4596,7 +4617,14 @@
       "game_ui_rules": "Les blancs commencent. Touchez une pièce marquée puis une case surlignée. Choisissez une nouvelle pièce lors de la promotion d’un pion. Le plateau indique le dernier coup et tout roi en échec.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "Les échecs oméga agrandissent le plateau à 10 sur 10 avec quatre cases sorcier supplémentaires hors des coins, et ajoutent deux pièces féeriques : le champion et le sorcier. Deux joueurs commandent des armées complètes sur un plateau de 10 sur 10 aux cases alternées."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "Les échecs oméga agrandissent le plateau à 10 sur 10 avec quatre cases sorcier supplémentaires hors des coins, et ajoutent deux pièces féeriques : le champion et le sorcier. Deux joueurs commandent des armées complètes sur un plateau de 10 sur 10 aux cases alternées.",
+        "Checkmate the opposing king. The large board includes special corner squares used by the wizards.": "Vérifiez le roi adverse. La grande planche comprend des carrés d'angle spéciaux utilisés par les magiciens.",
+        "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "Apportez la pièce blanche de i1 à i2. Elle laisse le rang arrière et crée de la place pour une autre pièce à développer.",
+        "Black advances from c8 to c6, claiming space toward the middle.": "Les avances noires de c8 à c6, revendiquant de l'espace vers le milieu.",
+        "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "Le blanc se développe de c1 à c2. Sur cette large planche, plusieurs pièces doivent laisser leurs carrés de départ avant de pouvoir coopérer.",
+        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "Les avancées noires sur le fichier g. Vérifiez la portée des pièces ordinaires et spéciales sur la planche agrandie.",
+        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "Le blanc se déplace de a1 à a2. Le jeu a aussi des carrés au-delà des coins apparents; regardez le prochain mouvement noir.",
+        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "Des sauts noirs du carré de l'assistant w4 à a7. Un magicien peut entrer dans la planche principale avec un saut différent d'un chevalier."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4638,7 +4666,14 @@
       "game_ui_rules": "सफ़ेद पहले चलता है। निशान वाले मोहरे पर, फिर चमकते खाने पर टैप करें। प्यादे के प्रमोशन पर नया मोहरा चुनें। बोर्ड पिछली चाल और शह में पड़े बादशाह को दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "ओमेगा शतरंज बोर्ड को कोनों के बाहर चार अतिरिक्त विज़ार्ड घरों के साथ 10 गुणा 10 तक बड़ा करता है, और दो परी मोहरे जोड़ता है: चैंपियन और विज़ार्ड। दो खिलाड़ी 10 गुणा 10 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "ओमेगा शतरंज बोर्ड को कोनों के बाहर चार अतिरिक्त विज़ार्ड घरों के साथ 10 गुणा 10 तक बड़ा करता है, और दो परी मोहरे जोड़ता है: चैंपियन और विज़ार्ड। दो खिलाड़ी 10 गुणा 10 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the opposing king. The large board includes special corner squares used by the wizards.": "विरोधी राजा को जांचिए ।",
+        "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "I1 से आई2 तक सफेद टुकड़ा लाओ. यह पीठ किनारा छोड़कर दूसरे टुकड़े के लिए कमरे बनाता है.",
+        "Black advances from c8 to c6, claiming space toward the middle.": "ब्लैक प्रेस से लेकर सी.6 तक की घटनाएँ",
+        "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "इस विस्तृत बोर्ड पर कई टुकड़ों को अपने प्रारंभ वर्ग को सहयोग देने से पहले छोड़ देना ज़रूरी है ।",
+        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "g-file पर कालाप्रयोगक. विस्तृत बोर्ड पर दोनों साधारण और विशेष टुकड़े की पहुँच की जाँच करें.",
+        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "एक1 से एक सफेद चाल. खेल के पास भी परोक्ष दृश्य के बाहर होता है; अगला काला चाल देखने वाला.",
+        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "जादूगर वर्ग w4 से 74 कूदता है. एक जादूगर मुख्य बोर्ड में प्रवेश कर सकता है एक अलग घोड़े से एक अलग चाल."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4680,7 +4715,14 @@
       "game_ui_rules": "As brancas começam. Toque numa peça marcada e depois numa casa destacada. Escolha uma nova peça quando um peão for promovido. O tabuleiro destaca a última jogada e o rei em xeque.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "O xadrez ómega amplia o tabuleiro para 10 por 10 com quatro casas de mago extra fora dos cantos, e acrescenta duas peças mágicas: o campeão e o mago. Dois jogadores comandam exércitos completos num tabuleiro de 10 por 10 de casas alternadas."
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "O xadrez ómega amplia o tabuleiro para 10 por 10 com quatro casas de mago extra fora dos cantos, e acrescenta duas peças mágicas: o campeão e o mago. Dois jogadores comandam exércitos completos num tabuleiro de 10 por 10 de casas alternadas.",
+        "Checkmate the opposing king. The large board includes special corner squares used by the wizards.": "O painel grande inclui quadrados especiais de canto usados pelos magos.",
+        "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "Traga a peça branca de i1 para i2. Deixa a posição de trás e cria espaço para outra peça para desenvolver.",
+        "Black advances from c8 to c6, claiming space toward the middle.": "Preto avança de c8 para c6, reivindicando espaço para o meio.",
+        "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "Branco desenvolve-se de c1 a c2. Nesta placa larga, várias peças precisam deixar seus quadrados de partida antes de poderem cooperar.",
+        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "Preto avança no arquivo g. Verifique o alcance de peças comuns e especiais na placa ampliada.",
+        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "White move de a1 para a2. O jogo também tem quadrados além dos cantos aparentes; assista ao próximo movimento preto.",
+        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "Saltos pretos do quadrado do mago w4 para a7. Um mago pode entrar na placa principal com um salto diferente de um cavaleiro."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4722,7 +4764,14 @@
       "game_ui_rules": "白方先走。先点击带标记的棋子，再点击高亮格。兵升变时请选择新棋子。棋盘标记上一步和被将军的王。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "欧米茄棋将棋盘扩大到 10 乘 10,并在四角外侧增加四个巫师格,还加入两种神话棋子:勇士和巫师。 两名玩家在 10 乘 10 的黑白相间棋盘上指挥完整的军队。"
+        "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "欧米茄棋将棋盘扩大到 10 乘 10,并在四角外侧增加四个巫师格,还加入两种神话棋子:勇士和巫师。 两名玩家在 10 乘 10 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the opposing king. The large board includes special corner squares used by the wizards.": "检查对立国王。大板包括巫师使用的特殊角方形。",
+        "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.": "将白片从i1带到i2, 留下后排, 为另一片开发创造空间 。",
+        "Black advances from c8 to c6, claiming space toward the middle.": "黑色的从C8到C6, 向中间移动空间。",
+        "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.": "白色从C1发展到C2. 在这个宽板上 几个碎片需要离开起点方块才能合作",
+        "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.": "黑进G文件。 检查扩大版面上的普通和特殊部件的覆盖范围 。",
+        "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.": "白从 a1 移动到 a2 。 游戏还有明显角以外的方形; 注意下一条黑移动 。",
+        "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.": "黑跳从巫师广场 w4 跳到 a7 。 巫师可以进入主板, 与骑士的跳出不同。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4758,5 +4807,60 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-omega_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-omega_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king. The large board includes special corner squares used by the wizards."
+      },
+      {
+        "text": "Bring the white piece from i1 to i2. It leaves the back rank and creates room for another piece to develop.",
+        "move": {
+          "from": 117,
+          "to": 105,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black advances from c8 to c6, claiming space toward the middle.",
+        "move": {
+          "from": 27,
+          "to": 51,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White develops from c1 to c2. On this wide board, several pieces need to leave their starting squares before they can cooperate.",
+        "move": {
+          "from": 111,
+          "to": 99,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black advances on the g-file. Check the reach of both ordinary and special pieces on the enlarged board.",
+        "move": {
+          "from": 31,
+          "to": 43,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White moves from a1 to a2. The game also has squares beyond the apparent corners; watch the next black move.",
+        "move": {
+          "from": 109,
+          "to": 97,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black jumps from the wizard square w4 to a7. A wizard can enter the main board with a different leap from a knight's.",
+        "move": {
+          "from": 0,
+          "to": 37,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

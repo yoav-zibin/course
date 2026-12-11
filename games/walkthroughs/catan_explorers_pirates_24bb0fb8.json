@@ -1,0 +1,91 @@
+{
+  "game_id": "24bb0fb8-c1f2-488f-ad44-0f25dcabae64",
+  "name": "Catan: Explorers & Pirates",
+  "server_code_sha256": "54706d8bdb49cc971b07313957edffc376e6b8b4310a246575819554027f64e5",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "First to 10 points wins."
+      },
+      {
+        "text": "Player 1 · Roll the dice. Roll to produce resources on matching hexes. Settlements and cities earn from their neighbors even on someone else’s turn.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 1. Spend one wood, one brick, one sheep and one wheat on a settlement. Besides its point, it creates a new place to collect resources. Score 3 · 2.",
+        "move": {
+          "action": "build",
+          "kind": "settlement",
+          "spot": 10
+        }
+      },
+      {
+        "text": "Player 2 · Roll the dice. The game ends after 50 turns if nobody reaches 10 points.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Player 2 · Explore: 1 wood → Sea hex 2 · Explore: 1 wood. Play on 1 island and 2 sea hexes with 2 to 4 players. Score 3 · 3.",
+        "move": {
+          "action": "build",
+          "kind": "explore",
+          "sea": 1
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "First to 10 points wins.": "أول من يبلغ 10 نقاط يفوز.",
+      "Player 1 · Roll the dice. Roll to produce resources on matching hexes. Settlements and cities earn from their neighbors even on someone else’s turn.": "اللاعب 1 · ارمِ النرد. إن المستوطنات والمدن تكسب من جيرانها حتى عندما يتناوب عليها شخص آخر.",
+      "Player 1. Spend one wood, one brick, one sheep and one wheat on a settlement. Besides its point, it creates a new place to collect resources. Score 3 · 2.": "اللاعب 1. تنفق خشب واحد، لبنة واحدة، خروف واحد والقمح واحد على مستوطنة. إلى جانب وجهة نظر، فإنه يخلق مكانا جديدا لجمع الموارد. النتيجة 3 · 2.",
+      "Player 2 · Roll the dice. The game ends after 50 turns if nobody reaches 10 points.": "اللاعب 2 · ارمِ النرد. تنتهي اللعبة بعد 50 دورًا إذا لم يبلغ أحد 10 نقاط.",
+      "Player 2 · Explore: 1 wood → Sea hex 2 · Explore: 1 wood. Play on 1 island and 2 sea hexes with 2 to 4 players. Score 3 · 3.": "اللاعب 2 · الاستكشاف: 1 خشب → الخلية البحرية 2 · الاستكشاف: 1 خشب. العب على جزيرة واحدة وخليتين بحريتين مع لاعبين إلى 4 لاعبين. النتيجة 3 · 3."
+    },
+    "de": {
+      "First to 10 points wins.": "Wer zuerst 10 Punkte hat, gewinnt.",
+      "Player 1 · Roll the dice. Roll to produce resources on matching hexes. Settlements and cities earn from their neighbors even on someone else’s turn.": "Spieler 1 · Würfeln. Rollen Sie, um Ressourcen auf passenden Hexen zu produzieren. Siedlungen und Städte verdienen von ihren Nachbarn sogar auf jemand anderes drehen.",
+      "Player 1. Spend one wood, one brick, one sheep and one wheat on a settlement. Besides its point, it creates a new place to collect resources. Score 3 · 2.": "Spieler 1. Verbringen Sie ein Holz, ein Ziegel, ein Schaf und ein Weizen auf einer Siedlung. Neben seinem Punkt, schafft es einen neuen Ort, um Ressourcen zu sammeln. Punktestand 3 · 2.",
+      "Player 2 · Roll the dice. The game ends after 50 turns if nobody reaches 10 points.": "Spieler 2 · Würfeln. Das Spiel endet nach 50 Zügen, wenn niemand 10 Punkte erreicht.",
+      "Player 2 · Explore: 1 wood → Sea hex 2 · Explore: 1 wood. Play on 1 island and 2 sea hexes with 2 to 4 players. Score 3 · 3.": "Spieler 2 · Erkunden: 1 Holz → Seefeld 2 · Erkunden: 1 Holz. Spielt auf 1 Insel und 2 Seefeldern mit 2 bis 4 Spielern. Punktestand 3 · 3."
+    },
+    "es": {
+      "First to 10 points wins.": "Gana quien llegue primero a 10 puntos.",
+      "Player 1 · Roll the dice. Roll to produce resources on matching hexes. Settlements and cities earn from their neighbors even on someone else’s turn.": "Jugador 1 · Tirar los dados. Rodar para producir recursos en hexáceas que coincidan. Asentamientos y ciudades ganan de sus vecinos incluso en el turno de alguien más.",
+      "Player 1. Spend one wood, one brick, one sheep and one wheat on a settlement. Besides its point, it creates a new place to collect resources. Score 3 · 2.": "Jugador 1. Gasta una madera, un ladrillo, una oveja y un trigo en un asentamiento. Además de su punto, crea un nuevo lugar para recoger recursos. Puntuación 3 · 2.",
+      "Player 2 · Roll the dice. The game ends after 50 turns if nobody reaches 10 points.": "Jugador 2 · Tirar los dados. La partida termina tras 50 turnos si nadie llega a 10 puntos.",
+      "Player 2 · Explore: 1 wood → Sea hex 2 · Explore: 1 wood. Play on 1 island and 2 sea hexes with 2 to 4 players. Score 3 · 3.": "Jugador 2 · Explorar: 1 madera → Casilla marina 2 · Explorar: 1 madera. Juega en 1 isla y 2 casillas marinas con 2 a 4 jugadores. Puntuación 3 · 3."
+    },
+    "fr": {
+      "First to 10 points wins.": "Le premier à 10 points gagne.",
+      "Player 1 · Roll the dice. Roll to produce resources on matching hexes. Settlements and cities earn from their neighbors even on someone else’s turn.": "Joueur 1 · Lancer les dés. Roulez pour produire des ressources sur les hexes correspondants. Les colonies et les villes gagnent de leurs voisins même sur quelqu'un d'autre.",
+      "Player 1. Spend one wood, one brick, one sheep and one wheat on a settlement. Besides its point, it creates a new place to collect resources. Score 3 · 2.": "Joueur 1. Dépensez un bois, une brique, un mouton et un blé sur un établissement. Outre son point, il crée un nouvel endroit pour recueillir des ressources. Score 3 · 2.",
+      "Player 2 · Roll the dice. The game ends after 50 turns if nobody reaches 10 points.": "Joueur 2 · Lancer les dés. La partie se termine après 50 tours si personne n'atteint 10 points.",
+      "Player 2 · Explore: 1 wood → Sea hex 2 · Explore: 1 wood. Play on 1 island and 2 sea hexes with 2 to 4 players. Score 3 · 3.": "Joueur 2 · Explorer : 1 bois → Case maritime 2 · Explorer : 1 bois. Jouez sur 1 île et 2 cases maritimes avec 2 à 4 joueurs. Score 3 · 3."
+    },
+    "hi": {
+      "First to 10 points wins.": "पहले 10 अंक पाने वाला जीतता है।",
+      "Player 1 · Roll the dice. Roll to produce resources on matching hexes. Settlements and cities earn from their neighbors even on someone else’s turn.": "खिलाड़ी 1 · पासे फेंकें. अपने पड़ोसियों से मिलनेवाले माल और शहर दूसरे लोगों की भी मदद करते हैं ।",
+      "Player 1. Spend one wood, one brick, one sheep and one wheat on a settlement. Besides its point, it creates a new place to collect resources. Score 3 · 2.": "खिलाड़ी 1. एक लकड़ी, एक ईंट, एक भेड़ और एक गेहूँ को एक बस्ती में ख़र्च करते हैं । स्कोर 3 · 2.",
+      "Player 2 · Roll the dice. The game ends after 50 turns if nobody reaches 10 points.": "खिलाड़ी 2 · पासे फेंकें. 50 बारी के बाद भी कोई 10 अंक न पाए तो खेल समाप्त हो जाता है।",
+      "Player 2 · Explore: 1 wood → Sea hex 2 · Explore: 1 wood. Play on 1 island and 2 sea hexes with 2 to 4 players. Score 3 · 3.": "खिलाड़ी 2 · अन्वेषण: 1 लकड़ी → समुद्री षट्भुज 2 · अन्वेषण: 1 लकड़ी. 1 द्वीप और 2 समुद्री षट्भुजों पर 2 से 4 खिलाड़ियों के साथ खेलें। स्कोर 3 · 3."
+    },
+    "pt": {
+      "First to 10 points wins.": "Quem chegar primeiro a 10 pontos vence.",
+      "Player 1 · Roll the dice. Roll to produce resources on matching hexes. Settlements and cities earn from their neighbors even on someone else’s turn.": "Jogador 1 · Rolar os dados. Role para produzir recursos em hexades que combinam. Os estabelecimentos e cidades ganham de seus vizinhos mesmo em outra pessoa virar.",
+      "Player 1. Spend one wood, one brick, one sheep and one wheat on a settlement. Besides its point, it creates a new place to collect resources. Score 3 · 2.": "Jogador 1. Gaste uma madeira, um tijolo, uma ovelha e um trigo em um assentamento. Além do seu ponto, cria um novo lugar para coletar recursos. Pontuação 3 · 2.",
+      "Player 2 · Roll the dice. The game ends after 50 turns if nobody reaches 10 points.": "Jogador 2 · Rolar os dados. O jogo termina após 50 turnos se ninguém chegar a 10 pontos.",
+      "Player 2 · Explore: 1 wood → Sea hex 2 · Explore: 1 wood. Play on 1 island and 2 sea hexes with 2 to 4 players. Score 3 · 3.": "Jogador 2 · Explorar: 1 madeira → Hexágono marítimo 2 · Explorar: 1 madeira. Jogue em 1 ilha e 2 hexágonos marítimos com 2 a 4 jogadores. Pontuação 3 · 3."
+    },
+    "zh": {
+      "First to 10 points wins.": "率先达到 10 分者获胜。",
+      "Player 1 · Roll the dice. Roll to produce resources on matching hexes. Settlements and cities earn from their neighbors even on someone else’s turn.": "玩家 1 · 掷骰子. 城市和住区的市场也从邻居那里获得收入,甚至可以靠别人的帮助。",
+      "Player 1. Spend one wood, one brick, one sheep and one wheat on a settlement. Besides its point, it creates a new place to collect resources. Score 3 · 2.": "玩家 1 · 村庄：1 木材，1 砖块，1 羊毛，1 小麦 → 点 11，六边形 12 · 村庄：1 木材，1 砖块，1 羊毛，1 小麦. 在一个定居点上花掉一木一砖、一绵羊和一小麦,除了它的观点以外,它创造了一个新的地点来收集资源。 得分 3 · 2.",
+      "Player 2 · Roll the dice. The game ends after 50 turns if nobody reaches 10 points.": "玩家 2 · 掷骰子. 如果 50 回合后无人达到 10 分，游戏结束。",
+      "Player 2 · Explore: 1 wood → Sea hex 2 · Explore: 1 wood. Play on 1 island and 2 sea hexes with 2 to 4 players. Score 3 · 3.": "玩家 2 · 探索：1 木材 → 海洋六边形 2 · 探索：1 木材. 在 1 座岛屿和 2 个海洋六边形上进行，2 至 4 名玩家参加。 得分 3 · 3."
+    }
+  }
+}

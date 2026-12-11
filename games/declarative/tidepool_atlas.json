@@ -3721,7 +3721,13 @@
       "game_logic_rules": "استكشف سبع جولات. ضع قطعة ملاصقة وخذ عينة لكل حافة متطابقة. الأحفورة بنقطة والعينة الفارغة تمنح الراية والاختيار الأول. تسمح الفوهات بمقارنة عينتين سرًا.",
       "game_ui_rules": "اختر من يبدأ وما إذا كنت ستستخدم الفتحات العميقة، ثم أكّد الإعداد وأبحر. اختر قطعة ووجّهها بسهم واضغط على حلقة لوضع النصف الأول. يشير السهم إلى النصف الثاني. تبيّن الأرقام على الحلقات عدد الحواف المتطابقة. اختر حافة مرقمة إذا تعددت الحواف ثم اختر عينة. عند فتحة عميقة افحص عينتين واحتفظ بواحدة وأعد الأخرى. يشير العلم إلى أول لاعب في المسح التالي ويمنح نقطة. العينات الفارغة تحسم التعادل.",
       "tutorial_strings": {
-        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "استكشف سبع جولات. ضع قطعة ملاصقة وخذ عينة لكل حافة متطابقة. الأحفورة بنقطة والعينة الفارغة تمنح الراية والاختيار الأول. تسمح الفوهات بمقارنة عينتين سرًا."
+        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "استكشف سبع جولات. ضع قطعة ملاصقة وخذ عينة لكل حافة متطابقة. الأحفورة بنقطة والعينة الفارغة تمنح الراية والاختيار الأول. تسمح الفوهات بمقارنة عينتين سرًا.",
+        "Build a reef whose connected habitats and discoveries score well at the end.": "بناء الشعاب المرجانية التي الموائل المتصلة والاكتشافات يسجل جيدا في النهاية.",
+        "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "أكّد الإعداد. اختر الإعداد الأساسي بحيث يركز المثال الأول على بلاط الشعاب المرجانية.",
+        "Set sail. Start the expedition. The market now shows which tiles can be taken.": "أبحر. ابدأوا الرحلة، السوق الآن يُظهر أي البلاطات يمكن أن تؤخذ",
+        "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "اختر قطعة شعاب · ✦ | ●. خذ بلاط من السوق لإضافة إلى الشعاب المرجانية الخاصة بك.",
+        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "ضع قطعة الشعاب → · 4, 2 · حواف متطابقة 1. ضعها مقابل الشعاب المرجانية الموجودة. اتجاهها مهم لكيفية اتصال الموائل.",
+        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "اجمع العينات · 15 ?. ارسم من الحافة المتاحة لحل الموضع قبل اختيار البلاط التالي."
       },
       "client_strings": {
         "choose": "قارن العينات",
@@ -3768,7 +3774,13 @@
       "game_logic_rules": "Erkunde sieben Runden. Lege angrenzende Riffteile. Jede passende Kante bringt eine Probe. Fossilien zählen einen Punkt. Leere Proben bringen die Flagge und die erste Wahl. An Quellen darfst du zwei Proben verdeckt vergleichen.",
       "game_ui_rules": "Bestimme, wer beginnt und ob ihr mit Tiefseequellen spielt. Bestätige den Aufbau und starte die Expedition. Wähle ein Plättchen, richte es mit einem Pfeil aus und tippe auf einen Ring, um die erste Hälfte zu legen. Der Pfeil zeigt zur zweiten Hälfte. Die Zahlen zeigen passende Kanten. Wähle bei mehreren Kanten eine Nummer und ziehe eine Probe. An einer Tiefseequelle prüfst du zwei Proben, behältst eine und legst die andere zurück. Die Flagge zeigt, wer die nächste Runde beginnt, und zählt einen Punkt. Leere Proben entscheiden bei Gleichstand.",
       "tutorial_strings": {
-        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "Erkunde sieben Runden. Lege angrenzende Riffteile. Jede passende Kante bringt eine Probe. Fossilien zählen einen Punkt. Leere Proben bringen die Flagge und die erste Wahl. An Quellen darfst du zwei Proben verdeckt vergleichen."
+        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "Erkunde sieben Runden. Lege angrenzende Riffteile. Jede passende Kante bringt eine Probe. Fossilien zählen einen Punkt. Leere Proben bringen die Flagge und die erste Wahl. An Quellen darfst du zwei Proben verdeckt vergleichen.",
+        "Build a reef whose connected habitats and discoveries score well at the end.": "Bauen Sie ein Riff, dessen verbundene Lebensräume und Entdeckungen am Ende gut punkten.",
+        "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "Aufbau bestätigen. Wählen Sie die Grundeinstellung, so dass das erste Beispiel konzentriert sich auf die Rifffliesen.",
+        "Set sail. Start the expedition. The market now shows which tiles can be taken.": "Ablegen. Starten Sie die Expedition. Der Markt zeigt nun, welche Fliesen genommen werden können.",
+        "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "Riffteil wählen · ✦ | ●. Nehmen Sie eine Fliese vom Markt, um Ihr eigenes Riff hinzuzufügen.",
+        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "Riffteil legen → · 4, 2 · Passende Kanten 1. Stellen Sie es an das vorhandene Riff. Seine Ausrichtung ist wichtig, wie Lebensräume sich verbinden.",
+        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "Proben sammeln · 15 ?. Ziehen Sie von der verfügbaren Kante, um die Platzierung zu lösen, bevor die nächste Kachel gewählt wird."
       },
       "client_strings": {
         "choose": "Proben vergleichen",
@@ -3815,7 +3827,13 @@
       "game_logic_rules": "Explora siete rondas. Añade una ficha al arrecife. Cada borde coincidente da una muestra. Un fósil vale un punto y una muestra vacía da la bandera y la primera elección. Con fuentes profundas puedes comparar dos muestras en privado.",
       "game_ui_rules": "Elige quién empieza y si se usan las fuentes profundas. Confirma la preparación e inicia la expedición. Elige una ficha, oriéntala con una flecha y toca un círculo para colocar la primera mitad. La flecha apunta a la segunda mitad. Los números indican cuántos bordes coinciden. Si hay varios bordes, elige uno numerado y luego una muestra. En una fuente profunda, examina dos muestras, guarda una y devuelve la otra. La bandera señala quién empieza la próxima ronda y vale un punto. Las muestras vacías desempatan.",
       "tutorial_strings": {
-        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "Explora siete rondas. Añade una ficha al arrecife. Cada borde coincidente da una muestra. Un fósil vale un punto y una muestra vacía da la bandera y la primera elección. Con fuentes profundas puedes comparar dos muestras en privado."
+        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "Explora siete rondas. Añade una ficha al arrecife. Cada borde coincidente da una muestra. Un fósil vale un punto y una muestra vacía da la bandera y la primera elección. Con fuentes profundas puedes comparar dos muestras en privado.",
+        "Build a reef whose connected habitats and discoveries score well at the end.": "Construye un arrecife cuyos hábitats y descubrimientos conectados tengan una buena puntuación al final.",
+        "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "Confirmar preparación. Elija la configuración básica para que el primer ejemplo se centre en las baldosas de arrecife.",
+        "Set sail. Start the expedition. The market now shows which tiles can be taken.": "Zarpar. El mercado muestra ahora qué azulejos se pueden tomar.",
+        "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "Elige arrecife · ✦ | ●. Tome una baldosa del mercado para añadir a su propio arrecife.",
+        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "Coloca la ficha → · 4, 2 · Bordes iguales 1. Coloque contra el arrecife existente. Su orientación importa para la forma de conectar los hábitats.",
+        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "Recoge muestras · 15 ?. Dibuja desde el borde disponible para resolver la colocación antes de que se elija la siguiente ficha."
       },
       "client_strings": {
         "choose": "Compara muestras",
@@ -3862,7 +3880,13 @@
       "game_logic_rules": "Explorez sept manches. Posez une tuile adjacente. Chaque bord identique donne un échantillon. Un fossile vaut un point. Un échantillon vide donne le drapeau et le premier choix. Les sources permettent de comparer deux échantillons en privé.",
       "game_ui_rules": "Choisissez qui commence et si vous utilisez les sources profondes, confirmez la préparation, puis lancez l’expédition. Choisissez une tuile, orientez-la avec une flèche et touchez un cercle pour poser la première moitié. La flèche indique la seconde moitié. Les chiffres indiquent le nombre de bords identiques. S’il y en a plusieurs, choisissez un bord numéroté, puis un échantillon. À une source profonde, examinez-en deux, gardez-en un et remettez l’autre. Le drapeau indique qui commence la prochaine manche et vaut un point. Les échantillons vides départagent les égalités.",
       "tutorial_strings": {
-        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "Explorez sept manches. Posez une tuile adjacente. Chaque bord identique donne un échantillon. Un fossile vaut un point. Un échantillon vide donne le drapeau et le premier choix. Les sources permettent de comparer deux échantillons en privé."
+        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "Explorez sept manches. Posez une tuile adjacente. Chaque bord identique donne un échantillon. Un fossile vaut un point. Un échantillon vide donne le drapeau et le premier choix. Les sources permettent de comparer deux échantillons en privé.",
+        "Build a reef whose connected habitats and discoveries score well at the end.": "Construire un récif dont les habitats et les découvertes reliés marquent bien à la fin.",
+        "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "Confirmer la préparation. Choisissez la configuration de base pour que le premier exemple se concentre sur les carreaux de récif.",
+        "Set sail. Start the expedition. The market now shows which tiles can be taken.": "Appareiller. Commencez l'expédition. Le marché montre maintenant quelles tuiles peuvent être prises.",
+        "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "Choisir une tuile · ✦ | ●. Prenez une tuile du marché pour ajouter à votre propre récif.",
+        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "Poser la tuile → · 4, 2 · Bords identiques 1. Placez-le contre le récif existant. Son orientation est importante pour la façon dont les habitats se connectent.",
+        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "Prélever · 15 ?. Dessinez à partir du bord disponible pour résoudre le placement avant que la prochaine tuile soit choisie."
       },
       "client_strings": {
         "choose": "Comparer",
@@ -3909,7 +3933,13 @@
       "game_logic_rules": "सात दौर में चट्टान के टुकड़े लगाएँ। हर मिलते किनारे पर नमूना लें। जीवाश्म का एक अंक है। खाली नमूना झंडा और अगली पहली पसंद देता है। झरनों पर दो नमूने निजी तौर पर देखें।",
       "game_ui_rules": "चुनें कि कौन शुरू करेगा और गहरे छिद्र इस्तेमाल होंगे या नहीं। सेटअप की पुष्टि करें और अभियान शुरू करें। एक टाइल चुनें, तीर से दिशा तय करें और पहला आधा घेरा पहले आधे को दिखाता है। घेरे के अंक मेल खाते किनारे बताते हैं। कई किनारे हों तो एक क्रमांकित किनारा चुनें, फिर नमूना चुनें। गहरे छिद्र पर दो नमूने जाँचें, एक रखें और दूसरा लौटाएँ। झंडा अगले सर्वेक्षण के पहले खिलाड़ी को दिखाता है और एक अंक देता है। खाली नमूनों से बराबरी टूटती है।",
       "tutorial_strings": {
-        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "सात दौर में चट्टान के टुकड़े लगाएँ। हर मिलते किनारे पर नमूना लें। जीवाश्म का एक अंक है। खाली नमूना झंडा और अगली पहली पसंद देता है। झरनों पर दो नमूने निजी तौर पर देखें।"
+        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "सात दौर में चट्टान के टुकड़े लगाएँ। हर मिलते किनारे पर नमूना लें। जीवाश्म का एक अंक है। खाली नमूना झंडा और अगली पहली पसंद देता है। झरनों पर दो नमूने निजी तौर पर देखें।",
+        "Build a reef whose connected habitats and discoveries score well at the end.": "एक प्रवाल बनाइए जिसके द्वारा जुड़े हुए वास और खोज - बीन का अंत में अच्छा नतीजा हो ।",
+        "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "सेटअप की पुष्टि करें. मूल सेटअप चुनें ताकि पहले उदाहरण को जलके टाइल पर केंद्रित करता हो.",
+        "Set sail. Start the expedition. The market now shows which tiles can be taken.": "रवाना हों. अभियान शुरू करें. बाजार अब दिखाता है कि टाइलों को कैसे लिया जा सकता है.",
+        "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "चट्टान चुनें · ✦ | ●. बाजार से एक टाइल ले लो अपने खुद के जलल में जोड़ने के लिए.",
+        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "चट्टान रखें → · 4, 2 · मेल खाते किनारे 1. यह मौजूदा जल - शैलों के विरुद्ध रखें ।",
+        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "नमूने लें · 15 ?. अगले टाइल को चयनित होने से पहले स्थान की स्थिति को सुलझाने के लिए उपलब्ध किनारा से खींचें."
       },
       "client_strings": {
         "choose": "नमूने मिलाएँ",
@@ -3956,7 +3986,13 @@
       "game_logic_rules": "Explore por sete rodadas. Coloque peças adjacentes. Cada borda igual rende uma amostra. Fósseis valem um ponto. Uma amostra vazia dá a bandeira e a primeira escolha. Fontes permitem comparar duas amostras em segredo.",
       "game_ui_rules": "Escolha quem começa e se vai usar as fontes profundas, confirme a preparação e inicie a expedição. Escolha uma peça, oriente-a com uma seta e toque num círculo para colocar a primeira metade. A seta aponta para a segunda metade. Os números indicam quantas bordas são iguais. Se houver várias bordas, escolha uma numerada e depois uma amostra. Numa fonte profunda, examine duas, guarde uma e devolva a outra. A bandeira indica quem inicia a próxima ronda e vale um ponto. As amostras vazias servem de desempate.",
       "tutorial_strings": {
-        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "Explore por sete rodadas. Coloque peças adjacentes. Cada borda igual rende uma amostra. Fósseis valem um ponto. Uma amostra vazia dá a bandeira e a primeira escolha. Fontes permitem comparar duas amostras em segredo."
+        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "Explore por sete rodadas. Coloque peças adjacentes. Cada borda igual rende uma amostra. Fósseis valem um ponto. Uma amostra vazia dá a bandeira e a primeira escolha. Fontes permitem comparar duas amostras em segredo.",
+        "Build a reef whose connected habitats and discoveries score well at the end.": "Construir um recife cujos habitats conectados e descobertas marcam bem no final.",
+        "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "Confirmar preparação. Escolha a configuração básica para que o primeiro exemplo se concentre nas telhas do recife.",
+        "Set sail. Start the expedition. The market now shows which tiles can be taken.": "Partir. Comece a expedição. O mercado mostra agora quais as peças que podem ser tomadas.",
+        "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "Escolha recife · ✦ | ●. Pegue uma telha do mercado para adicionar ao seu próprio recife.",
+        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "Coloque a peça → · 4, 2 · Bordas iguais 1. Coloque-o contra o recife existente. Sua orientação importa para como os habitats se conectam.",
+        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "Colete amostras · 15 ?. Desce da borda disponível para resolver a colocação antes de escolher a próxima telha."
       },
       "client_strings": {
         "choose": "Compare amostras",
@@ -4003,7 +4039,13 @@
       "game_logic_rules": "进行七轮勘测。拼接礁区板块，每条匹配边获得一个样本。活化石计一分，空样本获得旗帜并在下一轮先选。深海喷口允许私下比较两个样本。",
       "game_ui_rules": "选择谁先开始以及是否启用深海喷口，然后确认设置并启航。选择地块，用箭头调整方向，点按圆环放置地块的第一半。箭头指向另一半。圆环里的数字表示相配的边数。如果有多条边，先选择一条编号边，再选一个样本。在深海喷口处查看两个样本，保留一个并放回另一个。旗帜标记下一轮的首位玩家，价值一分。平分时，空白样本较多者胜。",
       "tutorial_strings": {
-        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "进行七轮勘测。拼接礁区板块，每条匹配边获得一个样本。活化石计一分，空样本获得旗帜并在下一轮先选。深海喷口允许私下比较两个样本。"
+        "Explore for seven surveys. Choose one two-habitat tile per survey and fit it against your reef on any open edge. Each new edge joining matching habitats earns a sample from that habitat. Living fossils count one point. A blank sample gives you the expedition flag, worth one point and first pick next survey. Most points wins, with blank samples breaking ties. With Deep Vents enabled, a matching edge marked with a vent lets you privately inspect two samples, keep one and return the other where you choose.": "进行七轮勘测。拼接礁区板块，每条匹配边获得一个样本。活化石计一分，空样本获得旗帜并在下一轮先选。深海喷口允许私下比较两个样本。",
+        "Build a reef whose connected habitats and discoveries score well at the end.": "建造一个珊瑚礁,其相连的生境和发现最终得分很高。",
+        "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.": "确认设置. 选择基本设置, 所以第一个示例将关注礁石砖 。",
+        "Set sail. Start the expedition. The market now shows which tiles can be taken.": "出航. 开始探险 市场现在显示哪些瓷砖可以被拿走",
+        "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.": "选择礁区板块 · ✦ | ●. 市场里拿一块瓷砖 来添加你的珊瑚礁",
+        "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.": "放置板块 → · 4, 2 · 相配的边数 1. 将它置于现有的珊瑚礁之上, 其方向关系到生境的连接。",
+        "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.": "采集样本 · 15 ?. 从可用边边上绘制, 以在选择下一个牌之前解决位置 。"
       },
       "client_strings": {
         "choose": "比较样本",
@@ -4044,5 +4086,52 @@
         "return_end": "放回队列末尾"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Build a reef whose connected habitats and discoveries score well at the end."
+      },
+      {
+        "text": "Confirm setup. Choose the basic setup so the first example focuses on the reef tiles.",
+        "move": {
+          "type": "configure",
+          "thirst": false,
+          "first": 0
+        }
+      },
+      {
+        "text": "Set sail. Start the expedition. The market now shows which tiles can be taken.",
+        "move": {
+          "type": "start"
+        }
+      },
+      {
+        "text": "Choose reef tile · ✦ | ●. Take a tile from the market to add to your own reef.",
+        "move": {
+          "type": "take",
+          "tile": 17
+        }
+      },
+      {
+        "text": "Place reef tile → · 4, 2 · Matching edges 1. Place it against the existing reef. Its orientation matters for how habitats connect.",
+        "move": {
+          "type": "place",
+          "x": 1,
+          "y": -1,
+          "dir": 0
+        }
+      },
+      {
+        "text": "Collect samples · 15 ?. Draw from the available edge to resolve the placement before the next tile is chosen.",
+        "move": {
+          "type": "draw",
+          "edge": 0,
+          "slots": [
+            14
+          ]
+        }
+      }
+    ]
   }
 }

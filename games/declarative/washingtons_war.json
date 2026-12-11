@@ -1264,7 +1264,9 @@
       "game_ui_rules": "اضغط على منطقة مميزة لنشر وحدة. اختر هاجم عند توفره، ثم اضغط على منطقة مميزة لك ومنطقة عدو متصلة بها. اضغط على تمرير لإنهاء دورك. تظهر النقاط والوحدات الاحتياطية أعلى الخريطة.",
       "tutorial_strings": {
         "A simplified area-control version of Washington's War: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من Washington's War: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Player 1 · Deploy in region 3, Neutral. Deploy a unit into a valuable empty region. It begins scoring for your side without risking the losses of an attack. 7 pts.": "اللاعب 1 · انشر في المنطقة 3، محايدة. نشر وحدة في منطقة فارغة قيمة. يبدأ التسجيل لجانبك دون المخاطرة بخسائر الهجوم. 7 نقطة.",
+        "Player 2 · Deploy in region 7, Neutral. The opponent claims another region instead of fighting. Linking strong positions can create attack routes during later turns. 7 pts.": "اللاعب 2 · انشر في المنطقة 7، محايدة. الخصم يدعي منطقة أخرى بدلا من القتال. يمكن ربط مواقع قوية خلق طرق الهجوم خلال المنعطفات في وقت لاحق. 7 نقطة."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1322,7 +1324,9 @@
       "game_ui_rules": "Tippe zum Einsetzen auf ein markiertes Gebiet. Wähle, falls verfügbar, Angreifen, dann ein markiertes eigenes und ein verbundenes Feindgebiet. Mit Passen beendest du deinen Zug. Punkte und Reserven stehen über der Karte.",
       "tutorial_strings": {
         "A simplified area-control version of Washington's War: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von Washington's War: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Player 1 · Deploy in region 3, Neutral. Deploy a unit into a valuable empty region. It begins scoring for your side without risking the losses of an attack. 7 pts.": "Spieler 1 · In Gebiet 3 einsetzen, Neutral. Verlegen Sie eine Einheit in eine wertvolle leere Region. Es beginnt, für Ihre Seite zu punkten, ohne die Verluste eines Angriffs zu riskieren. 7 Pkt.",
+        "Player 2 · Deploy in region 7, Neutral. The opponent claims another region instead of fighting. Linking strong positions can create attack routes during later turns. 7 pts.": "Spieler 2 · In Gebiet 7 einsetzen, Neutral. Der Gegner beansprucht eine andere Region statt zu kämpfen. Eine Verbindung von starken Positionen kann Angriffsrouten während späterer Runden erzeugen. 7 Pkt."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1380,7 +1384,9 @@
       "game_ui_rules": "Toca una región marcada para colocar. Cuando puedas, pulsa Atacar, toca una región propia marcada y luego una región enemiga conectada. Pulsa Pasar para terminar tu turno. Las puntuaciones y reservas están sobre el mapa.",
       "tutorial_strings": {
         "A simplified area-control version of Washington's War: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de Washington's War: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Player 1 · Deploy in region 3, Neutral. Deploy a unit into a valuable empty region. It begins scoring for your side without risking the losses of an attack. 7 pts.": "Jugador 1 · Colocar en la región 3, Neutral. Despliega una unidad en una valiosa región vacía. Comienza a anotar para tu lado sin arriesgar las pérdidas de un ataque. 7 pts.",
+        "Player 2 · Deploy in region 7, Neutral. The opponent claims another region instead of fighting. Linking strong positions can create attack routes during later turns. 7 pts.": "Jugador 2 · Colocar en la región 7, Neutral. El oponente reclama otra región en lugar de luchar. Vincular posiciones fuertes puede crear rutas de ataque durante las vueltas posteriores. 7 pts."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1438,7 +1444,9 @@
       "game_ui_rules": "Touchez une région en surbrillance pour déployer. Si possible, choisissez Attaquer, puis une de vos régions en surbrillance et une région ennemie reliée. Touchez Passer pour terminer votre tour. Les scores et réserves figurent au-dessus de la carte.",
       "tutorial_strings": {
         "A simplified area-control version of Washington's War: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de Washington's War centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Player 1 · Deploy in region 3, Neutral. Deploy a unit into a valuable empty region. It begins scoring for your side without risking the losses of an attack. 7 pts.": "Joueur 1 · Déployer en région 3, Neutre. Déployez une unité dans une région vide précieuse. Il commence à marquer pour votre côté sans risquer les pertes d'une attaque. 7 pts.",
+        "Player 2 · Deploy in region 7, Neutral. The opponent claims another region instead of fighting. Linking strong positions can create attack routes during later turns. 7 pts.": "Joueur 2 · Déployer en région 7, Neutre. L'adversaire revendique une autre région au lieu de se battre. Lier des positions fortes peut créer des itinéraires d'attaque lors de virages ultérieurs. 7 pts."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1496,7 +1504,9 @@
       "game_ui_rules": "तैनात करने के लिए चिह्नित क्षेत्र चुनें। हमला उपलब्ध हो तो हमला चुनें, फिर अपना चिह्नित क्षेत्र और उससे जुड़ा शत्रु क्षेत्र चुनें। बारी समाप्त करने के लिए पास चुनें। स्कोर और आरक्षित इकाइयाँ नक्शे के ऊपर हैं।",
       "tutorial_strings": {
         "A simplified area-control version of Washington's War: place units, attack neighbouring regions and hold the most valuable map.": "Washington's War का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Player 1 · Deploy in region 3, Neutral. Deploy a unit into a valuable empty region. It begins scoring for your side without risking the losses of an attack. 7 pts.": "खिलाड़ी 1 · क्षेत्र 3 में तैनात करें, तटस्थ. एक इकाई एक मूल्यवान खाली क्षेत्र में एक मूल्यवान इकाई हो जाती है । 7 अंक.",
+        "Player 2 · Deploy in region 7, Neutral. The opponent claims another region instead of fighting. Linking strong positions can create attack routes during later turns. 7 pts.": "खिलाड़ी 2 · क्षेत्र 7 में तैनात करें, तटस्थ. विरोधी लड़ाई के बजाय एक और क्षेत्र का दावा करते हैं । 7 अंक."
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1554,7 +1564,9 @@
       "game_ui_rules": "Toque numa região destacada para posicionar. Quando possível, escolha Atacar, toque numa região sua destacada e depois numa região inimiga ligada. Toque em Passar para encerrar sua vez. Pontos e reservas ficam acima do mapa.",
       "tutorial_strings": {
         "A simplified area-control version of Washington's War: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de Washington's War: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Player 1 · Deploy in region 3, Neutral. Deploy a unit into a valuable empty region. It begins scoring for your side without risking the losses of an attack. 7 pts.": "Jogador 1 · Posicionar na região 3, Neutra. Desloque uma unidade para uma região vazia e valiosa. Começa a marcar para o seu lado sem arriscar as perdas de um ataque. 7 pts.",
+        "Player 2 · Deploy in region 7, Neutral. The opponent claims another region instead of fighting. Linking strong positions can create attack routes during later turns. 7 pts.": "Jogador 2 · Posicionar na região 7, Neutra. O oponente reivindica outra região em vez de lutar. Ligar posições fortes pode criar rotas de ataque durante as voltas posteriores. 7 pts."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1612,7 +1624,9 @@
       "game_ui_rules": "点击高亮区域部署单位。能进攻时，选择「进攻」，再点高亮的己方区域和相连的敌方区域。点击「跳过」结束本回合。地图上方显示双方的分数和预备队。",
       "tutorial_strings": {
         "A simplified area-control version of Washington's War: place units, attack neighbouring regions and hold the most valuable map.": "Washington's War的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Player 1 · Deploy in region 3, Neutral. Deploy a unit into a valuable empty region. It begins scoring for your side without risking the losses of an attack. 7 pts.": "玩家 1 · 部署到区域 3，中立. 将一个单位部署到一个有价值的空地 开始为你们打分 而不冒着攻击损失的风险 7 分.",
+        "Player 2 · Deploy in region 7, Neutral. The opponent claims another region instead of fighting. Linking strong positions can create attack routes during later turns. 7 pts.": "玩家 2 · 部署到区域 7，中立. 对手声称是另一个地区而不是战斗。 连接强势阵地可以在后转期间建立攻击路线。 7 分."
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1664,5 +1678,24 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-washingtons_war"
+  "game_addition_request_id_and_secret": "unpublished-example-washingtons_war",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A simplified area-control version of Washington's War: place units, attack neighbouring regions and hold the most valuable map."
+      },
+      {
+        "text": "Player 1 · Deploy in region 3, Neutral. Deploy a unit into a valuable empty region. It begins scoring for your side without risking the losses of an attack. 7 pts.",
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "text": "Player 2 · Deploy in region 7, Neutral. The opponent claims another region instead of fighting. Linking strong positions can create attack routes during later turns. 7 pts.",
+        "move": {
+          "place": 6
+        }
+      }
+    ]
+  }
 }

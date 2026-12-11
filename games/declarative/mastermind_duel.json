@@ -1368,7 +1368,12 @@
       "game_ui_rules": "ابن شفرتك السرية أولًا بلمس الألوان، ثم ابن تخميناتك على شفرة منافسك في أدوارك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "المس الألوان لبناء صف واقرأ الأوتاد السوداء والبيضاء لتضييق الخناق على الشفرة."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "المس الألوان لبناء صف واقرأ الأوتاد السوداء والبيضاء لتضييق الخناق على الشفرة.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "اختر سرك الخاص ، ثم استخدم التعليقات لكسر رمز اللاعب الآخر قبل أن يكسر رمزك.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "تعيين السر الأول. هذا هو الهدف الذي سيتعين على اللاعب الآخر اكتشافه في النهاية.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "الخصم يحدد سرا أيضا. لا يرى أي لاعب اختيار الآخر أثناء اللعب العادي.",
+        "Make a first guess to collect clues about matching symbols and positions.": "قم بالتخمين الأول لجمع أدلة حول مطابقة الرموز والمواقف.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "يختبر الخصم تخمينًا ضد السر الآخر. يجب على كل لاعب تتبع القرائن لهدفه الخاص."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -1423,7 +1428,12 @@
       "game_ui_rules": "Baue zuerst deinen geheimen Code durch Antippen von Farben und danach in deinen Zügen Tipps auf den Code deines Rivalen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Tippe Farben an, um eine Zeile zu bauen, und lies die schwarzen und weißen Stifte, um den Code einzukreisen."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Tippe Farben an, um eine Zeile zu bauen, und lies die schwarzen und weißen Stifte, um den Code einzukreisen.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "Wählen Sie Ihr eigenes Geheimnis, dann verwenden Sie Feedback, um den Code des anderen Spielers zu knacken, bevor sie Ihren knacken.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "Setze das erste Geheimnis. Dies ist das Ziel, das der andere Spieler schließlich entdecken muss.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "Der Gegner setzt auch ein Geheimnis. Keiner der beiden Spieler sieht die Wahl des anderen beim normalen Spiel.",
+        "Make a first guess to collect clues about matching symbols and positions.": "Machen Sie eine erste Vermutung, um Hinweise auf passende Symbole und Positionen zu sammeln.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "Der Gegner testet eine Vermutung gegen das andere Geheimnis. Jeder Spieler muss die Spur der Hinweise für sein eigenes Ziel zu halten."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -1478,7 +1488,12 @@
       "game_ui_rules": "Forma primero tu código secreto tocando colores y luego tus intentos contra el código rival en tus turnos.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toca colores para formar una fila y lee las clavijas negras y blancas para acorralar el código."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toca colores para formar una fila y lee las clavijas negras y blancas para acorralar el código.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "Elige tu propio secreto, luego usa los comentarios para descifrar el código del otro jugador antes de que rompan el tuyo.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "Establece el primer secreto. Este es el objetivo que el otro jugador tendrá que descubrir.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "El oponente también establece un secreto. Ninguno de los jugadores ve la elección del otro durante el juego ordinario.",
+        "Make a first guess to collect clues about matching symbols and positions.": "Haga una primera conjetura para recoger pistas sobre símbolos y posiciones coincidentes.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "El oponente prueba una suposición contra el otro secreto. Cada jugador debe mantener un registro de pistas para su propio objetivo."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -1533,7 +1548,12 @@
       "game_ui_rules": "Composez d'abord votre code secret en touchant des couleurs, puis vos propositions contre le code du rival à vos tours.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Touchez des couleurs pour composer une rangée, puis lisez les pions noirs et blancs pour cerner le code."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Touchez des couleurs pour composer une rangée, puis lisez les pions noirs et blancs pour cerner le code.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "Choisissez votre propre secret, puis utilisez les commentaires pour casser le code de l'autre joueur avant qu'ils ne fissurent le vôtre.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "Définissez le premier secret. C'est la cible que l'autre joueur devra finalement découvrir.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "L'adversaire met un secret aussi. Aucun joueur ne voit le choix de l'autre pendant le jeu ordinaire.",
+        "Make a first guess to collect clues about matching symbols and positions.": "Faites une première supposition pour recueillir des indices sur la correspondance des symboles et des positions.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "L'adversaire teste une conjecture contre l'autre secret. Chaque joueur doit garder une trace des indices pour sa propre cible."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -1588,7 +1608,12 @@
       "game_ui_rules": "पहले रंग छूकर अपना गुप्त कोड बनाएँ, फिर अपनी बारियों में प्रतिद्वंद्वी के कोड पर अनुमान बनाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "रंग छूकर पंक्ति बनाएँ और काली-सफेद खूंटियाँ पढ़कर कोड को घेरें।"
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "रंग छूकर पंक्ति बनाएँ और काली-सफेद खूंटियाँ पढ़कर कोड को घेरें।",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "अपना गुप्त चुनें, फिर अन्य खिलाड़ी के कोड को दरार करने के लिए फ़ीडबैक का उपयोग करें इससे पहले कि वे आपकी दरार डालें.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "प्रथम गुप्त सेट करें. यह अन्य खिलाड़ी का लक्ष्य है कि अंत में पता लगाएँ.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "विरोधी भी गुप्त सेट करता है. न ही खिलाड़ी साधारण खेल के दौरान अन्य का चुनाव देखता है.",
+        "Make a first guess to collect clues about matching symbols and positions.": "मेल खाते चिह्नों तथा पदों के बारे में संकेत इकट्ठा करने के लिए एक पहले एक अंदाजा बनाएँ.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "विरोधी अन्य गुप्त के खिलाफ एक अनुमान परीक्षण करता है. प्रत्येक खिलाड़ी को अपने ही लक्ष्य के लिए संकेत ट्रैक रखना चाहिए."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -1643,7 +1668,12 @@
       "game_ui_rules": "Monte primeiro seu código secreto tocando nas cores e depois palpites sobre o código rival nos seus turnos.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toque nas cores para montar uma fileira e leia os pinos pretos e brancos para cercar o código."
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "Toque nas cores para montar uma fileira e leia os pinos pretos e brancos para cercar o código.",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "Escolha o seu próprio segredo, em seguida, use feedback para quebrar o código do outro jogador antes que ele quebre o seu.",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "Defina o primeiro segredo. Este é o alvo que o outro jogador terá de descobrir.",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "O oponente estabelece um segredo também. Nenhum jogador vê a escolha do outro durante o jogo normal.",
+        "Make a first guess to collect clues about matching symbols and positions.": "Faça um primeiro palpite para coletar pistas sobre símbolos e posições correspondentes.",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "O adversário testa um palpite contra o outro segredo. Cada jogador deve manter o rastro de pistas para o seu próprio alvo."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -1698,7 +1728,12 @@
       "game_ui_rules": "先点选颜色组成你的秘密密码，然后在你的回合组成对对方密码的猜测。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Tap colors to build a row, then read the black and white pegs to corner the code.": "点选颜色组成一排，阅读黑白棋子，逐步锁定密码。"
+        "Tap colors to build a row, then read the black and white pegs to corner the code.": "点选颜色组成一排，阅读黑白棋子，逐步锁定密码。",
+        "Choose your own secret, then use feedback to crack the other player's code before they crack yours.": "选择自己的秘密,然后使用反馈 破解对方玩家的代码 之前,他们打破了你的代码。",
+        "Set the first secret. This is the target the other player will eventually have to discover.": "设置第一个秘密。 这是目标 , 最终其他玩家将不得不发现 。",
+        "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.": "对手也设置了一个秘密。 普通游戏中, 对手无法看到对方的选择 。",
+        "Make a first guess to collect clues about matching symbols and positions.": "初步猜测收集符号和位置匹配的线索。",
+        "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.": "对手要对另一个秘密进行猜测。 每个玩家必须跟踪自己目标的线索 。"
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -1747,5 +1782,56 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-mastermind_duel"
+  "game_addition_request_id_and_secret": "unpublished-example-mastermind_duel",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Choose your own secret, then use feedback to crack the other player's code before they crack yours."
+      },
+      {
+        "text": "Set the first secret. This is the target the other player will eventually have to discover.",
+        "move": {
+          "secret": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "text": "The opponent sets a secret too. Neither player sees the other's choice during ordinary play.",
+        "move": {
+          "secret": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "text": "Make a first guess to collect clues about matching symbols and positions.",
+        "move": {
+          "guess": [
+            1,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "text": "The opponent tests a guess against the other secret. Each player must keep track of clues for their own target.",
+        "move": {
+          "guess": [
+            1,
+            3,
+            3,
+            3
+          ]
+        }
+      }
+    ]
+  }
 }

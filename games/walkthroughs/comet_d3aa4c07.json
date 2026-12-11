@@ -1,0 +1,101 @@
+{
+  "game_id": "d3aa4c07-970c-436f-9b46-f388ec3444c7",
+  "name": "Comet",
+  "server_code_sha256": "2b7e5b26e44a4e5b69fcce4dd8151525eea2571eb4388b79106d82adf55cd531",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Play ascending ranks from two through king. The comet is wild and ends a run. A king also ends a run. If every other player passes, start again. The first to empty their hand wins.",
+        "move": null
+      },
+      {
+        "text": "Open with a whole group of equal ranks. Playing them together sheds several cards for the cost of one move.",
+        "move": {
+          "group": 4
+        }
+      },
+      {
+        "text": "Continue with the next higher rank. You can keep the lead while your hand supplies the sequence.",
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "text": "Play the next rank again. A different suit is fine because the run advances by rank.",
+        "move": {
+          "card": 32
+        }
+      },
+      {
+        "text": "Add one more card to the run. Each successful continuation leaves fewer cards in your hand.",
+        "move": {
+          "card": 33
+        }
+      },
+      {
+        "text": "Pass when the next rank is missing and you cannot continue. The other player now has a chance to extend the run.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Play ascending ranks from two through king. The comet is wild and ends a run. A king also ends a run. If every other player passes, start again. The first to empty their hand wins.": "按 2 到 K 递增出牌。彗星是万能牌，可以和 K 一样结束序列。其他人都跳过时可以重开。先出完牌者获胜。",
+      "Open with a whole group of equal ranks. Playing them together sheds several cards for the cost of one move.": "以一整组同级的开放。 玩耍他们一起会打好几张牌, 以一招换一招。",
+      "Continue with the next higher rank. You can keep the lead while your hand supplies the sequence.": "继续下一个更高的军衔。 您可以保留领先, 而你的手提供序列 。",
+      "Play the next rank again. A different suit is fine because the run advances by rank.": "下一排再次打球。不同的西装是罚款的,因为按级计进。",
+      "Add one more card to the run. Each successful continuation leaves fewer cards in your hand.": "运行时再加一张牌。 每一个成功的延续都会少留一张牌在你手中。",
+      "Pass when the next rank is missing and you cannot continue. The other player now has a chance to extend the run.": "当下一个级别丢失且您无法继续时, 时通过。 其它玩家现在有机会延长运行 。"
+    },
+    "ar": {
+      "Play ascending ranks from two through king. The comet is wild and ends a run. A king also ends a run. If every other player passes, start again. The first to empty their hand wins.": "العب بترتيب تصاعدي من اثنين إلى الملك. المذنب بطاقة بديلة تنهي السلسلة مثل الملك. إذا مر الجميع فابدأ من جديد. يفوز أول من يفرغ يده.",
+      "Open with a whole group of equal ranks. Playing them together sheds several cards for the cost of one move.": "فتح مع مجموعة كاملة من الرتب متساوية. اللعب بها معا يلقي عدة بطاقات لتكلفة خطوة واحدة.",
+      "Continue with the next higher rank. You can keep the lead while your hand supplies the sequence.": "استمر في المرتبة الأعلى التالية. يمكنك الاحتفاظ بالصدارة بينما توفر يدك التسلسل.",
+      "Play the next rank again. A different suit is fine because the run advances by rank.": "العب المرتبة التالية مرة أخرى. بدلة مختلفة على ما يرام لأن تشغيل التقدم حسب الرتبة.",
+      "Add one more card to the run. Each successful continuation leaves fewer cards in your hand.": "إضافة بطاقة واحدة أكثر لتشغيل. كل استمرار ناجح يترك عدد أقل من البطاقات في يدك.",
+      "Pass when the next rank is missing and you cannot continue. The other player now has a chance to extend the run.": "تمرير عندما رتبة المقبل مفقودة ولا يمكنك الاستمرار. لاعب آخر لديه الآن فرصة لتمديد المدى."
+    },
+    "fr": {
+      "Play ascending ranks from two through king. The comet is wild and ends a run. A king also ends a run. If every other player passes, start again. The first to empty their hand wins.": "Jouez les rangs croissants du deux au roi. La comète est un joker qui termine la suite, comme le roi. Si tous passent, recommencez. La première main vide gagne.",
+      "Open with a whole group of equal ranks. Playing them together sheds several cards for the cost of one move.": "Ouvert avec un groupe de rangs égaux. Jouer ensemble, c'est perdre plusieurs cartes pour le coût d'un seul mouvement.",
+      "Continue with the next higher rank. You can keep the lead while your hand supplies the sequence.": "Continuez avec le rang supérieur suivant. Vous pouvez garder la tête pendant que votre main fournit la séquence.",
+      "Play the next rank again. A different suit is fine because the run advances by rank.": "Jouer le rang suivant à nouveau. Un costume différent est bien parce que le run avance par rang.",
+      "Add one more card to the run. Each successful continuation leaves fewer cards in your hand.": "Ajoutez une carte de plus à la course. Chaque suite réussie laisse moins de cartes dans votre main.",
+      "Pass when the next rank is missing and you cannot continue. The other player now has a chance to extend the run.": "Passez quand le prochain rang est manquant et vous ne pouvez pas continuer. L'autre joueur a maintenant une chance de prolonger la course."
+    },
+    "hi": {
+      "Play ascending ranks from two through king. The comet is wild and ends a run. A king also ends a run. If every other player passes, start again. The first to empty their hand wins.": "दो से राजा तक बढ़ते क्रम में खेलें। धूमकेतु वाइल्ड है और राजा की तरह क्रम खत्म करता है। बाकी सभी पास करें तो फिर शुरू करें। पहला खाली हाथ जीतता है।",
+      "Open with a whole group of equal ranks. Playing them together sheds several cards for the cost of one move.": "एक चाल के खर्च के लिये उन्हें कई कार्ड मिले.",
+      "Continue with the next higher rank. You can keep the lead while your hand supplies the sequence.": "अगली उच्च सीमा के साथ जारी रखें. आप नेतृत्व रख सकते हैं जब तक अपने हाथ अनुक्रम प्रदान करते हैं.",
+      "Play the next rank again. A different suit is fine because the run advances by rank.": "अगली कक्षा को फिर से खेलें. एक अलग सूट ठीक है क्योंकि वर्ग द्वारा संचालित प्रभागताता.",
+      "Add one more card to the run. Each successful continuation leaves fewer cards in your hand.": "एक और कार्ड को चलाने में जोड़ें ।",
+      "Pass when the next rank is missing and you cannot continue. The other player now has a chance to extend the run.": "जब अगला किनारा गुम हो जाए और आप जारी नहीं रख सकते. अन्य खिलाड़ी के पास अब चलाने का मौका है."
+    },
+    "pt": {
+      "Play ascending ranks from two through king. The comet is wild and ends a run. A king also ends a run. If every other player passes, start again. The first to empty their hand wins.": "Joga valores crescentes de dois a rei. O cometa é curinga e termina a série, como o rei. Se todos passarem, começa outra vez. Vence quem esvaziar a mão.",
+      "Open with a whole group of equal ranks. Playing them together sheds several cards for the cost of one move.": "Abrir com um grupo inteiro de filas iguais. Jogá-las juntas derrama várias cartas pelo custo de um movimento.",
+      "Continue with the next higher rank. You can keep the lead while your hand supplies the sequence.": "Continua com o próximo nível mais alto. Podes manter a liderança enquanto a tua mão fornece a sequência.",
+      "Play the next rank again. A different suit is fine because the run advances by rank.": "Jogue o próximo ranking novamente. Um terno diferente é bom porque a corrida avança por ranking.",
+      "Add one more card to the run. Each successful continuation leaves fewer cards in your hand.": "Adicione mais um cartão à corrida. Cada continuação bem sucedida deixa menos cartas na sua mão.",
+      "Pass when the next rank is missing and you cannot continue. The other player now has a chance to extend the run.": "Passe quando faltar a próxima classificação e não pode continuar. O outro jogador agora tem uma chance de estender a corrida."
+    },
+    "de": {
+      "Play ascending ranks from two through king. The comet is wild and ends a run. A king also ends a run. If every other player passes, start again. The first to empty their hand wins.": "Spiele aufsteigend von Zwei bis König. Der Komet ist ein Joker und beendet wie der König die Reihe. Passen alle anderen, beginne neu. Wer zuerst leer ist, gewinnt.",
+      "Open with a whole group of equal ranks. Playing them together sheds several cards for the cost of one move.": "Öffnen Sie mit einer ganzen Gruppe von gleichen Rängen. Zusammenspielen sie wirft mehrere Karten für die Kosten eines Zugs.",
+      "Continue with the next higher rank. You can keep the lead while your hand supplies the sequence.": "Fahren Sie mit dem nächsten höheren Rang fort. Sie können die Führung behalten, während Ihre Hand die Sequenz liefert.",
+      "Play the next rank again. A different suit is fine because the run advances by rank.": "Spielen Sie den nächsten Rang wieder. Ein anderer Anzug ist in Ordnung, weil der Lauf nach Rang vorrückt.",
+      "Add one more card to the run. Each successful continuation leaves fewer cards in your hand.": "Fügen Sie eine weitere Karte zum Lauf hinzu. Jede erfolgreiche Fortsetzung hinterlässt weniger Karten in Ihrer Hand.",
+      "Pass when the next rank is missing and you cannot continue. The other player now has a chance to extend the run.": "Passieren Sie, wenn der nächste Rang fehlt und Sie nicht weiter können. Der andere Spieler hat jetzt die Möglichkeit, den Lauf zu verlängern."
+    },
+    "es": {
+      "Play ascending ranks from two through king. The comet is wild and ends a run. A king also ends a run. If every other player passes, start again. The first to empty their hand wins.": "Juega valores ascendentes del dos al rey. El cometa es comodín y termina la serie, igual que el rey. Si todos pasan, vuelve a empezar. Gana quien vacíe su mano.",
+      "Open with a whole group of equal ranks. Playing them together sheds several cards for the cost of one move.": "Abrir con un grupo entero de filas iguales. Jugar juntos arroja varias cartas por el costo de un movimiento.",
+      "Continue with the next higher rank. You can keep the lead while your hand supplies the sequence.": "Continuar con el siguiente rango superior. Puede mantener el plomo mientras que su mano suministra la secuencia.",
+      "Play the next rank again. A different suit is fine because the run advances by rank.": "Juega el siguiente rango de nuevo. Un traje diferente está bien porque la carrera avanza por rango.",
+      "Add one more card to the run. Each successful continuation leaves fewer cards in your hand.": "Añadir una carta más a la carrera. Cada continuación exitosa deja menos cartas en su mano.",
+      "Pass when the next rank is missing and you cannot continue. The other player now has a chance to extend the run.": "Pase cuando el siguiente rango no esté disponible y no pueda continuar. El otro jugador ahora tiene la oportunidad de prolongar la carrera."
+    }
+  }
+}

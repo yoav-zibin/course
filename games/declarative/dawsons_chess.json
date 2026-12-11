@@ -1582,7 +1582,11 @@
       "game_ui_rules": "يبدأ الأحمر ويتحرك إلى أعلى، ويتحرك الأزرق إلى أسفل. اختر بيدقًا مميزًا ثم مربع الوصول، أو اسحبه إليه. عند إمكان الأخذ، تُميَّز فقط البيادق التي تستطيع الأخذ.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "صفان من ثمانية بيادق يفصل بينهما صف فارغ. الأحمر يصعد والأزرق يهبط. تقدم خانة فارغة أو التقط قطريًا للأمام. الالتقاط إجباري إن أمكن. يفوز آخر من يستطيع التحرك؛ الترقية ليست شرط فوز مستقلًا."
+        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "صفان من ثمانية بيادق يفصل بينهما صف فارغ. الأحمر يصعد والأزرق يهبط. تقدم خانة فارغة أو التقط قطريًا للأمام. الالتقاط إجباري إن أمكن. يفوز آخر من يستطيع التحرك؛ الترقية ليست شرط فوز مستقلًا.",
+        "The last player able to move wins; promotion is not a separate winning condition.": "يفوز آخر من يستطيع التحرك؛ الترقية ليست شرط فوز مستقلًا.",
+        "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "اللاعب 1 · بيدق الأحمر في c1 → انتقل إلى c2. تقدم في الصف الأوسط الفارغ. هذا يضع البيدق أيضًا ضمن مسافة التقاط قطري لبيدق العدو.",
+        "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "اللاعب 2 · بيدق الأزرق في b3 → خذ البيدق في c2. التقاط قطري متاح وإلزامي. أخذ البيدق الأول يفتح مربعًا للرد المحتمل.",
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "اللاعب 1 · بيدق الأحمر في b1 → خذ البيدق في c2. يقلل أسر القطعة خيارات الخصم. تحقق إن كانت قطعة أخرى تستطيع الرد بالأسر."
       },
       "client_strings": {
         "server_legal": "اختر حركة قانونية",
@@ -1615,7 +1619,11 @@
       "game_ui_rules": "Rot beginnt und zieht nach oben. Blau zieht nach unten. Wähle einen markierten Bauern und sein Ziel oder ziehe ihn dorthin. Ist ein Schlag möglich, sind nur Bauern markiert, die schlagen können.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
-        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "Zwei Reihen mit je acht Bauern stehen sich mit einer leeren Reihe dazwischen gegenüber. Rot zieht aufwärts, Blau abwärts. Ziehe ein freies Feld vorwärts oder schlage schräg vorwärts. Schlagen ist Pflicht, wenn möglich. Der letzte mögliche Zug gewinnt; Umwandlung ist kein eigenes Siegziel."
+        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "Zwei Reihen mit je acht Bauern stehen sich mit einer leeren Reihe dazwischen gegenüber. Rot zieht aufwärts, Blau abwärts. Ziehe ein freies Feld vorwärts oder schlage schräg vorwärts. Schlagen ist Pflicht, wenn möglich. Der letzte mögliche Zug gewinnt; Umwandlung ist kein eigenes Siegziel.",
+        "The last player able to move wins; promotion is not a separate winning condition.": "Der letzte mögliche Zug gewinnt; Umwandlung ist kein eigenes Siegziel.",
+        "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "Spieler 1 · Bauer von Rot auf c1 → Nach c2 ziehen. Vorrücken in die leere mittlere Reihe. Dies setzt auch die Spielfigur innerhalb der Diagonale Erfassung Abstand eines feindlichen Spielfigur.",
+        "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "Spieler 2 · Bauer von Blau auf b3 → Auf c2 schlagen. Eine Diagonale ist verfügbar und obligatorisch. Unter dem ersten Bauer öffnet sich ein Quadrat für eine mögliche Antwort.",
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Spieler 1 · Bauer von Rot auf b1 → Auf c2 schlagen. Der Schlag nimmt dem Gegner eine Möglichkeit. Achte darauf, ob eine andere Figur zurückschlagen kann."
       },
       "client_strings": {
         "server_legal": "Wähle einen erlaubten Zug",
@@ -1648,7 +1656,11 @@
       "game_ui_rules": "Rojo empieza y avanza hacia arriba. Azul avanza hacia abajo. Selecciona un peón resaltado y luego su destino, o arrástralo hasta allí. Si puedes capturar, solo se resaltan los peones que pueden hacerlo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "Dos filas de ocho peones se enfrentan con una fila vacía entre ellas. Rojo sube y azul baja. Avanza una casilla vacía o captura en diagonal hacia delante. Si hay captura es obligatoria. Gana el último que pueda mover; coronar no es una victoria aparte."
+        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "Dos filas de ocho peones se enfrentan con una fila vacía entre ellas. Rojo sube y azul baja. Avanza una casilla vacía o captura en diagonal hacia delante. Si hay captura es obligatoria. Gana el último que pueda mover; coronar no es una victoria aparte.",
+        "The last player able to move wins; promotion is not a separate winning condition.": "Gana el último que pueda mover; coronar no es una victoria aparte.",
+        "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "Jugador 1 · Peón de Rojo en c1 → Mueve a c2. Avance hacia la fila media vacía. Esto también pone el peón dentro de la diagonal captura de distancia de un peón enemigo.",
+        "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "Jugador 2 · Peón de Azul en b3 → Captura en c2. Una captura diagonal está disponible y obligatoria. Tomando el primer peón abre un cuadrado para una posible respuesta.",
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jugador 1 · Peón de Rojo en b1 → Captura en c2. La captura elimina una opción del rival. Comprueba si otra pieza enemiga puede recapturar."
       },
       "client_strings": {
         "server_legal": "Elige una jugada legal",
@@ -1681,7 +1693,11 @@
       "game_ui_rules": "Rouge commence et avance vers le haut. Bleu avance vers le bas. Choisis un pion surligné puis sa destination, ou fais-le glisser. Si une prise est possible, seuls les pions qui peuvent prendre sont surlignés.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
-        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "Deux rangées de huit pions se font face séparées par une rangée vide. Rouge monte, bleu descend. Avancez d’une case vide ou capturez en diagonale avant. Toute capture disponible est obligatoire. Le dernier à pouvoir jouer gagne ; pas de victoire par promotion."
+        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "Deux rangées de huit pions se font face séparées par une rangée vide. Rouge monte, bleu descend. Avancez d’une case vide ou capturez en diagonale avant. Toute capture disponible est obligatoire. Le dernier à pouvoir jouer gagne ; pas de victoire par promotion.",
+        "The last player able to move wins; promotion is not a separate winning condition.": "Le dernier à pouvoir jouer gagne ; pas de victoire par promotion.",
+        "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "Joueur 1 · Pion de Rouge en c1 → Avancer en c2. Avancez dans la rangée médiane vide. Cela place également le pion dans la diagonale de capture d'un pion ennemi.",
+        "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "Joueur 2 · Pion de Bleu en b3 → Prendre en c2. Une capture diagonale est disponible et obligatoire. Prendre le premier pion ouvre un carré pour une réponse possible.",
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Joueur 1 · Pion de Rouge en b1 → Prendre en c2. Cette prise enlève une possibilité à l’adversaire. Regardez si une autre pièce adverse peut reprendre."
       },
       "client_strings": {
         "server_legal": "Choisissez un coup légal",
@@ -1714,7 +1730,11 @@
       "game_ui_rules": "लाल पहले चलता है और ऊपर जाता है। नीला नीचे जाता है। हाइलाइट किया हुआ प्यादा और फिर उसका लक्ष्य चुनें, या उसे वहाँ खींचें। अगर मारना संभव है, तो सिर्फ़ मार सकने वाले प्यादे हाइलाइट होंगे।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "आठ-आठ प्यादों की दो पंक्तियों के बीच एक खाली पंक्ति है। लाल ऊपर, नीला नीचे चलता है। एक खाली घर आगे बढ़ें या तिरछे आगे मारें। मार उपलब्ध हो तो मारना अनिवार्य है। अंतिम चाल वाला जीतता है; पदोन्नति अलग जीत नहीं है।"
+        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "आठ-आठ प्यादों की दो पंक्तियों के बीच एक खाली पंक्ति है। लाल ऊपर, नीला नीचे चलता है। एक खाली घर आगे बढ़ें या तिरछे आगे मारें। मार उपलब्ध हो तो मारना अनिवार्य है। अंतिम चाल वाला जीतता है; पदोन्नति अलग जीत नहीं है।",
+        "The last player able to move wins; promotion is not a separate winning condition.": "अंतिम चाल वाला जीतता है; पदोन्नति अलग जीत नहीं है।",
+        "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "खिलाड़ी 1 · c1 पर लाल पक्ष का प्यादा → c2 पर जाएँ. खाली मध्य पंक्ति में जाएँ. यह पैदल भी दुश्मन पैदल की दूरी के भीतर रखता है.",
+        "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "खिलाड़ी 2 · b3 पर नीला पक्ष का प्यादा → c2 पर मारें. यह आयत दिखाती है कि यह आयत एक वर्ग है, जो एक वर्ग के तौर पर काम करता है ।",
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "खिलाड़ी 1 · b1 पर लाल पक्ष का प्यादा → c2 पर मारें. यह मोहरा हटने से प्रतिद्वंद्वी का एक विकल्प घटता है। देखें कि उसका कोई और मोहरा पलटकर मार सकता है या नहीं।"
       },
       "client_strings": {
         "server_legal": "वैध चाल चुनें",
@@ -1747,7 +1767,11 @@
       "game_ui_rules": "Vermelho começa e avança para cima. Azul avança para baixo. Selecione um peão destacado e o destino, ou arraste-o para lá. Se houver uma captura, somente os peões que podem capturar ficam destacados.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "Duas filas de oito peões se enfrentam com uma fila vazia entre elas. Vermelho sobe e azul desce. Avance uma casa vazia ou capture na diagonal à frente. Havendo captura, ela é obrigatória. Quem fizer o último movimento vence; promoção não é vitória separada."
+        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "Duas filas de oito peões se enfrentam com uma fila vazia entre elas. Vermelho sobe e azul desce. Avance uma casa vazia ou capture na diagonal à frente. Havendo captura, ela é obrigatória. Quem fizer o último movimento vence; promoção não é vitória separada.",
+        "The last player able to move wins; promotion is not a separate winning condition.": "Quem fizer o último movimento vence; promoção não é vitória separada.",
+        "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "Jogador 1 · Peão de Vermelho em c1 → Mova para c2. Avance para a linha do meio vazia. Isto também coloca o peão dentro da distância diagonal de captura de um peão inimigo.",
+        "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "Jogador 2 · Peão de Azul em b3 → Capture em c2. Uma captura diagonal está disponível e obrigatória. Tomando o primeiro peão abre um quadrado para uma possível resposta.",
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "Jogador 1 · Peão de Vermelho em b1 → Capture em c2. A captura tira uma opção do adversário. Veja se outra peça inimiga pode recapturar."
       },
       "client_strings": {
         "server_legal": "Escolha uma jogada válida",
@@ -1780,7 +1804,11 @@
       "game_ui_rules": "红方先走，向上移动。蓝方向下移动。先选择高亮的兵，再选择目标格，也可直接拖到目标格。有棋可吃时，只高亮能吃子的兵。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "双方各八枚兵，之间隔一空行。红向上，蓝向下。可直进一空格，或向前斜吃一子。有吃子时必须吃。最后能行动者获胜；升变不是独立的胜利条件。"
+        "Two rows of eight opposing pawns face each other across one empty row. Red moves upward and blue downward. Move one square forward into an empty cell, or capture one enemy diagonally forward. If any capture is available, a capture is compulsory. The last player able to move wins; promotion is not a separate winning condition.": "双方各八枚兵，之间隔一空行。红向上，蓝向下。可直进一空格，或向前斜吃一子。有吃子时必须吃。最后能行动者获胜；升变不是独立的胜利条件。",
+        "The last player able to move wins; promotion is not a separate winning condition.": "最后能行动者获胜；升变不是独立的胜利条件。",
+        "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.": "玩家 1 · c1格的红方兵 → 走到c2. 向空中排前进。 也让当子在敌国当子的对角距离内。",
+        "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.": "玩家 2 · b3格的蓝方兵 → 吃掉c2格的兵. 使用第一只当当打开一个方形以备答复。",
+        "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.": "玩家 1 · b1格的红方兵 → 吃掉c2格的兵. 吃子减少了对方的选择。看看对方是否还有棋子能吃回来。"
       },
       "client_strings": {
         "server_legal": "请选择合法走法",
@@ -1807,5 +1835,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dawsons_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-dawsons_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The last player able to move wins; promotion is not a separate winning condition."
+      },
+      {
+        "text": "Player 1 · Red pawn on c1 → Move to c2. Advance into the empty middle row. This also puts the pawn within diagonal capturing distance of an enemy pawn.",
+        "move": {
+          "a": 18,
+          "b": 10,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 2 · Blue pawn on b3 → Capture on c2. A diagonal capture is available and compulsory. Taking the first pawn opens a square for a possible reply.",
+        "move": {
+          "a": 1,
+          "b": 10,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 1 · Red pawn on b1 → Capture on c2. Taking this piece removes one of the opponent’s options. Check whether another enemy piece can recapture.",
+        "move": {
+          "a": 17,
+          "b": 10,
+          "c": 0
+        }
+      }
+    ]
+  }
 }

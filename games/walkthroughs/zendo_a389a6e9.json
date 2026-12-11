@@ -1,0 +1,62 @@
+{
+  "game_id": "a389a6e9-c04e-4ec3-a41a-4a7876108bb7",
+  "name": "Zendo",
+  "server_code_sha256": "cc0c409b2a00fc92e1588a7056fc687fc7c00f73a983c7ed8fbe2aa790bbabc1",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Goal: deduce the secret rule the server picked from the published family of sixteen, and be the first to name it."
+      },
+      {
+        "text": "Player 1 · Reveal opening clues. Reveal the example structures. Compare what the accepted ones share with what the rejected ones lack before proposing a rule.",
+        "move": {
+          "action": "begin"
+        }
+      },
+      {
+        "text": "Player 1. Commit to a rule only once it explains the positive and negative examples. This guess fits and wins.",
+        "move": {
+          "action": "guess",
+          "rule": 4
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Goal: deduce the secret rule the server picked from the published family of sixteen, and be the first to name it.": "الهدف: استنتاج القاعدة السرية التي اختارها الخادم من عائلة القواعد الست عشرة المنشورة، وأن تكون أول من يسميها.",
+      "Player 1 · Reveal opening clues. Reveal the example structures. Compare what the accepted ones share with what the rejected ones lack before proposing a rule.": "اللاعب 1 · اكشف أدلة البداية. اكشف عن هياكل المثال. قارن ما يشاركه المقبولون مع ما يفتقر إليه المرفوضون قبل اقتراح قاعدة.",
+      "Player 1. Commit to a rule only once it explains the positive and negative examples. This guess fits and wins.": "اللاعب 1. الالتزام بقاعدة فقط مرة واحدة يشرح الأمثلة الإيجابية والسلبية. هذا التخمين يناسب ويفوز."
+    },
+    "de": {
+      "Goal: deduce the secret rule the server picked from the published family of sixteen, and be the first to name it.": "Ziel: die geheime Regel erraten, die der Server aus der veröffentlichten Familie von sechzehn gewählt hat, und sie als Erster benennen.",
+      "Player 1 · Reveal opening clues. Reveal the example structures. Compare what the accepted ones share with what the rejected ones lack before proposing a rule.": "Spieler 1 · Erste Hinweise aufdecken. Zeigen Sie die Beispielstrukturen. Vergleichen Sie, was die akzeptierten mit dem, was die abgelehnten teilen, bevor eine Regel vorgeschlagen wird.",
+      "Player 1. Commit to a rule only once it explains the positive and negative examples. This guess fits and wins.": "Spieler 1. Commit zu einer Regel nur, wenn es die positiven und negativen Beispiele erklärt. Diese Vermutung passt und gewinnt."
+    },
+    "es": {
+      "Goal: deduce the secret rule the server picked from the published family of sixteen, and be the first to name it.": "Objetivo: deducir la regla secreta que el servidor eligió de la familia publicada de dieciséis y ser el primero en nombrarla.",
+      "Player 1 · Reveal opening clues. Reveal the example structures. Compare what the accepted ones share with what the rejected ones lack before proposing a rule.": "Jugador 1 · Revelar pistas iniciales. Revela las estructuras de ejemplo. Compare lo que los aceptados comparten con lo que los rechazados carecen antes de proponer una regla.",
+      "Player 1. Commit to a rule only once it explains the positive and negative examples. This guess fits and wins.": "Jugador 1. Comprometerse a una regla sólo una vez que explica los ejemplos positivos y negativos. Esta conjetura encaja y gana."
+    },
+    "fr": {
+      "Goal: deduce the secret rule the server picked from the published family of sixteen, and be the first to name it.": "Objectif : déduire la règle secrète que le serveur a choisie dans la famille publiée de seize règles, et être le premier à la nommer.",
+      "Player 1 · Reveal opening clues. Reveal the example structures. Compare what the accepted ones share with what the rejected ones lack before proposing a rule.": "Joueur 1 · Révéler les premiers indices. Révèlez les structures d'exemple. Comparez ce que les acceptés partagent avec ce que les rejetés manquent avant de proposer une règle.",
+      "Player 1. Commit to a rule only once it explains the positive and negative examples. This guess fits and wins.": "Joueur 1. S'engager à une règle seulement une fois qu'il explique les exemples positifs et négatifs."
+    },
+    "hi": {
+      "Goal: deduce the secret rule the server picked from the published family of sixteen, and be the first to name it.": "लक्ष्य: उस गुप्त नियम का अनुमान लगाएँ जो सर्वर ने प्रकाशित सोलह नियमों के परिवार से चुना है, और उसे सबसे पहले बताएँ।",
+      "Player 1 · Reveal opening clues. Reveal the example structures. Compare what the accepted ones share with what the rejected ones lack before proposing a rule.": "खिलाड़ी 1 · शुरुआती सुराग दिखाएँ. एक नियम बनाने से पहले अविश्‍वासी लोगों को जो कमी थी, उसकी तुलना कीजिए ।",
+      "Player 1. Commit to a rule only once it explains the positive and negative examples. This guess fits and wins.": "खिलाड़ी 1. किसी नियम को केवल एक बार ही परिभाषित करें यह सकारात्मक और नकारात्मक उदाहरण समझाता है. यह संभव है और जीतता है."
+    },
+    "pt": {
+      "Goal: deduce the secret rule the server picked from the published family of sixteen, and be the first to name it.": "Objetivo: deduzir a regra secreta que o servidor escolheu da família publicada de dezesseis e ser o primeiro a nomeá-la.",
+      "Player 1 · Reveal opening clues. Reveal the example structures. Compare what the accepted ones share with what the rejected ones lack before proposing a rule.": "Jogador 1 · Revelar pistas iniciais. Revelar as estruturas de exemplo. Compare o que os aceites compartilham com o que os rejeitados falta antes de propor uma regra.",
+      "Player 1. Commit to a rule only once it explains the positive and negative examples. This guess fits and wins.": "Jogador 1. Commit a uma regra apenas uma vez que explica os exemplos positivos e negativos. Este palpite encaixa e ganha."
+    },
+    "zh": {
+      "Goal: deduce the secret rule the server picked from the published family of sixteen, and be the first to name it.": "目标：推断服务器从公布的十六条规则中秘密选出的那一条，并第一个说出它。",
+      "Player 1 · Reveal opening clues. Reveal the example structures. Compare what the accepted ones share with what the rejected ones lack before proposing a rule.": "玩家 1 · 揭示开局线索. 揭示实例结构。 比较被接受者与被拒绝者在提出规则之前所缺乏的相同之处。",
+      "Player 1. Commit to a rule only once it explains the positive and negative examples. This guess fits and wins.": "玩家 1. 只有在解释正面和负面的例子时才承诺遵守规则。 这个猜想符合, 并且获胜 。"
+    }
+  }
+}

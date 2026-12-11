@@ -1211,7 +1211,10 @@
       "game_ui_rules": "اضغط على منطقة مميزة لوضع وحدة من الاحتياط. عندما يتاح الهجوم اختره، ثم اضغط على منطقة الانطلاق المميزة ومنطقة عدو متصلة بها. ألغِ التحديد لاختيار نقطة انطلاق أخرى. ينهي التمرير الدور. تظهر نقاط كل لاعب واحتياطه فوق الخريطة.",
       "tutorial_strings": {
         "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من A House Divided: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "اللاعب 1 · ضع وحدة في المنطقة 3. المنطقة 3 تساوي ثلاث نجوم. أخذه بينما هو فارغ يؤمن موقعًا قيمًا دون المخاطرة بمعركة. 7 نقطة · 5 في الاحتياط.",
+        "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "اللاعب 2 · ضع وحدة في المنطقة 7. المنطقة 7 هي أيضا تستحق ثلاث نجوم. يدعي هذا الرد منطقة قيمة في حين أن اللاعب الأول لديه وحدة واحدة فقط في لهم. 7 نقطة · 5 في الاحتياط.",
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "اللاعب 1 · ضع وحدة في المنطقة 1. كل وحدة تأتي من احتياطي محدود. وازن بين التوسع وتعزيز منطقة تسيطر عليها."
       },
       "client_strings": {
         "map_title": "الخريطة: ضع أو هاجم",
@@ -1267,7 +1270,10 @@
       "game_ui_rules": "Tippe auf eine markierte Region, um eine Reserveeinheit zu setzen. Wenn Angreifen verfügbar ist, wähle die Aktion, dann eine markierte eigene Region und eine verbundene feindliche Region. Hebe die Auswahl auf, um eine andere Ausgangsregion zu wählen. Passen beendet den Zug. Punkte und Reserven stehen über der Karte.",
       "tutorial_strings": {
         "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von A House Divided: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "Spieler 1 · Einheit in Region 3 setzen. Region 3 ist drei Sterne wert. Es zu nehmen, während es leer ist, sichert eine wertvolle Position, ohne eine Schlacht zu riskieren. 7 Pkt. · 5 Reserve.",
+        "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "Spieler 2 · Einheit in Region 7 setzen. Region 7 ist auch wert drei Sterne. Diese Antwort behauptet, eine wertvolle Region, während der erste Spieler hat nur eine Einheit in ihrer. 7 Pkt. · 5 Reserve.",
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Spieler 1 · Einheit in Region 1 setzen. Jede Einheit kommt aus einem begrenzten Vorrat. Wäge eine Ausbreitung gegen die Sicherung einer eigenen Region ab."
       },
       "client_strings": {
         "map_title": "Karte: setzen oder angreifen",
@@ -1323,7 +1329,10 @@
       "game_ui_rules": "Toca una región resaltada para colocar una unidad de reserva. Si Atacar está disponible, selecciónalo y toca tu región de origen resaltada y luego una región enemiga conectada. Cancela la selección para cambiar de origen. Pasar consume el turno. La reserva y la puntuación de cada jugador aparecen sobre el mapa.",
       "tutorial_strings": {
         "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de A House Divided: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "Jugador 1 · Colocar una unidad en la región 3. La región 3 vale tres estrellas, y tomarla mientras está vacía asegura una posición valiosa sin arriesgarse a una batalla. 7 pts · 5 en reserva.",
+        "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "Jugador 2 · Colocar una unidad en la región 7. La región 7 también vale tres estrellas. Esta respuesta afirma que es una región valiosa, mientras que el primer jugador tiene sólo una unidad en la suya. 7 pts · 5 en reserva.",
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Jugador 1 · Colocar una unidad en la región 1. Cada unidad sale de una reserva limitada. Compara el valor de expandirte con la seguridad de reforzar una región que ya controlas."
       },
       "client_strings": {
         "map_title": "Mapa: coloca o ataca",
@@ -1379,7 +1388,10 @@
       "game_ui_rules": "Touchez une région en surbrillance pour poser une unité de réserve. Si Attaquer est disponible, sélectionnez cette action, puis une région de départ en surbrillance et une région ennemie reliée. Annulez la sélection pour changer de départ. Passer termine le tour. Les réserves et les scores sont au-dessus de la carte.",
       "tutorial_strings": {
         "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de A House Divided centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "Joueur 1 · Placer une unité en région 3. La région 3 vaut trois étoiles. Prendre la place vide assure une position précieuse sans risquer une bataille. 7 pts · 5 en réserve.",
+        "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "Joueur 2 · Placer une unité en région 7. La région 7 vaut également trois étoiles. Cette réponse prétend une région précieuse alors que le premier joueur n'a qu'une unité dans la leur. 7 pts · 5 en réserve.",
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Joueur 1 · Placer une unité en région 1. Chaque unité provient d’une réserve limitée. Comparez l’intérêt de vous étendre à celui de renforcer une région acquise."
       },
       "client_strings": {
         "map_title": "Carte : placez ou attaquez",
@@ -1435,7 +1447,10 @@
       "game_ui_rules": "एक रिज़र्व इकाई रखने के लिए हाइलाइट किया गया क्षेत्र टैप करें। जब हमला उपलब्ध हो, उसे चुनें, फिर हाइलाइट किया गया अपना क्षेत्र और उससे जुड़ा दुश्मन क्षेत्र टैप करें। दूसरा स्रोत चुनने के लिए चयन रद्द करें। पास करने से बारी समाप्त होती है। नक्शे के ऊपर दोनों खिलाड़ियों के अंक और रिज़र्व दिखते हैं।",
       "tutorial_strings": {
         "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map.": "A House Divided का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "खिलाड़ी 1 · क्षेत्र 3 में इकाई रखें. क्षेत्र 3 तीन तारों के मूल्य के योग्य है । 7 अंक · 5 रिज़र्व में.",
+        "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "खिलाड़ी 2 · क्षेत्र 7 में इकाई रखें. क्षेत्र ७ तीन तारों के भी मूल्य के योग्य है । 7 अंक · 5 रिज़र्व में.",
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "खिलाड़ी 1 · क्षेत्र 1 में इकाई रखें. हर इकाई सीमित भंडार से आती है। फैलने के लाभ की तुलना अपने क्षेत्र की सुरक्षा से करें।"
       },
       "client_strings": {
         "map_title": "नक़्शा: रखें या हमला करें",
@@ -1491,7 +1506,10 @@
       "game_ui_rules": "Toque numa região destacada para colocar uma unidade da reserva. Quando Atacar estiver disponível, selecione a opção, depois uma origem destacada e uma região inimiga ligada. Cancele a seleção para escolher outra origem. Passar encerra o turno. A reserva e a pontuação de cada jogador aparecem acima do mapa.",
       "tutorial_strings": {
         "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de A House Divided: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "Jogador 1 · Colocar uma unidade na região 3. A Região 3 vale três estrelas, enquanto está vazia, assegura uma posição valiosa sem arriscar uma batalha. 7 pts · 5 na reserva.",
+        "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "Jogador 2 · Colocar uma unidade na região 7. A Região 7 vale também três estrelas. Esta resposta afirma uma região valiosa, enquanto o primeiro jogador tem apenas uma unidade na sua. 7 pts · 5 na reserva.",
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "Jogador 1 · Colocar uma unidade na região 1. Cada unidade sai de uma reserva limitada. Compare expandir seu território com reforçar uma região que já controla."
       },
       "client_strings": {
         "map_title": "Mapa: coloque ou ataque",
@@ -1547,7 +1565,10 @@
       "game_ui_rules": "点按高亮区域放置一个后备单位。“进攻”可用时，先选“进攻”，再点按高亮的己方起点和相连的敌方区域。取消选择后可以更换起点。“跳过”会结束本回合。双方的分数和后备单位数显示在地图上方。",
       "tutorial_strings": {
         "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map.": "A House Divided的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.": "玩家 1 · 在区域 3 放置一个单位. 区域3值三星 空着时取而代之 就能不冒险地保住有价值的位置 7 分 · 后备 5.",
+        "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.": "玩家 2 · 在区域 7 放置一个单位. 区域7也值三颗星,答复称这是一个有价值的区域,而第一个玩家只有一个单元。 7 分 · 后备 5.",
+        "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.": "玩家 1 · 在区域 1 放置一个单位. 可调动的兵力有限。在开拓新地区与巩固己方据点之间作出取舍。"
       },
       "client_strings": {
         "map_title": "地图：放置或进攻",
@@ -1597,5 +1618,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-a_house_divided"
+  "game_addition_request_id_and_secret": "unpublished-example-a_house_divided",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A simplified area-control version of A House Divided: place units, attack neighbouring regions and hold the most valuable map."
+      },
+      {
+        "text": "Player 1 · Place a unit in region 3. Region 3 is worth three stars. Taking it while it is empty secures a valuable position without risking a battle. 7 pts · 5 in reserve.",
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "text": "Player 2 · Place a unit in region 7. Region 7 is also worth three stars. This reply claims a valuable region while the first player has only one unit in theirs. 7 pts · 5 in reserve.",
+        "move": {
+          "place": 6
+        }
+      },
+      {
+        "text": "Player 1 · Place a unit in region 1. Each unit placed comes out of a limited reserve. Compare the value of expanding with the safety of reinforcing a region you already hold.",
+        "move": {
+          "place": 0
+        }
+      }
+    ]
+  }
 }

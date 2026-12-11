@@ -1,0 +1,78 @@
+{
+  "game_id": "34ecc38e-7a41-4611-a29d-9f11692c4cdf",
+  "name": "Axis & Allies: Europe",
+  "server_code_sha256": "c703899e48376bb1106aaaa9fb0a970e3575102d9269d976c2d79c9bd41476af",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Control two capitals or finish the final round ahead in territory. Income pays for new units before movement."
+      },
+      {
+        "text": "Buy a plane in France. A stronger purchase uses more of the available income than a basic unit.",
+        "move": {
+          "type": "buy",
+          "unit": 2,
+          "to": 1
+        }
+      },
+      {
+        "text": "Buy infantry in the same territory. Adding a cheaper unit builds a larger force while conserving the remaining income.",
+        "move": {
+          "type": "buy",
+          "unit": 0,
+          "to": 1
+        }
+      },
+      {
+        "text": "Finish buying to move on to the next phase. Purchases alone have not yet captured any territory.",
+        "move": {
+          "type": "end"
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Control two capitals or finish the final round ahead in territory. Income pays for new units before movement.": "السيطرة على عاصمتين أو الانتهاء من الجولة النهائية المقبلة في الإقليم. يدفع الدخل للوحدات الجديدة قبل الحركة.",
+      "Buy a plane in France. A stronger purchase uses more of the available income than a basic unit.": "شراء طائرة في فرنسا. شراء أقوى يستخدم أكثر من الدخل المتاح من وحدة أساسية.",
+      "Buy infantry in the same territory. Adding a cheaper unit builds a larger force while conserving the remaining income.": "شراء المشاة في نفس الإقليم. إضافة وحدة أرخص يبني قوة أكبر مع الحفاظ على الدخل المتبقي.",
+      "Finish buying to move on to the next phase. Purchases alone have not yet captured any territory.": "الانتهاء من شراء للانتقال إلى المرحلة التالية. المشتريات وحدها لم تستول بعد على أي إقليم."
+    },
+    "de": {
+      "Control two capitals or finish the final round ahead in territory. Income pays for new units before movement.": "Steuern Sie zwei Hauptstädte oder beenden Sie die letzte Runde vor in Gebiet. Einkommen zahlt für neue Einheiten vor Bewegung.",
+      "Buy a plane in France. A stronger purchase uses more of the available income than a basic unit.": "Kaufen Sie ein Flugzeug in Frankreich. Ein stärkerer Kauf nutzt mehr des verfügbaren Einkommens als eine Basiseinheit.",
+      "Buy infantry in the same territory. Adding a cheaper unit builds a larger force while conserving the remaining income.": "Kaufen Infanterie in dem gleichen Gebiet. Hinzufügen einer billigeren Einheit baut eine größere Kraft, während die Erhaltung der verbleibenden Einkommen.",
+      "Finish buying to move on to the next phase. Purchases alone have not yet captured any territory.": "Beenden Sie den Kauf, um in die nächste Phase zu bewegen. Einkäufe allein haben noch kein Territorium erobert."
+    },
+    "es": {
+      "Control two capitals or finish the final round ahead in territory. Income pays for new units before movement.": "Controlar dos capitales o terminar la ronda final por delante en territorio. Ingresos paga por nuevas unidades antes de movimiento.",
+      "Buy a plane in France. A stronger purchase uses more of the available income than a basic unit.": "Comprar un avión en Francia. Una compra más fuerte utiliza más de los ingresos disponibles que una unidad básica.",
+      "Buy infantry in the same territory. Adding a cheaper unit builds a larger force while conserving the remaining income.": "Comprar infantería en el mismo territorio. Añadir una unidad más barata construye una fuerza mayor mientras conserva los ingresos restantes.",
+      "Finish buying to move on to the next phase. Purchases alone have not yet captured any territory.": "Terminar de comprar para pasar a la siguiente fase. Las compras por sí solas no han capturado ningún territorio."
+    },
+    "fr": {
+      "Control two capitals or finish the final round ahead in territory. Income pays for new units before movement.": "Contrôlez deux capitales ou terminez la dernière manche en avant sur le territoire. Le revenu paie pour de nouvelles unités avant le mouvement.",
+      "Buy a plane in France. A stronger purchase uses more of the available income than a basic unit.": "Acheter un avion en France. Un achat plus fort utilise plus de revenus disponibles qu'une unité de base.",
+      "Buy infantry in the same territory. Adding a cheaper unit builds a larger force while conserving the remaining income.": "Acheter de l'infanterie sur le même territoire. Ajouter une unité moins chère construit une force plus grande tout en conservant le revenu restant.",
+      "Finish buying to move on to the next phase. Purchases alone have not yet captured any territory.": "Finissez l'achat pour passer à la prochaine phase. Les achats seuls n'ont pas encore capturé de territoire."
+    },
+    "hi": {
+      "Control two capitals or finish the final round ahead in territory. Income pays for new units before movement.": "दो राजधानीें पर नियंत्रण रखे या क्षेत्र में आगे की अंतिम दौर समाप्त हो जाए ।",
+      "Buy a plane in France. A stronger purchase uses more of the available income than a basic unit.": "एक मज़बूत खरीद - बीन एक मूल इकाई से ज़्यादा उपलब्ध आय का प्रयोग करती है ।",
+      "Buy infantry in the same territory. Adding a cheaper unit builds a larger force while conserving the remaining income.": "एक मज़बूत इकाई को बचाने से शेष आमदनी को पूरा करने के लिए एक बड़ी शक्‍ति बनती है ।",
+      "Finish buying to move on to the next phase. Purchases alone have not yet captured any territory.": "अगली चरण में जाने के लिए पैसा जमा करना ।"
+    },
+    "pt": {
+      "Control two capitals or finish the final round ahead in territory. Income pays for new units before movement.": "Controle duas capitais ou termine a rodada final em território. O rendimento paga por novas unidades antes do movimento.",
+      "Buy a plane in France. A stronger purchase uses more of the available income than a basic unit.": "Comprar um avião em França. Uma compra mais forte usa mais da renda disponível do que uma unidade básica.",
+      "Buy infantry in the same territory. Adding a cheaper unit builds a larger force while conserving the remaining income.": "Comprar infantaria no mesmo território. Adicionar uma unidade mais barata constrói uma força maior enquanto conserva a renda restante.",
+      "Finish buying to move on to the next phase. Purchases alone have not yet captured any territory.": "Termine a compra para passar para a próxima fase. As compras sozinhas ainda não capturaram nenhum território."
+    },
+    "zh": {
+      "Control two capitals or finish the final round ahead in territory. Income pays for new units before movement.": "控制两个首都或完成领土最后一轮,收入支付新单位在流动前的费用。",
+      "Buy a plane in France. A stronger purchase uses more of the available income than a basic unit.": "在法国买飞机,更强购买者使用的收入比基本单位多。",
+      "Buy infantry in the same territory. Adding a cheaper unit builds a larger force while conserving the remaining income.": "在同一地区购买步兵,加上更廉价的单位,将建立一支更大的部队,同时保留剩余的收入。",
+      "Finish buying to move on to the next phase. Purchases alone have not yet captured any territory.": "购买完成后,进入下一阶段,仅购买尚未占领任何领土。"
+    }
+  }
+}

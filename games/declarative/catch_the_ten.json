@@ -1882,7 +1882,12 @@
       "game_logic_rules": "يجلس الشريكان متقابلين. تحدد آخر بطاقة موزعة الحكم. اتبع النوع إن أمكن. ولد الحكم الأقوى ويعطي إحدى عشرة نقطة. العشرة بعشر والآس بأربع والملك بثلاث والملكة باثنتين. يفوز أول فريق يبلغ 41. تُحتسب النقاط فقط لأوراق الطرنيب ذات القيمة التي كسبها الفريق. تنتهي المباراة فور بلوغ أحد الفريقين 41 نقطة، حتى أثناء التوزيع.",
       "game_ui_rules": "المس بطاقة مميزة في دورك. اتبع نوع أول بطاقة إن أمكن. تعرض اللمّة السابقة الفائز بها ونقاط الطرنيب التي أحرزها.",
       "tutorial_strings": {
-        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "يجلس الشريكان متقابلين. تحدد آخر بطاقة موزعة الحكم. اتبع النوع إن أمكن. ولد الحكم الأقوى ويعطي إحدى عشرة نقطة. العشرة بعشر والآس بأربع والملك بثلاث والملكة باثنتين. يفوز أول فريق يبلغ 41."
+        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "يجلس الشريكان متقابلين. تحدد آخر بطاقة موزعة الحكم. اتبع النوع إن أمكن. ولد الحكم الأقوى ويعطي إحدى عشرة نقطة. العشرة بعشر والآس بأربع والملك بثلاث والملكة باثنتين. يفوز أول فريق يبلغ 41.",
+        "Be first to forty-one team points. The ten of trumps alone is worth ten, so this opening trick matters.": "كن أول من يحصل على 41 نقطة في الفريق. عشرة من الرابحات وحدها تساوي عشرة ، لذلك هذه الخدعة الافتتاحية مهمة.",
+        "Lead the ten of diamonds. Diamonds are trump here, so this valuable card is immediately at stake.": "الماس هو الرابح هنا، لذلك هذه البطاقة القيمة على المحك على الفور.",
+        "Follow with the ace of diamonds, beating the ten while keeping it in the trick.": "اتبع مع الآس من الماس، وضرب عشرة مع الاحتفاظ بها في خدعة.",
+        "The third seat has to follow diamonds too. The king adds points to the same contested trick.": "المقعد الثالث يجب أن يتبع الماس أيضا. يضيف الملك نقاطًا إلى نفس الخدعة المتنازع عليها.",
+        "The jack of trumps outranks even the ace. The fourth seat takes the trick and its valuable ten for the partnership.": "جاك من يتفوق على الرابحة حتى الآس. المقعد الرابع يأخذ خدعة وقيمة عشرة للشراكة."
       },
       "client_strings": {
         "polish_hand": "أوراقك",
@@ -1913,7 +1918,12 @@
       "game_logic_rules": "Partner sitzen gegenüber. Die letzte ausgeteilte Karte bestimmt Trumpf. Bediene die Farbe, wenn möglich. Trumpf-Bube ist am höchsten und zählt elf. Zehn zählt zehn, Ass vier, König drei und Dame zwei. Das erste Team bei 41 gewinnt. Nur gefangene Trumpf-Ehren zählen. Die Partie endet, sobald ein Team 41 erreicht, auch mitten in einer Gebrunde.",
       "game_ui_rules": "Tippe am Zug auf eine markierte Karte. Bediene die ausgespielte Farbe, wenn du kannst. Beim letzten Stich siehst du, wer ihn gewonnen und wie viele Trumpfpunkte erzielt hat.",
       "tutorial_strings": {
-        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Partner sitzen gegenüber. Die letzte ausgeteilte Karte bestimmt Trumpf. Bediene die Farbe, wenn möglich. Trumpf-Bube ist am höchsten und zählt elf. Zehn zählt zehn, Ass vier, König drei und Dame zwei. Das erste Team bei 41 gewinnt."
+        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Partner sitzen gegenüber. Die letzte ausgeteilte Karte bestimmt Trumpf. Bediene die Farbe, wenn möglich. Trumpf-Bube ist am höchsten und zählt elf. Zehn zählt zehn, Ass vier, König drei und Dame zwei. Das erste Team bei 41 gewinnt.",
+        "Be first to forty-one team points. The ten of trumps alone is worth ten, so this opening trick matters.": "Die zehn Trumpfe allein sind zehn wert, also zählt dieser Eröffnungstrick.",
+        "Lead the ten of diamonds. Diamonds are trump here, so this valuable card is immediately at stake.": "Führen Sie die Diamanten zehn. Diamanten sind Trumpf hier, so dass diese wertvolle Karte sofort auf dem Spiel steht.",
+        "Follow with the ace of diamonds, beating the ten while keeping it in the trick.": "Folgen Sie mit dem Ass der Diamanten, schlagen die zehn, während es in den Trick.",
+        "The third seat has to follow diamonds too. The king adds points to the same contested trick.": "Der dritte Sitz muss auch Diamanten folgen, der König fügt dem gleichen umkämpften Trick Punkte hinzu.",
+        "The jack of trumps outranks even the ace. The fourth seat takes the trick and its valuable ten for the partnership.": "Der Trumpfknacker übertrifft sogar das Ass. Der vierte Sitz nimmt den Trick und seine wertvollen zehn für die Partnerschaft."
       },
       "client_strings": {
         "polish_hand": "DEINE HAND",
@@ -1944,7 +1954,12 @@
       "game_logic_rules": "Las parejas se sientan enfrente. La última carta repartida fija el triunfo. Sigue el palo si puedes. La jota de triunfo es la más alta y vale once. El diez vale diez, as cuatro, rey tres y dama dos. Gana el primer equipo a 41. Solo puntúan los triunfos de valor capturados. La partida acaba en cuanto un equipo llega a 41, incluso a mitad de un reparto.",
       "game_ui_rules": "En tu turno, toca una carta resaltada. Sigue el palo de salida si puedes. La última baza muestra quién la ganó y cuántos puntos de triunfo obtuvo.",
       "tutorial_strings": {
-        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Las parejas se sientan enfrente. La última carta repartida fija el triunfo. Sigue el palo si puedes. La jota de triunfo es la más alta y vale once. El diez vale diez, as cuatro, rey tres y dama dos. Gana el primer equipo a 41."
+        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Las parejas se sientan enfrente. La última carta repartida fija el triunfo. Sigue el palo si puedes. La jota de triunfo es la más alta y vale once. El diez vale diez, as cuatro, rey tres y dama dos. Gana el primer equipo a 41.",
+        "Be first to forty-one team points. The ten of trumps alone is worth ten, so this opening trick matters.": "Sé el primero en cuarenta y un puntos de equipo.",
+        "Lead the ten of diamonds. Diamonds are trump here, so this valuable card is immediately at stake.": "Los diamantes son el triunfo aquí, así que esta valiosa carta está en juego inmediatamente.",
+        "Follow with the ace of diamonds, beating the ten while keeping it in the trick.": "Sigue con el as de diamantes, batiendo a los diez mientras lo mantienes en el truco.",
+        "The third seat has to follow diamonds too. The king adds points to the same contested trick.": "El tercer asiento tiene que seguir diamantes también. El rey añade puntos al mismo truco disputado.",
+        "The jack of trumps outranks even the ace. The fourth seat takes the trick and its valuable ten for the partnership.": "La jota de triunfos supera incluso al as. El cuarto asiento toma el truco y sus diez valiosos para la asociación."
       },
       "client_strings": {
         "polish_hand": "TU MANO",
@@ -1975,7 +1990,12 @@
       "game_logic_rules": "Les partenaires se font face. La dernière carte distribuée fixe l’atout. Fournissez si possible. Le valet d’atout est le plus fort et vaut onze. Le dix vaut dix, l’as quatre, le roi trois et la dame deux. La première équipe à 41 gagne. Seuls les honneurs d’atout capturés rapportent des points. La partie se termine dès qu’une équipe atteint 41, même en cours de donne.",
       "game_ui_rules": "À votre tour, touchez une carte en surbrillance. Suivez la couleur demandée si possible. Le dernier pli indique qui l’a remporté et combien de points d’atout ont été marqués.",
       "tutorial_strings": {
-        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Les partenaires se font face. La dernière carte distribuée fixe l’atout. Fournissez si possible. Le valet d’atout est le plus fort et vaut onze. Le dix vaut dix, l’as quatre, le roi trois et la dame deux. La première équipe à 41 gagne."
+        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Les partenaires se font face. La dernière carte distribuée fixe l’atout. Fournissez si possible. Le valet d’atout est le plus fort et vaut onze. Le dix vaut dix, l’as quatre, le roi trois et la dame deux. La première équipe à 41 gagne.",
+        "Be first to forty-one team points. The ten of trumps alone is worth ten, so this opening trick matters.": "Soyez d'abord à quarante et un points d'équipe. Le dix de prime seul vaut dix, donc ce tour d'ouverture compte.",
+        "Lead the ten of diamonds. Diamonds are trump here, so this valuable card is immediately at stake.": "Dirigez les dix diamants, les diamants sont des atouts, donc cette carte précieuse est en jeu.",
+        "Follow with the ace of diamonds, beating the ten while keeping it in the trick.": "Suivez l'as de diamants, battant les dix tout en le conservant dans le tour.",
+        "The third seat has to follow diamonds too. The king adds points to the same contested trick.": "Le troisième siège doit suivre les diamants aussi. Le roi ajoute des points à la même astuce contestée.",
+        "The jack of trumps outranks even the ace. The fourth seat takes the trick and its valuable ten for the partnership.": "Le brancard des truffes surpasse même l'as. Le quatrième siège prend le tour et ses dix précieux pour le partenariat."
       },
       "client_strings": {
         "polish_hand": "VOTRE MAIN",
@@ -2006,7 +2026,12 @@
       "game_logic_rules": "साझेदार आमने-सामने बैठते हैं। आखिरी बाँटा पत्ता तुरुप तय करता है। संभव हो तो उसी सूट का पत्ता खेलें। तुरुप का गुलाम सबसे बड़ा और ग्यारह अंक का है। दस के दस, इक्के के चार, राजा के तीन और रानी के दो अंक हैं। 41 पर पहली टीम जीतती है। जीते गए अंक वाले तुरुप के पत्तों से ही अंक मिलते हैं। जैसे ही कोई टीम 41 अंक पाती है, मैच समाप्त हो जाता है, भले ही हाथ चल रहा हो।",
       "game_ui_rules": "अपनी बारी में चमकता पत्ता चुनें। पहला सूट हो तो उसी का पत्ता दें। पिछली चाल में विजेता और उसे मिले तुरुप के अंक दिखते हैं।",
       "tutorial_strings": {
-        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "साझेदार आमने-सामने बैठते हैं। आखिरी बाँटा पत्ता तुरुप तय करता है। संभव हो तो उसी सूट का पत्ता खेलें। तुरुप का गुलाम सबसे बड़ा और ग्यारह अंक का है। दस के दस, इक्के के चार, राजा के तीन और रानी के दो अंक हैं। 41 पर पहली टीम जीतती है।"
+        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "साझेदार आमने-सामने बैठते हैं। आखिरी बाँटा पत्ता तुरुप तय करता है। संभव हो तो उसी सूट का पत्ता खेलें। तुरुप का गुलाम सबसे बड़ा और ग्यारह अंक का है। दस के दस, इक्के के चार, राजा के तीन और रानी के दो अंक हैं। 41 पर पहली टीम जीतती है।",
+        "Be first to forty-one team points. The ten of trumps alone is worth ten, so this opening trick matters.": "पहले 40 अंक में से एक समूह के लिए हो. केवल दस दस के मूल्य है, तो यह खोलने के मामले.",
+        "Lead the ten of diamonds. Diamonds are trump here, so this valuable card is immediately at stake.": "हीरे यहाँ फफूँद हैं, इसलिए यह मूल्यवान कार्ड तुरंत सूली पर है ।",
+        "Follow with the ace of diamonds, beating the ten while keeping it in the trick.": "ईंट के इक्का के साथ, दस को मारने के दौरान इसे चाल में रखने के.",
+        "The third seat has to follow diamonds too. The king adds points to the same contested trick.": "तीसरा सीट भी ईंट का पालन करना है. राजा एक ही चाल को आगे बताता है.",
+        "The jack of trumps outranks even the ace. The fourth seat takes the trick and its valuable ten for the partnership.": "चौथा सीट साथ में काम करने के लिए चाल और उसकी क़ीमत दस लेता है ।"
       },
       "client_strings": {
         "polish_hand": "आपके पत्ते",
@@ -2037,7 +2062,12 @@
       "game_logic_rules": "Parceiros sentam-se frente a frente. A última carta determina trunfo. Segue o naipe se puderes. O valete de trunfo é o mais forte e vale onze. O dez vale dez, ás quatro, rei três e dama dois. Vence a primeira equipa a 41. Só os trunfos de valor capturados dão pontos. A partida termina assim que uma equipe chega a 41, mesmo durante uma distribuição.",
       "game_ui_rules": "Toque numa carta destacada na sua vez. Siga o naipe de saída se puder. A última vaza mostra quem a ganhou e quantos pontos de trunfo marcou.",
       "tutorial_strings": {
-        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Parceiros sentam-se frente a frente. A última carta determina trunfo. Segue o naipe se puderes. O valete de trunfo é o mais forte e vale onze. O dez vale dez, ás quatro, rei três e dama dois. Vence a primeira equipa a 41."
+        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "Parceiros sentam-se frente a frente. A última carta determina trunfo. Segue o naipe se puderes. O valete de trunfo é o mais forte e vale onze. O dez vale dez, ás quatro, rei três e dama dois. Vence a primeira equipa a 41.",
+        "Be first to forty-one team points. The ten of trumps alone is worth ten, so this opening trick matters.": "Seja primeiro a quarenta e um pontos de equipe. O dez de truques sozinho vale dez, então este truque de abertura importa.",
+        "Lead the ten of diamonds. Diamonds are trump here, so this valuable card is immediately at stake.": "Diamantes são a melhor aqui, por isso este cartão valioso está em jogo imediatamente.",
+        "Follow with the ace of diamonds, beating the ten while keeping it in the trick.": "Siga com o ás de diamantes, batendo o dez enquanto mantê-lo no truque.",
+        "The third seat has to follow diamonds too. The king adds points to the same contested trick.": "O terceiro lugar tem que seguir diamantes também. O rei acrescenta pontos para o mesmo truque disputado.",
+        "The jack of trumps outranks even the ace. The fourth seat takes the trick and its valuable ten for the partnership.": "O valete de truques supera até o ás. O quarto lugar leva o truque e os seus dez valiosos para a parceria."
       },
       "client_strings": {
         "polish_hand": "SUA MÃO",
@@ -2068,7 +2098,12 @@
       "game_logic_rules": "对座搭档。最后发出的牌决定主花色。能跟花色就必须跟。主花色 J 最大，值 11 分。主花色 10 值 10 分，A 值 4 分，K 值 3 分，Q 值 2 分。先到 41 分的队伍获胜。 只有赢得的将牌分牌才计分。任一队达到 41 分时立即结束，即使本次发牌还没打完。",
       "game_ui_rules": "轮到你时，点选高亮的牌。有首出花色时必须跟牌。上一墩会显示赢家和所得的将牌分。",
       "tutorial_strings": {
-        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "对座搭档。最后发出的牌决定主花色。能跟花色就必须跟。主花色 J 最大，值 11 分。主花色 10 值 10 分，A 值 4 分，K 值 3 分，Q 值 2 分。先到 41 分的队伍获胜。"
+        "Opposite seats are partners. The last dealt card sets trump. Follow suit if possible. The trump jack is strongest and scores eleven. Trump ten scores ten, ace four, king three, and queen two. First team to 41 wins.": "对座搭档。最后发出的牌决定主花色。能跟花色就必须跟。主花色 J 最大，值 11 分。主花色 10 值 10 分，A 值 4 分，K 值 3 分，Q 值 2 分。先到 41 分的队伍获胜。",
+        "Be first to forty-one team points. The ten of trumps alone is worth ten, so this opening trick matters.": "10个王牌就值10元 所以这个开场戏很重要",
+        "Lead the ten of diamonds. Diamonds are trump here, so this valuable card is immediately at stake.": "钻石在这里是王牌 所以这张贵重卡就马上要出手了",
+        "Follow with the ace of diamonds, beating the ten while keeping it in the trick.": "跟着钻石A 击打十块 却不放过",
+        "The third seat has to follow diamonds too. The king adds points to the same contested trick.": "第三位也得跟着钻石,国王也增加了同样的竞争技巧。",
+        "The jack of trumps outranks even the ace. The fourth seat takes the trick and its valuable ten for the partnership.": "国王之王的王牌比王牌都高 第四个座位的把戏 和它的10块贵重的对合伙人来说"
       },
       "client_strings": {
         "polish_hand": "你的手牌",
@@ -2093,5 +2128,36 @@
         "first": "等待首张牌"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be first to forty-one team points. The ten of trumps alone is worth ten, so this opening trick matters."
+      },
+      {
+        "text": "Lead the ten of diamonds. Diamonds are trump here, so this valuable card is immediately at stake.",
+        "move": {
+          "card": 21
+        }
+      },
+      {
+        "text": "Follow with the ace of diamonds, beating the ten while keeping it in the trick.",
+        "move": {
+          "card": 25
+        }
+      },
+      {
+        "text": "The third seat has to follow diamonds too. The king adds points to the same contested trick.",
+        "move": {
+          "card": 24
+        }
+      },
+      {
+        "text": "The jack of trumps outranks even the ace. The fourth seat takes the trick and its valuable ten for the partnership.",
+        "move": {
+          "card": 22
+        }
+      }
+    ]
   }
 }

@@ -1299,7 +1299,10 @@
       "game_ui_rules": "2 to 4 لاعبين، 7 جولات. في كل جولة يضع كل لاعب عاملًا على موضع إجراء شاغر: جمع الخشب أو الحجر أو الذهب (+2 لكل منها؛ يتسع كل موضع لعامل واحد في الجولة)، أو البناء (2 خشب + 2 حجر مقابل 5 نقاط)، أو التجارة (2 ذهب + 1 خشب مقابل 4 نقاط)، أو الراحة (+1 ذهب، ولا تُحجب أبدًا). يبدأ كل لاعب بواحد من كل مورد. في النهاية يُحتسب كل 3 موارد متبقية بنقطة. تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
       "tutorial_strings": {
         "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points.": "نسخة مبسطة لوضع العمال من Dinosaur Island: اجمع الموارد وابنِ وتاجر لتنال أكبر عدد من النقاط.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "اللاعب 1 · اجمع الخشب (+2). خذ الخشب بينما تكون المساحة الخشبية مجانية. هذا يعطي الموارد لعمل بناء لاحق.",
+        "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "اللاعب 2 · اجمع الحجر (+2). تم استخدام مساحة الخشب ، لذلك المطالبة الحجر بدلا من ذلك. يتغير ترتيب مواضع العمال الموارد التي لا تزال متاحة.",
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "اللاعب 1 · اجمع الحجر (+2). في النهاية يُحتسب كل 3 موارد متبقية بنقطة."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -1365,7 +1368,10 @@
       "game_ui_rules": "2 to 4 Spieler, 7 Runden. In jeder Runde setzt jeder Spieler einen Arbeiter auf ein freies Aktionsfeld: Holz, Stein oder Gold sammeln (je +2; jedes dieser Felder fasst einen Arbeiter pro Runde), bauen (2 Holz + 2 Stein für 5 Punkte), handeln (2 Gold + 1 Holz für 4 Punkte) oder ausruhen (+1 Gold, nie blockiert). Jeder startet mit 1 von jeder Ressource. Am Ende zählen je 3 übrige Ressourcen als 1 Punkt. Die höchste Punktzahl gewinnt; bei Gleichstand teilen sich die Spieler den Sieg.",
       "tutorial_strings": {
         "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points.": "Eine vereinfachte Arbeitereinsatz-Version von Dinosaur Island: Sammle Ressourcen, baue und handle für die meisten Punkte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "Spieler 1 · Holz sammeln (+2). Nehmen Sie Holz, während der Holzraum frei ist. Dies gibt Ressourcen für eine spätere Bauaktion.",
+        "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "Spieler 2 · Stein sammeln (+2). Die Holzfläche wurde genutzt, so Anspruch Stein statt. Die Reihenfolge der Arbeiter Platzierungen ändert, welche Ressourcen weiterhin zur Verfügung.",
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Spieler 1 · Stein sammeln (+2). Am Ende zählen je 3 übrige Ressourcen als 1 Punkt."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -1431,7 +1437,10 @@
       "game_ui_rules": "2 to 4 jugadores, 7 rondas. En cada ronda cada jugador coloca un trabajador en un espacio de acción libre: recoger madera, piedra u oro (+2 cada uno; cada uno de esos espacios admite un trabajador por ronda), construir (2 madera + 2 piedra por 5 puntos), comerciar (2 oro + 1 madera por 4 puntos) o descansar (+1 oro, nunca bloqueado). Cada jugador empieza con 1 de cada recurso. Al final cada 3 recursos sobrantes cuentan como 1 punto. Gana la puntuación más alta; los empates comparten la victoria.",
       "tutorial_strings": {
         "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points.": "Una versión simplificada de colocación de trabajadores de Dinosaur Island: reúne recursos, construye y comercia para lograr más puntos.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "Jugador 1 · Recoger madera (+2). Tome madera mientras el espacio de madera es libre. Esto da recursos para una acción posterior de construcción.",
+        "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "Jugador 2 · Recoger piedra (+2). El espacio de madera ha sido utilizado, así que reclama piedra en su lugar. El orden de colocación de trabajadores cambia los recursos que permanecen disponibles.",
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Jugador 1 · Recoger piedra (+2). Al final cada 3 recursos sobrantes cuentan como 1 punto."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1497,7 +1506,10 @@
       "game_ui_rules": "2 to 4 joueurs, 7 manches. À chaque manche, chaque joueur place un ouvrier sur un emplacement d'action libre : récolter du bois, de la pierre ou de l'or (+2 chacun ; chacun de ces emplacements accepte un ouvrier par manche), construire (2 bois + 2 pierre pour 5 points), commercer (2 or + 1 bois pour 4 points) ou se reposer (+1 or, jamais bloqué). Chaque joueur commence avec 1 de chaque ressource. À la fin, chaque lot de 3 ressources restantes vaut 1 point. Le meilleur score gagne ; les égalités partagent la victoire.",
       "tutorial_strings": {
         "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points.": "Une version simplifiée de Dinosaur Island en placement d'ouvriers : récoltez des ressources, construisez et commercez pour marquer le plus de points.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "Joueur 1 · Récolter du bois (+2). Prenez du bois pendant que l'espace en bois est libre. Cela donne des ressources pour une action de construction ultérieure.",
+        "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "Joueur 2 · Récolter de la pierre (+2). L'espace bois a été utilisé, donc revendiquer la pierre à la place. L'ordre des placements des travailleurs change les ressources qui restent disponibles.",
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Joueur 1 · Récolter de la pierre (+2). À la fin, chaque lot de 3 ressources restantes vaut 1 point."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -1563,7 +1575,10 @@
       "game_ui_rules": "2 to 4 खिलाड़ी, 7 राउंड। हर राउंड में हर खिलाड़ी एक कर्मचारी को किसी ख़ाली कार्रवाई स्थान पर रखता है: लकड़ी, पत्थर या सोना जुटाना (हर एक +2; इन स्थानों पर हर राउंड एक कर्मचारी), निर्माण (2 लकड़ी + 2 पत्थर के 5 अंक), व्यापार (2 सोना + 1 लकड़ी के 4 अंक) या आराम (+1 सोना, कभी बंद नहीं)। हर खिलाड़ी हर संसाधन के 1 के साथ शुरू करता है। अंत में हर 3 बचे संसाधन 1 अंक गिने जाते हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।",
       "tutorial_strings": {
         "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points.": "Dinosaur Island का सरल कर्मचारी-नियोजन संस्करण: संसाधन जुटाएँ, निर्माण और व्यापार करके सबसे ज़्यादा अंक पाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "खिलाड़ी 1 · लकड़ी जुटाएँ (+2). लकड़ी ले लीजिए जबकि लकड़ी खाली है ।",
+        "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "खिलाड़ी 2 · पत्थर जुटाएँ (+2). लकड़ी की जगह का इस्तेमाल किया गया है, इसलिए पत्थरों का दावा कीजिए ।",
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "खिलाड़ी 1 · पत्थर जुटाएँ (+2). अंत में हर 3 बचे संसाधन 1 अंक गिने जाते हैं।"
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -1629,7 +1644,10 @@
       "game_ui_rules": "2 to 4 jogadores, 7 rondas. Em cada ronda cada jogador coloca um trabalhador num espaço de ação livre: recolher madeira, pedra ou ouro (+2 cada; cada um desses espaços aceita um trabalhador por ronda), construir (2 madeira + 2 pedra por 5 pontos), comerciar (2 ouro + 1 madeira por 4 pontos) ou descansar (+1 ouro, nunca bloqueado). Cada jogador começa com 1 de cada recurso. No fim, cada 3 recursos restantes valem 1 ponto. Ganha a pontuação mais alta; os empates partilham a vitória.",
       "tutorial_strings": {
         "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points.": "Uma versão simplificada de colocação de trabalhadores de Dinosaur Island: recolha recursos, construa e comercie para obter mais pontos.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "Jogador 1 · Recolher madeira (+2). Pegue madeira enquanto o espaço de madeira é livre. Isto dá recursos para uma ação posterior do edifício.",
+        "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "Jogador 2 · Recolher pedra (+2). O espaço de madeira foi utilizado, então reivindicar pedra em vez. A ordem de colocação de trabalhadores muda quais recursos permanecem disponíveis.",
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "Jogador 1 · Recolher pedra (+2). No fim, cada 3 recursos restantes valem 1 ponto."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1695,7 +1713,10 @@
       "game_ui_rules": "2 to 4名玩家，共7轮。每轮每位玩家把一名工人放到一个空闲的行动位：采集木材、石头或黄金（各+2；这些位置每轮只能放一名工人）、建造（2木材+2石头得5分）、交易（2黄金+1木材得4分）或休息（+1黄金，永不被占）。每位玩家开局每种资源各1。结束时每3个剩余资源算1分。得分最高者获胜；平局时共同获胜。",
       "tutorial_strings": {
         "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points.": "Dinosaur Island的简化工人放置版：采集资源、建造和交易，争取最高分。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.": "玩家 1 · 采集木材（+2）. 趁木质空间空闲时取木头, 这样就可以为以后的建筑行动提供资源 。",
+        "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.": "玩家 2 · 采集石头（+2）. 工人安置顺序改变了仍然可利用的资源。",
+        "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.": "玩家 1 · 采集石头（+2）. 结束时每3个剩余资源算1分。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -1755,5 +1776,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dinosaur_island"
+  "game_addition_request_id_and_secret": "unpublished-example-dinosaur_island",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A simplified worker-placement version of Dinosaur Island: gather resources, build and trade for the most points."
+      },
+      {
+        "text": "Player 1 · Gather wood (+2). Take wood while the wood space is free. This gives resources for a later building action.",
+        "move": {
+          "spot": 0
+        }
+      },
+      {
+        "text": "Player 2 · Gather stone (+2). The wood space has been used, so claim stone instead. The order of worker placements changes which resources remain available.",
+        "move": {
+          "spot": 1
+        }
+      },
+      {
+        "text": "Player 1 · Gather stone (+2). At the end every 3 leftover resources count as 1 point.",
+        "move": {
+          "spot": 1
+        }
+      }
+    ]
+  }
 }

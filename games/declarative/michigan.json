@@ -2816,7 +2816,11 @@
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "The whole deck is dealt out, 26 cards each. A sequence is built in one suit, upward rank by rank: after a card is played, whoever holds the next rank of that suit must play it, so the turn jumps back and forth as the sequence climbs.": "تُوزَّع المجموعة كاملة، 26 ورقة لكل لاعب. يُبنى التسلسل في نوع واحد، صعودًا قيمةً فقيمة: بعد لعب ورقة، يجب على من يحمل القيمة التالية من ذلك النوع أن يلعبها، فيقفز الدور ذهابًا وإيابًا بينما يصعد التسلسل.",
-        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "لبدء تسلسل، العب أدنى ورقة من نوع ما في يدك. يمتد التسلسل حتى أعلى ورقة من النوع ما زالت في اللعب، واللاعب الذي يلعب تلك الورقة العليا يبدأ التسلسل التالي. أول لاعب يلعب كل أوراقه يفوز."
+        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "لبدء تسلسل، العب أدنى ورقة من نوع ما في يدك. يمتد التسلسل حتى أعلى ورقة من النوع ما زالت في اللعب، واللاعب الذي يلعب تلك الورقة العليا يبدأ التسلسل التالي. أول لاعب يلعب كل أوراقه يفوز.",
+        "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "كن أول من يفرغ يدك من خلال لعب الرتبة التالية من البدلة النشطة كلما كنت تحملها.",
+        "Lead the ace of clubs to start a club sequence at its lowest rank.": "قيادة الآس من الأندية لبدء تسلسل النادي في أدنى مرتبة لها.",
+        "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "نفس اللاعب لديه أيضا اثنين من الأندية. حامل البطاقة التالية يتصرف ، حتى عندما يعني ذلك التحرك مرتين.",
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "الخصم يمد ثلاثة من النوادي. اللعب يتبع تسلسل من خلال اليدين."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -2858,7 +2862,11 @@
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "The whole deck is dealt out, 26 cards each. A sequence is built in one suit, upward rank by rank: after a card is played, whoever holds the next rank of that suit must play it, so the turn jumps back and forth as the sequence climbs.": "Das ganze Deck wird ausgeteilt, 26 Karten pro Spieler. Eine Sequenz wird in einer Farbe aufgebaut, Wert für Wert aufwärts: Nachdem eine Karte gespielt wurde, muss derjenige, der den nächsten Wert dieser Farbe hält, sie spielen, und so springt der Zug hin und her, während die Sequenz steigt.",
-        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "Um eine Sequenz zu beginnen, spielen Sie die niedrigste Karte einer Farbe in Ihrer Hand. Eine Sequenz läuft bis zur höchsten Karte der Farbe, die noch im Spiel ist, und der Spieler, der diese oberste Karte spielt, beginnt die nächste Sequenz. Wer zuerst alle seine Karten spielt, gewinnt."
+        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "Um eine Sequenz zu beginnen, spielen Sie die niedrigste Karte einer Farbe in Ihrer Hand. Eine Sequenz läuft bis zur höchsten Karte der Farbe, die noch im Spiel ist, und der Spieler, der diese oberste Karte spielt, beginnt die nächste Sequenz. Wer zuerst alle seine Karten spielt, gewinnt.",
+        "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "Seien Sie der Erste, um Ihre Hand zu leeren, indem Sie den nächsten Rang des aktiven Anzugs spielen, wenn Sie es halten.",
+        "Lead the ace of clubs to start a club sequence at its lowest rank.": "Führen Sie das Ass der Vereine, um eine Clubsequenz auf dem niedrigsten Rang zu starten.",
+        "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "Der gleiche Spieler hat auch die Kreuze. Der Inhaber der nächsten Karte wirkt, auch wenn es bedeutet, zweimal zu bewegen.",
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "Der Gegner liefert die drei Clubs. Spielen folgt der Sequenz durch die Hände."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -2900,7 +2908,11 @@
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "The whole deck is dealt out, 26 cards each. A sequence is built in one suit, upward rank by rank: after a card is played, whoever holds the next rank of that suit must play it, so the turn jumps back and forth as the sequence climbs.": "Se reparte toda la baraja, 26 cartas para cada uno. Una secuencia se construye en un palo, hacia arriba valor a valor: después de jugar una carta, quien tenga el siguiente valor de ese palo debe jugarlo, así que el turno salta de un jugador a otro mientras la secuencia sube.",
-        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "Para empezar una secuencia, juega la carta más baja de un palo de tu mano. Una secuencia llega hasta la carta más alta del palo que siga en juego, y el jugador que juega esa carta superior empieza la siguiente secuencia. Gana el primer jugador que juegue todas sus cartas."
+        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "Para empezar una secuencia, juega la carta más baja de un palo de tu mano. Una secuencia llega hasta la carta más alta del palo que siga en juego, y el jugador que juega esa carta superior empieza la siguiente secuencia. Gana el primer jugador que juegue todas sus cartas.",
+        "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "Sé el primero en vaciar tu mano jugando el siguiente rango del traje activo cuando lo sostengas.",
+        "Lead the ace of clubs to start a club sequence at its lowest rank.": "Liderar el as de clubes para iniciar una secuencia de clubes en su rango más bajo.",
+        "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "El mismo jugador también tiene el dos de tréboles. El titular de la siguiente carta actúa, incluso cuando significa moverse dos veces.",
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "El oponente suministra el tres de tréboles. Jugar sigue la secuencia a través de las manos."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -2942,7 +2954,11 @@
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "The whole deck is dealt out, 26 cards each. A sequence is built in one suit, upward rank by rank: after a card is played, whoever holds the next rank of that suit must play it, so the turn jumps back and forth as the sequence climbs.": "Tout le jeu est distribué, 26 cartes chacun. Une séquence se construit dans une couleur, vers le haut valeur par valeur : après qu'une carte est jouée, celui qui détient la valeur suivante de cette couleur doit la jouer, et le tour saute donc d'un joueur à l'autre pendant que la séquence monte.",
-        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "Pour commencer une séquence, jouez la carte la plus basse d'une couleur de votre main. Une séquence monte jusqu'à la carte la plus haute de la couleur encore en jeu, et le joueur qui joue cette carte supérieure commence la séquence suivante. Le premier joueur à jouer toutes ses cartes gagne."
+        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "Pour commencer une séquence, jouez la carte la plus basse d'une couleur de votre main. Une séquence monte jusqu'à la carte la plus haute de la couleur encore en jeu, et le joueur qui joue cette carte supérieure commence la séquence suivante. Le premier joueur à jouer toutes ses cartes gagne.",
+        "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "Soyez d'abord videz votre main en jouant le rang suivant de la combinaison active chaque fois que vous la tenez.",
+        "Lead the ace of clubs to start a club sequence at its lowest rank.": "Dirigez l'as des clubs pour commencer une séquence de club à son rang le plus bas.",
+        "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "Le même joueur a également les deux de clubs. Le détenteur de la carte suivante agit, même quand il signifie se déplacer deux fois.",
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "L'adversaire fournit les trois clubs. Play suit la séquence par les mains."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -2984,7 +3000,11 @@
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "The whole deck is dealt out, 26 cards each. A sequence is built in one suit, upward rank by rank: after a card is played, whoever holds the next rank of that suit must play it, so the turn jumps back and forth as the sequence climbs.": "पूरी गड्डी बाँट दी जाती है, हर खिलाड़ी को 26 पत्ते। एक अनुक्रम एक रंग में बनता है, मान-दर-मान ऊपर की ओर: एक पत्ता खेले जाने के बाद, जिसके पास उस रंग का अगला मान हो उसे उसे खेलना होगा, इसलिए अनुक्रम चढ़ने के साथ बारी आगे-पीछे उछलती रहती है।",
-        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "अनुक्रम शुरू करने के लिए, अपने हाथ के किसी रंग का सबसे छोटा पत्ता खेलें। एक अनुक्रम उस रंग के सबसे ऊँचे पत्ते तक चलता है जो अभी खेल में है, और वह शीर्ष पत्ता खेलने वाला खिलाड़ी अगला अनुक्रम शुरू करता है। जो खिलाड़ी सबसे पहले अपने सारे पत्ते खेलता है वह जीतता है।"
+        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "अनुक्रम शुरू करने के लिए, अपने हाथ के किसी रंग का सबसे छोटा पत्ता खेलें। एक अनुक्रम उस रंग के सबसे ऊँचे पत्ते तक चलता है जो अभी खेल में है, और वह शीर्ष पत्ता खेलने वाला खिलाड़ी अगला अनुक्रम शुरू करता है। जो खिलाड़ी सबसे पहले अपने सारे पत्ते खेलता है वह जीतता है।",
+        "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "पहले अपने हाथ खाली करने के लिए सक्रिय सूट की अगली कक्षा खेलने के द्वारा समय इसे पकड़े रहें.",
+        "Lead the ace of clubs to start a club sequence at its lowest rank.": "एक क्लब अनुक्रम में एक क्लब का इक्का ले जाएँ",
+        "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "इसी खिलाड़ी के पास दो क्लब हैं. अगले कार्ड कार्य का प्रधान, जब तक उसका अर्थ दो बार बढ़ जाता है.",
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "विरोधी तीन चिड़ी की वस्तुएं देता है, और हाथ से अनुक्रम तक खेले."
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -3026,7 +3046,11 @@
       "tutorial_strings": {
         "How to play": "Como jogar",
         "The whole deck is dealt out, 26 cards each. A sequence is built in one suit, upward rank by rank: after a card is played, whoever holds the next rank of that suit must play it, so the turn jumps back and forth as the sequence climbs.": "Todo o baralho é distribuído, 26 cartas para cada um. Uma sequência é construída em um naipe, para cima valor a valor: depois que uma carta é jogada, quem tiver o próximo valor daquele naipe deve jogá-lo, então a vez salta de um lado para o outro enquanto a sequência sobe.",
-        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "Para começar uma sequência, jogue a carta mais baixa de um naipe na sua mão. Uma sequência vai até a carta mais alta do naipe ainda em jogo, e o jogador que joga essa carta do topo começa a próxima sequência. O primeiro jogador a jogar todas as suas cartas vence."
+        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "Para começar uma sequência, jogue a carta mais baixa de um naipe na sua mão. Uma sequência vai até a carta mais alta do naipe ainda em jogo, e o jogador que joga essa carta do topo começa a próxima sequência. O primeiro jogador a jogar todas as suas cartas vence.",
+        "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "Seja primeiro a esvaziar a mão jogando o próximo ranking do fato ativo sempre que o segurar.",
+        "Lead the ace of clubs to start a club sequence at its lowest rank.": "Liderar o ás de clubes para iniciar uma sequência de clubes em seu nível mais baixo.",
+        "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "O mesmo jogador também tem o dois de paus. O titular da próxima carta atua, mesmo quando significa mover-se duas vezes.",
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "O oponente fornece o três de paus. Jogar segue a sequência através das mãos."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -3068,7 +3092,11 @@
       "tutorial_strings": {
         "How to play": "玩法",
         "The whole deck is dealt out, 26 cards each. A sequence is built in one suit, upward rank by rank: after a card is played, whoever holds the next rank of that suit must play it, so the turn jumps back and forth as the sequence climbs.": "整副牌全部发完，每人 26 张。一条序列在一种花色内逐点向上构建：一张牌被打出后，持有该花色下一个点数的玩家必须打出它，因此回合会随着序列的上升来回跳动。",
-        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "要开始一条序列，打出你手中某个花色的最低牌。一条序列一直运行到该花色仍在局中的最高牌，打出那张顶牌的玩家开始下一条序列。第一个打完所有牌的玩家获胜。"
+        "To start a sequence, play the lowest card of a suit in your hand. A sequence runs up to the highest card of the suit still in play, and the player who plays that top card starts the next sequence. The first player to play all their cards wins.": "要开始一条序列，打出你手中某个花色的最低牌。一条序列一直运行到该花色仍在局中的最高牌，打出那张顶牌的玩家开始下一条序列。第一个打完所有牌的玩家获胜。",
+        "Be first to empty your hand by playing the next rank of the active suit whenever you hold it.": "首先,通过在您持有时 玩下一排活动西装来清空你的手。",
+        "Lead the ace of clubs to start a club sequence at its lowest rank.": "领导俱乐部A 开始俱乐部的顺序 最低级别。",
+        "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.": "同一玩家也拥有两个梅花。 下一个牌名牌的持有人, 即使这意味着移动两次 。",
+        "The opponent supplies the three of clubs. Play follows the sequence through the hands.": "对手提供梅花 3 。 播放会按顺序通过手。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -3254,5 +3282,30 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be first to empty your hand by playing the next rank of the active suit whenever you hold it."
+      },
+      {
+        "text": "Lead the ace of clubs to start a club sequence at its lowest rank.",
+        "move": {
+          "card": "AC"
+        }
+      },
+      {
+        "text": "The same player also has the two of clubs. The holder of the next card acts, even when it means moving twice.",
+        "move": {
+          "card": "2C"
+        }
+      },
+      {
+        "text": "The opponent supplies the three of clubs. Play follows the sequence through the hands.",
+        "move": {
+          "card": "3C"
+        }
+      }
+    ]
   }
 }

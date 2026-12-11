@@ -14,7 +14,11 @@
       "game_logic_rules": "ضع S أو O في أي مربع فارغ على لوحة 6×6. تحصل على نقطة عن كل تسلسل جديد S–O–S في ثلاثة مربعات متتالية أفقيًا أو عموديًا أو قطريًا. قد تمنحك نقلة واحدة عدة نقاط. إذا سجلت، العب مرة أخرى ما دامت اللوحة غير ممتلئة. وإلا انتقل الدور إلى خصمك. عند امتلاء اللوحة يفوز صاحب النقاط الأكثر. وإذا تساوت النقاط تنتهي المباراة بالتعادل.",
       "game_ui_rules": "اختر S أو O فوق اللوحة ثم المس مربعًا عليه علامة. يشير السهم بجانب النتيجة إلى صاحب الدور. يحدد الإطار الذهبي آخر حرف وُضع، وتظهر الخطوط الساطعة تسلسلات SOS التي أكملها.",
       "tutorial_strings": {
-        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "املأ شبكة 6×6 بالحرفين S وO. كل خط جديد يكوّن SOS يمنح نقطة ودورًا إضافيًا. يفوز صاحب أعلى نتيجة."
+        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "املأ شبكة 6×6 بالحرفين S وO. كل خط جديد يكوّن SOS يمنح نقطة ودورًا إضافيًا. يفوز صاحب أعلى نتيجة.",
+        "The highest score wins.": "يفوز صاحب أعلى نتيجة.",
+        "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "اللاعب 1 · ضع S في الصف 4، العمود 4. وضع S لإنشاء نهاية محتملة واحدة من SOS في المستقبل. لا يسجل حتى يظهر النمط الكامل.",
+        "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "اللاعب 2 · ضع S في الصف 2، العمود 4. S آخر يعطي كلا اللاعبين مجموعات جديدة للبحث عنها. يمكن لـ O بين علامتي S مصطفتين بشكل مناسب إكمال الكلمة.",
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "اللاعب 1 · اختر O → ضع O في الصف 3، العمود 4. تحصل على نقطة عن كل تسلسل جديد S–O–S في ثلاثة مربعات متتالية أفقيًا أو عموديًا أو قطريًا. النتيجة 1 · 0."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -47,7 +51,11 @@
       "game_logic_rules": "Setze S oder O auf ein leeres Feld des 6×6-Bretts. Jedes neue S–O–S auf drei aufeinanderfolgenden Feldern waagerecht, senkrecht oder diagonal zählt einen Punkt. Ein Zug kann mehrere Punkte bringen. Wer punktet, ist erneut am Zug, solange das Brett nicht voll ist. Sonst wechselt der Zug. Ist das Brett voll, gewinnt die höhere Punktzahl. Bei Gleichstand endet die Partie unentschieden.",
       "game_ui_rules": "Wähle S oder O über dem Brett und tippe auf ein markiertes Feld. Der Pfeil beim Punktestand zeigt, wer am Zug ist. Der goldene Rand markiert den letzten Buchstaben. Helle Linien zeigen die dabei vervollständigten SOS.",
       "tutorial_strings": {
-        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "Fülle ein 6×6-Raster mit S und O. Jedes neue SOS in einer Linie bringt einen Punkt und einen weiteren Zug. Die höchste Punktzahl gewinnt."
+        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "Fülle ein 6×6-Raster mit S und O. Jedes neue SOS in einer Linie bringt einen Punkt und einen weiteren Zug. Die höchste Punktzahl gewinnt.",
+        "The highest score wins.": "Die höchste Punktzahl gewinnt.",
+        "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "Spieler 1 · Setze S in Zeile 4, Spalte 4. Platzieren Sie ein S, um ein mögliches Ende eines zukünftigen SOS zu erstellen. Es punktet nicht, bis das volle Muster erscheint.",
+        "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "Spieler 2 · Setze S in Zeile 2, Spalte 4. Ein weiteres S gibt beiden Spielern neue Kombinationen zu suchen. Ein O zwischen zwei entsprechend ausgerichteten S-Marken kann das Wort vervollständigen.",
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Spieler 1 · O wählen → Setze O in Zeile 3, Spalte 4. Jedes neue S–O–S auf drei aufeinanderfolgenden Feldern waagerecht, senkrecht oder diagonal zählt einen Punkt. Punktestand 1 · 0."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -80,7 +88,11 @@
       "game_logic_rules": "En el tablero de 6×6, coloca S u O en una casilla vacía. Gana un punto por cada nuevo S–O–S en tres casillas consecutivas en horizontal, vertical o diagonal. Una jugada puede sumar varios puntos. Si puntúas, vuelve a jugar salvo que el tablero esté lleno. Si no puntúas, cede el turno. Al llenarse el tablero, gana quien tenga más puntos. Si tienen los mismos puntos, hay empate.",
       "game_ui_rules": "Elige S u O encima del tablero y toca una casilla marcada. La flecha junto a la puntuación indica de quién es el turno. El borde dorado señala la última letra y las líneas brillantes muestran los SOS que completó.",
       "tutorial_strings": {
-        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "Llena una cuadrícula de 6×6 con S y O. Cada SOS en línea da un punto y otro turno. Gana la puntuación más alta."
+        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "Llena una cuadrícula de 6×6 con S y O. Cada SOS en línea da un punto y otro turno. Gana la puntuación más alta.",
+        "The highest score wins.": "Gana la puntuación más alta.",
+        "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "Jugador 1 · Pon S en la fila 4, columna 4. Colocar una S para crear un posible final de un futuro SOS. No se anotará hasta que aparezca el patrón completo.",
+        "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "Jugador 2 · Pon S en la fila 2, columna 4. Otro S da a ambos jugadores nuevas combinaciones para buscar. Un O entre dos marcas S alineadas adecuadamente puede completar la palabra.",
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Jugador 1 · Elige O → Pon O en la fila 3, columna 4. Gana un punto por cada nuevo S–O–S en tres casillas consecutivas en horizontal, vertical o diagonal. Puntuación 1 · 0."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -113,7 +125,11 @@
       "game_logic_rules": "Sur le plateau 6×6, placez un S ou un O dans une case vide. Marquez un point pour chaque nouveau S–O–S sur trois cases consécutives, horizontalement, verticalement ou en diagonale. Un coup peut rapporter plusieurs points. Si vous marquez, rejouez sauf si le plateau est plein. Sinon, passez la main. Lorsque le plateau est plein, le meilleur score l’emporte. En cas d’égalité, la partie est nulle.",
       "game_ui_rules": "Choisissez S ou O au-dessus du plateau, puis touchez une case marquée. La flèche à côté du score indique à qui est le tour. Le bord doré repère la dernière lettre et les lignes lumineuses indiquent les SOS qu’elle a complétés.",
       "tutorial_strings": {
-        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "Remplissez une grille de 6×6 avec S et O. Chaque SOS en ligne rapporte un point et un tour supplémentaire. Le meilleur score gagne."
+        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "Remplissez une grille de 6×6 avec S et O. Chaque SOS en ligne rapporte un point et un tour supplémentaire. Le meilleur score gagne.",
+        "The highest score wins.": "Le meilleur score gagne.",
+        "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "Joueur 1 · Placez S à la ligne 4, colonne 4. Placez un S pour créer une fin possible d'un futur SOS. Il ne marque pas avant que le motif complet n'apparaisse.",
+        "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "Joueur 2 · Placez S à la ligne 2, colonne 4. Un autre S donne aux deux joueurs de nouvelles combinaisons à rechercher. Un O entre deux marques S correctement alignées peut compléter le mot.",
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Joueur 1 · Choisir O → Placez O à la ligne 3, colonne 4. Marquez un point pour chaque nouveau S–O–S sur trois cases consécutives, horizontalement, verticalement ou en diagonale. Score 1 · 0."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -146,7 +162,11 @@
       "game_logic_rules": "6×6 बोर्ड के किसी खाली खाने में S या O रखें। क्षैतिज, लंबवत या तिरछी दिशा में लगातार तीन खानों में बनने वाले हर नए S–O–S के लिए एक अंक मिलता है। एक चाल में कई अंक मिल सकते हैं। अंक मिलने पर, अगर बोर्ड में कोई खाना खाली है, तो फिर से खेलें। अंक न मिलने पर बारी बदलती है। बोर्ड भरने पर अधिक अंक वाला जीतता है। बराबर अंक होने पर खेल ड्रॉ है।",
       "game_ui_rules": "बोर्ड के ऊपर S या O चुनें, फिर किसी चिह्नित खाने पर टैप करें। स्कोर के पास तीर बताता है कि किसकी बारी है। सुनहरी सीमा पिछला अक्षर दिखाती है और चमकीली रेखाएँ उससे बने SOS दिखाती हैं।",
       "tutorial_strings": {
-        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "6×6 के खाने में S या O भरें। हर नई सीधी SOS पंक्ति पर एक अंक और एक अतिरिक्त चाल मिलती है। सबसे अधिक अंक वाला जीतता है।"
+        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "6×6 के खाने में S या O भरें। हर नई सीधी SOS पंक्ति पर एक अंक और एक अतिरिक्त चाल मिलती है। सबसे अधिक अंक वाला जीतता है।",
+        "The highest score wins.": "सबसे अधिक अंक वाला जीतता है।",
+        "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "खिलाड़ी 1 · पंक्ति 4, स्तंभ 4 में S रखें. भविष्य में होनेवाले सोएस का एक संभावित अंत बनाने के लिए एक S रखें. यह स्कोर तब तक नहीं दिखाता जब तक पूरा पैटर्न प्रकट नहीं होता.",
+        "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "खिलाड़ी 2 · पंक्ति 2, स्तंभ 4 में S रखें. एक और एस दोनों खिलाड़ियों को नए खिलाड़ियों की तलाश करने के लिए देता है ।",
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "खिलाड़ी 1 · O चुनें → पंक्ति 3, स्तंभ 4 में O रखें. क्षैतिज, लंबवत या तिरछी दिशा में लगातार तीन खानों में बनने वाले हर नए S–O–S के लिए एक अंक मिलता है। स्कोर 1 · 0."
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -179,7 +199,11 @@
       "game_logic_rules": "No tabuleiro de 6×6, coloque S ou O numa casa vazia. Ganhe um ponto por cada novo S–O–S em três casas consecutivas na horizontal, na vertical ou na diagonal. Uma jogada pode valer vários pontos. Quem pontua joga de novo, desde que o tabuleiro não esteja cheio. Caso contrário, passa a vez. Quando o tabuleiro estiver cheio, ganha quem tiver mais pontos. Se os pontos forem iguais, há empate.",
       "game_ui_rules": "Escolha S ou O acima do tabuleiro e toque numa casa marcada. A seta junto à pontuação indica de quem é a vez. A borda dourada marca a última letra e as linhas brilhantes mostram os SOS que ela completou.",
       "tutorial_strings": {
-        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "Preencha uma grade de 6×6 com S e O. Cada novo SOS em linha vale um ponto e outra jogada. Vence quem mais pontuar."
+        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "Preencha uma grade de 6×6 com S e O. Cada novo SOS em linha vale um ponto e outra jogada. Vence quem mais pontuar.",
+        "The highest score wins.": "Vence quem mais pontuar.",
+        "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "Jogador 1 · Ponha S na linha 4, coluna 4. Coloque um S para criar um possível fim de um SOS futuro. Ele não marca até que o padrão completo apareça.",
+        "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "Jogador 2 · Ponha S na linha 2, coluna 4. Outro S dá a ambos os jogadores novas combinações para procurar. Um O entre duas marcas S adequadamente alinhadas pode completar a palavra.",
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "Jogador 1 · Escolher O → Ponha O na linha 3, coluna 4. Ganhe um ponto por cada novo S–O–S em três casas consecutivas na horizontal, na vertical ou na diagonal. Pontuação 1 · 0."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -212,7 +236,11 @@
       "game_logic_rules": "在 6×6 棋盘的任意空格填入 S 或 O。每次在横、竖或斜向连续三格中拼出新的 S–O–S，得一分。一步可得多分。得分后，只要棋盘未满就再走一步；未得分则轮到对方。棋盘填满后，分数较高者获胜，同分则平局。",
       "game_ui_rules": "在棋盘上方选择 S 或 O，再点按有标记的空格。比分旁的箭头表示轮到谁。金色边框标出上一步填入的字母，亮线表示这一步拼出的 SOS。",
       "tutorial_strings": {
-        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "在 6×6 方格中填入 S 或 O。每形成一条新的 SOS 直线便得一分并再走一轮。得分最高者获胜。"
+        "Fill a 6×6 grid with S and O. Every new straight SOS scores a point and gives you another turn. The highest score wins.": "在 6×6 方格中填入 S 或 O。每形成一条新的 SOS 直线便得一分并再走一轮。得分最高者获胜。",
+        "The highest score wins.": "得分最高者获胜。",
+        "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.": "玩家 1 · 在第 4 行第 4 列放置 S. 将 S 移动到未来SOS 可能结束的地方。在出现完整模式之前,它不会得分。",
+        "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.": "玩家 2 · 在第 2 行第 4 列放置 S. 另外一个 S 给两个玩家提供新的组合。 两个对齐的 S 标记之间的 O 能够完成该词 。",
+        "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.": "玩家 1 · 选择 O → 在第 3 行第 4 列放置 O. 在 6×6 棋盘的任意空格填入 S 或 O。每次在横、竖或斜向连续三格中拼出新的 S–O–S，得一分。一步可得多分。得分后，只要棋盘未满就再走一步；未得分则轮到对方。棋盘填满后，分数较高者获胜，同分则平局。 得分 1 · 0."
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2412,5 +2440,33 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-sos_6"
+  "game_addition_request_id_and_secret": "unpublished-example-sos_6",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The highest score wins."
+      },
+      {
+        "text": "Player 1 · Place S in row 4, column 4. Place an S to create one possible end of a future SOS. It does not score until the full pattern appears.",
+        "move": {
+          "idx": 21,
+          "letter": "S"
+        }
+      },
+      {
+        "text": "Player 2 · Place S in row 2, column 4. Another S gives both players new combinations to look for. An O between two suitably aligned S marks can complete the word.",
+        "move": {
+          "idx": 9,
+          "letter": "S"
+        }
+      },
+      {
+        "text": "Player 1 · Choose O → Place O in row 3, column 4. Score one point for every new S–O–S in three consecutive squares horizontally, vertically or diagonally. Score 1 · 0.",
+        "move": {
+          "idx": 15,
+          "letter": "O"
+        }
+      }
+    ]
+  }
 }

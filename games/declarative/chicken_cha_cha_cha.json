@@ -967,7 +967,11 @@
       "game_ui_rules": "اضغط على ارمِ النرد، ثم اختر إحدى دجاجتيك المميزتين. الرقم بجانب كل خيار هو خانة الوصول. إذا بلغت الرمية الخانة 12 أو تجاوزتها، تتوقف الدجاجة عند النهاية. عند الوقوف على الخانات من 1 إلى 11، تعود كل دجاجات الخصوم الموجودة فيها إلى البداية. أوصل دجاجتيك إلى الخانة 12 للفوز.",
       "tutorial_strings": {
         "A dice-race version of Chicken Cha Cha Cha: roll, move your pieces along the track, bump rivals home and be first to finish.": "نسخة سباق نرد من Chicken Cha Cha Cha: ارمِ النرد وحرّك قطعك على المسار وأعد المنافسين إلى البداية وكن أول من ينهي.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Get both chickens to the finish.": "أوصل دجاجتيك إلى خط النهاية.",
+        "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "اللاعب 1 · ارمِ النرد. لفة أولا لمعرفة مدى الدجاج واحد يمكن أن تتحرك. يمكنك اختيار الدجاج بعد تعلم المسافة.",
+        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "اللاعب 1 · حرّك الدجاجة 1 إلى الخانة 2. تحرك الدجاج 1 اثنين من المساحات نحو النهاية. تحقق من مكان كل تحرك ممكن لأن الهبوط على منافس يرسله إلى المنزل.",
+        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "اللاعب 2 · ارمِ النرد. تبدأ كل القطع من المربع 0 والنهاية هي المربع 12."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1002,7 +1006,11 @@
       "game_ui_rules": "Tippe auf Würfeln und wähle eines deiner markierten Hühner. Die Zahl neben der Auswahl zeigt das Zielfeld. Wenn du Feld 12 erreichst oder darüber hinaus würfelst, kommt dein Huhn ins Ziel. Landet es auf Feld 1 bis 11, müssen alle gegnerischen Hühner dort zurück zum Start. Bringe beide Hühner auf Feld 12, um zu gewinnen.",
       "tutorial_strings": {
         "A dice-race version of Chicken Cha Cha Cha: roll, move your pieces along the track, bump rivals home and be first to finish.": "Eine Würfelrennen-Version von Chicken Cha Cha Cha: Würfle, ziehe deine Figuren über die Strecke, schicke Rivalen zurück und sei als Erster im Ziel.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Get both chickens to the finish.": "Bringe beide Hühner ins Ziel.",
+        "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "Spieler 1 · Würfeln. Roll zuerst, um zu sehen, wie weit ein Huhn bewegen kann. Sie wählen das Huhn nach dem Lernen der Distanz.",
+        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "Spieler 1 · Ziehe Huhn 1 auf Feld 2. Bewegen Sie Huhn 1 zwei Räume in Richtung Ziel. Überprüfen Sie, wo jede mögliche Bewegung landet, weil Landung auf einem Rivalen schickt es nach Hause.",
+        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "Spieler 2 · Würfeln. Alle Figuren starten auf Feld 0, das Ziel ist Feld 12."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht am Zug",
@@ -1037,7 +1045,11 @@
       "game_ui_rules": "Toca Tirar el dado y elige una de tus gallinas resaltadas. El número junto a cada opción indica su destino. Si la tirada alcanza o supera la casilla 12, la gallina llega a la meta. Al caer en una casilla del 1 al 11, todas las gallinas rivales que estén allí vuelven a la salida. Ganas al llevar tus dos gallinas a la casilla 12.",
       "tutorial_strings": {
         "A dice-race version of Chicken Cha Cha Cha: roll, move your pieces along the track, bump rivals home and be first to finish.": "Una versión de carrera de dados de Chicken Cha Cha Cha: tira, mueve tus piezas por el camino, devuelve a los rivales a la salida y sé el primero en llegar.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Get both chickens to the finish.": "Lleva tus dos gallinas a la meta.",
+        "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "Jugador 1 · Tirar el dado. Primero rueda para ver hasta dónde se puede mover un pollo. Elige el pollo después de aprender la distancia.",
+        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "Jugador 1 · Mueve la gallina 1 a la casilla 2. Mueva el pollo 1 dos espacios hacia la meta. Compruebe donde cada posible movimiento aterriza porque aterrizar en un rival lo envía a casa.",
+        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "Jugador 2 · Tirar el dado. Todas las piezas empiezan en la casilla 0 y la meta es la casilla 12."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1072,7 +1084,11 @@
       "game_ui_rules": "Touchez Lancer le dé, puis choisissez une de vos poules en surbrillance. Le nombre à côté de chaque choix indique sa destination. Si le lancer atteint ou dépasse la case 12, la poule arrive au but. Sur une case de 1 à 11, toutes les poules adverses qui s’y trouvent retournent au départ. Amenez vos deux poules en case 12 pour gagner.",
       "tutorial_strings": {
         "A dice-race version of Chicken Cha Cha Cha: roll, move your pieces along the track, bump rivals home and be first to finish.": "Une version course de dés de Chicken Cha Cha Cha : lancez, avancez vos pions sur le parcours, renvoyez vos rivaux au départ et finissez le premier.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Get both chickens to the finish.": "Amenez vos deux poules à l’arrivée.",
+        "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "Joueur 1 · Lancer le dé. Roulez d'abord pour voir jusqu'où un poulet peut se déplacer. Vous choisissez le poulet après avoir appris la distance.",
+        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "Joueur 1 · Avancez la poule 1 sur la case 2. Déplacez le poulet 1 deux espaces vers l'arrivée. Vérifiez où chaque déplacement possible atterrit parce que l'atterrissage sur un rival l'envoie à la maison.",
+        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "Joueur 2 · Lancer le dé. Tous les pions partent de la case 0 et l'arrivée est la case 12."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1107,7 +1123,11 @@
       "game_ui_rules": "पासा फेंकें पर टैप करें, फिर अपनी चमकती मुर्गियों में से एक चुनें। हर विकल्प के पास का अंक उसका मंज़िल वाला खाना है। पासे की चाल 12 तक पहुँचे या उससे आगे जाए, तो मुर्गी अंतिम खाने पर रुकती है। खाने 1 से 11 तक पहुँचने पर वहाँ की सभी विरोधी मुर्गियाँ शुरुआत पर लौटती हैं। जीतने के लिए दोनों मुर्गियों को खाने 12 तक पहुँचाएँ।",
       "tutorial_strings": {
         "A dice-race version of Chicken Cha Cha Cha: roll, move your pieces along the track, bump rivals home and be first to finish.": "Chicken Cha Cha Cha का पासा-दौड़ संस्करण: पासा फेंकें, मोहरे मार्ग पर आगे बढ़ाएँ, प्रतिद्वंद्वियों को शुरुआत पर भेजें और सबसे पहले अंत तक पहुँचें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Get both chickens to the finish.": "दोनों मुर्गियों को अंतिम खाने तक पहुँचाएँ।",
+        "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "खिलाड़ी 1 · पासा फेंकें. पहले यह देखने के लिए कि कितनी दूर तक एक मुर्गी चल सकती है, चित्रा चुन लीजिए. दूरी सीखने के बाद आप मुर्गी चुन लेते हैं.",
+        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "खिलाड़ी 1 · मुर्गी 1 को खाने 2 पर ले जाएँ. मुर्गी 1 को अंत की तरफ ले जाएँ ।",
+        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "खिलाड़ी 2 · पासा फेंकें. सारे मोहरे खाना 0 से शुरू होते हैं और अंत खाना 12 है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1142,7 +1162,11 @@
       "game_ui_rules": "Toque em Lançar o dado e escolha uma das suas galinhas destacadas. O número ao lado de cada opção mostra o destino. Se o dado levar à casa 12 ou além dela, a galinha chega à meta. Ao parar em uma casa de 1 a 11, todas as galinhas rivais que estiverem lá voltam à largada. Leve as duas galinhas à casa 12 para vencer.",
       "tutorial_strings": {
         "A dice-race version of Chicken Cha Cha Cha: roll, move your pieces along the track, bump rivals home and be first to finish.": "Uma versão de corrida de dados de Chicken Cha Cha Cha: lance, mova as peças pelo percurso, mande os rivais de volta e seja o primeiro a terminar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Get both chickens to the finish.": "Leve as duas galinhas até a chegada.",
+        "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "Jogador 1 · Lançar o dado. Role primeiro para ver até onde uma galinha pode se mover. Você escolhe a galinha depois de aprender a distância.",
+        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "Jogador 1 · Mova a galinha 1 até a casa 2. Mova frango 1 dois espaços para o final. Verifique onde cada possível movimento aterrissam porque aterrar em um rival o envia para casa.",
+        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "Jogador 2 · Lançar o dado. Todas as peças começam na casa 0 e a meta é a casa 12."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1177,7 +1201,11 @@
       "game_ui_rules": "点按「掷骰子」，然后选择一只高亮的小鸡。选项旁的数字是目的地。掷出的点数让小鸡到达或越过第 12 格时，小鸡在终点停下。落在第 1 至 11 格时，该格的所有对手小鸡回到起点。率先让两只小鸡都到达第 12 格即可获胜。",
       "tutorial_strings": {
         "A dice-race version of Chicken Cha Cha Cha: roll, move your pieces along the track, bump rivals home and be first to finish.": "Chicken Cha Cha Cha的骰子竞速版：掷骰、沿赛道移动棋子、把对手撞回起点，最先到达终点。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Get both chickens to the finish.": "让你的两只小鸡都到达终点。",
+        "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.": "玩家 1 · 掷骰子. 先看鸡能跑多远,再学远再选鸡",
+        "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.": "玩家 1 · 将小鸡 1 移至第 2 格. 将鸡鸡的12个空位移到终点。 请检查每个空位移到哪里, 因为降落在对手身上, 就会送它回家 。",
+        "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.": "玩家 2 · 掷骰子. 所有棋子从第0格出发，终点是第12格。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1206,5 +1234,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-chicken_cha_cha_cha"
+  "game_addition_request_id_and_secret": "unpublished-example-chicken_cha_cha_cha",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get both chickens to the finish."
+      },
+      {
+        "text": "Player 1 · Roll die. Roll first to see how far one chicken can move. You choose the chicken after learning the distance.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Player 1 · Move chicken 1 to square 2. Move chicken 1 two spaces toward the finish. Check where each possible move lands because landing on a rival sends it home.",
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "text": "Player 2 · Roll die. All pieces start at square 0 and the finish is square 12.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

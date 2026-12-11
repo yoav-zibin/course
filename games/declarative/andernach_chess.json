@@ -293,7 +293,11 @@
       "game_logic_rules": "Se juega como al ajedrez. Toda pieza que captura cambia de bando salvo el rey. Tu rey debe quedar a salvo tras el cambio. El peón convertido avanza en el nuevo sentido y puede dar dos pasos desde su fila inicial. La captura al paso se permite solo en la respuesta inmediata y cambia el bando del peón. En la última fila se elige dama, torre, alfil o caballo antes del cambio. Una torre convertida en su esquina inicial puede enrocar con su rey sin mover si se cumplen las demás condiciones. El mate gana. Se aplican el ahogado, el material insuficiente, la triple repetición, las cincuenta jugadas y el abandono.",
       "game_ui_rules": "Toca una pieza y una casilla marcada o arrastra la pieza seleccionada. Las esquinas bicolores anuncian un cambio de bando. Tras la captura, mira el nuevo bando debajo del tablero.",
       "tutorial_strings": {
-        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "En una captura, la pieza cambia de bando, salvo el rey."
+        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "En una captura, la pieza cambia de bando, salvo el rey.",
+        "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "Jaque mate el rey enemigo. Una pieza de captura cambia de lado a menos que sea un rey.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "Jugador 1 · Seleccionar peón Blancas en e2 → Mover a e4\nWhite avanza el e-pawn dos cuadrados para disputar el centro.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "Jugador 2 · Seleccionar peón Negras en d7 → Mover a d5\nEl negro empuja el p-p al lado, ofreciendo a Blanco una captura diagonal.",
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Jugador 1 · Seleccionar peón Blancas en e4 → Capturar en d5 y cambiar de bando\nEl blanco toma el peón en d5. El peón capturado ahora pertenece al negro, por lo que el blanco debe contarlo como un enemigo en la nueva posición."
       },
       "client_strings": {
         "white": "Blancas",
@@ -347,7 +351,11 @@
       "game_logic_rules": "On joue selon les règles des échecs. La pièce qui prend change de camp, sauf le roi. Votre roi doit rester en sécurité après le changement. Un pion converti avance dans sa nouvelle direction et peut avancer de deux cases depuis son rang de départ. La prise en passant est possible au coup suivant et convertit le pion. À la dernière rangée, le joueur choisit dame, tour, fou ou cavalier avant la conversion. Une tour convertie sur sa case initiale peut roquer avec son roi immobile si les autres conditions sont remplies. Le mat gagne. Règles usuelles du pat, du matériel insuffisant, de la répétition, des cinquante coups et de l’abandon.",
       "game_ui_rules": "Touchez une pièce et une case marquée, ou faites glisser la pièce sélectionnée. Les coins bicolores annoncent une conversion. Le nouveau camp s’affiche sous l’échiquier.",
       "tutorial_strings": {
-        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "Une pièce qui prend change de camp, sauf le roi."
+        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "Une pièce qui prend change de camp, sauf le roi.",
+        "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "Checkmate le roi ennemi. Un morceau de capture change de côté à moins qu'il ne soit un roi.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "Joueur 1 · Choisir pion Blancs en e2 → Aller en e4\nWhite avance le pion électronique deux places pour contester le centre.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "Joueur 2 · Choisir pion Noirs en d7 → Aller en d5\nLe noir pousse le pion-d à côté, offrant à White une capture diagonale.",
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Joueur 1 · Choisir pion Blancs en e4 → Prendre en d5 et changer de camp\nWhite prend le pion sur d5. Le pion de capture appartient maintenant à Black, donc White doit le compter comme un ennemi dans la nouvelle position."
       },
       "client_strings": {
         "white": "Blancs",
@@ -401,7 +409,11 @@
       "game_logic_rules": "Es gelten die Schachregeln. Eine schlagende Figur wechselt die Farbe, außer dem König. Der eigene König muss danach sicher stehen. Ein umgefärbter Bauer zieht in seiner neuen Richtung und darf aus der Grundreihe seiner Bauern einen Doppelschritt machen. En passant geht nur sofort und wechselt die Bauernfarbe. Auf der letzten Reihe wird vor dem Farbwechsel in Dame, Turm, Läufer oder Springer umgewandelt. Ein durch Schlag umgefärbter Turm auf seiner Heimecke darf mit dem ungezogenen König bei sonst erlaubter Rochade rochieren. Matt gewinnt. Patt, unzureichendes Material, Wiederholung, Fünfzig-Züge-Regel und Aufgabe bleiben gültig.",
       "game_ui_rules": "Wähle eine Figur und ein markiertes Feld oder ziehe die ausgewählte Figur. Zweifarbige Ecken zeigen einen Farbwechsel an. Die neue Seite erscheint unter dem Brett.",
       "tutorial_strings": {
-        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "Wer schlägt, wechselt die Farbe. Der König bleibt."
+        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "Wer schlägt, wechselt die Farbe. Der König bleibt.",
+        "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "Schachmat der feindliche König. Ein Fangstück ändert Seiten, es sei denn, es ist ein König.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "Spieler 1 · Weiß: Bauer auf e2 wählen → Nach e4 ziehen\nWhite bringt die E-Pawn zwei Quadrate, um das Zentrum zu konkurrieren.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "Spieler 2 · Schwarz: Bauer auf d7 wählen → Nach d5 ziehen\nSchwarz schiebt die d-pawn daneben und bietet White eine diagonale Erfassung.",
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Spieler 1 · Weiß: Bauer auf e4 wählen → Auf d5 schlagen und die Farbe wechseln\nWeiß nimmt die Spielfigur auf d5. Die Spielfigur gehört jetzt zu Schwarz, so dass White sie als Feind in der neuen Position zählen muss."
       },
       "client_strings": {
         "white": "Weiß",
@@ -455,7 +467,11 @@
       "game_logic_rules": "Valem as regras normais do xadrez. A peça que captura muda de lado, exceto o rei. O seu rei deve ficar seguro após a mudança. O peão convertido avança no novo sentido e pode mover duas casas da sua fileira inicial. A captura en passant só vale na resposta imediata e converte o peão. Na última fileira escolha dama, torre, bispo ou cavalo antes da mudança. Uma torre convertida no canto inicial pode rocar com o rei que nunca se moveu se as outras condições forem satisfeitas. Xeque-mate vence. Aplicam-se afogamento, material insuficiente, repetição, cinquenta lances e desistência.",
       "game_ui_rules": "Toque numa peça e numa casa marcada ou arraste a peça selecionada. Cantos de duas cores indicam a mudança de lado. O novo lado aparece abaixo do tabuleiro.",
       "tutorial_strings": {
-        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "A peça que captura muda de lado, exceto o rei."
+        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "A peça que captura muda de lado, exceto o rei.",
+        "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "Checkmate o rei inimigo. Uma peça capturadora muda de lado a menos que seja um rei.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "Jogador 1 · Escolher peão Brancas em e2 → Mover para e4\nWhite avança os dois quadrados e-pawn para contestar o centro.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "Jogador 2 · Escolher peão Pretas em d7 → Mover para d5\nPreto empurra o peão d ao lado dele, oferecendo White uma captura diagonal.",
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "Jogador 1 · Escolher peão Brancas em e4 → Capturar em d5 e mudar de lado\nWhite pega no peão em D5. O peão capturador agora pertence a Black, então White deve contá-lo como um inimigo na nova posição."
       },
       "client_strings": {
         "white": "Brancas",
@@ -509,7 +525,11 @@
       "game_logic_rules": "使用普通国际象棋的开局和行棋顺序。除王外，吃子的棋子立即改变阵营。变色后己方的王仍须安全。变色兵按新一方的方向前进，可在新一方起始排走两格。吃过路兵只允许在对方走两格后的下一着，也会使吃子的兵变色。兵到达底排，由走棋者先选择升为后、车、象或马，再按吃子规则变色。车在本方底角因吃子变色后，如果王从未移动且符合其他条件，就可以王车易位。将死获胜。无子可动、子力不足、三次重复、五十回合及认输规则适用。",
       "game_ui_rules": "先点击棋子，再点击标记的格子，也可以拖动选中的棋子。双色角标表示吃子后会转换阵营。棋盘下方会显示转换结果。",
       "tutorial_strings": {
-        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "除王以外，吃子的棋子都会转入对方阵营。"
+        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "除王以外，吃子的棋子都会转入对方阵营。",
+        "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "将敌人的国王关起来捕捉的碎片会改变两面 除非它是国王",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "玩家 1 · 选择 e2 的白方兵 → 走到 e4\n白种人推进电子手关两方格 来竞争中心",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "玩家 2 · 选择 d7 的黑方兵 → 走到 d5\n黑手推着大腿 给白手拿对角捕捉",
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "玩家 1 · 选择 e4 的白方兵 → 在d5吃子并转换阵营\n白方拿下D5的当子捕捉的棋子现在属于黑手党 所以白仔必须算作新位置上的敌人"
       },
       "client_strings": {
         "white": "白方",
@@ -563,7 +583,11 @@
       "game_logic_rules": "शतरंज की सामान्य स्थिति और बारी से खेलें। राजा को छोड़कर मारने वाला मोहरा तुरंत पक्ष बदलता है। बदलने के बाद आपका राजा सुरक्षित होना चाहिए। बदला हुआ प्यादा नई दिशा में चलता है और नई शुरुआती पंक्ति से दो खाने जा सकता है। एन पासां केवल तुरंत अगली चाल में संभव है और प्यादा पक्ष बदलता है। अंतिम पंक्ति में खिलाड़ी पहले रानी, हाथी, ऊँट या घोड़ा चुनता है। अपने शुरुआती कोने में पक्ष बदलने वाला हाथी बिना चले राजा के साथ अन्य सामान्य शर्तों पर कैसलिंग कर सकता है। मात से जीतें। गतिरोध, अपर्याप्त सामग्री, तीन बार दोहराव, पचास चाल और हार मानने के नियम लागू हैं।",
       "game_ui_rules": "मोहरा और चिह्नित खाना टैप करें या चुने मोहरे को खींचें। दो रंग के निशान पक्ष बदलने वाली मार दिखाते हैं। नया पक्ष बोर्ड के नीचे दिखता है।",
       "tutorial_strings": {
-        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "मारने वाला मोहरा पक्ष बदलता है। राजा अपना पक्ष रखता है।"
+        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "मारने वाला मोहरा पक्ष बदलता है। राजा अपना पक्ष रखता है।",
+        "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "दुश्मन के राजा की जांच करें। एक पकड़ने वाला टुकड़ा पक्षों को बदलता है, जब तक कि यह एक राजा नहीं है।",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "खिलाड़ी 1 · e2 पर सफ़ेद प्यादा चुनें → e4 तक चलें\nसफेद केंद्र को प्रतिस्पर्धा करने के लिए ई-पाउंड दो वर्गों को आगे बढ़ाता है।",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "खिलाड़ी 2 · d7 पर काला प्यादा चुनें → d5 तक चलें\nब्लैक इसके बगल में डी-पाउन को धक्का देता है, व्हाइट को एक डायगॉनल पकड़ प्रदान करता है।",
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "खिलाड़ी 1 · e4 पर सफ़ेद प्यादा चुनें → d5 पर मारें और पक्ष बदलें\nसफेद डी 5 पर पाउंड लेता है। पकड़ने वाला पाउंड अब काले के स्वामित्व में है, इसलिए व्हाइट को इसे नई स्थिति में एक दुश्मन के रूप में गिनना होगा।"
       },
       "client_strings": {
         "white": "सफ़ेद",
@@ -617,7 +641,11 @@
       "game_logic_rules": "استخدم وضع الشطرنج المعتاد. تغيّر القطعة الآسرة جانبها فورًا إلا الملك. يجب أن يبقى ملكك آمنًا بعد التغيير. يتحرك البيدق حسب جانبه الجديد ويجوز أن يتقدم مربعين من صفه الابتدائي. الأخذ بالتجاوز متاح في الرد التالي فقط ويغيّر جانب البيدق الآسر. عند الوصول إلى الصف الأخير يختار اللاعب وزيرًا أو رخًا أو فيلًا أو حصانًا قبل تبديل الجانب. يمكن للرخ الذي تبدل جانبه في زاوية بدايته أن يتبيّت مع ملك لم يتحرك عند استيفاء الشروط. كش مات يفوز. تسري قواعد الردب ونقص العتاد والتكرار ثلاثًا والخمسين نقلة والاستسلام.",
       "game_ui_rules": "اضغط على القطعة ثم على مربع معلّم أو اسحب القطعة المختارة. الزوايا ثنائية اللون تشير إلى تغيير الجانب. يظهر الجانب الجديد تحت الرقعة.",
       "tutorial_strings": {
-        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "تغيّر القطعة الآسرة جانبها، باستثناء الملك."
+        "Captures switch the attacker’s side, except kings. You cannot make a capture that leaves your king in check. Checkmate to win.": "تغيّر القطعة الآسرة جانبها، باستثناء الملك.",
+        "Checkmate the enemy king. A capturing piece changes sides unless it is a king.": "كش ملك العدو. قطعة التقاط يتغير الجانبين إلا إذا كان ملكا.",
+        "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.": "اللاعب 1 · اختر بيدق الأبيض في e2 → انتقل إلى e4\nوايت يتقدم في مربعين e-pawn لمنافسة المركز.",
+        "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.": "اللاعب 2 · اختر بيدق الأسود في d7 → انتقل إلى d5\nالأسود يدفع د-الثعبان بجانبه، وتقدم الأبيض التقاط قطري.",
+        "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.": "اللاعب 1 · اختر بيدق الأبيض في e4 → الأسر في d5 وتغيير الجانب\nالأبيض يأخذ البيدق على d5. البيدق القبض ينتمي الآن إلى الأسود، لذلك يجب أن الأبيض عدها كعدو في الموقف الجديد."
       },
       "client_strings": {
         "white": "الأبيض",
@@ -3618,6 +3646,41 @@
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 536 536\" width=\"536\" height=\"536\"><rect width=\"536\" height=\"536\" fill=\"#2e1830\"/><rect x=\"20\" y=\"20\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"82\" y=\"20\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"144\" y=\"20\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"206\" y=\"20\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"268\" y=\"20\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"330\" y=\"20\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"392\" y=\"20\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"454\" y=\"20\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><g transform=\"translate(456 22) scale(.90625)\"><circle cx=\"32\" cy=\"34\" r=\"28\" fill=\"#2a1528\" opacity=\".50\"/><circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"#452038\" stroke=\"#f8ae7c\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"#f8ae7c\" stroke-width=\"1\" opacity=\".6\"/><g fill=\"none\" stroke=\"#ffd5a4\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M25 23l7 6 7-6 7 7-6 15H24l-6-15zM32 11v13m-6-7h12\"/></g></g><rect x=\"20\" y=\"82\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"82\" y=\"82\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"144\" y=\"82\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"206\" y=\"82\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"268\" y=\"82\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"330\" y=\"82\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"392\" y=\"82\" width=\"62\" height=\"62\" fill=\"#c47976\"/><g transform=\"translate(394 84) scale(.90625)\"><circle cx=\"32\" cy=\"34\" r=\"28\" fill=\"#2a1528\" opacity=\".50\"/><circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"#ffe3a6\" stroke=\"#7d471d\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"#7d471d\" stroke-width=\"1\" opacity=\".6\"/><g fill=\"none\" stroke=\"#603616\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17 22l9 8 6-13 6 13 9-8-5 23H22z\"/><path d=\"M28 14h8\"/></g></g><rect x=\"454\" y=\"82\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"20\" y=\"144\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"82\" y=\"144\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"144\" y=\"144\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"206\" y=\"144\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"268\" y=\"144\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"330\" y=\"144\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><g transform=\"translate(332 146) scale(.90625)\"><circle cx=\"32\" cy=\"34\" r=\"28\" fill=\"#2a1528\" opacity=\".50\"/><circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"#ffe3a6\" stroke=\"#7d471d\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"#7d471d\" stroke-width=\"1\" opacity=\".6\"/><g fill=\"none\" stroke=\"#603616\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M25 23l7 6 7-6 7 7-6 15H24l-6-15zM32 11v13m-6-7h12\"/></g></g><rect x=\"392\" y=\"144\" width=\"62\" height=\"62\" fill=\"#c47976\"/><rect x=\"454\" y=\"144\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"20\" y=\"206\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"82\" y=\"206\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"144\" y=\"206\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"206\" y=\"206\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"268\" y=\"206\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"330\" y=\"206\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"392\" y=\"206\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"454\" y=\"206\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"20\" y=\"268\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"82\" y=\"268\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"144\" y=\"268\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"206\" y=\"268\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"268\" y=\"268\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"330\" y=\"268\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"392\" y=\"268\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"454\" y=\"268\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"20\" y=\"330\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"82\" y=\"330\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"144\" y=\"330\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"206\" y=\"330\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"268\" y=\"330\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"330\" y=\"330\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"392\" y=\"330\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"454\" y=\"330\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"20\" y=\"392\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"82\" y=\"392\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"144\" y=\"392\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"206\" y=\"392\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"268\" y=\"392\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"330\" y=\"392\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"392\" y=\"392\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"454\" y=\"392\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"20\" y=\"454\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"82\" y=\"454\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"144\" y=\"454\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"206\" y=\"454\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"268\" y=\"454\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"330\" y=\"454\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/><rect x=\"392\" y=\"454\" width=\"62\" height=\"62\" fill=\"#9c6a7d\"/><rect x=\"454\" y=\"454\" width=\"62\" height=\"62\" fill=\"#f4d2a2\"/></svg>"
           }
         ]
+      }
+    ]
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the enemy king. A capturing piece changes sides unless it is a king.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select White pawn on e2 → Move to e4\nWhite advances the e-pawn two squares to contest the center.",
+        "move": {
+          "fr": 6,
+          "fc": 4,
+          "tr": 4,
+          "tc": 4
+        }
+      },
+      {
+        "text": "Player 2 · Select Black pawn on d7 → Move to d5\nBlack pushes the d-pawn beside it, offering White a diagonal capture.",
+        "move": {
+          "fr": 1,
+          "fc": 3,
+          "tr": 3,
+          "tc": 3
+        }
+      },
+      {
+        "text": "Player 1 · Select White pawn on e4 → Capture on d5 and switch sides\nWhite takes the pawn on d5. The capturing pawn now belongs to Black, so White must count it as an enemy in the new position.",
+        "move": {
+          "fr": 4,
+          "fc": 4,
+          "tr": 3,
+          "tc": 3
+        }
       }
     ]
   }

@@ -3611,7 +3611,12 @@
         "End your turn to discard your hand and draw five new cards. The game ends when the Provinces run out or any three supply piles are empty.": "أنهِ دورك لتتخلص من يدك وتسحب خمس بطاقات جديدة. تنتهي اللعبة عندما تنفد المقاطعات أو عندما تفرغ أي ثلاث رزم من الإمداد.",
         "How to play Dominion: Cornucopia": "كيفية لعب Dominion: Cornucopia",
         "Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "حديقة الحيوان تسحب ثلاث بطاقات إذا لم يكن في يدك بطاقتان متطابقتان، وبطاقة واحدة خلاف ذلك؛ وأرض المعارض تساوي نقطتي نصر مقابل كل 5 بطاقات مختلفة في مجموعتك.",
-        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "في دورك، العب حديقة الحيوان من يدك، ثم اشترِ بطاقة من الإمداد بعملاتك."
+        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "في دورك، العب حديقة الحيوان من يدك، ثم اشترِ بطاقة من الإمداد بعملاتك.",
+        "Play varied cards for rewards to build the deck worth the most points.": "العب بطاقات متنوعة للحصول على مكافآت وبناء المجموعة الأعلى نقاطًا.",
+        "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "اللاعب 1 · فضة، +2 عملات · شراء · 3 · المتبقي: 20. شراء الفضة لزيادة القوة الشرائية للأيدي في المستقبل. وسوف تحتاج إلى دورة من خلال كومة تجاهل قبل أن يمكن رسمها. كومة التخلص: 1.",
+        "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "اللاعب 1 · إنهاء الدور. إنهاء بدوره لمسح اليد والرسم مرة أخرى. الفضة هي استثمار في المنعطفات في وقت لاحق. كومة التخلص: 6.",
+        "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "اللاعب 2 · إنهاء الدور. تنتهي اللعبة عندما تنفد المقاطعات أو عندما تفرغ أي ثلاث رزم من الإمداد.",
+        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "اللاعب 1 · حديقة الحيوان، اسحب ٣ بطاقات إذا كانت أسماء البطاقات المتبقية في يدك مختلفة، وإلا فاسحب بطاقة واحدة · شراء · 3 · المتبقي: 10. حديقة الحيوان تسحب ثلاث بطاقات إذا لم يكن في يدك بطاقتان متطابقتان، وبطاقة واحدة خلاف ذلك؛ وأرض المعارض تساوي نقطتي نصر مقابل كل 5 بطاقات مختلفة في مجموعتك."
       },
       "client_strings": {
         "buy_button": "شراء · {cost}",
@@ -3679,7 +3684,12 @@
         "End your turn to discard your hand and draw five new cards. The game ends when the Provinces run out or any three supply piles are empty.": "Beende deinen Zug, um deine Hand abzuwerfen und fünf neue Karten zu ziehen. Das Spiel endet, wenn die Provinzen ausgehen oder drei Vorratsstapel leer sind.",
         "How to play Dominion: Cornucopia": "So spielt man Dominion: Cornucopia",
         "Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Die Menagerie zieht drei Karten, wenn deine Hand keine gleichen Karten enthält, sonst eine Karte; die Festwiese ist 2 Siegpunkte für je 5 verschiedene Karten in deinem Deck wert.",
-        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "Spiele in deinem Zug die Menagerie von deiner Hand und kaufe dann eine Karte aus dem Vorrat mit deinen Münzen."
+        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "Spiele in deinem Zug die Menagerie von deiner Hand und kaufe dann eine Karte aus dem Vorrat mit deinen Münzen.",
+        "Play varied cards for rewards to build the deck worth the most points.": "Spiele abwechslungsreiche Karten für Belohnungen, um das Deck mit den meisten Punkten zu bauen.",
+        "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "Spieler 1 · Silber, +2 Münzen · Kaufen · 3 · Übrig: 20. Kaufen Sie Silber, um die Kaufkraft der zukünftigen Hände zu erhöhen. Es muss durch den Ablagestapel zyklisch, bevor es gezogen werden kann. Ablage: 1.",
+        "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "Spieler 1 · Zug beenden. Beenden Sie die Drehung, um die Hand zu reinigen und wieder zu zeichnen. Ablage: 6.",
+        "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "Spieler 2 · Zug beenden. Das Spiel endet, wenn die Provinzen ausgehen oder drei Vorratsstapel leer sind.",
+        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Spieler 1 · Menagerie, Ziehe 3 Karten, wenn alle übrigen Handkarten unterschiedliche Namen haben, sonst 1 · Kaufen · 3 · Übrig: 10. Die Menagerie zieht drei Karten, wenn deine Hand keine gleichen Karten enthält, sonst eine Karte; die Festwiese ist 2 Siegpunkte für je 5 verschiedene Karten in deinem Deck wert."
       },
       "client_strings": {
         "buy_button": "Kaufen · {cost}",
@@ -3747,7 +3757,12 @@
         "End your turn to discard your hand and draw five new cards. The game ends when the Provinces run out or any three supply piles are empty.": "Termina tu turno para descartar tu mano y robar cinco cartas nuevas. El juego termina cuando se agotan las Provincias o cuando tres pilas del suministro están vacías.",
         "How to play Dominion: Cornucopia": "Cómo jugar a Dominion: Cornucopia",
         "Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "La Casa de fieras roba tres cartas si tu mano no tiene cartas iguales, y una carta en caso contrario; el Recinto ferial vale 2 puntos de victoria por cada 5 cartas diferentes de tu mazo.",
-        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "En tu turno, juega la Casa de fieras de tu mano y luego compra una carta del suministro con tus monedas."
+        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "En tu turno, juega la Casa de fieras de tu mano y luego compra una carta del suministro con tus monedas.",
+        "Play varied cards for rewards to build the deck worth the most points.": "Juega cartas variadas para conseguir recompensas y construir el mazo que valga más puntos.",
+        "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "Jugador 1 · Plata, +2 monedas · Comprar · 3 · Quedan: 20. Comprar plata para aumentar el poder de compra de las manos futuras. Necesitará para pasar por la pila de descartes antes de que pueda ser dibujado. Descartes: 1.",
+        "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "Jugador 1 · Terminar turno. Finalizar el giro para limpiar la mano y dibujar de nuevo. La plata es una inversión en giros posteriores. Descartes: 6.",
+        "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "Jugador 2 · Terminar turno. El juego termina cuando se agotan las Provincias o cuando tres pilas del suministro están vacías.",
+        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Jugador 1 · Casa de fieras, Roba 3 si no hay nombres repetidos en el resto de tu mano, o 1 si los hay · Comprar · 3 · Quedan: 10. La Casa de fieras roba tres cartas si tu mano no tiene cartas iguales, y una carta en caso contrario; el Recinto ferial vale 2 puntos de victoria por cada 5 cartas diferentes de tu mazo."
       },
       "client_strings": {
         "buy_button": "Comprar · {cost}",
@@ -3815,7 +3830,12 @@
         "End your turn to discard your hand and draw five new cards. The game ends when the Provinces run out or any three supply piles are empty.": "Terminez votre tour pour défausser votre main et piocher cinq nouvelles cartes. La partie se termine quand les Provinces sont épuisées ou quand trois piles de la réserve sont vides.",
         "How to play Dominion: Cornucopia": "Comment jouer à Dominion: Cornucopia",
         "Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "La Ménagerie pioche trois cartes si votre main n'a pas de cartes identiques, et une carte sinon ; le Champ de foire vaut 2 points de victoire pour 5 cartes différentes de votre deck.",
-        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "À votre tour, jouez la Ménagerie de votre main, puis achetez une carte de la réserve avec vos pièces."
+        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "À votre tour, jouez la Ménagerie de votre main, puis achetez une carte de la réserve avec vos pièces.",
+        "Play varied cards for rewards to build the deck worth the most points.": "Jouez des cartes variées pour obtenir des récompenses et construire le deck qui vaut le plus de points.",
+        "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "Joueur 1 · Argent, +2 pièces · Acheter · 3 · Restantes : 20. Achetez de l'argent pour augmenter le pouvoir d'achat des mains futures. Il faudra faire du vélo à travers la pile de déchets avant qu'il puisse être tiré. Défausse : 1.",
+        "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "Joueur 1 · Terminer le tour. Finissez le tour pour dégager la main et redescendre. L'argent est un investissement dans les tours ultérieurs. Défausse : 6.",
+        "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "Joueur 2 · Terminer le tour. La partie se termine quand les Provinces sont épuisées ou quand trois piles de la réserve sont vides.",
+        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Joueur 1 · Ménagerie, Piochez 3 cartes si les cartes restantes en main ont toutes un nom différent, ou 1 sinon · Acheter · 3 · Restantes : 10. La Ménagerie pioche trois cartes si votre main n'a pas de cartes identiques, et une carte sinon ; le Champ de foire vaut 2 points de victoire pour 5 cartes différentes de votre deck."
       },
       "client_strings": {
         "buy_button": "Acheter · {cost}",
@@ -3883,7 +3903,12 @@
         "End your turn to discard your hand and draw five new cards. The game ends when the Provinces run out or any three supply piles are empty.": "अपनी बारी समाप्त करके अपना हाथ त्यागें और पाँच नए कार्ड खींचें। जब प्रांत समाप्त हो जाएँ या आपूर्ति के कोई तीन ढेर खाली हो जाएँ, तो खेल समाप्त हो जाता है।",
         "How to play Dominion: Cornucopia": "Dominion: Cornucopia कैसे खेलें",
         "Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "यदि आपके हाथ में कोई दोहरा कार्ड नहीं है तो पशुशाला तीन कार्ड खींचती है, अन्यथा एक कार्ड; मेला आपके डेक के हर 5 अलग कार्डों पर 2 विजय अंक देता है।",
-        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "अपनी बारी में, अपने हाथ से पशुशाला खेलें, फिर अपने सिक्कों से आपूर्ति से एक कार्ड खरीदें।"
+        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "अपनी बारी में, अपने हाथ से पशुशाला खेलें, फिर अपने सिक्कों से आपूर्ति से एक कार्ड खरीदें।",
+        "Play varied cards for rewards to build the deck worth the most points.": "सबसे ज़्यादा अंकों वाला डेक बनाने के लिए विविध कार्ड खेलकर पुरस्कार पाएँ।",
+        "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "खिलाड़ी 1 · चाँदी, +2 सिक्के · खरीदें · 3 · शेष: 20. भविष्य के लिए पैसा खरीदने के लिए पैसा खरीदने के लिए । त्याग ढेर: 1.",
+        "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "खिलाड़ी 1 · बारी समाप्त करें. हाथ साफ़ करने के लिए बारी बारी और फिर से आकर्षित. यह चांदी बाद में एक निवेश है. त्याग ढेर: 6.",
+        "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "खिलाड़ी 2 · बारी समाप्त करें. जब प्रांत समाप्त हो जाएँ या आपूर्ति के कोई तीन ढेर खाली हो जाएँ, तो खेल समाप्त हो जाता है।",
+        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "खिलाड़ी 1 · पशुशाला, बचे हुए हाथ में नाम दोहराए न गए हों तो 3 कार्ड खींचें, वरना 1 · खरीदें · 3 · शेष: 10. यदि आपके हाथ में कोई दोहरा कार्ड नहीं है तो पशुशाला तीन कार्ड खींचती है, अन्यथा एक कार्ड; मेला आपके डेक के हर 5 अलग कार्डों पर 2 विजय अंक देता है।"
       },
       "client_strings": {
         "buy_button": "खरीदें · {cost}",
@@ -3951,7 +3976,12 @@
         "End your turn to discard your hand and draw five new cards. The game ends when the Provinces run out or any three supply piles are empty.": "Termine seu turno para descartar sua mão e comprar cinco cartas novas. O jogo termina quando as Províncias acabam ou quando três pilhas do suprimento estão vazias.",
         "How to play Dominion: Cornucopia": "Como jogar Dominion: Cornucopia",
         "Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "A Coleção de Animais compra três cartas se a sua mão não tiver cartas iguais, e uma carta caso contrário; a Feira vale 2 pontos de vitória para cada 5 cartas diferentes do seu baralho.",
-        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "No seu turno, jogue a Coleção de Animais da sua mão e depois compre uma carta do suprimento com suas moedas."
+        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "No seu turno, jogue a Coleção de Animais da sua mão e depois compre uma carta do suprimento com suas moedas.",
+        "Play varied cards for rewards to build the deck worth the most points.": "Jogue cartas variadas para obter recompensas e construir o baralho que vale mais pontos.",
+        "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "Jogador 1 · Prata, +2 moedas · Comprar · 3 · Restam: 20. Compre prata para aumentar o poder de compra de mãos futuras. Ele vai precisar de ciclo através da pilha de desembarque antes que possa ser desenhado. Descartes: 1.",
+        "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "Jogador 1 · Terminar turno. Termine a virada para limpar a mão e desenhar novamente. A prata é um investimento em viradas posteriores. Descartes: 6.",
+        "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "Jogador 2 · Terminar turno. O jogo termina quando as Províncias acabam ou quando três pilhas do suprimento estão vazias.",
+        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "Jogador 1 · Coleção de Animais, Compre 3 cartas se todos os nomes na mão restante forem diferentes, ou 1 se houver repetição · Comprar · 3 · Restam: 10. A Coleção de Animais compra três cartas se a sua mão não tiver cartas iguais, e uma carta caso contrário; a Feira vale 2 pontos de vitória para cada 5 cartas diferentes do seu baralho."
       },
       "client_strings": {
         "buy_button": "Comprar · {cost}",
@@ -4019,7 +4049,12 @@
         "End your turn to discard your hand and draw five new cards. The game ends when the Provinces run out or any three supply piles are empty.": "结束回合时弃掉手牌并抽五张新牌。当行省耗尽或任意三个供应堆为空时，游戏结束。",
         "How to play Dominion: Cornucopia": "如何玩 Dominion: Cornucopia",
         "Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "如果手牌中没有重复的牌，兽笼抽三张牌，否则抽一张牌；集市每 5 张不同的牌值 2 胜利点。",
-        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "轮到你时，先从手牌中打出兽笼，然后用金币从供应区购买一张牌。"
+        "On your turn, play Menagerie from your hand, then buy a card from the supply with your coins.": "轮到你时，先从手牌中打出兽笼，然后用金币从供应区购买一张牌。",
+        "Play varied cards for rewards to build the deck worth the most points.": "打出各式各样的牌来获得奖励，组建价值最高的牌组。",
+        "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.": "玩家 1 · 银，+2 金币 · 购买 · 3 · 剩余：20. 购买银币以增加未来手的购买力。 它需要在被提取之前从丢弃堆中循环。 弃牌堆：1.",
+        "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.": "玩家 1 · 结束回合. 转弯结束, 手又拉, 银子是以后转。 弃牌堆：6.",
+        "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.": "玩家 2 · 结束回合. 当行省耗尽或任意三个供应堆为空时，游戏结束。",
+        "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.": "玩家 1 · 兽笼，若剩余手牌没有同名牌，则抽 3 张，否则抽 1 张 · 购买 · 3 · 剩余：10. 如果手牌中没有重复的牌，兽笼抽三张牌，否则抽一张牌；集市每 5 张不同的牌值 2 胜利点。"
       },
       "client_strings": {
         "buy_button": "购买 · {cost}",
@@ -4078,5 +4113,36 @@
       }
     }
   },
-  "game_id": "65925258-7f49-404b-96ec-e6a4c94dbd1d"
+  "game_id": "65925258-7f49-404b-96ec-e6a4c94dbd1d",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Play varied cards for rewards to build the deck worth the most points."
+      },
+      {
+        "text": "Player 1 · Silver, +2 coins · Buy · 3 · Left: 20. Buy silver to increase the buying power of future hands. It will need to cycle through the discard pile before it can be drawn. Discard: 1.",
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "text": "Player 1 · End turn. End the turn to clear the hand and draw again. The silver is an investment in later turns. Discard: 6.",
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "text": "Player 2 · End turn. The game ends when the Provinces run out or any three supply piles are empty.",
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "text": "Player 1 · Menagerie, Draw 3 if the remaining hand has no repeated names, or 1 otherwise · Buy · 3 · Left: 10. Menagerie draws three cards if your hand has no matching cards, and one card otherwise; Fairgrounds is worth 2 victory points for every 5 different cards in your deck.",
+        "move": {
+          "buy": 6
+        }
+      }
+    ]
+  }
 }

@@ -2789,7 +2789,11 @@
       "game_ui_rules": "في دورك، اضغط على بطاقة مميّزة للعبها. تعرض الطاولة الحكم والشكل الأول وعدد اللمّات التي فاز بها كل لاعب وبطاقات آخر لمّة مكتملة.",
       "tutorial_strings": {
         "A trick-taking version of Bavarian Tarock: follow suit, use the trump suit and win the most tricks.": "نسخة اللمّات من Bavarian Tarock: اتبع الشكل واستخدم ورقة الحكم واكسب أكبر عدد من اللمّات.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Collect tricks by following suit and using trump to beat the lead when possible.": "جمع الحيل من خلال اتباع الدعوى واستخدام ترامب للفوز على الصدارة عندما يكون ذلك ممكنا.",
+        "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "اللاعب 1 · A من الألماس\nقيادة الآس من الماس. فإنه يضع بطاقة قوية في خدعة ويحدد الماس كدعوة لمتابعة.",
+        "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "اللاعب 2 · 8 من الألماس\nثمان من الماس يتبع. لا يمكن أن تتجاوز الآس.",
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "اللاعب 3 · 9 من الألماس\nالتسعة أيضاً يتبعون الماس. لم يظهر أي ترامب ، لذلك الآس يجمع الخدعة الكاملة."
       },
       "client_strings": {
         "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
@@ -2830,7 +2834,11 @@
       "game_ui_rules": "Tippe am Zug auf eine markierte Karte. Der Tisch zeigt Trumpf, ausgespielte Farbe, die gewonnenen Stiche und die Karten des letzten abgeschlossenen Stichs.",
       "tutorial_strings": {
         "A trick-taking version of Bavarian Tarock: follow suit, use the trump suit and win the most tricks.": "Eine Stichspiel-Version von Bavarian Tarock: Bediene die Farbe, nutze den Trumpf und gewinne die meisten Stiche.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Collect tricks by following suit and using trump to beat the lead when possible.": "Sammeln Sie Tricks, indem Sie Anzug und Trumpf, um die Führung zu schlagen, wenn möglich.",
+        "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "Spieler 1 · Karo A\nFühren Sie das Ass der Diamanten. Es setzt eine starke Karte in den Stich und setzt Diamanten als die Farbe zu folgen.",
+        "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "Spieler 2 · Karo 8\nEs folgt die Karo-Acht. Es kann das Ass nicht überholen.",
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Spieler 3 · Karo 9\nDie neun folgen auch Diamanten. Kein Trumpf ist erschienen, so dass das Ass den kompletten Trick sammelt."
       },
       "client_strings": {
         "replay": "Zug {index} von {total} · nur Ansicht",
@@ -2871,7 +2879,11 @@
       "game_ui_rules": "En tu turno, toca una carta resaltada para jugarla. La mesa muestra el triunfo, el palo de salida, las bazas ganadas y las cartas de la última baza completa.",
       "tutorial_strings": {
         "A trick-taking version of Bavarian Tarock: follow suit, use the trump suit and win the most tricks.": "Una versión de bazas de Bavarian Tarock: sirve el palo, usa el triunfo y gana más bazas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Collect tricks by following suit and using trump to beat the lead when possible.": "Recoge trucos siguiendo el palo y usando triunfo para vencer al plomo cuando sea posible.",
+        "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "Jugador 1 · A de Diamantes\nLidera el as de diamantes. Pone una carta fuerte en el truco y establece diamantes como el traje a seguir.",
+        "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "Jugador 2 · 8 de Diamantes\nEl ocho de diamantes sigue. No puede superar el as.",
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Jugador 3 · 9 de Diamantes\nLos nueve también siguen a los diamantes. No ha aparecido triunfo, por lo que el as recoge el truco completo."
       },
       "client_strings": {
         "replay": "Viendo la jugada {index} de {total} · solo lectura",
@@ -2912,7 +2924,11 @@
       "game_ui_rules": "À votre tour, touchez une carte surlignée pour la jouer. La table indique l’atout, la couleur demandée, les plis remportés et les cartes du dernier pli terminé.",
       "tutorial_strings": {
         "A trick-taking version of Bavarian Tarock: follow suit, use the trump suit and win the most tricks.": "Une version à plis de Bavarian Tarock : fournissez la couleur, utilisez l'atout et gagnez le plus de plis.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Collect tricks by following suit and using trump to beat the lead when possible.": "Recueillir des astuces en suivant le costume et en utilisant la touche pour battre le plomb lorsque c'est possible.",
+        "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "Joueur 1 · A de Carreau\nMenez l'as de diamants. Il met une carte forte dans le tour et met les diamants comme le costume à suivre.",
+        "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "Joueur 2 · 8 de Carreau\nLe huit de diamants suit. Il ne peut pas dépasser l'as.",
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Joueur 3 · 9 de Carreau\nLes neuf suivent également les diamants. Aucun atout n'est apparu, donc l'as recueille l'as complet."
       },
       "client_strings": {
         "replay": "Coup {index} sur {total} · lecture seule",
@@ -2953,7 +2969,11 @@
       "game_ui_rules": "अपनी बारी में खेलने के लिए चमकता पत्ता चुनें। मेज़ पर तुरुप, पहला चला रंग, जीती गई बाज़ियाँ और पिछली पूरी बाज़ी के पत्ते दिखते हैं।",
       "tutorial_strings": {
         "A trick-taking version of Bavarian Tarock: follow suit, use the trump suit and win the most tricks.": "Bavarian Tarock का दौर-जीतने वाला संस्करण: रंग का पालन करें, तुरुप इस्तेमाल करें और सबसे ज़्यादा दौर जीतें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Collect tricks by following suit and using trump to beat the lead when possible.": "ट्रैक का पालन करके चालों को इकट्ठा करें और जितना संभव हो उतना लीड को हराने के लिए ट्रम्प का उपयोग करें।",
+        "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "खिलाड़ी 1 · ईंट का A\nडायमंड के एसी का नेतृत्व करें। यह ट्रिक्स में एक मजबूत कार्ड डालता है और डायमंड को अनुसरण करने के लिए उपकरण के रूप में स्थापित करता है।",
+        "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "खिलाड़ी 2 · ईंट का 8\n8 डायमंड के बाद आते हैं यह एसीएस को पार नहीं कर सकता है।",
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "खिलाड़ी 3 · ईंट का 9\n9 में हीरे भी होते हैं। कोई ट्रम्प नहीं दिखाई दिया है, इसलिए एसी पूरी चाल को इकट्ठा करता है।"
       },
       "client_strings": {
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
@@ -2994,7 +3014,11 @@
       "game_ui_rules": "Na sua vez, toque numa carta destacada para a jogar. A mesa mostra o trunfo, o naipe de saída, as vazas ganhas e as cartas da última vaza completa.",
       "tutorial_strings": {
         "A trick-taking version of Bavarian Tarock: follow suit, use the trump suit and win the most tricks.": "Uma versão de vazas de Bavarian Tarock: assista ao naipe, use o trunfo e ganhe mais vazas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Collect tricks by following suit and using trump to beat the lead when possible.": "Colete truques seguindo o fato e usando trunfo para vencer a liderança quando possível.",
+        "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "Jogador 1 · A de Ouros\nLevar o ás de diamantes. Ele coloca um cartão forte no truque e coloca diamantes como o terno a seguir.",
+        "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "Jogador 2 · 8 de Ouros\nO oito de diamantes segue. Não pode ultrapassar o ás.",
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "Jogador 3 · 9 de Ouros\nOs nove também segue diamantes. Nenhum trunfo apareceu, então o ás coleta o truque completo."
       },
       "client_strings": {
         "replay": "A ver a jogada {index} de {total} · só leitura",
@@ -3035,7 +3059,11 @@
       "game_ui_rules": "轮到你时，点按高亮的牌即可打出。牌桌显示将牌、首出花色、各人赢得的墩数以及上一墩打出的牌。",
       "tutorial_strings": {
         "A trick-taking version of Bavarian Tarock: follow suit, use the trump suit and win the most tricks.": "Bavarian Tarock的吃墩版：跟花色、用将牌，赢得最多的墩。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Collect tricks by following suit and using trump to beat the lead when possible.": "收集花招,跟着西装,用王牌 在可能的情况下击败领先。",
+        "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.": "玩家 1 · 方块A\n领导钻石A。它把坚固的卡片放进戏法中 并设置钻石作为效仿。",
+        "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.": "玩家 2 · 方块8\n钻石的8号如下。它不能超越王牌",
+        "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.": "玩家 3 · 方块9\n这9个也跟随钻石。没有王牌出现,所以王牌收集了全部的把戏"
       },
       "client_strings": {
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
@@ -3070,5 +3098,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-bavarian_tarock"
+  "game_addition_request_id_and_secret": "unpublished-example-bavarian_tarock",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect tricks by following suit and using trump to beat the lead when possible.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · A of Diamonds\nLead the ace of diamonds. It puts a strong card into the trick and sets diamonds as the suit to follow.",
+        "move": {
+          "card": 0
+        }
+      },
+      {
+        "text": "Player 2 · 8 of Diamonds\nThe eight of diamonds follows. It cannot overtake the ace.",
+        "move": {
+          "card": 5
+        }
+      },
+      {
+        "text": "Player 3 · 9 of Diamonds\nThe nine also follows diamonds. No trump has appeared, so the ace collects the complete trick.",
+        "move": {
+          "card": 6
+        }
+      }
+    ]
+  }
 }

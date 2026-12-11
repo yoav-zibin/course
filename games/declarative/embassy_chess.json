@@ -1860,7 +1860,10 @@
         "Embassy chess": "شطرنج السفارة",
         "The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.": "يعرض الزر الذهبي اقتراح الخادم. تبقى كل النقلات متاحة في القائمة ويمكن تصفيتها حسب القطعة. كل ترقية خيار نقلة مكتمل مستقل. حدد المربع لإرفاق عرض تعادل. يرى الأسود اللوحة من جانبه. لا يستطيع المشاهدون أو مشاهدو الإعادة إجراء نقلات.",
         "The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.": "يتحرك الملك ثلاث خانات بالضبط عند التبييت: e1–b1 مع a1–c1، أو e1–h1 مع j1–g1؛ ويستخدم الأسود الصف 8. يجب ألا يكون الملك والرخ المعني قد تحركا قط. كل الخانات بينهما فارغة، ولا يجوز أن يبدأ الملك أو يعبر أو ينتهي تحت هجوم. يجب ترقية البيدق فور بلوغ آخر صف إلى وزير أو رخ أو فيل أو حصان أو مارشال أو كاردينال، حتى إن لم تؤسر قطعة مماثلة.",
-        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "يتحرك المارشال كالرخ أو الحصان. ويتحرك الكاردينال كالفيل أو الحصان. تقفز نقلة الحصان فوق القطع؛ وتتوقف النقلات الممتدة عند أول قطعة. تتبع بقية القطع الشطرنج المعتاد. يبدأ الأبيض. يجب ألا تترك أي نقلة ملكك تحت الكش."
+        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "يتحرك المارشال كالرخ أو الحصان. ويتحرك الكاردينال كالفيل أو الحصان. تقفز نقلة الحصان فوق القطع؛ وتتوقف النقلات الممتدة عند أول قطعة. تتبع بقية القطع الشطرنج المعتاد. يبدأ الأبيض. يجب ألا تترك أي نقلة ملكك تحت الكش.",
+        "Develop, castle, promote and checkmate.": "طور قطعك وبيّت ورقّ ومات الملك.",
+        "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "اللاعب 1 · اختر بيدق (الأبيض) على e2 → انتقل إلى e4. حرك بيدق مربعين للمطالبة بمساحة مركزية وفتح طرق للقطع وراءها.",
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "اللاعب 2 · اختر بيدق (الأسود) على e7 → انتقل إلى e5. الإجابة في المركز. البيدق هناك يؤثر حيث يمكن للخصم تطوير بأمان المقبل."
       },
       "client_strings": {
         "accept": "قبول التعادل",
@@ -1959,7 +1962,10 @@
         "Embassy chess": "Embassy-Schach",
         "The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.": "Die goldene Schaltfläche zeigt einen Servervorschlag. Alle Züge bleiben in der Liste und können nach Figur gefiltert werden. Umwandlungen sind getrennte vollständige Zugoptionen. Das Kästchen fügt ein Remisangebot hinzu. Schwarz sieht das Brett von seiner Seite. Zuschauer und Wiedergaben können nicht ziehen.",
         "The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.": "Der König rochiert genau drei Felder: e1–b1 mit a1–c1 oder e1–h1 mit j1–g1; Schwarz nutzt Reihe 8. König und Turm dürfen noch nie gezogen haben. Alle Zwischenfelder müssen leer sein; der König darf weder im Schach stehen noch ein angegriffenes Feld überqueren oder erreichen. Ein Bauer auf der letzten Reihe wird zwingend Dame, Turm, Läufer, Springer, Marschall oder Kardinal, unabhängig von geschlagenen Figuren.",
-        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "Der Marschall zieht wie Turm oder Springer. Der Kardinal zieht wie Läufer oder Springer. Springersprünge überspringen Figuren; Linienzüge enden an der ersten Figur. Die übrigen Figuren ziehen wie im Schach. Weiß beginnt. Kein Zug darf den eigenen König im Schach lassen."
+        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "Der Marschall zieht wie Turm oder Springer. Der Kardinal zieht wie Läufer oder Springer. Springersprünge überspringen Figuren; Linienzüge enden an der ersten Figur. Die übrigen Figuren ziehen wie im Schach. Weiß beginnt. Kein Zug darf den eigenen König im Schach lassen.",
+        "Develop, castle, promote and checkmate.": "Entwickle Figuren, rochiere, wandle um und setze matt.",
+        "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "Spieler 1 · Bauer (Weiß) auf e2 auswählen → Nach e4 ziehen. Bewegen Sie die Pfand zwei Quadrate, um zentralen Raum und offene Routen für die Stücke dahinter zu beanspruchen.",
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Spieler 2 · Bauer (Schwarz) auf e7 auswählen → Nach e5 ziehen. Antwort in der Mitte. Ein Bauer dort beeinflusst, wo der Gegner sicher als nächstes entwickeln kann."
       },
       "client_strings": {
         "accept": "Remis annehmen",
@@ -2058,7 +2064,10 @@
         "Embassy chess": "Ajedrez Embassy",
         "The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.": "El botón dorado muestra una sugerencia del servidor. Todas las jugadas siguen en la lista; se puede filtrar por pieza. Cada promoción es una elección completa. Marca la casilla para ofrecer tablas. Las negras ven el tablero desde su lado. Espectadores y repeticiones no pueden jugar.",
         "The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.": "El rey enroca exactamente tres casillas: e1–b1 con a1–c1, o e1–h1 con j1–g1; las negras usan la fila 8. Ni rey ni torre pueden haberse movido. Las casillas intermedias deben estar vacías y el rey no puede comenzar, atravesar ni terminar en jaque. Al llegar a la última fila, el peón debe convertirse en dama, torre, alfil, caballo, mariscal o cardenal, aunque no se haya capturado ninguna de esas piezas.",
-        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "El mariscal mueve como torre o caballo. El cardenal mueve como alfil o caballo. El salto de caballo pasa sobre piezas; los movimientos deslizantes se detienen ante la primera pieza. Las demás piezas se mueven como en ajedrez. Empiezan las blancas. Ninguna jugada puede dejar al propio rey en jaque."
+        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "El mariscal mueve como torre o caballo. El cardenal mueve como alfil o caballo. El salto de caballo pasa sobre piezas; los movimientos deslizantes se detienen ante la primera pieza. Las demás piezas se mueven como en ajedrez. Empiezan las blancas. Ninguna jugada puede dejar al propio rey en jaque.",
+        "Develop, castle, promote and checkmate.": "Desarrolla, enroca, promociona y da mate.",
+        "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "Jugador 1 · Seleccionar Peón (Blancas) en e2 → Mover a e4. Mueva el peón dos plazas para reclamar espacio central y abrir rutas para las piezas detrás de él.",
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Jugador 2 · Seleccionar Peón (Negras) en e7 → Mover a e5. Un peón influye en el lugar donde el oponente puede desarrollarse con seguridad."
       },
       "client_strings": {
         "accept": "Aceptar tablas",
@@ -2157,7 +2166,10 @@
         "Embassy chess": "Échecs Embassy",
         "The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.": "Le bouton doré présente une suggestion du serveur. Tous les coups restent dans la liste, filtrable par pièce. Chaque promotion constitue un choix complet. Cochez la case pour proposer la nulle. Les Noirs voient l’échiquier de leur côté. Spectateurs et relectures ne peuvent pas jouer.",
         "The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.": "Le roi roque d’exactement trois cases : e1–b1 avec a1–c1, ou e1–h1 avec j1–g1 ; les Noirs utilisent la rangée 8. Roi et tour ne doivent jamais avoir bougé. Toutes les cases intermédiaires doivent être vides ; le roi ne peut être en échec au départ, en traversant ou à l’arrivée. Un pion arrivé à la dernière rangée devient obligatoirement dame, tour, fou, cavalier, maréchal ou cardinal, même sans pièce capturée correspondante.",
-        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "Le maréchal se déplace comme une tour ou un cavalier. Le cardinal se déplace comme un fou ou un cavalier. Les sauts de cavalier franchissent les pièces ; les déplacements glissants s’arrêtent à la première pièce. Les autres pièces suivent les règles habituelles. Les Blancs commencent. Chaque coup doit laisser votre roi en sécurité."
+        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "Le maréchal se déplace comme une tour ou un cavalier. Le cardinal se déplace comme un fou ou un cavalier. Les sauts de cavalier franchissent les pièces ; les déplacements glissants s’arrêtent à la première pièce. Les autres pièces suivent les règles habituelles. Les Blancs commencent. Chaque coup doit laisser votre roi en sécurité.",
+        "Develop, castle, promote and checkmate.": "Développez, roquez, promouvez et matez.",
+        "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "Joueur 1 · Choisir Pion (Blancs) en e2 → Déplacer en e4. Déplacez le pion deux carrés pour réclamer un espace central et ouvrir les routes pour les pièces derrière.",
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Joueur 2 · Choisir Pion (Noirs) en e7 → Déplacer en e5. Réponse au centre. Un pion là influence où l'adversaire peut se développer en toute sécurité."
       },
       "client_strings": {
         "accept": "Accepter la nulle",
@@ -2256,7 +2268,10 @@
         "Embassy chess": "एम्बेसी शतरंज",
         "The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.": "सुनहरा बटन सर्वर का सुझाव है। सूची में सभी चालें उपलब्ध रहती हैं; मोहरे के अनुसार छाँट सकते हैं। हर पदोन्नति पूरी अलग चाल है। ड्रॉ प्रस्ताव जोड़ने के लिए डिब्बा चुनें। काले को बोर्ड अपनी दिशा से दिखता है। दर्शक और पुनरावलोकन चाल नहीं चल सकते।",
         "The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.": "कैसलिंग में राजा ठीक तीन घर चलता है: e1–b1 के साथ हाथी a1–c1, या e1–h1 के साथ j1–g1; काला पंक्ति 8 का उपयोग करता है। राजा और संबंधित हाथी पहले कभी न चले हों। बीच के सभी घर खाली हों; राजा शुरू में, रास्ते में या अंत में शह में न हो। अंतिम पंक्ति पर प्यादे को तुरंत वज़ीर, हाथी, ऊँट, घोड़ा, मार्शल या कार्डिनल बनना होगा, चाहे ऐसा मोहरा पहले पकड़ा न गया हो।",
-        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "मार्शल हाथी या घोड़े की तरह चलता है। कार्डिनल ऊँट या घोड़े की तरह चलता है। घोड़े की छलाँग बीच के मोहरों को पार करती है; सीधी चाल पहले मोहरे पर रुकती है। बाकी मोहरे सामान्य शतरंज की तरह चलते हैं। सफेद पहले चलता है। कोई चाल अपने राजा को शह में नहीं छोड़ सकती।"
+        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "मार्शल हाथी या घोड़े की तरह चलता है। कार्डिनल ऊँट या घोड़े की तरह चलता है। घोड़े की छलाँग बीच के मोहरों को पार करती है; सीधी चाल पहले मोहरे पर रुकती है। बाकी मोहरे सामान्य शतरंज की तरह चलते हैं। सफेद पहले चलता है। कोई चाल अपने राजा को शह में नहीं छोड़ सकती।",
+        "Develop, castle, promote and checkmate.": "मोहरे निकालें, कैसलिंग करें, पदोन्नति और मात दें।",
+        "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "खिलाड़ी 1 · e2 पर सफेद प्यादा चुनें → e4 पर चलें. दोनों वर्गों को पार कीजिए ताकि वे मुख्य जगह का दावा करें और उसके पीछे के टुकड़ों के लिए खुले रास्ते खोल सकें ।",
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "खिलाड़ी 2 · e7 पर काला प्यादा चुनें → e5 पर चलें. एक पैदल जिस जगह पर विरोधी सुरक्षित रूप से विकसित हो सकता है वहाँ प्रभाव होता है ।"
       },
       "client_strings": {
         "accept": "ड्रॉ स्वीकारें",
@@ -2355,7 +2370,10 @@
         "Embassy chess": "Xadrez Embassy",
         "The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.": "O botão dourado mostra uma sugestão do servidor. Todos os lances continuam na lista, filtrável por peça. Cada promoção é uma escolha completa. Marque a caixa para oferecer empate. As pretas veem o tabuleiro do seu lado. Espectadores e repetições não podem jogar.",
         "The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.": "O rei faz roque de exatamente três casas: e1–b1 com a1–c1, ou e1–h1 com j1–g1; as pretas usam a fila 8. Rei e torre nunca podem ter movido. Todas as casas intermediárias devem estar vazias, e o rei não pode iniciar, atravessar ou terminar em xeque. Ao chegar à última fila, o peão deve virar dama, torre, bispo, cavalo, marechal ou cardeal, mesmo sem captura anterior dessa peça.",
-        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "O marechal move como torre ou cavalo. O cardeal move como bispo ou cavalo. Os saltos de cavalo passam sobre peças; os movimentos em linha param na primeira peça. As demais peças seguem o xadrez. As brancas começam. Nenhum lance pode deixar o próprio rei em xeque."
+        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "O marechal move como torre ou cavalo. O cardeal move como bispo ou cavalo. Os saltos de cavalo passam sobre peças; os movimentos em linha param na primeira peça. As demais peças seguem o xadrez. As brancas começam. Nenhum lance pode deixar o próprio rei em xeque.",
+        "Develop, castle, promote and checkmate.": "Desenvolva, faça roque, promova e dê mate.",
+        "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "Jogador 1 · Selecionar Peão (Brancas) em e2 → Mover para e4. Mova o peão dois quadrados para reivindicar espaço central e abrir rotas para as peças atrás dele.",
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "Jogador 2 · Selecionar Peão (Pretas) em e7 → Mover para e5. Responda no centro. Um peão ali influencia onde o oponente pode desenvolver-se com segurança a seguir."
       },
       "client_strings": {
         "accept": "Aceitar empate",
@@ -2454,7 +2472,10 @@
         "Embassy chess": "大使国际象棋",
         "The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.": "金色按钮是服务器的建议。所有合法走法仍列在清单中，可按棋子筛选。每种升变都是独立完整的走法。勾选方框可随棋步提出和棋。黑方从自己的方向看棋盘。旁观者和回放不能走棋。",
         "The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.": "王易位时恰好移动三格：e1–b1，同时车a1–c1；或e1–h1，同时车j1–g1。黑方使用第8横线。王和相关的车都必须从未移动，中间各格必须为空，王起点、经过和终点都不能被攻击。兵到达最后一行必须立即升变为后、车、象、马、元帅或红衣主教，不受已被吃棋子数量限制。",
-        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "元帅可按车或马的方式移动。红衣主教可按象或马的方式移动。马步可以越子；直线走法遇到第一枚棋子即止。其他棋子按普通国际象棋规则走棋。白方先行。任何走法都不能让己王处于被将军状态。"
+        "The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.": "元帅可按车或马的方式移动。红衣主教可按象或马的方式移动。马步可以越子；直线走法遇到第一枚棋子即止。其他棋子按普通国际象棋规则走棋。白方先行。任何走法都不能让己王处于被将军状态。",
+        "Develop, castle, promote and checkmate.": "出子、易位、升变，将死对手。",
+        "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.": "玩家 1 · 选择e2 上的白方兵 → 移到 e4. 将当子两方移动到中央空间 并打开后方碎片的通道",
+        "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.": "玩家 2 · 选择e7 上的黑方兵 → 移到 e5. 中点回答。 棋子在那里影响对手的安全发展"
       },
       "client_strings": {
         "accept": "接受和棋",
@@ -2545,5 +2566,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-embassy_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-embassy_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Develop, castle, promote and checkmate."
+      },
+      {
+        "text": "Player 1 · Select White Pawn on e2 → Move to e4. Move the pawn two squares to claim central space and open routes for the pieces behind it.",
+        "move": {
+          "from": 14,
+          "to": 34,
+          "promote": "",
+          "offer": false
+        }
+      },
+      {
+        "text": "Player 2 · Select Black Pawn on e7 → Move to e5. Answer in the center. A pawn there influences where the opponent can safely develop next.",
+        "move": {
+          "from": 64,
+          "to": 44,
+          "promote": "",
+          "offer": false
+        }
+      }
+    ]
+  }
 }

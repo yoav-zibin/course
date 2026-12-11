@@ -965,7 +965,11 @@
       "short_description": "أشتابادا، اللوحة ذات الأرجل الثماني، من أقدم ألعاب السباق في الهند، وردت في قائمة الألعاب المحظورة عند بوذا. يتسابق لاعبان بأربع قطع حول حلقة من 64 خانة ويعيدانها كلها إلى البيت.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "سابق الحلقة، واحتمِ بالخانات الموسومة، وأعد المنافسين إلى اليد."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "سابق الحلقة، واحتمِ بالخانات الموسومة، وأعد المنافسين إلى اليد.",
+        "Bring your racing pieces home ahead of the other side.": "أحضر قطع السباق الخاصة بك إلى المنزل قبل الجانب الآخر.",
+        "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "اللاعب 1 · 1 → حرّك القطعة 1\nاستخدم الرمية المتوفرة على قطعة واحدة لبدء رحلتها حول المسار.",
+        "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "اللاعب 2 · 4 → حرّك القطعة 4\nالخصم يرتكب عداء مختلف. مشاهدة المربعات الآمنة ملحوظ عندما يقترب منافسيه.",
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "اللاعب 1 · 2 → حرّك القطعة 2\nتقدم عداء آخر. يمنحك التقدم في الانتشار المزيد من الخيارات في الرميات اللاحقة."
       }
     },
     "de": {
@@ -1007,7 +1011,11 @@
       "short_description": "Ashtapada, das achtbeinige Brett, ist eines der ältesten Rennspiele Indiens, genannt in Buddhas Liste verbotener Spiele. Zwei Spieler lassen vier Steine um eine Schleife von 64 Feldern laufen und bringen sie alle nach Hause.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Renne die Schleife, schütze dich auf den markierten Feldern und schicke Rivalen zurück in die Hand."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Renne die Schleife, schütze dich auf den markierten Feldern und schicke Rivalen zurück in die Hand.",
+        "Bring your racing pieces home ahead of the other side.": "Bringen Sie Ihre Rennstücke vor die andere Seite.",
+        "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "Spieler 1 · 1 → Figur 1 ziehen\nVerwenden Sie den verfügbaren Wurf auf einem Stück, um seine Reise um die Strecke zu starten.",
+        "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "Spieler 2 · 4 → Figur 4 ziehen\nDer Gegner verpflichtet einen anderen Läufer. Beobachten Sie die markierten sicheren Plätze, wenn Rivalen näher kommen.",
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Spieler 1 · 2 → Figur 2 ziehen\nNoch einen Läufer vorrücken. Verbreiten Fortschritt gibt Ihnen mehr Möglichkeiten auf später Werfe."
       }
     },
     "es": {
@@ -1049,7 +1057,11 @@
       "short_description": "Ashtapada, el tablero de ocho patas, es uno de los juegos de carreras más antiguos de la India, citado en la lista de juegos prohibidos de Buda. Dos jugadores hacen correr cuatro piezas alrededor de un circuito de 64 casillas y las llevan todas a casa.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Corre el circuito, refúgiate en las casillas marcadas y devuelve a los rivales a la mano."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Corre el circuito, refúgiate en las casillas marcadas y devuelve a los rivales a la mano.",
+        "Bring your racing pieces home ahead of the other side.": "Lleva tus piezas de carreras a casa por delante del otro lado.",
+        "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "Jugador 1 · 1 → Mover el peón 1\nUtilice el lanzamiento disponible en una pieza para iniciar su viaje alrededor de la pista.",
+        "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "Jugador 2 · 4 → Mover el peón 4\nEl oponente comete un corredor diferente. Vea los cuadrados de seguridad marcados cuando los rivales se acercan.",
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Jugador 1 · 2 → Mover el peón 2\nAvance otro corredor. Difundir el progreso le da más opciones en lanzamientos posteriores."
       }
     },
     "fr": {
@@ -1091,7 +1103,11 @@
       "short_description": "Ashtapada, le plateau à huit pieds, est l'un des plus anciens jeux de parcours de l'Inde, cité dans la liste des jeux interdits du Bouddha. Deux joueurs font courir quatre pièces autour d'une boucle de 64 cases et les ramènent toutes à la maison.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Courez la boucle, abritez-vous sur les cases marquées et renvoyez les rivaux en main."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Courez la boucle, abritez-vous sur les cases marquées et renvoyez les rivaux en main.",
+        "Bring your racing pieces home ahead of the other side.": "Ramène tes pièces de course à la maison devant l'autre côté.",
+        "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "Joueur 1 · 1 → Jouer le pion 1\nUtilisez le lancer disponible sur une pièce pour commencer son voyage autour de la piste.",
+        "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "Joueur 2 · 4 → Jouer le pion 4\nL'adversaire engage un coureur différent. Regardez les carrés marqués quand les rivaux s'approchent.",
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Joueur 1 · 2 → Jouer le pion 2\nAvancez un autre coureur. La propagation des progrès vous donne plus de choix sur les lancers ultérieurs."
       }
     },
     "hi": {
@@ -1133,7 +1149,11 @@
       "short_description": "अष्टपद, आठ पैरों वाला बोर्ड, भारत के सबसे पुराने दौड़ खेलों में से एक है, जो बुद्ध की वर्जित खेलों की सूची में है। दो खिलाड़ी चार मोहरों को 64 घरों के घेरे में दौड़ाते हैं और सबको घर लाते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "घेरे में दौड़ें, चिह्नित घरों में शरण लें, और प्रतिद्वंद्वियों को हाथ में वापस भेजें।"
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "घेरे में दौड़ें, चिह्नित घरों में शरण लें, और प्रतिद्वंद्वियों को हाथ में वापस भेजें।",
+        "Bring your racing pieces home ahead of the other side.": "अपने दौड़ टुकड़ों को दूसरी तरफ से सामने घर लाएं।",
+        "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "खिलाड़ी 1 · 1 → गोटी 1 चलाएँ\nट्रैक के चारों ओर अपनी यात्रा शुरू करने के लिए एक टुकड़े पर उपलब्ध फेंक का उपयोग करें।",
+        "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "खिलाड़ी 2 · 4 → गोटी 4 चलाएँ\nविरोधी एक अलग दौड़ने वाला कार्य करता है। सुरक्षित मैदानों को देखो जब प्रतिद्वंद्वियों निकट आते हैं।",
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "खिलाड़ी 1 · 2 → गोटी 2 चलाएँ\nएक और रनर को आगे बढ़ाएं। प्रगति का विस्तार आपको बाद में फेंकने पर अधिक विकल्प देता है।"
       }
     },
     "pt": {
@@ -1175,7 +1195,11 @@
       "short_description": "Ashtapada, o tabuleiro de oito pernas, é um dos mais antigos jogos de corrida da Índia, citado na lista de jogos proibidos de Buda. Dois jogadores fazem correr quatro peças ao redor de um circuito de 64 casas e levam-nas todas para casa.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Corra o circuito, abrigue-se nas casas marcadas e devolva os rivais à mão."
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "Corra o circuito, abrigue-se nas casas marcadas e devolva os rivais à mão.",
+        "Bring your racing pieces home ahead of the other side.": "Traga as suas peças de corrida para casa antes do outro lado.",
+        "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "Jogador 1 · 1 → Mover o peão 1\nUse o lançamento disponível em uma peça para começar a sua viagem ao redor da pista.",
+        "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "Jogador 2 · 4 → Mover o peão 4\nO oponente comete um corredor diferente. Observe os quadrados seguros marcados quando os rivais se aproximam.",
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "Jogador 1 · 2 → Mover o peão 2\nAvançar outro corredor. Difundir o progresso dá-lhe mais escolhas em lances posteriores."
       }
     },
     "zh": {
@@ -1217,7 +1241,11 @@
       "short_description": "八足棋是印度最古老的竞速游戏之一,见于佛陀的禁游戏名单。 两名玩家让四枚棋子绕 64 格的环道竞速,并把它们全部带回家。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "绕环竞速,在标记格上避难,把对手送回手中。"
+        "Race the loop, shelter on the marked squares, and send rivals back to hand.": "绕环竞速,在标记格上避难,把对手送回手中。",
+        "Bring your racing pieces home ahead of the other side.": "把你的赛车碎片带回家 前面的对面。",
+        "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.": "玩家 1 · 1 → 移动棋子 1\n使用可用投球的一块开始轨道上的旅程。",
+        "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.": "玩家 2 · 4 → 移动棋子 4\n对手有不同的对手当竞争对手接近时 注意标记的安全方形",
+        "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.": "玩家 1 · 2 → 移动棋子 2\n推进另一个选手。 传播进度可以让您在以后的投球中有更多的选择。"
       }
     }
   },
@@ -1420,5 +1448,31 @@
       "width": 560
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-ashtapada"
+  "game_addition_request_id_and_secret": "unpublished-example-ashtapada",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bring your racing pieces home ahead of the other side.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · 1 → Move pawn 1\nUse the available throw on one piece to start its journey around the track.",
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "text": "Player 2 · 4 → Move pawn 4\nThe opponent commits a different runner. Watch the marked safe squares when rivals draw near.",
+        "move": {
+          "piece": 3
+        }
+      },
+      {
+        "text": "Player 1 · 2 → Move pawn 2\nAdvance another runner. Spreading progress gives you more choices on later throws.",
+        "move": {
+          "piece": 1
+        }
+      }
+    ]
+  }
 }

@@ -3403,7 +3403,11 @@
         "Skitgubbe is a Swedish game in two phases. In phase 1 you win tricks to collect cards; in phase 2 you try to get rid of them. The last player holding cards is the skitgubbe and loses.": "Skitgubbe es un juego sueco de dos fases. En la fase 1 ganas bazas para reunir cartas; en la fase 2 intentas deshacerte de ellas. Quien se quede con cartas es el skitgubbe y pierde.",
         "Phase 1: you are dealt three cards. Lead any card or answer one — suits do not matter, the higher rank wins the trick and collects the cards. Equal ranks bounce and the same player leads again. After playing, draw back up to three cards; instead of a hand card you may play the stock's top card unseen.": "Fase 1: recibes tres cartas. Sal con cualquier carta o responde a una: los palos no importan, el rango más alto gana la baza y se lleva las cartas. Los rangos iguales rebotan y el mismo jugador vuelve a salir. Después de jugar, roba hasta tener tres cartas; en lugar de una carta de tu mano puedes jugar la carta superior del mazo sin verla.",
         "The last stock card is set aside face down: its suit becomes trump for phase 2, and the player who set it aside leads. When a player cannot play, phase 1 ends and everyone's won cards become their phase-2 hand.": "La última carta del mazo se aparta boca abajo: su palo se convierte en el triunfo de la fase 2, y quien la apartó sale. Cuando un jugador no puede jugar, la fase 1 termina y las cartas ganadas por cada uno se convierten en su mano de la fase 2.",
-        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "Fase 2: supera la carta de la mesa con una carta más alta de su palo o con un triunfo, o recoge la carta. Superarla aparta la baza y quien superó sale a continuación. El primer jugador que suelte todas sus cartas gana."
+        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "Fase 2: supera la carta de la mesa con una carta más alta de su palo o con un triunfo, o recoge la carta. Superarla aparta la baza y quien superó sale a continuación. El primer jugador que suelte todas sus cartas gana.",
+        "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "Recoger cartas en trucos en la primera fase, luego arrojar las cartas recogidas en la segunda. El último jugador que dejó una carta pierde.",
+        "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "En esta fase el rango determina si la respuesta puede vencerla.",
+        "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "El siete de picas es más alto, por lo que su jugador recoge ambas cartas. Estos entrarán en la mano de ese jugador en la fase de eliminación.",
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Llevar el dos de corazones a continuación. Una ventaja barata puede cambiar que recoge el siguiente par de cartas."
       },
       "client_strings": {
         "hand_counts": "Cartas en mano: {mine} – {theirs}",
@@ -3484,7 +3488,11 @@
         "Skitgubbe is a Swedish game in two phases. In phase 1 you win tricks to collect cards; in phase 2 you try to get rid of them. The last player holding cards is the skitgubbe and loses.": "Le Skitgubbe est un jeu suédois en deux phases. En phase 1, vous gagnez des levées pour rassembler des cartes ; en phase 2, vous essayez de vous en débarrasser. Le dernier joueur avec des cartes est le skitgubbe et perd.",
         "Phase 1: you are dealt three cards. Lead any card or answer one — suits do not matter, the higher rank wins the trick and collects the cards. Equal ranks bounce and the same player leads again. After playing, draw back up to three cards; instead of a hand card you may play the stock's top card unseen.": "Phase 1 : vous recevez trois cartes. Entamez avec n'importe quelle carte ou répondez à une : les couleurs ne comptent pas, le rang le plus élevé remporte la levée et ramasse les cartes. Les rangs égaux rebondissent et le même joueur entame à nouveau. Après avoir joué, piochez pour revenir à trois cartes ; au lieu d'une carte de votre main, vous pouvez jouer la carte du dessus du talon sans la voir.",
         "The last stock card is set aside face down: its suit becomes trump for phase 2, and the player who set it aside leads. When a player cannot play, phase 1 ends and everyone's won cards become their phase-2 hand.": "La dernière carte du talon est mise de côté face cachée : sa couleur devient l'atout de la phase 2, et le joueur qui l'a mise de côté entame. Quand un joueur ne peut plus jouer, la phase 1 se termine et les cartes gagnées par chacun deviennent sa main de phase 2.",
-        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "Phase 2 : battez la carte sur la table avec une carte plus forte de sa couleur ou avec un atout — ou ramassez la carte. La battre met la levée de côté et le joueur qui a battu entame ensuite. Le premier joueur à défausser toutes ses cartes gagne."
+        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "Phase 2 : battez la carte sur la table avec une carte plus forte de sa couleur ou avec un atout — ou ramassez la carte. La battre met la levée de côté et le joueur qui a battu entame ensuite. Le premier joueur à défausser toutes ses cartes gagne.",
+        "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "Recueillir des cartes en tours dans la première phase, puis jeter les cartes collectées dans la seconde. Le dernier joueur gauche tenant une carte perd.",
+        "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "Dirigez les trois de piques. Dans cette phase, le rang détermine si la réponse peut battre.",
+        "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "Le sept de pique est plus élevé, donc son joueur recueille les deux cartes. Ceux-ci entreront dans la main de ce joueur dans la phase de défrichement.",
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Une avance bon marché peut changer qui recueille la prochaine paire de cartes."
       },
       "client_strings": {
         "hand_counts": "Cartes en main : {mine} – {theirs}",
@@ -3565,7 +3573,11 @@
         "Skitgubbe is a Swedish game in two phases. In phase 1 you win tricks to collect cards; in phase 2 you try to get rid of them. The last player holding cards is the skitgubbe and loses.": "Skitgubbe ist ein schwedisches Spiel in zwei Phasen. In Phase 1 gewinnst du Stiche, um Karten zu sammeln; in Phase 2 versuchst du, sie loszuwerden. Wer zuletzt Karten hält, ist der Skitgubbe und verliert.",
         "Phase 1: you are dealt three cards. Lead any card or answer one — suits do not matter, the higher rank wins the trick and collects the cards. Equal ranks bounce and the same player leads again. After playing, draw back up to three cards; instead of a hand card you may play the stock's top card unseen.": "Phase 1: Du erhältst drei Karten. Spiele eine beliebige Karte aus oder antworte auf eine — die Farben zählen nicht, der höhere Rang gewinnt den Stich und nimmt die Karten. Gleiche Ränge prallen ab, und derselbe Spieler spielt wieder aus. Ziehe nach dem Spielen wieder auf drei Karten auf; statt einer Handkarte kannst du auch die oberste Karte des Talons ungesehen spielen.",
         "The last stock card is set aside face down: its suit becomes trump for phase 2, and the player who set it aside leads. When a player cannot play, phase 1 ends and everyone's won cards become their phase-2 hand.": "Die letzte Karte des Talons wird verdeckt beiseitegelegt: Ihre Farbe wird in Phase 2 Trumpf, und der Spieler, der sie beiseitegelegt hat, spielt aus. Wenn ein Spieler nicht spielen kann, endet Phase 1, und die gewonnenen Karten jedes Spielers werden zu seiner Hand für Phase 2.",
-        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "Phase 2: Schlage die Karte auf dem Tisch mit einer höheren Karte ihrer Farbe oder mit einem Trumpf — oder nimm die Karte auf. Schlagen legt den Stich beiseite, und der Schläger spielt als Nächster aus. Wer zuerst jede Karte loswird, gewinnt."
+        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "Phase 2: Schlage die Karte auf dem Tisch mit einer höheren Karte ihrer Farbe oder mit einem Trumpf — oder nimm die Karte auf. Schlagen legt den Stich beiseite, und der Schläger spielt als Nächster aus. Wer zuerst jede Karte loswird, gewinnt.",
+        "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "Sammeln Sie Karten in Stichen in der ersten Phase, dann vergossen die gesammelten Karten in der zweiten. Der letzte Spieler links, der eine Karte verliert.",
+        "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "Führen Sie die Pik-Drei. In dieser Phase der Rang bestimmt, ob die Antwort kann es schlagen.",
+        "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "Die Pik-Sieben sind höher, so dass sein Spieler beide Karten sammelt. Diese geben die Hand dieses Spielers in der Verschüttungsphase ein.",
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Führen Sie die zwei Herzen als nächstes. Ein billiger Vorsprung kann ändern, wer die nächsten Karten sammelt."
       },
       "client_strings": {
         "hand_counts": "Karten auf der Hand: {mine} – {theirs}",
@@ -3646,7 +3658,11 @@
         "Skitgubbe is a Swedish game in two phases. In phase 1 you win tricks to collect cards; in phase 2 you try to get rid of them. The last player holding cards is the skitgubbe and loses.": "Skitgubbe é um jogo sueco de duas fases. Na fase 1 ganhas vazas para juntar cartas; na fase 2 tentas livrar-te delas. Quem ficar com cartas é o skitgubbe e perde.",
         "Phase 1: you are dealt three cards. Lead any card or answer one — suits do not matter, the higher rank wins the trick and collects the cards. Equal ranks bounce and the same player leads again. After playing, draw back up to three cards; instead of a hand card you may play the stock's top card unseen.": "Fase 1: recebes três cartas. Sai com qualquer carta ou responde a uma — os naipes não importam, o valor mais alto ganha a vaza e fica com as cartas. Valores iguais ricocheteiam e o mesmo jogador sai de novo. Depois de jogar, compra até teres três cartas; em vez de uma carta da mão, podes jogar a carta do topo do monte sem a veres.",
         "The last stock card is set aside face down: its suit becomes trump for phase 2, and the player who set it aside leads. When a player cannot play, phase 1 ends and everyone's won cards become their phase-2 hand.": "A última carta do monte é posta de lado virada para baixo: o seu naipe torna-se o trunfo da fase 2, e o jogador que a separou sai. Quando um jogador não pode jogar, a fase 1 termina e as cartas ganhas por cada um tornam-se a sua mão da fase 2.",
-        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "Fase 2: bate a carta da mesa com uma carta mais alta do naipe dela ou com um trunfo — ou recolhe a carta. Batê-la põe a vaza de lado e quem bateu sai a seguir. O primeiro jogador a largar todas as cartas vence."
+        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "Fase 2: bate a carta da mesa com uma carta mais alta do naipe dela ou com um trunfo — ou recolhe a carta. Batê-la põe a vaza de lado e quem bateu sai a seguir. O primeiro jogador a largar todas as cartas vence.",
+        "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "Recolha cartas em truques na primeira fase, depois solte as cartas coletadas na segunda. O último jogador deixando segurar uma carta perde.",
+        "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "Leve o três de espadas. Nesta fase, o ranking determina se a resposta pode vencê-lo.",
+        "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "O sete de espadas é mais alto, por isso o seu jogador coleta ambas as cartas. Estes vão entrar a mão do jogador na fase de despedimento.",
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "Leve os dois de corações a seguir. Um chumbo barato pode mudar quem coleta o próximo par de cartas."
       },
       "client_strings": {
         "hand_counts": "Cartas na mão: {mine} – {theirs}",
@@ -3727,7 +3743,11 @@
         "Skitgubbe is a Swedish game in two phases. In phase 1 you win tricks to collect cards; in phase 2 you try to get rid of them. The last player holding cards is the skitgubbe and loses.": "Skitgubbe 是一个双阶段瑞典游戏。第一阶段你通过赢墩收集牌;第二阶段你设法打出手里的牌。最后手里还有牌的人就是 skitgubbe,输掉比赛。",
         "Phase 1: you are dealt three cards. Lead any card or answer one — suits do not matter, the higher rank wins the trick and collects the cards. Equal ranks bounce and the same player leads again. After playing, draw back up to three cards; instead of a hand card you may play the stock's top card unseen.": "第一阶段:你发到 3 张牌。任意领出一张牌或回应一张——花色无关紧要,点数大者赢墩并收走牌。点数相同则弹回,同一位玩家再次领出。出牌后补牌至 3 张;也可以不用手牌,改为打出牌堆顶部未翻开的牌。",
         "The last stock card is set aside face down: its suit becomes trump for phase 2, and the player who set it aside leads. When a player cannot play, phase 1 ends and everyone's won cards become their phase-2 hand.": "牌堆的最后一张牌被面朝下放在一边:它的花色成为第二阶段的主牌花色,放下它的玩家领出。当某位玩家无牌可出时,第一阶段结束,每人赢得的牌成为其第二阶段手牌。",
-        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "第二阶段:用同花色更大的牌或主牌大过桌上的牌——或者把牌拾起。大过会把该墩置于一旁,由大过者领出下一墩。第一个打完所有牌的人获胜。"
+        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "第二阶段:用同花色更大的牌或主牌大过桌上的牌——或者把牌拾起。大过会把该墩置于一旁,由大过者领出下一墩。第一个打完所有牌的人获胜。",
+        "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "第一阶段的收集卡片游戏, 第二阶段的收集卡片游戏, 第二阶段的清除。 最后一名玩家持有卡片丢失 。",
+        "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "领导黑桃 3。 在此阶段, 级别决定回复能否跳过它 。",
+        "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "黑桃 7 高, 所以它的玩家会收集两个牌。 这些牌会输入玩家在淡出阶段的手 。",
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "将红桃 2 引向下一个方向。 廉价的铅可以改变谁收集下一对牌。"
       },
       "client_strings": {
         "hand_counts": "手牌:{mine} – {theirs}",
@@ -3808,7 +3828,11 @@
         "Skitgubbe is a Swedish game in two phases. In phase 1 you win tricks to collect cards; in phase 2 you try to get rid of them. The last player holding cards is the skitgubbe and loses.": "Skitgubbe दो चरणों का स्वीडिश खेल है। चरण 1 में आप ट्रिक जीतकर कार्ड इकट्ठा करते हैं; चरण 2 में आप उनसे छुटकारा पाने की कोशिश करते हैं। जिसके पास अंत में कार्ड रह जाएँ, वही skitgubbe है और हारता है।",
         "Phase 1: you are dealt three cards. Lead any card or answer one — suits do not matter, the higher rank wins the trick and collects the cards. Equal ranks bounce and the same player leads again. After playing, draw back up to three cards; instead of a hand card you may play the stock's top card unseen.": "चरण 1: आपको तीन कार्ड मिलते हैं। कोई भी कार्ड लीड करें या किसी का जवाब दें — रंग मायने नहीं रखते, ऊँचा रैंक ट्रिक जीतता है और कार्ड लेता है। बराबर रैंक उछलते हैं और वही खिलाड़ी फिर से लीड करता है। खेलने के बाद तीन कार्ड पूरे करने के लिए खींचें; हाथ के कार्ड के बजाय आप स्टॉक का सबसे ऊपर वाला कार्ड बिना देखे भी खेल सकते हैं।",
         "The last stock card is set aside face down: its suit becomes trump for phase 2, and the player who set it aside leads. When a player cannot play, phase 1 ends and everyone's won cards become their phase-2 hand.": "स्टॉक का आखिरी कार्ड उल्टा करके अलग रखा जाता है: उसका रंग चरण 2 का ट्रंप बन जाता है, और उसे अलग रखने वाला खिलाड़ी लीड करता है। जब कोई खिलाड़ी खेल नहीं सकता, तो चरण 1 समाप्त होता है और हर किसी के जीते कार्ड उसके चरण-2 के हाथ बन जाते हैं।",
-        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "चरण 2: मेज़ पर रखे कार्ड को उसके रंग के ऊँचे कार्ड या ट्रंप से हराएँ — या कार्ड उठा लें। हराने से ट्रिक अलग रख जाती है और हराने वाला अगली लीड करता है। जो सबसे पहले हर कार्ड निपटा दे, वह जीतता है।"
+        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "चरण 2: मेज़ पर रखे कार्ड को उसके रंग के ऊँचे कार्ड या ट्रंप से हराएँ — या कार्ड उठा लें। हराने से ट्रिक अलग रख जाती है और हराने वाला अगली लीड करता है। जो सबसे पहले हर कार्ड निपटा दे, वह जीतता है।",
+        "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "पहले चरण में लेके कार्ड को ले जाएँ, फिर दूसरे में जमा किए गए कार्ड को फेंक दें. आखिरी खिलाड़ी अटकही है.",
+        "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "हुकुम की तिक्की को ले जाएँ. इस चरण में यह निर्धारित करता है कि जवाब उसे हरा सकता है या नहीं.",
+        "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "हुकुम का सत्ता उच्च है, अतः इसके खिलाड़ी दोनों कार्डस््स जमा होते हैं. ये उस खिलाड़ी के हाथ में ओं के लेव चरण में दाखिल होंगे.",
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "एक खतरनाक अगुवाई कर सकती है जो अगले दो कार्ड इकट्ठा कर सकती है ।"
       },
       "client_strings": {
         "hand_counts": "हाथ के कार्ड: {mine} – {theirs}",
@@ -3889,7 +3913,11 @@
         "Skitgubbe is a Swedish game in two phases. In phase 1 you win tricks to collect cards; in phase 2 you try to get rid of them. The last player holding cards is the skitgubbe and loses.": "Skitgubbe لعبة سويدية من مرحلتين. في المرحلة الأولى تفوز بالأكلات لجمع الأوراق؛ وفي المرحلة الثانية تحاول التخلص منها. آخر لاعب تبقى لديه أوراق هو الـ skitgubbe ويخسر.",
         "Phase 1: you are dealt three cards. Lead any card or answer one — suits do not matter, the higher rank wins the trick and collects the cards. Equal ranks bounce and the same player leads again. After playing, draw back up to three cards; instead of a hand card you may play the stock's top card unseen.": "المرحلة الأولى: تتلقى ثلاث أوراق. قُد بأي ورقة أو رُدّ على واحدة — الألوان لا تهم، فالرتبة الأعلى تفوز بالأكلة وتجمع الأوراق. الرتب المتساوية ترتدّ ويقود اللاعب نفسه من جديد. بعد اللعب اسحب حتى ثلاث أوراق؛ وبدلًا من ورقة من يدك يمكنك لعب الورقة العليا من الكومة دون رؤيتها.",
         "The last stock card is set aside face down: its suit becomes trump for phase 2, and the player who set it aside leads. When a player cannot play, phase 1 ends and everyone's won cards become their phase-2 hand.": "توضع الورقة الأخيرة من الكومة جانبًا مقلوبة: يصبح لونها ترامب المرحلة الثانية، واللاعب الذي وضعها يقود. عندما يعجز لاعب عن اللعب، تنتهي المرحلة الأولى وتصبح الأوراق المكسوبة لكل لاعب يده في المرحلة الثانية.",
-        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "المرحلة الثانية: تجاوز الورقة على الطاولة بورقة أعلى من لونها أو بترامب — أو التقط الورقة. التجاوز يضع الأكلة جانبًا ويقود من تجاوز بعد ذلك. أول لاعب يتخلص من كل أوراقه يفوز."
+        "Phase 2: beat the card on the table with a higher card of its suit or with a trump — or pick the card up. Beating sets the trick aside and the beater leads next. The first player to shed every card wins.": "المرحلة الثانية: تجاوز الورقة على الطاولة بورقة أعلى من لونها أو بترامب — أو التقط الورقة. التجاوز يضع الأكلة جانبًا ويقود من تجاوز بعد ذلك. أول لاعب يتخلص من كل أوراقه يفوز.",
+        "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses.": "جمع بطاقات في الحيل في المرحلة الأولى ، ثم التخلص من البطاقات التي تم جمعها في الثانية. آخر لاعب ترك عقد بطاقة يخسر.",
+        "Lead the three of spades. In this phase the rank determines whether the reply can beat it.": "يؤدي ثلاثة البستوني. في هذه المرحلة ، تحدد الرتبة ما إذا كان الرد يمكن أن يتغلب عليه.",
+        "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.": "السبعة البستوني أعلى ، لذلك لاعبه يجمع كلتا البطاقات. هذه سوف تدخل يد هذا اللاعب في مرحلة سفك.",
+        "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.": "قد القلبين التاليين، خيط رخيص قد يغير من يجمع زوج البطاقات التالي"
       },
       "client_strings": {
         "hand_counts": "أوراق اليد: {mine} – {theirs}",
@@ -4088,5 +4116,30 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect cards in tricks in the first phase, then shed the collected cards in the second. The last player left holding a card loses."
+      },
+      {
+        "text": "Lead the three of spades. In this phase the rank determines whether the reply can beat it.",
+        "move": {
+          "card": "3S"
+        }
+      },
+      {
+        "text": "The seven of spades is higher, so its player collects both cards. These will enter that player's hand in the shedding phase.",
+        "move": {
+          "card": "7S"
+        }
+      },
+      {
+        "text": "Lead the two of hearts next. A cheap lead can change who collects the next pair of cards.",
+        "move": {
+          "card": "2H"
+        }
+      }
+    ]
   }
 }

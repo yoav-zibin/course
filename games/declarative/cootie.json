@@ -907,7 +907,11 @@
       "game_ui_rules": "اضغط على زر رمي النرد في دورك. تُضاف القطع اللازمة تلقائياً. تعرض اللوحة نتيجة الرمية وما إذا أُضيفت القطعة وعدد قطع كل حشرة. تتكوّن الحشرة الكاملة من ثلاث عشرة قطعة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "No body, no bug — pray for a 1 first.": "لا جسم لا حشرة — ادعُ للـ1 أولاً."
+        "No body, no bug — pray for a 1 first.": "لا جسم لا حشرة — ادعُ للـ1 أولاً.",
+        "Finish your bug first. Roll for the body before attaching other parts.": "إنهاء علة الخاص بك أولا. لفة للجسم قبل إرفاق أجزاء أخرى.",
+        "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "اللاعب 1 · ارمِ\nلفة للبحث عن واحد. بدون جسم لا يمكنك البدء في تجميع الخلل.",
+        "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "اللاعب 2 · ارمِ\nاللاعب التالي لفات لخطأ الخاصة بهم. كل وجه يتوافق مع جزء معين.",
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "اللاعب 1 · ارمِ\nلفة مرة أخرى والتحقق من جزء ضد القطع المرفقة بالفعل. بعض الأجزاء تحتاج إلى رأس أولا."
       },
       "client_strings": {
         "collection_part_0": "الجسم",
@@ -946,7 +950,11 @@
       "game_ui_rules": "Tippe in deinem Zug auf Würfeln. Benötigte Teile werden automatisch hinzugefügt. Das Brett zeigt den Wurf, ob das Teil gepasst hat und wie viele Teile jedes Insekt hat. Ein fertiges Insekt hat dreizehn Teile.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "No body, no bug — pray for a 1 first.": "Kein Körper, kein Käfer — hoffe zuerst auf eine 1."
+        "No body, no bug — pray for a 1 first.": "Kein Körper, kein Käfer — hoffe zuerst auf eine 1.",
+        "Finish your bug first. Roll for the body before attaching other parts.": "Beenden Sie Ihren Bug zuerst. Rollen Sie für den Körper, bevor Sie andere Teile befestigen.",
+        "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "Spieler 1 · Würfeln\nRoll, um nach einem zu suchen. Ohne einen Körper können Sie nicht beginnen, den Bug zusammenzustellen.",
+        "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "Spieler 2 · Würfeln\nDer nächste Spieler rollt für seinen eigenen Bug. Jedes Gesicht entspricht einem bestimmten Teil.",
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Spieler 1 · Würfeln\nRollen Sie erneut und überprüfen Sie das Teil an den bereits befestigten Stücken. Einige Teile benötigen zuerst einen Kopf."
       },
       "client_strings": {
         "collection_part_0": "Körper",
@@ -985,7 +993,11 @@
       "game_ui_rules": "Pulsa Tirar en tu turno. Las piezas necesarias se añaden automáticamente. El tablero muestra el resultado del dado, si se añadió la pieza y cuántas piezas tiene cada insecto. Un insecto completo tiene trece piezas.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "No body, no bug — pray for a 1 first.": "Sin cuerpo no hay bicho — reza por un 1 primero."
+        "No body, no bug — pray for a 1 first.": "Sin cuerpo no hay bicho — reza por un 1 primero.",
+        "Finish your bug first. Roll for the body before attaching other parts.": "Termina tu error primero. Roda para el cuerpo antes de unir otras partes.",
+        "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "Jugador 1 · Tirar\nRodar para buscar uno. Sin un cuerpo no se puede empezar a montar el error.",
+        "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "Jugador 2 · Tirar\nEl siguiente jugador rueda para su propio bug. Cada cara corresponde a una parte particular.",
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Jugador 1 · Tirar\nRodar de nuevo y comprobar la parte contra las piezas ya adjuntas. Algunas partes necesitan una cabeza primero."
       },
       "client_strings": {
         "collection_part_0": "Cuerpo",
@@ -1024,7 +1036,11 @@
       "game_ui_rules": "Appuyez sur Lancer à votre tour. Les pièces nécessaires s’ajoutent automatiquement. Le plateau affiche le résultat du dé, si la pièce a été ajoutée et le nombre de pièces de chaque insecte. Un insecte complet a treize pièces.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "No body, no bug — pray for a 1 first.": "Pas de corps, pas d'insecte — priez d'abord pour un 1."
+        "No body, no bug — pray for a 1 first.": "Pas de corps, pas d'insecte — priez d'abord pour un 1.",
+        "Finish your bug first. Roll for the body before attaching other parts.": "Finissez d'abord votre bug. Roulez pour le corps avant de fixer d'autres parties.",
+        "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "Joueur 1 · Lancer\nRoulez pour en chercher un. Sans un corps, vous ne pouvez pas commencer à assembler le bug.",
+        "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "Joueur 2 · Lancer\nLe prochain joueur roule pour son propre bug. Chaque visage correspond à une partie particulière.",
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Joueur 1 · Lancer\nRoulez encore et vérifiez la pièce contre les pièces déjà attachées. Certaines pièces ont besoin d'une tête d'abord."
       },
       "client_strings": {
         "collection_part_0": "Corps",
@@ -1063,7 +1079,11 @@
       "game_ui_rules": "अपनी बारी में पासा फेंकें। ज़रूरी हिस्से अपने आप जुड़ते हैं। बोर्ड पर पासे का अंक, हिस्सा जुड़ा या नहीं, और हर कीड़े के हिस्सों की संख्या दिखती है। पूरे कीड़े में तेरह हिस्से होते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "No body, no bug — pray for a 1 first.": "शरीर नहीं तो कीड़ा नहीं — पहले 1 की प्रार्थना करें।"
+        "No body, no bug — pray for a 1 first.": "शरीर नहीं तो कीड़ा नहीं — पहले 1 की प्रार्थना करें।",
+        "Finish your bug first. Roll for the body before attaching other parts.": "पहले अपने बग को समाप्त करें। शरीर के अन्य हिस्सों को जोड़ने से पहले शरीर पर रोल करें।",
+        "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "खिलाड़ी 1 · पासा फेंकें\nएक को ढूंढने के लिए रोल। एक शरीर के बिना आप बग को इकट्ठा करना शुरू नहीं कर सकते हैं।",
+        "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "खिलाड़ी 2 · पासा फेंकें\nअगले खिलाड़ी अपने स्वयं के बग के लिए रोल करता है। प्रत्येक चेहरा एक विशिष्ट हिस्से के अनुरूप होता है।",
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "खिलाड़ी 1 · पासा फेंकें\nफिर से घुमाएं और पहले से ही जोड़े गए टुकड़ों के खिलाफ भाग की जांच करें। कुछ हिस्सों को पहले एक सिर की आवश्यकता होती है।"
       },
       "client_strings": {
         "collection_part_0": "शरीर",
@@ -1102,7 +1122,11 @@
       "game_ui_rules": "Toque em Rolar na sua vez. As peças necessárias são adicionadas automaticamente. O tabuleiro mostra o resultado do dado, se a peça foi adicionada e quantas peças cada inseto tem. Um inseto completo tem treze peças.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "No body, no bug — pray for a 1 first.": "Sem corpo, sem inseto — reze primeiro por um 1."
+        "No body, no bug — pray for a 1 first.": "Sem corpo, sem inseto — reze primeiro por um 1.",
+        "Finish your bug first. Roll for the body before attaching other parts.": "Termine primeiro o seu inseto. Role para o corpo antes de ligar outras partes.",
+        "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "Jogador 1 · Rolar\nRole para procurar um. Sem um corpo você não pode começar a montar o inseto.",
+        "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "Jogador 2 · Rolar\nO próximo jogador roda para o seu próprio bug. Cada face corresponde a uma parte em particular.",
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "Jogador 1 · Rolar\nRole novamente e verifique a parte contra as peças já anexadas. Algumas partes precisam de uma cabeça primeiro."
       },
       "client_strings": {
         "collection_part_0": "Corpo",
@@ -1141,7 +1165,11 @@
       "game_ui_rules": "轮到你时点击掷骰。需要的部件会自动装上。棋盘显示点数、部件是否装上，以及每只虫子的部件数量。一只完整的虫子有十三个部件。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "No body, no bug — pray for a 1 first.": "没有身体就没有小虫——先祈祷掷出 1。"
+        "No body, no bug — pray for a 1 first.": "没有身体就没有小虫——先祈祷掷出 1。",
+        "Finish your bug first. Roll for the body before attaching other parts.": "先把虫子吃完再说在附着其他部分之前先滚动身体。",
+        "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.": "玩家 1 · 掷骰\n滚动以寻找一个。 没有尸体, 你无法开始组装错误 。",
+        "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.": "玩家 2 · 掷骰\n下一个玩家滚动到自己的错误。 每个脸部对应一个特定的部分 。",
+        "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.": "玩家 1 · 掷骰\n重新滚动, 检查部分是否与已连接的片段相对照。 有些部分需要先有一个头 。"
       },
       "client_strings": {
         "collection_part_0": "身体",
@@ -1290,5 +1318,31 @@
     },
     "ui_code": "const WORDS = {\n  \"body_hint\": \"Roll 1 to start with a body.\",\n  \"collection_part_0\": \"Body\",\n  \"collection_part_1\": \"Head\",\n  \"collection_part_2\": \"Antennae\",\n  \"collection_part_3\": \"Eyes\",\n  \"collection_part_4\": \"Snout\",\n  \"collection_part_5\": \"Legs\",\n  \"go_word\": \"Roll\",\n  \"head_hint\": \"Roll 2 for a head or 6 for a leg.\",\n  \"match_ended\": \"Match ended\",\n  \"part_count\": \"{name} · {part} · {count}\",\n  \"part_key\": \"{value} · {part}\",\n  \"parts_hint\": \"Roll for any part you still need.\",\n  \"result_added\": \"{part} added\",\n  \"result_body_needed\": \"{part} · body needed first\",\n  \"result_full\": \"{part} · already complete\",\n  \"result_head_needed\": \"{part} · head needed first\",\n  \"result_part\": \"{part}\",\n  \"roll_limit\": \"Draw after 400 rolls\",\n  \"roll_result\": \"{name} rolled {value} for {part}.\",\n  \"rolled\": \"{name} rolled\",\n  \"server_it_is_not_your_turn\": \"it is not your turn\",\n  \"server_that_move_is_not_allowed\": \"that move is not allowed\",\n  \"server_the_game_is_over\": \"the game is over\",\n  \"timed_out\": \"Time expired\",\n  \"turn\": \"{name}’s turn\",\n  \"wins\": \"{name} wins!\"\n};\n\nconst CAPS = [1, 1, 2, 2, 1, 6];\nconst TOTAL = CAPS.reduce((sum, cap) => sum + cap, 0);\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const shortName = (name, width) => {\n      let used = 0;\n      let fitted = '';\n      for (const char of name) {\n        used += /[A-ZMW@%]|[^\\x00-\\x7F]/u.test(char) ? 1 : 0.65;\n        if (used > width) return fitted + '…';\n        fitted += char;\n      }\n      return fitted;\n    };\n    const names = state.players.map(({name}) => name);\n    const over = state.status === 'over' || view.over;\n    const roll = !over && !state.replay && state.acting_for_player_index === view.seat\n      ? view.options.find(option => option.go === true) : null;\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size = 18, color = '#f8f5e8') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label, actions: []});\n    const partName = part => t('collection_part_' + part);\n    const current = view.kits[view.seat];\n    const last = view.last_result;\n    const status = view.over\n      ? (view.draw ? t('roll_limit') : t('wins', {name: shortName(names[view.winner], 11)}))\n      : over ? t(state.end_reason === 'timed_out' ? 'timed_out' : 'match_ended')\n      : t('turn', {name: shortName(names[view.seat], 11)});\n    label('status', status, 16, 12, 25, '#dff6a4');\n    if (!over) {\n      const hint = !current[0] ? 'body_hint' : !current[1] ? 'head_hint' : 'parts_hint';\n      label('hint', t(hint), 16, 43, 19);\n    }\n    if (last) {\n      const part = partName(last.value - 1);\n      const summary = t('roll_result', {name: names[last.seat], value: last.value, part});\n      piece('die', 'die', 37, 98, String(last.value), summary);\n      label('last', t('rolled', {name: shortName(names[last.seat], 15)}), 66, 73, 18);\n      label('result', t(last.result ? 'result_' + last.result : 'result_part', {part}),\n        66, 98, 18, last.result === 'added' ? '#dff6a4' : '#edd2a8');\n    }\n\n    CAPS.forEach((_, part) => {\n      const x = 28 + (part % 3) * 150;\n      const y = 136 + Math.floor(part / 3) * 25;\n      label('key_' + part, t('part_key', {value: part + 1, part: partName(part)}), x, y);\n      piece('face_' + part, 'column', 159 + part * 50, 203, String(part + 1));\n    });\n\n    view.kits.forEach((kit, seat) => {\n      const top = 220 + seat * 42;\n      const focus = over ? seat === view.winner : seat === view.seat;\n      piece('row_' + seat, focus ? 'highlight' : 'row', 232, top + 19);\n      label('name_' + seat, shortName(names[seat], 7.3), 19, top + 2, 15, focus ? '#dff6a4' : '#f8f5e8');\n      label('total_' + seat, view.board[seat] + ' / ' + TOTAL, 19, top + 19, 15);\n      kit.forEach((quantity, part) => {\n        const recent = last?.seat === seat && last.value === part + 1 && last.result === 'added';\n        const type = recent ? 'recent' : quantity === CAPS[part] ? 'full' : quantity ? 'partial' : 'empty';\n        const count = quantity + '/' + CAPS[part];\n        piece('part_' + seat + '_' + part, type, 159 + part * 50, top + 19, count,\n          t('part_count', {name: names[seat], part: partName(part), count}));\n      });\n    });\n\n    if (roll) scene.controls.push({id: 'go', kind: 'button', label: t('go_word')});\n    return {scene, ...(roll && event?.type === 'tap' && event.id === 'go' ? {make_move: roll} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const BUDGET=400;function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function spinNow(ctx){return Math.floor(ctx.random()*MOD)}const MOD=6;const CAPS=[1,1,2,2,1,6];function boardOf(kit){return kit.reduce((a,b)=>a+b,0)}function isComplete(kit){return kit.every((v,i)=>v===CAPS[i])}function takeTurn(st,seat,ctx){const kit=st.kits[seat];const value=spinNow(ctx)+1;const part=value-1;let result=\"added\";if(part!==0&&!kit[0])result=\"body_needed\";else if(part>=2&&part<=4&&!kit[1])result=\"head_needed\";else if(kit[part]===CAPS[part])result=\"full\";else kit[part]+=1;st.last_result={seat,value,result}}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{board:state.kits.map(boardOf),kits:state.kits,seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,last_result:state.last_result??null,plies_left:state.budget-state.plies,options:legalMoves(state)}}};function legalMoves(state){return state.over?[]:[{go:true}]}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-cootie"
+  "game_addition_request_id_and_secret": "unpublished-example-cootie",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish your bug first. Roll for the body before attaching other parts.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll\nRoll to look for a one. Without a body you cannot begin assembling the bug.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "Player 2 · Roll\nThe next player rolls for their own bug. Each face corresponds to a particular part.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "Player 1 · Roll\nRoll again and check the part against the pieces already attached. Some parts need a head first.",
+        "move": {
+          "go": true
+        }
+      }
+    ]
+  }
 }

@@ -1416,7 +1416,16 @@
       "game_ui_rules": "اطّلع على دورك السري. في دورك، اضغط اسمًا متاحًا إذا كنت القائد، أو صوّت بالموافقة أو الرفض، أو العب بطاقة مهمة. ثلاث موافقات ترسل الفريق إلى المهمة. تُكشف الأصوات معًا ويظهر فقط مجموع بطاقات الفشل. يؤدي رفض خمسة فرق إلى فشل المهمة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "راقب من يقترح من، ومن يصوّت كيف: البطاقات سرية، والسياسة ليست كذلك."
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "راقب من يقترح من، ومن يصوّت كيف: البطاقات سرية، والسياسة ليست كذلك.",
+        "Complete three successful missions as the Resistance. The hidden Spy wants three failures.": "إكمال ثلاث بعثات ناجحة كما المقاومة. الجاسوس الخفي يريد ثلاثة فشل.",
+        "Player 1 · Add P1 to the team\nThe leader nominates the first team member. A later failure would cast suspicion on everyone sent.": "اللاعب 1 · أضف P1 إلى الفريق\nالقائد يرشح عضو الفريق الأول. الفشل في وقت لاحق من شأنه أن يلقي الشكوك على كل من أرسل.",
+        "Player 1 · Add P2 to the team\nChoose the second member to fill the opening team.": "اللاعب 1 · أضف P2 إلى الفريق\nاختر العضو الثاني لملء الفريق الافتتاحي.",
+        "Player 1 · Approve\nThe first player votes to approve. Voting for a team does not reveal the voter's role.": "اللاعب 1 · موافق\nأول لاعب يصوت للموافقة. التصويت لفريق لا يكشف دور الناخب.",
+        "Player 2 · Approve\nThe second player also approves. Even a Spy may support sending this team.": "اللاعب 2 · موافق\nاللاعب الثاني يوافق أيضا. حتى الجاسوس قد يدعم إرسال هذا الفريق.",
+        "Player 3 · Approve\nA third approval supports the same two candidates. Players outside the team still get a vote.": "اللاعب 3 · موافق\nالموافقة الثالثة تدعم نفس المرشحين. اللاعبين خارج الفريق لا يزال الحصول على التصويت.",
+        "Player 4\nThe final vote approves the team. Only its two members can now affect the mission directly.": "اللاعب 4\nالتصويت النهائي يوافق على الفريق. يمكن فقط لعضوين من أعضاءها الآن التأثير على البعثة مباشرة.",
+        "Player 1\nThe first member secretly submits success. A loyal member must choose this card.": "اللاعب 1\nالعضو الأول يقدم سرا النجاح. يجب على العضو المخلص اختيار هذه البطاقة.",
+        "Player 2\nThe other member submits failure, so the whole mission fails. Everyone sees the result, but must infer which team member caused it.": "اللاعب 2\nالعضو الآخر يقدم الفشل، وبالتالي فإن المهمة بأكملها تفشل. الجميع يرى النتيجة، ولكن يجب أن يستنتج أي عضو في الفريق تسبب في ذلك."
       },
       "client_strings": {
         "approve": "موافق",
@@ -1467,7 +1476,16 @@
       "game_ui_rules": "Prüfe deine geheime Rolle. Tippe in deinem Zug als Teamleitung auf einen verfügbaren Namen, stimme mit Ja oder Nein oder spiele eine Missionskarte. Drei Ja-Stimmen schicken das Team auf Mission. Die Stimmen werden gemeinsam aufgedeckt, bei Missionskarten erscheint nur die Anzahl der Fehlschläge. Fünf abgelehnte Teams lassen die Mission scheitern.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Achte darauf, wer wen vorschlägt und wer wie stimmt: Die Karten sind geheim, die Politik nicht."
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Achte darauf, wer wen vorschlägt und wer wie stimmt: Die Karten sind geheim, die Politik nicht.",
+        "Complete three successful missions as the Resistance. The hidden Spy wants three failures.": "Erledigt drei erfolgreiche Missionen als Widerstand. Der versteckte Spion will drei Ausfälle.",
+        "Player 1 · Add P1 to the team\nThe leader nominates the first team member. A later failure would cast suspicion on everyone sent.": "Spieler 1 · P1 ins Team aufnehmen\nDer Anführer nominiert das erste Teammitglied. Ein späterer Misserfolg würde jeden geschickten Verdacht stiften.",
+        "Player 1 · Add P2 to the team\nChoose the second member to fill the opening team.": "Spieler 1 · P2 ins Team aufnehmen\nWählen Sie das zweite Mitglied, um das Eröffnungsteam zu füllen.",
+        "Player 1 · Approve\nThe first player votes to approve. Voting for a team does not reveal the voter's role.": "Spieler 1 · Zustimmen\nDer erste Spieler stimmt zu. Die Abstimmung für ein Team zeigt nicht die Rolle des Wählers.",
+        "Player 2 · Approve\nThe second player also approves. Even a Spy may support sending this team.": "Spieler 2 · Zustimmen\nDer zweite Spieler billigt auch. Sogar ein Spion kann das Senden dieses Teams unterstützen.",
+        "Player 3 · Approve\nA third approval supports the same two candidates. Players outside the team still get a vote.": "Spieler 3 · Zustimmen\nEine dritte Zustimmung unterstützt die gleichen beiden Kandidaten. Spieler außerhalb des Teams erhalten immer noch eine Stimme.",
+        "Player 4\nThe final vote approves the team. Only its two members can now affect the mission directly.": "Spieler 4\nDie endgültige Abstimmung stimmt dem Team zu. Nur seine beiden Mitglieder können die Mission jetzt direkt beeinflussen.",
+        "Player 1\nThe first member secretly submits success. A loyal member must choose this card.": "Spieler 1\nDas erste Mitglied gibt heimlich Erfolg ab. Ein loyales Mitglied muss diese Karte wählen.",
+        "Player 2\nThe other member submits failure, so the whole mission fails. Everyone sees the result, but must infer which team member caused it.": "Spieler 2\nDas andere Mitglied reicht einen Fehler ein, so dass die gesamte Mission fehlschlägt. Jeder sieht das Ergebnis, muss aber ableiten, welches Teammitglied es verursacht hat."
       },
       "client_strings": {
         "approve": "Zustimmen",
@@ -1518,7 +1536,16 @@
       "game_ui_rules": "Consulta tu rol privado. En tu turno, toca un nombre disponible si eres líder, vota a favor o en contra, o juega una carta de misión. El equipo sale con tres votos a favor. Los votos se revelan juntos y solo se muestra el total de cartas de fallo. Cinco equipos rechazados hacen fracasar la misión.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Observa quién propone a quién y quién vota qué: las cartas son secretas, la política no."
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Observa quién propone a quién y quién vota qué: las cartas son secretas, la política no.",
+        "Complete three successful missions as the Resistance. The hidden Spy wants three failures.": "Completa tres misiones exitosas como la Resistencia. El Espía oculto quiere tres fracasos.",
+        "Player 1 · Add P1 to the team\nThe leader nominates the first team member. A later failure would cast suspicion on everyone sent.": "Jugador 1 · Añadir a P1 al equipo\nEl líder nomina al primer miembro del equipo. Un fracaso posterior arrojaría sospechas sobre todos los enviados.",
+        "Player 1 · Add P2 to the team\nChoose the second member to fill the opening team.": "Jugador 1 · Añadir a P2 al equipo\nElija el segundo miembro para llenar el equipo de apertura.",
+        "Player 1 · Approve\nThe first player votes to approve. Voting for a team does not reveal the voter's role.": "Jugador 1 · Aprobar\nEl primer jugador vota para aprobar. Votar por un equipo no revela el papel del votante.",
+        "Player 2 · Approve\nThe second player also approves. Even a Spy may support sending this team.": "Jugador 2 · Aprobar\nEl segundo jugador también lo aprueba. Incluso un espía puede apoyar el envío de este equipo.",
+        "Player 3 · Approve\nA third approval supports the same two candidates. Players outside the team still get a vote.": "Jugador 3 · Aprobar\nUna tercera aprobación apoya a los mismos dos candidatos. Jugadores fuera del equipo todavía obtienen un voto.",
+        "Player 4\nThe final vote approves the team. Only its two members can now affect the mission directly.": "Jugador 4\nLa votación final aprueba el equipo. Ahora sólo sus dos miembros pueden afectar directamente a la misión.",
+        "Player 1\nThe first member secretly submits success. A loyal member must choose this card.": "Jugador 1\nEl primer miembro presenta en secreto el éxito. Un miembro leal debe elegir esta tarjeta.",
+        "Player 2\nThe other member submits failure, so the whole mission fails. Everyone sees the result, but must infer which team member caused it.": "Jugador 2\nEl otro miembro presenta fracaso, por lo que toda la misión falla. Todo el mundo ve el resultado, pero debe inferir que miembro del equipo lo causó."
       },
       "client_strings": {
         "approve": "Aprobar",
@@ -1569,7 +1596,16 @@
       "game_ui_rules": "Consultez votre rôle secret. À votre tour, touchez un nom disponible si vous êtes chef, votez pour ou contre, ou jouez une carte de mission. Trois oui envoient l’équipe en mission. Les votes sont révélés ensemble et seul le total des cartes Échec est affiché. Cinq équipes rejetées font échouer la mission.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Surveillez qui propose qui, et qui vote quoi : les cartes sont secrètes, la politique non."
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Surveillez qui propose qui, et qui vote quoi : les cartes sont secrètes, la politique non.",
+        "Complete three successful missions as the Resistance. The hidden Spy wants three failures.": "Terminez trois missions réussies comme la Résistance. L'espion caché veut trois échecs.",
+        "Player 1 · Add P1 to the team\nThe leader nominates the first team member. A later failure would cast suspicion on everyone sent.": "Joueur 1 · Ajouter P1 à l’équipe\nLe chef nomme le premier membre de l'équipe. Un échec ultérieur jetterait les soupçons sur tout le monde envoyé.",
+        "Player 1 · Add P2 to the team\nChoose the second member to fill the opening team.": "Joueur 1 · Ajouter P2 à l’équipe\nChoisissez le deuxième membre pour remplir l'équipe d'ouverture.",
+        "Player 1 · Approve\nThe first player votes to approve. Voting for a team does not reveal the voter's role.": "Joueur 1 · Approuver\nLe premier joueur vote pour approuver. Le vote pour une équipe ne révèle pas le rôle de l'électeur.",
+        "Player 2 · Approve\nThe second player also approves. Even a Spy may support sending this team.": "Joueur 2 · Approuver\nLe deuxième joueur approuve également. Même un Spy peut soutenir l'envoi de cette équipe.",
+        "Player 3 · Approve\nA third approval supports the same two candidates. Players outside the team still get a vote.": "Joueur 3 · Approuver\nUne troisième approbation soutient les deux mêmes candidats. Les joueurs en dehors de l'équipe obtiennent toujours un vote.",
+        "Player 4\nThe final vote approves the team. Only its two members can now affect the mission directly.": "Joueur 4\nLe vote final approuve l'équipe. Seuls ses deux membres peuvent désormais affecter directement la mission.",
+        "Player 1\nThe first member secretly submits success. A loyal member must choose this card.": "Joueur 1\nLe premier membre soumet secrètement le succès. Un membre fidèle doit choisir cette carte.",
+        "Player 2\nThe other member submits failure, so the whole mission fails. Everyone sees the result, but must infer which team member caused it.": "Joueur 2\nL'autre membre se soumet à l'échec, donc toute la mission échoue. Tout le monde voit le résultat, mais doit déduire quel membre de l'équipe l'a causé."
       },
       "client_strings": {
         "approve": "Approuver",
@@ -1620,7 +1656,16 @@
       "game_ui_rules": "अपनी गुप्त भूमिका देखें। अपनी बारी में, नेता होने पर किसी उपलब्ध नाम को चुनें, मंज़ूर या अस्वीकार का मत दें, या मिशन कार्ड खेलें। तीन मंज़ूरियों से दल मिशन पर जाता है। मत एक साथ खुलते हैं और केवल विफलता कार्डों की कुल संख्या दिखती है। पाँच दल अस्वीकृत होने पर मिशन विफल होता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "देखिए कौन किसे प्रस्तावित करता है और कौन कैसे वोट देता है: कार्ड गुप्त हैं, राजनीति नहीं।"
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "देखिए कौन किसे प्रस्तावित करता है और कौन कैसे वोट देता है: कार्ड गुप्त हैं, राजनीति नहीं।",
+        "Complete three successful missions as the Resistance. The hidden Spy wants three failures.": "तीन सफल मिशनों को पूरा करने के लिए प्रतिरोध के रूप में। गुप्त जासूस तीन असफलताओं की मांग करता है।",
+        "Player 1 · Add P1 to the team\nThe leader nominates the first team member. A later failure would cast suspicion on everyone sent.": "खिलाड़ी 1 · P1 को दल में जोड़ें\nनेता टीम के पहले सदस्य को नामित करता है। बाद में एक विफलता किसी भी भेजे गए पर संदेह डाल देगी।",
+        "Player 1 · Add P2 to the team\nChoose the second member to fill the opening team.": "खिलाड़ी 1 · P2 को दल में जोड़ें\nखुलने वाली टीम को भरने के लिए दूसरे सदस्य का चयन करें।",
+        "Player 1 · Approve\nThe first player votes to approve. Voting for a team does not reveal the voter's role.": "खिलाड़ी 1 · मंज़ूर\nपहला खिलाड़ी वोट देता है। एक टीम के लिए वोटिंग मतदाता की भूमिका का खुलासा नहीं करती है।",
+        "Player 2 · Approve\nThe second player also approves. Even a Spy may support sending this team.": "खिलाड़ी 2 · मंज़ूर\nदूसरा खिलाड़ी भी सहमत है। यहां तक कि एक जासूस भी इस टीम को भेजने का समर्थन कर सकता है।",
+        "Player 3 · Approve\nA third approval supports the same two candidates. Players outside the team still get a vote.": "खिलाड़ी 3 · मंज़ूर\nएक तीसरा अनुमोदन दोनों उम्मीदवारों का समर्थन करता है। टीम के बाहर के खिलाड़ी अभी भी वोट प्राप्त करते हैं।",
+        "Player 4\nThe final vote approves the team. Only its two members can now affect the mission directly.": "खिलाड़ी 4\nअंतिम वोट टीम को मंजूरी देता है। अब केवल इसके दो सदस्य सीधे मिशन को प्रभावित कर सकते हैं।",
+        "Player 1\nThe first member secretly submits success. A loyal member must choose this card.": "खिलाड़ी 1\nपहला सदस्य गुप्त रूप से सफलता का दावा करता है। एक वफादार सदस्य को इस कार्ड का चयन करना होगा।",
+        "Player 2\nThe other member submits failure, so the whole mission fails. Everyone sees the result, but must infer which team member caused it.": "खिलाड़ी 2\nदूसरा सदस्य विफलता का सामना करता है, इसलिए पूरे मिशन विफल हो जाता है। हर कोई परिणाम को देखता है, लेकिन यह निर्धारित करना चाहिए कि टीम के सदस्य ने इसे किस कारण बनाया।"
       },
       "client_strings": {
         "approve": "मंज़ूर",
@@ -1671,7 +1716,16 @@
       "game_ui_rules": "Veja sua função secreta. Na sua vez, toque em um nome disponível se for líder, vote para aprovar ou rejeitar, ou jogue uma carta de missão. Três aprovações enviam a equipe à missão. Os votos são revelados juntos e só o total de cartas de falha aparece. Cinco equipes rejeitadas fazem a missão fracassar.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Observe quem propõe quem e quem vota como: as cartas são secretas, a política não."
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "Observe quem propõe quem e quem vota como: as cartas são secretas, a política não.",
+        "Complete three successful missions as the Resistance. The hidden Spy wants three failures.": "Complete três missões bem sucedidas como a Resistência. O espião escondido quer três falhas.",
+        "Player 1 · Add P1 to the team\nThe leader nominates the first team member. A later failure would cast suspicion on everyone sent.": "Jogador 1 · Incluir P1 na equipe\nO líder nomeia o primeiro membro da equipe. Um fracasso posterior lançaria suspeitas sobre todos os enviados.",
+        "Player 1 · Add P2 to the team\nChoose the second member to fill the opening team.": "Jogador 1 · Incluir P2 na equipe\nEscolha o segundo membro para preencher a equipe de abertura.",
+        "Player 1 · Approve\nThe first player votes to approve. Voting for a team does not reveal the voter's role.": "Jogador 1 · Aprovar\nO primeiro jogador vota a aprovar. Votar por uma equipe não revela o papel do eleitor.",
+        "Player 2 · Approve\nThe second player also approves. Even a Spy may support sending this team.": "Jogador 2 · Aprovar\nO segundo jogador também aprova. Até um Spy pode suportar o envio desta equipe.",
+        "Player 3 · Approve\nA third approval supports the same two candidates. Players outside the team still get a vote.": "Jogador 3 · Aprovar\nUma terceira aprovação suporta os mesmos dois candidatos. Jogadores fora da equipe ainda obtêm um voto.",
+        "Player 4\nThe final vote approves the team. Only its two members can now affect the mission directly.": "Jogador 4\nA votação final aprova a equipa. Só os seus dois membros podem agora afectar directamente a missão.",
+        "Player 1\nThe first member secretly submits success. A loyal member must choose this card.": "Jogador 1\nO primeiro membro submete-se secretamente ao sucesso. Um membro leal deve escolher este cartão.",
+        "Player 2\nThe other member submits failure, so the whole mission fails. Everyone sees the result, but must infer which team member caused it.": "Jogador 2\nO outro membro submete falha, então toda a missão falha. Todos vêem o resultado, mas devem inferir qual membro da equipe causou."
       },
       "client_strings": {
         "approve": "Aprovar",
@@ -1722,7 +1776,16 @@
       "game_ui_rules": "查看你的秘密角色。轮到你时，队长可点击可选姓名，也可以在投票阶段点击赞成或反对，或在任务阶段出牌。三票赞成即可派队执行任务。选票同时公开，任务牌只公布失败牌总数。五支队伍被否决即判任务失败。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "注意谁提议谁、谁如何投票：牌是秘密的，人心不是。"
+        "Watch who proposes whom, and who votes how: the cards are secret, the politics are not.": "注意谁提议谁、谁如何投票：牌是秘密的，人心不是。",
+        "Complete three successful missions as the Resistance. The hidden Spy wants three failures.": "作为抵抗运动完成三个成功的特派团。隐藏的间谍想要三个失败",
+        "Player 1 · Add P1 to the team\nThe leader nominates the first team member. A later failure would cast suspicion on everyone sent.": "玩家 1 · 将 P1 加入队伍\n领导人提名第一位小组成员。以后的失败会让所有被派遣的人产生怀疑。",
+        "Player 1 · Add P2 to the team\nChoose the second member to fill the opening team.": "玩家 1 · 将 P2 加入队伍\n选择第二名成员填补开幕小组。",
+        "Player 1 · Approve\nThe first player votes to approve. Voting for a team does not reveal the voter's role.": "玩家 1 · 批准\n第一位赞成的选手投票选举小组并不显示选民的作用。",
+        "Player 2 · Approve\nThe second player also approves. Even a Spy may support sending this team.": "玩家 2 · 批准\n第二个玩家也批准 。连间谍都支持派这支队伍",
+        "Player 3 · Approve\nA third approval supports the same two candidates. Players outside the team still get a vote.": "玩家 3 · 批准\n第三次核准支持两名候选人。球队外的球员仍然可以投票",
+        "Player 4\nThe final vote approves the team. Only its two members can now affect the mission directly.": "玩家 4\n最后表决批准团队。现在只有两名成员能够直接影响特派团。",
+        "Player 1\nThe first member secretly submits success. A loyal member must choose this card.": "玩家 1\n第一名成员秘密提出成功。忠诚的成员必须选择此卡。",
+        "Player 2\nThe other member submits failure, so the whole mission fails. Everyone sees the result, but must infer which team member caused it.": "玩家 2\n另一成员提出失败,因此整个任务失败。 每个人都看到了结果,但必须推断是哪个团队成员造成的。"
       },
       "client_strings": {
         "approve": "批准",
@@ -1887,5 +1950,61 @@
       "mission_failure": "Mission {n} failed · {count} Fail cards"
     },
     "ui_code": "const WORDS = {\"approve\": \"Approve\", \"reject\": \"Reject\", \"success_card\": \"Success\", \"fail_card\": \"Fail\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"The Resistance\", \"board_draw\": \"Draw\", \"phase_propose\": \"Build the team\", \"phase_vote\": \"Team vote\", \"phase_mission\": \"Mission cards\", \"your_turn\": \"Your turn\", \"turn_name\": \"Turn: {name}\", \"role_spy\": \"Your role: Spy\", \"role_resistance\": \"Your role: Resistance\", \"spy_victory\": \"Spy wins\", \"resistance_victory\": \"Resistance wins\", \"spy_reveal\": \"Spy: {name}\", \"mission_round\": \"Mission {n}\", \"mission_passed\": \"Mission {n} succeeded\", \"mission_failed\": \"Mission {n} failed\", \"mission_current\": \"Mission {n} in progress\", \"mission_pending\": \"Mission {n} pending\", \"pick_progress\": \"Pick teammates · {picked}/{size}\", \"team_progress\": \"Team picked · {picked}/{size}\", \"ballot_hint\": \"3 approvals needed. Votes start hidden.\", \"card_progress\": \"Secret cards played · {played}/{size}\", \"rejected_count\": \"Teams rejected this mission · {count}/5\", \"leader\": \"Leader\", \"on_team\": \"On team\", \"approved\": \"Yes\", \"rejected\": \"No\", \"pick_player\": \"Add {name} to the team\", \"team_approved\": \"Team approved · {yes}/4 yes\", \"team_rejected\": \"Last team rejected · {yes}/4 yes\", \"mission_rejected\": \"Mission {n} failed · 5 rejected teams\", \"mission_success\": \"Mission {n} succeeded · {count} Fail cards\", \"mission_failure\": \"Mission {n} failed · {count} Fail cards\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const names = state.players.map(player => player.name);\n    const shortName = index => {\n      const letters = Array.from(names[index] ?? '');\n      return letters.length > 16 ? letters.slice(0, 15).join('') + '…' : letters.join('');\n    };\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const scene = {labels: [], pieces: [], controls: []};\n    const moves = new Map();\n    const label = (id, text, x, y, font_size = 19, color = '#edf2f6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, details = {}) => scene.pieces.push({\n      id, type, board: 'main', position: {x, y}, actions: [], ...details,\n    });\n\n    if (over) {\n      label('status', t(view.draw ? 'board_draw' : view.spy_won ? 'spy_victory' : 'resistance_victory'), 20, 15, 29);\n      if (view.spy != null) label('reveal', t('spy_reveal', {name: shortName(view.spy)}), 20, 53, 22, '#ffcf8d');\n    } else {\n      label('phase', t('phase_' + view.phase), 20, 15, 29);\n      label('status', active ? t('your_turn') : t('turn_name', {name: shortName(view.seat)}), 20, 52, 23);\n      if (view.your_seat >= 0) {\n        label('role', t(view.you_are_spy ? 'role_spy' : 'role_resistance'), 20, 81, 20, '#ffcf8d');\n      }\n    }\n\n    label('mission', t('mission_round', {n: view.mission + 1}), 20, 116, 20);\n    for (let index = 0; index < 5; index++) {\n      const result = view.results[index];\n      const type = result === true ? 'passed' : result === false ? 'failed' :\n        index === view.mission ? 'current' : 'pending';\n      const mark = result === true ? '✓' : result === false ? '×' : '–';\n      piece('mission_' + index, type, 54 + index * 88, 161, {\n        text: (index + 1) + ' ' + mark,\n        aria_label: t('mission_' + type, {n: index + 1}),\n      });\n    }\n\n    if (!over) {\n      const hint = view.phase === 'propose' ? (active ? 'pick_progress' : 'team_progress') :\n        view.phase === 'vote' ? 'ballot_hint' : 'card_progress';\n      label('hint', t(hint, {\n        picked: view.team.length, size: view.mission_size, played: view.mission_played,\n      }), 20, 191, 20);\n      label('rejections', t('rejected_count', {count: view.proposals_failed}), 20, 219, 18, '#bfdbd6');\n    }\n\n    const picks = new Map();\n    for (const move of active ? view.options : []) {\n      if (move.pick !== undefined) {\n        picks.set(move.pick, move);\n      } else {\n        const id = move.approve !== undefined ? (move.approve ? 'approve' : 'reject') : move.card;\n        const key = move.approve !== undefined ? id : id + '_card';\n        scene.controls.push({id, label: t(key), kind: 'button'});\n        moves.set(id, move);\n      }\n    }\n\n    const showBallots = view.votes.length === names.length && (view.phase === 'mission' ||\n      view.proposals_failed > 0 || view.last_mission?.rejected);\n    for (let index = 0; index < names.length; index++) {\n      const x = 121 + (index % 2) * 218;\n      const y = 273 + Math.floor(index / 2) * 57;\n      const id = 'pick_' + index;\n      const onTeam = view.team.includes(index);\n      const pick = picks.get(index);\n      if (pick) moves.set(id, pick);\n      piece(id, onTeam ? 'team' : pick ? 'eligible' : 'seat', x, y, pick ? {\n        actions: ['tap'], aria_label: t('pick_player', {name: names[index]}),\n      } : {aria_label: names[index]});\n      label('name_' + index, shortName(index), x - 89, y - 21, 18);\n      const tags = [];\n      if (index === view.leader && !over) tags.push(t('leader'));\n      if (onTeam) tags.push(t('on_team'));\n      if (showBallots) {\n        const ballot = view.votes.find(vote => vote.seat === index);\n        tags.push(t(ballot.approve ? 'approved' : 'rejected'));\n      }\n      if (tags.length) label('tags_' + index, tags.join(' · '), x - 89, y + 1, 14, '#bfdbd6');\n    }\n\n    if (showBallots) {\n      const approved = view.phase === 'mission';\n      const yes = view.votes.filter(vote => vote.approve).length;\n      label('ballot_result', t(approved ? 'team_approved' : 'team_rejected', {yes}), 20, 362, 19);\n    }\n    if (view.last_mission) {\n      const result = view.results[view.results.length - 1];\n      const key = view.last_mission.rejected ? 'mission_rejected' :\n        result ? 'mission_success' : 'mission_failure';\n      label('last_mission', t(key, {n: view.results.length, count: view.last_mission.fails}), 20, 393, 19, '#ffcf8d');\n    }\n\n    const move = message.event?.type === 'tap' ? moves.get(message.event.id) : null;\n    return move ? {scene, make_move: move} : {scene};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Complete three successful missions as the Resistance. The hidden Spy wants three failures.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Add P1 to the team\nThe leader nominates the first team member. A later failure would cast suspicion on everyone sent.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "Player 1 · Add P2 to the team\nChoose the second member to fill the opening team.",
+        "move": {
+          "pick": 1
+        }
+      },
+      {
+        "text": "Player 1 · Approve\nThe first player votes to approve. Voting for a team does not reveal the voter's role.",
+        "move": {
+          "approve": true
+        }
+      },
+      {
+        "text": "Player 2 · Approve\nThe second player also approves. Even a Spy may support sending this team.",
+        "move": {
+          "approve": true
+        }
+      },
+      {
+        "text": "Player 3 · Approve\nA third approval supports the same two candidates. Players outside the team still get a vote.",
+        "move": {
+          "approve": true
+        }
+      },
+      {
+        "text": "Player 4\nThe final vote approves the team. Only its two members can now affect the mission directly.",
+        "move": {
+          "approve": true
+        }
+      },
+      {
+        "text": "Player 1\nThe first member secretly submits success. A loyal member must choose this card.",
+        "move": {
+          "card": "success"
+        }
+      },
+      {
+        "text": "Player 2\nThe other member submits failure, so the whole mission fails. Everyone sees the result, but must infer which team member caused it.",
+        "move": {
+          "card": "fail"
+        }
+      }
+    ]
   }
 }

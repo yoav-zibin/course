@@ -2338,7 +2338,10 @@
       "game_ui_rules": "في دورك، اضغط على مزايدة تستطيع دفعها لتقديمها سرًا. المزايدة بقيمة 0 صالحة ويمكن أن تفوز. تعرض آخر عملية بيع اسم الفائز والسعر المدفوع والقيمة الفعلية للقطعة. مجموعك هو ما تبقّى من نقودك مضافًا إليه قيمة أعمالك الفنية.",
       "tutorial_strings": {
         "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value.": "نسخة مزادات من Masterpiece: ضع مزايدات مخفية على القطع واحتفظ بأكبر عدد من العملات والقيمة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "اللاعب 1 · زايد بمبلغ 1. محاولة عملة واحدة في محاولة لشراء الكثير بثمن بخس. قد تختلف التقديرات المعروضة من قيمتها الخفية.",
+        "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "اللاعب 2 · زايد بمبلغ 1. يجب على مقدم العرض الآخر أن يقرر بشكل مستقل. بمجرد الكشف عن العطاءات ، قارن السعر المدفوع بالقيمة الفعلية للعمل. القطعة 1 من نصيب P1. دفع 1 · القيمة الفعلية 3.",
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "اللاعب 1 · زايد بمبلغ 0. بعد كل القطع تشكل العملات المتبقية مضافًا إليها القيم الحقيقية المكتسبة نتيجتك؛ تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز."
       },
       "client_strings": {
         "bid_amount": "زايد بمبلغ {amount}",
@@ -2386,7 +2389,10 @@
       "game_ui_rules": "Tippe in deinem Zug auf ein bezahlbares Gebot, um es verdeckt abzugeben. Ein Gebot von 0 ist gültig und kann gewinnen. Der letzte Verkauf zeigt den Gewinner, den Preis und den wahren Wert des Loses. Deine Gesamtpunktzahl ergibt sich aus den übrigen Münzen plus dem Wert deiner Kunst.",
       "tutorial_strings": {
         "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value.": "Eine Auktionsversion von Masterpiece: Gib verdeckte Gebote auf Lose ab und behalte die meisten Münzen und den größten Wert.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "Spieler 1 · 1 bieten. Bieten Sie eine Münze, um zu versuchen, das Los billig zu kaufen. Die angezeigte Schätzung kann von seinem versteckten Wert abweichen.",
+        "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "Spieler 2 · 1 bieten. Der andere Bieter muss unabhängig entscheiden. Sobald Gebote offenbart werden, vergleichen Sie den Preis bezahlt mit dem tatsächlichen Wert der Arbeit. Los 1 geht an P1. 1 bezahlt · Wert 3.",
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Spieler 1 · 0 bieten. Nach allen Losen bilden die übrigen Münzen plus die gewonnenen wahren Werte deine Punktzahl; die höchste gewinnt; bei Gleichstand teilen sich die Spieler den Sieg."
       },
       "client_strings": {
         "bid_amount": "{amount} bieten",
@@ -2434,7 +2440,10 @@
       "game_ui_rules": "En tu turno, toca una puja que puedas pagar para enviarla en secreto. Una puja de 0 es válida y puede ganar. La última venta muestra quién ganó, lo que pagó y el valor real del lote. Tu total suma tus monedas restantes y el valor de tu arte.",
       "tutorial_strings": {
         "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value.": "Una versión de subastas de Masterpiece: haz pujas ocultas por lotes y conserva más monedas y valor.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "Jugador 1 · Pujar 1. La estimación mostrada puede diferir de su valor oculto.",
+        "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "Jugador 2 · Pujar 1. El otro postor debe decidir independientemente. Una vez que se revelen las ofertas, compare el precio pagado con el valor real del trabajo. El lote 1 es para P1. Pagó 1 · Valor real 3.",
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Jugador 1 · Pujar 0. Tras todos los lotes, las monedas restantes más los valores reales ganados forman tu puntuación; gana la más alta; los empates comparten la victoria."
       },
       "client_strings": {
         "bid_amount": "Pujar {amount}",
@@ -2482,7 +2491,10 @@
       "game_ui_rules": "À votre tour, touchez une enchère à votre portée pour la soumettre en secret. Une offre de 0 est valable et peut gagner. La dernière vente indique qui a gagné, le prix payé et la valeur réelle du lot. Votre total additionne les pièces restantes et la valeur de votre art.",
       "tutorial_strings": {
         "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value.": "Une version enchères de Masterpiece : faites des enchères cachées sur des lots et gardez le plus de pièces et de valeur.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "Joueur 1 · Enchérir 1. Offrez une pièce pour essayer d'acheter le lot à bon marché. L'estimation affichée peut différer de sa valeur cachée.",
+        "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "Joueur 2 · Enchérir 1. L'autre soumissionnaire doit décider de façon indépendante. Une fois les offres révélées, comparez le prix payé avec la valeur réelle du travail. Lot 1 adjugé à P1. Payé 1 · Valeur réelle 3.",
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Joueur 1 · Enchérir 0. Après tous les lots, les pièces restantes plus les vraies valeurs gagnées forment votre score ; le meilleur score gagne ; les égalités partagent la victoire."
       },
       "client_strings": {
         "bid_amount": "Enchérir {amount}",
@@ -2530,7 +2542,10 @@
       "game_ui_rules": "अपनी बारी में उतनी बोली चुनें, जितने सिक्के आप दे सकते हैं। बोली गुप्त रहती है। 0 की बोली भी मान्य है और जीत सकती है। पिछली बिक्री में विजेता, भुगतान और लॉट का असली मूल्य दिखता है। आपका कुल स्कोर बचे सिक्कों और कला के मूल्य का जोड़ है।",
       "tutorial_strings": {
         "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value.": "Masterpiece का नीलामी संस्करण: लॉट पर गुप्त बोली लगाएँ और सबसे ज़्यादा सिक्के और मूल्य बचाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "खिलाड़ी 1 · 1 की बोली. यह अनुमान शायद उसके गुप्त मूल्य से भिन्‍न हो ।",
+        "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "खिलाड़ी 2 · 1 की बोली. दूसरे आदेश - पालनकर्ता को स्वतंत्र रूप से निर्णय करना चाहिए । लॉट 1 P1 को मिला. भुगतान 1 · असली मूल्य 3.",
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "खिलाड़ी 1 · 0 की बोली. सब लॉट के बाद बचे सिक्के और जीते असली मूल्य आपका स्कोर बनाते हैं; सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।"
       },
       "client_strings": {
         "bid_amount": "{amount} की बोली",
@@ -2578,7 +2593,10 @@
       "game_ui_rules": "Na sua vez, toque num lance que possa pagar para enviá-lo em segredo. Um lance de 0 é válido e pode vencer. A última venda mostra quem venceu, quanto pagou e o valor real do lote. O seu total é a soma das moedas restantes com o valor da sua arte.",
       "tutorial_strings": {
         "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value.": "Uma versão de leilões de Masterpiece: faça licitações ocultas por lotes e fique com mais moedas e valor.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "Jogador 1 · Licitar 1. Ofereça uma moeda para tentar comprar o lote barato. A estimativa mostrada pode diferir do seu valor oculto.",
+        "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "Jogador 2 · Licitar 1. O outro licitante deve decidir independentemente. Uma vez que as propostas são reveladas, comparar o preço pago com o valor real do trabalho. P1 leva o lote 1. Pagou 1 · Valor real 3.",
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Jogador 1 · Licitar 0. Depois de todos os lotes, as moedas restantes mais os valores reais ganhos formam a pontuação; ganha a mais alta; os empates partilham a vitória."
       },
       "client_strings": {
         "bid_amount": "Licitar {amount}",
@@ -2626,7 +2644,10 @@
       "game_ui_rules": "轮到你时，点击一个付得起的金额进行秘密出价。出价0也有效，并有可能拍得。最近一次成交会显示买家、成交价和拍品的实际价值。总分等于剩余金币加上艺术品的价值。",
       "tutorial_strings": {
         "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value.": "Masterpiece的拍卖版：对拍卖品进行隐藏出价，保住最多的硬币和价值。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.": "玩家 1 · 出价 1. 竞价一硬币以廉价购买批发价。 显示的估算值可能与隐藏的值不同 。",
+        "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.": "玩家 2 · 出价 1. 其它投标人必须独立决定。 一旦投标被披露,将支付的价格与工程的实际价值进行比较。 第1件由P1拍得. 成交价1 · 实际价值3.",
+        "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "玩家 1 · 出价 0. 所有拍卖品结束后，剩余硬币加上赢得的真实价值就是你的得分；得分最高者获胜；平局时共同获胜。"
       },
       "client_strings": {
         "bid_amount": "出价 {amount}",
@@ -2668,5 +2689,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-masterpiece"
+  "game_addition_request_id_and_secret": "unpublished-example-masterpiece",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "An auction version of Masterpiece: place hidden bids on lots and keep the most coins and value."
+      },
+      {
+        "text": "Player 1 · Bid 1. Bid one coin to try to buy the lot cheaply. The displayed estimate may differ from its hidden value.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "text": "Player 2 · Bid 1. The other bidder must decide independently. Once bids are revealed, compare the price paid with the work’s actual value. Lot 1 goes to P1. Paid 1 · True value 3.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "text": "Player 1 · Bid 0. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.",
+        "move": {
+          "bid": 0
+        }
+      }
+    ]
+  }
 }

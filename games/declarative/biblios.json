@@ -2059,7 +2059,11 @@
       "game_logic_rules": "في نسخة BuildPlay هذه التي تدعم 2–4 لاعبين، يبدأ الجميع بثماني عملات. في كل جولة من أربع جولات يأخذ كل لاعب كتابًا مكشوفًا ويكسب عملات بقدر قيمته. ينتقل الكتاب المتبقي إلى طابور المزاد. تُباع الكتب الأربعة بترتيب الطابور. تزيد كل مزايدة من عملة إلى ثماني عملات ضمن رصيدك. الانسحاب يخرجك من المزايدة حتى العنصر التالي. يدفع آخر مزايد ويأخذ الكتاب. إذا لم يزايد أحد يُستبعد الكتاب. عند النهاية يمنح أعلى مجموع لقيم الكتب في كل فئة ثلاث نقاط. عند تعادل الفئة يفوز صاحب أسبق حرف فيها أبجديًا. يفوز صاحب أعلى نتيجة، والتساوي على أعلى نتيجة يعني التعادل.",
       "game_ui_rules": "المس كتابًا ملونًا لاختياره. في المزاد اختر مبلغًا متاحًا أو انسحب. تعرض مكتبتك مجموع القيمة وأسبق حرف لكل فئة.",
       "tutorial_strings": {
-        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
+        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+        "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "جمع الكتب في خمس فئات. قيادة فئة لكسب نقاطها، وحفظ القطع النقدية لشراء الكتب التي يترك مشروع للمزاد.",
+        "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "اللاعب 1 · اختر البطاقة ◆ 3C. هذا الكتاب يكسب أيضا ثلاث عملات معدنية. أخذه يبني فئة مع توفير المال للمزاد. أخذ P1 بطاقة ◆ 3C وكسب 3 عملات.",
+        "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "اللاعب 2 · اختر البطاقة ■ 3C. صياغة فئة مختلفة تبدأ مجموعة أخرى. سوف يصل كتاب بقايا المزاد ، حيث يكلف أخذه القطع النقدية. أخذ P2 بطاقة ■ 3C وكسب 3 عملات.",
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "اللاعب 1 · اختر البطاقة ● 1A. عند النهاية يمنح أعلى مجموع لقيم الكتب في كل فئة ثلاث نقاط."
       },
       "client_strings": {
         "activity_turn": "دور {name}",
@@ -2100,7 +2104,11 @@
       "game_logic_rules": "In dieser BuildPlay-Variante für 2–4 Spieler beginnt jeder mit 8 Münzen. In jeder der vier Runden nimmt jeder ein offenes Buch und erhält dessen Wert in Münzen. Das übrige Buch kommt in die Auktionsreihe. Die vier Bücher werden in dieser Reihenfolge versteigert. Jedes Gebot erhöht um 1–8 Münzen und darf dein Guthaben nicht übersteigen. Wer passt, steigt bis zum nächsten Los aus. Der letzte Bieter zahlt und nimmt das Buch. Ohne Gebot wird das Los abgelegt. Am Ende bringt der höchste Buchwert jeder Kategorie 3 Punkte. Bei Gleichstand in einer Kategorie entscheidet der alphabetisch früheste Buchstabe. Die höchste Punktzahl gewinnt, bei gleicher Höchstpunktzahl endet die Partie unentschieden.",
       "game_ui_rules": "Tippe auf ein farbiges Buch, um es zu wählen. Tippe in der Auktion auf ein verfügbares Gebot oder passe. Deine Bibliothek zeigt den Gesamtwert und den frühesten Buchstaben jeder Kategorie.",
       "tutorial_strings": {
-        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
+        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+        "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "Sammeln Sie Bücher in fünf Kategorien. Führen Sie eine Kategorie, um seine Punkte zu verdienen, und speichern Sie Münzen, um Bücher zu kaufen, die der Entwurf für die Auktion Blätter.",
+        "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "Spieler 1 · Karte ◆ 3C wählen. Dieses Buch verdient auch drei Münzen. Nehmen es baut eine Kategorie, während Geld für die Auktion sparen. P1 nahm ◆ 3C und erhielt 3 Münzen.",
+        "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "Spieler 2 · Karte ■ 3C wählen. Die Erstellung einer anderen Kategorie beginnt eine weitere Sammlung. Das übrig gebliebene Buch wird die Auktion erreichen, wo es Münzen kostet. P2 nahm ■ 3C und erhielt 3 Münzen.",
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Spieler 1 · Karte ● 1A wählen. Am Ende bringt der höchste Buchwert jeder Kategorie 3 Punkte."
       },
       "client_strings": {
         "activity_turn": "{name} ist am Zug",
@@ -2141,7 +2149,11 @@
       "game_logic_rules": "En esta variante de BuildPlay para 2–4 jugadores, todos empiezan con 8 monedas. En cada una de las cuatro rondas, cada jugador toma un libro boca arriba y gana tantas monedas como su valor. El libro sobrante se añade a la cola de subastas. Los cuatro libros se subastan en ese orden. Cada puja añade de 1 a 8 monedas y no puede superar tu saldo. Pasar te retira hasta el siguiente lote. El último postor paga y toma el libro. Sin pujas, se descarta. Al final, el mayor valor total en cada categoría da 3 puntos. En un empate de categoría gana quien tenga la primera letra en orden alfabético. Gana la puntuación más alta y hay empate si varias son iguales.",
       "game_ui_rules": "Toca un libro de color para elegirlo. En una subasta, toca una puja disponible o Pasa. Tu biblioteca muestra el valor total y la primera letra de cada categoría.",
       "tutorial_strings": {
-        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
+        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+        "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "Recoger libros en cinco categorías. Liderar una categoría para ganar sus puntos, y guardar monedas para comprar libros que el borrador deja para subasta.",
+        "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "Jugador 1 · Elegir carta ◆ 3C. Este libro también gana tres monedas. Tomando que construye una categoría mientras que ahorra dinero para la subasta. P1 tomó ◆ 3C y ganó 3 monedas.",
+        "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "Jugador 2 · Elegir carta ■ 3C. La redacción de una categoría diferente comienza otra colección. El libro sobrante llegará a la subasta, donde tomarlo cuesta monedas. P2 tomó ■ 3C y ganó 3 monedas.",
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Jugador 1 · Elegir carta ● 1A. Al final, el mayor valor total en cada categoría da 3 puntos."
       },
       "client_strings": {
         "activity_turn": "Turno de {name}",
@@ -2182,7 +2194,11 @@
       "game_logic_rules": "Dans cette variante BuildPlay à 2–4 joueurs, chacun commence avec 8 pièces. Pendant chacune des quatre manches, chaque joueur prend un livre visible et reçoit autant de pièces que sa valeur. Le livre restant rejoint la file des enchères. Les quatre livres sont vendus dans cet ordre. Chaque offre augmente de 1 à 8 pièces et doit rester dans votre budget. Passer vous retire jusqu’au prochain lot. Le dernier enchérisseur paie et prend le livre. Sans offre, le lot est défaussé. À la fin, le total de valeur le plus élevé de chaque catégorie rapporte 3 points. En cas d’égalité de catégorie, la première lettre dans l’ordre alphabétique l’emporte. Le meilleur score gagne et les meilleurs scores égaux donnent un match nul.",
       "game_ui_rules": "Touchez un livre coloré pour le choisir. Aux enchères, touchez une offre disponible ou passez. Votre bibliothèque indique la valeur totale et la première lettre de chaque catégorie.",
       "tutorial_strings": {
-        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
+        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+        "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "Recueillir des livres dans cinq catégories. Diriger une catégorie pour gagner ses points, et économiser des pièces pour acheter des livres que le projet laisse aux enchères.",
+        "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "Joueur 1 · Choisir la carte ◆ 3C. Ce livre gagne également trois pièces. Prendre il construit une catégorie tout en économisant de l'argent pour la vente aux enchères. P1 a pris ◆ 3C et gagné 3 pièces.",
+        "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "Joueur 2 · Choisir la carte ■ 3C. La rédaction d'une autre catégorie commence une autre collection. Le livre restant atteindra l'enchère, où il coûtera des pièces. P2 a pris ■ 3C et gagné 3 pièces.",
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Joueur 1 · Choisir la carte ● 1A. À la fin, le total de valeur le plus élevé de chaque catégorie rapporte 3 points."
       },
       "client_strings": {
         "activity_turn": "À {name} de jouer",
@@ -2223,7 +2239,11 @@
       "game_logic_rules": "इस 2–4 खिलाड़ी वाले BuildPlay रूप में सभी को शुरुआत में 8 सिक्के मिलते हैं। चार दौर में हर खिलाड़ी हर बार एक खुली किताब लेता है और उसके मूल्य के बराबर सिक्के पाता है। बची हुई किताब नीलामी की कतार में जाती है। चारों किताबें कतार के क्रम में नीलाम होती हैं। हर बोली 1–8 सिक्कों से बढ़ती है और आपके शेष सिक्कों के भीतर होनी चाहिए। पास करने पर आप अगली खेप तक बाहर हैं। अंतिम बोलीदाता भुगतान कर किताब लेता है। कोई बोली न लगे तो किताब हटा दें। अंत में हर श्रेणी में किताबों के सबसे ज़्यादा कुल मूल्य को 3 अंक मिलते हैं। उस श्रेणी में बराबरी पर वर्णक्रम का सबसे पहला अक्षर जीतता है। सबसे अधिक अंक वाला विजेता है और बराबर सर्वोच्च अंकों पर खेल ड्रॉ है।",
       "game_ui_rules": "किताब चुनने के लिए रंगीन कार्ड टैप करें। नीलामी में उपलब्ध बोली या पास चुनें। आपकी पुस्तकें हर श्रेणी का कुल मूल्य और सबसे पहला अक्षर दिखाती हैं।",
       "tutorial_strings": {
-        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
+        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+        "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "एक वर्ग की ओर ले जाकर अपनी मुद्दों को प्राप्त करने के लिए, और उन पुस्तकों को जो आधुनिक खोज के लिए तैयार हैं खरीदिए ।",
+        "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "खिलाड़ी 1 · 3C पत्ता चुनें. यह किताब तीन सिक्के भी बनाती है । P1 ने ◆ 3C ली और 3 सिक्के पाए.",
+        "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "खिलाड़ी 2 · ■ 3C पत्ता चुनें. एक अलग श्रेणी का चित्र बनाना एक और संग्रह की शुरूआत करता है । P2 ने ■ 3C ली और 3 सिक्के पाए.",
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "खिलाड़ी 1 · ● 1A पत्ता चुनें. अंत में हर श्रेणी में किताबों के सबसे ज़्यादा कुल मूल्य को 3 अंक मिलते हैं।"
       },
       "client_strings": {
         "activity_turn": "{name} की बारी",
@@ -2264,7 +2284,11 @@
       "game_logic_rules": "Nesta variante do BuildPlay para 2–4 jogadores, todos começam com 8 moedas. Em cada uma das quatro rodadas, cada jogador pega um livro aberto e ganha moedas iguais ao seu valor. O livro restante vai para a fila do leilão. Os quatro livros são leiloados nessa ordem. Cada lance sobe de 1 a 8 moedas e deve caber no saldo. Passar tira você da disputa até o próximo lote. O último licitante paga e pega o livro. Sem lances, o lote é descartado. No final, o maior valor total em cada categoria vale 3 pontos. Nos empates de categoria, vence quem tem a primeira letra em ordem alfabética. Vence a maior pontuação, com empate se as maiores pontuações forem iguais.",
       "game_ui_rules": "Toque em um livro colorido para escolhê-lo. No leilão, toque em um lance disponível ou passe. Sua biblioteca mostra o valor total e a primeira letra de cada categoria.",
       "tutorial_strings": {
-        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
+        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+        "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "Colete livros em cinco categorias. Lider uma categoria para ganhar seus pontos, e poupe moedas para comprar livros que o projeto deixa para leilão.",
+        "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "Jogador 1 · Escolher carta ◆ 3C. Este livro também ganha três moedas. Tomando-o constrói uma categoria enquanto economiza dinheiro para o leilão. P1 pegou ◆ 3C e ganhou 3 moedas.",
+        "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "Jogador 2 · Escolher carta ■ 3C. A elaboração de uma categoria diferente começa outra coleção. O livro sobrando chegará ao leilão, onde levando-o custa moedas. P2 pegou ■ 3C e ganhou 3 moedas.",
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "Jogador 1 · Escolher carta ● 1A. No final, o maior valor total em cada categoria vale 3 pontos."
       },
       "client_strings": {
         "activity_turn": "Vez de {name}",
@@ -2305,7 +2329,11 @@
       "game_logic_rules": "此 BuildPlay 变体支持 2–4 人，每人从 8 枚金币开始。四轮选书中，每位玩家每轮拿走一本正面朝上的书，并获得等同牌面数值的金币。每轮剩下的书加入拍卖队列。四本书依次拍卖，每次需加价 1–8 枚金币，且不得超过余额。放弃后须等下一件。最后剩下的出价者付款取书。无人出价则弃掉该书。拍卖结束后，每类书总值最高者得 3 分。同类平手时，该类书牌字母顺序最前者胜。总分最高者胜，最高分相同则平局。",
       "game_ui_rules": "点彩色书牌选书。拍卖时点可用出价或放弃竞拍。你的藏书显示各类别总值及字母顺序最前的牌。",
       "tutorial_strings": {
-        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
+        "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+        "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction.": "收藏书籍分为五类。 领导一个类别来赢得分数, 并存钱去购买草案留给拍卖的书籍。",
+        "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.": "玩家 1 · 选择牌 ◆ 3C. 这本书也赚了三枚硬币, 把它作为拍卖的储蓄, 并成为了一种类别。 P1 拿走 ◆ 3C 并获得 3 枚金币.",
+        "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.": "玩家 2 · 选择牌 ■ 3C. 起草不同的分类开始另集收藏。 剩下的书籍将到达拍卖地点, 拍卖成本为硬币。 P2 拿走 ■ 3C 并获得 3 枚金币.",
+        "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.": "玩家 1 · 选择牌 ● 1A. 此 BuildPlay 变体支持 2–4 人，每人从 8 枚金币开始。四轮选书中，每位玩家每轮拿走一本正面朝上的书，并获得等同牌面数值的金币。每轮剩下的书加入拍卖队列。四本书依次拍卖，每次需加价 1–8 枚金币，且不得超过余额。放弃后须等下一件。最后剩下的出价者付款取书。无人出价则弃掉该书。拍卖结束后，每类书总值最高者得 3 分。同类平手时，该类书牌字母顺序最前者胜。总分最高者胜，最高分相同则平局。"
       },
       "client_strings": {
         "activity_turn": "轮到 {name}",
@@ -2444,5 +2472,30 @@
       "width": 420,
       "height": 470
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect books in five categories. Lead a category to earn its points, and save coins to buy books that the draft leaves for auction."
+      },
+      {
+        "text": "Player 1 · Choose card ◆ 3C. This book also earns three coins. Taking it builds a category while saving money for the auction. P1 took ◆ 3C and earned 3 coins.",
+        "move": {
+          "card": 10
+        }
+      },
+      {
+        "text": "Player 2 · Choose card ■ 3C. Drafting a different category starts another collection. The leftover book will reach the auction, where taking it costs coins. P2 took ■ 3C and earned 3 coins.",
+        "move": {
+          "card": 13
+        }
+      },
+      {
+        "text": "Player 1 · Choose card ● 1A. After the auctions, the highest total book value in each category earns 3 points.",
+        "move": {
+          "card": 1
+        }
+      }
+    ]
   }
 }

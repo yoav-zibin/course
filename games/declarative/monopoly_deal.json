@@ -1525,7 +1525,11 @@
       "game_ui_rules": "تسحب اللعبة لك بطاقتين على الأكثر قبل أن تختار. اضغط على بطاقة مؤطَّرة ثم أكّد الإجراء. مع الصفقة الماكرة، اضغط على مجموعة مميزة في صف خصم لأخذ عقار من ذلك اللون. التمرير ينهي دورك. يوضح كل عدّاد ما تملكه والعدد اللازم لإكمال المجموعة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "يُدفع الإيجار بالأوراق الصغيرة أولاً — فالمصرف الممتلئ قد ينزف ببطء أيضاً."
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "يُدفع الإيجار بالأوراق الصغيرة أولاً — فالمصرف الممتلئ قد ينزف ببطء أيضاً.",
+        "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "ثلاث مجموعات كاملة من العقارات أولا. المال في البنك يحمي الممتلكات الخاصة بك عندما يأتي الإيجار المستحق.",
+        "Lay down a brown property. It begins a set that can later count toward victory.": "ضع عقار بني اللون. يبدأ مجموعة يمكن الاعتماد عليها لاحقًا نحو النصر.",
+        "The opponent starts a green set. Cards on the table make each player's progress visible.": "يبدأ الخصم مجموعة خضراء. البطاقات على الطاولة تجعل تقدم كل لاعب مرئيًا.",
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "إضافة خاصية حمراء لبدء لون ثان. عدة مجموعات جزئية تعطي خيارات، ولكن فقط مجموعات الانتهاء العد للفوز."
       },
       "client_strings": {
         "color_names": "بني|أزرق فاتح|وردي|برتقالي|أحمر|أصفر|أخضر|أزرق غامق",
@@ -1571,7 +1575,11 @@
       "game_ui_rules": "Das Spiel zieht bis zu zwei Karten für dich, bevor du wählst. Tippe eine markierte Karte an und bestätige die Aktion. Tippe bei Sly Deal eine markierte Gruppe eines Gegners an, um ein Grundstück dieser Farbe zu nehmen. Passen beendet deinen Zug. Bei jeder Farbe stehen deine Anzahl und die Größe des vollständigen Satzes.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "Miete wird zuerst in kleinen Scheinen gezahlt — eine dicke Bank kann trotzdem langsam bluten."
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "Miete wird zuerst in kleinen Scheinen gezahlt — eine dicke Bank kann trotzdem langsam bluten.",
+        "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "Füllen Sie drei Immobiliensätze zuerst. Geld in der Bank schützt Ihre Immobilien, wenn Miete fällig wird.",
+        "Lay down a brown property. It begins a set that can later count toward victory.": "Legen Sie eine braune Eigenschaft. Es beginnt eine Menge, die später auf Sieg zählen kann.",
+        "The opponent starts a green set. Cards on the table make each player's progress visible.": "Der Gegner startet ein grünes Set. Karten auf dem Tisch machen den Fortschritt jedes Spielers sichtbar.",
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Fügen Sie eine rote Eigenschaft hinzu, um eine zweite Farbe zu starten. Mehrere Teilsätze geben Optionen, aber nur abgeschlossene Sätze zählen für den Gewinn."
       },
       "client_strings": {
         "color_names": "braun|hellblau|rosa|orange|rot|gelb|grün|dunkelblau",
@@ -1617,7 +1625,11 @@
       "game_ui_rules": "El juego roba hasta dos cartas antes de que elijas. Toca una carta marcada y confirma su acción. Con Sly Deal, toca un grupo marcado en la fila de un rival para tomar una propiedad de ese color. Pasar acaba tu turno. Cada contador indica cuántas propiedades tienes y cuántas completan el grupo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "El alquiler se paga primero en billetes pequeños — un banco gordo aún puede sangrar despacio."
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "El alquiler se paga primero en billetes pequeños — un banco gordo aún puede sangrar despacio.",
+        "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "Completa tres conjuntos de propiedades primero. El dinero en el banco protege sus propiedades cuando el alquiler viene debido.",
+        "Lay down a brown property. It begins a set that can later count toward victory.": "Pon una propiedad marrón. Comienza un set que puede contar más tarde hacia la victoria.",
+        "The opponent starts a green set. Cards on the table make each player's progress visible.": "El oponente comienza un juego verde. Las cartas en la mesa hacen visible el progreso de cada jugador.",
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Añadir una propiedad roja para iniciar un segundo color. Varios conjuntos parciales dan opciones, pero sólo se completan los conjuntos cuentan para el triunfo."
       },
       "client_strings": {
         "color_names": "marrón|azul claro|rosa|naranja|rojo|amarillo|verde|azul oscuro",
@@ -1663,7 +1675,11 @@
       "game_ui_rules": "Le jeu pioche jusqu’à deux cartes avant votre choix. Touchez une carte encadrée, puis confirmez son action. Avec Sly Deal, touchez un groupe encadré dans la ligne d’un adversaire pour prendre une propriété de cette couleur. Passer termine votre tour. Chaque compteur indique les propriétés possédées et le total nécessaire.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "Le loyer se paie d'abord en petits billets — une banque bien pleine peut quand même saigner lentement."
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "Le loyer se paie d'abord en petits billets — une banque bien pleine peut quand même saigner lentement.",
+        "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "Remplissez trois ensembles de biens d'abord. L'argent dans la banque protège vos biens lorsque le loyer vient à échéance.",
+        "Lay down a brown property. It begins a set that can later count toward victory.": "Pose une propriété brune. Elle commence un ensemble qui peut compter plus tard vers la victoire.",
+        "The opponent starts a green set. Cards on the table make each player's progress visible.": "L'adversaire commence un jeu vert. Les cartes sur la table rendent visible le progrès de chaque joueur.",
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Ajoute une propriété rouge pour démarrer une deuxième couleur. Plusieurs jeux partiels donnent des options, mais seulement les jeux complétés comptent pour la victoire."
       },
       "client_strings": {
         "color_names": "marron|bleu clair|rose|orange|rouge|jaune|vert|bleu foncé",
@@ -1709,7 +1725,11 @@
       "game_ui_rules": "आपके चुनने से पहले खेल आपके लिए अधिकतम दो पत्ते खींचता है। घेरे वाला पत्ता चुनें और चाल की पुष्टि करें। स्लाई डील से किसी विरोधी की पंक्ति में उभरे हुए समूह को छूकर उस रंग की एक संपत्ति लें। पास करने से बारी खत्म होती है। हर गिनती बताती है कि आपके पास कितनी संपत्तियाँ हैं और सेट के लिए कितनी चाहिए।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "किराया पहले छोटे नोटों में दिया जाता है — मोटा बैंक भी धीरे-धीरे खाली हो सकता है।"
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "किराया पहले छोटे नोटों में दिया जाता है — मोटा बैंक भी धीरे-धीरे खाली हो सकता है।",
+        "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "बैंक में पैसा आपके गुणों की रक्षा करता है जब आपको किराया लेने की ज़रूरत होती है ।",
+        "Lay down a brown property. It begins a set that can later count toward victory.": "यह एक ऐसा सेट शुरू होता है जो आगे चलकर जीत हासिल कर सकता है ।",
+        "The opponent starts a green set. Cards on the table make each player's progress visible.": "विरोधी हरे सेट से शुरू होता है. तालिका पर कार्ड को प्रत्येक खिलाड़ी की प्रगति दिखाई देता है.",
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "एक दूसरे रंग की शुरूआत करने के लिए लाल गुण जोड़ें. कई आंशिक सेट विकल्प देते हैं, लेकिन सिर्फ जीत के लिए गणना सेट."
       },
       "client_strings": {
         "color_names": "भूरा|हल्का नीला|गुलाबी|नारंगी|लाल|पीला|हरा|गहरा नीला",
@@ -1755,7 +1775,11 @@
       "game_ui_rules": "O jogo compra até duas cartas antes da sua escolha. Toque numa carta destacada e confirme a ação. Com Sly Deal, toque num grupo destacado na linha de um rival para tomar uma propriedade dessa cor. Passar encerra seu turno. Cada contador mostra quantas propriedades você tem e quantas completam o grupo.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "A renda paga-se primeiro em notas pequenas — um banco cheio ainda pode sangrar devagar."
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "A renda paga-se primeiro em notas pequenas — um banco cheio ainda pode sangrar devagar.",
+        "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "Complete três conjuntos de propriedades primeiro. O dinheiro no banco protege suas propriedades quando o aluguel vem devido.",
+        "Lay down a brown property. It begins a set that can later count toward victory.": "Deite uma propriedade marrom, começa um conjunto que pode mais tarde contar para a vitória.",
+        "The opponent starts a green set. Cards on the table make each player's progress visible.": "O adversário inicia um conjunto verde. As cartas na mesa tornam visível o progresso de cada jogador.",
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "Adicione uma propriedade vermelha para iniciar uma segunda cor. Vários conjuntos parciais dão opções, mas apenas os conjuntos completados contam para a vitória."
       },
       "client_strings": {
         "color_names": "castanho|azul claro|rosa|laranja|vermelho|amarelo|verde|azul escuro",
@@ -1801,7 +1825,11 @@
       "game_ui_rules": "选择前，系统会替你抽取最多两张牌。点选有边框的牌，然后确认操作。使用巧取时，点选对手一行里高亮的地产组，拿走一张该颜色的地产。跳过会结束回合。每个数字显示持有张数和成套所需张数。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "租金先付小额钞票——银行再厚也会慢慢失血。"
+        "Rent is paid in small notes first — a fat bank can still bleed slowly.": "租金先付小额钞票——银行再厚也会慢慢失血。",
+        "Complete three property sets first. Money in the bank protects your properties when rent comes due.": "银行的钱在房租到期时保护您的财产。",
+        "Lay down a brown property. It begins a set that can later count toward victory.": "放下一块棕色的地产 开始一组可以算作胜利",
+        "The opponent starts a green set. Cards on the table make each player's progress visible.": "对手开始一个绿色的组合。 桌上的牌让每个玩家的进度都可见 。",
+        "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.": "添加红色属性以开始第二个颜色。 几个部分设置了选项, 但只有完成的赢项组合数 。"
       },
       "client_strings": {
         "color_names": "棕色|浅蓝色|粉色|橙色|红色|黄色|绿色|深蓝色",
@@ -2068,5 +2096,36 @@
       "ended": "Match ended"
     },
     "ui_code": "const WORDS = {\"bank_card\": \"Bank {card}\", \"charge_rent\": \"Charge 2M rent per rival\", \"collect_draw\": \"Draw\", \"collect_more\": \"More cards\", \"collect_previous\": \"Previous cards\", \"collect_sets\": \"{n} sets · bank {cash}\", \"collect_take\": \"Take {card} from {name}\", \"collect_turn\": \"Your turn\", \"collect_wait\": \"Waiting for {name}\", \"collect_wins\": \"{name} wins\", \"color_names\": \"brown|light blue|pink|orange|red|yellow|green|dark blue\", \"confirm_card\": \"Confirm below, or choose another card.\", \"ended\": \"Match ended\", \"ended_deck\": \"Deck exhausted · Scored by sets, then bank\", \"ended_limit\": \"Turn limit · Scored by sets, then bank\", \"hand_size\": \"Your hand · {n} cards\", \"last_bank\": \"{name} banked {card}.\", \"last_from\": \"from {target}.\", \"last_pass\": \"{name} passed.\", \"last_property\": \"{name} added {card} property.\", \"last_rent\": \"{name} collected {cash} in rent.\", \"last_steal\": \"{name} took {card} property\", \"money_label\": \"${n}M\", \"pass_word\": \"Play nothing\", \"pick_card\": \"Choose an outlined card or pass.\", \"pick_property\": \"Tap an outlined rival property to take it.\", \"place_property\": \"Add {card} property\", \"rent_word\": \"Rent\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"steal_word\": \"Sly Deal\", \"stock_goal\": \"Deck: {n} cards · Goal: 3 sets\", \"won_sets\": \"Three complete sets\"};\n\nconst NEED = [2, 2, 3, 3, 3, 3, 4, 4];\nconst PAGE_SIZE = 10;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const t = (id, args = {}) => (state.strings?.[id] ?? WORDS[id])\n      .replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const colors = t('color_names').split('|');\n    const names = state.players.map((player) => Array.from(player.name).slice(0, 12).join(''));\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      view.your_seat >= 0 && state.acting_for_player_index === turn && view.your_seat === turn;\n    const options = active ? view.options : [];\n    const key = state.move_count + ':' + view.your_seat + ':' + active;\n    const hand = view.hand;\n    let { page, selected } = previous?.key === key ? previous : { page: 0, selected: null };\n    const lastPage = Math.max(0, Math.ceil(hand.length / PAGE_SIZE) - 1);\n    if (tap === 'earlier' || tap === 'later') {\n      page = Math.max(0, Math.min(lastPage, page + (tap === 'later' ? 1 : -1)));\n      selected = null;\n    }\n    if (tap.startsWith('hand_')) {\n      const index = Number(tap.slice(5));\n      if (index >= page * PAGE_SIZE && index < (page + 1) * PAGE_SIZE &&\n          options.some((move) => move.card === index)) {\n        selected = selected === index ? null : index;\n      }\n    }\n\n    const scene = { pieces: [], labels: [], controls: [], targets: [] };\n    const commands = new Map();\n    const label = (id, text, x, y, font_size, color = '#f8ead6') =>\n      scene.labels.push({ id, text, x, y, font_size, color });\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({ id, type, board: 'main', position: { x, y }, text, actions: [] });\n    const target = (id, x, y, aria_label, width, height) =>\n      scene.targets.push({ id, board: 'main', position: { x, y }, aria_label,\n        hit_area: { x: -width / 2, y: -height / 2, width, height }, color: '#00000000' });\n    const button = (id, text, move) => {\n      scene.controls.push({ id, label: text, kind: 'button' });\n      if (move) commands.set(id, move);\n    };\n    const money = (n) => t('money_label', { n });\n    const cardName = (card) => card < 8 ? colors[card] : card < 20 ? money(card - 10) :\n      t(card === 20 ? 'rent_word' : 'steal_word');\n\n    const winner = view.winner;\n    const finished = view.over || state.status === 'over';\n    const status = view.over ? (winner == null ? t('collect_draw') : t('collect_wins', { name: names[winner] })) :\n      finished ? t('ended') : active ? t('collect_turn') : t('collect_wait', { name: names[turn] ?? '' });\n    label('status', status, 14, 10, 24, '#ffd486');\n    const ending = view.over && (winner != null && view.sets[winner] >= 3 ? 'won_sets' :\n      view.deck_left === 0 ? 'ended_deck' : 'ended_limit');\n    label('stock', ending ? t(ending) : t('stock_goal', { n: view.deck_left }), 14, 40, 16, '#d1e7e2');\n\n    const choices = options.filter((move) => move.card === selected);\n    const card = selected == null ? null : hand[selected];\n    const taking = card === 21 && choices.length > 0;\n    names.forEach((name, index) => {\n      const y = 64 + 65 * index;\n      const current = !finished && turn === index;\n      const bank = view.banks[index].reduce((sum, value) => sum + value, 0);\n      label('name_' + index, current ? '▶ ' + name : name, 14, y, 18, current ? '#ffd486' : '#f8ead6');\n      label('progress_' + index, t('collect_sets', { n: view.sets[index], cash: bank }), 177, y, 15, '#d1e7e2');\n      const table = view.tables[index];\n      colors.forEach((color, number) => {\n        const owned = table.filter((entry) => entry === number).length;\n        if (!owned) return;\n        const x = 35 + 45.5 * number;\n        const move = taking && choices.find((entry) => entry.target === index && table[entry.take] === number);\n        if (move || owned >= NEED[number]) {\n          piece('edge_' + index + '_' + number, move ? 'available' : 'complete', x, y + 41);\n        }\n        piece('property_' + index + '_' + number, 'dot_' + number, x, y + 41, owned + '/' + NEED[number]);\n        if (move) {\n          const id = 'take_' + index + '_' + move.take;\n          target(id, x, y + 41, t('collect_take', { card: color, name }), 44, 42);\n          commands.set(id, move);\n        }\n      });\n    });\n\n    let detailY = 69 + 65 * names.length;\n    const last = view.last_play;\n    if (last) {\n      const action = last.card < 0 ? 'last_pass' : last.card < 8 ? 'last_property' :\n        last.card < 20 ? 'last_bank' : last.card === 20 ? 'last_rent' : 'last_steal';\n      label('last_play', t(action, { name: names[last.seat], card: cardName(last.property ?? last.card),\n        cash: money(last.rent) }), 14, detailY, 16, '#d1e7e2');\n      if (last.card === 21) {\n        detailY += 20;\n        label('last_source', t('last_from', { target: names[last.target] }), 14, detailY, 16, '#d1e7e2');\n      }\n    }\n\n    if (active) {\n      const hint = taking ? 'pick_property' : selected != null ? 'confirm_card' : 'pick_card';\n      label('hint', t(hint), 14, detailY + 27, 17, '#ffd486');\n    }\n    if (hand.length) label('hand', t('hand_size', { n: hand.length }), 14, detailY + 53, 15);\n    hand.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).forEach((value, offset) => {\n      const index = page * PAGE_SIZE + offset;\n      const x = 48 + (offset % 5) * 73.5;\n      const y = detailY + 104 + Math.floor(offset / 5) * 73;\n      const legal = options.some((move) => move.card === index);\n      const type = value < 8 ? 'card_' + value : value < 20 ? 'money' : 'action';\n      const symbol = value < 8 ? '◆' : value < 20 ? money(value - 10) : value === 20 ? '↗' : '⇄';\n      if (legal) piece('highlight_' + index, selected === index ? 'selected' : 'playable', x, y);\n      piece('card_' + index, type, x, y, symbol);\n      if (value < 8 || value >= 20) {\n        label('caption_' + index, cardName(value), x - 33, y + 25, 12);\n      }\n      if (legal) target('hand_' + index, x, y, cardName(value), 68, 50);\n    });\n\n    if (active) {\n      if (choices.length && !taking) {\n        const action = card < 8 ? 'place_property' : card < 20 ? 'bank_card' : 'charge_rent';\n        button('play', t(action, { card: cardName(card) }), choices[0]);\n      }\n      const pass = options.find((move) => move.card === -1);\n      if (pass) button('pass', t('pass_word'), pass);\n    }\n    if (page > 0) button('earlier', t('collect_previous'));\n    if (page < lastPage) button('later', t('collect_more'));\n    const move = commands.get(tap);\n    return { scene, local_state: { key, page, selected }, ...(move ? { make_move: move } : {}) };\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Complete three property sets first. Money in the bank protects your properties when rent comes due."
+      },
+      {
+        "text": "Lay down a brown property. It begins a set that can later count toward victory.",
+        "move": {
+          "card": 3,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "text": "The opponent starts a green set. Cards on the table make each player's progress visible.",
+        "move": {
+          "card": 2,
+          "target": -1,
+          "take": -1
+        }
+      },
+      {
+        "text": "Add a red property to start a second color. Several partial sets give options, but only completed sets count for the win.",
+        "move": {
+          "card": 4,
+          "target": -1,
+          "take": -1
+        }
+      }
+    ]
   }
 }

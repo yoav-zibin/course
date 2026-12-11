@@ -1384,7 +1384,11 @@
       "game_ui_rules": "ارمِ 4 أحجار نرد. احتفظ بها أو أعِد رمي الحجر الذهبي مرة واحدة لتثبيت يدك. يعرض كل صف ترتيب اليد ومجموع النرد ونقاط الجولات. يبيّن الملخص من سجّل.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "نسخة مبارزة نرد من Diceland: ارمِ النرد وأعد رمي أقل حجر واهزم يد كل منافس لتفوز بالجولات.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "الفوز بجولات من خلال الانتهاء مع مجموعة أقوى من النرد من منافسيك.",
+        "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "اللاعب 1 · ارمِ 4 أحجار نرد\nلفة يد البداية. قارن النرد قبل اختيار النتيجة التي تحتاج إلى تحسين.",
+        "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "اللاعب 1 · أعِد رمي أقل حجر\nأعد تدوير أدنى يموت والحفاظ على وجوه أقوى. يمكن أن لا تزال إعادة إنتاج نتيجة أسوأ.",
+        "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "اللاعب 2 · ارمِ 4 أحجار نرد\nاللاعب التالي يد جديدة لتحدي هذا المجموع."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -1430,7 +1434,11 @@
       "game_ui_rules": "Wirf 4 Würfel. Behalte sie oder würfle den goldenen Würfel einmal neu, um deine Hand festzulegen. Jede Zeile zeigt Rang, Würfelsumme und Rundenpunkte. Der Rückblick zeigt, wer gepunktet hat.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Eine Würfelduell-Version von Diceland: Würfle, würfle deinen niedrigsten Würfel neu und schlage jede gegnerische Hand, um Runden zu gewinnen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gewinnen Sie Runden, indem Sie mit einem stärkeren Satz Würfel als Ihre Rivalen beenden.",
+        "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Spieler 1 · 4 Würfel werfen\nRollen Sie die Starthand. Vergleichen Sie die Würfel, bevor Sie wählen, welches Ergebnis verbessert werden muss.",
+        "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Spieler 1 · Niedrigsten Würfel neu werfen\nReroll die niedrigste sterben und erhalten die stärkeren Gesichter. Ein Reroll kann noch ein schlechteres Ergebnis zu produzieren.",
+        "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "Spieler 2 · 4 Würfel werfen\nDer nächste Spieler rollt eine frische Hand, um diese insgesamt herauszufordern."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -1476,7 +1484,11 @@
       "game_ui_rules": "Tira 4 dados. Consérvalos o repite una vez el dado dorado para cerrar tu mano. Cada fila muestra la categoría, la suma y los puntos de ronda. El resumen indica quién puntuó.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Una versión de duelo de dados de Diceland: tira, repite tu dado más bajo y supera la mano de cada rival para ganar rondas.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gana rondas al terminar con un juego de dados más fuerte que tus rivales.",
+        "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jugador 1 · Tirar 4 dados\nHaga rodar la mano de partida. Compare los dados antes de elegir qué resultado necesita mejora.",
+        "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jugador 1 · Repetir el dado menor\nRerollar la matriz más baja y preservar las caras más fuertes. Un reroll todavía puede producir un resultado peor.",
+        "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "Jugador 2 · Tirar 4 dados\nEl siguiente jugador hace rodar una mano fresca para desafiar ese total."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -1522,7 +1534,11 @@
       "game_ui_rules": "Lancez 4 dés. Gardez-les ou relancez une fois le dé doré pour valider votre main. Chaque ligne indique le rang, le total et les points de manche. Le récapitulatif indique qui a marqué.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Une version duel de dés de Diceland : lancez, relancez votre dé le plus bas et battez la main de chaque rival pour gagner des manches.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Gagnez des rounds en terminant avec un jeu de dés plus fort que vos rivaux.",
+        "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Joueur 1 · Lancer 4 dés\nRoulez la main de départ. Comparez les dés avant de choisir le résultat qui doit être amélioré.",
+        "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Joueur 1 · Relancer le dé le plus bas\nReroulez le plus bas et conservez les visages plus forts. Un reroulement peut encore produire un résultat pire.",
+        "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "Joueur 2 · Lancer 4 dés\nLe prochain joueur roule une main fraîche pour défier ce total."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -1568,7 +1584,11 @@
       "game_ui_rules": "4 पासे फेंकें। हाथ पक्का करने के लिए उन्हें रखें या सुनहरे पासे को एक बार फिर फेंकें। हर पंक्ति में हाथ की श्रेणी, पासों का कुल और राउंड अंक हैं। सारांश में अंक पाने वाला दिखता है।",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Diceland का पासा-द्वंद्व संस्करण: पासे फेंकें, सबसे छोटा पासा दोबारा फेंकें और हर प्रतिद्वंद्वी के हाथ को हराकर राउंड जीतें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "अपने प्रतिद्वंद्वियों की तुलना में एक मजबूत सेट के साथ समाप्त करके दौर जीतें।",
+        "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "खिलाड़ी 1 · 4 पासे फेंकें\nशुरुआती हाथ को मोड़ें। चुनने से पहले कटोरे की तुलना करें जिसके परिणाम में सुधार की आवश्यकता होती है।",
+        "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "खिलाड़ी 1 · सबसे छोटा पासा फिर फेंकें\nकम से कम मरने वाले को उतार दें और मजबूत चेहरे बनाए रखें। एक रिरोल अभी भी एक खराब परिणाम पैदा कर सकता है।",
+        "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "खिलाड़ी 2 · 4 पासे फेंकें\nअगले खिलाड़ी उस कुल को चुनौती देने के लिए एक ताजा हाथ चलाता है।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1614,7 +1634,11 @@
       "game_ui_rules": "Role 4 dados. Mantenha-os ou role o dado dourado mais uma vez para fechar a mão. Cada linha mostra a categoria, a soma e os pontos de rodada. O resumo mostra quem pontuou.",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Uma versão de duelo de dados de Diceland: lance, relance o dado mais baixo e vença a mão de cada rival para ganhar rondas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "Ganhe rodadas terminando com um conjunto de dados mais forte do que os seus rivais.",
+        "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jogador 1 · Rolar 4 dados\nRole a mão inicial. Compare os dados antes de escolher qual resultado precisa de melhoria.",
+        "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jogador 1 · Rerrolar o menor dado\nRerolar o mais baixo morre e preservar os rostos mais fortes. Um rerolar ainda pode produzir um resultado pior.",
+        "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "Jogador 2 · Rolar 4 dados\nO próximo jogador roda uma mão nova para desafiar esse total."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1660,7 +1684,11 @@
       "game_ui_rules": "掷 4 颗骰子。保留点数，或重掷一次金色骰子来锁定手牌。每行显示牌型、骰子总点数和回合分。回顾会显示谁得了分。",
       "tutorial_strings": {
         "A dice-duel version of Diceland: roll, re-roll your lowest die and beat every rival's hand to win rounds.": "Diceland的骰子对决版：掷骰、重掷最小的骰子，击败每位对手的牌型赢得回合。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Win rounds by finishing with a stronger set of dice than your rivals.": "胜出 以比对手更厉害的骰子结束",
+        "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "玩家 1 · 掷 4 颗骰子\n滚动起始手。 比较骰子后再选择结果需要改进 。",
+        "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "玩家 1 · 重掷最小点数\n将最低的死者重新复活,并保护更坚强的面孔。 重新复活仍能产生更糟糕的结果。",
+        "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "玩家 2 · 掷 4 颗骰子\n下一个玩家会为挑战这个总数而重新伸出手。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -1700,5 +1728,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-diceland"
+  "game_addition_request_id_and_secret": "unpublished-example-diceland",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win rounds by finishing with a stronger set of dice than your rivals.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.",
+        "move": {
+          "reroll": 1
+        }
+      },
+      {
+        "text": "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

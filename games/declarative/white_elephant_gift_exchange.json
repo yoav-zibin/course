@@ -1861,7 +1861,11 @@
       "game_logic_rules": "افتح هدية مغلفة أو اسرق هدية مفتوحة من لاعب آخر. بعد السرقة يختار من فقد هديته، ولا يمكنه استعادتها فورًا. تُقفل الهدية بعد سرقتها مرتين. عند فتح هدية، يبدأ المقعد التالي وفق الترتيب الأصلي الجولة التالية. عند فتح الهدايا الثماني، يفوز صاحب أعلى مجموع للقيم. تساوي أعلى مجموع يؤدي إلى التعادل.",
       "game_ui_rules": "اضغط على هدية مميزة لفتحها أو سرقتها. يختار اللاعب الذي سُرقت هديته بعد ذلك. تبقى الهدايا المقفلة مع أصحابها. الرقم فوق كل اسم هو مجموع قيم هدايا ذلك اللاعب.",
       "tutorial_strings": {
-        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "افتح هدية مغلفة أو اسرق هدية مفتوحة من لاعب آخر. بعد السرقة يختار من فقد هديته، ولا يمكنه استعادتها فورًا. تُقفل الهدية بعد سرقتها مرتين. عند فتح هدية، يبدأ المقعد التالي وفق الترتيب الأصلي الجولة التالية. عند فتح الهدايا الثماني، يفوز صاحب أعلى مجموع للقيم. تساوي أعلى مجموع يؤدي إلى التعادل."
+        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "افتح هدية مغلفة أو اسرق هدية مفتوحة من لاعب آخر. بعد السرقة يختار من فقد هديته، ولا يمكنه استعادتها فورًا. تُقفل الهدية بعد سرقتها مرتين. عند فتح هدية، يبدأ المقعد التالي وفق الترتيب الأصلي الجولة التالية. عند فتح الهدايا الثماني، يفوز صاحب أعلى مجموع للقيم. تساوي أعلى مجموع يؤدي إلى التعادل.",
+        "Finish with the most valuable gifts when the last wrapped gift is opened.": "الانتهاء من الهدايا الأكثر قيمة عندما يتم فتح آخر هدية ملفوفة.",
+        "Open the first gift. Its value is now known, but another player can steal it.": "افتح الهدية الأولى. قيمتها معروفة الآن ، لكن لاعبًا آخر يمكنه سرقتها.",
+        "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "سرقة الهدية بدلا من المخاطرة مجهول واحد. لاعب نازحين يحصل الآن على الخيار التالي.",
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "افتح هدية مختلفة ، حيث لا يمكنك أخذ نفس الهدية مباشرة إلى الخلف. هذا يضع قيمة ثانية معروفة في اللعب."
       },
       "client_strings": {
         "title": "تبادل هدايا الفيل الأبيض",
@@ -1895,7 +1899,11 @@
       "game_logic_rules": "Öffne ein verpacktes Geschenk oder stiehl ein geöffnetes Geschenk von einer anderen Person. Danach wählt die bestohlene Person und darf dasselbe Geschenk nicht sofort zurückstehlen. Nach zwei Diebstählen ist ein Geschenk gesperrt. Wird ein Geschenk geöffnet, beginnt der nächste Platz in der ursprünglichen Reihenfolge die neue Runde. Sind alle acht offen, gewinnt der höchste Gesamtwert. Gleiche Höchstwerte ergeben ein Unentschieden.",
       "game_ui_rules": "Tippe auf ein markiertes Geschenk, um es zu öffnen oder zu stehlen. Wer ein Geschenk verloren hat, wählt als Nächstes. Gesperrte Geschenke bleiben bei ihrem Besitzer. Über jedem Namen steht der Gesamtwert der Geschenke.",
       "tutorial_strings": {
-        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "Öffne ein verpacktes Geschenk oder stiehl ein geöffnetes Geschenk von einer anderen Person. Danach wählt die bestohlene Person und darf dasselbe Geschenk nicht sofort zurückstehlen. Nach zwei Diebstählen ist ein Geschenk gesperrt. Wird ein Geschenk geöffnet, beginnt der nächste Platz in der ursprünglichen Reihenfolge die neue Runde. Sind alle acht offen, gewinnt der höchste Gesamtwert. Gleiche Höchstwerte ergeben ein Unentschieden."
+        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "Öffne ein verpacktes Geschenk oder stiehl ein geöffnetes Geschenk von einer anderen Person. Danach wählt die bestohlene Person und darf dasselbe Geschenk nicht sofort zurückstehlen. Nach zwei Diebstählen ist ein Geschenk gesperrt. Wird ein Geschenk geöffnet, beginnt der nächste Platz in der ursprünglichen Reihenfolge die neue Runde. Sind alle acht offen, gewinnt der höchste Gesamtwert. Gleiche Höchstwerte ergeben ein Unentschieden.",
+        "Finish with the most valuable gifts when the last wrapped gift is opened.": "Beenden Sie mit den wertvollsten Geschenken, wenn das letzte verpackte Geschenk geöffnet wird.",
+        "Open the first gift. Its value is now known, but another player can steal it.": "Öffnen Sie das erste Geschenk. Sein Wert ist jetzt bekannt, aber ein anderer Spieler kann es stehlen.",
+        "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "Das offenbarte Geschenk stehlen statt ein unbekanntes zu riskieren. Der verdrängte Spieler bekommt jetzt die nächste Wahl.",
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Öffnen Sie ein anderes Geschenk, da Sie nicht das gleiche Geschenk direkt zurück nehmen können. Dies setzt einen zweiten bekannten Wert ins Spiel."
       },
       "client_strings": {
         "title": "Wichteln",
@@ -1929,7 +1937,11 @@
       "game_logic_rules": "Abre un regalo envuelto o roba un regalo abierto a otro jugador. Tras un robo, el jugador desplazado elige y no puede recuperar ese mismo regalo de inmediato. Cada regalo se bloquea tras dos robos. Al abrir un regalo, empieza la siguiente ronda con el siguiente asiento del orden original. Al abrir los ocho, gana el mayor valor total. Si dos o más igualan el máximo, empatan.",
       "game_ui_rules": "Toca un regalo resaltado para abrirlo o robarlo. Quien perdió su regalo elige a continuación. Los regalos bloqueados se quedan con sus dueños. La cifra sobre cada nombre suma el valor de sus regalos.",
       "tutorial_strings": {
-        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "Abre un regalo envuelto o roba un regalo abierto a otro jugador. Tras un robo, el jugador desplazado elige y no puede recuperar ese mismo regalo de inmediato. Cada regalo se bloquea tras dos robos. Al abrir un regalo, empieza la siguiente ronda con el siguiente asiento del orden original. Al abrir los ocho, gana el mayor valor total. Si dos o más igualan el máximo, empatan."
+        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "Abre un regalo envuelto o roba un regalo abierto a otro jugador. Tras un robo, el jugador desplazado elige y no puede recuperar ese mismo regalo de inmediato. Cada regalo se bloquea tras dos robos. Al abrir un regalo, empieza la siguiente ronda con el siguiente asiento del orden original. Al abrir los ocho, gana el mayor valor total. Si dos o más igualan el máximo, empatan.",
+        "Finish with the most valuable gifts when the last wrapped gift is opened.": "Termina con los regalos más valiosos cuando se abra el último regalo envuelto.",
+        "Open the first gift. Its value is now known, but another player can steal it.": "Abre el primer regalo. Ahora se conoce su valor, pero otro jugador puede robarlo.",
+        "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "Robar el regalo revelado en lugar de arriesgarse a uno desconocido. El jugador desplazado ahora obtiene la siguiente opción.",
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Abrir un regalo diferente, ya que no se puede tomar el mismo regalo directamente de vuelta. Esto pone un segundo valor conocido en juego."
       },
       "client_strings": {
         "title": "Intercambio de regalos del elefante blanco",
@@ -1963,7 +1975,11 @@
       "game_logic_rules": "Ouvrez un cadeau emballé ou volez un cadeau ouvert à un autre joueur. Après un vol, la personne dépossédée choisit et ne peut pas reprendre aussitôt le même cadeau. Un cadeau est verrouillé après deux vols. Une ouverture lance la manche suivante dans l’ordre initial des places. Après huit ouvertures, le total le plus élevé gagne. Les meilleurs scores ex æquo font match nul.",
       "game_ui_rules": "Touchez un cadeau en surbrillance pour l’ouvrir ou le voler. La personne volée choisit ensuite. Les cadeaux verrouillés restent chez leur propriétaire. Le nombre au-dessus de chaque nom totalise la valeur de ses cadeaux.",
       "tutorial_strings": {
-        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "Ouvrez un cadeau emballé ou volez un cadeau ouvert à un autre joueur. Après un vol, la personne dépossédée choisit et ne peut pas reprendre aussitôt le même cadeau. Un cadeau est verrouillé après deux vols. Une ouverture lance la manche suivante dans l’ordre initial des places. Après huit ouvertures, le total le plus élevé gagne. Les meilleurs scores ex æquo font match nul."
+        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "Ouvrez un cadeau emballé ou volez un cadeau ouvert à un autre joueur. Après un vol, la personne dépossédée choisit et ne peut pas reprendre aussitôt le même cadeau. Un cadeau est verrouillé après deux vols. Une ouverture lance la manche suivante dans l’ordre initial des places. Après huit ouvertures, le total le plus élevé gagne. Les meilleurs scores ex æquo font match nul.",
+        "Finish with the most valuable gifts when the last wrapped gift is opened.": "Terminer avec les cadeaux les plus précieux lorsque le dernier cadeau emballé est ouvert.",
+        "Open the first gift. Its value is now known, but another player can steal it.": "Ouvrez le premier cadeau. Sa valeur est maintenant connue, mais un autre joueur peut le voler.",
+        "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "Voler le cadeau révélé plutôt que de risquer un inconnu. Le joueur déplacé obtient maintenant le prochain choix.",
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Ouvrez un autre cadeau, car vous ne pouvez pas reprendre le même cadeau directement en arrière. Cela met une deuxième valeur connue en jeu."
       },
       "client_strings": {
         "title": "Échange de cadeaux éléphant blanc",
@@ -1997,7 +2013,11 @@
       "game_logic_rules": "बंद उपहार खोलें या दूसरे खिलाड़ी का खुला उपहार चुराएँ। जिसका उपहार गया वह अगली चाल चलता है और वही उपहार तुरंत वापस नहीं ले सकता। दो बार चोरी के बाद उपहार सुरक्षित हो जाता है। उपहार खुलने पर मूल क्रम में अगला खिलाड़ी नया दौर शुरू करता है। आठों उपहार खुलने पर सबसे अधिक कुल मूल्य वाला जीतता है। सबसे अधिक मूल्य बराबर होने पर खेल ड्रॉ है।",
       "game_ui_rules": "खोलने या छीनने के लिए हाइलाइट किया उपहार टैप करें। जिसका उपहार छीना गया, वह अगला चुनाव करता है। लॉक किए गए उपहार अपने मालिकों के पास रहते हैं। हर नाम के ऊपर उस खिलाड़ी के उपहारों का कुल स्कोर है।",
       "tutorial_strings": {
-        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "बंद उपहार खोलें या दूसरे खिलाड़ी का खुला उपहार चुराएँ। जिसका उपहार गया वह अगली चाल चलता है और वही उपहार तुरंत वापस नहीं ले सकता। दो बार चोरी के बाद उपहार सुरक्षित हो जाता है। उपहार खुलने पर मूल क्रम में अगला खिलाड़ी नया दौर शुरू करता है। आठों उपहार खुलने पर सबसे अधिक कुल मूल्य वाला जीतता है। सबसे अधिक मूल्य बराबर होने पर खेल ड्रॉ है।"
+        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "बंद उपहार खोलें या दूसरे खिलाड़ी का खुला उपहार चुराएँ। जिसका उपहार गया वह अगली चाल चलता है और वही उपहार तुरंत वापस नहीं ले सकता। दो बार चोरी के बाद उपहार सुरक्षित हो जाता है। उपहार खुलने पर मूल क्रम में अगला खिलाड़ी नया दौर शुरू करता है। आठों उपहार खुलने पर सबसे अधिक कुल मूल्य वाला जीतता है। सबसे अधिक मूल्य बराबर होने पर खेल ड्रॉ है।",
+        "Finish with the most valuable gifts when the last wrapped gift is opened.": "जब आखिरी मोती खोला जाता है तो सबसे अनमोल उपहार के साथ समाप्त होता है.",
+        "Open the first gift. Its value is now known, but another player can steal it.": "पहला उपहार खोलें. इसका मूल्य अब ज्ञात है, लेकिन एक और खिलाड़ी इसे चुरा सकता है.",
+        "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "एक अज्ञात खतरा के बजाय प्रकट उपहार को स्लेचित करें.",
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "एक अलग उपहार खोलें, क्योंकि आप एक ही उपहार को सही रूप से नहीं ले सकते ।"
       },
       "client_strings": {
         "title": "व्हाइट एलिफेंट उपहार विनिमय",
@@ -2031,7 +2051,11 @@
       "game_logic_rules": "Abra um presente embrulhado ou roube um presente aberto de outro jogador. Após um roubo, quem perdeu o presente escolhe e não pode recuperá-lo de imediato. Cada presente é bloqueado após dois roubos. Abrir um presente inicia a próxima rodada com o próximo lugar da ordem original. Quando os oito estiverem abertos, vence o maior valor total. Valores máximos iguais empatam.",
       "game_ui_rules": "Toque num presente destacado para abrir ou roubar. Quem perdeu o presente escolhe a seguir. Presentes bloqueados ficam com seus donos. O número acima de cada nome soma o valor dos seus presentes.",
       "tutorial_strings": {
-        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "Abra um presente embrulhado ou roube um presente aberto de outro jogador. Após um roubo, quem perdeu o presente escolhe e não pode recuperá-lo de imediato. Cada presente é bloqueado após dois roubos. Abrir um presente inicia a próxima rodada com o próximo lugar da ordem original. Quando os oito estiverem abertos, vence o maior valor total. Valores máximos iguais empatam."
+        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "Abra um presente embrulhado ou roube um presente aberto de outro jogador. Após um roubo, quem perdeu o presente escolhe e não pode recuperá-lo de imediato. Cada presente é bloqueado após dois roubos. Abrir um presente inicia a próxima rodada com o próximo lugar da ordem original. Quando os oito estiverem abertos, vence o maior valor total. Valores máximos iguais empatam.",
+        "Finish with the most valuable gifts when the last wrapped gift is opened.": "Termine com os presentes mais valiosos quando o último presente embrulhado é aberto.",
+        "Open the first gift. Its value is now known, but another player can steal it.": "Abra o primeiro presente. O seu valor é agora conhecido, mas outro jogador pode roubá-lo.",
+        "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "Roubar o presente revelado em vez de arriscar um desconhecido. O jogador deslocado agora recebe a próxima escolha.",
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "Abra um presente diferente, uma vez que você não pode aceitar o mesmo presente diretamente de volta. Isso coloca um segundo valor conhecido em jogo."
       },
       "client_strings": {
         "title": "Troca de presentes do elefante branco",
@@ -2065,7 +2089,11 @@
       "game_logic_rules": "打开一份包好的礼物，或从其他玩家手中抢走一份已打开的礼物。失去礼物的玩家接着选择，但不能立刻抢回同一份礼物。一份礼物被抢两次后锁定。打开礼物后，按原座次由下一位玩家开启新一轮。八份礼物全部打开后，总价值最高者获胜。最高分相同则平局。",
       "game_ui_rules": "点按标亮的礼物即可拆开或抢走。礼物被抢的玩家接着选。已锁定的礼物归当前持有人。名字上方是该玩家所有礼物的总分。",
       "tutorial_strings": {
-        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "打开一份包好的礼物，或从其他玩家手中抢走一份已打开的礼物。失去礼物的玩家接着选择，但不能立刻抢回同一份礼物。一份礼物被抢两次后锁定。打开礼物后，按原座次由下一位玩家开启新一轮。八份礼物全部打开后，总价值最高者获胜。最高分相同则平局。"
+        "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.": "打开一份包好的礼物，或从其他玩家手中抢走一份已打开的礼物。失去礼物的玩家接着选择，但不能立刻抢回同一份礼物。一份礼物被抢两次后锁定。打开礼物后，按原座次由下一位玩家开启新一轮。八份礼物全部打开后，总价值最高者获胜。最高分相同则平局。",
+        "Finish with the most valuable gifts when the last wrapped gift is opened.": "完成最珍贵的礼物 当最后的包裹礼物打开。",
+        "Open the first gift. Its value is now known, but another player can steal it.": "打开第一件礼物,现在它的价值已经众所周知,但另一个玩家可以偷它。",
+        "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.": "偷那些被透露的礼物 而不是冒一个未知的冒险",
+        "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.": "打开不同的礼物, 因为您不能直接拿回同样的礼物。 这样可以让第二个已知的价值发挥作用 。"
       },
       "client_strings": {
         "title": "白象礼物交换",
@@ -2094,5 +2122,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-white_elephant_gift_exchange"
+  "game_addition_request_id_and_secret": "unpublished-example-white_elephant_gift_exchange",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish with the most valuable gifts when the last wrapped gift is opened."
+      },
+      {
+        "text": "Open the first gift. Its value is now known, but another player can steal it.",
+        "move": {
+          "gift": 0
+        }
+      },
+      {
+        "text": "Steal the revealed gift rather than risk an unknown one. The displaced player now gets the next choice.",
+        "move": {
+          "gift": 0
+        }
+      },
+      {
+        "text": "Open a different gift, since you cannot take the same gift straight back. This puts a second known value into play.",
+        "move": {
+          "gift": 1
+        }
+      }
+    ]
+  }
 }

@@ -1355,7 +1355,10 @@
       "game_ui_rules": "اختر التاج أو المرساة أو القلب أو المعين أو النادي أو البستوني. ترمى ثلاثة نرود رمزية. المطابقة مرة إلى ثلاث تربح مضاعفها من الرهان، وعدمها يخسره. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء. الرهان نقطة أو نقطتان أو ثلاث ما لم يذكر غير ذلك.",
       "tutorial_strings": {
         "Choose one of the six symbols: crown, anchor, heart, diamond, club or spade. Three symbol dice are rolled. One, two or three matches earn one, two or three times the stake; no match loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "اختر التاج أو المرساة أو القلب أو المعين أو النادي أو البستوني. ترمى ثلاثة نرود رمزية. المطابقة مرة إلى ثلاث تربح مضاعفها من الرهان، وعدمها يخسره. نقاط افتراضية فقط. يبدأ كل لاعب بعشرين نقطة ويلعب ثمانية أدوار. يفوز أعلى مجموع؛ التعادل يقسم الوعاء. الرهان نقطة أو نقطتان أو ثلاث ما لم يذكر غير ذلك.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Highest final score wins; a tie splits the match pot.": "يفوز أعلى مجموع؛ التعادل يقسم الوعاء.",
+        "Player 1 · Stake 2 → Anchor · stake 2. Choose the anchor and stake two. Each anchor on the three dice would pay the stake once. Matches: 1   ·   Points: +2.": "اللاعب 1 · رهان 2 → مرساة · رهان 2. اختر المرساة واربح اثنين كل مرساة على النرد الثلاثة ستدفع الرهان مرة واحدة التطابقات: 1   ·   النقاط: +2.",
+        "Player 2 · Stake 2 → Anchor · stake 2. No match costs the stake. Compare the number of anchors with the net change in points. Matches: 0   ·   Points: −2.": "اللاعب 2 · رهان 2 → مرساة · رهان 2. لا مباراة تكاليف حصة. مقارنة عدد من المراسي مع صافي التغيير في النقاط. التطابقات: 0   ·   النقاط: −2."
       },
       "client_strings": {
         "bet_value": "{label} · رهان {n}",
@@ -1412,7 +1415,10 @@
       "game_ui_rules": "Wähle Krone, Anker, Herz, Karo, Kreuz oder Pik. Drei Symbolwürfel werden geworfen. Ein bis drei Treffer gewinnen den entsprechenden Einsatzfaktor; kein Treffer verliert ihn. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf. Einsätze betragen 1, 2 oder 3 Punkte, sofern nicht anders angegeben.",
       "tutorial_strings": {
         "Choose one of the six symbols: crown, anchor, heart, diamond, club or spade. Three symbol dice are rolled. One, two or three matches earn one, two or three times the stake; no match loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Wähle Krone, Anker, Herz, Karo, Kreuz oder Pik. Drei Symbolwürfel werden geworfen. Ein bis drei Treffer gewinnen den entsprechenden Einsatzfaktor; kein Treffer verliert ihn. Nur virtuelle Punkte. Jeder beginnt mit 20 Punkten und spielt acht Züge. Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf. Einsätze betragen 1, 2 oder 3 Punkte, sofern nicht anders angegeben.",
-        "How to play": "Spielanleitung"
+        "How to play": "Spielanleitung",
+        "Highest final score wins; a tie splits the match pot.": "Die höchste Punktzahl gewinnt; Gleichstand teilt den Topf.",
+        "Player 1 · Stake 2 → Anchor · stake 2. Choose the anchor and stake two. Each anchor on the three dice would pay the stake once. Matches: 1   ·   Points: +2.": "Spieler 1 · Einsatz 2 → Anker · Einsatz 2. Wählen Sie den Anker und zwei. Jeder Anker auf den drei Würfeln würde den Pfahl einmal bezahlen. Treffer: 1   ·   Punkte: +2.",
+        "Player 2 · Stake 2 → Anchor · stake 2. No match costs the stake. Compare the number of anchors with the net change in points. Matches: 0   ·   Points: −2.": "Spieler 2 · Einsatz 2 → Anker · Einsatz 2. Kein Spiel kostet den Einsatz. Vergleichen Sie die Anzahl der Anker mit der Nettoänderung der Punkte. Treffer: 0   ·   Punkte: −2."
       },
       "client_strings": {
         "bet_value": "{label} · Einsatz {n}",
@@ -1469,7 +1475,10 @@
       "game_ui_rules": "Elige corona, ancla, corazón, diamante, trébol o pica. Se lanzan tres dados de símbolos. Uno, dos o tres aciertos ganan una, dos o tres veces la apuesta; ninguno la pierde. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote. Las apuestas son de 1, 2 o 3 puntos salvo indicación contraria.",
       "tutorial_strings": {
         "Choose one of the six symbols: crown, anchor, heart, diamond, club or spade. Three symbol dice are rolled. One, two or three matches earn one, two or three times the stake; no match loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Elige corona, ancla, corazón, diamante, trébol o pica. Se lanzan tres dados de símbolos. Uno, dos o tres aciertos ganan una, dos o tres veces la apuesta; ninguno la pierde. Solo puntos virtuales. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación; un empate divide el bote. Las apuestas son de 1, 2 o 3 puntos salvo indicación contraria.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Highest final score wins; a tie splits the match pot.": "Gana la mayor puntuación; un empate divide el bote.",
+        "Player 1 · Stake 2 → Anchor · stake 2. Choose the anchor and stake two. Each anchor on the three dice would pay the stake once. Matches: 1   ·   Points: +2.": "Jugador 1 · Apuesta de 2 → Ancla · apuesta 2. Elige el ancla y la estaca dos. Cada ancla en los tres dados pagaría la estaca una vez. Aciertos: 1   ·   Puntos: +2.",
+        "Player 2 · Stake 2 → Anchor · stake 2. No match costs the stake. Compare the number of anchors with the net change in points. Matches: 0   ·   Points: −2.": "Jugador 2 · Apuesta de 2 → Ancla · apuesta 2. No hay partido cuesta la apuesta. Compare el número de anclas con el cambio neto en los puntos. Aciertos: 0   ·   Puntos: −2."
       },
       "client_strings": {
         "bet_value": "{label} · apuesta {n}",
@@ -1526,7 +1535,10 @@
       "game_ui_rules": "Choisissez couronne, ancre, cœur, carreau, trèfle ou pique. Trois dés à symboles sont lancés. Un, deux ou trois symboles correspondants gagnent autant de fois la mise ; aucun la perd. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot. Les mises sont de 1, 2 ou 3 points sauf indication contraire.",
       "tutorial_strings": {
         "Choose one of the six symbols: crown, anchor, heart, diamond, club or spade. Three symbol dice are rolled. One, two or three matches earn one, two or three times the stake; no match loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Choisissez couronne, ancre, cœur, carreau, trèfle ou pique. Trois dés à symboles sont lancés. Un, deux ou trois symboles correspondants gagnent autant de fois la mise ; aucun la perd. Points virtuels uniquement. Chaque joueur commence avec 20 points et joue huit tours. Le meilleur score gagne ; une égalité partage le pot. Les mises sont de 1, 2 ou 3 points sauf indication contraire.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Highest final score wins; a tie splits the match pot.": "Le meilleur score gagne ; une égalité partage le pot.",
+        "Player 1 · Stake 2 → Anchor · stake 2. Choose the anchor and stake two. Each anchor on the three dice would pay the stake once. Matches: 1   ·   Points: +2.": "Joueur 1 · Mise de 2 → Ancre · mise 2. Choisissez l'ancre et le pieu deux. Chaque ancre sur les trois dés paierait le pieu une fois. Correspondances : 1   ·   Points : +2.",
+        "Player 2 · Stake 2 → Anchor · stake 2. No match costs the stake. Compare the number of anchors with the net change in points. Matches: 0   ·   Points: −2.": "Joueur 2 · Mise de 2 → Ancre · mise 2. Aucun match ne coûte l'enjeu. Comparez le nombre d'ancres avec la variation nette des points. Correspondances : 0   ·   Points : −2."
       },
       "client_strings": {
         "bet_value": "{label} · mise {n}",
@@ -1583,7 +1595,10 @@
       "game_ui_rules": "ताज, लंगर, दिल, हीरा, चिड़ी या हुकुम चुनें। तीन प्रतीक-पासे फेंके जाते हैं। एक से तीन मिलान पर उतना गुना दांव जीतें; कोई मिलान नहीं तो दांव खोएँ। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।",
       "tutorial_strings": {
         "Choose one of the six symbols: crown, anchor, heart, diamond, club or spade. Three symbol dice are rolled. One, two or three matches earn one, two or three times the stake; no match loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "ताज, लंगर, दिल, हीरा, चिड़ी या हुकुम चुनें। तीन प्रतीक-पासे फेंके जाते हैं। एक से तीन मिलान पर उतना गुना दांव जीतें; कोई मिलान नहीं तो दांव खोएँ। केवल आभासी अंक। हर खिलाड़ी 20 अंकों से शुरू करके आठ बार खेलता है। सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें। अन्यथा बताए बिना दांव 1, 2 या 3 अंक है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Highest final score wins; a tie splits the match pot.": "सबसे अधिक अंतिम अंक जीतते हैं; बराबरी पर पॉट बाँटें।",
+        "Player 1 · Stake 2 → Anchor · stake 2. Choose the anchor and stake two. Each anchor on the three dice would pay the stake once. Matches: 1   ·   Points: +2.": "खिलाड़ी 1 · दाँव 2 → लंगर · दांव 2. लंगर और दो चुनें । मेल: 1   ·   अंक: +2.",
+        "Player 2 · Stake 2 → Anchor · stake 2. No match costs the stake. Compare the number of anchors with the net change in points. Matches: 0   ·   Points: −2.": "खिलाड़ी 2 · दाँव 2 → लंगर · दांव 2. लंगर की संख्या से तुलना कीजिए जिसमें जाल में परिवर्तन होता है । मेल: 0   ·   अंक: −2."
       },
       "client_strings": {
         "bet_value": "{label} · दांव {n}",
@@ -1640,7 +1655,10 @@
       "game_ui_rules": "Escolha coroa, âncora, coração, ouro, paus ou espadas. Três dados de símbolos são lançados. Um, dois ou três acertos rendem uma, duas ou três vezes a aposta; nenhum perde. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote. As apostas são de 1, 2 ou 3 pontos, salvo indicação contrária.",
       "tutorial_strings": {
         "Choose one of the six symbols: crown, anchor, heart, diamond, club or spade. Three symbol dice are rolled. One, two or three matches earn one, two or three times the stake; no match loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "Escolha coroa, âncora, coração, ouro, paus ou espadas. Três dados de símbolos são lançados. Um, dois ou três acertos rendem uma, duas ou três vezes a aposta; nenhum perde. Somente pontos virtuais. Cada jogador começa com 20 pontos e joga oito turnos. A maior pontuação vence; empate divide o pote. As apostas são de 1, 2 ou 3 pontos, salvo indicação contrária.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Highest final score wins; a tie splits the match pot.": "A maior pontuação vence; empate divide o pote.",
+        "Player 1 · Stake 2 → Anchor · stake 2. Choose the anchor and stake two. Each anchor on the three dice would pay the stake once. Matches: 1   ·   Points: +2.": "Jogador 1 · Aposta de 2 → Âncora · aposta 2. Escolha a âncora e estaque dois. Cada âncora nos três dados pagaria a estaca uma vez. Acertos: 1   ·   Pontos: +2.",
+        "Player 2 · Stake 2 → Anchor · stake 2. No match costs the stake. Compare the number of anchors with the net change in points. Matches: 0   ·   Points: −2.": "Jogador 2 · Aposta de 2 → Âncora · aposta 2. Nenhuma correspondência custa a aposta. Compare o número de âncoras com a mudança líquida em pontos. Acertos: 0   ·   Pontos: −2."
       },
       "client_strings": {
         "bet_value": "{label} · aposta {n}",
@@ -1697,7 +1715,10 @@
       "game_ui_rules": "选择王冠、船锚、红心、方块、梅花或黑桃。掷三颗符号骰。出现一至三次时净赢投入的相应倍数；未出现则失去投入。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。",
       "tutorial_strings": {
         "Choose one of the six symbols: crown, anchor, heart, diamond, club or spade. Three symbol dice are rolled. One, two or three matches earn one, two or three times the stake; no match loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.": "选择王冠、船锚、红心、方块、梅花或黑桃。掷三颗符号骰。出现一至三次时净赢投入的相应倍数；未出现则失去投入。 仅使用虚拟分数。每人从20分开始，各玩八次。最终分数最高者获胜；平局平分奖池。除另有说明外，可投入1、2或3分。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Highest final score wins; a tie splits the match pot.": "最终分数最高者获胜；平局平分奖池。",
+        "Player 1 · Stake 2 → Anchor · stake 2. Choose the anchor and stake two. Each anchor on the three dice would pay the stake once. Matches: 1   ·   Points: +2.": "玩家 1 · 下注 2 分 → 船锚 · 投入 2. 选择锚和定点 2。 三个骰子上每个锚都支付一次赌注。 命中：1   ·   分数：+2.",
+        "Player 2 · Stake 2 → Anchor · stake 2. No match costs the stake. Compare the number of anchors with the net change in points. Matches: 0   ·   Points: −2.": "玩家 2 · 下注 2 分 → 船锚 · 投入 2. 与赌注不相匹配。 比较锚数和点数的净变化 。 命中：0   ·   分数：−2."
       },
       "client_strings": {
         "bet_value": "{label} · 投入 {n}",
@@ -1748,5 +1769,28 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-crown_and_anchor"
+  "game_addition_request_id_and_secret": "unpublished-example-crown_and_anchor",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Highest final score wins; a tie splits the match pot."
+      },
+      {
+        "text": "Player 1 · Stake 2 → Anchor · stake 2. Choose the anchor and stake two. Each anchor on the three dice would pay the stake once. Matches: 1   ·   Points: +2.",
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 2
+        }
+      },
+      {
+        "text": "Player 2 · Stake 2 → Anchor · stake 2. No match costs the stake. Compare the number of anchors with the net change in points. Matches: 0   ·   Points: −2.",
+        "move": {
+          "a": "bet",
+          "n": 1,
+          "w": 2
+        }
+      }
+    ]
+  }
 }

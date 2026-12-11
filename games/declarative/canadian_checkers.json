@@ -5368,7 +5368,11 @@
       "game_ui_rules": "اختر قطعة مميزة ثم اضغط على خانة وصول مميزة. تشير النقطة إلى نقلة عادية وتشير × إلى قفزة. عند وجوب الأسر، تظهر فقط المسارات التي تأسر أكبر عدد من القطع. اتبع القفزات بالترتيب. تُرسل النقلة عند اختيار خانة الوصول الأخيرة. تشير ◆ إلى الملك الطائر.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير.",
+        "You win when the other side has no pieces left or no legal move.": "تفوز عندما لا يبقى لدى الطرف الآخر قطع أو حركة قانونية.",
+        "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "تقدم رجل من تشكيل الافتتاح. يمكن أن يؤدي إبقاء رجل آخر بالقرب من ساحة الهبوط إلى تثبيط قفزة لا جدال فيها.",
+        "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "الخصم يطور رجل من تلقاء نفسها. ننظر على طول خطوط التقاط قبل ترك قطعة مكشوفة.",
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "تحرك رجل آخر إلى الأمام بدلا من التسرع واحد وحده. بمجرد أن يصبح القبض إلزاميا فإنه يمكن تغيير أي قطعة يسمح للتحرك."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5406,7 +5410,11 @@
       "game_ui_rules": "Wähle eine markierte Figur und tippe auf ein markiertes Zielfeld. Ein Punkt zeigt einen Zug und × einen Sprung. Bei Schlagpflicht stehen nur Wege mit der höchsten Zahl geschlagener Figuren zur Wahl. Führe die Sprünge der Reihe nach aus. Der Zug wird am letzten Ziel gesendet. ◆ zeigt eine fliegende Dame.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe.",
+        "You win when the other side has no pieces left or no legal move.": "Du gewinnst, wenn die andere Seite keine Steine oder keinen legalen Zug mehr hat.",
+        "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Einen Mann aus der Eröffnungsformation herausbringen, einen anderen Mann nahe seinem Landeplatz zu halten, kann einen ungewollten Sprung entmutigen.",
+        "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "Der Gegner entwickelt einen eigenen Mann. Schauen Sie entlang der Einfangen Linien, bevor ein Stück ausgesetzt.",
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Bewegen Sie einen anderen Mann nach vorne, anstatt einen allein zu eilen. Sobald eine Erfassung obligatorisch wird, kann es ändern, welches Stück sich bewegen darf."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5444,7 +5452,11 @@
       "game_ui_rules": "Elige una ficha marcada y toca un destino resaltado. Un punto indica un movimiento y × un salto. Si debes capturar, solo se muestran las rutas que toman más fichas. Sigue los saltos en orden. La jugada se envía al tocar el último destino. ◆ indica una dama voladora.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila.",
+        "You win when the other side has no pieces left or no legal move.": "Ganas cuando el otro bando se queda sin piezas o sin movimientos legales.",
+        "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Avanzar a un hombre desde la formación de apertura. Mantener a otro hombre cerca de su plaza de aterrizaje puede desalentar un salto indiscutible.",
+        "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "El oponente desarrolla un hombre propio. Mira a lo largo de las líneas de captura antes de dejar una pieza expuesta.",
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Mueve a otro hombre hacia adelante en lugar de apresurar a uno solo. Tan pronto como una captura se vuelve obligatoria puede cambiar qué pieza se permite mover."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5482,7 +5494,11 @@
       "game_ui_rules": "Choisissez une pièce marquée, puis une case en surbrillance. Un point indique un déplacement et × un saut. Si une prise est obligatoire, seuls les parcours qui prennent le plus de pièces sont proposés. Suivez les sauts dans l’ordre. Le coup est envoyé à la dernière case. ◆ indique une dame volante.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée.",
+        "You win when the other side has no pieces left or no legal move.": "Vous gagnez quand l'autre camp n'a plus de pièces ou plus de coup légal.",
+        "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Préconiser un homme de la formation d'ouverture. Garder un autre homme près de sa place d'atterrissage peut décourager un saut incontesté.",
+        "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "L'adversaire développe un homme à lui. Regardez le long des lignes de capture avant de laisser une pièce exposée.",
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Déplacer un autre homme en avant au lieu de précipiter un seul. Dès qu'une capture devient obligatoire, il peut changer la pièce qui est autorisée à se déplacer."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5520,7 +5536,11 @@
       "game_ui_rules": "चिह्नित मोहरा चुनें, फिर चमकते खाने पर टैप करें। बिंदु सामान्य चाल और × छलाँग दिखाता है। जब मोहरा लेना ज़रूरी हो, तभी वे रास्ते दिखते हैं जिनसे सबसे ज़्यादा मोहरे लिए जा सकते हैं। हर छलाँग क्रम से चुनें। आखिरी खाने पर चाल भेजी जाती है। ◆ लंबी चाल वाले राजा का निशान है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।",
+        "You win when the other side has no pieces left or no legal move.": "आप तब जीतते हैं जब दूसरे दल के पास न मोहरे बचें न वैध चाल।",
+        "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "एक इंसान को नयी दिशा से पहले की ओर ले जा सकती है ।",
+        "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "विरोधी अपने ही पुरुष को विकसित करता है ।",
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "जैसे ही एक कैप्चर अनिवार्य हो जाता है, यह उस टुकड़े को बदल सकता है जिसे चलने की अनुमति दी जाती है ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5558,7 +5578,11 @@
       "game_ui_rules": "Escolha uma peça marcada e toque numa casa destacada. Um ponto indica um movimento e × um salto. Se a captura for obrigatória, só aparecem os trajetos que capturam mais peças. Siga os saltos em ordem. A jogada é enviada no último destino. ◆ indica uma dama voadora.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila."
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila.",
+        "You win when the other side has no pieces left or no legal move.": "Vence quando o outro lado ficar sem peças ou sem jogada legal.",
+        "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Avançar um homem da formação inicial, mantendo outro homem perto da praça de aterragem, pode desencorajar um salto incontestável.",
+        "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "O oponente desenvolve um homem deles. Olhe ao longo das linhas de captura antes de deixar uma peça exposta.",
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Mova outro homem para a frente em vez de correr sozinho. Assim que uma captura torna-se obrigatória, pode mudar qual peça é permitida para se mover."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5596,7 +5620,11 @@
       "game_ui_rules": "选择有标记的棋子，再点击高亮的落点。圆点表示普通移动，× 表示跳跃。必须吃子时，只会显示吃子最多的路线。按顺序选择每次跳跃的落点，最后一步会自动提交。◆ 表示飞王。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。"
+        "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。",
+        "You win when the other side has no pieces left or no legal move.": "当对方无子或无合法走法时你获胜。",
+        "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "将另一个人留在降落广场附近 可能会阻止无争议的跳跃",
+        "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "对手开发出一个自己人, 沿着抓捕线看, 然后留下一块暴露的碎片。",
+        "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "将另一个人移到前面, 而不是只匆忙地推着一个人。 一旦抓捕成为强制措施, 它就可以改变哪个片段可以移动 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5628,5 +5656,39 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-canadian_checkers"
+  "game_addition_request_id_and_secret": "unpublished-example-canadian_checkers",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "You win when the other side has no pieces left or no legal move."
+      },
+      {
+        "text": "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.",
+        "move": {
+          "path": [
+            84,
+            73
+          ]
+        }
+      },
+      {
+        "text": "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.",
+        "move": {
+          "path": [
+            57,
+            70
+          ]
+        }
+      },
+      {
+        "text": "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.",
+        "move": {
+          "path": [
+            88,
+            77
+          ]
+        }
+      }
+    ]
+  }
 }

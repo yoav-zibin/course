@@ -13201,7 +13201,18 @@
       "game_ui_rules": "Toca un témpano resaltado para colocar. Para deslizarte, toca el pingüino y luego un destino resaltado.",
       "tutorial_strings": {
         "Place two penguins per player on one-fish floes. Slide in a straight line over open ice. The floe you leave disappears and adds its fish to your score. When no slides remain, collect the fish under your penguins. Most fish wins.": "Coloca dos pingüinos por jugador en témpanos con un pez. Deslízalos en línea recta por hielo libre. El témpano que abandonas desaparece y sumas sus peces. Cuando ya no hay movimientos, recoge los peces bajo tus pingüinos. Gana quien reúne más peces.",
-        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "Toca un témpano resaltado para colocar. Para deslizarte, toca el pingüino y luego un destino resaltado."
+        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "Toca un témpano resaltado para colocar. Para deslizarte, toca el pingüino y luego un destino resaltado.",
+        "Collect the most fish before the ice breaks up. Your opening penguins must start on one-fish floes.": "Recoger la mayoría de los peces antes de que el hielo se rompe. Sus pingüinos de apertura debe comenzar en un pez flota.",
+        "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Colocar un pingüino en el floe veinticuatro. Abrir caminos rectos importa porque un pingüino no puede saltar un hueco u otro pingüino.",
+        "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "El siguiente jugador toma otro pez flota. Ocuparlo también bloquea viajar a través de ese espacio.",
+        "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "El tercer jugador elige un flore de salida diferente. Mira el pez accesible de él, no sólo el único pez debajo.",
+        "The fourth player places a penguin. Everyone now has a starting position, but placement is not over.": "El cuarto jugador coloca un pingüino. Todos ahora tienen una posición de partida, pero la colocación no ha terminado.",
+        "Give the first player a second penguin. Two starting lanes give more options if one is cut off.": "Dale al primer jugador un segundo pingüino. Dos carriles de salida dan más opciones si uno está cortado.",
+        "The second player places again. Nearby occupied tiles narrow the lines a penguin can follow.": "El segundo jugador vuelve a colocar. Las baldosas cercanas a las líneas que un pingüino puede seguir.",
+        "Place the third player's second penguin. It can work in a different part of the ice from its partner.": "Coloca el segundo pingüino del tercer jugador. Puede trabajar en una parte diferente del hielo de su pareja.",
+        "The fourth player places the final penguin. Movement now begins.": "El cuarto jugador coloca el pingüino final. Movimiento ahora comienza.",
+        "Slide from floe twenty-four to twenty-six. The player collects the fish from the starting floe, which disappears behind the penguin.": "Desliza del flotador veinticuatro a veintiséis. El jugador recoge los peces del flotador inicial, que desaparece detrás del pingüino.",
+        "The next player also slides and scores one fish. The newly open water changes the routes for every later move.": "El siguiente jugador también se desliza y anota un pez. El nuevo agua abierta cambia las rutas para cada movimiento posterior."
       },
       "client_strings": {
         "server_unknown_player": "Jugada no válida",
@@ -13242,7 +13253,18 @@
       "game_ui_rules": "Touchez une case surlignée pour placer un manchot. Pour glisser, touchez le manchot puis une destination surlignée.",
       "tutorial_strings": {
         "Place two penguins per player on one-fish floes. Slide in a straight line over open ice. The floe you leave disappears and adds its fish to your score. When no slides remain, collect the fish under your penguins. Most fish wins.": "Placez deux manchots par joueur sur des cases à un poisson. Glissez en ligne droite sur la glace libre, puis prenez les poissons de la case quittée. À la fin, comptez aussi les poissons sous vos manchots. Le meilleur score gagne.",
-        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "Touchez une case surlignée pour placer un manchot. Pour glisser, touchez le manchot puis une destination surlignée."
+        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "Touchez une case surlignée pour placer un manchot. Pour glisser, touchez le manchot puis une destination surlignée.",
+        "Collect the most fish before the ice breaks up. Your opening penguins must start on one-fish floes.": "Recueillez le plus de poissons avant que la glace ne se brise. Vos pingouins d'ouverture doivent commencer sur des flocons d'un poisson.",
+        "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Placez un pingouin sur la banquise vingt-quatre. Ouvrez les sentiers droits comptent parce qu'un pingouin ne peut sauter un trou ou un autre pingouin.",
+        "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "Le joueur suivant prend une autre floe à un poisson. Occupant lui aussi bloque les déplacements dans cet espace.",
+        "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "Le troisième joueur choisit une floe de départ différente. Regardez le poisson accessible à partir de lui, pas seulement le seul poisson en dessous.",
+        "The fourth player places a penguin. Everyone now has a starting position, but placement is not over.": "Le quatrième joueur place un pingouin. Tout le monde a maintenant une position de départ, mais le placement n'est pas terminé.",
+        "Give the first player a second penguin. Two starting lanes give more options if one is cut off.": "Donnez au premier joueur un deuxième pingouin. Deux voies de départ donnent plus d'options si on est coupé.",
+        "The second player places again. Nearby occupied tiles narrow the lines a penguin can follow.": "Le deuxième joueur place à nouveau. A proximité des tuiles occupées rétrécissent les lignes qu'un pingouin peut suivre.",
+        "Place the third player's second penguin. It can work in a different part of the ice from its partner.": "Placez le deuxième pingouin du troisième joueur. Il peut travailler dans une partie différente de la glace de son partenaire.",
+        "The fourth player places the final penguin. Movement now begins.": "Le quatrième joueur place le dernier pingouin. Le mouvement commence maintenant.",
+        "Slide from floe twenty-four to twenty-six. The player collects the fish from the starting floe, which disappears behind the penguin.": "Glissez de la floe vingt-quatre à vingt-six. Le joueur recueille le poisson de la floe de départ, qui disparaît derrière le pingouin.",
+        "The next player also slides and scores one fish. The newly open water changes the routes for every later move.": "Le joueur suivant glisse également et marque un poisson. L'eau nouvellement ouverte change les routes pour chaque mouvement ultérieur."
       },
       "client_strings": {
         "server_unknown_player": "Coup illégal",
@@ -13283,7 +13305,18 @@
       "game_ui_rules": "Tippe zum Setzen auf eine markierte Scholle. Tippe zum Ziehen auf den Pinguin und dann auf ein markiertes Ziel.",
       "tutorial_strings": {
         "Place two penguins per player on one-fish floes. Slide in a straight line over open ice. The floe you leave disappears and adds its fish to your score. When no slides remain, collect the fish under your penguins. Most fish wins.": "Setze zwei Pinguine pro Spieler auf Schollen mit einem Fisch. Ziehe gerade über freie Schollen und sammle die Fische der verlassenen Scholle. Am Ende zählen auch Fische unter deinen Pinguinen. Die meisten Fische gewinnen.",
-        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "Tippe zum Setzen auf eine markierte Scholle. Tippe zum Ziehen auf den Pinguin und dann auf ein markiertes Ziel."
+        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "Tippe zum Setzen auf eine markierte Scholle. Tippe zum Ziehen auf den Pinguin und dann auf ein markiertes Ziel.",
+        "Collect the most fish before the ice breaks up. Your opening penguins must start on one-fish floes.": "Sammeln Sie die meisten Fische, bevor das Eis bricht. Ihre Eröffnung Pinguine müssen auf einem Fisch Scholle beginnen.",
+        "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Legen Sie einen Pinguin auf die Floh vierundzwanzig. Offene gerade Wege Materie, weil ein Pinguin kann nicht springen eine Lücke oder einen anderen Pinguin.",
+        "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "Der nächste Spieler nimmt einen anderen Ein-Fisch-Floh. Besetzen es auch Blöcke Reise durch diesen Raum.",
+        "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "Der dritte Spieler wählt eine andere Startscholle. Schauen Sie sich die Fische aus, die erreichbar sind, nicht nur die einzelnen Fische darunter.",
+        "The fourth player places a penguin. Everyone now has a starting position, but placement is not over.": "Der vierte Spieler platziert einen Pinguin. Jeder hat jetzt eine Startposition, aber die Platzierung ist noch nicht vorbei.",
+        "Give the first player a second penguin. Two starting lanes give more options if one is cut off.": "Geben Sie dem ersten Spieler einen zweiten Pinguin. Zwei Startspuren geben mehr Optionen, wenn man abgeschnitten ist.",
+        "The second player places again. Nearby occupied tiles narrow the lines a penguin can follow.": "Der zweite Spieler Plätze wieder. In der Nähe belegten Fliesen verengen die Linien ein Pinguin folgen kann.",
+        "Place the third player's second penguin. It can work in a different part of the ice from its partner.": "Platzieren Sie den zweiten Pinguin des dritten Spielers. Er kann in einem anderen Teil des Eises von seinem Partner arbeiten.",
+        "The fourth player places the final penguin. Movement now begins.": "Der vierte Spieler platziert den letzten Pinguin. Bewegung beginnt jetzt.",
+        "Slide from floe twenty-four to twenty-six. The player collects the fish from the starting floe, which disappears behind the penguin.": "Rutschen Sie von der Floh vierundzwanzig bis sechsundzwanzig. Der Spieler sammelt die Fische von der Startscholle, die hinter dem Pinguin verschwindet.",
+        "The next player also slides and scores one fish. The newly open water changes the routes for every later move.": "Der nächste Spieler rutscht auch und punktet einen Fisch. Das neu geöffnete Wasser ändert die Routen für jeden späteren Zug."
       },
       "client_strings": {
         "server_unknown_player": "Ungültiger Zug",
@@ -13324,7 +13357,18 @@
       "game_ui_rules": "Toque numa placa destacada para colocar. Para deslizar, toque no pinguim e depois num destino destacado.",
       "tutorial_strings": {
         "Place two penguins per player on one-fish floes. Slide in a straight line over open ice. The floe you leave disappears and adds its fish to your score. When no slides remain, collect the fish under your penguins. Most fish wins.": "Coloque dois pinguins por jogador em placas com um peixe. Deslize em linha reta por gelo livre e recolha os peixes da placa abandonada. No fim, recolha os peixes sob seus pinguins. Ganha quem tiver mais peixes.",
-        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "Toque numa placa destacada para colocar. Para deslizar, toque no pinguim e depois num destino destacado."
+        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "Toque numa placa destacada para colocar. Para deslizar, toque no pinguim e depois num destino destacado.",
+        "Collect the most fish before the ice breaks up. Your opening penguins must start on one-fish floes.": "Recolha a maioria dos peixes antes do gelo se rompe. Seus pinguins de abertura devem começar em floes de um peixe.",
+        "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Coloque um pinguim no floe vinte e quatro. Abra caminhos retos importa porque um pinguim não pode saltar uma brecha ou outro pinguim.",
+        "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "O próximo jogador leva outro floe de um peixe. Ocupando-o também bloqueia a viagem através daquele espaço.",
+        "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "O terceiro jogador escolhe um floe de partida diferente. Olhe para o peixe alcançable a partir dele, não apenas o peixe único por baixo.",
+        "The fourth player places a penguin. Everyone now has a starting position, but placement is not over.": "O quarto jogador coloca um pinguim. Todos agora têm uma posição de partida, mas a colocação não acabou.",
+        "Give the first player a second penguin. Two starting lanes give more options if one is cut off.": "Dê ao primeiro jogador um segundo pinguim. Duas pistas de partida dar mais opções se uma for cortada.",
+        "The second player places again. Nearby occupied tiles narrow the lines a penguin can follow.": "O segundo jogador coloca novamente. Os azulejos ocupados próximos estreitam as linhas que um pinguim pode seguir.",
+        "Place the third player's second penguin. It can work in a different part of the ice from its partner.": "Coloque o segundo pinguim do terceiro jogador. Pode funcionar em uma parte diferente do gelo do seu parceiro.",
+        "The fourth player places the final penguin. Movement now begins.": "O quarto jogador coloca o pinguim final. O movimento começa agora.",
+        "Slide from floe twenty-four to twenty-six. The player collects the fish from the starting floe, which disappears behind the penguin.": "Deslize de floe vinte e quatro para vinte e seis. O jogador coleta o peixe do floe inicial, que desaparece atrás do pinguim.",
+        "The next player also slides and scores one fish. The newly open water changes the routes for every later move.": "O próximo jogador também desliza e marca um peixe. A água aberta muda as rotas para cada movimento posterior."
       },
       "client_strings": {
         "server_unknown_player": "Jogada inválida",
@@ -13365,7 +13409,18 @@
       "game_ui_rules": "点按高亮浮冰放置企鹅。滑动时先点企鹅，再点高亮的目的地。",
       "tutorial_strings": {
         "Place two penguins per player on one-fish floes. Slide in a straight line over open ice. The floe you leave disappears and adds its fish to your score. When no slides remain, collect the fish under your penguins. Most fish wins.": "每人把两只企鹅放在只有一条鱼的浮冰上。沿直线滑过空的浮冰，离开时收走原地的鱼和浮冰。无法继续滑动时，收取企鹅脚下的鱼。鱼最多者获胜。",
-        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "点按高亮浮冰放置企鹅。滑动时先点企鹅，再点高亮的目的地。"
+        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "点按高亮浮冰放置企鹅。滑动时先点企鹅，再点高亮的目的地。",
+        "Collect the most fish before the ice breaks up. Your opening penguins must start on one-fish floes.": "冰雪破裂前收集最多的鱼 开阔企鹅必须从一鱼鱼的鱼开始",
+        "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "将企鹅放在浮雕二十四上。 打开直径物质, 因为企鹅不能跳过一个空隙或另一只企鹅 。",
+        "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "下一个玩家要再吃一条鱼, 占领它也阻止它穿越那个空间。",
+        "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "第三玩家选择了不同的起始浮标。 看看从它可以捕到的鱼, 而不仅仅是下面的单一鱼。",
+        "The fourth player places a penguin. Everyone now has a starting position, but placement is not over.": "第四位玩家设置企鹅。现在每个人都有起始位置,但安置工作还没有结束。",
+        "Give the first player a second penguin. Two starting lanes give more options if one is cut off.": "给第一个玩家第二只企鹅。如果一个被切断,两条起跑道会给更多选项。",
+        "The second player places again. Nearby occupied tiles narrow the lines a penguin can follow.": "第二个玩家再次投放。 近距离的占用牌缩小企鹅可以跟随的线条。",
+        "Place the third player's second penguin. It can work in a different part of the ice from its partner.": "放置第三玩家的第二只企鹅, 它可以在冰面的另一部分工作, 而不是在它的伙伴身上工作。",
+        "The fourth player places the final penguin. Movement now begins.": "第四位玩家将最后一只企鹅投放。 行动现在开始。",
+        "Slide from floe twenty-four to twenty-six. The player collects the fish from the starting floe, which disappears behind the penguin.": "球员从24到26从Floe滑到26。球员从开始的Floe收集鱼, 鱼在企鹅身后消失。",
+        "The next player also slides and scores one fish. The newly open water changes the routes for every later move.": "下一个玩家还滑动并分分到一条鱼。 新的开阔水会改变每次以后移动的路线 。"
       },
       "client_strings": {
         "server_unknown_player": "非法着法",
@@ -13406,7 +13461,18 @@
       "game_ui_rules": "पेंगुइन रखने के लिए चिह्नित बर्फ़ दबाएँ। चलाने के लिए पेंगुइन और फिर चिह्नित स्थान दबाएँ।",
       "tutorial_strings": {
         "Place two penguins per player on one-fish floes. Slide in a straight line over open ice. The floe you leave disappears and adds its fish to your score. When no slides remain, collect the fish under your penguins. Most fish wins.": "हर खिलाड़ी एक मछली वाली बर्फ़ पर दो पेंगुइन रखता है। खाली बर्फ़ पर सीधा चलें और छोड़ी हुई पट्टी की मछलियाँ लें। अंत में पेंगुइनों के नीचे की मछलियाँ भी गिनें। सबसे अधिक मछलियाँ पाने वाला जीतता है।",
-        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "पेंगुइन रखने के लिए चिह्नित बर्फ़ दबाएँ। चलाने के लिए पेंगुइन और फिर चिह्नित स्थान दबाएँ।"
+        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "पेंगुइन रखने के लिए चिह्नित बर्फ़ दबाएँ। चलाने के लिए पेंगुइन और फिर चिह्नित स्थान दबाएँ।",
+        "Collect the most fish before the ice breaks up. Your opening penguins must start on one-fish floes.": "बर्फ तोड़ने से पहले सबसे मछली को इकट्ठा कीजिए. आपकी खोलने वाली पेन्स एक मछली के पानी पर शुरू होना चाहिए.",
+        "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Fooaaa-चार पर एक कलम रखें. सीधे पथ खोलें क्योंकि एक पेनिन एक छेद या एक अन्य कलम कूद नहीं सकता.",
+        "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "अगले खिलाड़ी एक और मछली के पानी में लेता है. यह कि अंतरिक्ष से यात्रा भी.",
+        "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "तीसरे खिलाड़ी एक अलग शुरुआत के लिए चुनता है ।",
+        "The fourth player places a penguin. Everyone now has a starting position, but placement is not over.": "चौथे खिलाड़ी ने पेनिन को एक पेनिन बनाया है ।",
+        "Give the first player a second penguin. Two starting lanes give more options if one is cut off.": "पहला खिलाड़ी दूसरी पेनिन दे. दो शुरू के वाहनों को और अधिक विकल्प देते हैं यदि एक कट जाता है.",
+        "The second player places again. Nearby occupied tiles narrow the lines a penguin can follow.": "दूसरे खिलाड़ी फिर से स्थान बनाते हैं ।",
+        "Place the third player's second penguin. It can work in a different part of the ice from its partner.": "तीसरी खिलाड़ी के द्वितीय पेनिन को रखें. यह अपने साथी से बर्फ के अलग हिस्से में काम कर सकते हैं.",
+        "The fourth player places the final penguin. Movement now begins.": "चौथा खिलाड़ी अंतिम पेनिन को जगह देता है. चाल अब शुरू होती है.",
+        "Slide from floe twenty-four to twenty-six. The player collects the fish from the starting floe, which disappears behind the penguin.": "Fooooak से चौबीस तक स्लाइड. खिलाड़ी मछलियों को शुरू से शुरू करते हुए oooe से इकट्ठा करता है, जो पेन के पीछे गायब है.",
+        "The next player also slides and scores one fish. The newly open water changes the routes for every later move.": "अगले खिलाड़ी स्लाइडों और संख्या में स्लाइडों की संख्या भी बढ़ती है ।"
       },
       "client_strings": {
         "server_unknown_player": "अमान्य चाल",
@@ -13447,7 +13513,18 @@
       "game_ui_rules": "اضغط على قطعة مضاءة لوضع بطريق. للتحرك اضغط على البطريق ثم على وجهة مضاءة.",
       "tutorial_strings": {
         "Place two penguins per player on one-fish floes. Slide in a straight line over open ice. The floe you leave disappears and adds its fish to your score. When no slides remain, collect the fish under your penguins. Most fish wins.": "ضع بطريقين لكل لاعب على قطع جليد تحمل سمكة واحدة. تحرك بخط مستقيم على الجليد الخالي واجمع سمك القطعة التي غادرتها. في النهاية اجمع السمك تحت بطاريقك. يفوز من يجمع أكبر عدد.",
-        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "اضغط على قطعة مضاءة لوضع بطريق. للتحرك اضغط على البطريق ثم على وجهة مضاءة."
+        "Tap a highlighted floe to place a penguin. To slide, tap your penguin and then a highlighted destination.": "اضغط على قطعة مضاءة لوضع بطريق. للتحرك اضغط على البطريق ثم على وجهة مضاءة.",
+        "Collect the most fish before the ice breaks up. Your opening penguins must start on one-fish floes.": "اجمعي أكبر كمية من السمك قبل أن ينهار الجليد، يجب أن تبدأ طيور البطريق في فتحة السمكة الواحدة.",
+        "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "ضع بطريق على الطفو أربعة وعشرين. فتح مسارات مستقيمة المسألة لأن البطريق لا يمكن القفز فجوة أو بطريق آخر.",
+        "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "اللاعب التالي يأخذ طوف سمكة واحدة أخرى. احتلالها يمنع أيضا السفر عبر هذا الفضاء.",
+        "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "يختار اللاعب الثالث طوفًا مختلفًا. انظر إلى الأسماك التي يمكن الوصول إليها منها ، وليس فقط الأسماك الفردية تحتها.",
+        "The fourth player places a penguin. Everyone now has a starting position, but placement is not over.": "اللاعب الرابع يضع بطريق. كل شخص لديه الآن موقف البداية ، ولكن التنسيب لم ينته بعد.",
+        "Give the first player a second penguin. Two starting lanes give more options if one is cut off.": "إعطاء أول لاعب بطريق الثاني. اثنين من الممرات بدءا تعطي المزيد من الخيارات إذا تم قطع واحد.",
+        "The second player places again. Nearby occupied tiles narrow the lines a penguin can follow.": "اللاعب الثاني يضع مرة أخرى. البلاط المحتلة القريبة تضييق الخطوط التي يمكن أن يتبعها البطريق.",
+        "Place the third player's second penguin. It can work in a different part of the ice from its partner.": "ضع البطريق الثاني للاعب الثالث. يمكن أن تعمل في جزء مختلف من الجليد من شريكها.",
+        "The fourth player places the final penguin. Movement now begins.": "اللاعب الرابع يضع البطريق الأخير. تبدأ الحركة الآن.",
+        "Slide from floe twenty-four to twenty-six. The player collects the fish from the starting floe, which disappears behind the penguin.": "الشريحة من الطوف أربعة وعشرين إلى ستة وعشرين. يجمع اللاعب الأسماك من الطوف الأول ، الذي يختفي خلف البطريق.",
+        "The next player also slides and scores one fish. The newly open water changes the routes for every later move.": "اللاعب التالي ينزلق أيضا ويسجل سمكة واحدة. المياه المفتوحة حديثا تغير الطرق لكل خطوة لاحقة."
       },
       "client_strings": {
         "server_unknown_player": "نقلة غير صالحة",
@@ -13481,5 +13558,84 @@
         "penguin": "بطريق {name} على القطعة {floe} · {fish} سمك"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect the most fish before the ice breaks up. Your opening penguins must start on one-fish floes."
+      },
+      {
+        "text": "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.",
+        "move": {
+          "kind": "place",
+          "id": 23
+        }
+      },
+      {
+        "text": "The next player takes another one-fish floe. Occupying it also blocks travel through that space.",
+        "move": {
+          "kind": "place",
+          "id": 48
+        }
+      },
+      {
+        "text": "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.",
+        "move": {
+          "kind": "place",
+          "id": 33
+        }
+      },
+      {
+        "text": "The fourth player places a penguin. Everyone now has a starting position, but placement is not over.",
+        "move": {
+          "kind": "place",
+          "id": 35
+        }
+      },
+      {
+        "text": "Give the first player a second penguin. Two starting lanes give more options if one is cut off.",
+        "move": {
+          "kind": "place",
+          "id": 9
+        }
+      },
+      {
+        "text": "The second player places again. Nearby occupied tiles narrow the lines a penguin can follow.",
+        "move": {
+          "kind": "place",
+          "id": 46
+        }
+      },
+      {
+        "text": "Place the third player's second penguin. It can work in a different part of the ice from its partner.",
+        "move": {
+          "kind": "place",
+          "id": 20
+        }
+      },
+      {
+        "text": "The fourth player places the final penguin. Movement now begins.",
+        "move": {
+          "kind": "place",
+          "id": 51
+        }
+      },
+      {
+        "text": "Slide from floe twenty-four to twenty-six. The player collects the fish from the starting floe, which disappears behind the penguin.",
+        "move": {
+          "kind": "move",
+          "from": 23,
+          "to": 25
+        }
+      },
+      {
+        "text": "The next player also slides and scores one fish. The newly open water changes the routes for every later move.",
+        "move": {
+          "kind": "move",
+          "from": 48,
+          "to": 49
+        }
+      }
+    ]
   }
 }

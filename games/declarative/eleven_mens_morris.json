@@ -2889,7 +2889,11 @@
         "How to play": "Cómo jugar",
         "The board is three squares joined by side spokes and corner diagonals. White moves first; take turns placing your 11 men on empty points.": "El tablero son tres cuadrados unidos por radios laterales y diagonales de esquina. Las blancas mueven primero; colocad por turnos vuestros 11 hombres en puntos vacíos.",
         "Once all your men are placed, slide one man per turn along a line to an adjacent empty point — there is no flying, even with three men left. Form a mill of three men on one line to remove one of your opponent's men; a man in a mill is safe unless all of their men are in mills.": "Cuando todos tus hombres estén colocados, desliza un hombre por turno a lo largo de una línea hasta un punto vacío adyacente: no se puede volar, ni siquiera con tres hombres. Forma un molino de tres hombres en una línea para retirar un hombre de tu oponente; un hombre dentro de un molino está a salvo, salvo que todos sus hombres estén en molinos.",
-        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "Gana reduciendo a tu oponente a dos hombres o bloqueando todos sus hombres para que no puedan moverse. Si pasan 400 jugadas sin ganador, la partida es tablas."
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "Gana reduciendo a tu oponente a dos hombres o bloqueando todos sus hombres para que no puedan moverse. Si pasan 400 jugadas sin ganador, la partida es tablas.",
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "Gana reduciendo a tu oponente a dos hombres o bloqueando todos sus hombres para que no puedan moverse.",
+        "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Colocar en F2. Reclamar un punto vacío para empezar a construir hacia una línea de tres. Observe que otros puntos se encuentran en la misma línea marcada.",
+        "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Colocar en D2. El oponente elige un punto diferente. Cada punto ocupado es un lugar menos para su propia línea.",
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Colocar en E3. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto."
       },
       "client_strings": {
         "title": "Morris de once hombres",
@@ -2971,7 +2975,11 @@
         "How to play": "Comment jouer",
         "The board is three squares joined by side spokes and corner diagonals. White moves first; take turns placing your 11 men on empty points.": "Le plateau est formé de trois carrés reliés par des rayons latéraux et des diagonales de coin. Les Blancs commencent ; placez à tour de rôle vos 11 hommes sur des points vides.",
         "Once all your men are placed, slide one man per turn along a line to an adjacent empty point — there is no flying, even with three men left. Form a mill of three men on one line to remove one of your opponent's men; a man in a mill is safe unless all of their men are in mills.": "Quand tous vos hommes sont placés, faites glisser un homme par tour le long d'une ligne vers un point vide adjacent — aucun vol, même avec trois hommes restants. Formez un moulin de trois hommes sur une ligne pour retirer un homme adverse ; un homme dans un moulin est protégé, sauf si tous leurs hommes sont dans des moulins.",
-        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "Gagnez en réduisant votre adversaire à deux hommes ou en bloquant tous ses hommes pour qu'ils ne puissent plus bouger. Si 400 coups passent sans vainqueur, la partie est nulle."
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "Gagnez en réduisant votre adversaire à deux hommes ou en bloquant tous ses hommes pour qu'ils ne puissent plus bouger. Si 400 coups passent sans vainqueur, la partie est nulle.",
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "Gagnez en réduisant votre adversaire à deux hommes ou en bloquant tous ses hommes pour qu'ils ne puissent plus bouger.",
+        "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Poser en F2. Déclarez un point vide pour commencer à construire vers une ligne de trois. Notez quels autres points se trouvent sur la même ligne marquée.",
+        "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Poser en D2. L'adversaire choisit un point différent. Chaque point occupé est un endroit de moins pour votre propre ligne.",
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Poser en E3. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point."
       },
       "client_strings": {
         "title": "Moulin à onze hommes",
@@ -3053,7 +3061,11 @@
         "How to play": "So wird gespielt",
         "The board is three squares joined by side spokes and corner diagonals. White moves first; take turns placing your 11 men on empty points.": "Das Brett besteht aus drei Quadraten, die durch Seitenspeichen und Eckdiagonalen verbunden sind. Weiß beginnt; setzt eure 11 Steine abwechselnd auf leere Punkte.",
         "Once all your men are placed, slide one man per turn along a line to an adjacent empty point — there is no flying, even with three men left. Form a mill of three men on one line to remove one of your opponent's men; a man in a mill is safe unless all of their men are in mills.": "Wenn alle deine Steine gesetzt sind, ziehe pro Zug einen Stein entlang einer Linie auf einen benachbarten leeren Punkt — es gibt kein Springen, auch nicht mit nur noch drei Steinen. Bilde eine Mühle aus drei Steinen auf einer Linie, um einen gegnerischen Stein zu entfernen; ein Stein in einer Mühle ist sicher, es sei denn, alle gegnerischen Steine stehen in Mühlen.",
-        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "Gewinne, indem du deinen Gegner auf zwei Steine reduzierst oder alle seine Steine so blockierst, dass sie nicht ziehen können. Nach 400 Zügen ohne Sieger ist das Spiel unentschieden."
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "Gewinne, indem du deinen Gegner auf zwei Steine reduzierst oder alle seine Steine so blockierst, dass sie nicht ziehen können. Nach 400 Zügen ohne Sieger ist das Spiel unentschieden.",
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "Gewinne, indem du deinen Gegner auf zwei Steine reduzierst oder alle seine Steine so blockierst, dass sie nicht ziehen können.",
+        "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Auf F2 setzen. Beanspruchen Sie einen leeren Punkt, um zu beginnen, in Richtung einer Linie von drei zu bauen.",
+        "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Auf D2 setzen. Der Gegner wählt einen anderen Punkt. Jeder belegte Punkt ist ein weniger Platz für Ihre eigene Linie.",
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf E3 setzen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen."
       },
       "client_strings": {
         "title": "Elf-Männer-Mühle",
@@ -3135,7 +3147,11 @@
         "How to play": "Como jogar",
         "The board is three squares joined by side spokes and corner diagonals. White moves first; take turns placing your 11 men on empty points.": "O tabuleiro são três quadrados ligados por raios laterais e diagonais de canto. As brancas jogam primeiro; coloquem, por turnos, as vossas 11 peças em pontos vazios.",
         "Once all your men are placed, slide one man per turn along a line to an adjacent empty point — there is no flying, even with three men left. Form a mill of three men on one line to remove one of your opponent's men; a man in a mill is safe unless all of their men are in mills.": "Quando todas as suas peças estiverem colocadas, deslize uma peça por turno ao longo de uma linha até um ponto vazio adjacente — não é permitido voar, mesmo com três peças. Forme um moinho de três peças numa linha para remover uma peça do oponente; uma peça dentro de um moinho está segura, a menos que todas as peças dele estejam em moinhos.",
-        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "Vença reduzindo o seu oponente a duas peças ou bloqueando todas as peças dele para que não possam mover-se. Se passarem 400 jogadas sem vencedor, o jogo é um empate."
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "Vença reduzindo o seu oponente a duas peças ou bloqueando todas as peças dele para que não possam mover-se. Se passarem 400 jogadas sem vencedor, o jogo é um empate.",
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "Vença reduzindo o seu oponente a duas peças ou bloqueando todas as peças dele para que não possam mover-se.",
+        "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Colocar em F2. Reclamar um ponto vazio para começar a construir em direção a uma linha de três. Note quais outros pontos estão na mesma linha marcada.",
+        "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Colocar em D2. O oponente escolhe um ponto diferente. Cada ponto ocupado é um lugar menos para a sua própria linha.",
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Colocar em E3. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto."
       },
       "client_strings": {
         "title": "Moinho de Onze Homens",
@@ -3217,7 +3233,11 @@
         "How to play": "玩法",
         "The board is three squares joined by side spokes and corner diagonals. White moves first; take turns placing your 11 men on empty points.": "棋盘由三个正方形组成，以边上的辐线和角上的斜线相连。白方先行；双方轮流把自己的 11 枚棋子放到空点上。",
         "Once all your men are placed, slide one man per turn along a line to an adjacent empty point — there is no flying, even with three men left. Form a mill of three men on one line to remove one of your opponent's men; a man in a mill is safe unless all of their men are in mills.": "当你的棋子全部放完后，每回合沿一条线把一枚棋子滑到相邻的空点——即使只剩三枚棋子也不能飞。沿一条线连成三子（三连）即可提掉对方一枚棋子；处于三连中的棋子是安全的，除非对方所有棋子都在三连中。",
-        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "把对方减少到只剩两枚棋子，或堵住对方所有棋子使其无法移动，即可获胜。如果 400 步后仍无胜者，则为平局。"
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "把对方减少到只剩两枚棋子，或堵住对方所有棋子使其无法移动，即可获胜。如果 400 步后仍无胜者，则为平局。",
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "把对方减少到只剩两枚棋子，或堵住对方所有棋子使其无法移动，即可获胜。",
+        "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "落在 F2. 要求空点以开始向三线的线建起。 注意同一条标志线上还有其他点 。",
+        "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "落在 D2. 对手选择不同的点。 每个占用点是您自己行的少一个位置 。",
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "落在 E3. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。"
       },
       "client_strings": {
         "title": "十一子棋",
@@ -3299,7 +3319,11 @@
         "How to play": "कैसे खेलें",
         "The board is three squares joined by side spokes and corner diagonals. White moves first; take turns placing your 11 men on empty points.": "बोर्ड तीन वर्गों से बना है जो किनारों की रेखाओं और कोनों की तिरछी रेखाओं से जुड़े हैं। सफ़ेद पहले चलता है; बारी-बारी से अपने 11 मोहरे खाली बिंदुओं पर रखें।",
         "Once all your men are placed, slide one man per turn along a line to an adjacent empty point — there is no flying, even with three men left. Form a mill of three men on one line to remove one of your opponent's men; a man in a mill is safe unless all of their men are in mills.": "जब आपके सारे मोहरे रखे जा चुके हों, तो हर बारी एक मोहरे को किसी रेखा के साथ साथ वाले खाली बिंदु पर सरकाएँ — उड़ान नहीं है, तीन मोहरे बचने पर भी नहीं। एक रेखा पर तीन मोहरों की मिल बनाएँ और प्रतिद्वंद्वी का एक मोहरा हटाएँ; मिल के अंदर का मोहरा सुरक्षित है, जब तक कि उनके सारे मोहरे मिलों में न हों।",
-        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "अपने प्रतिद्वंद्वी को दो मोहरों तक घटाकर या उसके सारे मोहरे रोककर जीतें ताकि वे चल न सकें। यदि 400 चालों के बाद कोई विजेता न हो, तो खेल ड्रॉ होता है।"
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "अपने प्रतिद्वंद्वी को दो मोहरों तक घटाकर या उसके सारे मोहरे रोककर जीतें ताकि वे चल न सकें। यदि 400 चालों के बाद कोई विजेता न हो, तो खेल ड्रॉ होता है।",
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "अपने प्रतिद्वंद्वी को दो मोहरों तक घटाकर या उसके सारे मोहरे रोककर जीतें ताकि वे चल न सकें।",
+        "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "F2 पर रखें. ध्यान दीजिए कि दूसरी बातें एक ही रेखा पर आधारित हैं ।",
+        "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "D2 पर रखें. विरोधी एक अलग बिन्दु चुनता है. हर व्यस्त बिंदु आपके अपने लाइन के लिए कम जगह है.",
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "E3 पर रखें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें."
       },
       "client_strings": {
         "title": "ग्यारह मोहरों वाला मॉरिस",
@@ -3381,7 +3405,11 @@
         "How to play": "كيفية اللعب",
         "The board is three squares joined by side spokes and corner diagonals. White moves first; take turns placing your 11 men on empty points.": "اللوحة عبارة عن ثلاثة مربعات متصلة بخطوط جانبية وقطريات في الزوايا. يبدأ الأبيض؛ ضعوا بالتناوب قطعكم الـ11 على نقاط فارغة.",
         "Once all your men are placed, slide one man per turn along a line to an adjacent empty point — there is no flying, even with three men left. Form a mill of three men on one line to remove one of your opponent's men; a man in a mill is safe unless all of their men are in mills.": "عندما توضع كل قطعك، حرّك قطعة واحدة في كل دور على طول خط إلى نقطة فارغة مجاورة — لا يوجد طيران، حتى مع بقاء ثلاث قطع. شكّل طاحونة من ثلاث قطع على خط واحد لإزالة قطعة من قطع الخصم؛ القطعة داخل الطاحونة آمنة ما لم تكن كل قطع الخصم في طواحين.",
-        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "افوز بتقليص خصمك إلى قطعتين أو بحصار كل قطعه بحيث لا يستطيع الحركة. إذا مرت 400 حركة دون فائز، تنتهي اللعبة بالتعادل."
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move. If 400 moves pass with no winner, the game is a draw.": "افوز بتقليص خصمك إلى قطعتين أو بحصار كل قطعه بحيث لا يستطيع الحركة. إذا مرت 400 حركة دون فائز، تنتهي اللعبة بالتعادل.",
+        "Win by reducing your opponent to two men or by blocking all of their men so they cannot move.": "افوز بتقليص خصمك إلى قطعتين أو بحصار كل قطعه بحيث لا يستطيع الحركة.",
+        "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "ضعها على F2. إطلب نقطة فارغة للبدء بالبناء نحو خط من ثلاثة. لاحظ أي نقاط أخرى تقع على نفس الخط المحدد.",
+        "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "ضعها على D2. يختار الخصم نقطة مختلفة. كل نقطة محتلة هي مكان أقل لخطك الخاص.",
+        "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "ضعها على E3. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة."
       },
       "client_strings": {
         "title": "موريس الأحد عشر رجلاً",
@@ -3643,5 +3671,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-eleven_mens_morris"
+  "game_addition_request_id_and_secret": "unpublished-example-eleven_mens_morris",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win by reducing your opponent to two men or by blocking all of their men so they cannot move."
+      },
+      {
+        "text": "Place on F2. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.",
+        "move": {
+          "to": 12
+        }
+      },
+      {
+        "text": "Place on D2. The opponent chooses a different point. Every occupied point is one fewer place for your own line.",
+        "move": {
+          "to": 13
+        }
+      },
+      {
+        "text": "Place on E3. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.",
+        "move": {
+          "to": 20
+        }
+      }
+    ]
+  }
 }

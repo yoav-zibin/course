@@ -4356,7 +4356,11 @@
       "game_ui_rules": "اضغط على قطعة عليها علامة ثم على مربع عليه علامة، أو اسحب القطعة إلى وجهتها. إذا أمكن الأخذ فهو إلزامي. عند الترقية اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "تخلّص من كل قطعك أو اترك نفسك دون نقلة قانونية. إذا أمكنك الأسر، فعليك أن تأسر."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "تخلّص من كل قطعك أو اترك نفسك دون نقلة قانونية. إذا أمكنك الأسر، فعليك أن تأسر.",
+        "Be the first to lose all your pieces or run out of legal moves. Every available capture is compulsory.": "كن أول من يفقد كل ما تبذلونه من القطع أو ينفد من التحركات القانونية. كل القبض المتاحة إلزامي.",
+        "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "اللاعب 1 · بيدق للأبيض على e2 → انتقل إلى e4\nيتقدم الأبيض إلى e4 ، مما يخلق خطًا قطريًا للهجوم في المركز.",
+        "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "اللاعب 2 · بيدق للأسود على d7 → انتقل إلى d5\nالأسود يضع د-الثعبان على هذا قطري. في فقدان الشطرنج قطعة عرضت يمكن أن يكون ميزة.",
+        "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "اللاعب 1 · بيدق للأبيض على e4 → خذ على d5\nالأبيض يجب أن يلتقط على d5. الأسود قد تخلص من بيدق والأبيض لا يمكن أن يرفض العرض."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4414,7 +4418,11 @@
       "game_ui_rules": "Tippe auf eine markierte Figur und dann auf ein markiertes Feld oder ziehe die Figur auf ihr Ziel. Ist ein Schlagzug möglich, musst du schlagen. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Werde alle deine Figuren los oder bringe dich in eine Stellung ohne legalen Zug. Wenn du schlagen kannst, musst du schlagen."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Werde alle deine Figuren los oder bringe dich in eine Stellung ohne legalen Zug. Wenn du schlagen kannst, musst du schlagen.",
+        "Be the first to lose all your pieces or run out of legal moves. Every available capture is compulsory.": "Seien Sie der Erste, der alle Ihre Stücke verlieren oder aus legalen Bewegungen. Jede verfügbare Erfassung ist Pflicht.",
+        "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "Spieler 1 · Bauer (Weiß) auf e2 → Nach e4 ziehen\nWeiß geht auf e4 vor, wodurch eine diagonale Linie des Angriffs in die Mitte entsteht.",
+        "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "Spieler 2 · Bauer (Schwarz) auf d7 → Nach d5 ziehen\nSchwarz setzt die d-pawn auf diese Diagonale. Beim Verlust des Schachs kann ein angebotenes Stück ein Vorteil sein.",
+        "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "Spieler 1 · Bauer (Weiß) auf e4 → Auf d5 schlagen\nWeiß muss auf d5 erfassen.Schwarz hat einen Bauer vergossen und Weiß konnte das Angebot nicht ablehnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4472,7 +4480,11 @@
       "game_ui_rules": "Toca una pieza marcada y luego una casilla marcada, o arrastra la pieza a su destino. Si hay una captura, solo puedes capturar. Para coronar, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Deshazte de todas tus piezas o quédate sin jugadas legales. Si puedes capturar, tienes que hacerlo."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Deshazte de todas tus piezas o quédate sin jugadas legales. Si puedes capturar, tienes que hacerlo.",
+        "Be the first to lose all your pieces or run out of legal moves. Every available capture is compulsory.": "Sé el primero en perder todas tus piezas o se queda sin movimientos legales. Cada captura disponible es obligatoria.",
+        "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "Jugador 1 · peón de blancas en e2 → Mover a e4\nBlanco avanza a e4, creando una línea diagonal de ataque en el centro.",
+        "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "Jugador 2 · peón de negras en d7 → Mover a d5\nNegro pone el p-azo en esa diagonal. En perder ajedrez una pieza ofrecida puede ser una ventaja.",
+        "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "Jugador 1 · peón de blancas en e4 → Capturar en d5\nBlanco debe capturar en d5. Negro ha dejado un peón y Blanco no podía rechazar la oferta."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4530,7 +4542,11 @@
       "game_ui_rules": "Touchez une pièce marquée puis une case marquée, ou faites glisser la pièce vers sa destination. Si une prise est possible, elle est obligatoire. Pour la promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Débarrassez-vous de toutes vos pièces ou retrouvez-vous sans coup légal. Toute prise possible est obligatoire."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Débarrassez-vous de toutes vos pièces ou retrouvez-vous sans coup légal. Toute prise possible est obligatoire.",
+        "Be the first to lose all your pieces or run out of legal moves. Every available capture is compulsory.": "Soyez le premier à perdre toutes vos pièces ou à manquer de mouvements légaux. Chaque capture disponible est obligatoire.",
+        "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "Joueur 1 · pion des blancs en e2 → Déplacer en e4\nWhite avance vers e4, créant une ligne diagonale d'attaque dans le centre.",
+        "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "Joueur 2 · pion des noirs en d7 → Déplacer en d5\nBlack met le d-pawn sur cette diagonale. En perdant les échecs, une pièce offerte peut être un avantage.",
+        "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "Joueur 1 · pion des blancs en e4 → Prendre en d5\nLe blanc doit capturer sur le d5. Le noir a versé un pion et le blanc ne pouvait pas refuser l'offre."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4588,7 +4604,11 @@
       "game_ui_rules": "निशान वाली गोटी और फिर निशान वाला खाना चुनें, या गोटी को उसके खाने तक खींचें। किसी गोटी को मार सकते हैं तो मारना ज़रूरी है। पदोन्नति पर नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "अपने सभी मोहरे गंवाएँ या अपनी कोई वैध चाल न छोड़ें। अगर आप मार सकते हैं तो मारना ज़रूरी है।"
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "अपने सभी मोहरे गंवाएँ या अपनी कोई वैध चाल न छोड़ें। अगर आप मार सकते हैं तो मारना ज़रूरी है।",
+        "Be the first to lose all your pieces or run out of legal moves. Every available capture is compulsory.": "अपने सभी टुकड़ों को खोने या कानूनी आंदोलनों से बाहर निकलने के लिए पहले बनें। हर उपलब्ध पकड़ अनिवार्य है।",
+        "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "खिलाड़ी 1 · e2 पर सफ़ेद प्यादा → e4 पर चलें\nसफेद e4 के लिए आगे बढ़ता है, जिससे केंद्र में हमले की एक डायगॉनल लाइन बनाई जाती है।",
+        "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "खिलाड़ी 2 · d7 पर काला प्यादा → d5 पर चलें\nब्लैक उस डायग्नल पर डी-पाउन डालता है। चैंपियनशिप में, एक प्रस्तावित टुकड़ा एक लाभ हो सकता है।",
+        "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "खिलाड़ी 1 · e4 पर सफ़ेद प्यादा → d5 पर मारें\nसफेद को D5 पर पकड़ना होगा। ब्लैक ने एक पाउंड फेंक दिया है और व्हाइट प्रस्ताव को खारिज नहीं कर सकता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4646,7 +4666,11 @@
       "game_ui_rules": "Toque numa peça marcada e depois numa casa marcada, ou arraste a peça até ao destino. Se houver uma captura possível, é obrigatório capturar. Na promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Livre-se de todas as suas peças ou fique sem lances legais. Sempre que puder capturar, tem de o fazer."
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "Livre-se de todas as suas peças ou fique sem lances legais. Sempre que puder capturar, tem de o fazer.",
+        "Be the first to lose all your pieces or run out of legal moves. Every available capture is compulsory.": "Seja o primeiro a perder todas as suas peças ou ficar sem movimentos legais. Cada captura disponível é obrigatório.",
+        "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "Jogador 1 · peão das brancas em e2 → Mover para e4\nBranco avança para e4, criando uma linha diagonal de ataque no centro.",
+        "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "Jogador 2 · peão das pretas em d7 → Mover para d5\nPreto coloca o peão-D naquela diagonal. Ao perder xadrez uma peça oferecida pode ser uma vantagem.",
+        "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "Jogador 1 · peão das brancas em e4 → Capturar em d5\nBranco deve capturar em d5. Black derramou um peão e Branco não pôde recusar a oferta."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4704,7 +4728,11 @@
       "game_ui_rules": "点击有标记的棋子，再点有标记的格子，也可以把棋子拖到目标格。若能吃子，就必须吃子。升变时请选择新棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "让自己的棋子全被吃掉，或让自己无合法棋步可走。能吃子时必须吃子。"
+        "Get rid of all your pieces or leave yourself with no legal move. Whenever you can capture, you must.": "让自己的棋子全被吃掉，或让自己无合法棋步可走。能吃子时必须吃子。",
+        "Be the first to lose all your pieces or run out of legal moves. Every available capture is compulsory.": "首先要失去你所有的残块 或失去合法行动每一可得到的捕获都是强制性的。",
+        "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "玩家 1 · e2：白兵 → 移到 e4\n白向e4前进 形成对角攻击线 进入中心",
+        "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "玩家 2 · d7：黑兵 → 移到 d5\n黑将大号手放在对角线上。 失去象棋, 提供一块可以是一种优势。",
+        "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "玩家 1 · e4：白兵 → 在 d5 吃子\n白必须在 d5 上捕捉 。黑衣人把棋子扔了 白衣人不能拒绝报价"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4756,5 +4784,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-losing_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-losing_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be the first to lose all your pieces or run out of legal moves. Every available capture is compulsory.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.",
+        "move": {
+          "from": 12,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.",
+        "move": {
+          "from": 51,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.",
+        "move": {
+          "from": 28,
+          "to": 35,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

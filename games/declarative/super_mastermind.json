@@ -3439,7 +3439,10 @@
       "game_ui_rules": "اختر خمسة ألوان لصفك. استخدم أزل القطعة لإزالة اللون الأخير، ثم اختر أرسل التخمين عند الانتهاء. يمكنك تكرار الألوان. يحصي كل دليل القطع الصحيحة في اللون والموضع والقطع الصحيحة في اللون فقط. تُحسب كل قطعة من الرمز مرة واحدة. إذا نفدت المحاولات دون كشف الرمز، تخسر في اللعب الفردي ويتعادل اللاعبون عند نفاد محاولاتهم جميعًا.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Submit a row of five pegs, then use the clues to narrow down the code.": "أرسل صفًا من خمس قطع، ثم استخدم الأدلة لتضييق احتمالات الرمز."
+        "Submit a row of five pegs, then use the clues to narrow down the code.": "أرسل صفًا من خمس قطع، ثم استخدم الأدلة لتضييق احتمالات الرمز.",
+        "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "فك الشفرة السرية أولاً. بعد كل تخمين ، تميز القرائن المواقف الصحيحة من الرموز الصحيحة في الأماكن الخاطئة.",
+        "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "جرب رمزًا كاملاً لمعرفة عدد الرموز والمواقف التي تتفق عليها. التخمين الأول هو القياس ، حتى لو لم يحل اللغز.",
+        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "التخمين التالي يحاول ترتيب آخر ويطابق السر بالضبط. مجموعة كاملة من المواقف الصحيحة تنهي السباق."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3471,7 +3474,10 @@
       "game_ui_rules": "Wähle fünf Farben für deine Reihe. Mit Stift entfernen löschst du die letzte Farbe. Wähle Tipp abgeben, wenn die Reihe fertig ist. Farben dürfen sich wiederholen. Jeder Hinweis zeigt, wie viele Stifte exakt passen und wie viele nur die richtige Farbe haben. Jeder Stift im Code zählt nur einmal. Wird der Code bis zum letzten Versuch nicht geknackt, verlierst du allein oder ihr spielt mit mehreren Personen unentschieden.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Submit a row of five pegs, then use the clues to narrow down the code.": "Gib eine Reihe aus fünf Stiften ab und leite den Code aus den Hinweisen ab."
+        "Submit a row of five pegs, then use the clues to narrow down the code.": "Gib eine Reihe aus fünf Stiften ab und leite den Code aus den Hinweisen ab.",
+        "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "Knacken Sie zuerst den geheimen Code. Nach jeder Vermutung unterscheiden die Hinweise die richtigen Positionen von den korrekten Symbolen an den falschen Stellen.",
+        "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "Versuchen Sie einen kompletten Code, um zu lernen, wie viele Symbole und Positionen zustimmen. Die erste Vermutung ist eine Messung, auch wenn es nicht das Rätsel zu lösen.",
+        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "Die nächste Vermutung versucht eine andere Anordnung und passt genau auf das Geheimnis. Eine ganze Reihe von richtigen Positionen beendet das Rennen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3503,7 +3509,10 @@
       "game_ui_rules": "Elige cinco colores para tu fila. Usa Quitar ficha para retirar el último color y luego selecciona Enviar intento. Puedes repetir colores. Cada pista indica cuántas fichas tienen el color y la posición correctos y cuántas tienen solo el color correcto. Cada ficha del código cuenta una sola vez. Si se agotan los intentos sin resolver el código, pierdes en solitario o se produce un empate entre varios jugadores.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Submit a row of five pegs, then use the clues to narrow down the code.": "Envía una fila de cinco fichas y usa las pistas para deducir el código."
+        "Submit a row of five pegs, then use the clues to narrow down the code.": "Envía una fila de cinco fichas y usa las pistas para deducir el código.",
+        "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "Primero, agrieta el código secreto. Después de cada suposición, las pistas distinguen las posiciones correctas de los símbolos correctos en los lugares equivocados.",
+        "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "Pruebe un código completo para saber cuántos símbolos y posiciones están de acuerdo. La primera suposición es una medida, incluso si no resuelve el rompecabezas.",
+        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "La siguiente suposición intenta otro arreglo y coincide exactamente con el secreto. Un conjunto completo de posiciones correctas termina la carrera."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3535,7 +3544,10 @@
       "game_ui_rules": "Choisissez cinq couleurs. Retirer le pion enlève la dernière couleur. Sélectionnez Valider l’essai quand votre rangée est prête. Les couleurs peuvent se répéter. Chaque indice donne le nombre de pions bien placés et le nombre de pions de la bonne couleur mal placés. Chaque pion du code compte une seule fois. Si personne ne trouve le code avant la fin des essais, la partie est perdue en solo et nulle à plusieurs.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Submit a row of five pegs, then use the clues to narrow down the code.": "Validez une rangée de cinq pions, puis utilisez les indices pour déduire le code."
+        "Submit a row of five pegs, then use the clues to narrow down the code.": "Validez une rangée de cinq pions, puis utilisez les indices pour déduire le code.",
+        "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "Crackez le code secret d'abord. Après chaque supposition, les indices distinguent les positions correctes des symboles corrects dans les mauvais endroits.",
+        "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "Essayez un code complet pour savoir combien de symboles et de positions sont d'accord. La première hypothèse est une mesure, même si elle ne résout pas le puzzle.",
+        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "La prochaine devinette tente un autre arrangement et correspond exactement au secret. Un ensemble complet de bonnes positions termine la course."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3567,7 +3579,10 @@
       "game_ui_rules": "अपनी पंक्ति के लिए पाँच रंग चुनें। आखिरी रंग मिटाने के लिए गोटी हटाएँ दबाएँ। तैयार होने पर अनुमान भेजें दबाएँ। रंग दोहरा सकते हैं। हर संकेत बताता है कि कितनी गोटियों का रंग और स्थान सही है, और कितनी का सिर्फ़ रंग सही है। कोड की हर गोटी एक बार गिनी जाती है। अनुमान खत्म होने पर कोड न खुले तो अकेले खेल में हार और कई खिलाड़ियों के खेल में बराबरी होती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Submit a row of five pegs, then use the clues to narrow down the code.": "पाँच गोटियों की पंक्ति भेजें, फिर संकेतों से कोड की संभावनाएँ घटाएँ।"
+        "Submit a row of five pegs, then use the clues to narrow down the code.": "पाँच गोटियों की पंक्ति भेजें, फिर संकेतों से कोड की संभावनाएँ घटाएँ।",
+        "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "गुप्त कोड को पहले रिप करें. प्रत्येक अनुमान के बाद, गलत स्थानों में सही चिन्हों से सही स्थिति को अलग करता है.",
+        "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "पहले अनुमान एक माप है, फिर चाहे वह पहेली हल न करे ।",
+        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "अगले अनुमान में एक और इंतज़ाम की कोशिश की जाती है और वह है गुप्त से मेल खाता है ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -3599,7 +3614,10 @@
       "game_ui_rules": "Escolha cinco cores para a sua fila. Use Remover peça para retirar a última cor e selecione Enviar tentativa quando terminar. Pode repetir cores. Cada pista conta as peças com cor e posição certas e as peças com apenas a cor certa. Cada peça do código conta uma só vez. Se o código ficar por descobrir, há derrota no modo a solo ou empate quando todos ficarem sem tentativas.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Submit a row of five pegs, then use the clues to narrow down the code.": "Envia uma fila de cinco peças e usa as pistas para deduzir o código."
+        "Submit a row of five pegs, then use the clues to narrow down the code.": "Envia uma fila de cinco peças e usa as pistas para deduzir o código.",
+        "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "Primeiro, craque o código secreto. Depois de cada palpite, as pistas distinguem posições corretas dos símbolos corretos nos lugares errados.",
+        "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "Tente um código completo para saber quantos símbolos e posições concordam. O primeiro palpite é uma medição, mesmo que não resolva o quebra-cabeça.",
+        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "O próximo palpite tenta outro arranjo e combina com o segredo exatamente. Um conjunto completo de posições corretas termina a corrida."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3631,7 +3649,10 @@
       "game_ui_rules": "为这一行选择五枚棋子，颜色可以重复。点击撤回棋子可移除最后一枚，完成后点击提交猜测。线索会统计颜色和位置都正确的棋子，以及仅颜色正确的棋子。密码中的每枚棋子最多计一次。次数用尽仍未破解密码时，单人挑战失败，多人游戏则在所有人用完次数后判为平局。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Submit a row of five pegs, then use the clues to narrow down the code.": "提交一行五枚棋子，再根据线索缩小密码的范围。"
+        "Submit a row of five pegs, then use the clues to narrow down the code.": "提交一行五枚棋子，再根据线索缩小密码的范围。",
+        "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places.": "每次猜想后,线索都区分正确位置和错误地点的正确符号。",
+        "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.": "尝试一个完整的代码来了解有多少符号和位置一致。 第一个猜测是测量, 即使它不能解答谜题 。",
+        "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.": "接下来的猜测是尝试另一种安排, 并完全匹配秘密。 一组完整的正确位置结束比赛 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3657,5 +3678,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-super_mastermind"
+  "game_addition_request_id_and_secret": "unpublished-example-super_mastermind",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Crack the secret code first. After each guess, the clues distinguish correct positions from correct symbols in the wrong places."
+      },
+      {
+        "text": "Try a complete code to learn how many symbols and positions agree. The first guess is a measurement, even if it does not solve the puzzle.",
+        "move": {
+          "guess": [
+            4,
+            4,
+            5,
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "text": "The next guess tries another arrangement and matches the secret exactly. A full set of correct positions ends the race.",
+        "move": {
+          "guess": [
+            2,
+            0,
+            1,
+            1,
+            3
+          ]
+        }
+      }
+    ]
+  }
 }

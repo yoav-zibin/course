@@ -10308,7 +10308,11 @@
         "How to play": "Cómo jugar",
         "Silver moves first on a 10x8 board. Each side has a Pharaoh, a Sphinx in its corner, 2 Scarabs, 2 Anubis and 7 Pyramids, set up in the Classic opening.": "Plata mueve primero en un tablero de 10x8. Cada bando tiene un faraón, una esfinge en su esquina, 2 escarabajos, 2 Anubis y 7 pirámides, colocados en la apertura clásica.",
         "On your turn, step a piece one square in any direction, swap a Scarab with an adjacent Pyramid or Anubis, or rotate a piece a quarter turn. Then your Sphinx fires its laser automatically.": "En tu turno, mueve una pieza una casilla en cualquier dirección, intercambia un escarabajo con una pirámide o un Anubis adyacente, o gira una pieza un cuarto de vuelta. Después tu esfinge dispara su láser automáticamente.",
-        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "El rayo gira 90 grados en los espejos dorados. Destruye cualquier pirámide que golpee por un lado sin espejo, y a un Anubis solo por el lado o por detrás. Si alcanza a un faraón, el dueño de ese faraón pierde, incluso si fue él quien disparó. Tras 400 movimientos sin que se destruya ningún faraón, la partida es un empate."
+        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "El rayo gira 90 grados en los espejos dorados. Destruye cualquier pirámide que golpee por un lado sin espejo, y a un Anubis solo por el lado o por detrás. Si alcanza a un faraón, el dueño de ese faraón pierde, incluso si fue él quien disparó. Tras 400 movimientos sin que se destruya ningún faraón, la partida es un empate.",
+        "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "Golpea al Faraón opuesto con un láser mientras mantienes tu propia seguridad. Cada movimiento es seguido por un rayo de tu Esfinge.",
+        "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "Mueve una pirámide en diagonal. El movimiento cambia donde su cara reflectante puede interceptar el haz.",
+        "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "El oponente mueve un espejo en respuesta. Trace cada curva antes de asumir que una línea es segura.",
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Mueva la pirámide de nuevo y siga el nuevo camino láser. Un espejo puede proteger a un Faraón o redirigir un rayo hacia él."
       },
       "client_strings": {
         "color_red": "Rojo",
@@ -10373,7 +10377,11 @@
         "How to play": "Comment jouer",
         "Silver moves first on a 10x8 board. Each side has a Pharaoh, a Sphinx in its corner, 2 Scarabs, 2 Anubis and 7 Pyramids, set up in the Classic opening.": "Argent joue en premier sur un plateau de 10x8. Chaque camp a un pharaon, un sphinx dans son coin, 2 scarabées, 2 Anubis et 7 pyramides, disposés dans l'ouverture classique.",
         "On your turn, step a piece one square in any direction, swap a Scarab with an adjacent Pyramid or Anubis, or rotate a piece a quarter turn. Then your Sphinx fires its laser automatically.": "À votre tour, déplacez une pièce d'une case dans n'importe quelle direction, échangez un scarabée avec une pyramide ou un Anubis adjacent, ou pivotez une pièce d'un quart de tour. Ensuite votre sphinx tire son laser automatiquement.",
-        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "Le rayon tourne à 90 degrés sur les miroirs dorés. Il détruit toute pyramide qu'il frappe sur un côté sans miroir, et un Anubis seulement par le côté ou par derrière. S'il atteint un pharaon, le propriétaire de ce pharaon perd — même si c'est lui qui a tiré. Après 400 coups sans qu'aucun pharaon soit détruit, la partie est nulle."
+        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "Le rayon tourne à 90 degrés sur les miroirs dorés. Il détruit toute pyramide qu'il frappe sur un côté sans miroir, et un Anubis seulement par le côté ou par derrière. S'il atteint un pharaon, le propriétaire de ce pharaon perd — même si c'est lui qui a tiré. Après 400 coups sans qu'aucun pharaon soit détruit, la partie est nulle.",
+        "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "Frappez le Pharaon adverse avec un laser tout en gardant votre propre sécurité. Chaque mouvement est suivi d'un faisceau de votre Sphinx.",
+        "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "Déplacer une pyramide en diagonale. Le déplacement change où sa face réfléchissante peut intercepter le faisceau.",
+        "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "L'adversaire déplace un miroir en réponse. Tracez chaque virage avant de supposer qu'une ligne est sûre.",
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Déplacez la pyramide à nouveau et suivez le nouveau chemin laser. Un miroir peut protéger un Pharaon ou rediriger un faisceau vers lui."
       },
       "client_strings": {
         "color_red": "Rouge",
@@ -10438,7 +10446,11 @@
         "How to play": "So wird gespielt",
         "Silver moves first on a 10x8 board. Each side has a Pharaoh, a Sphinx in its corner, 2 Scarabs, 2 Anubis and 7 Pyramids, set up in the Classic opening.": "Silber zieht zuerst auf einem 10x8-Brett. Jede Seite hat einen Pharao, eine Sphinx in ihrer Ecke, 2 Skarabäen, 2 Anubis und 7 Pyramiden, aufgestellt in der Classic-Eröffnung.",
         "On your turn, step a piece one square in any direction, swap a Scarab with an adjacent Pyramid or Anubis, or rotate a piece a quarter turn. Then your Sphinx fires its laser automatically.": "Ziehe in deinem Zug eine Figur ein Feld in beliebiger Richtung, tausche einen Skarabäen mit einer benachbarten Pyramide oder einem Anubis, oder drehe eine Figur um eine Vierteldrehung. Danach feuert deine Sphinx automatisch ihren Laser.",
-        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "Der Strahl biegt an goldenen Spiegeln um 90 Grad ab. Er zerstört jede Pyramide, die er auf einer unverspiegelten Seite trifft, und einen Anubis nur von der Seite oder von hinten. Erreicht er einen Pharao, verliert dessen Besitzer — selbst wenn er selbst gefeuert hat. Nach 400 Zügen ohne zerstörten Pharao ist die Partie unentschieden."
+        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "Der Strahl biegt an goldenen Spiegeln um 90 Grad ab. Er zerstört jede Pyramide, die er auf einer unverspiegelten Seite trifft, und einen Anubis nur von der Seite oder von hinten. Erreicht er einen Pharao, verliert dessen Besitzer — selbst wenn er selbst gefeuert hat. Nach 400 Zügen ohne zerstörten Pharao ist die Partie unentschieden.",
+        "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "Schlagen Sie den gegnerischen Pharao mit einem Laser, während Sie Ihren eigenen Safe. Jede Bewegung wird von einem Strahl von Ihrem Sphinx gefolgt.",
+        "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "Bewegen Sie eine Pyramide diagonal. Die Bewegung ändert sich, wo sein reflektierendes Gesicht den Strahl abfangen kann.",
+        "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "Der Gegner bewegt einen Spiegel in Reaktion. Verfolgen Sie jede Kurve, bevor eine Linie sicher ist.",
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Bewegen Sie die Pyramide wieder und folgen Sie dem neuen Laserweg. Ein Spiegel kann einen Pharao schützen oder einen Strahl dorthin umleiten."
       },
       "client_strings": {
         "color_red": "Rot",
@@ -10503,7 +10515,11 @@
         "How to play": "Como jogar",
         "Silver moves first on a 10x8 board. Each side has a Pharaoh, a Sphinx in its corner, 2 Scarabs, 2 Anubis and 7 Pyramids, set up in the Classic opening.": "A Prata joga primeiro num tabuleiro de 10x8. Cada lado tem um faraó, uma esfinge no seu canto, 2 escaravelhos, 2 Anúbis e 7 pirâmides, dispostos na abertura clássica.",
         "On your turn, step a piece one square in any direction, swap a Scarab with an adjacent Pyramid or Anubis, or rotate a piece a quarter turn. Then your Sphinx fires its laser automatically.": "Na tua vez, move uma peça uma casa em qualquer direção, troca um escaravelho com uma pirâmide ou um Anúbis adjacente, ou roda uma peça um quarto de volta. Depois a tua esfinge dispara o laser automaticamente.",
-        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "O feixe vira 90 graus nos espelhos dourados. Destrói qualquer pirâmide que atinja num lado sem espelho, e um Anúbis só de lado ou por trás. Se alcançar um faraó, o dono desse faraó perde — mesmo que tenha sido ele a disparar. Após 400 jogadas sem nenhum faraó destruído, o jogo é um empate."
+        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "O feixe vira 90 graus nos espelhos dourados. Destrói qualquer pirâmide que atinja num lado sem espelho, e um Anúbis só de lado ou por trás. Se alcançar um faraó, o dono desse faraó perde — mesmo que tenha sido ele a disparar. Após 400 jogadas sem nenhum faraó destruído, o jogo é um empate.",
+        "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "Acerte o faraó oposto com um laser enquanto mantém o seu próprio seguro. Cada movimento é seguido por um feixe de sua Esfinge.",
+        "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "Mova uma pirâmide em diagonal. O movimento muda onde a sua face refletiva pode interceptar o feixe.",
+        "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "O oponente move um espelho em resposta. Trace cada curva antes de assumir uma linha é seguro.",
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "Mova a pirâmide novamente e siga o novo caminho laser. Um espelho pode proteger um Faraó ou redirecionar um feixe para ele."
       },
       "client_strings": {
         "color_red": "Vermelho",
@@ -10568,7 +10584,11 @@
         "How to play": "玩法",
         "Silver moves first on a 10x8 board. Each side has a Pharaoh, a Sphinx in its corner, 2 Scarabs, 2 Anubis and 7 Pyramids, set up in the Classic opening.": "银方在一张 10x8 棋盘上先行。每方有一个法老、一个位于角落的狮身人面像、2 个圣甲虫、2 个阿努比斯和 7 个金字塔，按 Classic 开局摆放。",
         "On your turn, step a piece one square in any direction, swap a Scarab with an adjacent Pyramid or Anubis, or rotate a piece a quarter turn. Then your Sphinx fires its laser automatically.": "轮到你时，将一枚棋子沿任意方向移动一格，将一个圣甲虫与相邻的金字塔或阿努比斯交换，或将一枚棋子旋转四分之一圈。随后你的狮身人面像会自动发射激光。",
-        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "光束在金色镜面上转 90 度。它会摧毁任何被击中无镜面一侧的金字塔，对阿努比斯则只能从侧面或背面摧毁。如果光束击中法老，该法老的主人落败——即便是他自己发射的。进行 400 步后仍没有法老被摧毁，则为和棋。"
+        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "光束在金色镜面上转 90 度。它会摧毁任何被击中无镜面一侧的金字塔，对阿努比斯则只能从侧面或背面摧毁。如果光束击中法老，该法老的主人落败——即便是他自己发射的。进行 400 步后仍没有法老被摧毁，则为和棋。",
+        "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "用激光攻击对立的法老,同时保护自己的安全。每次行动,都有一个波束,从你的斯芬克斯射出。",
+        "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "金字塔对角移动。移动会改变其反射面可以截住光束的位置。",
+        "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "对手移动镜子作为响应。 假设一条线安全之前, 在每个弯曲处都追踪 。",
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "镜像可以保护法老,也可以将光束转向它。"
       },
       "client_strings": {
         "color_red": "红方",
@@ -10633,7 +10653,11 @@
         "How to play": "कैसे खेलें",
         "Silver moves first on a 10x8 board. Each side has a Pharaoh, a Sphinx in its corner, 2 Scarabs, 2 Anubis and 7 Pyramids, set up in the Classic opening.": "चाँदी 10x8 बोर्ड पर पहले चलती है। हर पक्ष के पास एक फ़ैरो, अपने कोने में एक स्फिंक्स, 2 स्कैरब, 2 अनुबिस और 7 पिरामिड हैं, जो Classic शुरुआत में रखे हैं।",
         "On your turn, step a piece one square in any direction, swap a Scarab with an adjacent Pyramid or Anubis, or rotate a piece a quarter turn. Then your Sphinx fires its laser automatically.": "अपनी बारी में, किसी मोहरे को किसी भी दिशा में एक खाना चलें, किसी स्कैरब को आसन्न पिरामिड या अनुबिस से बदलें, या किसी मोहरे को एक चौथाई घुमाव घुमाएँ। फिर आपकी स्फिंक्स अपना लेज़र स्वचालित रूप से चलाती है।",
-        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "किरण सुनहरे दर्पणों पर 90 डिग्री मुड़ती है। वह हर उस पिरामिड को नष्ट कर देती है जिसे वह बिना दर्पण वाले पक्ष पर मारे, और अनुबिस को केवल बगल या पीछे से। यदि वह किसी फ़ैरो तक पहुँचे, तो उस फ़ैरो का मालिक हार जाता है — भले ही फ़ायर उसी ने किया हो। बिना किसी फ़ैरो के नष्ट हुए 400 चालों के बाद खेल ड्रॉ होता है।"
+        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "किरण सुनहरे दर्पणों पर 90 डिग्री मुड़ती है। वह हर उस पिरामिड को नष्ट कर देती है जिसे वह बिना दर्पण वाले पक्ष पर मारे, और अनुबिस को केवल बगल या पीछे से। यदि वह किसी फ़ैरो तक पहुँचे, तो उस फ़ैरो का मालिक हार जाता है — भले ही फ़ायर उसी ने किया हो। बिना किसी फ़ैरो के नष्ट हुए 400 चालों के बाद खेल ड्रॉ होता है।",
+        "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "अपने सुरक्षित रखने के दौरान विरोधी फिरौन को मार डालो. हर कदम का पालन आपके स्पक्स से एक बृहंत्र हो जाता है.",
+        "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "एक पिरामिड को एक जगह ले जाएँ ।",
+        "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "विरोधी एक दर्पण में एक दर्पण की ओर ले जाता है ।",
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "एक दर्पण फिरौन की रक्षा कर सकता है या उसकी ओर एक बाँग्लादेश की ओर ले जा सकता है ।"
       },
       "client_strings": {
         "color_red": "लाल",
@@ -10698,7 +10722,11 @@
         "How to play": "طريقة اللعب",
         "Silver moves first on a 10x8 board. Each side has a Pharaoh, a Sphinx in its corner, 2 Scarabs, 2 Anubis and 7 Pyramids, set up in the Classic opening.": "يلعب الفضي أولاً على لوحة 10x8. لكل جانب فرعون وأبو الهول في ركنه وجعرانان وأنوبيسان و7 أهرامات، مرتبة في الافتتاح الكلاسيكي.",
         "On your turn, step a piece one square in any direction, swap a Scarab with an adjacent Pyramid or Anubis, or rotate a piece a quarter turn. Then your Sphinx fires its laser automatically.": "في دورك، حرّك قطعة خانة واحدة في أي اتجاه، أو بدّل جعراناً مع هرم أو أنوبيس مجاور، أو دوّر قطعة ربع لفة. ثم يطلق أبو الهول ليزره تلقائياً.",
-        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "ينعطف الشعاع 90 درجة على المرايا الذهبية. ويدمر أي هرم يضربه على جانب بلا مرآة، وأنوبيس فقط من الجانب أو الخلف. إذا وصل إلى فرعون، يخسر صاحب ذلك الفرعون — حتى لو كان هو من أطلق. بعد 400 حركة دون تدمير أي فرعون، تكون اللعبة تعادلاً."
+        "The beam turns 90 degrees on gold mirrors. It destroys any Pyramid it hits on an unmirrored side, and an Anubis only from the side or back. If it reaches a Pharaoh, that Pharaoh's owner loses — even if they fired the shot. After 400 moves with no Pharaoh destroyed, the game is a draw.": "ينعطف الشعاع 90 درجة على المرايا الذهبية. ويدمر أي هرم يضربه على جانب بلا مرآة، وأنوبيس فقط من الجانب أو الخلف. إذا وصل إلى فرعون، يخسر صاحب ذلك الفرعون — حتى لو كان هو من أطلق. بعد 400 حركة دون تدمير أي فرعون، تكون اللعبة تعادلاً.",
+        "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx.": "اضرب فرعون الخصم بالليزر مع الحفاظ على سلامتك. كل خطوة يتبعها شعاع من أبو الهول الخاص بك.",
+        "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.": "تحرك هرم قطريا. تتغير الحركة حيث يمكن لوجهها العاكس اعتراض الشعاع.",
+        "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.": "الخصم يتحرك مرآة في الاستجابة. تتبع كل منحنى قبل افتراض خط آمن.",
+        "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.": "حرك الهرم مرة أخرى واتبع مسار الليزر الجديد. يمكن للمرآة حماية فرعون أو إعادة توجيه شعاع نحوه."
       },
       "client_strings": {
         "color_red": "الأحمر",
@@ -10992,5 +11020,33 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-khet"
+  "game_addition_request_id_and_secret": "unpublished-example-khet",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Hit the opposing Pharaoh with a laser while keeping your own safe. Every move is followed by a beam from your Sphinx."
+      },
+      {
+        "text": "Move a pyramid diagonally. The move changes where its reflective face can intercept the beam.",
+        "move": {
+          "from": 23,
+          "to": 14
+        }
+      },
+      {
+        "text": "The opponent moves a mirror in response. Trace each bend before assuming a line is safe.",
+        "move": {
+          "from": 56,
+          "to": 65
+        }
+      },
+      {
+        "text": "Move the pyramid again and follow the new laser path. A mirror can protect a Pharaoh or redirect a beam toward it.",
+        "move": {
+          "from": 14,
+          "to": 15
+        }
+      }
+    ]
+  }
 }

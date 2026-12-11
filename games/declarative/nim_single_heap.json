@@ -1002,7 +1002,13 @@
       "tutorial_strings": {
         "Nim": "Nim",
         "Start with three piles of 3, 5, and 7 stones. On your turn remove one or more stones from exactly one pile. You may empty that pile, but cannot take from another pile in the same turn. The player who takes the last stone wins.": "ابدأ بثلاث كومات من 3 و5 و7 أحجار. في كل دور خذ حجراً واحداً أو أكثر من كومة واحدة فقط. يمكنك إفراغها. يفوز من يأخذ آخر حجر.",
-        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "اختر كومة غير فارغة ثم عدد الأحجار. يتم تمييز الكومة المختارة."
+        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "اختر كومة غير فارغة ثم عدد الأحجار. يتم تمييز الكومة المختارة.",
+        "Take the last stone to win. Each turn may empty a whole pile, but it can change only one pile.": "خذ آخر حجر للفوز. كل منعطف قد يفرغ كومة كاملة ، لكنه يمكن أن يغير كومة واحدة فقط.",
+        "Take one from the pile of three, leaving two, five and seven. This sets up a useful reply if the largest pile disappears.": "خذ واحدة من كومة الثلاثة ، تاركا اثنين وخمسة وسبعة. هذا إعداد رد مفيد إذا اختفت أكبر كومة.",
+        "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "الخصم يفرغ كومة من سبعة. خطوة كبيرة يمكن أن تبدو قوية، لكنه يترك اثنين من أكوام التي يمكنك تحقيق التوازن.",
+        "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "إزالة ثلاثة من خمسة. الآن هناك اثنين من الحجارة في كل كومة. مهما يأخذ الخصم من واحد، يمكنك أن تأخذ من الآخر.",
+        "The opponent empties one of the two equal piles. The last two stones are now together in one place.": "الخصم يفرغ واحدة من اثنين من أكوام متساوية. آخر حجرين الآن معا في مكان واحد.",
+        "Empty the remaining pile and win. If the opponent had taken only one, mirroring that move would still have left you the final stone.": "إفراغ كومة المتبقية والفوز. إذا كان الخصم قد اتخذت واحدة فقط، عكس تلك الخطوة لا يزال قد ترك لك الحجر النهائي."
       },
       "client_strings": {
         "title": "Nim",
@@ -1026,7 +1032,13 @@
       "tutorial_strings": {
         "Nim": "Nim",
         "Start with three piles of 3, 5, and 7 stones. On your turn remove one or more stones from exactly one pile. You may empty that pile, but cannot take from another pile in the same turn. The player who takes the last stone wins.": "Beginne mit drei Haufen mit 3, 5 und 7 Steinen. Nimm pro Zug mindestens einen Stein aus genau einem Haufen. Du darfst ihn leeren. Wer den letzten Stein nimmt, gewinnt.",
-        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "Wähle einen nicht leeren Haufen und dann die Anzahl der Steine. Der gewählte Haufen wird hervorgehoben."
+        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "Wähle einen nicht leeren Haufen und dann die Anzahl der Steine. Der gewählte Haufen wird hervorgehoben.",
+        "Take the last stone to win. Each turn may empty a whole pile, but it can change only one pile.": "Nehmen Sie den letzten Stein zu gewinnen. Jeder Zug kann einen ganzen Stapel leeren, aber es kann nur einen Stapel ändern.",
+        "Take one from the pile of three, leaving two, five and seven. This sets up a useful reply if the largest pile disappears.": "Nehmen Sie einen aus dem Stapel von drei, so dass zwei, fünf und sieben. Dies stellt eine nützliche Antwort, wenn der größte Stapel verschwindet.",
+        "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "Der Gegner entleert den Stapel von sieben. Ein großer Zug kann stark aussehen, aber er hinterlässt zwei Stapel, die man ausgleichen kann.",
+        "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "Entfernen Sie drei von den fünf. Nun sind zwei Steine in jedem Stapel. Was der Gegner von einem nimmt, können Sie von dem anderen nehmen.",
+        "The opponent empties one of the two equal piles. The last two stones are now together in one place.": "Der Gegner entleert einen der beiden gleichen Stapel. Die letzten beiden Steine sind nun an einem Ort zusammen.",
+        "Empty the remaining pile and win. If the opponent had taken only one, mirroring that move would still have left you the final stone.": "Leeren Sie den restlichen Stapel und gewinnen. Wenn der Gegner nur einen genommen hätte, hätte Spiegelung dieser Bewegung noch den letzten Stein hinterlassen."
       },
       "client_strings": {
         "title": "Nim",
@@ -1050,7 +1062,13 @@
       "tutorial_strings": {
         "Nim": "Nim",
         "Start with three piles of 3, 5, and 7 stones. On your turn remove one or more stones from exactly one pile. You may empty that pile, but cannot take from another pile in the same turn. The player who takes the last stone wins.": "Empieza con tres pilas de 3, 5 y 7 piedras. En cada turno retira una o más piedras de una sola pila. Puedes vaciarla, pero no tocar otra pila. Gana quien toma la última piedra.",
-        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "Selecciona una pila con piedras y después la cantidad que quieres retirar. La pila seleccionada queda resaltada."
+        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "Selecciona una pila con piedras y después la cantidad que quieres retirar. La pila seleccionada queda resaltada.",
+        "Take the last stone to win. Each turn may empty a whole pile, but it can change only one pile.": "Tome la última piedra para ganar. Cada turno puede vaciar una pila entera, pero puede cambiar sólo una pila.",
+        "Take one from the pile of three, leaving two, five and seven. This sets up a useful reply if the largest pile disappears.": "Toma uno del montón de tres, dejando dos, cinco y siete. Esto establece una respuesta útil si la pila más grande desaparece.",
+        "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "El oponente vacía la pila de siete. Un gran movimiento puede verse fuerte, pero deja dos montones que se pueden equilibrar.",
+        "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "Quitar tres de los cinco. Ahora hay dos piedras en cada pila. Lo que el oponente toma de uno, se puede tomar de la otra.",
+        "The opponent empties one of the two equal piles. The last two stones are now together in one place.": "El oponente vacía uno de los dos montones iguales. Las dos últimas piedras están ahora juntas en un solo lugar.",
+        "Empty the remaining pile and win. If the opponent had taken only one, mirroring that move would still have left you the final stone.": "Vacía la pila restante y gana. Si el oponente hubiera tomado sólo una, reflejar ese movimiento te habría dejado la piedra final."
       },
       "client_strings": {
         "title": "Nim",
@@ -1074,7 +1092,13 @@
       "tutorial_strings": {
         "Nim": "Nim",
         "Start with three piles of 3, 5, and 7 stones. On your turn remove one or more stones from exactly one pile. You may empty that pile, but cannot take from another pile in the same turn. The player who takes the last stone wins.": "Commencez avec trois piles de 3, 5 et 7 pierres. À chaque tour, retirez au moins une pierre d’une seule pile. Vous pouvez la vider. La personne qui prend la dernière pierre gagne.",
-        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "Choisissez une pile non vide, puis le nombre de pierres à retirer. La pile choisie est mise en évidence."
+        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "Choisissez une pile non vide, puis le nombre de pierres à retirer. La pile choisie est mise en évidence.",
+        "Take the last stone to win. Each turn may empty a whole pile, but it can change only one pile.": "Prenez la dernière pierre pour gagner. Chaque tour peut vider une pile entière, mais il peut changer une seule pile.",
+        "Take one from the pile of three, leaving two, five and seven. This sets up a useful reply if the largest pile disappears.": "Prenez un de la pile de trois, laissant deux, cinq et sept. Cela met en place une réponse utile si la plus grande pile disparaît.",
+        "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "L'adversaire vide la pile de sept. Un grand mouvement peut sembler fort, mais il laisse deux piles que vous pouvez équilibrer.",
+        "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "Enlevez trois des cinq. Maintenant, il y a deux pierres dans chaque pile. Quoi que l'adversaire prenne d'une, vous pouvez prendre de l'autre.",
+        "The opponent empties one of the two equal piles. The last two stones are now together in one place.": "L'adversaire vide une des deux piles égales. Les deux dernières pierres sont maintenant réunies en un seul endroit.",
+        "Empty the remaining pile and win. If the opponent had taken only one, mirroring that move would still have left you the final stone.": "Videz le reste de la pile et gagnez. Si l'adversaire n'en avait pris qu'un, en miroir de ce mouvement vous aurait laissé la pierre finale."
       },
       "client_strings": {
         "title": "Nim",
@@ -1098,7 +1122,13 @@
       "tutorial_strings": {
         "Nim": "Nim",
         "Start with three piles of 3, 5, and 7 stones. On your turn remove one or more stones from exactly one pile. You may empty that pile, but cannot take from another pile in the same turn. The player who takes the last stone wins.": "शुरू में 3, 5 और 7 पत्थरों के तीन ढेर हैं। हर बारी में केवल एक ढेर से एक या अधिक पत्थर लें। पूरा ढेर ले सकते हैं। आखिरी पत्थर लेने वाला जीतता है।",
-        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "पहले भरा हुआ ढेर चुनें, फिर पत्थरों की संख्या चुनें। चुना हुआ ढेर हाइलाइट होता है।"
+        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "पहले भरा हुआ ढेर चुनें, फिर पत्थरों की संख्या चुनें। चुना हुआ ढेर हाइलाइट होता है।",
+        "Take the last stone to win. Each turn may empty a whole pile, but it can change only one pile.": "जीतने के लिए पिछला पत्थर ले लो. प्रत्येक बारी एक पूरा ढेर खाली कर सकती है, लेकिन यह केवल एक ढेर बदल सकता है.",
+        "Take one from the pile of three, leaving two, five and seven. This sets up a useful reply if the largest pile disappears.": "तीन ढेर में से एक ले लो, दो, पाँच और सात. यह एक उपयोगी जवाब देता है अगर सबसे बड़ा ढेर गायब हो जाता है.",
+        "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "विरोधी सात का ढेर सुरक्षित देख सकता है ।",
+        "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "पांचों को हटा ले अब एक ढेर में दो पत्थर हैं। जो भी विरोधी एक से लेता है, वह दूसरे से ले जा सकता है।",
+        "The opponent empties one of the two equal piles. The last two stones are now together in one place.": "विरोधी दोनों बराबर के पत्थरों में से एक. पिछले दो पत्थर एक ही जगह में हैं.",
+        "Empty the remaining pile and win. If the opponent had taken only one, mirroring that move would still have left you the final stone.": "अगर विरोधी सिर्फ एक ही ले जाता, तो वह दूसरा पत्थर आपको छोड़कर चला जाता ।"
       },
       "client_strings": {
         "title": "Nim",
@@ -1122,7 +1152,13 @@
       "tutorial_strings": {
         "Nim": "Nim",
         "Start with three piles of 3, 5, and 7 stones. On your turn remove one or more stones from exactly one pile. You may empty that pile, but cannot take from another pile in the same turn. The player who takes the last stone wins.": "Comece com três pilhas de 3, 5 e 7 pedras. Em cada turno retire uma ou mais pedras de uma única pilha. Pode esvaziá-la. Quem retirar a última pedra vence.",
-        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "Selecione uma pilha com pedras e depois a quantidade a retirar. A pilha selecionada fica destacada."
+        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "Selecione uma pilha com pedras e depois a quantidade a retirar. A pilha selecionada fica destacada.",
+        "Take the last stone to win. Each turn may empty a whole pile, but it can change only one pile.": "Pegue a última pedra para ganhar. Cada turno pode esvaziar uma pilha inteira, mas pode mudar apenas uma pilha.",
+        "Take one from the pile of three, leaving two, five and seven. This sets up a useful reply if the largest pile disappears.": "Tirar um da pilha de três, deixando dois, cinco e sete. Isto estabelece uma resposta útil se a pilha maior desaparecer.",
+        "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "O oponente esvazia a pilha de sete. Um grande movimento pode parecer forte, mas deixa duas pilhas que você pode equilibrar.",
+        "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "Retire três dos cinco. Agora há duas pedras em cada pilha. O que quer que o oponente tire de uma, você pode tirar do outro.",
+        "The opponent empties one of the two equal piles. The last two stones are now together in one place.": "O oponente esvazia uma das duas pilhas iguais. As últimas duas pedras estão agora juntas num único lugar.",
+        "Empty the remaining pile and win. If the opponent had taken only one, mirroring that move would still have left you the final stone.": "Esvaziar a pilha restante e ganhar. Se o oponente tivesse tomado apenas um, espelhando aquele movimento ainda teria deixado você a pedra final."
       },
       "client_strings": {
         "title": "Nim",
@@ -1146,7 +1182,13 @@
       "tutorial_strings": {
         "Nim": "Nim",
         "Start with three piles of 3, 5, and 7 stones. On your turn remove one or more stones from exactly one pile. You may empty that pile, but cannot take from another pile in the same turn. The player who takes the last stone wins.": "开局有三堆石子，分别为 3、5、7 颗。每回合只能从一堆取走至少一颗石子，可以取空该堆，但不能同时取其他堆。取走最后一颗石子的人获胜。",
-        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "选择一堆非空石子，再选择取走数量。高亮表示当前选中的石子堆。"
+        "Select a nonempty pile, then choose how many stones to remove. The highlighted pile is your selection. Take the last stone to win.": "选择一堆非空石子，再选择取走数量。高亮表示当前选中的石子堆。",
+        "Take the last stone to win. Each turn may empty a whole pile, but it can change only one pile.": "每一转弯都可能空空一整堆,但只能换一堆",
+        "Take one from the pile of three, leaving two, five and seven. This sets up a useful reply if the largest pile disappears.": "3堆中取1个,剩下2个,5个和7个。如果最大的堆消失,这个答复将很有用。",
+        "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "对手将七堆堆积物倒置。 大型动作看起来很有力, 但留下两堆可以平衡的。",
+        "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "从五点中除掉三点。 现在每堆堆有两块石头。 无论对手从一个中取出什么, 你可以从另一个中取出。",
+        "The opponent empties one of the two equal piles. The last two stones are now together in one place.": "对手将两个平方的一块堆放在一起,最后两块石头现在在一个地方在一起。",
+        "Empty the remaining pile and win. If the opponent had taken only one, mirroring that move would still have left you the final stone.": "剩下的堆积物空空而赢。如果对手只拿了一块,反射那块棋子,你仍然会留下最后一块石头。"
       },
       "client_strings": {
         "title": "Nim",
@@ -1162,5 +1204,47 @@
         "server_illegal": "请在自己的回合选择合法走法。"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Take the last stone to win. Each turn may empty a whole pile, but it can change only one pile."
+      },
+      {
+        "text": "Take one from the pile of three, leaving two, five and seven. This sets up a useful reply if the largest pile disappears.",
+        "move": {
+          "pile": 0,
+          "take": 1
+        }
+      },
+      {
+        "text": "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.",
+        "move": {
+          "pile": 2,
+          "take": 7
+        }
+      },
+      {
+        "text": "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.",
+        "move": {
+          "pile": 1,
+          "take": 3
+        }
+      },
+      {
+        "text": "The opponent empties one of the two equal piles. The last two stones are now together in one place.",
+        "move": {
+          "pile": 0,
+          "take": 2
+        }
+      },
+      {
+        "text": "Empty the remaining pile and win. If the opponent had taken only one, mirroring that move would still have left you the final stone.",
+        "move": {
+          "pile": 1,
+          "take": 2
+        }
+      }
+    ]
   }
 }

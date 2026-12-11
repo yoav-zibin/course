@@ -698,7 +698,16 @@
       "game_logic_rules": "Mueve todos los discos al poste derecho. Mueve solo el disco superior y nunca pongas un disco más grande sobre uno pequeño.",
       "game_ui_rules": "Elige 3, 4 o 5 discos. Toca un poste resaltado para elegir su disco superior y luego un destino resaltado. Toca de nuevo el poste elegido para cancelar. Lleva toda la pila al poste derecho. Puedes poner un disco en un poste vacío o sobre uno mayor.",
       "tutorial_strings": {
-        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "Mueve todos los discos al poste derecho. Mueve solo el disco superior y nunca pongas un disco más grande sobre uno pequeño."
+        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "Mueve todos los discos al poste derecho. Mueve solo el disco superior y nunca pongas un disco más grande sobre uno pequeño.",
+        "Move all three disks onto the right peg without putting a larger disk on a smaller one.": "Mueva los tres discos a la perilla derecha sin poner un disco más grande en uno más pequeño.",
+        "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "Elija tres discos. Para liberar el más grande, primero mueva los dos más pequeños de su camino.",
+        "Move the smallest disk to the right to uncover the middle disk.": "Mueva el disco más pequeño a la derecha para descubrir el disco medio.",
+        "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "Mueva el disco medio a la perilla de repuesto. No puede ir encima de la más pequeña.",
+        "Put the smallest on the middle disk. The right peg is now empty.": "Ponga el más pequeño en el disco medio. La perilla derecha está vacía.",
+        "Move the largest directly onto the right peg. It need never move again.": "Mueva el más grande directamente a la estaca derecha. No necesita moverse de nuevo.",
+        "Lift the smallest back to the left so the middle disk is free.": "Levante el más pequeño de vuelta a la izquierda para que el disco medio esté libre.",
+        "Slide the middle disk onto the largest. There is now a base for the last disk.": "Deslice el disco medio hacia el más grande. Ahora hay una base para el último disco.",
+        "Set the smallest disk on top to finish the puzzle in seven moves.": "Establecer el disco más pequeño en la parte superior para terminar el rompecabezas en siete movimientos."
       },
       "client_strings": {
         "title": "Torre de Hanói",
@@ -733,7 +742,16 @@
       "game_logic_rules": "Déplacez tous les disques vers la tige de droite. Déplacez uniquement le disque du dessus et ne posez jamais un grand disque sur un petit.",
       "game_ui_rules": "Choisissez 3, 4 ou 5 disques. Touchez une tige en surbrillance pour choisir son disque du dessus, puis touchez une destination en surbrillance. Touchez de nouveau la tige choisie pour annuler. Déplacez toute la pile sur la tige de droite. Un disque peut aller sur une tige vide ou sur un disque plus grand.",
       "tutorial_strings": {
-        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "Déplacez tous les disques vers la tige de droite. Déplacez uniquement le disque du dessus et ne posez jamais un grand disque sur un petit."
+        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "Déplacez tous les disques vers la tige de droite. Déplacez uniquement le disque du dessus et ne posez jamais un grand disque sur un petit.",
+        "Move all three disks onto the right peg without putting a larger disk on a smaller one.": "Déplacez les trois disques sur la bonne pointe sans mettre un disque plus grand sur un disque plus petit.",
+        "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "Choisissez trois disques. Pour libérer le plus grand, d'abord déplacer les deux plus petits hors de son chemin.",
+        "Move the smallest disk to the right to uncover the middle disk.": "Déplacez le plus petit disque vers la droite pour découvrir le disque du milieu.",
+        "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "Déplacez le disque du milieu vers le peg de secours. Il ne peut pas aller sur le plus petit.",
+        "Put the smallest on the middle disk. The right peg is now empty.": "Mettez le plus petit sur le disque du milieu. Le bon peg est maintenant vide.",
+        "Move the largest directly onto the right peg. It need never move again.": "Déplacez le plus grand directement sur le peg droit. Il ne doit plus jamais bouger.",
+        "Lift the smallest back to the left so the middle disk is free.": "Soulevez le plus petit vers la gauche pour que le disque du milieu soit libre.",
+        "Slide the middle disk onto the largest. There is now a base for the last disk.": "Glissez le disque du milieu sur le plus grand. Il y a maintenant une base pour le dernier disque.",
+        "Set the smallest disk on top to finish the puzzle in seven moves.": "Réglez le plus petit disque sur le dessus pour terminer le puzzle en sept mouvements."
       },
       "client_strings": {
         "title": "Tours de Hanoï",
@@ -768,7 +786,16 @@
       "game_logic_rules": "Lege alle Scheiben auf den rechten Stab. Bewege nur die oberste Scheibe und lege nie eine größere auf eine kleinere.",
       "game_ui_rules": "Wähle 3, 4 oder 5 Scheiben. Tippe auf einen markierten Stab, um seine oberste Scheibe zu wählen, und dann auf ein markiertes Ziel. Tippe erneut auf den gewählten Stab, um abzubrechen. Bringe den ganzen Stapel auf den rechten Stab. Lege eine Scheibe auf einen leeren Stab oder auf eine größere Scheibe.",
       "tutorial_strings": {
-        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "Lege alle Scheiben auf den rechten Stab. Bewege nur die oberste Scheibe und lege nie eine größere auf eine kleinere."
+        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "Lege alle Scheiben auf den rechten Stab. Bewege nur die oberste Scheibe und lege nie eine größere auf eine kleinere.",
+        "Move all three disks onto the right peg without putting a larger disk on a smaller one.": "Bewegen Sie alle drei Festplatten auf den rechten Pfahl, ohne eine größere Festplatte auf eine kleinere zu setzen.",
+        "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "Wählen Sie drei Platten. Um die größte zu befreien, bewegen Sie zuerst die beiden kleineren aus dem Weg.",
+        "Move the smallest disk to the right to uncover the middle disk.": "Verschieben Sie die kleinste Festplatte nach rechts, um die mittlere Scheibe aufzudecken.",
+        "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "Verschieben Sie die mittlere Scheibe auf den Reservepfeil. Sie kann nicht auf die kleinste gehen.",
+        "Put the smallest on the middle disk. The right peg is now empty.": "Legen Sie die kleinste auf die mittlere Festplatte. Der rechte Stift ist jetzt leer.",
+        "Move the largest directly onto the right peg. It need never move again.": "Bewegen Sie die größte direkt auf den rechten Pfahl. Sie müssen sich nie wieder bewegen.",
+        "Lift the smallest back to the left so the middle disk is free.": "Heben Sie die kleinste nach links, so dass die mittlere Festplatte frei ist.",
+        "Slide the middle disk onto the largest. There is now a base for the last disk.": "Schieben Sie die mittlere Scheibe auf die größte. Es gibt jetzt eine Basis für die letzte Scheibe.",
+        "Set the smallest disk on top to finish the puzzle in seven moves.": "Legen Sie die kleinste Scheibe oben auf, um das Puzzle in sieben Zügen zu beenden."
       },
       "client_strings": {
         "title": "Turm von Hanoi",
@@ -803,7 +830,16 @@
       "game_logic_rules": "Leve todos os discos para o pino direito. Mova apenas o disco de cima e nunca coloque um disco maior sobre um menor.",
       "game_ui_rules": "Escolha 3, 4 ou 5 discos. Toque em um pino destacado para selecionar o disco de cima e depois em um destino destacado. Toque novamente no pino escolhido para cancelar. Leve toda a pilha ao pino da direita. Coloque cada disco em um pino vazio ou sobre um disco maior.",
       "tutorial_strings": {
-        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "Leve todos os discos para o pino direito. Mova apenas o disco de cima e nunca coloque um disco maior sobre um menor."
+        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "Leve todos os discos para o pino direito. Mova apenas o disco de cima e nunca coloque um disco maior sobre um menor.",
+        "Move all three disks onto the right peg without putting a larger disk on a smaller one.": "Mova os três discos para o pino direito sem colocar um disco maior em um menor.",
+        "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "Escolha três discos. Para libertar o maior, primeiro mova os dois menores do seu caminho.",
+        "Move the smallest disk to the right to uncover the middle disk.": "Mova o menor disco para a direita para descobrir o disco do meio.",
+        "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "Mova o disco do meio para o pino de reserva. Não pode ir em cima do menor.",
+        "Put the smallest on the middle disk. The right peg is now empty.": "Coloque o menor no disco do meio. A perna direita está agora vazia.",
+        "Move the largest directly onto the right peg. It need never move again.": "Mova o maior diretamente para o tronco direito. Nunca mais precisa mover-se novamente.",
+        "Lift the smallest back to the left so the middle disk is free.": "Levante o menor para a esquerda para que o disco do meio seja livre.",
+        "Slide the middle disk onto the largest. There is now a base for the last disk.": "Deslize o disco médio para o maior. Há agora uma base para o último disco.",
+        "Set the smallest disk on top to finish the puzzle in seven moves.": "Defina o menor disco no topo para terminar o quebra-cabeça em sete movimentos."
       },
       "client_strings": {
         "title": "Torre de Hanói",
@@ -838,7 +874,16 @@
       "game_logic_rules": "将所有圆盘移到右柱。每次只能移动最上面的圆盘，大盘不能放在小盘上。",
       "game_ui_rules": "选择 3、4 或 5 个圆盘。点击高亮的柱选中最上方的圆盘，再点击高亮的目标柱。再次点击已选的柱可取消选择。将整摞圆盘移到右侧柱上。圆盘只能移到空柱上或放在更大的圆盘上。",
       "tutorial_strings": {
-        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "将所有圆盘移到右柱。每次只能移动最上面的圆盘，大盘不能放在小盘上。"
+        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "将所有圆盘移到右柱。每次只能移动最上面的圆盘，大盘不能放在小盘上。",
+        "Move all three disks onto the right peg without putting a larger disk on a smaller one.": "将所有三个磁盘移动到右侧的固定点上, 而不在小的磁盘上放一个更大的磁盘 。",
+        "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "选择三盘磁盘。 要释放最大的, 先把两个小的带离开它的路。",
+        "Move the smallest disk to the right to uncover the middle disk.": "将最小的磁盘移到右侧以发现中间磁盘。",
+        "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "将中盘移动到备用套件框。 它不能在最小的顶部 。",
+        "Put the smallest on the middle disk. The right peg is now empty.": "将最小的放在中间盘上。右钉现在空了 。",
+        "Move the largest directly onto the right peg. It need never move again.": "将最大键直接移动到右钩上。 它需要永远不再移动 。",
+        "Lift the smallest back to the left so the middle disk is free.": "最小的向左抬起 中间盘是免费的",
+        "Slide the middle disk onto the largest. There is now a base for the last disk.": "将中盘滑动到最大盘上。 现在为最后盘有一个基数 。",
+        "Set the smallest disk on top to finish the puzzle in seven moves.": "设定顶部最小的磁盘, 以七步完成谜题 。"
       },
       "client_strings": {
         "title": "汉诺塔",
@@ -873,7 +918,16 @@
       "game_logic_rules": "सभी चक्र दाएँ खूँटे पर ले जाएँ। केवल सबसे ऊपर का चक्र चलाएँ और बड़े चक्र को छोटे पर न रखें।",
       "game_ui_rules": "3, 4 या 5 चक्र चुनें। सबसे ऊपर का चक्र चुनने के लिए चमकते खूँटे पर टैप करें, फिर चमकते लक्ष्य पर टैप करें। रद्द करने के लिए चुने हुए खूँटे पर फिर टैप करें। पूरा ढेर दाएँ खूँटे पर ले जाएँ। चक्र को खाली खूँटे या उससे बड़े चक्र पर रखें।",
       "tutorial_strings": {
-        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "सभी चक्र दाएँ खूँटे पर ले जाएँ। केवल सबसे ऊपर का चक्र चलाएँ और बड़े चक्र को छोटे पर न रखें।"
+        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "सभी चक्र दाएँ खूँटे पर ले जाएँ। केवल सबसे ऊपर का चक्र चलाएँ और बड़े चक्र को छोटे पर न रखें।",
+        "Move all three disks onto the right peg without putting a larger disk on a smaller one.": "सभी तीन डिस्कों को दाहिनी खंकी में ले जाएँ बिना छोटे डिस्क में एक बड़ा हिस्सा न डालें.",
+        "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "तीन डिस्क चुनें. सबसे बड़ा को पहला, दो छोटे लोगों को अपने रास्ते से बाहर ले जाने के लिए.",
+        "Move the smallest disk to the right to uncover the middle disk.": "मध्य डिस्क को देखने के लिए सबसे कम डिस्क को दाएँ ले जाएँ.",
+        "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "मध्य डिस्क में बांयी ओर खिसकाएं, यह छोटी सी चाल से नहीं चल सकता.",
+        "Put the smallest on the middle disk. The right peg is now empty.": "मध्य डिस्क में सबसे छोटा रखो. दाहिनी खंकी अब खाली है.",
+        "Move the largest directly onto the right peg. It need never move again.": "सबसे बड़ी सीधे दाहिनी खट में ले जाएँ. उसे दोबारा जाने की ज़रूरत नहीं है.",
+        "Lift the smallest back to the left so the middle disk is free.": "सबसे छोटा वापस बाईं ओर करो ताकि मध्य डिस्क मुक्त है.",
+        "Slide the middle disk onto the largest. There is now a base for the last disk.": "सबसे बड़े डिस्क में मध्य डिस्क को स्लाइड करें. अंतिम डिस्क के लिए अब एक आधार है.",
+        "Set the smallest disk on top to finish the puzzle in seven moves.": "शीर्ष पर न्यूनतम डिस्क सेट करें जिससे कि उलझन दूर हो."
       },
       "client_strings": {
         "title": "हनोई की मीनार",
@@ -908,7 +962,16 @@
       "game_logic_rules": "انقل جميع الأقراص إلى الوتد الأيمن. حرّك القرص العلوي فقط ولا تضع قرصًا أكبر فوق قرص أصغر.",
       "game_ui_rules": "اختر 3 أو 4 أو 5 أقراص. اضغط على وتد مميز لاختيار قرصه العلوي، ثم اضغط على وجهة مميزة. اضغط على الوتد المختار مرة أخرى للإلغاء. انقل المكدس كله إلى الوتد الأيمن. يمكنك وضع القرص على وتد فارغ أو على قرص أكبر منه.",
       "tutorial_strings": {
-        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "انقل جميع الأقراص إلى الوتد الأيمن. حرّك القرص العلوي فقط ولا تضع قرصًا أكبر فوق قرص أصغر."
+        "Move all disks to the right peg. Move only the top disk and never place a larger disk on a smaller one.": "انقل جميع الأقراص إلى الوتد الأيمن. حرّك القرص العلوي فقط ولا تضع قرصًا أكبر فوق قرص أصغر.",
+        "Move all three disks onto the right peg without putting a larger disk on a smaller one.": "انقل الأقراص الثلاثة إلى الوتد الأيمن دون وضع قرص أكبر على قرص أصغر.",
+        "Choose three disks. To free the largest, first move the two smaller ones out of its way.": "اختر ثلاثة أقراص. لتحرير أكبر ، أولاً قم بتحريك الأصغر من الاثنين.",
+        "Move the smallest disk to the right to uncover the middle disk.": "حرك أصغر قرص إلى اليمين للكشف عن القرص الأوسط.",
+        "Move the middle disk to the spare peg. It cannot go on top of the smallest.": "حرك القرص الأوسط إلى الوتد الاحتياطي. لا يمكن أن تذهب على رأس الأصغر.",
+        "Put the smallest on the middle disk. The right peg is now empty.": "ضع الأصغر على القرص الأوسط. الوتد الأيمن فارغ الآن.",
+        "Move the largest directly onto the right peg. It need never move again.": "انقل أكبرها مباشرة إلى الوتد الأيمن. لا تحتاج إلى التحرك مرة أخرى.",
+        "Lift the smallest back to the left so the middle disk is free.": "ارفع أصغر ظهر إلى اليسار حتى يكون القرص الأوسط حرًا.",
+        "Slide the middle disk onto the largest. There is now a base for the last disk.": "حرك القرص الأوسط إلى الأكبر. هناك الآن قاعدة للقرص الأخير.",
+        "Set the smallest disk on top to finish the puzzle in seven moves.": "اضبط أصغر قرص في الأعلى لإنهاء اللغز في سبع حركات."
       },
       "client_strings": {
         "title": "برج هانوي",
@@ -937,5 +1000,67 @@
         "hanoi_reset_note": "سيُعاد ضبط المكدس وعدد النقلات."
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Move all three disks onto the right peg without putting a larger disk on a smaller one."
+      },
+      {
+        "text": "Choose three disks. To free the largest, first move the two smaller ones out of its way.",
+        "move": {
+          "setup": 3
+        }
+      },
+      {
+        "text": "Move the smallest disk to the right to uncover the middle disk.",
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "text": "Move the middle disk to the spare peg. It cannot go on top of the smallest.",
+        "move": {
+          "from": 0,
+          "to": 1
+        }
+      },
+      {
+        "text": "Put the smallest on the middle disk. The right peg is now empty.",
+        "move": {
+          "from": 2,
+          "to": 1
+        }
+      },
+      {
+        "text": "Move the largest directly onto the right peg. It need never move again.",
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      },
+      {
+        "text": "Lift the smallest back to the left so the middle disk is free.",
+        "move": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "text": "Slide the middle disk onto the largest. There is now a base for the last disk.",
+        "move": {
+          "from": 1,
+          "to": 2
+        }
+      },
+      {
+        "text": "Set the smallest disk on top to finish the puzzle in seven moves.",
+        "move": {
+          "from": 0,
+          "to": 2
+        }
+      }
+    ]
   }
 }

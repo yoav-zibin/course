@@ -4625,7 +4625,11 @@
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "في دورك، إما أن تتجاوز الكومة — العب نفس العدد من الأوراق، كلها من رتبة أعلى — أو مرّر. تصعد الرتب من 3 حتى 2، الأعلى.",
-        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "عندما تمرّر، تُزال الكومة ويقود اللاعب الذي لعب أخيرًا مجموعة جديدة بأي حجم. صاحب ورقة 3♣ يفتتح اللعبة بها. تخلّص من كل أوراقك أولًا لتفوز."
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "عندما تمرّر، تُزال الكومة ويقود اللاعب الذي لعب أخيرًا مجموعة جديدة بأي حجم. صاحب ورقة 3♣ يفتتح اللعبة بها. تخلّص من كل أوراقك أولًا لتفوز.",
+        "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards.": "الرئيس، لعبة التسلّق الكلاسيكية للاعبين. افتح بمجموعات من رتبة واحدة، ورُدّ بنفس العدد من الأوراق الأعلى — الرقم 2 هو الأعلى — أو مرّر، وكن أول من يتخلص من كل أوراقه.",
+        "Player 1 · 3♣ → Play selected (1). Lead a single three. It costs the lowest rank and keeps any larger matching groups available for later.": "اللاعب 1 · 3♣ → العب المختار (1). يؤدي ثلاثة واحدة. يكلف أدنى رتبة ويبقي أي مجموعات مطابقة أكبر متاحة في وقت لاحق.",
+        "Player 2 · 4♦ → Play selected (1). A single four beats the three while using only one card. A response must match the number of cards on the table.": "اللاعب 2 · 4♦ → العب المختار (1). أربعة واحدة يدق الثلاثة أثناء استخدام بطاقة واحدة فقط. يجب أن تتطابق الاستجابة مع عدد البطاقات الموجودة على الطاولة.",
+        "Player 1 · 5♠ → Play selected (1). Ranks climb from 3 up to 2, the highest.": "اللاعب 1 · 5♠ → العب المختار (1). تصعد الرتب من 3 حتى 2، الأعلى."
       },
       "client_strings": {
         "cards": "{count} ورقة",
@@ -4693,7 +4697,11 @@
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "In Ihrem Zug schlagen Sie entweder den Stapel — spielen Sie dieselbe Anzahl Karten, alle eines höheren Rangs — oder passen. Die Ränge steigen von der 3 bis zur 2, der höchsten.",
-        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Passen Sie, wird der Stapel abgeräumt und der Spieler, der zuletzt gespielt hat, eröffnet eine neue Kombination beliebiger Größe. Der Besitzer der Kreuz-3 eröffnet das Spiel mit ihr. Wer zuerst alle Karten los ist, gewinnt."
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Passen Sie, wird der Stapel abgeräumt und der Spieler, der zuletzt gespielt hat, eröffnet eine neue Kombination beliebiger Größe. Der Besitzer der Kreuz-3 eröffnet das Spiel mit ihr. Wer zuerst alle Karten los ist, gewinnt.",
+        "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards.": "Präsident, das klassische Kletter-Kartenspiel für zwei Spieler. Eröffne mit Kombinationen aus einem Rang, antworte mit derselben Anzahl höherer Karten — die 2 ist die höchste — oder passe, und werde als Erster alle Karten los.",
+        "Player 1 · 3♣ → Play selected (1). Lead a single three. It costs the lowest rank and keeps any larger matching groups available for later.": "Spieler 1 · 3♣ → Auswahl spielen (1). Führen Sie eine einzige drei. Es kostet den niedrigsten Rang und hält jede größere Matching-Gruppe für später verfügbar.",
+        "Player 2 · 4♦ → Play selected (1). A single four beats the three while using only one card. A response must match the number of cards on the table.": "Spieler 2 · 4♦ → Auswahl spielen (1). Eine einzelne Vier schlägt die drei, während sie nur eine Karte verwendet. Eine Antwort muss mit der Anzahl der Karten auf dem Tisch übereinstimmen.",
+        "Player 1 · 5♠ → Play selected (1). Ranks climb from 3 up to 2, the highest.": "Spieler 1 · 5♠ → Auswahl spielen (1). Die Ränge steigen von der 3 bis zur 2, der höchsten."
       },
       "client_strings": {
         "cards": "{count} Karten",
@@ -4761,7 +4769,11 @@
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "En tu turno, supera la pila — juega la misma cantidad de cartas, todas de un valor más alto — o pasa. Los valores suben del 3 al 2, el más alto.",
-        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Cuando pasas, la pila se retira y el último jugador que jugó abre una combinación nueva del tamaño que quiera. Quien tiene el 3 de tréboles abre el juego con él. Gana quien primero se quede sin cartas."
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Cuando pasas, la pila se retira y el último jugador que jugó abre una combinación nueva del tamaño que quiera. Quien tiene el 3 de tréboles abre el juego con él. Gana quien primero se quede sin cartas.",
+        "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards.": "Presidente, el clásico juego de escalada para dos jugadores. Abre con combinaciones de un solo valor, responde con la misma cantidad de cartas más altas — los 2 son lo más alto — o pasa, y sé el primero en quedarte sin cartas.",
+        "Player 1 · 3♣ → Play selected (1). Lead a single three. It costs the lowest rank and keeps any larger matching groups available for later.": "Jugador 1 · 3♣ → Jugar selección (1). Lidera un solo tres. Cuesta el rango más bajo y mantiene a cualquier grupo de emparejamiento más grande disponible para más adelante.",
+        "Player 2 · 4♦ → Play selected (1). A single four beats the three while using only one card. A response must match the number of cards on the table.": "Jugador 2 · 4♦ → Jugar selección (1). Un solo cuatro vence a los tres mientras que el uso de una sola carta. Una respuesta debe coincidir con el número de cartas en la mesa.",
+        "Player 1 · 5♠ → Play selected (1). Ranks climb from 3 up to 2, the highest.": "Jugador 1 · 5♠ → Jugar selección (1). Los valores suben del 3 al 2, el más alto."
       },
       "client_strings": {
         "cards": "{count} cartas",
@@ -4829,7 +4841,11 @@
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "À votre tour, battez la pile — jouez le même nombre de cartes, toutes d'un rang supérieur — ou passez. Les rangs montent du 3 jusqu'au 2, le plus fort.",
-        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Quand vous passez, la pile est dégagée et le dernier joueur à avoir joué mène une nouvelle combinaison de la taille qu'il veut. Le détenteur du 3 de trèfle ouvre la partie avec. Videz votre main en premier pour gagner."
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Quand vous passez, la pile est dégagée et le dernier joueur à avoir joué mène une nouvelle combinaison de la taille qu'il veut. Le détenteur du 3 de trèfle ouvre la partie avec. Videz votre main en premier pour gagner.",
+        "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards.": "Président, le classique jeu grimpant pour deux joueurs. Ouvrez avec des combinaisons d'un seul rang, répondez avec le même nombre de cartes plus fortes — les 2 sont les plus fortes — ou passez, et soyez le premier à vider votre main.",
+        "Player 1 · 3♣ → Play selected (1). Lead a single three. It costs the lowest rank and keeps any larger matching groups available for later.": "Joueur 1 · 3♣ → Jouer la sélection (1). Il coûte le rang le plus bas et permet de maintenir les groupes de correspondance plus importants pour plus tard.",
+        "Player 2 · 4♦ → Play selected (1). A single four beats the three while using only one card. A response must match the number of cards on the table.": "Joueur 2 · 4♦ → Jouer la sélection (1). Un seul quatre bat les trois en utilisant une seule carte. Une réponse doit correspondre au nombre de cartes sur la table.",
+        "Player 1 · 5♠ → Play selected (1). Ranks climb from 3 up to 2, the highest.": "Joueur 1 · 5♠ → Jouer la sélection (1). Les rangs montent du 3 jusqu'au 2, le plus fort."
       },
       "client_strings": {
         "cards": "{count} cartes",
@@ -4897,7 +4913,11 @@
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "अपनी बारी पर, ढेर को हराएँ — उतनी ही संख्या में पत्ते खेलें, सभी एक ही ऊँचे रैंक के — या पास करें। रैंक 3 से बढ़कर सबसे ऊँचे 2 तक जाते हैं।",
-        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "जब आप पास करते हैं, तो ढेर साफ हो जाता है और आखिरी खेल खेलने वाला खिलाड़ी किसी भी आकार का नया संयोजन खोलता है। चिड़ी का 3 रखने वाला उसी से खेल खोलता है। सबसे पहले अपने सारे पत्ते खत्म करके जीतें।"
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "जब आप पास करते हैं, तो ढेर साफ हो जाता है और आखिरी खेल खेलने वाला खिलाड़ी किसी भी आकार का नया संयोजन खोलता है। चिड़ी का 3 रखने वाला उसी से खेल खोलता है। सबसे पहले अपने सारे पत्ते खत्म करके जीतें।",
+        "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards.": "प्रेज़िडेंट, दो खिलाड़ियों के लिए क्लासिक चढ़ाई वाला खेल। एक ही रैंक के संयोजन से शुरुआत करें, उतनी ही संख्या के ऊँचे पत्तों से जवाब दें — 2 सबसे ऊँचा है — या पास करें, और सबसे पहले अपने सारे पत्ते खत्म करें।",
+        "Player 1 · 3♣ → Play selected (1). Lead a single three. It costs the lowest rank and keeps any larger matching groups available for later.": "खिलाड़ी 1 · 3♣ → चयन खेलें (1). एक ही तीन ले लो. यह सबसे नीचे के स्थान पर खर्च करता है और बाद में उपलब्ध किसी भी बड़े समूह को रखता है.",
+        "Player 2 · 4♦ → Play selected (1). A single four beats the three while using only one card. A response must match the number of cards on the table.": "खिलाड़ी 2 · 4♦ → चयन खेलें (1). एक एकल चार बार केवल एक कार्ड का प्रयोग करते हुए तीन को मारता है. एक प्रतिक्रिया के लिए मेज पर कार्ड के संख्या से मिलता है.",
+        "Player 1 · 5♠ → Play selected (1). Ranks climb from 3 up to 2, the highest.": "खिलाड़ी 1 · 5♠ → चयन खेलें (1). रैंक 3 से बढ़कर सबसे ऊँचे 2 तक जाते हैं।"
       },
       "client_strings": {
         "cards": "{count} पत्ते",
@@ -4965,7 +4985,11 @@
       "tutorial_strings": {
         "How to play": "Como jogar",
         "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "Na sua vez, supere a pilha — jogue a mesma quantidade de cartas, todas de um valor mais alto — ou passe. Os valores sobem do 3 até o 2, o mais alto.",
-        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Quando você passa, a pilha é retirada e o último jogador que jogou abre uma nova combinação do tamanho que quiser. Quem tem o 3 de paus abre o jogo com ele. Fique sem cartas primeiro para vencer."
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "Quando você passa, a pilha é retirada e o último jogador que jogou abre uma nova combinação do tamanho que quiser. Quem tem o 3 de paus abre o jogo com ele. Fique sem cartas primeiro para vencer.",
+        "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards.": "Presidente, o clássico jogo de escalada para dois jogadores. Abra com combinações de um só valor, responda com a mesma quantidade de cartas mais altas — os 2 são os mais altos — ou passe, e seja o primeiro a ficar sem cartas.",
+        "Player 1 · 3♣ → Play selected (1). Lead a single three. It costs the lowest rank and keeps any larger matching groups available for later.": "Jogador 1 · 3♣ → Jogar seleção (1). Leve um único três. Custa o menor ranking e mantém quaisquer grupos de correspondência maiores disponíveis para mais tarde.",
+        "Player 2 · 4♦ → Play selected (1). A single four beats the three while using only one card. A response must match the number of cards on the table.": "Jogador 2 · 4♦ → Jogar seleção (1). Um único quatro bate os três enquanto usa apenas uma carta. Uma resposta deve coincidir com o número de cartas na mesa.",
+        "Player 1 · 5♠ → Play selected (1). Ranks climb from 3 up to 2, the highest.": "Jogador 1 · 5♠ → Jogar seleção (1). Os valores sobem do 3 até o 2, o mais alto."
       },
       "client_strings": {
         "cards": "{count} cartas",
@@ -5033,7 +5057,11 @@
       "tutorial_strings": {
         "How to play": "玩法",
         "On your turn, either beat the pile — play the same number of cards, all of one higher rank — or pass. Ranks climb from 3 up to 2, the highest.": "轮到你时，要么大过牌堆——打出相同数量、全部为更高等级的牌——要么过牌。等级从 3 一直上升到最大的 2。",
-        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "当你过牌时，牌堆清空，由最后出牌的玩家领出任意大小的新组合。持有梅花 3 的玩家用它开局。先打完所有牌者获胜。"
+        "When you pass, the pile clears and the last player to play leads a new combination of any size. The holder of the 3 of clubs opens the game with it. Shed all your cards first to win.": "当你过牌时，牌堆清空，由最后出牌的玩家领出任意大小的新组合。持有梅花 3 的玩家用它开局。先打完所有牌者获胜。",
+        "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards.": "总统，经典的双人爬高牌戏。领出单一等级的组合，用相同数量的更高牌回应——2 最大——或过牌，率先打完所有牌获胜。",
+        "Player 1 · 3♣ → Play selected (1). Lead a single three. It costs the lowest rank and keeps any larger matching groups available for later.": "玩家 1 · 3♣ → 打出所选牌（1）. 领导一个三人小组。它花费最低的级别,并保留任何较大的匹配组供以后使用。",
+        "Player 2 · 4♦ → Play selected (1). A single four beats the three while using only one card. A response must match the number of cards on the table.": "玩家 2 · 4♦ → 打出所选牌（1）. 仅用一张牌, 单四击打三。 响应必须匹配桌上的牌数 。",
+        "Player 1 · 5♠ → Play selected (1). Ranks climb from 3 up to 2, the highest.": "玩家 1 · 5♠ → 打出所选牌（1）. 等级从 3 一直上升到最大的 2。"
       },
       "client_strings": {
         "cards": "{count} 张牌",
@@ -5218,5 +5246,36 @@
       "duel_selected_card": "{card}, selected"
     },
     "ui_code": "const WORDS = {\"cards\": \"{count} cards\", \"opening_hint\": \"The opening play must include the 3 of clubs.\", \"over\": \"The match is over.\", \"pass_button\": \"Pass\", \"passed\": \"{name} passed.\", \"pile_empty\": \"The pile is empty — lead any combination.\", \"pile_label\": \"On the pile\", \"play_button\": \"Play selected\", \"played\": \"{name} played {cards}.\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"replay\": \"Viewing move {index} of {total} · read only\", \"select_hint\": \"Tap cards of one rank to select them.\", \"server_a_combination_is_one_rank_only\": \"a combination is one rank only\", \"server_not_your_turn\": \"not your turn\", \"server_play_the_same_number_of_cards\": \"play the same number of cards\", \"server_send_a_play_or_pass_move\": \"send a play or pass move\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_combination_does_not_beat_the_pile\": \"that combination does not beat the pile\", \"server_the_first_play_must_include_the_3_of_clubs\": \"the first play must include the 3 of clubs\", \"server_the_game_is_over\": \"the game is over\", \"server_you_must_lead_a_combination\": \"you must lead a combination\", \"shed_declare\": \"Choose {suit}\", \"shed_demand\": \"Demand {rank}\", \"shed_draw\": \"Draw\", \"shed_draw_card\": \"Draw\", \"shed_empty\": \"The pile is empty\", \"shed_hand\": \"Your hand\", \"shed_next\": \"More cards\", \"shed_opening\": \"Lead with the 3♠\", \"shed_pass\": \"Pass\", \"shed_pile\": \"Play pile\", \"shed_place\": \"{name} · #{place}\", \"shed_play\": \"Play selected ({count})\", \"shed_previous\": \"Previous cards\", \"shed_ready\": \"Ready\", \"shed_reset\": \"Clear selection\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_take\": \"Take the pile\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"title\": \"President (Duel)\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_hand_label\": \"Your hand\", \"your_move\": \"Your move, {name}.\", \"duel_turn\": \"{name}’s turn\", \"duel_lead\": \"Lead cards of one rank.\", \"duel_pass_only\": \"You have no higher set. Pass.\", \"duel_follow_one\": \"Play one higher card, or pass.\", \"duel_follow_set\": \"Play {count} higher cards of one rank, or pass.\", \"duel_selected_card\": \"{card}, selected\"};\n\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst face = ({rank, suit}) => ({11:'J', 12:'Q', 13:'K', 14:'A'}[rank] ?? rank) + SUITS[suit];\nconst HAND_COLUMNS = 7;\nconst HAND_START = 41;\nconst HAND_STEP = 53;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => {\n      const characters = Array.from(player.name);\n      return characters.length > 12 ? characters.slice(0, 11).join('') + '…' : player.name;\n    });\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay && seat != null && seat === turn;\n    const options = active ? view.portable_options ?? [] : [];\n    const plays = options.filter(option => Array.isArray(option.play));\n    const pass = options.find(option => option.pass);\n    const hand = view.hand ?? [];\n    const key = state.move_count + ':' + seat + ':' + Boolean(state.replay);\n    let picked = active && previous?.key === key ? previous.picked : [];\n    const canAdd = index => plays.some(({play}) => play.includes(index) &&\n      picked.every(i => play.includes(i)));\n    const tap = event?.type === 'tap' ? event.id : null;\n    const hit = /^duel_hand_(\\d+)$/.exec(tap ?? '');\n    if (active && hit) {\n      const index = Number(hit[1]);\n      if (picked.includes(index)) picked = picked.filter(i => i !== index);\n      else if (canAdd(index)) picked = [...picked, index].sort((a, b) => a - b);\n    }\n    if (tap === 'shed_reset') picked = [];\n    const selection = picked.length && plays.find(({play}) => play.length === picked.length &&\n      picked.every(i => play.includes(i)));\n    const move = tap === 'shed_play' ? selection : tap === 'shed_pass' ? pass : null;\n\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const label = (id, text, x, y, font_size, color='#f9ecd9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, text, disabled = false) =>\n      scene.controls.push({id, label:text, kind:'button', disabled});\n    const card = (id, value, x, y, enabled = false, selected = false) => {\n      const position = {x, y:y - (selected ? 3 : 0)};\n      const text = face(value);\n      const warm = value.suit === 1 || value.suit === 2;\n      const border = selected ? 'selected' : enabled ? 'available' : 'quiet';\n      scene.pieces.push({id:'edge_'+id, type:border, position, board:'main', actions:[]},\n        {id:'face_'+id, type:warm ? 'red' : 'dark', position, board:'main', text, actions:[]});\n      if (enabled) scene.targets.push({id, position:{x,y}, board:'main', color:'#00000000',\n        aria_label:selected ? t('duel_selected_card',{card:text}) : text,\n        hit_area:{x:-24, y:-25, width:48, height:50}});\n    };\n\n    const status = over ? (view.winner == null ? t('over') : t('wins',{name:names[view.winner]})) :\n      turn == null ? t('waiting_platform') :\n      active ? t('shed_turn') : t('duel_turn',{name:names[turn]});\n    label('status', status, 20, 10, 22, '#f6cc80');\n    view.counts.forEach((count, index) => {\n      const y = 47 + index * 23;\n      const name = names[index];\n      label('player_'+index, index === view.you ? t('player_line_you',{name}) : name, 20, y, 16,\n        !over && index === turn ? '#f6cc80' : '#f9ecd9');\n      label('count_'+index, t('cards',{count}), 280, y, 17, '#b0d7ca');\n    });\n\n    const last = view.lastAction;\n    const feedback = last?.type === 'pass' ? t('passed',{name:names[last.seat]}) :\n      last?.type === 'play' ? t('played',{name:names[last.seat], cards:last.cards.map(face).join(' ')}) :\n      t('shed_empty');\n    label('feedback', feedback, 20, 110, 16, '#b0d7ca');\n    view.pile.forEach((value, index) => card('pile_'+index, value, HAND_START+index*HAND_STEP, 167));\n    if (view.opening && !over) {\n      label('action_hint', t('opening_hint'), 20, 206, 16);\n    } else if (active) {\n      const hint = !view.pile.length ? 'duel_lead' : !plays.length ? 'duel_pass_only' :\n        view.pile.length === 1 ? 'duel_follow_one' : 'duel_follow_set';\n      label('action_hint', t(hint,{count:view.pile.length}), 20, 206, 16);\n    } else if (last?.type === 'pass' && !over) {\n      label('action_hint', t('shed_empty'), 20, 206, 16);\n    }\n\n    if (hand.length && !over) {\n      label('hand', t('your_hand_label'), 20, 242, 19, '#b0d7ca');\n      hand.forEach((value, index) => {\n        const selected = picked.includes(index);\n        card('duel_hand_'+index, value, HAND_START+index%HAND_COLUMNS*HAND_STEP,\n          290+Math.floor(index/HAND_COLUMNS)*53, selected || canAdd(index), selected);\n      });\n    }\n    if (plays.length) button('shed_play', picked.length ? t('shed_play',{count:picked.length}) :\n      t('play_button'), !selection);\n    if (pass) button('shed_pass', t('pass_button'));\n    if (picked.length) button('shed_reset', t('shed_reset'));\n    return {scene, local_state:{key, picked}, ...(move ? {make_move:move} : {})};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "President, the classic two-player climbing game. Lead combinations of one rank, answer with the same number of higher cards — 2s rank highest — or pass, and be first to shed all your cards."
+      },
+      {
+        "text": "Player 1 · 3♣ → Play selected (1). Lead a single three. It costs the lowest rank and keeps any larger matching groups available for later.",
+        "move": {
+          "play": [
+            0
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · 4♦ → Play selected (1). A single four beats the three while using only one card. A response must match the number of cards on the table.",
+        "move": {
+          "play": [
+            3
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · 5♠ → Play selected (1). Ranks climb from 3 up to 2, the highest.",
+        "move": {
+          "play": [
+            2
+          ]
+        }
+      }
+    ]
   }
 }

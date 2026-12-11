@@ -2837,7 +2837,11 @@
       "game_ui_rules": "اضغط على لوحة مميزة لعرضها. إذا بلغ الفنان 4/5، فإن عرض لوحة أخرى له ينهي الجولة. عند المزايدة اختر مبلغًا معروضًا أو مرّر. يعرض الجدول النقد واللوحات المقتناة وعروض الجولة وأسعار البيع الأخيرة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "بع لوحاتك غاليًا واشتر فنان الجولة المفضل رخيصًا واصرف الأرباح عند البيع."
+        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "بع لوحاتك غاليًا واشتر فنان الجولة المفضل رخيصًا واصرف الأرباح عند البيع.",
+        "Finish richest by selling paintings and buying works by artists who become valuable.": "الانتهاء من أغنى من خلال بيع اللوحات وشراء أعمال الفنانين الذين تصبح قيمة.",
+        "Player 1 · Offer a painting by Ada\nOffer a painting by Ada. Choosing an artist affects both this auction and the popularity of that artist.": "اللاعب 1 · اعرض لوحة للفنان Ada\nعرض لوحة من قبل آدا. اختيار فنان يؤثر على كل من هذا المزاد وشعبية هذا الفنان.",
+        "Player 2 · Bid 1\nBid one coin to compete for the work without paying much yet.": "اللاعب 2 · المزايدة 1\nمحاولة عملة واحدة للتنافس على العمل دون دفع الكثير حتى الآن.",
+        "Player 3 · Bid 2\nRaise to two. Compare the price with the painting's likely resale value before bidding higher.": "اللاعب 3 · المزايدة 2\nرفع إلى اثنين. قارن السعر مع قيمة إعادة البيع المحتملة للرسم قبل تقديم العطاءات أعلى."
       },
       "client_strings": {
         "round_label": "الجولة {n} من 2",
@@ -2878,7 +2882,11 @@
       "game_ui_rules": "Tippe auf ein hervorgehobenes Gemälde, um es anzubieten. Steht sein Künstler bei 4/5, endet die Runde. Zum Bieten wähle einen angezeigten Betrag oder passe. Die Tabelle zeigt Geld, erworbene Gemälde, die Angebote der Runde und die letzten Verkaufspreise.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Verkaufe deine Bilder teuer, kaufe den Favoriten der Runde billig und kassiere beim Verkauf."
+        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Verkaufe deine Bilder teuer, kaufe den Favoriten der Runde billig und kassiere beim Verkauf.",
+        "Finish richest by selling paintings and buying works by artists who become valuable.": "Beende die reichsten durch den Verkauf von Gemälden und den Kauf von Werken von Künstlern, die wertvoll werden.",
+        "Player 1 · Offer a painting by Ada\nOffer a painting by Ada. Choosing an artist affects both this auction and the popularity of that artist.": "Spieler 1 · Gemälde von Ada anbieten\nBieten Sie ein Gemälde von Ada. Die Wahl eines Künstlers betrifft sowohl diese Auktion als auch die Popularität dieses Künstlers.",
+        "Player 2 · Bid 1\nBid one coin to compete for the work without paying much yet.": "Spieler 2 · Gebot 1\nBieten Sie eine Münze, um die Arbeit zu konkurrieren, ohne viel zu zahlen noch.",
+        "Player 3 · Bid 2\nRaise to two. Compare the price with the painting's likely resale value before bidding higher.": "Spieler 3 · Gebot 2\nZu zwei erhöhen. Vergleichen Sie den Preis mit dem wahrscheinlichen Wiederverkaufswert des Gemäldes, bevor Sie höher bieten."
       },
       "client_strings": {
         "round_label": "Runde {n} von 2",
@@ -2919,7 +2927,11 @@
       "game_ui_rules": "Toca un cuadro resaltado para ofrecerlo. Si su artista está en 4/5, termina la ronda. Cuando te toque pujar, elige un importe o pasa. La tabla muestra el saldo, los cuadros adquiridos, las ofertas de la ronda y los últimos precios de venta.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Vende caro tus cuadros, compra barato al artista favorito de la ronda y cobra en la venta."
+        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Vende caro tus cuadros, compra barato al artista favorito de la ronda y cobra en la venta.",
+        "Finish richest by selling paintings and buying works by artists who become valuable.": "Terminar más rico vendiendo pinturas y comprando obras de artistas que se vuelven valiosos.",
+        "Player 1 · Offer a painting by Ada\nOffer a painting by Ada. Choosing an artist affects both this auction and the popularity of that artist.": "Jugador 1 · Ofrecer un cuadro de Ada\nOfrecer una pintura de Ada. Elegir un artista afecta tanto a esta subasta como a la popularidad de ese artista.",
+        "Player 2 · Bid 1\nBid one coin to compete for the work without paying much yet.": "Jugador 2 · Puja 1\nPilla una moneda para competir por el trabajo sin pagar mucho todavía.",
+        "Player 3 · Bid 2\nRaise to two. Compare the price with the painting's likely resale value before bidding higher.": "Jugador 3 · Puja 2\nElevar a dos. Compare el precio con el valor de reventa probable de la pintura antes de pujar más alto."
       },
       "client_strings": {
         "round_label": "Ronda {n} de 2",
@@ -2960,7 +2972,11 @@
       "game_ui_rules": "Touchez un tableau en surbrillance pour le proposer. Si son artiste est à 4/5, la manche s’arrête. Pour enchérir, choisissez un montant affiché ou passez. Le tableau indique les soldes, les tableaux acquis, les offres de la manche et les derniers prix de vente.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Vendez vos tableaux cher, achetez l'artiste favori de la manche à bas prix et encaissez à la vente."
+        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Vendez vos tableaux cher, achetez l'artiste favori de la manche à bas prix et encaissez à la vente.",
+        "Finish richest by selling paintings and buying works by artists who become valuable.": "Finissez plus riche en vendant des peintures et en achetant des oeuvres d'artistes qui deviennent précieux.",
+        "Player 1 · Offer a painting by Ada\nOffer a painting by Ada. Choosing an artist affects both this auction and the popularity of that artist.": "Joueur 1 · Proposer un tableau de Ada\nProposer une peinture par Ada. Choisir un artiste affecte à la fois cette vente aux enchères et la popularité de cet artiste.",
+        "Player 2 · Bid 1\nBid one coin to compete for the work without paying much yet.": "Joueur 2 · Offre 1\nOffrez une pièce pour concourir pour le travail sans payer beaucoup encore.",
+        "Player 3 · Bid 2\nRaise to two. Compare the price with the painting's likely resale value before bidding higher.": "Joueur 3 · Offre 2\nLevez à deux. Comparez le prix avec la valeur de revente probable du tableau avant de soumissionner plus haut."
       },
       "client_strings": {
         "round_label": "Manche {n} sur 2",
@@ -3001,7 +3017,11 @@
       "game_ui_rules": "चित्र पेश करने के लिए हाइलाइट किया गया चित्र टैप करें। 4/5 वाले कलाकार का अगला चित्र दौर समाप्त कर देता है। बोली के समय दिखाई गई राशि चुनें या पास करें। तालिका में नकद, संग्रह, इस दौर में पेश हुए चित्र और पिछली बिक्री की कीमतें हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "अपनी पेंटिंग्स महँगी बेचें, राउंड के पसंदीदा कलाकार को सस्ता खरीदें और बिक्री पर कमाएँ।"
+        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "अपनी पेंटिंग्स महँगी बेचें, राउंड के पसंदीदा कलाकार को सस्ता खरीदें और बिक्री पर कमाएँ।",
+        "Finish richest by selling paintings and buying works by artists who become valuable.": "पेंटिंग बेचकर और उन कलाकारों द्वारा काम खरीदकर अमीर बनें जो मूल्यवान हो जाते हैं।",
+        "Player 1 · Offer a painting by Ada\nOffer a painting by Ada. Choosing an artist affects both this auction and the popularity of that artist.": "खिलाड़ी 1 · Ada का चित्र पेश करें\nएडा द्वारा एक पेंटिंग की पेशकश करें। एक कलाकार का चयन इस बिक्री और उस कलाकार की लोकप्रियता दोनों को प्रभावित करता है।",
+        "Player 2 · Bid 1\nBid one coin to compete for the work without paying much yet.": "खिलाड़ी 2 · बोली 1\nकाम के लिए प्रतिस्पर्धा करने के लिए एक सिक्का दे, अभी तक बहुत अधिक भुगतान किए बिना।",
+        "Player 3 · Bid 2\nRaise to two. Compare the price with the painting's likely resale value before bidding higher.": "खिलाड़ी 3 · बोली 2\nदो तक बढ़ो। कीमत को पेंटिंग के संभावित पुन: बिक्री मूल्य से तुलना करें, इससे पहले कि आप उच्च की पेशकश करें।"
       },
       "client_strings": {
         "round_label": "राउंड {n} / 2",
@@ -3042,7 +3062,11 @@
       "game_ui_rules": "Toque em um quadro destacado para oferecê-lo. Se o artista estiver em 4/5, a rodada termina. Ao dar um lance, escolha um valor exibido ou passe. A tabela mostra o saldo, os quadros adquiridos, as ofertas da rodada e os últimos preços de venda.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Venda suas pinturas caro, compre barato o artista favorito da rodada e receba na venda."
+        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Venda suas pinturas caro, compre barato o artista favorito da rodada e receba na venda.",
+        "Finish richest by selling paintings and buying works by artists who become valuable.": "Termine mais rico vendendo pinturas e comprando obras de artistas que se tornam valiosos.",
+        "Player 1 · Offer a painting by Ada\nOffer a painting by Ada. Choosing an artist affects both this auction and the popularity of that artist.": "Jogador 1 · Oferecer um quadro de Ada\nOferecer uma pintura de Ada. Escolher um artista afeta tanto este leilão como a popularidade daquele artista.",
+        "Player 2 · Bid 1\nBid one coin to compete for the work without paying much yet.": "Jogador 2 · Lance 1\nOfereça uma moeda para competir pelo trabalho sem pagar muito ainda.",
+        "Player 3 · Bid 2\nRaise to two. Compare the price with the painting's likely resale value before bidding higher.": "Jogador 3 · Lance 2\nLevante para dois. Compare o preço com o valor de revenda provável da pintura antes de licitar mais alto."
       },
       "client_strings": {
         "round_label": "Rodada {n} de 2",
@@ -3083,7 +3107,11 @@
       "game_ui_rules": "点击高亮画作即可拿出拍卖。若画家已有 4/5 幅画作亮出，再拿出一幅便结束本轮。轮到出价时，选择一个金额或跳过。表格显示现金、藏品、本轮已亮出的画作和上轮售价。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "高价卖出你的画，低价买入本轮热门艺术家的画，在出售时兑现。"
+        "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "高价卖出你的画，低价买入本轮热门艺术家的画，在出售时兑现。",
+        "Finish richest by selling paintings and buying works by artists who become valuable.": "最富有的作品是卖画 和购买作品 艺术家变得宝贵。",
+        "Player 1 · Offer a painting by Ada\nOffer a painting by Ada. Choosing an artist affects both this auction and the popularity of that artist.": "玩家 1 · 拿出一幅 Ada 的画\n提供一幅艾达的画选一位艺术家既影响拍卖, 也影响这位艺术家的受欢迎程度。",
+        "Player 2 · Bid 1\nBid one coin to compete for the work without paying much yet.": "玩家 2 · 出价 1\n买一枚硬币来竞争工作,但报酬还不多。",
+        "Player 3 · Bid 2\nRaise to two. Compare the price with the painting's likely resale value before bidding higher.": "玩家 3 · 出价 2\n升至2将价格与画品可能转售的价值相比较,然后再出价。"
       },
       "client_strings": {
         "round_label": "第 {n} 轮，共 2 轮",
@@ -3262,5 +3290,31 @@
       "height": 470,
       "camera_controls": true
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish richest by selling paintings and buying works by artists who become valuable.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Offer a painting by Ada\nOffer a painting by Ada. Choosing an artist affects both this auction and the popularity of that artist.",
+        "move": {
+          "offer": 0
+        }
+      },
+      {
+        "text": "Player 2 · Bid 1\nBid one coin to compete for the work without paying much yet.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "text": "Player 3 · Bid 2\nRaise to two. Compare the price with the painting's likely resale value before bidding higher.",
+        "move": {
+          "bid": 2
+        }
+      }
+    ]
   }
 }

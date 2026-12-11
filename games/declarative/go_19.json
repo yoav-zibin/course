@@ -12968,7 +12968,15 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "Las negras empiezan. Por turnos, coloca una piedra en una intersección vacía. Las piedras del mismo color se conectan por las líneas. Captura un grupo rival al ocupar su último punto vacío adyacente. Tras las capturas, tu grupo debe tener un punto vacío adyacente y la posición no puede repetirse. Tras dos pases seguidos, acordad los grupos muertos o reanudad el juego. Cada piedra viva vale un punto. Un grupo conectado de puntos vacíos solo cuenta como territorio si todas las piedras que lo bordean son de tu color. Cada punto vacío del grupo vale un punto. Las blancas reciben 7,5 puntos de compensación (komi).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Toca un círculo para colocar una piedra. Pasa cuando quieras puntuar. Dos pases abren el recuento. Toca una piedra para marcar o restaurar su grupo. Ambos deben aceptar la misma puntuación. Si hay dudas sobre un grupo, reanuda la partida y captúralo. La computadora reanuda la partida si marcas sus piedras como muertas."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Toca un círculo para colocar una piedra. Pasa cuando quieras puntuar. Dos pases abren el recuento. Toca una piedra para marcar o restaurar su grupo. Ambos deben aceptar la misma puntuación. Si hay dudas sobre un grupo, reanuda la partida y captúralo. La computadora reanuda la partida si marcas sus piedras como muertas.",
+        "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty.": "Rodear más territorio que White. Las piedras también necesitan puntos vecinos abiertos, llamados libertades. Este ejemplo muestra cómo el negro puede capturar una piedra aislada quitando su última libertad.",
+        "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "Jugador 1 · Colocar en C4. El negro comienza en C4 cerca de una esquina. Cuenta los puntos vacíos directamente al lado de una piedra: estas son sus libertades.",
+        "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "Jugador 2 · Colocar en D4. El blanco juega D4 junto al negro. D4 todavía tiene tres libertades, en D3, E4 y D5. Los puntos Diagonal no cuentan.",
+        "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "Jugador 1 · Colocar en D3. Negro llena D3. La piedra blanca ahora tiene sólo dos libertades, por lo que Blanco debe considerar la extensión o la conexión.",
+        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "Jugador 2 · Colocar en Q16. White comienza otra posición en el Q16. Que reclama espacio en otro lugar pero no hace nada para ayudar a D4.",
+        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "Jugador 1 · Colocar en E4. El negro toma E4. La piedra blanca está ahora en atari: D5 es su única libertad restante.",
+        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "Jugador 2 · Colocar en Q15. White extiende el grupo distante en el Q15. Ese grupo está conectado, pero D4 todavía está solo.",
+        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "Jugador 1 · Colocar en D5. El negro llena D5. La piedra blanca no tiene libertades y sale del tablero. Su punto viejo está vacío."
       }
     },
     "fr": {
@@ -13025,7 +13033,15 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "Noir commence. À tour de rôle, posez une pierre sur une intersection libre. Les pierres de même couleur se relient le long des lignes. Capturez un groupe adverse en occupant sa dernière intersection libre adjacente. Après les captures, votre groupe doit garder une liberté et la position ne peut pas se répéter. Après deux passes, convenez des groupes morts ou reprenez la partie. Chaque pierre vivante vaut un point. Un groupe d’intersections libres reliées ne compte comme territoire que si toutes les pierres qui le bordent sont de votre couleur. Chaque intersection libre de ce groupe vaut un point. Blanc reçoit 7,5 points de compensation (komi).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Touchez un cercle pour poser une pierre. Passez quand vous êtes prêt à compter. Deux passes ouvrent le décompte. Touchez une pierre pour marquer ou rétablir son groupe. Les deux joueurs doivent accepter le même score. En cas de désaccord, reprenez le jeu et capturez le groupe. L’ordinateur reprend le jeu si vous marquez ses pierres comme mortes."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Touchez un cercle pour poser une pierre. Passez quand vous êtes prêt à compter. Deux passes ouvrent le décompte. Touchez une pierre pour marquer ou rétablir son groupe. Les deux joueurs doivent accepter le même score. En cas de désaccord, reprenez le jeu et capturez le groupe. L’ordinateur reprend le jeu si vous marquez ses pierres comme mortes.",
+        "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty.": "Surround plus de territoire que de blanc. Les pierres ont aussi besoin de points voisins ouverts, appelés libertés. Cet exemple montre comment Black peut capturer une pierre isolée en supprimant sa dernière liberté.",
+        "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "Joueur 1 · Jouer en C4. Le noir commence à C4 près d'un coin. Comptez les points vides directement à côté d'une pierre: ce sont ses libertés.",
+        "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "Joueur 2 · Jouer en D4. Les pièces blanches D4 à côté de Black. D4 a encore trois libertés, à D3, E4 et D5. Les points diagonaux ne comptent pas.",
+        "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "Joueur 1 · Jouer en D3. La pierre blanche a maintenant deux libertés, donc White devrait envisager de la prolonger ou de la relier.",
+        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "Joueur 2 · Jouer en Q16. White commence une autre position à Q16. Cela revendique de l'espace ailleurs mais ne fait rien pour aider D4.",
+        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "Joueur 1 · Jouer en E4. Black prend E4. La pierre blanche est maintenant en atari: D5 est sa seule liberté restante.",
+        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "Joueur 2 · Jouer en Q15. White étend le groupe éloigné à Q15. Ce groupe est connecté, mais D4 est toujours seul.",
+        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "Joueur 1 · Jouer en D5. La pierre blanche n'a plus de liberté et sort du plateau. Son ancien point est maintenant vide."
       }
     },
     "de": {
@@ -13082,7 +13098,15 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "Schwarz beginnt. Setzt abwechselnd einen Stein auf einen freien Schnittpunkt. Gleichfarbige Steine sind entlang der Linien verbunden. Besetze die letzte benachbarte Freiheit einer gegnerischen Gruppe, um sie zu schlagen. Nach dem Schlagen muss deine Gruppe eine Freiheit haben und die Stellung darf sich nicht wiederholen. Einigt euch nach zwei Pässen auf tote Gruppen oder spielt weiter. Jeder lebende Stein zählt einen Punkt. Eine zusammenhängende Gruppe freier Punkte zählt nur dann als Gebiet, wenn alle angrenzenden Steine deine Farbe haben. Jeder freie Punkt darin zählt einen Punkt. Weiß erhält 7,5 Zusatzpunkte (Komi).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Tippe auf einen Ring, um einen Stein zu setzen. Passe, wenn du werten willst. Nach zwei Pässen beginnt die Wertung. Tippe auf einen Stein, um seine Gruppe zu markieren oder wiederherzustellen. Beide müssen dieselbe Wertung annehmen. Spielt bei Uneinigkeit weiter und fangt die Gruppe. Der Computer spielt weiter, wenn du seine Steine als tot markierst."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Tippe auf einen Ring, um einen Stein zu setzen. Passe, wenn du werten willst. Nach zwei Pässen beginnt die Wertung. Tippe auf einen Stein, um seine Gruppe zu markieren oder wiederherzustellen. Beide müssen dieselbe Wertung annehmen. Spielt bei Uneinigkeit weiter und fangt die Gruppe. Der Computer spielt weiter, wenn du seine Steine als tot markierst.",
+        "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty.": "Umgeben Sie mehr Territorium als Weiß. Steine brauchen auch offene Nachbarpunkte, sogenannte Freiheiten. Dieses Beispiel zeigt, wie Schwarz einen isolierten Stein fangen kann, indem es seine letzte Freiheit entfernt.",
+        "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "Spieler 1 · Auf C4 setzen. Schwarz beginnt bei C4 in der Nähe einer Ecke. Zählen Sie die leeren Punkte direkt neben einem Stein: das sind seine Freiheiten.",
+        "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "Spieler 2 · Auf D4 setzen. Weiß spielt D4 neben Schwarz. D4 hat immer noch drei Freiheiten, bei D3, E4 und D5. Diagonale Punkte zählen nicht.",
+        "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "Spieler 1 · Auf D3 setzen. Schwarz füllt D3. Der weiße Stein hat jetzt nur noch zwei Freiheiten, so dass White es in Betracht ziehen sollte, ihn zu erweitern oder zu verbinden.",
+        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "Spieler 2 · Auf Q16 setzen. White beginnt eine andere Position bei Q16. Das beansprucht Platz anderswo, tut aber nichts, um D4 zu helfen.",
+        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "Spieler 1 · Auf E4 setzen. Schwarz nimmt E4. Der weiße Stein ist jetzt in Atari: D5 ist seine einzige verbleibende Freiheit.",
+        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "Spieler 2 · Auf Q15 setzen. Weiß erweitert die entfernte Gruppe bei Q15. Diese Gruppe ist verbunden, aber D4 ist immer noch allein.",
+        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "Spieler 1 · Auf D5 setzen. Schwarz füllt D5. Der weiße Stein hat keine Freiheiten mehr und kommt vom Brett. Sein alter Punkt ist jetzt leer."
       }
     },
     "pt": {
@@ -13139,7 +13163,15 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "As pretas começam. Alternem a colocação de uma pedra em uma interseção livre. Pedras da mesma cor se ligam pelas linhas. Capture um grupo rival ocupando seu último ponto vazio adjacente. Após as capturas, seu grupo precisa ter um ponto vazio adjacente e a posição não pode se repetir. Após dois passes seguidos, concordem sobre os grupos mortos ou retomem o jogo. Cada pedra viva vale um ponto. Um grupo conectado de pontos vazios só conta como território se todas as pedras que o cercam forem da sua cor. Cada ponto vazio nesse grupo vale um ponto. As brancas recebem 7,5 pontos extras (komi).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Toque em um círculo para colocar uma pedra. Passe quando quiser contar os pontos. Dois passes iniciam a contagem. Toque em uma pedra para marcar ou restaurar seu grupo. Ambos precisam aceitar o mesmo placar. Se houver dúvida sobre um grupo, retome o jogo e capture-o no tabuleiro. O computador retoma a partida se você marcar as pedras dele como mortas."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "Toque em um círculo para colocar uma pedra. Passe quando quiser contar os pontos. Dois passes iniciam a contagem. Toque em uma pedra para marcar ou restaurar seu grupo. Ambos precisam aceitar o mesmo placar. Se houver dúvida sobre um grupo, retome o jogo e capture-o no tabuleiro. O computador retoma a partida se você marcar as pedras dele como mortas.",
+        "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty.": "Rodeie mais território do que branco. Pedras também precisam de pontos vizinhos abertos, chamados liberdades. Este exemplo mostra como Black pode capturar uma pedra isolada removendo sua última liberdade.",
+        "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "Jogador 1 · Jogar em C4. Preto começa em C4 perto de um canto. Contar os pontos vazios diretamente ao lado de uma pedra: estes são seus liberdades.",
+        "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "Jogador 2 · Jogar em D4. Branco joga D4 ao lado de Black. D4 ainda tem três liberdades, em D3, E4 e D5. Pontos diagonais não contam.",
+        "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "Jogador 1 · Jogar em D3. Preto preto preenche D3. A pedra branca agora tem apenas duas liberdades, então Branco deve considerar extinder ou conectá-lo.",
+        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "Jogador 2 · Jogar em Q16. White começa outra posição no Q16. Que reivindica espaço em outro lugar mas não faz nada para ajudar D4.",
+        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "Jogador 1 · Jogar em E4. Preto toma E4. A pedra branca está agora em atari: D5 é a sua única liberdade restante.",
+        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "Jogador 2 · Jogar em Q15. Branco estende o grupo distante em Q15. Esse grupo está conectado, mas D4 ainda está sozinho.",
+        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "Jogador 1 · Jogar em D5. Preto preto enche D5. A pedra branca não tem liberdades e sai do tabuleiro. O seu ponto velho está agora vazio."
       }
     },
     "zh": {
@@ -13196,7 +13228,15 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "黑先白后，轮流在空交叉点落子。沿线相邻的同色棋子连成一块，填掉对方棋块最后一口气即可提子。提子后，己方落子棋块必须有气，且不得重现先前的局面。连续两次停着后，双方确认死子或继续对局。每颗活子计一分。一片相连的空点只有在与它相邻的棋子都是己方棋子时，才算己方的地盘。地盘中的每个空点计一分。白方贴 7.5 分。",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "点击圆圈落子。准备数子时可以停一手。连续两次停一手后开始计分。点击棋子可标记或恢复整块棋。双方须同意同一结果。若有争议，请继续对弈，在棋盘上提掉该棋块。若你标记电脑的棋为死棋，电脑会继续对弈。"
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "点击圆圈落子。准备数子时可以停一手。连续两次停一手后开始计分。点击棋子可标记或恢复整块棋。双方须同意同一结果。若有争议，请继续对弈，在棋盘上提掉该棋块。若你标记电脑的棋为死棋，电脑会继续对弈。",
+        "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty.": "石头需要开放的邻接点,称为自由。这个例子表明黑能如何通过取消最后的自由来捕捉一块孤立的石头。",
+        "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "玩家 1 · 落子于 C4. 黑色从C4开始, 靠近一个角落。 数一下石头旁边的空点: 这些是自由。",
+        "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "玩家 2 · 落子于 D4. 白白游戏 D4 与 Black 旁。 D4 仍然有三种自由, 在 D3、 E4 和 D5 上。 对角点不算 。",
+        "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "玩家 1 · 落子于 D3. 白石现在只有两种自由 所以白石应该考虑延长或连接它",
+        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "玩家 2 · 落子于 Q16. 白种人开始在 Q16 开始另一个位置。 声称在其他地方有空间, 但对 D4 毫无帮助 。",
+        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "玩家 1 · 落子于 E4. 白石现在在阿塔里:D5是唯一的剩余自由。",
+        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "玩家 2 · 落子于 Q15. 白方延伸Q15的远方组。该组连接,但D4仍然单独存在。",
+        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "玩家 1 · 落子于 D5. 黑填D5. 白石没有自由,从板上下来,旧点现在空了。"
       }
     },
     "hi": {
@@ -13253,7 +13293,15 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "काले की पहली चाल है। बारी-बारी किसी खाली चौराहे पर गोटी रखें। एक रंग की गोटियाँ रेखाओं के साथ जुड़ती हैं। विरोधी समूह का आखिरी खाली पड़ोसी बिंदु भरकर उसे पकड़ें। पकड़ने के बाद आपके समूह का कोई पड़ोसी बिंदु खाली होना चाहिए और पुरानी स्थिति नहीं दोहराई जा सकती। लगातार दो पास के बाद मृत समूहों पर सहमति दें या खेल जारी रखें। हर जीवित गोटी का एक अंक है। जुड़े हुए खाली बिंदुओं का समूह तभी आपका क्षेत्र है, जब उसकी सीमा से लगी सभी गोटियाँ आपके रंग की हों। उस समूह के हर खाली बिंदु का एक अंक है। सफ़ेद को 7.5 अतिरिक्त अंक (कोमी) मिलते हैं।",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "गोटी रखने के लिए घेरे पर टैप करें। अंक गिनने के लिए तैयार हों तो पास करें। लगातार दो पास से गिनती शुरू होती है। पूरे समूह को मृत चिह्नित करने या वापस लाने के लिए उसकी गोटी पर टैप करें। दोनों खिलाड़ियों को एक ही स्कोर स्वीकार करना होगा। विवाद हो तो खेल जारी रखें और समूह को बोर्ड पर पकड़ें। कंप्यूटर की गोटियों को मृत चिह्नित करने पर वह खेल जारी रखता है।"
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "गोटी रखने के लिए घेरे पर टैप करें। अंक गिनने के लिए तैयार हों तो पास करें। लगातार दो पास से गिनती शुरू होती है। पूरे समूह को मृत चिह्नित करने या वापस लाने के लिए उसकी गोटी पर टैप करें। दोनों खिलाड़ियों को एक ही स्कोर स्वीकार करना होगा। विवाद हो तो खेल जारी रखें और समूह को बोर्ड पर पकड़ें। कंप्यूटर की गोटियों को मृत चिह्नित करने पर वह खेल जारी रखता है।",
+        "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty.": "सफेद से भी ज़्यादा क्षेत्र को घेर लिया गया है ।",
+        "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "खिलाड़ी 1 · C4 पर रखें. काला सी4 कोने के पास शुरू होता है. सीधे पत्थर के किनारे खाली मुद्दों को गिनिए: ये इसके द्वारा स्वतंत्र हैं.",
+        "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "खिलाड़ी 2 · D4 पर रखें. सफेद नाटक ब्लैक के अलावा D4 अभी भी तीन स्वतंत्रताएं हैं, D3, ई4 और D5 पर. तिर्यक बिन्दु संख्या नही है.",
+        "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "खिलाड़ी 1 · D3 पर रखें. ब्लैक डी3 में प्रवेश करता है. अब सफेद पत्थर के पास सिर्फ दो स्वतंत्रता है, तो व्हाइटिंग पर विचार करना चाहिए या इसे जोड़ने की.",
+        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "खिलाड़ी 2 · Q16 पर रखें. व्हाइट Q16 में एक और स्थिति शुरू करता है. यह जगह कहीं और दावा करता है लेकिन डी4 की मदद करने के लिए कुछ भी नहीं करता.",
+        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "खिलाड़ी 1 · E4 पर रखें. ब्लैक E4 लेता है. सफेद पत्थर अब जरदारी में है: D5 इसकी एकमात्र शेष स्वतंत्रता है.",
+        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "खिलाड़ी 2 · Q15 पर रखें. यह समूह जुड़ा हुआ है, लेकिन डी4 अब भी अकेला है ।",
+        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "खिलाड़ी 1 · D5 पर रखें. ब्लैक डी5 भर जाता है. सफेद पत्थर के पास कोई छूट नहीं बची और बोर्ड से निकल जाता है. उसका पुराना बिंदु अब खाली है."
       }
     },
     "ar": {
@@ -13310,8 +13358,72 @@
       },
       "tutorial_strings": {
         "Black plays first. Take turns placing a stone on an empty intersection. Stones of the same color connect along the lines. Capture an opposing group by filling its last adjacent empty point. A move may neither leave your own group without an empty neighbor after captures nor repeat an earlier board position. After two passes in a row, agree on dead groups or resume play. Each living stone is worth one point. A connected group of empty points counts as territory only if every stone bordering the group is your color. Each empty point in that group is worth one point. White receives 7.5 extra points (komi).": "يبدأ الأسود. ضعوا بالتناوب حجرًا على تقاطع فارغ. تتصل أحجار اللون الواحد على امتداد الخطوط. لأسر مجموعة الخصم املأ آخر نقطة فارغة مجاورة لها. بعد الأسر يجب أن تبقى لمجموعتك نقطة مجاورة فارغة وألا يتكرر وضع سابق للوح. بعد تمريرين متتاليين اتفقوا على المجموعات الميتة أو استأنفوا اللعب. لكل حجر حي نقطة واحدة. تُحسب مجموعة متصلة من النقاط الفارغة ضمن منطقتك فقط إذا كانت كل الأحجار المحيطة بها من لونك. لكل نقطة فارغة في تلك المجموعة نقطة واحدة. يحصل الأبيض على 7.5 نقاط إضافية (كومي).",
-        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "اضغط على حلقة لوضع حجر. مرّر عندما تكون مستعدًا لحساب النقاط. يبدأ الحساب بعد تمريرين. اضغط على حجر لتحديد مجموعته كميتة أو إعادتها. يجب أن يقبل اللاعبان النتيجة نفسها. عند الخلاف استأنف اللعب وأسر المجموعة على اللوحة. يستأنف الحاسوب اللعب إذا حددت أحجاره كميتة."
+        "Tap a ring to place a stone. Pass when you are ready to score. Two passes open scoring. Tap a stone to mark or restore its whole group. Both players must accept the same score. If a group is disputed, resume play and capture it on the board. The computer resumes play if you mark its stones dead.": "اضغط على حلقة لوضع حجر. مرّر عندما تكون مستعدًا لحساب النقاط. يبدأ الحساب بعد تمريرين. اضغط على حجر لتحديد مجموعته كميتة أو إعادتها. يجب أن يقبل اللاعبان النتيجة نفسها. عند الخلاف استأنف اللعب وأسر المجموعة على اللوحة. يستأنف الحاسوب اللعب إذا حددت أحجاره كميتة.",
+        "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty.": "تحيط بمنطقة أكثر من الأبيض. تحتاج الأحجار أيضًا إلى نقاط مجاورة مفتوحة ، تسمى الحريات. يوضح هذا المثال كيف يمكن للسود التقاط حجر معزول عن طريق إزالة حريته الأخيرة.",
+        "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.": "اللاعب 1 · ضع عند C4. يبدأ الأسود في C4 بالقرب من الزاوية. عد النقاط الفارغة مباشرة بجانب الحجر: هذه هي حرياتها.",
+        "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.": "اللاعب 2 · ضع عند D4. يلعب الأبيض D4 بجانب الأسود. لا يزال D4 لديه ثلاث حريات ، في D3 و E4 و D5. لا تحسب النقاط القطرية.",
+        "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.": "اللاعب 1 · ضع عند D3. الحجر الأبيض الآن له حريتان فقط ، لذلك يجب على الأبيض أن يفكر في تمديده أو ربطه.",
+        "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.": "اللاعب 2 · ضع عند Q16. يبدأ وايت في وضع آخر في Q16. يدعي هذا الفضاء في مكان آخر ولكنه لا يفعل شيئًا لمساعدة D4.",
+        "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.": "اللاعب 1 · ضع عند E4. الأسود يأخذ E4. الحجر الأبيض هو الآن في أتاري: D5 هو الحرية الوحيدة المتبقية.",
+        "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.": "اللاعب 2 · ضع عند Q15. الأبيض يمتد المجموعة البعيدة في Q15. هذه المجموعة متصلة ، لكن D4 لا يزال وحده.",
+        "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.": "اللاعب 1 · ضع عند D5. الأسود يملأ D5. الحجر الأبيض ليس لديه حريات اليسار ويخرج من المجلس. نقطة القديمة هي الآن فارغة."
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Surround more territory than White. Stones also need open neighboring points, called liberties. This example shows how Black can capture an isolated stone by removing its last liberty."
+      },
+      {
+        "text": "Player 1 · Place at C4. Black begins at C4 near a corner. Count the empty points directly beside a stone: these are its liberties.",
+        "move": {
+          "action": "place",
+          "cell": 287
+        }
+      },
+      {
+        "text": "Player 2 · Place at D4. White plays D4 beside Black. D4 still has three liberties, at D3, E4 and D5. Diagonal points do not count.",
+        "move": {
+          "action": "place",
+          "cell": 288
+        }
+      },
+      {
+        "text": "Player 1 · Place at D3. Black fills D3. The white stone now has just two liberties, so White should consider extending or connecting it.",
+        "move": {
+          "action": "place",
+          "cell": 307
+        }
+      },
+      {
+        "text": "Player 2 · Place at Q16. White starts another position at Q16. That claims space elsewhere but does nothing to help D4.",
+        "move": {
+          "action": "place",
+          "cell": 72
+        }
+      },
+      {
+        "text": "Player 1 · Place at E4. Black takes E4. The white stone is now in atari: D5 is its only remaining liberty.",
+        "move": {
+          "action": "place",
+          "cell": 289
+        }
+      },
+      {
+        "text": "Player 2 · Place at Q15. White extends the distant group at Q15. That group is connected, but D4 is still alone.",
+        "move": {
+          "action": "place",
+          "cell": 91
+        }
+      },
+      {
+        "text": "Player 1 · Place at D5. Black fills D5. The white stone has no liberties left and comes off the board. Its old point is now empty.",
+        "move": {
+          "action": "place",
+          "cell": 269
+        }
+      }
+    ]
   }
 }

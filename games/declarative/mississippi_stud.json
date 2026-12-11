@@ -2574,7 +2574,11 @@
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "2 to 6 players, 200 chips, five hands. Ante 5. You get two cards; three shared cards are revealed one at a time. Before each reveal fold or bet 5, 10 or 15. The payout is based on your ante plus all bets in that hand: royal or straight flush 100x, four of a kind 40x, full house 10x, flush 6x, straight 4x, three of a kind 3x, two pair 2x, pair of Jacks or better 1x; a pair of 6 to 10 returns your bets; anything else loses. Most chips wins.": "من 2 إلى 6 لاعبين، 200 رقاقة، خمس أيدٍ. الرهان 5. لك ورقتان وتُكشف ثلاث أوراق مشتركة واحدة تلو الأخرى. قبل كل كشف انسحب أو راهن بـ5 أو 10 أو 15. الدفع على كل رهاناتك: ستريت فلاش ملكي أو ستريت فلاش 100x، رباعية 40x، فل هاوس 10x، لون 6x، تسلسل 4x، ثلاثية 3x، زوجان 2x، زوج ولد فأعلى 1x، وزوج من 6 إلى 10 يُرد، وغير ذلك خسارة. يفوز صاحب أكثر الرقائق.",
-        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "تظهر بطاقتاك الخاصتان بجوار ثلاث بطاقات مشتركة مقلوبة. تبدأ المباراة برهان أولي قدره 5 رقائق. في دورك، انسحب أو راهن بـ 5 أو 10 أو 15 رقاقة. تُكشف بطاقة مشتركة بعد أن يتصرف كل من بقي في اليد. عند الانسحاب تخسر الرهان الأولي وأي رهانات سابقة. بعد كل يد، راجع نتيجتك وتغيّر الرقائق. يفوز صاحب أكبر مجموع بعد خمس أيادٍ."
+        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "تظهر بطاقتاك الخاصتان بجوار ثلاث بطاقات مشتركة مقلوبة. تبدأ المباراة برهان أولي قدره 5 رقائق. في دورك، انسحب أو راهن بـ 5 أو 10 أو 15 رقاقة. تُكشف بطاقة مشتركة بعد أن يتصرف كل من بقي في اليد. عند الانسحاب تخسر الرهان الأولي وأي رهانات سابقة. بعد كل يد، راجع نتيجتك وتغيّر الرقائق. يفوز صاحب أكبر مجموع بعد خمس أيادٍ.",
+        "The highest total after five hands wins.": "يفوز صاحب أكبر مجموع بعد خمس أيادٍ.",
+        "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "اللاعب 1 · راهن بـ 5. جعل أصغر استمرار الرهان على البقاء في اليد ورؤية المزيد من بطاقات المجتمع.",
+        "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "اللاعب 2 · راهن بـ 5. اللاعب الثاني يحد أيضا من المبلغ في خطر. الشوارع في وقت لاحق تجلب المزيد من المعلومات ولكن تتطلب قرارا آخر.",
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "اللاعب 1 · راهن بـ 5. تُكشف بطاقة مشتركة بعد أن يتصرف كل من بقي في اليد."
       },
       "client_strings": {
         "community": "الأوراق المشتركة",
@@ -2630,7 +2634,11 @@
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "2 to 6 players, 200 chips, five hands. Ante 5. You get two cards; three shared cards are revealed one at a time. Before each reveal fold or bet 5, 10 or 15. The payout is based on your ante plus all bets in that hand: royal or straight flush 100x, four of a kind 40x, full house 10x, flush 6x, straight 4x, three of a kind 3x, two pair 2x, pair of Jacks or better 1x; a pair of 6 to 10 returns your bets; anything else loses. Most chips wins.": "2 bis 6 Spieler, 200 Chips, fünf Hände. Einsatz 5. Du erhältst zwei Karten; drei gemeinsame werden einzeln aufgedeckt. Vor jeder passe oder setze 5, 10 oder 15. Auszahlung auf alle Einsätze: Royal Flush oder Straight Flush 100x, Vierling 40x, Full House 10x, Flush 6x, Straße 4x, Drilling 3x, zwei Paare 2x, Paar Buben oder höher 1x; Paar 6 bis 10 zurück; sonst verloren. Die meisten Chips gewinnen.",
-        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "Deine zwei verdeckten Karten stehen neben drei Gemeinschaftskarten, die zunächst verdeckt liegen. Zu Beginn zahlst du 5 Chips Grundeinsatz. Wenn du dran bist, steige aus oder setze 5, 10 oder 15 Chips. Eine Gemeinschaftskarte wird aufgedeckt, sobald alle verbliebenen Spieler gehandelt haben. Beim Aussteigen verlierst du den Grundeinsatz und alle gesetzten Chips. Nach jeder Hand siehst du dein Ergebnis und die Chipänderungen. Nach fünf Händen gewinnt der höchste Chipstand."
+        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "Deine zwei verdeckten Karten stehen neben drei Gemeinschaftskarten, die zunächst verdeckt liegen. Zu Beginn zahlst du 5 Chips Grundeinsatz. Wenn du dran bist, steige aus oder setze 5, 10 oder 15 Chips. Eine Gemeinschaftskarte wird aufgedeckt, sobald alle verbliebenen Spieler gehandelt haben. Beim Aussteigen verlierst du den Grundeinsatz und alle gesetzten Chips. Nach jeder Hand siehst du dein Ergebnis und die Chipänderungen. Nach fünf Händen gewinnt der höchste Chipstand.",
+        "The highest total after five hands wins.": "Nach fünf Händen gewinnt der höchste Chipstand.",
+        "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "Spieler 1 · 5 setzen. Machen Sie die kleinste Fortsetzung Wette, um in der Hand zu bleiben und sehen Sie mehr von den Community-Karten.",
+        "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "Spieler 2 · 5 setzen. Der zweite Spieler begrenzt auch den Betrag in Gefahr. Später Straßen bringen mehr Informationen, sondern erfordern eine andere Entscheidung.",
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Spieler 1 · 5 setzen. Eine Gemeinschaftskarte wird aufgedeckt, sobald alle verbliebenen Spieler gehandelt haben."
       },
       "client_strings": {
         "community": "Gemeinschaftskarten",
@@ -2686,7 +2694,11 @@
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "2 to 6 players, 200 chips, five hands. Ante 5. You get two cards; three shared cards are revealed one at a time. Before each reveal fold or bet 5, 10 or 15. The payout is based on your ante plus all bets in that hand: royal or straight flush 100x, four of a kind 40x, full house 10x, flush 6x, straight 4x, three of a kind 3x, two pair 2x, pair of Jacks or better 1x; a pair of 6 to 10 returns your bets; anything else loses. Most chips wins.": "De 2 a 6 jugadores, 200 fichas, cinco manos. Apuesta 5. Recibes dos cartas; tres comunes se descubren una a una. Antes de cada una retírate o apuesta 5, 10 o 15. Pagos sobre todo lo apostado: escalera real o de color 100x, póker 40x, full 10x, color 6x, escalera 4x, trío 3x, doble pareja 2x, pareja de J o más 1x; pareja de 6 a 10 devuelve; el resto pierde. Gana quien tenga más fichas.",
-        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "Tus dos cartas privadas aparecen junto a tres cartas comunitarias boca abajo. La partida empieza con un ante de 5 fichas. En tu turno, retírate o apuesta 5, 10 o 15 fichas. Cada carta comunitaria se descubre cuando todos los que siguen en la mano han jugado. Si te retiras, pierdes el ante y tus apuestas. Después de cada mano, consulta tu resultado y los cambios de fichas. Gana quien tenga más fichas tras cinco manos."
+        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "Tus dos cartas privadas aparecen junto a tres cartas comunitarias boca abajo. La partida empieza con un ante de 5 fichas. En tu turno, retírate o apuesta 5, 10 o 15 fichas. Cada carta comunitaria se descubre cuando todos los que siguen en la mano han jugado. Si te retiras, pierdes el ante y tus apuestas. Después de cada mano, consulta tu resultado y los cambios de fichas. Gana quien tenga más fichas tras cinco manos.",
+        "The highest total after five hands wins.": "Gana quien tenga más fichas tras cinco manos.",
+        "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "Jugador 1 · Apostar 5. Haga la apuesta de continuación más pequeña para permanecer en la mano y ver más de las tarjetas comunitarias.",
+        "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "Jugador 2 · Apostar 5. El segundo jugador también limita la cantidad en riesgo. Más tarde las calles traen más información, pero requieren otra decisión.",
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Jugador 1 · Apostar 5. Cada carta comunitaria se descubre cuando todos los que siguen en la mano han jugado."
       },
       "client_strings": {
         "community": "Cartas comunes",
@@ -2742,7 +2754,11 @@
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "2 to 6 players, 200 chips, five hands. Ante 5. You get two cards; three shared cards are revealed one at a time. Before each reveal fold or bet 5, 10 or 15. The payout is based on your ante plus all bets in that hand: royal or straight flush 100x, four of a kind 40x, full house 10x, flush 6x, straight 4x, three of a kind 3x, two pair 2x, pair of Jacks or better 1x; a pair of 6 to 10 returns your bets; anything else loses. Most chips wins.": "2 à 6 joueurs, 200 jetons, cinq donnes. Mise 5. Vous recevez deux cartes ; trois communes sont révélées une à une. Avant chacune, couchez-vous ou misez 5, 10 ou 15. Gains sur toutes vos mises : quinte flush royale ou quinte flush 100x, carré 40x, full 10x, couleur 6x, suite 4x, brelan 3x, double paire 2x, paire de valets ou mieux 1x ; paire de 6 à 10 remboursée ; sinon perdu. Le plus de jetons gagne.",
-        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "Vos deux cartes privées apparaissent à côté de trois cartes communes face cachée. La partie débute avec une mise initiale de 5 jetons. À votre tour, couchez-vous ou misez 5, 10 ou 15 jetons. Chaque carte commune est révélée après que toutes les personnes encore en jeu ont agi. En vous couchant, vous perdez vos mises, y compris la mise initiale. Après chaque main, consultez votre résultat et les variations de jetons. Le total le plus élevé après cinq mains l’emporte."
+        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "Vos deux cartes privées apparaissent à côté de trois cartes communes face cachée. La partie débute avec une mise initiale de 5 jetons. À votre tour, couchez-vous ou misez 5, 10 ou 15 jetons. Chaque carte commune est révélée après que toutes les personnes encore en jeu ont agi. En vous couchant, vous perdez vos mises, y compris la mise initiale. Après chaque main, consultez votre résultat et les variations de jetons. Le total le plus élevé après cinq mains l’emporte.",
+        "The highest total after five hands wins.": "Le total le plus élevé après cinq mains l’emporte.",
+        "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "Joueur 1 · Miser 5. Faites le plus petit pari de suite pour rester dans la main et voir plus de cartes communautaires.",
+        "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "Joueur 2 · Miser 5. Le deuxième joueur limite également le montant à risque. Plus tard, les rues apportent plus d'informations mais nécessitent une autre décision.",
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Joueur 1 · Miser 5. Chaque carte commune est révélée après que toutes les personnes encore en jeu ont agi."
       },
       "client_strings": {
         "community": "Cartes communes",
@@ -2798,7 +2814,11 @@
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "2 to 6 players, 200 chips, five hands. Ante 5. You get two cards; three shared cards are revealed one at a time. Before each reveal fold or bet 5, 10 or 15. The payout is based on your ante plus all bets in that hand: royal or straight flush 100x, four of a kind 40x, full house 10x, flush 6x, straight 4x, three of a kind 3x, two pair 2x, pair of Jacks or better 1x; a pair of 6 to 10 returns your bets; anything else loses. Most chips wins.": "2 से 6 खिलाड़ी, 200 चिप्स, पाँच हाथ। अनिवार्य दाँव 5। दो पत्ते आपको; तीन साझा पत्ते एक-एक कर खुलते हैं। हर बार से पहले हटें या 5, 10 या 15 लगाएँ। कुल दाँव पर भुगतान: रॉयल या स्ट्रेट फ्लश 100 गुना, चौकड़ी 40, फुल हाउस 10, फ्लश 6, स्ट्रेट 4, तिकड़ी 3, दो जोड़ी 2, गुलाम या बड़ी जोड़ी 1; 6 से 10 की जोड़ी पर वापसी; बाकी हार। सबसे ज़्यादा चिप्स जीतते हैं।",
-        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "आपके दो निजी पत्ते तीन उलटे साझा पत्तों के पास हैं। मैच 5 चिप के शुरुआती दाँव से शुरू होता है। अपनी बारी पर हाथ छोड़ें या 5, 10 या 15 चिप का दाँव लगाएँ। हाथ में बचे सभी खिलाड़ियों की बारी के बाद एक साझा पत्ता खुलता है। हाथ छोड़ने पर शुरुआती और पहले लगाए गए दाँव चले जाते हैं। हर हाथ के बाद अपना नतीजा और चिप का बदलाव देखें। पाँच हाथों के बाद सबसे अधिक चिप वाला खिलाड़ी जीतता है।"
+        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "आपके दो निजी पत्ते तीन उलटे साझा पत्तों के पास हैं। मैच 5 चिप के शुरुआती दाँव से शुरू होता है। अपनी बारी पर हाथ छोड़ें या 5, 10 या 15 चिप का दाँव लगाएँ। हाथ में बचे सभी खिलाड़ियों की बारी के बाद एक साझा पत्ता खुलता है। हाथ छोड़ने पर शुरुआती और पहले लगाए गए दाँव चले जाते हैं। हर हाथ के बाद अपना नतीजा और चिप का बदलाव देखें। पाँच हाथों के बाद सबसे अधिक चिप वाला खिलाड़ी जीतता है।",
+        "The highest total after five hands wins.": "पाँच हाथों के बाद सबसे अधिक चिप वाला खिलाड़ी जीतता है।",
+        "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "खिलाड़ी 1 · 5 का दाँव. छोटे - से समूह को हाथ में रखने और समाज के ताश के ज़्यादा कार्ड देखने के लिए न सिर्फ एक छोटी - सी जगह पर रहने की जगह बनाइए ।",
+        "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "खिलाड़ी 2 · 5 का दाँव. दूसरे खिलाड़ी भी खतरे में हैं ।",
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "खिलाड़ी 1 · 5 का दाँव. हाथ में बचे सभी खिलाड़ियों की बारी के बाद एक साझा पत्ता खुलता है।"
       },
       "client_strings": {
         "community": "साझा पत्ते",
@@ -2854,7 +2874,11 @@
       "tutorial_strings": {
         "How to play": "Como jogar",
         "2 to 6 players, 200 chips, five hands. Ante 5. You get two cards; three shared cards are revealed one at a time. Before each reveal fold or bet 5, 10 or 15. The payout is based on your ante plus all bets in that hand: royal or straight flush 100x, four of a kind 40x, full house 10x, flush 6x, straight 4x, three of a kind 3x, two pair 2x, pair of Jacks or better 1x; a pair of 6 to 10 returns your bets; anything else loses. Most chips wins.": "De 2 a 6 jogadores, 200 fichas, cinco mãos. Ante 5. Você recebe duas cartas; três comunitárias são reveladas uma a uma. Antes de cada uma desista ou aposte 5, 10 ou 15. Pagamento sobre tudo apostado: royal flush ou straight flush 100x, quadra 40x, full 10x, flush 6x, sequência 4x, trinca 3x, dois pares 2x, par de valetes ou melhor 1x; par de 6 a 10 devolve; o resto perde. Vence quem tiver mais fichas.",
-        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "Suas duas cartas privadas aparecem ao lado de três cartas comunitárias viradas para baixo. A partida começa com um ante de 5 fichas. Na sua vez, desista ou aposte 5, 10 ou 15 fichas. Cada carta comunitária é revelada depois que todos que continuam na mão jogarem. Quem desiste perde o ante e as apostas já feitas. Após cada mão, veja seu resultado e a variação de fichas. Vence quem tiver mais fichas após cinco mãos."
+        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "Suas duas cartas privadas aparecem ao lado de três cartas comunitárias viradas para baixo. A partida começa com um ante de 5 fichas. Na sua vez, desista ou aposte 5, 10 ou 15 fichas. Cada carta comunitária é revelada depois que todos que continuam na mão jogarem. Quem desiste perde o ante e as apostas já feitas. Após cada mão, veja seu resultado e a variação de fichas. Vence quem tiver mais fichas após cinco mãos.",
+        "The highest total after five hands wins.": "Vence quem tiver mais fichas após cinco mãos.",
+        "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "Jogador 1 · Apostar 5. Faça a menor aposta de continuação para ficar na mão e ver mais dos cartões da comunidade.",
+        "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "Jogador 2 · Apostar 5. O segundo jogador também limita a quantidade em risco. Ruas mais tarde trazer mais informações, mas requer outra decisão.",
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "Jogador 1 · Apostar 5. Cada carta comunitária é revelada depois que todos que continuam na mão jogarem."
       },
       "client_strings": {
         "community": "Cartas comunitárias",
@@ -2910,7 +2934,11 @@
       "tutorial_strings": {
         "How to play": "玩法",
         "2 to 6 players, 200 chips, five hands. Ante 5. You get two cards; three shared cards are revealed one at a time. Before each reveal fold or bet 5, 10 or 15. The payout is based on your ante plus all bets in that hand: royal or straight flush 100x, four of a kind 40x, full house 10x, flush 6x, straight 4x, three of a kind 3x, two pair 2x, pair of Jacks or better 1x; a pair of 6 to 10 returns your bets; anything else loses. Most chips wins.": "2到6人，200筹码，五局。底注5。每人两张底牌，三张公共牌逐张翻开；每次翻牌前弃牌或下注5、10、15。按全部下注赔付：皇家同花顺或同花顺100倍、四条40倍、葫芦10倍、同花6倍、顺子4倍、三条3倍、两对2倍、J以上对子1倍；6到10对子退还；其余输掉。筹码最多者胜。",
-        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "你的两张底牌显示在三张背面朝上的公共牌旁边。开局底注为 5 筹码。轮到你时，可以弃牌或下注 5、10 或 15 筹码。仍在本手的玩家都行动后，翻开一张公共牌。弃牌会失去底注和已下的筹码。每手结束后，可查看结果和筹码增减。五手后筹码最多者获胜。"
+        "Your two private cards appear beside three face-down community cards. The match starts with a 5-chip ante. On your turn, fold or bet 5, 10 or 15 chips. Each community card is revealed after everyone still in the hand has acted. Folding costs your ante and any bets already placed. After each hand, check your result and the chip changes. The highest total after five hands wins.": "你的两张底牌显示在三张背面朝上的公共牌旁边。开局底注为 5 筹码。轮到你时，可以弃牌或下注 5、10 或 15 筹码。仍在本手的玩家都行动后，翻开一张公共牌。弃牌会失去底注和已下的筹码。每手结束后，可查看结果和筹码增减。五手后筹码最多者获胜。",
+        "The highest total after five hands wins.": "五手后筹码最多者获胜。",
+        "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.": "玩家 1 · 下注 5. 将最少的继续赌注 留在手边,看到更多的社区卡。",
+        "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.": "玩家 2 · 下注 5. 第二个玩家也限制风险金额。 以后的街道带来更多信息, 但需要做出另一项决定 。",
+        "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.": "玩家 1 · 下注 5. 仍在本手的玩家都行动后，翻开一张公共牌。"
       },
       "client_strings": {
         "community": "公共牌",
@@ -2958,5 +2986,30 @@
         "bet3": "下注 {n}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The highest total after five hands wins."
+      },
+      {
+        "text": "Player 1 · Bet 5. Make the smallest continuation bet to stay in the hand and see more of the community cards.",
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "text": "Player 2 · Bet 5. The second player also limits the amount at risk. Later streets bring more information but require another decision.",
+        "move": {
+          "bet": 1
+        }
+      },
+      {
+        "text": "Player 1 · Bet 5. Each community card is revealed after everyone still in the hand has acted.",
+        "move": {
+          "bet": 1
+        }
+      }
+    ]
   }
 }

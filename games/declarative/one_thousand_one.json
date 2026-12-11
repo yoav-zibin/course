@@ -4656,7 +4656,11 @@
         "Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine). The other eight cards form the stock; after each of the first four tricks the winner draws a stock card, then the loser.": "ثماني أوراق لكل لاعب من مجموعة من 24 ورقة (آس، عشرة، ملك، ملكة، ولد، تسعة). تشكل الأوراق الثماني الأخرى الرزمة؛ وبعد كل من الأكلات الأربع الأولى يسحب الفائز ورقة من الرزمة ثم الخاسر.",
         "How to play": "طريقة اللعب",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "لا يوجد رابح في البداية. عندما تقود بملك أو ملكة وأنت تملك قرينه، يمكنك إعلان ذلك الزواج: يصبح اللون هو الرابح ويسجل 100 للأندية، 80 للبستوني، 60 للقلوب، 40 للديناري — لكن فقط إذا فزت بأكلة في الجولة.",
-        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "اربح الأكلات لالتقاط الأوراق: الآسات بـ11، والعشرات بـ10، والملوك بـ4، والملكات بـ3، والأولاد بـ2. بينما تبقى الرزمة يمكنك لعب أي ورقة؛ وبعد نفادها يجب أن تتبع اللون، وأن تتجاوز الورقة المقودة إن استطعت، أو تلعب رابحًا إن لم تستطع الاتباع."
+        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "اربح الأكلات لالتقاط الأوراق: الآسات بـ11، والعشرات بـ10، والملوك بـ4، والملكات بـ3، والأولاد بـ2. بينما تبقى الرزمة يمكنك لعب أي ورقة؛ وبعد نفادها يجب أن تتبع اللون، وأن تتجاوز الورقة المقودة إن استطعت، أو تلعب رابحًا إن لم تستطع الاتباع.",
+        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "أول لاعب يصل إلى 1001 نقطة يفوز فورًا؛ وإلا يفوز المجموع الأعلى بعد الجولة الثالثة.",
+        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "اللاعب 1 · العب 9♣. ثماني أوراق لكل لاعب من مجموعة من 24 ورقة (آس، عشرة، ملك، ملكة، ولد، تسعة).",
+        "Player 2 · Play 9♠. There is no trump at first.": "اللاعب 2 · العب 9♠. لا يوجد رابح في البداية.",
+        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 1 · العب 9♦. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4713,7 +4717,11 @@
         "Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine). The other eight cards form the stock; after each of the first four tricks the winner draws a stock card, then the loser.": "Jeder erhält acht Karten aus einem Blatt mit 24 Karten (Ass, Zehn, König, Dame, Bube, Neun). Die übrigen acht bilden den Talon; nach jedem der ersten vier Stiche zieht der Gewinner eine Talonkarte, dann der Verlierer.",
         "How to play": "So wird gespielt",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "Zunächst gibt es keinen Trumpf. Wer mit einem König oder einer Dame ausspielt und das Gegenstück hält, kann diese Mariage ansagen: Die Farbe wird Trumpf und zählt 100 für Kreuz, 80 für Pik, 60 für Herz, 40 für Karo — aber nur, wenn man in dem Spiel einen Stich macht.",
-        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gewinne Stiche, um Karten zu fangen: Asse zählen 11, Zehnen 10, Könige 4, Damen 3, Buben 2. Solange der Talon reicht, darf man jede Karte spielen; ist er leer, muss man die Farbe bedienen, die angespielte Karte überbieten, wenn man kann, oder trumpfen, wenn man nicht bedienen kann."
+        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gewinne Stiche, um Karten zu fangen: Asse zählen 11, Zehnen 10, Könige 4, Damen 3, Buben 2. Solange der Talon reicht, darf man jede Karte spielen; ist er leer, muss man die Farbe bedienen, die angespielte Karte überbieten, wenn man kann, oder trumpfen, wenn man nicht bedienen kann.",
+        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "Wer zuerst 1001 Punkte erreicht, gewinnt sofort; sonst gewinnt nach dem dritten Spiel die höhere Summe.",
+        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "Spieler 1 · 9♣ spielen. Jeder erhält acht Karten aus einem Blatt mit 24 Karten (Ass, Zehn, König, Dame, Bube, Neun).",
+        "Player 2 · Play 9♠. There is no trump at first.": "Spieler 2 · 9♠ spielen. Zunächst gibt es keinen Trumpf.",
+        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 1 · 9♦ spielen. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4770,7 +4778,11 @@
         "Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine). The other eight cards form the stock; after each of the first four tricks the winner draws a stock card, then the loser.": "Ocho cartas cada uno de una baraja de 24 (as, diez, rey, reina, jota, nueve). Las otras ocho forman el talón; tras cada una de las cuatro primeras bazas el ganador roba una carta del talón y luego el perdedor.",
         "How to play": "Cómo jugar",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "Al principio no hay triunfo. Cuando sales con un rey o una reina teniendo su pareja, puedes declarar ese matrimonio: el palo se convierte en triunfo y suma 100 por tréboles, 80 por picas, 60 por corazones y 40 por diamantes — pero solo si ganas una baza en la mano.",
-        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gana bazas para capturar cartas: los ases cuentan 11, los dieces 10, los reyes 4, las reinas 3 y las jotas 2. Mientras quede talón puedes jugar cualquier carta; agotado el talón debes seguir el palo, superar la carta de salida si puedes, o triunfar si no puedes seguir."
+        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gana bazas para capturar cartas: los ases cuentan 11, los dieces 10, los reyes 4, las reinas 3 y las jotas 2. Mientras quede talón puedes jugar cualquier carta; agotado el talón debes seguir el palo, superar la carta de salida si puedes, o triunfar si no puedes seguir.",
+        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "El primer jugador que alcance 1001 puntos gana de inmediato; si no, gana el total mayor tras la tercera mano.",
+        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "Jugador 1 · Jugar 9♣. Ocho cartas cada uno de una baraja de 24 (as, diez, rey, reina, jota, nueve).",
+        "Player 2 · Play 9♠. There is no trump at first.": "Jugador 2 · Jugar 9♠. Al principio no hay triunfo.",
+        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 1 · Jugar 9♦. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4827,7 +4839,11 @@
         "Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine). The other eight cards form the stock; after each of the first four tricks the winner draws a stock card, then the loser.": "Huit cartes chacun d'un jeu de 24 (as, dix, roi, dame, valet, neuf). Les huit autres forment le talon ; après chacun des quatre premiers plis, le gagnant pioche une carte du talon, puis le perdant.",
         "How to play": "Comment jouer",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "Il n'y a pas d'atout au début. Quand vous entamez avec un roi ou une dame en détenant son partenaire, vous pouvez déclarer ce mariage : la couleur devient l'atout et rapporte 100 pour les trèfles, 80 pour les piques, 60 pour les cœurs, 40 pour les carreaux — mais seulement si vous gagnez un pli dans la manche.",
-        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gagnez des plis pour capturer des cartes : les as valent 11, les dix 10, les rois 4, les dames 3, les valets 2. Tant qu'il reste du talon, vous pouvez jouer n'importe quelle carte ; talon épuisé, vous devez fournir à la couleur, monter sur la carte entamée si vous pouvez, ou couper si vous ne pouvez pas fournir."
+        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gagnez des plis pour capturer des cartes : les as valent 11, les dix 10, les rois 4, les dames 3, les valets 2. Tant qu'il reste du talon, vous pouvez jouer n'importe quelle carte ; talon épuisé, vous devez fournir à la couleur, monter sur la carte entamée si vous pouvez, ou couper si vous ne pouvez pas fournir.",
+        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "Le premier joueur à atteindre 1001 points gagne aussitôt ; sinon le total le plus élevé gagne après la troisième manche.",
+        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "Joueur 1 · Jouer 9♣. Huit cartes chacun d'un jeu de 24 (as, dix, roi, dame, valet, neuf).",
+        "Player 2 · Play 9♠. There is no trump at first.": "Joueur 2 · Jouer 9♠. Il n'y a pas d'atout au début.",
+        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 1 · Jouer 9♦. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4884,7 +4900,11 @@
         "Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine). The other eight cards form the stock; after each of the first four tricks the winner draws a stock card, then the loser.": "24 पत्तों (इक्का, दहला, राजा, रानी, गुलाम, नौ) के सेट से हर खिलाड़ी को आठ पत्ते। बचे आठ पत्ते स्टॉक बनाते हैं; पहली चार ट्रिकों में से हर एक के बाद विजेता स्टॉक से एक पत्ता उठाता है, फिर हारने वाला।",
         "How to play": "कैसे खेलें",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "शुरुआत में कोई तुरुप नहीं होता। जब तुम राजा या रानी चलो और तुम्हारे पास उसका जोड़ा हो, तो तुम उस विवाह की घोषणा कर सकते हो: वह रंग तुरुप बन जाता है और अंक देता है — चिड़ी 100, हुकुम 80, पान 60, ईंट 40 — लेकिन केवल तब जब तुम बाज़ी में एक ट्रिक जीतो।",
-        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "पत्ते पकड़ने के लिए ट्रिक जीतो: इक्के 11, दहले 10, राजा 4, रानी 3, गुलाम 2 अंक के होते हैं। स्टॉक रहते कोई भी पत्ता खेल सकते हो; स्टॉक खत्म होने पर रंग चलना होगा, संभव हो तो चले गए पत्ते को बढ़कर मारना होगा, या रंग न हो तो तुरुप खेलना होगा।"
+        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "पत्ते पकड़ने के लिए ट्रिक जीतो: इक्के 11, दहले 10, राजा 4, रानी 3, गुलाम 2 अंक के होते हैं। स्टॉक रहते कोई भी पत्ता खेल सकते हो; स्टॉक खत्म होने पर रंग चलना होगा, संभव हो तो चले गए पत्ते को बढ़कर मारना होगा, या रंग न हो तो तुरुप खेलना होगा।",
+        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "जो खिलाड़ी पहले 1001 अंक तक पहुंचे वह तुरंत जीतता है; वरना तीसरी बाज़ी के बाद अधिक कुल अंक वाला जीतता है।",
+        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "खिलाड़ी 1 · 9♣ खेलो. 24 पत्तों (इक्का, दहला, राजा, रानी, गुलाम, नौ) के सेट से हर खिलाड़ी को आठ पत्ते।",
+        "Player 2 · Play 9♠. There is no trump at first.": "खिलाड़ी 2 · 9♠ खेलो. शुरुआत में कोई तुरुप नहीं होता।",
+        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 1 · 9♦ खेलो. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4941,7 +4961,11 @@
         "Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine). The other eight cards form the stock; after each of the first four tricks the winner draws a stock card, then the loser.": "Oito cartas para cada um de um baralho de 24 (ás, dez, rei, rainha, valete, nove). As outras oito formam o monte; após cada uma das quatro primeiras vazas, o vencedor compra uma carta do monte e depois o perdedor.",
         "How to play": "Como jogar",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "No início não há trunfo. Quando sais com um rei ou uma rainha tendo o seu par, podes declarar esse casamento: o naipe torna-se trunfo e vale 100 para paus, 80 para espadas, 60 para copas e 40 para ouros — mas apenas se vencer uma vaza na mão.",
-        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Vence vazas para capturar cartas: os ases valem 11, os dez 10, os reis 4, as rainhas 3 e os valetes 2. Enquanto houver monte podes jogar qualquer carta; esgotado o monte deves seguir o naipe, superar a carta de saída se puderes, ou trunfar se não puderes seguir."
+        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Vence vazas para capturar cartas: os ases valem 11, os dez 10, os reis 4, as rainhas 3 e os valetes 2. Enquanto houver monte podes jogar qualquer carta; esgotado o monte deves seguir o naipe, superar a carta de saída se puderes, ou trunfar se não puderes seguir.",
+        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "O primeiro jogador a alcançar 1001 pontos ganha de imediato; caso contrário, vence o total maior após a terceira mão.",
+        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "Jogador 1 · Jogar 9♣. Oito cartas para cada um de um baralho de 24 (ás, dez, rei, rainha, valete, nove).",
+        "Player 2 · Play 9♠. There is no trump at first.": "Jogador 2 · Jogar 9♠. No início não há trunfo.",
+        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 1 · Jogar 9♦. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4998,7 +5022,11 @@
         "Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine). The other eight cards form the stock; after each of the first four tricks the winner draws a stock card, then the loser.": "每人从24张牌（A、10、K、Q、J、9）中得8张。其余8张构成牌堆；前四墩中，每墩之后赢家先抽一张牌堆牌，然后输家抽。",
         "How to play": "玩法",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "起初没有主牌。当你领出一张K或Q且手中握有其配对牌时，可以宣布该婚姻：该花色成为主牌并计分——梅花100、黑桃80、红桃60、方块40——但前提是你必须在本局赢下至少一墩。",
-        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "赢下墩来抓取牌张：A计11分，10计10分，K计4分，Q计3分，J计2分。牌堆尚存时可任意出牌；牌堆抽完后必须跟花色，有能力时必须大过领出的牌，无法跟牌时必须出主牌。"
+        "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "赢下墩来抓取牌张：A计11分，10计10分，K计4分，Q计3分，J计2分。牌堆尚存时可任意出牌；牌堆抽完后必须跟花色，有能力时必须大过领出的牌，无法跟牌时必须出主牌。",
+        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "率先达到1001分的玩家立即获胜；否则三局后总分高者胜。",
+        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "玩家 1 · 打出 9♣. 每人从24张牌（A、10、K、Q、J、9）中得8张。",
+        "Player 2 · Play 9♠. There is no trump at first.": "玩家 2 · 打出 9♠. 起初没有主牌。",
+        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 1 · 打出 9♦. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5203,5 +5231,30 @@
       "height": 552,
       "camera_controls": true
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal."
+      },
+      {
+        "text": "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).",
+        "move": {
+          "card": "9C"
+        }
+      },
+      {
+        "text": "Player 2 · Play 9♠. There is no trump at first.",
+        "move": {
+          "card": "9S"
+        }
+      },
+      {
+        "text": "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
+        "move": {
+          "card": "9D"
+        }
+      }
+    ]
   }
 }

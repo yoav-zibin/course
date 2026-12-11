@@ -1862,7 +1862,11 @@
       "game_ui_rules": "يبدأ الذهبي ويتحرك إلى أعلى، ويتحرك الأزرق إلى أسفل. اختر بيدقًا محاطًا بحلقة، ثم اضغط على نقطة للتحرك أو على بيدق مؤطر لأخذه.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Race a pawn through the gap before it closes.": "اسابق بجندي عبر الثغرة قبل أن تنغلق."
+        "Race a pawn through the gap before it closes.": "اسابق بجندي عبر الثغرة قبل أن تنغلق.",
+        "Get one pawn all the way to the opponent's back row.": "أحضر بيدق واحد حتى الصف الخلفي للخصم",
+        "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "اللاعب 1 · اختر البيدق في c2 → تحرك إلى c3\nتقدم بيدق للأمام مباشرة. كل خطوة إلى الأمام تجلب عداء محتمل أقرب إلى الحافة البعيدة.",
+        "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "اللاعب 2 · اختر البيدق في c7 → تحرك إلى c6\nيتقدم البيدق المقابل على نفس الملف. يمكن أن تلتقط البيادق قطريا ، وبالتالي فإن الملفات المجاورة مهمة.",
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "اللاعب 1 · اختر البيدق في b2 → تحرك إلى a3\nبيدق آخر يتقدم قطريا في الفضاء. العديد من العدائين يجبرون الدفاع على تغطية أكثر من طريق واحد."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1899,7 +1903,11 @@
       "game_ui_rules": "Gold beginnt und zieht nach oben. Blau zieht nach unten. Wähle einen umrandeten Bauern und tippe auf einen Punkt zum Ziehen oder einen markierten Bauern zum Schlagen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Race a pawn through the gap before it closes.": "Renne einen Bauern durch die Lücke, bevor sie sich schließt."
+        "Race a pawn through the gap before it closes.": "Renne einen Bauern durch die Lücke, bevor sie sich schließt.",
+        "Get one pawn all the way to the opponent's back row.": "Besorgen Sie sich einen Pfand bis zur hinteren Reihe des Gegners.",
+        "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "Spieler 1 · Bauern auf c2 wählen → Nach c3 ziehen\nVorrücken einer Bauer geradeaus. Jeder Vorwärtsgang bringt einen potenziellen Läufer näher an den äußersten Rand.",
+        "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "Spieler 2 · Bauern auf c7 wählen → Nach c6 ziehen\nDie Gegenseite der Pfand geht auf der gleichen Datei voran. Pfands kann diagonal erfassen, so dass die benachbarten Dateien wichtig sind.",
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Spieler 1 · Bauern auf b2 wählen → Nach a3 ziehen\nEin anderer Bauer rückt diagonal in den Weltraum. Mehrere Läufer zwingen die Verteidigung, mehr als eine Route zu bedecken."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1936,7 +1944,11 @@
       "game_ui_rules": "El dorado empieza y avanza hacia arriba. El azul avanza hacia abajo. Elige un peón con aro y toca un punto para mover o un peón enmarcado para capturar.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Race a pawn through the gap before it closes.": "Corre un peón por el hueco antes de que se cierre."
+        "Race a pawn through the gap before it closes.": "Corre un peón por el hueco antes de que se cierre.",
+        "Get one pawn all the way to the opponent's back row.": "Consigue un peón hasta la fila de atrás del oponente.",
+        "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "Jugador 1 · Elige el peón en c2 → Mueve a c3\nAvanza un peón hacia adelante. Cada movimiento hacia adelante trae un corredor potencial más cerca del borde lejano.",
+        "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "Jugador 2 · Elige el peón en c7 → Mueve a c6\nEl peón opuesto avanza en el mismo archivo. Peones pueden capturar diagonalmente, por lo que los archivos vecinos importan.",
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Jugador 1 · Elige el peón en b2 → Mueve a a3\nOtro peón avanza diagonalmente hacia el espacio. Varios corredores obligan a la defensa a cubrir más de una ruta."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1973,7 +1985,11 @@
       "game_ui_rules": "Or commence et monte. Bleu descend. Choisissez un pion cerclé, puis touchez un point pour avancer ou un pion encadré pour le prendre.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Race a pawn through the gap before it closes.": "Lancez un pion dans la brèche avant qu'elle ne se referme."
+        "Race a pawn through the gap before it closes.": "Lancez un pion dans la brèche avant qu'elle ne se referme.",
+        "Get one pawn all the way to the opponent's back row.": "On a un pion jusqu'au dernier rang de l'adversaire.",
+        "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "Joueur 1 · Choisir le pion en c2 → Avancer en c3\nAvancez un pion tout droit. Chaque mouvement avancé rapproche un coureur potentiel du bord lointain.",
+        "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "Joueur 2 · Choisir le pion en c7 → Avancer en c6\nLes avances de pion adverses sur le même fichier. Pawns peut capturer diagonalement, donc les fichiers voisins comptent.",
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Joueur 1 · Choisir le pion en b2 → Avancer en a3\nUn autre pion avance diagonalement dans l'espace. Plusieurs coureurs forcent la défense à couvrir plus d'une route."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2010,7 +2026,11 @@
       "game_ui_rules": "सुनहरा पहले चलता है और ऊपर बढ़ता है। नीला नीचे बढ़ता है। घेरे वाला प्यादा चुनें, फिर चलने के लिए बिंदु या लेने के लिए चौखटे वाला प्यादा दबाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Race a pawn through the gap before it closes.": "दरार बंद होने से पहले उससे एक प्यादा दौड़ाएँ।"
+        "Race a pawn through the gap before it closes.": "दरार बंद होने से पहले उससे एक प्यादा दौड़ाएँ।",
+        "Get one pawn all the way to the opponent's back row.": "विरोधी की पीछे की पंक्ति तक एक पाउंड प्राप्त करें।",
+        "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "खिलाड़ी 1 · c2 पर प्यादा चुनें → c3 पर चलें\nआगे की ओर एक कंघी सीधे आगे बढ़ें। प्रत्येक आगे की गति एक संभावित दौड़ने वाले को दूर की सीमा के करीब लाती है।",
+        "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "खिलाड़ी 2 · c7 पर प्यादा चुनें → c6 पर चलें\nविपरीत पाउंड उसी फ़ाइल पर आगे बढ़ता है। पाउन्स डायगॉनिक रूप से पकड़ सकते हैं, इसलिए पड़ोसी फ़ाइलों का मामला है।",
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "खिलाड़ी 1 · b2 पर प्यादा चुनें → a3 पर चलें\nएक और पाउंड अंतरिक्ष में डायगोनल रूप से आगे बढ़ता है। कई दौड़ने वालों ने रक्षा को एक से अधिक मार्ग को कवर करने के लिए मजबूर किया।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2047,7 +2067,11 @@
       "game_ui_rules": "O dourado começa e avança para cima. O azul avança para baixo. Escolha um peão com aro e toque num ponto para mover ou num peão marcado para capturar.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Race a pawn through the gap before it closes.": "Corra um peão pela brecha antes que ela se feche."
+        "Race a pawn through the gap before it closes.": "Corra um peão pela brecha antes que ela se feche.",
+        "Get one pawn all the way to the opponent's back row.": "Arranja um peão até à fila do oponente.",
+        "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "Jogador 1 · Escolher o peão em c2 → Mover para c3\nAvance um peão em frente. Cada movimento para a frente traz um corredor potencial mais perto da extremidade.",
+        "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "Jogador 2 · Escolher o peão em c7 → Mover para c6\nO peão oposto avança no mesmo arquivo. Peões podem capturar diagonalmente, por isso os arquivos vizinhos importam.",
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "Jogador 1 · Escolher o peão em b2 → Mover para a3\nOutro peão avança diagonalmente para o espaço. Vários corredores forçam a defesa a cobrir mais de uma rota."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2084,7 +2108,11 @@
       "game_ui_rules": "金方先走并向上移动，蓝方向下移动。选择带圆环的棋子，再点击圆点移动，或点击带边框的棋子吃子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Race a pawn through the gap before it closes.": "趁缺口未合，派一枚步兵冲过去。"
+        "Race a pawn through the gap before it closes.": "趁缺口未合，派一枚步兵冲过去。",
+        "Get one pawn all the way to the opponent's back row.": "单挑一个当子 一直到对手的后排",
+        "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.": "玩家 1 · 选择 c2 的棋子 → 移动到 c3\n前面先先提一个当子每一个向前的移动都使潜在跑者更接近最远边缘。",
+        "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.": "玩家 2 · 选择 c7 的棋子 → 移动到 c6\n同一文档上的对等当量推进。 单人可以捕捉对角, 所以相邻文件很重要 。",
+        "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.": "玩家 1 · 选择 b2 的棋子 → 移动到 a3\n另一把棋子进太空了数名跑者迫使辩方 覆盖不止一条路线"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2115,5 +2143,34 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-breakthrough"
+  "game_addition_request_id_and_secret": "unpublished-example-breakthrough",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get one pawn all the way to the opponent's back row.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select pawn on c2 → Move to c3\nAdvance a pawn straight ahead. Every forward move brings a potential runner closer to the far edge.",
+        "move": {
+          "from": 50,
+          "to": 42
+        }
+      },
+      {
+        "text": "Player 2 · Select pawn on c7 → Move to c6\nThe opposing pawn advances on the same file. Pawns can capture diagonally, so the neighboring files matter.",
+        "move": {
+          "from": 10,
+          "to": 18
+        }
+      },
+      {
+        "text": "Player 1 · Select pawn on b2 → Move to a3\nAnother pawn advances diagonally into space. Several runners force the defense to cover more than one route.",
+        "move": {
+          "from": 49,
+          "to": 40
+        }
+      }
+    ]
+  }
 }

@@ -5116,7 +5116,11 @@
       "tutorial_strings": {
         "After four tricks, declare your last card strictly lowest or pass. Compare ranks, not points. Stay below fifty cumulative penalty points to survive.": "بعد أربع جولات أعلن بطاقتك الأخيرة أدنى قطعًا أو مرّر. قارن الرتب لا النقاط. ابقَ دون خمسين نقطة عقوبة لتنجو.",
         "Choose zero to three hand cards and submit one complete exchange. Then choose any card when you lead; followers play by the forced rule.": "اختر صفرًا إلى ثلاث بطاقات وأرسل استبدالًا كاملًا. ثم اختر أي بطاقة عندما تبدأ؛ التوابع تتبع القاعدة الإلزامية.",
-        "How to play this edition": "قواعد هذه النسخة"
+        "How to play this edition": "قواعد هذه النسخة",
+        "Keep a low final card and avoid penalty points over the deals.": "احتفظ ببطاقة نهائية منخفضة وتجنب نقاط الجزاء على الصفقات.",
+        "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "اللاعب 2 · اختر Husu · المرتبة 18/21 · 15 نقاط → استبدل 1 بطاقات مختارة\nبطاقة هوسو للصرافة، بطاقة عالية القيمة. الاحتفاظ ببطاقة نهائية مكلفة سيعرضك لعقوبة أكبر.",
+        "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "اللاعب 1 · اختر Kuku · المرتبة 20/21 · 17 نقاط → استبدل 1 بطاقات مختارة\nاللاعب التالي يحل محل كوكو لنفس السبب. فقط البطاقة المحددة تترك اليد.",
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "اللاعب 2 · ابدأ بـ12 · المرتبة 15/21 · 12 نقاط\nيؤدي اثني عشر للحصول عليه من اليد مع الحفاظ على خيارات أقل في وقت لاحق."
       },
       "client_strings": {
         "between_prompt": "حُسب التوزيع وكُشفت البطاقات الأخيرة. يبدأ الموزع التالي الباقي توزيعًا جديدًا.",
@@ -5241,7 +5245,11 @@
       "tutorial_strings": {
         "After four tricks, declare your last card strictly lowest or pass. Compare ranks, not points. Stay below fifty cumulative penalty points to survive.": "Nach vier Stichen letzte Karte als eindeutig niedrigste ansagen oder passen. Ränge vergleichen, nicht Punkte. Unter fünfzig Strafpunkten bleiben.",
         "Choose zero to three hand cards and submit one complete exchange. Then choose any card when you lead; followers play by the forced rule.": "Wähle null bis drei Handkarten und sende einen vollständigen Tausch. Wähle danach beim Ausspielen eine Karte; Folgekarten sind erzwungen.",
-        "How to play this edition": "Regeln dieser Fassung"
+        "How to play this edition": "Regeln dieser Fassung",
+        "Keep a low final card and avoid penalty points over the deals.": "Halten Sie eine niedrige letzte Karte und vermeiden Strafpunkte über die Angebote.",
+        "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "Spieler 2 · Husu · Rang 18/21 · 15 Punkte auswählen → 1 gewählte Karten tauschen\nTauschen Sie Husu, eine hochwertige Karte. Eine kostspielige endgültige Karte zu halten würde Sie einer größeren Strafe aussetzen.",
+        "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "Spieler 1 · Kuku · Rang 20/21 · 17 Punkte auswählen → 1 gewählte Karten tauschen\nDer nächste Spieler ersetzt Kuku aus dem gleichen Grund. Nur die ausgewählte Karte verlässt die Hand.",
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Spieler 2 · 12 · Rang 15/21 · 12 Punkte ausspielen\nFühren Sie die zwölf, um es aus der Hand zu bekommen, während die Beibehaltung niedrigerer Optionen für später."
       },
       "client_strings": {
         "between_prompt": "Hand gewertet, letzte Karten offen. Der nächste überlebende Geber beginnt.",
@@ -5366,7 +5374,11 @@
       "tutorial_strings": {
         "After four tricks, declare your last card strictly lowest or pass. Compare ranks, not points. Stay below fifty cumulative penalty points to survive.": "Tras cuatro bazas, declara tu última carta como menor estricta o pasa. Compara rangos, no puntos. Evita cincuenta puntos para sobrevivir.",
         "Choose zero to three hand cards and submit one complete exchange. Then choose any card when you lead; followers play by the forced rule.": "Elige cero a tres cartas y envía un cambio completo. Después elige cualquier carta cuando salgas; seguidores cumplen la regla obligatoria.",
-        "How to play this edition": "Cómo jugar esta edición"
+        "How to play this edition": "Cómo jugar esta edición",
+        "Keep a low final card and avoid penalty points over the deals.": "Mantenga una carta final baja y evite puntos de penalización sobre las ofertas.",
+        "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "Jugador 2 · Elegir Husu · rango 18/21 · 15 puntos → Cambia 1 cartas elegidas\nIntercambio Husu, una tarjeta de alto valor. Mantener una costosa tarjeta final te expondría a una pena más grande.",
+        "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "Jugador 1 · Elegir Kuku · rango 20/21 · 17 puntos → Cambia 1 cartas elegidas\nEl siguiente jugador reemplaza a Kuku por la misma razón. Sólo la carta seleccionada deja la mano.",
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Jugador 2 · Salir con 12 · rango 15/21 · 12 puntos\nLidera a los doce para sacarlo de la mano mientras conserva las opciones más bajas para más tarde."
       },
       "client_strings": {
         "between_prompt": "Reparto puntuado y cartas finales públicas. El siguiente repartidor superviviente empieza.",
@@ -5491,7 +5503,11 @@
       "tutorial_strings": {
         "After four tricks, declare your last card strictly lowest or pass. Compare ranks, not points. Stay below fifty cumulative penalty points to survive.": "Après quatre plis, déclarez votre dernière carte strictement la plus basse ou passez. Comparez les rangs, pas les points. Restez sous cinquante points.",
         "Choose zero to three hand cards and submit one complete exchange. Then choose any card when you lead; followers play by the forced rule.": "Choisissez zéro à trois cartes et envoyez un échange complet. Puis choisissez votre carte à mener ; les suivants suivent la règle imposée.",
-        "How to play this edition": "Règles de cette version"
+        "How to play this edition": "Règles de cette version",
+        "Keep a low final card and avoid penalty points over the deals.": "Gardez une carte finale basse et évitez les points de pénalité sur les offres.",
+        "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "Joueur 2 · Choisir Husu · rang 18/21 · 15 points → Échanger les 1 cartes choisies\nÉchangez Husu, une carte de grande valeur. Garder une carte finale coûteuse vous exposerait à une pénalité plus grande.",
+        "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "Joueur 1 · Choisir Kuku · rang 20/21 · 17 points → Échanger les 1 cartes choisies\nLe joueur suivant remplace Kuku pour la même raison. Seule la carte sélectionnée laisse la main.",
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Joueur 2 · Mener avec 12 · rang 15/21 · 12 points\nConduisez les douze pour le sortir de la main tout en préservant les options inférieures pour plus tard."
       },
       "client_strings": {
         "between_prompt": "Donne comptée, cartes finales révélées. Le prochain donneur en jeu commence.",
@@ -5616,7 +5632,11 @@
       "tutorial_strings": {
         "After four tricks, declare your last card strictly lowest or pass. Compare ranks, not points. Stay below fifty cumulative penalty points to survive.": "चार बाज़ियों बाद अंतिम पत्ते को सबसे नीचे घोषित करें या पास। अंक नहीं, श्रेणी तुलना करें। जीवित रहने के लिए पचास जुर्माना अंक से नीचे रहें।",
         "Choose zero to three hand cards and submit one complete exchange. Then choose any card when you lead; followers play by the forced rule.": "शून्य से तीन पत्ते चुनकर पूरा बदलाव भेजें। फिर अगुआ होने पर कोई पत्ता चुनें; अनुयायी अनिवार्य नियम मानें।",
-        "How to play this edition": "इस रूप के नियम"
+        "How to play this edition": "इस रूप के नियम",
+        "Keep a low final card and avoid penalty points over the deals.": "एक निचले अंतिम कार्ड रखें और सौदे पर जुर्माना बिंदुओं से बचें।",
+        "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "खिलाड़ी 2 · Husu · क्रम 18/21 · 15 अंक चुनें → चुने 1 पत्ते बदलें\nएक्सचेंज हाउस, एक उच्च मूल्य कार्ड। एक महंगा अंतिम कार्ड रखने से आपको एक बड़ा जुर्माना का सामना करना पड़ेगा।",
+        "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "खिलाड़ी 1 · Kuku · क्रम 20/21 · 17 अंक चुनें → चुने 1 पत्ते बदलें\nअगले खिलाड़ी एक ही कारण से कुकू को बदल देता है। केवल चुने हुए कार्ड हाथ छोड़ देता है।",
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "खिलाड़ी 2 · 12 · क्रम 15/21 · 12 अंक से शुरुआत\nइसे हाथ से बाहर निकालने के लिए 12 का नेतृत्व करें, जबकि बाद में कम विकल्पों को बनाए रखें।"
       },
       "client_strings": {
         "between_prompt": "हाथ के अंक जुड़ गए, अंतिम पत्ते खुले हैं। अगला बचा हुआ बाँटने वाला नया हाथ शुरू करे।",
@@ -5741,7 +5761,11 @@
       "tutorial_strings": {
         "After four tricks, declare your last card strictly lowest or pass. Compare ranks, not points. Stay below fifty cumulative penalty points to survive.": "Após quatro vazas declare a última carta estritamente menor ou passe. Compare ordens, não pontos. Fique abaixo de cinquenta pontos para sobreviver.",
         "Choose zero to three hand cards and submit one complete exchange. Then choose any card when you lead; followers play by the forced rule.": "Escolha zero a três cartas e envie uma troca completa. Depois escolha qualquer carta ao abrir; seguidores obedecem à regra obrigatória.",
-        "How to play this edition": "Como jogar esta edição"
+        "How to play this edition": "Como jogar esta edição",
+        "Keep a low final card and avoid penalty points over the deals.": "Mantenha um cartão final baixo e evite pontos de penalização sobre as ofertas.",
+        "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "Jogador 2 · Selecionar Husu · posição 18/21 · 15 pontos → Troque 1 cartas escolhidas\nTroca Husu, um cartão de alto valor. Manter um cartão final caro expôs-lo a uma penalidade maior.",
+        "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "Jogador 1 · Selecionar Kuku · posição 20/21 · 17 pontos → Troque 1 cartas escolhidas\nO próximo jogador substitui o Kuku pela mesma razão. Apenas a carta seleccionada deixa a mão.",
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "Jogador 2 · Abra com 12 · posição 15/21 · 12 pontos\nLeve os doze para tirá-lo da mão, preservando opções mais baixas para mais tarde."
       },
       "client_strings": {
         "between_prompt": "Mão pontuada, cartas finais públicas. O próximo distribuidor sobrevivente começa.",
@@ -5866,7 +5890,11 @@
       "tutorial_strings": {
         "After four tricks, declare your last card strictly lowest or pass. Compare ranks, not points. Stay below fifty cumulative penalty points to survive.": "四墩后声明最后牌严格最低，或过牌。比较等级而非分值，累计罚分保持低于五十分以存活。",
         "Choose zero to three hand cards and submit one complete exchange. Then choose any card when you lead; followers play by the forced rule.": "选择零至三张手牌并提交完整换牌。领出时可任选一张，跟牌按强制规则自动完成。",
-        "How to play this edition": "本版本玩法"
+        "How to play this edition": "本版本玩法",
+        "Keep a low final card and avoid penalty points over the deals.": "保持低最后卡 避免罚款点 交易。",
+        "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.": "玩家 2 · 选择 Husu · 级别 18/21 · 15 分 → 替换所选1张牌\n交换胡苏,高价值卡保留昂贵的最后一张卡片 会使你面临更大的处罚",
+        "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.": "玩家 1 · 选择 Kuku · 级别 20/21 · 17 分 → 替换所选1张牌\n下一个玩家以同样的理由替换 Kuku。 只有选中的牌才能离开手 。",
+        "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.": "玩家 2 · 领出12 · 级别 15/21 · 12 分\n12号船先引出它 让它从手边上消失 然后再保留较低的选择"
       },
       "client_strings": {
         "between_prompt": "本手已计分，最终牌全部公开。下一位存活庄家开始下一手。",
@@ -6157,5 +6185,38 @@
       "width": 540,
       "height": 460
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Keep a low final card and avoid penalty points over the deals.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Select Husu · rank 18/21 · 15 points → Replace 1 selected cards\nExchange Husu, a high-value card. Keeping a costly final card would expose you to a larger penalty.",
+        "move": {
+          "type": "swap",
+          "cards": [
+            35
+          ]
+        }
+      },
+      {
+        "text": "Player 1 · Select Kuku · rank 20/21 · 17 points → Replace 1 selected cards\nThe next player replaces Kuku for the same reason. Only the selected card leaves the hand.",
+        "move": {
+          "type": "swap",
+          "cards": [
+            39
+          ]
+        }
+      },
+      {
+        "text": "Player 2 · Lead 12 · rank 15/21 · 12 points\nLead the twelve to get it out of the hand while preserving lower options for later.",
+        "move": {
+          "type": "lead",
+          "card": 29
+        }
+      }
+    ]
   }
 }

@@ -1890,7 +1890,11 @@
         "How to play": "Cómo se juega",
         "Black moves first. Take turns placing exactly one stone on an empty intersection of the 13x13 board — passing is not allowed.": "Las negras mueven primero. Por turnos, coloca exactamente una piedra en una intersección vacía del tablero de 13x13: no está permitido pasar.",
         "Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move.": "Gana quien conecte dos bordes opuestos con una sola cadena ininterrumpida de sus piedras (de arriba abajo o de izquierda a derecha). También ganas si tu rival se queda sin ninguna jugada legal.",
-        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "Rigen las capturas del Go: una cadena sin ningún punto vacío vecino es retirada. El suicidio está prohibido salvo que la jugada capture, y ninguna jugada puede repetir una posición anterior (superko)."
+        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "Rigen las capturas del Go: una cadena sin ningún punto vacío vecino es retirada. El suicidio está prohibido salvo que la jugada capture, y ninguna jugada puede repetir una posición anterior (superko).",
+        "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "Une dos bordes opuestos con una cadena conectada. Las capturas de estilo Go pueden interrumpir una ruta prometedora.",
+        "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "El negro se coloca en el G7 como punto de partida cerca del centro. Una piedra central puede crecer hacia más de un borde.",
+        "White chooses E9, building a separate route instead of attaching directly to Black.": "White elige E9, construyendo una ruta separada en lugar de unirse directamente a Negro.",
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Los lugares negros G8 junto a G7. Estas piedras ahora forman una cadena y pueden extenderse juntas hacia los bordes opuestos."
       },
       "client_strings": {
         "title": "Gonnect",
@@ -1944,7 +1948,11 @@
         "How to play": "Comment jouer",
         "Black moves first. Take turns placing exactly one stone on an empty intersection of the 13x13 board — passing is not allowed.": "Les Noirs jouent en premier. À tour de rôle, placez exactement une pierre sur une intersection libre du plateau de 13x13 — passer est interdit.",
         "Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move.": "Gagnez en reliant deux bords opposés par une seule chaîne ininterrompue de vos pierres (du haut vers le bas, ou de gauche à droite). Vous gagnez aussi si votre adversaire n'a plus aucun coup légal.",
-        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "Les captures du Go s'appliquent : une chaîne sans point libre voisin est retirée. Le suicide est interdit sauf si le coup capture, et aucun coup ne peut répéter une position antérieure (superko)."
+        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "Les captures du Go s'appliquent : une chaîne sans point libre voisin est retirée. Le suicide est interdit sauf si le coup capture, et aucun coup ne peut répéter une position antérieure (superko).",
+        "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "Joignez deux bords opposés avec une chaîne connectée. Les captures Go-style peuvent interrompre une route autrement prometteuse.",
+        "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "Des endroits noirs au G7 comme point de départ près du milieu. Une pierre centrale peut grandir vers plus d'un bord.",
+        "White chooses E9, building a separate route instead of attaching directly to Black.": "White choisit E9, en construisant un itinéraire séparé au lieu de se fixer directement à Black.",
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Les endroits noirs G8 à côté de G7. Ces pierres forment maintenant une chaîne et peuvent s'étendre ensemble vers les bords opposés."
       },
       "client_strings": {
         "title": "Gonnect",
@@ -1998,7 +2006,11 @@
         "How to play": "Spielanleitung",
         "Black moves first. Take turns placing exactly one stone on an empty intersection of the 13x13 board — passing is not allowed.": "Schwarz zieht zuerst. Setze abwechselnd genau einen Stein auf einen leeren Schnittpunkt des 13x13-Bretts — Passen ist nicht erlaubt.",
         "Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move.": "Gewinne, indem du zwei gegenüberliegende Ränder mit einer ununterbrochenen Kette deiner Steine verbindest (von oben nach unten oder von links nach rechts). Du gewinnst auch, wenn dein Gegner keinen legalen Zug mehr hat.",
-        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "Es gelten die Go-Schlagregeln: Eine Kette ohne leeren Nachbarpunkt wird entfernt. Selbstmord ist verboten, es sei denn, der Zug schlägt, und kein Zug darf eine frühere Stellung wiederholen (Superko)."
+        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "Es gelten die Go-Schlagregeln: Eine Kette ohne leeren Nachbarpunkt wird entfernt. Selbstmord ist verboten, es sei denn, der Zug schlägt, und kein Zug darf eine frühere Stellung wiederholen (Superko).",
+        "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "Verbinden Sie zwei gegenüberliegende Kanten mit einer verbundenen Kette. Go-style-Einschlüsse können eine ansonsten vielversprechende Route unterbrechen.",
+        "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "Schwarzer Platz bei G7 als Ausgangspunkt in der Nähe der Mitte. Ein zentraler Stein kann mehr als einen Rand erreichen.",
+        "White chooses E9, building a separate route instead of attaching directly to Black.": "Weiß wählt E9, baut eine separate Route, anstatt direkt an Schwarz zu befestigen.",
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Schwarz platziert G8 neben G7. Diese Steine bilden nun eine Kette und können sich zusammen nach gegenüberliegenden Kanten ausdehnen."
       },
       "client_strings": {
         "title": "Gonnect",
@@ -2052,7 +2064,11 @@
         "How to play": "Como jogar",
         "Black moves first. Take turns placing exactly one stone on an empty intersection of the 13x13 board — passing is not allowed.": "As pretas jogam primeiro. Alternem colocando exatamente uma pedra numa interseção vazia do tabuleiro de 13x13 — não é permitido passar.",
         "Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move.": "Vence quem ligar duas bordas opostas com uma única cadeia ininterrupta das suas pedras (de cima a baixo ou da esquerda à direita). Também vences se o teu adversário ficar sem nenhuma jogada legal.",
-        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "Aplicam-se as capturas do Go: uma cadeia sem nenhum ponto vazio vizinho é removida. O suicídio é proibido, exceto se a jogada capturar, e nenhuma jogada pode repetir uma posição anterior (superko)."
+        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "Aplicam-se as capturas do Go: uma cadeia sem nenhum ponto vazio vizinho é removida. O suicídio é proibido, exceto se a jogada capturar, e nenhuma jogada pode repetir uma posição anterior (superko).",
+        "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "Junte-se a duas arestas opostas com uma cadeia conectada. As capturas de estilo Go podem interromper uma rota promissora.",
+        "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "Lugares pretos no G7 como ponto de partida perto do meio. Uma pedra central pode crescer em direção a mais de uma borda.",
+        "White chooses E9, building a separate route instead of attaching directly to Black.": "White escolhe E9, construindo uma rota separada em vez de se ligar diretamente ao Black.",
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "Preto coloca G8 ao lado do G7. Estas pedras agora formam uma cadeia e podem se estender juntos para bordas opostas."
       },
       "client_strings": {
         "title": "Gonnect",
@@ -2106,7 +2122,11 @@
         "How to play": "玩法",
         "Black moves first. Take turns placing exactly one stone on an empty intersection of the 13x13 board — passing is not allowed.": "黑方先行。双方轮流在 13×13 棋盘的空交叉点上恰好放一枚棋子——不许停一手。",
         "Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move.": "用一条不间断的己方棋链连接任意两条相对的边（上下或左右）即可获胜。如果对手没有任何合法落子点，你也获胜。",
-        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "采用围棋的提子规则：没有相邻空点的棋链会被提掉。自杀手被禁止，除非该手能提子；任何落子都不得重复之前的局面（全局同形禁着）。"
+        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "采用围棋的提子规则：没有相邻空点的棋链会被提掉。自杀手被禁止，除非该手能提子；任何落子都不得重复之前的局面（全局同形禁着）。",
+        "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "与一个连接链连接到两个对面的边缘。 移动式捕捉可以中断一条否则前景看好的路线。",
+        "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "G7的黑点是中点附近的起点。 中心石块可以长到不止一个边缘。",
+        "White chooses E9, building a separate route instead of attaching directly to Black.": "白人选择E9, 另建一条路线, 而不是直接附着在黑。",
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "G8在G7之外,黑地处G8,这些石头现在形成一个链条,可以一起延伸到对面边缘。"
       },
       "client_strings": {
         "title": "Gonnect",
@@ -2160,7 +2180,11 @@
         "How to play": "खेलने का तरीका",
         "Black moves first. Take turns placing exactly one stone on an empty intersection of the 13x13 board — passing is not allowed.": "काला खिलाड़ी पहले चलता है। बारी-बारी से 13x13 बोर्ड के किसी खाली प्रतिच्छेदन पर ठीक एक पत्थर रखें — पास करना मना है।",
         "Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move.": "अपने पत्थरों की एक अटूट शृंखला से कोई दो विपरीत किनारे जोड़कर जीतें (ऊपर से नीचे, या बाएँ से दाएँ)। यदि आपके प्रतिद्वंद्वी के पास कोई वैध चाल न बचे, तब भी आप जीतते हैं।",
-        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "गो के मारने के नियम लागू होते हैं: बिना खाली पड़ोसी बिंदु वाली शृंखला हटा दी जाती है। आत्मघाती चाल मना है, सिवाय तब जब वह मारे, और कोई भी चाल पिछली स्थिति नहीं दोहरा सकती (सुपरको)।"
+        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "गो के मारने के नियम लागू होते हैं: बिना खाली पड़ोसी बिंदु वाली शृंखला हटा दी जाती है। आत्मघाती चाल मना है, सिवाय तब जब वह मारे, और कोई भी चाल पिछली स्थिति नहीं दोहरा सकती (सुपरको)।",
+        "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "एक जोड़ी हुई जंजीर के साथ दो विपरीत किनारों में शामिल हों. गो-लिक कैप्चर एक अन्यथा वादाात्मक मार्ग को बीच में डाल सकते हैं.",
+        "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "मध्य पत्थर एक से ज़्यादा किनारे की ओर बढ़ सकता है ।",
+        "White chooses E9, building a separate route instead of attaching directly to Black.": "सफेद चुनाव E9, सीधे काला को संलग्न करने के बजाए एक अलग रास्ता बना.",
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "G7 के अलावा गॉर स्थान G8. ये पत्थर अब एक जंजीर बनाते हैं और विपरीत किनारों की ओर जा सकते हैं."
       },
       "client_strings": {
         "title": "गॉनेक्ट",
@@ -2214,7 +2238,11 @@
         "How to play": "طريقة اللعب",
         "Black moves first. Take turns placing exactly one stone on an empty intersection of the 13x13 board — passing is not allowed.": "يلعب الأسود أولًا. ضعَا بالتناوب حجرًا واحدًا بالضبط على تقاطع فارغ في لوحة 13×13 — التمرير غير مسموح.",
         "Win by connecting any two opposite edges with one unbroken chain of your stones (top to bottom, or left to right). You also win if your opponent is left without a legal move.": "اربح بوصل أي حافتين متقابلتين بسلسلة واحدة متصلة من أحجارك (من الأعلى إلى الأسفل، أو من اليسار إلى اليمين). وتربح أيضًا إذا لم يبقَ لدى خصمك أي نقلة قانونية.",
-        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "تُطبَّق قواعد الأسر في الغو: تُزال السلسلة التي لا تجاورها أي نقطة فارغة. الانتحار ممنوع ما لم تأسر النقلة، ولا يجوز لأي نقلة أن تكرر وضعًا سابقًا (سوبركو)."
+        "Go captures apply: a chain with no empty neighbouring point is removed. Suicide is forbidden unless the move captures, and no move may repeat an earlier position (superko).": "تُطبَّق قواعد الأسر في الغو: تُزال السلسلة التي لا تجاورها أي نقطة فارغة. الانتحار ممنوع ما لم تأسر النقلة، ولا يجوز لأي نقلة أن تكرر وضعًا سابقًا (سوبركو).",
+        "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route.": "انضم إلى حافتين متعاكستين بسلسلة متصلة واحدة. يمكن أن تقاطع التقاطات على غرار الذهاب طريقًا واعدًا بخلاف ذلك.",
+        "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.": "الأماكن السوداء في G7 كنقطة انطلاق بالقرب من الوسط. يمكن أن ينمو الحجر المركزي نحو أكثر من حافة واحدة.",
+        "White chooses E9, building a separate route instead of attaching directly to Black.": "يختار وايت E9 ، بناء طريق منفصل بدلاً من إرفاقه مباشرةً باللون الأسود.",
+        "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.": "أماكن سوداء G8 بجانب G7. هذه الحجارة تشكل الآن سلسلة واحدة ويمكن أن تمتد معا نحو حواف المعاكس."
       },
       "client_strings": {
         "title": "غونكت",
@@ -2375,5 +2403,30 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-gonnect"
+  "game_addition_request_id_and_secret": "unpublished-example-gonnect",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Join two opposite edges with one connected chain. Go-style captures can interrupt an otherwise promising route."
+      },
+      {
+        "text": "Black places at G7 as a starting point near the middle. A central stone can grow toward more than one edge.",
+        "move": {
+          "at": 84
+        }
+      },
+      {
+        "text": "White chooses E9, building a separate route instead of attaching directly to Black.",
+        "move": {
+          "at": 56
+        }
+      },
+      {
+        "text": "Black places G8 beside G7. These stones now form one chain and can extend together toward opposite edges.",
+        "move": {
+          "at": 71
+        }
+      }
+    ]
+  }
 }

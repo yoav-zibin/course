@@ -441,7 +441,10 @@
       "game_logic_rules": "Consulta la partida y envía un objeto JSON con new_state y next_turn_player_indices. Usa una lista no vacía de posiciones para pasar el turno o null para finalizar.",
       "game_ui_rules": "Consulta la partida y envía un objeto JSON con new_state y next_turn_player_indices. Usa una lista no vacía de posiciones para pasar el turno o null para finalizar.",
       "tutorial_strings": {
-        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "Consulta la partida y envía un objeto JSON con new_state y next_turn_player_indices. Usa una lista no vacía de posiciones para pasar el turno o null para finalizar."
+        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "Consulta la partida y envía un objeto JSON con new_state y next_turn_player_indices. Usa una lista no vacía de posiciones para pasar el turno o null para finalizar.",
+        "This practice board lets you set the state and choose whose turn comes next.": "Este tablero de práctica le permite establecer el estado y elegir cuál turno viene después.",
+        "Send the current counter to the second seat. Passing changes who can act without changing the value.": "Enviar el contador actual al segundo asiento. Pasar cambios que pueden actuar sin cambiar el valor.",
+        "The second seat passes back. Both players now see the same counter and the first seat can act again.": "El segundo asiento se devuelve. Ambos jugadores ven ahora el mismo contador y el primer asiento puede actuar de nuevo."
       },
       "client_strings": {
         "title": "Juego de depuración",
@@ -467,7 +470,10 @@
       "game_logic_rules": "Inspectez la partie et envoyez un objet JSON avec new_state et next_turn_player_indices. Une liste non vide de places passe le tour. null termine la partie.",
       "game_ui_rules": "Inspectez la partie et envoyez un objet JSON avec new_state et next_turn_player_indices. Une liste non vide de places passe le tour. null termine la partie.",
       "tutorial_strings": {
-        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "Inspectez la partie et envoyez un objet JSON avec new_state et next_turn_player_indices. Une liste non vide de places passe le tour. null termine la partie."
+        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "Inspectez la partie et envoyez un objet JSON avec new_state et next_turn_player_indices. Une liste non vide de places passe le tour. null termine la partie.",
+        "This practice board lets you set the state and choose whose turn comes next.": "Ce tableau de pratique vous permet de définir l'état et de choisir le tour qui vient ensuite.",
+        "Send the current counter to the second seat. Passing changes who can act without changing the value.": "Envoyez le compteur actuel au deuxième siège. Passez les changements qui peuvent agir sans changer la valeur.",
+        "The second seat passes back. Both players now see the same counter and the first seat can act again.": "Les deux joueurs voient maintenant le même compteur et le premier siège peut agir à nouveau."
       },
       "client_strings": {
         "title": "Jeu de débogage",
@@ -493,7 +499,10 @@
       "game_logic_rules": "Prüfe den Spielstand und sende ein JSON-Objekt mit new_state und next_turn_player_indices. Eine nicht leere Liste von Platznummern gibt den Zug weiter. null beendet das Spiel.",
       "game_ui_rules": "Prüfe den Spielstand und sende ein JSON-Objekt mit new_state und next_turn_player_indices. Eine nicht leere Liste von Platznummern gibt den Zug weiter. null beendet das Spiel.",
       "tutorial_strings": {
-        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "Prüfe den Spielstand und sende ein JSON-Objekt mit new_state und next_turn_player_indices. Eine nicht leere Liste von Platznummern gibt den Zug weiter. null beendet das Spiel."
+        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "Prüfe den Spielstand und sende ein JSON-Objekt mit new_state und next_turn_player_indices. Eine nicht leere Liste von Platznummern gibt den Zug weiter. null beendet das Spiel.",
+        "This practice board lets you set the state and choose whose turn comes next.": "Dieses Übungsboard lässt Sie den Zustand festlegen und wählen, wessen Umdrehung als nächstes kommt.",
+        "Send the current counter to the second seat. Passing changes who can act without changing the value.": "Sende den Stromzähler auf den zweiten Sitz. Verschieben von Änderungen, die ohne Änderung des Wertes wirken können.",
+        "The second seat passes back. Both players now see the same counter and the first seat can act again.": "Der zweite Sitz geht zurück. Beide Spieler sehen nun den gleichen Zähler und der erste Platz kann wieder handeln."
       },
       "client_strings": {
         "title": "Debug-Spiel",
@@ -519,7 +528,10 @@
       "game_logic_rules": "Inspecione a partida e envie um objeto JSON com new_state e next_turn_player_indices. Use uma lista não vazia de posições para passar a vez ou null para encerrar.",
       "game_ui_rules": "Inspecione a partida e envie um objeto JSON com new_state e next_turn_player_indices. Use uma lista não vazia de posições para passar a vez ou null para encerrar.",
       "tutorial_strings": {
-        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "Inspecione a partida e envie um objeto JSON com new_state e next_turn_player_indices. Use uma lista não vazia de posições para passar a vez ou null para encerrar."
+        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "Inspecione a partida e envie um objeto JSON com new_state e next_turn_player_indices. Use uma lista não vazia de posições para passar a vez ou null para encerrar.",
+        "This practice board lets you set the state and choose whose turn comes next.": "Este quadro de prática permite definir o estado e escolher a próxima vez.",
+        "Send the current counter to the second seat. Passing changes who can act without changing the value.": "Envie o contador atual para o segundo assento. Passar mudanças que podem agir sem mudar o valor.",
+        "The second seat passes back. Both players now see the same counter and the first seat can act again.": "O segundo assento passa para trás. Ambos os jogadores agora vêem o mesmo balcão e o primeiro assento pode agir novamente."
       },
       "client_strings": {
         "title": "Jogo de depuração",
@@ -545,7 +557,10 @@
       "game_logic_rules": "检查对局并提交包含 new_state 和 next_turn_player_indices 的 JSON 对象。使用非空座位索引列表移交回合，或用 null 结束对局。",
       "game_ui_rules": "检查对局并提交包含 new_state 和 next_turn_player_indices 的 JSON 对象。使用非空座位索引列表移交回合，或用 null 结束对局。",
       "tutorial_strings": {
-        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "检查对局并提交包含 new_state 和 next_turn_player_indices 的 JSON 对象。使用非空座位索引列表移交回合，或用 null 结束对局。"
+        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "检查对局并提交包含 new_state 和 next_turn_player_indices 的 JSON 对象。使用非空座位索引列表移交回合，或用 null 结束对局。",
+        "This practice board lets you set the state and choose whose turn comes next.": "这个练习板可以让您设置状态, 并选择下一个轮到谁 。",
+        "Send the current counter to the second seat. Passing changes who can act without changing the value.": "将当前对数发送到第二个座位。 传递可以不改变值而采取行动的更改 。",
+        "The second seat passes back. Both players now see the same counter and the first seat can act again.": "第二个座位倒回。现在两个球员都看到同一个柜台,第一个座位可以再次行动。"
       },
       "client_strings": {
         "title": "调试游戏",
@@ -571,7 +586,10 @@
       "game_logic_rules": "मैच देखें और new_state तथा next_turn_player_indices वाला JSON भेजें। बारी देने के लिए सीट सूचकांक की गैर-खाली सूची या मैच खत्म करने के लिए null दें।",
       "game_ui_rules": "मैच देखें और new_state तथा next_turn_player_indices वाला JSON भेजें। बारी देने के लिए सीट सूचकांक की गैर-खाली सूची या मैच खत्म करने के लिए null दें।",
       "tutorial_strings": {
-        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "मैच देखें और new_state तथा next_turn_player_indices वाला JSON भेजें। बारी देने के लिए सीट सूचकांक की गैर-खाली सूची या मैच खत्म करने के लिए null दें।"
+        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "मैच देखें और new_state तथा next_turn_player_indices वाला JSON भेजें। बारी देने के लिए सीट सूचकांक की गैर-खाली सूची या मैच खत्म करने के लिए null दें।",
+        "This practice board lets you set the state and choose whose turn comes next.": "यह अभ्यास बोर्ड आपको राज्य सेट करने देता है और जिसकी बारी अगली बार आती है.",
+        "Send the current counter to the second seat. Passing changes who can act without changing the value.": "द्वितीय सीट पर वर्तमान गिनती भेजें. परिवर्तनों को आगे बढ़ाना जो बिना मान को बदल सकते हैं.",
+        "The second seat passes back. Both players now see the same counter and the first seat can act again.": "अब दोनों खिलाड़ियों को एक ही संख्या और पहला सीट फिर से कार्य कर सकता है ।"
       },
       "client_strings": {
         "title": "डीबग गेम",
@@ -597,7 +615,10 @@
       "game_logic_rules": "افحص المباراة وأرسل كائن JSON يحتوي على new_state وnext_turn_player_indices. استخدم قائمة غير فارغة لمقاعد اللاعبين لتمرير الدور أو null لإنهاء المباراة.",
       "game_ui_rules": "افحص المباراة وأرسل كائن JSON يحتوي على new_state وnext_turn_player_indices. استخدم قائمة غير فارغة لمقاعد اللاعبين لتمرير الدور أو null لإنهاء المباراة.",
       "tutorial_strings": {
-        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "افحص المباراة وأرسل كائن JSON يحتوي على new_state وnext_turn_player_indices. استخدم قائمة غير فارغة لمقاعد اللاعبين لتمرير الدور أو null لإنهاء المباراة."
+        "Inspect the current match and submit a JSON object with new_state and next_turn_player_indices. Use a non-empty list of seat indices to pass the turn or null to end the match.": "افحص المباراة وأرسل كائن JSON يحتوي على new_state وnext_turn_player_indices. استخدم قائمة غير فارغة لمقاعد اللاعبين لتمرير الدور أو null لإنهاء المباراة.",
+        "This practice board lets you set the state and choose whose turn comes next.": "يتيح لك هذا المجلس ممارسة تعيين الدولة واختيار الذي بدوره يأتي المقبل.",
+        "Send the current counter to the second seat. Passing changes who can act without changing the value.": "أرسل العداد الحالي إلى المقعد الثاني. تمرير التغييرات التي يمكن أن تتصرف دون تغيير القيمة.",
+        "The second seat passes back. Both players now see the same counter and the first seat can act again.": "المقعد الثاني يعود. كلا اللاعبين الآن يرون نفس العداد ويمكن للمقعد الأول التصرف مرة أخرى."
       },
       "client_strings": {
         "title": "لعبة تصحيح الأخطاء",
@@ -617,5 +638,36 @@
         "server_turn": "يجب أن تكون next_turn_player_indices هي null أو قائمة غير فارغة من فهارس المقاعد"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "This practice board lets you set the state and choose whose turn comes next."
+      },
+      {
+        "text": "Send the current counter to the second seat. Passing changes who can act without changing the value.",
+        "move": {
+          "new_state": {
+            "counter": 0,
+            "note": ""
+          },
+          "next_turn_player_indices": [
+            1
+          ]
+        }
+      },
+      {
+        "text": "The second seat passes back. Both players now see the same counter and the first seat can act again.",
+        "move": {
+          "new_state": {
+            "counter": 0,
+            "note": ""
+          },
+          "next_turn_player_indices": [
+            0
+          ]
+        }
+      }
+    ]
   }
 }

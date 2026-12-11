@@ -1,0 +1,78 @@
+{
+  "game_id": "c06a9726-1f3d-49ba-a734-fb97dc3c12d8",
+  "name": "Spirit Island: Branch & Claw",
+  "server_code_sha256": "b77ade38db0a3e898e9b2f8d57e866693b936f082cce265958f2acf47db37b44",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Cooperate to clear the island before blight or the round limit defeats the spirits."
+      },
+      {
+        "text": "Play Strike on a land with invaders. Damage can remove an enemy there directly.",
+        "move": {
+          "play": 0,
+          "land": 0
+        }
+      },
+      {
+        "text": "Play Push on another land to move an invader. Changing its location can concentrate threats or protect a vulnerable area.",
+        "move": {
+          "play": 1,
+          "land": 8,
+          "dest": 5
+        }
+      },
+      {
+        "text": "Call Dahan into another land. Preparing allies now gives the spirits another way to contest future threats.",
+        "move": {
+          "play": 3,
+          "land": 4
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Cooperate to clear the island before blight or the round limit defeats the spirits.": "التعاون لتطهير الجزيرة قبل آفة أو الحد من جولة يهزم الأرواح.",
+      "Play Strike on a land with invaders. Damage can remove an enemy there directly.": "لعب سترايك على الأرض مع الغزاة. يمكن للضرر إزالة العدو هناك مباشرة.",
+      "Play Push on another land to move an invader. Changing its location can concentrate threats or protect a vulnerable area.": "اللعب دفع على أرض أخرى لتحريك الغازي. تغيير موقعها يمكن أن تركز التهديدات أو حماية منطقة ضعيفة.",
+      "Call Dahan into another land. Preparing allies now gives the spirits another way to contest future threats.": "إدعو (داهان) إلى أرض أخرى. إعداد الحلفاء الآن يعطي الأرواح طريقة أخرى لمواجهة التهديدات المستقبلية."
+    },
+    "de": {
+      "Cooperate to clear the island before blight or the round limit defeats the spirits.": "Kooperieren, um die Insel vor der Brandung oder der runden Grenze zu räumen besiegt die Geister.",
+      "Play Strike on a land with invaders. Damage can remove an enemy there directly.": "Spielen Schlagen auf einem Land mit Eindringlingen. Schäden können einen Feind dort direkt entfernen.",
+      "Play Push on another land to move an invader. Changing its location can concentrate threats or protect a vulnerable area.": "Spielen Push auf einem anderen Land zu bewegen, einen Eindringling. Ändern seiner Lage kann Bedrohungen konzentrieren oder schützen ein gefährdetes Gebiet.",
+      "Call Dahan into another land. Preparing allies now gives the spirits another way to contest future threats.": "Rufe Dahan in ein anderes Land. Alliierte vorzubereiten gibt den Geistern jetzt einen anderen Weg, um zukünftige Bedrohungen zu bekämpfen."
+    },
+    "es": {
+      "Cooperate to clear the island before blight or the round limit defeats the spirits.": "Cooperar para despejar la isla antes de que la plaga o el límite redondo derrota a los espíritus.",
+      "Play Strike on a land with invaders. Damage can remove an enemy there directly.": "Jugar strike en una tierra con invasores. Daños pueden eliminar un enemigo allí directamente.",
+      "Play Push on another land to move an invader. Changing its location can concentrate threats or protect a vulnerable area.": "Juega Push en otra tierra para mover a un invasor. Cambiar su ubicación puede concentrar amenazas o proteger una zona vulnerable.",
+      "Call Dahan into another land. Preparing allies now gives the spirits another way to contest future threats.": "Llama a Dahan a otra tierra. Preparar aliados ahora da a los espíritus otra manera de impugnar las amenazas futuras."
+    },
+    "fr": {
+      "Cooperate to clear the island before blight or the round limit defeats the spirits.": "Coopérer pour dégager l'île avant de se mettre en brume ou la limite ronde défait les esprits.",
+      "Play Strike on a land with invaders. Damage can remove an enemy there directly.": "Jouer Strike sur une terre avec des envahisseurs. Les dommages peuvent enlever un ennemi directement là.",
+      "Play Push on another land to move an invader. Changing its location can concentrate threats or protect a vulnerable area.": "Jouer Poussez sur une autre terre pour déplacer un envahisseur. Changer son emplacement peut concentrer les menaces ou protéger une zone vulnérable.",
+      "Call Dahan into another land. Preparing allies now gives the spirits another way to contest future threats.": "Appeler Dahan dans un autre pays. Préparer des alliés donne maintenant aux esprits une autre façon de contester les menaces futures."
+    },
+    "hi": {
+      "Cooperate to clear the island before blight or the round limit defeats the spirits.": "इस द्वीप को न तो नुकसान पहुँचा सकता है, ना ही उसके चारों तरफ से तबाही मच सकती है ।",
+      "Play Strike on a land with invaders. Damage can remove an enemy there directly.": "देश में चढ़ाई करके नाश हो जाने पर, वहां सीधे एक शत्रु को हटा सकता है।",
+      "Play Push on another land to move an invader. Changing its location can concentrate threats or protect a vulnerable area.": "एक और देश में घुसने के लिए किसी पर हमला करने के लिए मजबूर हो जाइए ।",
+      "Call Dahan into another land. Preparing allies now gives the spirits another way to contest future threats.": "एक और देश में दहेन कॉल करें ।"
+    },
+    "pt": {
+      "Cooperate to clear the island before blight or the round limit defeats the spirits.": "Coopere para limpar a ilha antes que a queima ou o limite redondo derrota os espíritos.",
+      "Play Strike on a land with invaders. Damage can remove an enemy there directly.": "Jogar strike em uma terra com invasores. Danos podem remover um inimigo lá diretamente.",
+      "Play Push on another land to move an invader. Changing its location can concentrate threats or protect a vulnerable area.": "Jogar Empurre em outra terra para mover um invasor. Mudar sua localização pode concentrar ameaças ou proteger uma área vulnerável.",
+      "Call Dahan into another land. Preparing allies now gives the spirits another way to contest future threats.": "Chame Dahan para outra terra. Preparar aliados agora dá aos espíritos outra maneira de contestar ameaças futuras."
+    },
+    "zh": {
+      "Cooperate to clear the island before blight or the round limit defeats the spirits.": "合作清理岛屿 以免被恶风吞噬 或圆极限制击败神灵",
+      "Play Strike on a land with invaders. Damage can remove an enemy there directly.": "与入侵者一起在陆地上玩战火 破坏可以直接消灭敌人",
+      "Play Push on another land to move an invader. Changing its location can concentrate threats or protect a vulnerable area.": "改变其位置可以集中威胁或保护脆弱地区。",
+      "Call Dahan into another land. Preparing allies now gives the spirits another way to contest future threats.": "准备准备的盟友现在给了精神另一种方式 来对抗未来的威胁"
+    }
+  }
+}

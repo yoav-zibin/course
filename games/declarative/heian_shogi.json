@@ -2288,7 +2288,11 @@
       "game_ui_rules": "اضغط على قطعة مميزة ثم على مربع محدد. تدل النقاط الخضراء على المربعات الفارغة، وتدل الإطارات الحمراء على إمكان الأسر. عند ظهور الخيار، رقّ القطعة لتتحرك كالجنرال الذهبي أو أبقها على حالها. تبقى القطع المأسورة خارج اللوحة.",
       "short_description": "العب على رقعة تسعة في ثمانية. القطع المأسورة لا تعود. رقّ القطع في معسكر الخصم. أسر الملك أو اتركه وحده. التكرار أربع مرات أو 150 نقلة تعادل.",
       "tutorial_strings": {
-        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "العب على رقعة تسعة في ثمانية. القطع المأسورة لا تعود. رقّ القطع في معسكر الخصم. أسر الملك أو اتركه وحده. التكرار أربع مرات أو 150 نقلة تعادل."
+        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "العب على رقعة تسعة في ثمانية. القطع المأسورة لا تعود. رقّ القطع في معسكر الخصم. أسر الملك أو اتركه وحده. التكرار أربع مرات أو 150 نقلة تعادل.",
+        "Capture the enemy king or leave the opponent with only a king.": "أسر الملك أو اتركه وحده.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "اللاعب 1 · اختر البيدق في a3 → انتقل إلى a4. تقدم بيدق لإفساح المجال وراء ذلك والاقتراب من منطقة الترويج.",
+        "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "اللاعب 2 · اختر الرمح في a8 → انتقل إلى a7. تطوير لانس على طول ملفه. القطع الملتقطة تبقى خارج اللوحة ، لذلك التبادل المهمل دائم.",
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "اللاعب 1 · اختر البيدق في b3 → انتقل إلى b4. القطع المأسورة لا تعود."
       }
     },
     "de": {
@@ -2325,7 +2329,11 @@
       "game_ui_rules": "Tippe eine markierte Figur und dann ein markiertes Feld an. Grüne Punkte zeigen freie Felder, rote Rahmen mögliche Schläge. Wenn du die Wahl hast, kannst du die Figur befördern, damit sie wie ein Goldgeneral zieht, oder ihren Rang behalten. Geschlagene Figuren bleiben vom Brett.",
       "short_description": "Spiele auf 9 mal 8. Geschlagene Figuren bleiben draußen. Wandle im gegnerischen Lager um. Schlage den König oder lasse ihn allein. Vier Wiederholungen oder 150 Züge ergeben Remis.",
       "tutorial_strings": {
-        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "Spiele auf 9 mal 8. Geschlagene Figuren bleiben draußen. Wandle im gegnerischen Lager um. Schlage den König oder lasse ihn allein. Vier Wiederholungen oder 150 Züge ergeben Remis."
+        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "Spiele auf 9 mal 8. Geschlagene Figuren bleiben draußen. Wandle im gegnerischen Lager um. Schlage den König oder lasse ihn allein. Vier Wiederholungen oder 150 Züge ergeben Remis.",
+        "Capture the enemy king or leave the opponent with only a king.": "Schlage den König oder lasse ihn allein.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "Spieler 1 · Bauer auf a3 auswählen → Nach a4 ziehen. Vorrücken einer Pfand, um Platz hinter ihm zu machen und nähern sich der Förderzone.",
+        "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "Spieler 2 · Lanze auf a8 auswählen → Nach a7 ziehen. Entwickeln Sie die Lanze entlang seiner Akte. Gefangene Stücke bleiben vom Brett, so dass ein sorgloser Austausch dauerhaft ist.",
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Spieler 1 · Bauer auf b3 auswählen → Nach b4 ziehen. Geschlagene Figuren bleiben draußen."
       }
     },
     "es": {
@@ -2362,7 +2370,11 @@
       "game_ui_rules": "Toca una pieza resaltada y luego una casilla marcada. Los puntos verdes indican casillas vacías y los marcos rojos, capturas. Si se ofrece la opción, promociona para mover como un oro o conserva la pieza. Las piezas capturadas quedan fuera del tablero.",
       "short_description": "Juega en 9 por 8. Las capturas son permanentes. Promociona en el campo enemigo. Captura al rey o deja al rival solo con él. Cuatro repeticiones o 150 jugadas son tablas.",
       "tutorial_strings": {
-        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "Juega en 9 por 8. Las capturas son permanentes. Promociona en el campo enemigo. Captura al rey o deja al rival solo con él. Cuatro repeticiones o 150 jugadas son tablas."
+        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "Juega en 9 por 8. Las capturas son permanentes. Promociona en el campo enemigo. Captura al rey o deja al rival solo con él. Cuatro repeticiones o 150 jugadas son tablas.",
+        "Capture the enemy king or leave the opponent with only a king.": "Captura al rey o deja al rival solo con él.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "Jugador 1 · Elige Peón en a3 → Mover a a4. Avanzar un peón para hacer espacio detrás de él y acercarse a la zona de promoción.",
+        "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "Jugador 2 · Elige Lanza en a8 → Mover a a7. Desarrolle la lanza a lo largo de su archivo. Las piezas capturadas se mantienen fuera del tablero, por lo que un intercambio descuidado es permanente.",
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Jugador 1 · Elige Peón en b3 → Mover a b4. Las capturas son permanentes."
       }
     },
     "fr": {
@@ -2399,7 +2411,11 @@
       "game_ui_rules": "Touchez une pièce surlignée, puis une case marquée. Les points verts indiquent les cases vides et les cadres rouges les prises. Si le choix est proposé, promouvez la pièce pour la déplacer comme un général d’or ou gardez son rang. Les pièces prises restent hors du plateau.",
       "short_description": "Jouez sur 9 par 8. Les prises sont définitives. Promouvez dans le camp adverse. Capturez le roi ou laissez-le seul. Quatre répétitions ou 150 coups donnent la nulle.",
       "tutorial_strings": {
-        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "Jouez sur 9 par 8. Les prises sont définitives. Promouvez dans le camp adverse. Capturez le roi ou laissez-le seul. Quatre répétitions ou 150 coups donnent la nulle."
+        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "Jouez sur 9 par 8. Les prises sont définitives. Promouvez dans le camp adverse. Capturez le roi ou laissez-le seul. Quatre répétitions ou 150 coups donnent la nulle.",
+        "Capture the enemy king or leave the opponent with only a king.": "Capturez le roi ou laissez-le seul.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "Joueur 1 · Sélectionner Pion en a3 → Déplacer en a4. Faire avancer un pion pour faire place derrière et approcher la zone de promotion.",
+        "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "Joueur 2 · Sélectionner Lance en a8 → Déplacer en a7. Développez la lance le long de son dossier. Les pièces capturées restent hors du plateau, donc un échange négligent est permanent.",
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Joueur 1 · Sélectionner Pion en b3 → Déplacer en b4. Les prises sont définitives."
       }
     },
     "hi": {
@@ -2436,7 +2452,11 @@
       "game_ui_rules": "चमकते मोहरे पर टैप करें, फिर चिह्नित खाने पर। हरे बिंदु खाली खाने दिखाते हैं और लाल चौखटे मोहरा लेने की जगह। विकल्प मिलने पर मोहरे को गोल्ड की चाल देने के लिए पदोन्नत करें या उसे वैसा ही रखें। लिए गए मोहरे बोर्ड से बाहर रहते हैं।",
       "short_description": "9 गुणा 8 पट पर खेलें। पकड़े मोहरे वापस नहीं आते। विरोधी क्षेत्र में पदोन्नति करें। राजा को लें या उसे अकेला छोड़ें। चार दोहराव या 150 चाल पर बराबरी।",
       "tutorial_strings": {
-        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "9 गुणा 8 पट पर खेलें। पकड़े मोहरे वापस नहीं आते। विरोधी क्षेत्र में पदोन्नति करें। राजा को लें या उसे अकेला छोड़ें। चार दोहराव या 150 चाल पर बराबरी।"
+        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "9 गुणा 8 पट पर खेलें। पकड़े मोहरे वापस नहीं आते। विरोधी क्षेत्र में पदोन्नति करें। राजा को लें या उसे अकेला छोड़ें। चार दोहराव या 150 चाल पर बराबरी।",
+        "Capture the enemy king or leave the opponent with only a king.": "राजा को लें या उसे अकेला छोड़ें।",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "खिलाड़ी 1 · a3 पर प्यादा चुनें → a4 पर चलें. एक पैदल को उसके पीछे कक्ष बनाने और प्रक्षेपित क्षेत्र के पास आने के लिए उन्नत करता है.",
+        "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "खिलाड़ी 2 · a8 पर लांस चुनें → a7 पर चलें. इसके फ़ाइल के साथ धातु विकसित करें. चोरी के टुकड़े बोर्ड से दूर रहें, इसलिए एक लापरवाह विनिमय स्थायी है.",
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "खिलाड़ी 1 · b3 पर प्यादा चुनें → b4 पर चलें. पकड़े मोहरे वापस नहीं आते।"
       }
     },
     "pt": {
@@ -2473,7 +2493,11 @@
       "game_ui_rules": "Toque numa peça destacada e depois numa casa marcada. Pontos verdes indicam casas vazias e molduras vermelhas indicam capturas. Quando houver escolha, promova a peça para movê-la como um ouro ou mantenha-a como está. Peças capturadas ficam fora do tabuleiro.",
       "short_description": "Joga em 9 por 8. As capturas são permanentes. Promove no campo adversário. Captura o rei ou deixa-o sozinho. Quatro repetições ou 150 lances empatam.",
       "tutorial_strings": {
-        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "Joga em 9 por 8. As capturas são permanentes. Promove no campo adversário. Captura o rei ou deixa-o sozinho. Quatro repetições ou 150 lances empatam."
+        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "Joga em 9 por 8. As capturas são permanentes. Promove no campo adversário. Captura o rei ou deixa-o sozinho. Quatro repetições ou 150 lances empatam.",
+        "Capture the enemy king or leave the opponent with only a king.": "Captura o rei ou deixa-o sozinho.",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "Jogador 1 · Selecione Peão em a3 → Mover para a4. Avance um peão para fazer espaço atrás dele e aproximar-se da zona de promoção.",
+        "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "Jogador 2 · Selecione Lança em a8 → Mover para a7. Desenvolve a lança ao longo do seu arquivo. Peças capturadas permanecem fora do quadro, por isso uma troca descuidada é permanente.",
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "Jogador 1 · Selecione Peão em b3 → Mover para b4. As capturas são permanentes."
       }
     },
     "zh": {
@@ -2510,9 +2534,44 @@
       "game_ui_rules": "先点按高亮棋子，再点按标记的格子。绿点表示空格，红框表示可以吃子。可以选择时，升变的棋子按金将走法移动，也可以保持原样。被吃的棋子不再回到棋盘。",
       "short_description": "在 9×8 棋盘上对弈。被吃的棋子不再入场。在敌方阵地升变。吃掉对方的王或让对方只剩王即可获胜。四次重复或 150 步和棋。",
       "tutorial_strings": {
-        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "在 9×8 棋盘上对弈。被吃的棋子不再入场。在敌方阵地升变。吃掉对方的王或让对方只剩王即可获胜。四次重复或 150 步和棋。"
+        "Move your pieces on a nine by eight board. Captured pieces stay off the board. Promote in the enemy camp. Capture the enemy king or leave the opponent with only a king. Fourfold repetition or 150 moves draws.": "在 9×8 棋盘上对弈。被吃的棋子不再入场。在敌方阵地升变。吃掉对方的王或让对方只剩王即可获胜。四次重复或 150 步和棋。",
+        "Capture the enemy king or leave the opponent with only a king.": "吃掉对方的王或让对方只剩王即可获胜。",
+        "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.": "玩家 1 · 选择a3上的步兵 → 移到 a4. 推到一个棋子 在那里放个位子 然后接近提升区",
+        "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.": "玩家 2 · 选择a8上的香车 → 移到 a7. 沿着文件发展长长的绳索。 被捕获的碎片不能进入板块, 所以不小心的交换是永久性的。",
+        "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.": "玩家 1 · 选择b3上的步兵 → 移到 b4. 被吃的棋子不再入场。"
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-heian_shogi"
+  "game_addition_request_id_and_secret": "unpublished-example-heian_shogi",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture the enemy king or leave the opponent with only a king."
+      },
+      {
+        "text": "Player 1 · Select Pawn on a3 → Move to a4. Advance a pawn to make room behind it and approach the promotion zone.",
+        "move": {
+          "from": 45,
+          "to": 36,
+          "promote": false
+        }
+      },
+      {
+        "text": "Player 2 · Select Lance on a8 → Move to a7. Develop the lance along its file. Captured pieces stay off the board, so a careless exchange is permanent.",
+        "move": {
+          "from": 0,
+          "to": 9,
+          "promote": false
+        }
+      },
+      {
+        "text": "Player 1 · Select Pawn on b3 → Move to b4. Captured pieces stay off the board.",
+        "move": {
+          "from": 46,
+          "to": 37,
+          "promote": false
+        }
+      }
+    ]
+  }
 }

@@ -1,0 +1,86 @@
+{
+  "game_id": "c5b9bbc7-9aa1-4df3-a80f-c07dc6013ad9",
+  "name": "Rumis",
+  "server_code_sha256": "d6eda374affbada0c5ca1e7ec9610f7d78ddce121a75bfd936835cb65b179d7e",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish with your color visible on as many columns as possible. Unplaced pieces reduce your final score."
+      },
+      {
+        "text": "Place the first block in open space. Its footprint determines where the other players can start around it.",
+        "move": {
+          "p": 3,
+          "o": 1,
+          "x": 2,
+          "y": 2,
+          "z": 0
+        }
+      },
+      {
+        "text": "Fit the next block beside the existing one. Shared faces create the starting contact and support later placements.",
+        "move": {
+          "p": 3,
+          "o": 1,
+          "x": 3,
+          "y": 2,
+          "z": 0
+        }
+      },
+      {
+        "text": "Continue building within the height limits. Look down from above as well as from the side, because exposed top colors score.",
+        "move": {
+          "p": 4,
+          "o": 2,
+          "x": 0,
+          "y": 2,
+          "z": 0
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Finish with your color visible on as many columns as possible. Unplaced pieces reduce your final score.": "الانتهاء مع اللون الخاص بك مرئية على أكبر عدد ممكن من الأعمدة ممكن. القطع غير الموضوعة تقلل من النتيجة النهائية الخاصة بك.",
+      "Place the first block in open space. Its footprint determines where the other players can start around it.": "ضع الكتلة الأولى في مساحة مفتوحة. تحدد بصمتها المكان الذي يمكن للاعبين الآخرين البدء من حوله.",
+      "Fit the next block beside the existing one. Shared faces create the starting contact and support later placements.": "ضع الكتلة التالية بجانب الكتلة الموجودة. تنشئ الوجوه المشتركة جهة الاتصال المبدئية ودعم المواضع اللاحقة.",
+      "Continue building within the height limits. Look down from above as well as from the side, because exposed top colors score.": "مواصلة بناء داخل حدود الارتفاع. ننظر إلى أسفل من فوق وكذلك من الجانب، لأن يتعرض أعلى درجات الألوان."
+    },
+    "de": {
+      "Finish with your color visible on as many columns as possible. Unplaced pieces reduce your final score.": "Beenden Sie Ihre Farbe sichtbar auf so vielen Spalten wie möglich. Unplaced Stücke reduzieren Ihre Endnote.",
+      "Place the first block in open space. Its footprint determines where the other players can start around it.": "Platzieren Sie den ersten Block in offenen Raum. Sein Fußabdruck bestimmt, wo die anderen Spieler um ihn herum starten können.",
+      "Fit the next block beside the existing one. Shared faces create the starting contact and support later placements.": "Passen Sie den nächsten Block neben dem bestehenden. Geteilte Gesichter erzeugen den Startkontakt und unterstützen spätere Platzierungen.",
+      "Continue building within the height limits. Look down from above as well as from the side, because exposed top colors score.": "Weiter Gebäude innerhalb der Höhengrenzen. Blick von oben wie auch von der Seite, weil exponierte Top-Farben punkten."
+    },
+    "es": {
+      "Finish with your color visible on as many columns as possible. Unplaced pieces reduce your final score.": "Termina con tu color visible en tantas columnas como sea posible. Las piezas sin colocar reducen tu puntuación final.",
+      "Place the first block in open space. Its footprint determines where the other players can start around it.": "Colocar el primer bloque en espacio abierto. Su huella determina dónde pueden empezar los otros jugadores a su alrededor.",
+      "Fit the next block beside the existing one. Shared faces create the starting contact and support later placements.": "Ajustar el siguiente bloque junto al existente. Las caras compartidas crean el contacto inicial y soportan colocaciones posteriores.",
+      "Continue building within the height limits. Look down from above as well as from the side, because exposed top colors score.": "Continuar construyendo dentro de los límites de altura. Mira hacia abajo desde arriba, así como desde el lado, porque la puntuación de colores superior expuestos."
+    },
+    "fr": {
+      "Finish with your color visible on as many columns as possible. Unplaced pieces reduce your final score.": "Finissez avec votre couleur visible sur le plus de colonnes possible. Les pièces non placées réduisent votre score final.",
+      "Place the first block in open space. Its footprint determines where the other players can start around it.": "Placez le premier bloc dans l'espace libre. Son empreinte détermine où les autres joueurs peuvent commencer autour.",
+      "Fit the next block beside the existing one. Shared faces create the starting contact and support later placements.": "Fixez le bloc suivant à côté de celui existant. Les visages partagés créent le contact de départ et supportent les placements ultérieurs.",
+      "Continue building within the height limits. Look down from above as well as from the side, because exposed top colors score.": "Continuez à construire dans les limites de hauteur. Regardez vers le bas d'en haut comme du côté, parce que les couleurs supérieures exposées score."
+    },
+    "hi": {
+      "Finish with your color visible on as many columns as possible. Unplaced pieces reduce your final score.": "अपने रंग को जितनी ज्यादा स्तम्भ में संभव हो, हेतु पूर्ण करें. अपने अंतिम अंक को कम कर दें.",
+      "Place the first block in open space. Its footprint determines where the other players can start around it.": "खुले स्थान में पहला ब्लॉक रखें. इसके फुट की छपाई निर्धारित करती है कि अन्य खिलाड़ी कहाँ से इसके चारों ओर शुरू हो सकते हैं.",
+      "Fit the next block beside the existing one. Shared faces create the starting contact and support later placements.": "अगले ब्लॉक को मौज़ूदा के आसपास फिट करें. साझेदारी चेहरे को प्रारंभ संपर्क और समर्थन प्रदान करता है",
+      "Continue building within the height limits. Look down from above as well as from the side, because exposed top colors score.": "ऊँचाई सीमा के भीतर भी निर्माण जारी रखें. ऊपर से और बाजू से नीचे देखें क्योंकि शीर्ष रंग अंक सामने हैं."
+    },
+    "pt": {
+      "Finish with your color visible on as many columns as possible. Unplaced pieces reduce your final score.": "Termine com a sua cor visível em tantas colunas como possível. Peças não colocadas reduzem a sua pontuação final.",
+      "Place the first block in open space. Its footprint determines where the other players can start around it.": "Coloque o primeiro bloco em espaço aberto. Sua pegada determina onde os outros jogadores podem começar ao redor dele.",
+      "Fit the next block beside the existing one. Shared faces create the starting contact and support later placements.": "Encaixe o próximo bloco ao lado do existente. Faces partilhadas criam o contacto inicial e suportam colocações posteriores.",
+      "Continue building within the height limits. Look down from above as well as from the side, because exposed top colors score.": "Continue construindo dentro dos limites de altura. Olhe para baixo de cima, bem como do lado, porque cores expostas pontuação superior."
+    },
+    "zh": {
+      "Finish with your color visible on as many columns as possible. Unplaced pieces reduce your final score.": "完成您在尽可能多的列上可见的颜色。 未放置的片段会降低您的最后得分 。",
+      "Place the first block in open space. Its footprint determines where the other players can start around it.": "将第一个街区放在空地上。 它的足迹决定着其他玩家可以在哪里开始围绕它。",
+      "Fit the next block beside the existing one. Shared faces create the starting contact and support later placements.": "与现有区块相邻的下一个区块。 共享面孔创建了起始接触, 支持以后的安置 。",
+      "Continue building within the height limits. Look down from above as well as from the side, because exposed top colors score.": "继续在高度界限内建房。 从上到下看, 从侧看, 因为暴露的顶级颜色分数 。"
+    }
+  }
+}

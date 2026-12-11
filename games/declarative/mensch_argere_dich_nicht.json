@@ -1024,7 +1024,11 @@
       "game_ui_rules": "اختر رمي النرد، ثم حرّك قطعة مرقّمة. المس القطعة ثم وجهتها المميزة، أو اسحبها إليها، أو استخدم زر التحريك. يشير الرقم بجوار اسم اللاعب إلى عدد قطعه التي وصلت إلى النهاية.",
       "tutorial_strings": {
         "A dice-race version of Mensch ärgere Dich nicht: roll, move your pieces along the track, bump rivals home and be first to finish.": "نسخة سباق نرد من Mensch ärgere Dich nicht: ارمِ النرد وحرّك قطعك على المسار وأعد المنافسين إلى البداية وكن أول من ينهي.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "أحضر قطعك إلى المنزل قبل منافسيك. يمكن للهبوط في الوقت المناسب أن يعيد الخصم.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "اللاعب 1 · ارمِ\nلفة لمعرفة إلى أي مدى يمكن أن تتحرك عداء.",
+        "Player 1 · Piece 1 · Start → 2\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "اللاعب 1 · القطعة 1 من البداية إلى 2\nاختيار عداء الأول وتطبيق رمي. مقارنة مساحة الهبوط مع مواقف القطع الأخرى.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "اللاعب 2 · ارمِ\nلفة للتحرك المقبل. المسافة الجديدة يمكن أن تتغير الذي عداء يستحق التقدم."
       },
       "client_strings": {
         "move_status": "حصلت على {die}: اختر قطعة لتحريكها.",
@@ -1074,7 +1078,11 @@
       "game_ui_rules": "Wähle Würfeln. Tippe dann eine nummerierte Figur und ihr markiertes Zielfeld an, ziehe sie dorthin oder nutze ihre Zugschaltfläche. Neben jedem Namen steht, wie viele der zwei Figuren im Ziel sind.",
       "tutorial_strings": {
         "A dice-race version of Mensch ärgere Dich nicht: roll, move your pieces along the track, bump rivals home and be first to finish.": "Eine Würfelrennen-Version von Mensch ärgere Dich nicht: Würfle, ziehe deine Figuren über die Strecke, schicke Rivalen zurück und sei als Erster im Ziel.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Bringen Sie Ihre Stücke nach Hause vor Ihren Rivalen. Eine gut getimte Landung kann einen Gegner zurückschicken.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "Spieler 1 · Würfeln\nRoll, um zu lernen, wie weit ein Läufer sich bewegen kann.",
+        "Player 1 · Piece 1 · Start → 2\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Spieler 1 · Figur 1 · Start → 2\nWählen Sie den ersten Läufer und wenden Sie den Wurf an. Vergleichen Sie seinen Landeplatz mit den Positionen der anderen Stücke.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Spieler 2 · Würfeln\nRoll für den nächsten Zug. Die neue Distanz kann ändern, welcher Läufer sich lohnt."
       },
       "client_strings": {
         "move_status": "Du hast {die} gewürfelt: wähle eine Figur.",
@@ -1124,7 +1132,11 @@
       "game_ui_rules": "Pulsa Tirar y elige una ficha numerada. Toca la ficha y el destino resaltado, arrástrala hasta allí o usa su botón de movimiento. Junto al nombre de cada jugador se indica cuántas de sus dos fichas han llegado a la meta.",
       "tutorial_strings": {
         "A dice-race version of Mensch ärgere Dich nicht: roll, move your pieces along the track, bump rivals home and be first to finish.": "Una versión de carrera de dados de Mensch ärgere Dich nicht: tira, mueve tus piezas por el camino, devuelve a los rivales a la salida y sé el primero en llegar.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Trae tus piezas a casa antes que tus rivales. Un aterrizaje bien programado puede enviar a un oponente de vuelta.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "Jugador 1 · Tirar\nRodar para aprender lo lejos que un corredor puede moverse.",
+        "Player 1 · Piece 1 · Start → 2\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Jugador 1 · Ficha 1 · Salida → 2\nElija el primer corredor y aplique el tiro. Compare su espacio de aterrizaje con las posiciones de las otras piezas.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Jugador 2 · Tirar\nRodar para el siguiente movimiento. La nueva distancia puede cambiar qué corredor vale la pena avanzar."
       },
       "client_strings": {
         "move_status": "Sacaste {die}: elige una pieza para mover.",
@@ -1174,7 +1186,11 @@
       "game_ui_rules": "Sélectionnez Lancer, puis choisissez un pion numéroté. Touchez le pion puis sa destination surlignée, faites-le glisser ou utilisez son bouton de déplacement. Le nombre près du nom indique combien de ses deux pions sont arrivés.",
       "tutorial_strings": {
         "A dice-race version of Mensch ärgere Dich nicht: roll, move your pieces along the track, bump rivals home and be first to finish.": "Une version course de dés de Mensch ärgere Dich nicht : lancez, avancez vos pions sur le parcours, renvoyez vos rivaux au départ et finissez le premier.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Ramène tes pièces à la maison avant tes rivaux. Un atterrissage bien planifié peut renvoyer un adversaire.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "Joueur 1 · Lancer\nRoulez pour apprendre jusqu'où un coureur peut aller.",
+        "Player 1 · Piece 1 · Start → 2\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Joueur 1 · Pion 1 · Départ → 2\nChoisissez le premier coureur et appliquez le lancer. Comparez son espace d'atterrissage avec les positions des autres pièces.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Joueur 2 · Lancer\nRoulez pour le prochain mouvement. La nouvelle distance peut changer quel coureur vaut la peine d'avancer."
       },
       "client_strings": {
         "move_status": "Vous avez fait {die} : choisissez un pion à déplacer.",
@@ -1224,7 +1240,11 @@
       "game_ui_rules": "पासा फेंकें और नंबर वाली एक गोटी चुनें। गोटी और उसके चमकते लक्ष्य को बारी-बारी टैप करें, गोटी को वहाँ खींचें या चाल का बटन दबाएँ। हर नाम के पास दिखता है कि उसकी दो में से कितनी गोटियाँ मंज़िल पर हैं।",
       "tutorial_strings": {
         "A dice-race version of Mensch ärgere Dich nicht: roll, move your pieces along the track, bump rivals home and be first to finish.": "Mensch ärgere Dich nicht का पासा-दौड़ संस्करण: पासा फेंकें, मोहरे मार्ग पर आगे बढ़ाएँ, प्रतिद्वंद्वियों को शुरुआत पर भेजें और सबसे पहले अंत तक पहुँचें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "अपने प्रतिद्वंद्वियों के सामने अपने टुकड़ों को घर लाएं। एक अच्छी तरह से समय पर लैंडिंग एक विरोधी वापस भेज सकता है।",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "खिलाड़ी 1 · पासा फेंकें\nयह पता लगाने के लिए कि एक दौड़ने वाला कितनी दूर चल सकता है।",
+        "Player 1 · Piece 1 · Start → 2\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "खिलाड़ी 1 · गोटी 1 · शुरू → 2\nपहला रनर चुनें और फेंक को लागू करें। इसके लैंडिंग स्थान को अन्य टुकड़ों की स्थिति के साथ तुलना करें।",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "खिलाड़ी 2 · पासा फेंकें\nअगले कदम के लिए रोल। नई दूरी बदल सकती है कि कौन सा दौड़ने वाला आगे बढ़ने के लायक है।"
       },
       "client_strings": {
         "move_status": "आपने {die} फेंका: चलने के लिए मोहरा चुनें।",
@@ -1274,7 +1294,11 @@
       "game_ui_rules": "Selecione Lançar e escolha uma peça numerada. Toque na peça e no destino destacado, arraste-a até lá ou use o botão de movimento. O número junto ao nome indica quantas das duas peças já chegaram.",
       "tutorial_strings": {
         "A dice-race version of Mensch ärgere Dich nicht: roll, move your pieces along the track, bump rivals home and be first to finish.": "Uma versão de corrida de dados de Mensch ärgere Dich nicht: lance, mova as peças pelo percurso, mande os rivais de volta e seja o primeiro a terminar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "Tragam as vossas peças para casa antes dos vossos rivais. Um aterrissamento bem cronometrado pode enviar um oponente de volta.",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "Jogador 1 · Lançar\nRole para aprender até onde um corredor pode se mover.",
+        "Player 1 · Piece 1 · Start → 2\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "Jogador 1 · Peça 1 · Partida → 2\nEscolha o primeiro corredor e aplique o lançamento. Compare o seu espaço de aterragem com as posições das outras peças.",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "Jogador 2 · Lançar\nRole para o próximo movimento. A nova distância pode mudar qual corredor vale a pena avançar."
       },
       "client_strings": {
         "move_status": "Tirou {die}: escolha uma peça para mover.",
@@ -1324,7 +1348,11 @@
       "game_ui_rules": "选择“掷骰子”，然后移动一枚编号棋子。可以依次点按棋子和高亮的目标格、将棋子拖到目标格，或使用移动按钮。玩家姓名旁的数字表示两枚棋子中有几枚已到达终点。",
       "tutorial_strings": {
         "A dice-race version of Mensch ärgere Dich nicht: roll, move your pieces along the track, bump rivals home and be first to finish.": "Mensch ärgere Dich nicht的骰子竞速版：掷骰、沿赛道移动棋子、把对手撞回起点，最先到达终点。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.": "把你的碎片带回家 在对手面前及时降落可以让对手返回",
+        "Player 1 · Roll\nRoll to learn how far a runner can move.": "玩家 1 · 掷骰\n滚动以学习跑者能移动多远",
+        "Player 1 · Piece 1 · Start → 2\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.": "玩家 1 · 1号棋子 · 起点 → 2\n选择第一个选手并应用投球。 比较其着陆空间与其他碎片的位置 。",
+        "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.": "玩家 2 · 掷骰\n下一步行动开始。 新的距离可以改变哪个跑者值得前进 。"
       },
       "client_strings": {
         "move_status": "你掷出了 {die}：选择要移动的棋子。",
@@ -1368,5 +1396,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-mensch_argere_dich_nicht"
+  "game_addition_request_id_and_secret": "unpublished-example-mensch_argere_dich_nicht",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bring your pieces home before your rivals. A well-timed landing can send an opponent back.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll\nRoll to learn how far a runner can move.",
+        "move": {
+          "roll": 1
+        }
+      },
+      {
+        "text": "Player 1 · Piece 1 · Start → 2\nChoose the first runner and apply the throw. Compare its landing space with the positions of the other pieces.",
+        "move": {
+          "piece": 0
+        }
+      },
+      {
+        "text": "Player 2 · Roll\nRoll for the next move. The new distance can change which runner is worth advancing.",
+        "move": {
+          "roll": 1
+        }
+      }
+    ]
+  }
 }

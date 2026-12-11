@@ -132,7 +132,11 @@
       "game_logic_rules": "Construid un terreno común de nueve casillas. El proyecto cambia entre jardín, estanque y taller. Coloca el proyecto actual o añade agua. Cada vecino de otro tipo añade un punto. Los jardines gastan agua por dos puntos extra y los estanques la reponen. Gana el mayor marcador al llenar el terreno.",
       "game_ui_rules": "Toca una parcela resaltada para construir el proyecto actual y ganar los puntos indicados, o añade agua si hay espacio.",
       "tutorial_strings": {
-        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "Construid un terreno común de nueve casillas. El proyecto cambia entre jardín, estanque y taller. Coloca el proyecto actual o añade agua. Cada vecino de otro tipo añade un punto. Los jardines gastan agua por dos puntos extra y los estanques la reponen. Gana el mayor marcador al llenar el terreno."
+        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "Construid un terreno común de nueve casillas. El proyecto cambia entre jardín, estanque y taller. Coloca el proyecto actual o añade agua. Cada vecino de otro tipo añade un punto. Los jardines gastan agua por dos puntos extra y los estanques la reponen. Gana el mayor marcador al llenar el terreno.",
+        "Score from the shared nine-plot commons by placing the current project where it earns the most.": "Puntuación de los comunes de nueve parcelas compartidos colocando el proyecto actual donde más gana.",
+        "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "Jugador 1 · Construye Jardín en la parcela 1 por 3 puntos\nConstruir el jardín por tres puntos. Esto también avanza el ciclo del proyecto.",
+        "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "Jugador 2 · Construye Estanque en la parcela 2 por 2 puntos\nEl estanque está disponible a continuación. Coloque mientras considera los espacios dejados para el taller.",
+        "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "Jugador 1 · Construye Taller en la parcela 3 por 2 puntos\nConstruye el taller por dos puntos. El ciclo vuelve al jardín, ahora con menos parcelas abiertas."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -163,7 +167,11 @@
       "game_logic_rules": "Construisez un espace commun de neuf cases. Le projet tourne entre jardin, étang et atelier. Placez le projet courant ou ajoutez de l’eau. Chaque voisin différent vaut un point. Les jardins dépensent de l’eau pour deux points supplémentaires et les étangs en apportent. Meilleur score quand la grille est pleine.",
       "game_ui_rules": "Touchez une case surlignée pour bâtir le projet et gagner les points affichés, ou ajoutez de l’eau si la réserve le permet.",
       "tutorial_strings": {
-        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "Construisez un espace commun de neuf cases. Le projet tourne entre jardin, étang et atelier. Placez le projet courant ou ajoutez de l’eau. Chaque voisin différent vaut un point. Les jardins dépensent de l’eau pour deux points supplémentaires et les étangs en apportent. Meilleur score quand la grille est pleine."
+        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "Construisez un espace commun de neuf cases. Le projet tourne entre jardin, étang et atelier. Placez le projet courant ou ajoutez de l’eau. Chaque voisin différent vaut un point. Les jardins dépensent de l’eau pour deux points supplémentaires et les étangs en apportent. Meilleur score quand la grille est pleine.",
+        "Score from the shared nine-plot commons by placing the current project where it earns the most.": "Score des communs de neuf plots partagés en plaçant le projet actuel où il gagne le plus.",
+        "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "Joueur 1 · Construire Jardin en case 1 pour 3 points\nConstruire le jardin pour trois points. Cela fait également progresser le cycle du projet.",
+        "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "Joueur 2 · Construire Étang en case 2 pour 2 points\nL'étang est disponible ensuite. Placez-le en considérant les espaces laissés pour l'atelier.",
+        "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "Joueur 1 · Construire Atelier en case 3 pour 2 points\nConstruisez l'atelier pour deux points. Le cycle revient au jardin, maintenant avec moins de parcelles ouvertes."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -194,7 +202,11 @@
       "game_logic_rules": "Baut gemeinsam neun Felder aus. Das Projekt wechselt zwischen Garten, Teich und Werkstatt. Baue das aktuelle Projekt oder fülle Wasser auf. Jedes andersartige Nachbarprojekt bringt einen Punkt. Gärten verbrauchen Wasser für zwei Extrapunkte, Teiche füllen es auf. Bei vollem Feld gewinnt der Höchstwert.",
       "game_ui_rules": "Tippe auf ein markiertes Feld, um das aktuelle Projekt zu bauen und die angezeigten Punkte zu erhalten. Ist Platz im Vorrat, kannst du Wasser auffüllen.",
       "tutorial_strings": {
-        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "Baut gemeinsam neun Felder aus. Das Projekt wechselt zwischen Garten, Teich und Werkstatt. Baue das aktuelle Projekt oder fülle Wasser auf. Jedes andersartige Nachbarprojekt bringt einen Punkt. Gärten verbrauchen Wasser für zwei Extrapunkte, Teiche füllen es auf. Bei vollem Feld gewinnt der Höchstwert."
+        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "Baut gemeinsam neun Felder aus. Das Projekt wechselt zwischen Garten, Teich und Werkstatt. Baue das aktuelle Projekt oder fülle Wasser auf. Jedes andersartige Nachbarprojekt bringt einen Punkt. Gärten verbrauchen Wasser für zwei Extrapunkte, Teiche füllen es auf. Bei vollem Feld gewinnt der Höchstwert.",
+        "Score from the shared nine-plot commons by placing the current project where it earns the most.": "Ergebnis aus den geteilten neun-Plot-Commons, indem Sie das aktuelle Projekt, wo es am meisten verdient.",
+        "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "Spieler 1 · Garten auf Feld 1 bauen für 3 Punkte\nBauen Sie den Garten für drei Punkte. Dies führt auch den Projektzyklus voran.",
+        "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "Spieler 2 · Teich auf Feld 2 bauen für 2 Punkte\nDer Teich ist als nächstes verfügbar. Platzieren Sie ihn, wenn Sie die für die Werkstatt verbleibenden Räume betrachten.",
+        "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "Spieler 1 · Werkstatt auf Feld 3 bauen für 2 Punkte\nBauen Sie die Werkstatt für zwei Punkte. Der Zyklus kehrt in den Garten zurück, jetzt mit weniger offenen Grundstücken."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -225,7 +237,11 @@
       "game_logic_rules": "Construam um terreno comum de nove casas. O projeto alterna entre jardim, lago e oficina. Coloque o projeto atual ou adicione água. Cada vizinho de outro tipo vale um ponto. Jardins gastam água por dois pontos extra e lagos repõem água. Maior pontuação quando o tabuleiro encher vence.",
       "game_ui_rules": "Toque num lote destacado para construir o projeto atual e ganhar os pontos indicados, ou adicione água quando houver espaço.",
       "tutorial_strings": {
-        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "Construam um terreno comum de nove casas. O projeto alterna entre jardim, lago e oficina. Coloque o projeto atual ou adicione água. Cada vizinho de outro tipo vale um ponto. Jardins gastam água por dois pontos extra e lagos repõem água. Maior pontuação quando o tabuleiro encher vence."
+        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "Construam um terreno comum de nove casas. O projeto alterna entre jardim, lago e oficina. Coloque o projeto atual ou adicione água. Cada vizinho de outro tipo vale um ponto. Jardins gastam água por dois pontos extra e lagos repõem água. Maior pontuação quando o tabuleiro encher vence.",
+        "Score from the shared nine-plot commons by placing the current project where it earns the most.": "Pontuação a partir dos nove parcelas comuns compartilhados colocando o projeto atual onde ele ganha mais.",
+        "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "Jogador 1 · Construir Jardim no lote 1 por 3 pontos\nConstruir o jardim por três pontos. Isso também avança o ciclo do projeto.",
+        "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "Jogador 2 · Construir Lago no lote 2 por 2 pontos\nO lago está disponível a seguir. Coloque-o considerando os espaços deixados para a oficina.",
+        "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "Jogador 1 · Construir Oficina no lote 3 por 2 pontos\nConstrua a oficina para dois pontos. O ciclo retorna ao jardim, agora com menos parcelas abertas."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -256,7 +272,11 @@
       "game_logic_rules": "共同建设九格公地。项目依次轮换为花园、池塘和工坊。建造当前项目或补充水。每个不同类型的相邻项目加一分。花园耗水额外得两分，池塘补水。格子填满时最高分获胜。",
       "game_ui_rules": "点击高亮地块，建造当前项目并获得所示分数；储水未满时也可补水。",
       "tutorial_strings": {
-        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "共同建设九格公地。项目依次轮换为花园、池塘和工坊。建造当前项目或补充水。每个不同类型的相邻项目加一分。花园耗水额外得两分，池塘补水。格子填满时最高分获胜。"
+        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "共同建设九格公地。项目依次轮换为花园、池塘和工坊。建造当前项目或补充水。每个不同类型的相邻项目加一分。花园耗水额外得两分，池塘补水。格子填满时最高分获胜。",
+        "Score from the shared nine-plot commons by placing the current project where it earns the most.": "将当前项目放在其收入最多的地方,",
+        "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "玩家 1 · 在地块 1 建造花园，得 3 分\n建立三个点的花园。这也推进了项目周期。",
+        "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "玩家 2 · 在地块 2 建造池塘，得 2 分\n接下来是池塘。在考虑车间剩余空间时将其放置 。",
+        "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "玩家 1 · 在地块 3 建造工坊，得 2 分\n建立工作坊, 有两个点。 周期返回花园, 现在开放的地块更少 。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -287,7 +307,11 @@
       "game_logic_rules": "साझा नौ खाने बनाएँ। परियोजना बगीचे, तालाब और कार्यशाला के बीच बदलती है। मौजूदा परियोजना रखें या पानी जोड़ें। अलग प्रकार का हर पड़ोसी एक अंक देता है। बगीचा पानी लेकर दो अतिरिक्त अंक देता है और तालाब पानी भरता है। सब खाने भरने पर अधिक अंक जीतते हैं।",
       "game_ui_rules": "मौजूदा परियोजना बनाने और दिखाए गए अंक पाने के लिए चमकते खाने पर टैप करें, या जगह होने पर पानी जोड़ें।",
       "tutorial_strings": {
-        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "साझा नौ खाने बनाएँ। परियोजना बगीचे, तालाब और कार्यशाला के बीच बदलती है। मौजूदा परियोजना रखें या पानी जोड़ें। अलग प्रकार का हर पड़ोसी एक अंक देता है। बगीचा पानी लेकर दो अतिरिक्त अंक देता है और तालाब पानी भरता है। सब खाने भरने पर अधिक अंक जीतते हैं।"
+        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "साझा नौ खाने बनाएँ। परियोजना बगीचे, तालाब और कार्यशाला के बीच बदलती है। मौजूदा परियोजना रखें या पानी जोड़ें। अलग प्रकार का हर पड़ोसी एक अंक देता है। बगीचा पानी लेकर दो अतिरिक्त अंक देता है और तालाब पानी भरता है। सब खाने भरने पर अधिक अंक जीतते हैं।",
+        "Score from the shared nine-plot commons by placing the current project where it earns the most.": "साझा नौ-प्लॉट से स्कोर, वर्तमान परियोजना को वहां रखकर जहां यह सबसे अधिक कमाता है।",
+        "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "खिलाड़ी 1 · खाने 1 पर बगीचा बनाएँ और 3 अंक पाएँ\n3 बिंदुओं के लिए बगीचे का निर्माण करें। यह भी परियोजना चक्र को आगे बढ़ाता है।",
+        "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "खिलाड़ी 2 · खाने 2 पर तालाब बनाएँ और 2 अंक पाएँ\nअगली बार के लिए उपलब्ध है। कार्यशाला के लिए छोड़ दिए गए स्थानों पर विचार करते समय इसे रखें।",
+        "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "खिलाड़ी 1 · खाने 3 पर कार्यशाला बनाएँ और 2 अंक पाएँ\nदो बिंदुओं के लिए कार्यशाला का निर्माण करें। चक्र बगीचे में वापस आता है, अब कम खुले स्थानों के साथ।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -318,7 +342,11 @@
       "game_logic_rules": "ابنوا ساحة مشتركة من تسع خانات. يتناوب المشروع بين حديقة وبركة وورشة. ضع المشروع الحالي أو أضف ماءً. يمنح كل جار من نوع مختلف نقطة. تستهلك الحديقة ماءً مقابل نقطتين إضافيتين، وتعيد البركة ملء الماء. يفوز الأعلى عند امتلاء الساحة.",
       "game_ui_rules": "اضغط على خانة مميزة لبناء المشروع الحالي وكسب النقاط المعروضة، أو أضف الماء إن كان هناك متسع في المخزون.",
       "tutorial_strings": {
-        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "ابنوا ساحة مشتركة من تسع خانات. يتناوب المشروع بين حديقة وبركة وورشة. ضع المشروع الحالي أو أضف ماءً. يمنح كل جار من نوع مختلف نقطة. تستهلك الحديقة ماءً مقابل نقطتين إضافيتين، وتعيد البركة ملء الماء. يفوز الأعلى عند امتلاء الساحة."
+        "Build a shared nine-tile commons. Each turn cycles the project between garden, pond and workshop. Place the current project or add water. A neighboring project of a different kind adds a point. Gardens spend water for two extra points, and ponds replenish it. Highest score when all tiles fill wins.": "ابنوا ساحة مشتركة من تسع خانات. يتناوب المشروع بين حديقة وبركة وورشة. ضع المشروع الحالي أو أضف ماءً. يمنح كل جار من نوع مختلف نقطة. تستهلك الحديقة ماءً مقابل نقطتين إضافيتين، وتعيد البركة ملء الماء. يفوز الأعلى عند امتلاء الساحة.",
+        "Score from the shared nine-plot commons by placing the current project where it earns the most.": "النتيجة من المشاعات تسعة مؤامرة المشتركة من خلال وضع المشروع الحالي حيث يكسب أكثر.",
+        "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "اللاعب 1 · ابنِ حديقة في الخانة 1 مقابل 3 نقطة\nبناء الحديقة لمدة ثلاث نقاط. وهذا أيضا يعزز دورة المشروع.",
+        "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "اللاعب 2 · ابنِ بركة في الخانة 2 مقابل 2 نقطة\nالبركة متوفرة بعد ذلك. ضعها أثناء النظر في المساحات المتبقية لورشة العمل.",
+        "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "اللاعب 1 · ابنِ ورشة في الخانة 3 مقابل 2 نقطة\nبناء ورشة عمل لنقطتين. دورة يعود إلى الحديقة، والآن مع عدد أقل من قطع الأراضي المفتوحة."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -2240,5 +2268,31 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-four_seasons_commons"
+  "game_addition_request_id_and_secret": "example-package-four_seasons_commons",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Score from the shared nine-plot commons by placing the current project where it earns the most.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.",
+        "move": {
+          "index": 0
+        }
+      },
+      {
+        "text": "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.",
+        "move": {
+          "index": 1
+        }
+      },
+      {
+        "text": "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.",
+        "move": {
+          "index": 2
+        }
+      }
+    ]
+  }
 }

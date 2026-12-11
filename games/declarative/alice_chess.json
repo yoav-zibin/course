@@ -4030,7 +4030,11 @@
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج أليس, المسمى على عالم المرآة للويس كارول, يُلعب على لوحتين في وقت واحد: كل قطعة تتحرك تعبر المرآة إلى اللوحة الأخرى. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
+        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "شطرنج أليس, المسمى على عالم المرآة للويس كارول, يُلعب على لوحتين في وقت واحد: كل قطعة تتحرك تعبر المرآة إلى اللوحة الأخرى. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+        "Checkmate the opposing king across the two boards. A move is made on one board but finishes on the other.": "كش ملك الخصم عبر اللوحين. يتم إجراء خطوة على لوح واحد ولكن ينتهي على الآخر.",
+        "Move the knight from b1 to c3 on board A. It appears on c3 of board B, so that mirror square must be empty.": "نقل الفارس من b1 إلى c3 على متن A. يظهر على c3 من اللوحة B ، بحيث يجب أن يكون مربع المرآة فارغًا.",
+        "Move Black's pawn from c7 to c5. It too transfers to board B, demonstrating how a second front develops.": "نقل بيدق بلاك من c7 إلى c5. يتم نقله أيضًا إلى اللوحة B ، مما يوضح كيفية تطور الجبهة الثانية.",
+        "Advance White's e-pawn to e3. Opening a line on board A also places a new piece on board B.": "تقدم الأبيض e-pawn إلى e3. فتح خط على متن A يضع أيضا قطعة جديدة على متن B."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4057,7 +4061,11 @@
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "Alice-Schach, benannt nach Lewis Carrolls Spiegelwelt, wird auf zwei Brettern zugleich gespielt: Jede Figur, die zieht, verschwindet durch den Spiegel auf das andere Brett. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
+        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "Alice-Schach, benannt nach Lewis Carrolls Spiegelwelt, wird auf zwei Brettern zugleich gespielt: Jede Figur, die zieht, verschwindet durch den Spiegel auf das andere Brett. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+        "Checkmate the opposing king across the two boards. A move is made on one board but finishes on the other.": "Schachmat der gegnerische König über die beiden Bretter. Ein Zug wird auf einem Brett gemacht, aber endet auf dem anderen.",
+        "Move the knight from b1 to c3 on board A. It appears on c3 of board B, so that mirror square must be empty.": "Bewegen Sie den Ritter von b1 nach c3 an Bord A. Es erscheint auf c3 von Brett B, so dass das Spiegelquadrat leer sein muss.",
+        "Move Black's pawn from c7 to c5. It too transfers to board B, demonstrating how a second front develops.": "Bewegen Sie Schwarzs Bauer von c7 auf c5. Auch es überträgt sich auf Bord B, zeigt, wie eine zweite Front entwickelt.",
+        "Advance White's e-pawn to e3. Opening a line on board A also places a new piece on board B.": "Weiter geht es mit dem E-Pawn von White zu e3. Eine Linie an Bord A zu öffnen, stellt auch ein neues Stück an Bord B."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4084,7 +4092,11 @@
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez de Alicia, nombrado por el mundo del espejo de Lewis Carroll, se juega en dos tableros a la vez: cada pieza que se mueve atraviesa el espejo al otro tablero. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
+        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez de Alicia, nombrado por el mundo del espejo de Lewis Carroll, se juega en dos tableros a la vez: cada pieza que se mueve atraviesa el espejo al otro tablero. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+        "Checkmate the opposing king across the two boards. A move is made on one board but finishes on the other.": "Jaque mate el rey opuesto a través de las dos tablas. Un movimiento se hace en una tabla pero termina en la otra.",
+        "Move the knight from b1 to c3 on board A. It appears on c3 of board B, so that mirror square must be empty.": "Mueva el caballero de b1 a c3 en el tablero A. Aparece en c3 del tablero B, por lo que el cuadrado del espejo debe estar vacío.",
+        "Move Black's pawn from c7 to c5. It too transfers to board B, demonstrating how a second front develops.": "Mueva el peón de Black de c7 a c5. También transfiere a bordo B, demostrando cómo se desarrolla un segundo frente.",
+        "Advance White's e-pawn to e3. Opening a line on board A also places a new piece on board B.": "Advance White's e-pawn to e3. Abrir una línea a bordo A también coloca una nueva pieza en el tablero B."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4111,7 +4123,11 @@
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs d'Alice, nommés d'après le monde du miroir de Lewis Carroll, se jouent sur deux plateaux à la fois : chaque pièce qui bouge traverse le miroir vers l'autre plateau. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
+        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs d'Alice, nommés d'après le monde du miroir de Lewis Carroll, se jouent sur deux plateaux à la fois : chaque pièce qui bouge traverse le miroir vers l'autre plateau. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+        "Checkmate the opposing king across the two boards. A move is made on one board but finishes on the other.": "Vérifiez le roi adverse sur les deux planches. Un mouvement est fait sur un tableau mais finit sur l'autre.",
+        "Move the knight from b1 to c3 on board A. It appears on c3 of board B, so that mirror square must be empty.": "Déplacez le chevalier de b1 à c3 à bord A. Il apparaît sur c3 de tableau B, de sorte que le carré miroir doit être vide.",
+        "Move Black's pawn from c7 to c5. It too transfers to board B, demonstrating how a second front develops.": "Déplacez le pion de Black de c7 à c5. Il se transfère aussi à bord B, démontrant comment un second front se développe.",
+        "Advance White's e-pawn to e3. Opening a line on board A also places a new piece on board B.": "Advance White's e-pawn to e3. Ouverture d'une ligne à bord A place également une nouvelle pièce à bord B."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4138,7 +4154,11 @@
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "एलिस शतरंज, जो लुईस कैरोल की दर्पण दुनिया के नाम पर है, एक साथ दो बोर्डों पर खेला जाता है: हर चलने वाला मोहरा दर्पण के पार दूसरे बोर्ड पर चला जाता है। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "एलिस शतरंज, जो लुईस कैरोल की दर्पण दुनिया के नाम पर है, एक साथ दो बोर्डों पर खेला जाता है: हर चलने वाला मोहरा दर्पण के पार दूसरे बोर्ड पर चला जाता है। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the opposing king across the two boards. A move is made on one board but finishes on the other.": "दो तख्तों पर विरोधी राजा को जांचो. एक बोर्ड पर एक ही तरफ एक ही तरफ होता है लेकिन दूसरी तरफ पूरा होता है.",
+        "Move the knight from b1 to c3 on board A. It appears on c3 of board B, so that mirror square must be empty.": "घोड़े को पट्ट से एक पट्ट में खींच ले जाएँ. यह बोर्ड के सी3 पर दिखता है ताकि दर्पण खाली रहे.",
+        "Move Black's pawn from c7 to c5. It too transfers to board B, demonstrating how a second front develops.": "काला पैदल को सी7 से सी5 तक ले जाएँ. यह भी बोर्ड बी के लिए रवाना होता है, यह दिखाता है कि कैसे एक दूसरा सामने विकसित होता है.",
+        "Advance White's e-pawn to e3. Opening a line on board A also places a new piece on board B.": "सफेद के ई3 को एक पंक्ति खोलने पर एक नया टुकड़ा भी B पर."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4165,7 +4185,11 @@
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez de Alice, nomeado pelo mundo do espelho de Lewis Carroll, joga-se em dois tabuleiros ao mesmo tempo: cada peça que se move atravessa o espelho para o outro tabuleiro. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
+        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez de Alice, nomeado pelo mundo do espelho de Lewis Carroll, joga-se em dois tabuleiros ao mesmo tempo: cada peça que se move atravessa o espelho para o outro tabuleiro. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+        "Checkmate the opposing king across the two boards. A move is made on one board but finishes on the other.": "Chequemate o rei oposto através das duas pranchas. Um movimento é feito em uma prancha, mas termina no outro.",
+        "Move the knight from b1 to c3 on board A. It appears on c3 of board B, so that mirror square must be empty.": "Mova o cavaleiro de b1 para c3 no bordo A. Ele aparece em c3 do bordo B, de modo que o quadrado espelho deve estar vazio.",
+        "Move Black's pawn from c7 to c5. It too transfers to board B, demonstrating how a second front develops.": "Mova o peão do Black de c7 para c5. Ele também transfere para o bordo B, demonstrando como uma segunda frente se desenvolve.",
+        "Advance White's e-pawn to e3. Opening a line on board A also places a new piece on board B.": "Avance o e-pawn de White para e3. Abrindo uma linha a bordo A também coloca uma peça nova a bordo B."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4192,7 +4216,11 @@
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "爱丽丝棋以路易斯·卡罗尔的镜中世界命名,同时在两个棋盘上下:每个移动的棋子都会穿过镜子到达另一个棋盘。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "Alice Chess, named for the mirror world of Lewis Carroll, is played on two boards at once: every piece that moves vanishes through the looking-glass to the other board. Two players command full armies on an 8 by 8 board of alternating squares.": "爱丽丝棋以路易斯·卡罗尔的镜中世界命名,同时在两个棋盘上下:每个移动的棋子都会穿过镜子到达另一个棋盘。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the opposing king across the two boards. A move is made on one board but finishes on the other.": "将对立国王通过两板进行检查。 移动在一板上, 动作在另一板上完成 。",
+        "Move the knight from b1 to c3 on board A. It appears on c3 of board B, so that mirror square must be empty.": "将甲板A上的骑士从b1移动到c3。 它出现在板B的 C3上, 所以镜方必须是空的 。",
+        "Move Black's pawn from c7 to c5. It too transfers to board B, demonstrating how a second front develops.": "将黑的棋子从C7移到C5, 也转移到B板, 展示第二前线是如何发展的。",
+        "Advance White's e-pawn to e3. Opening a line on board A also places a new piece on board B.": "白前台电子手柄E3. 在A号上开一条线 也为B号机投下了新一幅画"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4213,5 +4241,39 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-alice_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-alice_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king across the two boards. A move is made on one board but finishes on the other."
+      },
+      {
+        "text": "Move the knight from b1 to c3 on board A. It appears on c3 of board B, so that mirror square must be empty.",
+        "move": {
+          "board": 0,
+          "from": 1,
+          "to": 18,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Move Black's pawn from c7 to c5. It too transfers to board B, demonstrating how a second front develops.",
+        "move": {
+          "board": 0,
+          "from": 50,
+          "to": 34,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Advance White's e-pawn to e3. Opening a line on board A also places a new piece on board B.",
+        "move": {
+          "board": 0,
+          "from": 12,
+          "to": 20,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

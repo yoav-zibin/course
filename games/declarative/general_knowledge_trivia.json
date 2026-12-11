@@ -1768,7 +1768,11 @@
       "game_ui_rules": "في دورك، اكتب إجابة واختر «إرسال الإجابة». ستجد النقاط والإجابة الصحيحة أسفل السؤال.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "اقرأ السؤال في دورك واكتب الإجابة قبل أن يتفوق عليك منافسوك."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "اقرأ السؤال في دورك واكتب الإجابة قبل أن يتفوق عليك منافسوك.",
+        "Answer questions to earn ten points each. The highest total after eight questions per person wins.": "الإجابة على الأسئلة لكسب عشر نقاط لكل منهما. أعلى مجموع بعد ثمانية أسئلة للشخص الواحد يفوز.",
+        "Type Water as the answer and submit it. A correct answer adds ten points to this player's score.": "اكتب الماء كإجابة وأرسلها. الإجابة الصحيحة تضيف عشر نقاط إلى درجة هذا اللاعب.",
+        "The next player answers Mars. Each player receives a separate question when their turn comes.": "اللاعب التالي يجيب على المريخ. يتلقى كل لاعب سؤالًا منفصلاً عندما يأتي دوره.",
+        "Submit the number three for the next question. The board reveals the accepted answer after the attempt.": "أرسل الرقم ثلاثة للسؤال التالي. يكشف المجلس عن الإجابة المقبولة بعد المحاولة."
       },
       "client_strings": {
         "draw": "تنتهي المسابقة بالتعادل.",
@@ -1800,7 +1804,11 @@
       "game_ui_rules": "Gib in deinem Zug eine Antwort ein und wähle Antwort abgeben. Punktestand und richtige Antwort stehen unter der Frage.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "Lies die Frage in deinem Zug und tippe die Antwort, bevor deine Rivalen dich überholen."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "Lies die Frage in deinem Zug und tippe die Antwort, bevor deine Rivalen dich überholen.",
+        "Answer questions to earn ten points each. The highest total after eight questions per person wins.": "Beantworten Sie Fragen, um zehn Punkte pro Person zu verdienen. Die höchste Summe nach acht Fragen pro Person gewinnt.",
+        "Type Water as the answer and submit it. A correct answer adds ten points to this player's score.": "Geben Sie Wasser als Antwort und geben Sie es ein. Eine richtige Antwort fügt zehn Punkte zu diesem Spieler.",
+        "The next player answers Mars. Each player receives a separate question when their turn comes.": "Der nächste Spieler antwortet Mars. Jeder Spieler erhält eine separate Frage, wenn er an der Reihe ist.",
+        "Submit the number three for the next question. The board reveals the accepted answer after the attempt.": "Senden Sie die Nummer drei für die nächste Frage. Die Kammer zeigt die akzeptierte Antwort nach dem Versuch."
       },
       "client_strings": {
         "draw": "Das Quiz endet unentschieden.",
@@ -1832,7 +1840,11 @@
       "game_ui_rules": "En tu turno, escribe una respuesta y selecciona Enviar respuesta. Consulta la puntuación y la respuesta correcta debajo de la pregunta.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "Lee la pregunta en tu turno y escribe la respuesta antes de que tus rivales te superen."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "Lee la pregunta en tu turno y escribe la respuesta antes de que tus rivales te superen.",
+        "Answer questions to earn ten points each. The highest total after eight questions per person wins.": "Contesta preguntas para ganar diez puntos cada uno. El total más alto después de ocho preguntas por persona gana.",
+        "Type Water as the answer and submit it. A correct answer adds ten points to this player's score.": "Escriba Agua como la respuesta y envíela. Una respuesta correcta añade diez puntos a la puntuación de este jugador.",
+        "The next player answers Mars. Each player receives a separate question when their turn comes.": "El siguiente jugador responde a Marte. Cada jugador recibe una pregunta separada cuando llega su turno.",
+        "Submit the number three for the next question. The board reveals the accepted answer after the attempt.": "Envíe el número tres para la siguiente pregunta. La junta revela la respuesta aceptada después del intento."
       },
       "client_strings": {
         "draw": "El concurso termina en empate.",
@@ -1864,7 +1876,11 @@
       "game_ui_rules": "À votre tour, saisissez une réponse et sélectionnez Envoyer la réponse. Consultez le score et la bonne réponse sous la question.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "Lisez la question à votre tour et tapez la réponse avant que vos rivaux ne vous dépassent."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "Lisez la question à votre tour et tapez la réponse avant que vos rivaux ne vous dépassent.",
+        "Answer questions to earn ten points each. The highest total after eight questions per person wins.": "Répondez aux questions pour gagner dix points chacune. Le total le plus élevé après huit questions par personne gagne.",
+        "Type Water as the answer and submit it. A correct answer adds ten points to this player's score.": "Tapez Eau comme réponse et soumettez-la. Une réponse correcte ajoute dix points au score de ce joueur.",
+        "The next player answers Mars. Each player receives a separate question when their turn comes.": "Le joueur suivant répond à Mars. Chaque joueur reçoit une question séparée quand son tour vient.",
+        "Submit the number three for the next question. The board reveals the accepted answer after the attempt.": "Soumettre le numéro trois pour la question suivante. Le jury révèle la réponse acceptée après la tentative."
       },
       "client_strings": {
         "draw": "Le quiz se termine à égalité.",
@@ -1896,7 +1912,11 @@
       "game_ui_rules": "अपनी बारी पर जवाब लिखें और “जवाब भेजें” चुनें। सवाल के नीचे अंक और सही जवाब देखें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "अपनी बारी पर सवाल पढ़ें और प्रतिद्वंद्वियों से आगे रहने के लिए जवाब लिखें।"
+        "Read the question on your turn and type the answer before your rivals outscore you.": "अपनी बारी पर सवाल पढ़ें और प्रतिद्वंद्वियों से आगे रहने के लिए जवाब लिखें।",
+        "Answer questions to earn ten points each. The highest total after eight questions per person wins.": "हर अंक में दस मुद्दे लाने के लिए सवाल पूछे जाते हैं ।",
+        "Type Water as the answer and submit it. A correct answer adds ten points to this player's score.": "उत्तर के रूप में जल टाइप करें और उसे आत्मसमर्पण करें. सही उत्तर इस खिलाड़ी के अंक में दस बिंदुओं को जोड़ता है.",
+        "The next player answers Mars. Each player receives a separate question when their turn comes.": "अगला खिलाड़ी मंगल ग्रह को उत्तर देता है. प्रत्येक खिलाड़ी को एक अलग सवाल मिलता है जब उनकी बारी आती है.",
+        "Submit the number three for the next question. The board reveals the accepted answer after the attempt.": "अगला सवाल के लिए तीन संख्या जमा करें । बोर्ड इस कोशिश के बाद स्वीकार किए गए जवाब को प्रकट करता है."
       },
       "client_strings": {
         "draw": "क्विज़ बराबरी पर खत्म हुआ।",
@@ -1928,7 +1948,11 @@
       "game_ui_rules": "Na sua vez, digite uma resposta e selecione Enviar resposta. Confira a pontuação e a resposta correta abaixo da pergunta.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "Leia a pergunta na sua vez e digite a resposta antes que os rivais passem você."
+        "Read the question on your turn and type the answer before your rivals outscore you.": "Leia a pergunta na sua vez e digite a resposta antes que os rivais passem você.",
+        "Answer questions to earn ten points each. The highest total after eight questions per person wins.": "Responda a perguntas para ganhar dez pontos cada. O total mais alto após oito perguntas por pessoa ganha.",
+        "Type Water as the answer and submit it. A correct answer adds ten points to this player's score.": "Digite Água como a resposta e submeta-a. Uma resposta correta adiciona dez pontos para a pontuação deste jogador.",
+        "The next player answers Mars. Each player receives a separate question when their turn comes.": "O próximo jogador responde Marte. Cada jogador recebe uma pergunta separada quando a sua vez vem.",
+        "Submit the number three for the next question. The board reveals the accepted answer after the attempt.": "Envie o número três para a próxima pergunta. O conselho revela a resposta aceita após a tentativa."
       },
       "client_strings": {
         "draw": "O quiz termina empatado.",
@@ -1960,7 +1984,11 @@
       "game_ui_rules": "轮到你时，输入答案并选择“提交答案”。分数和正确答案显示在问题下方。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Read the question on your turn and type the answer before your rivals outscore you.": "在你的回合阅读题目并输入答案，别让对手超过你。"
+        "Read the question on your turn and type the answer before your rivals outscore you.": "在你的回合阅读题目并输入答案，别让对手超过你。",
+        "Answer questions to earn ten points each. The highest total after eight questions per person wins.": "每人回答问题得10分,每人回答8个问题后,总数最高者获胜。",
+        "Type Water as the answer and submit it. A correct answer adds ten points to this player's score.": "水是答案, 并提交。 正确答案会给此玩家分数增加十分 。",
+        "The next player answers Mars. Each player receives a separate question when their turn comes.": "下一个玩家回答火星。 每个玩家在轮到他们的时候会收到一个单独的问题 。",
+        "Submit the number three for the next question. The board reveals the accepted answer after the attempt.": "下个问题要提交三号 董事会在尝试后会透露 可接受的答案"
       },
       "client_strings": {
         "draw": "问答以平局结束。",
@@ -1986,5 +2014,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-general_knowledge_trivia"
+  "game_addition_request_id_and_secret": "unpublished-example-general_knowledge_trivia",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Answer questions to earn ten points each. The highest total after eight questions per person wins."
+      },
+      {
+        "text": "Type Water as the answer and submit it. A correct answer adds ten points to this player's score.",
+        "move": {
+          "answer": "Water"
+        }
+      },
+      {
+        "text": "The next player answers Mars. Each player receives a separate question when their turn comes.",
+        "move": {
+          "answer": "Mars"
+        }
+      },
+      {
+        "text": "Submit the number three for the next question. The board reveals the accepted answer after the attempt.",
+        "move": {
+          "answer": "3"
+        }
+      }
+    ]
+  }
 }

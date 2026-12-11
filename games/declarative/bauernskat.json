@@ -3121,7 +3121,11 @@
       "game_logic_rules": "Usa 32 cartas, del siete al as en los cuatro palos. Cada jugador tiene ocho parejas de cartas apiladas, con la superior visible y la inferior oculta. El declarante ve sus primeras cuatro cartas superiores antes de elegir triunfo o Gran. Las cuatro jotas son triunfos en este orden: tréboles, picas, corazones y diamantes. Si se elige un palo, sus otras cartas también son triunfos. Las demás cartas, de mayor a menor, son as, diez, rey, dama, nueve, ocho y siete. El declarante abre con una carta descubierta. Sigue el grupo de salida si puedes; las jotas cuentan como triunfos. Si no puedes, juega cualquier carta descubierta. Gana el triunfo más alto o, si no hay triunfos, la carta más alta del palo de salida. Destapa las cartas que quedaron al descubierto y el ganador abre. El as vale 11, el diez 10, el rey 4, la dama 3, la jota 2 y el resto 0. Tras 16 bazas, el declarante necesita al menos 61 de los 120 puntos. El defensor gana si empatan. Cada reparto vale 2 puntos de juego para el ganador, 3 si el perdedor tiene como máximo 30 puntos de carta o 4 si el ganador toma todas las bazas. Juega dos repartos, alternando quién declara. Gana la mayor puntuación de juego; a igualdad, hay empate.",
       "game_ui_rules": "Tus cartas están abajo. Un borde visible indica una carta cubierta. Cuando te toque declarar, elige un palo o Gran (solo las jotas son triunfo). Toca una carta descubierta resaltada para abrir o responder. En el centro verás la salida o la baza completa y sus puntos. Los puntos de partida deciden tras dos manos. Los puntos de carta y las bazas se reinician entre manos.",
       "tutorial_strings": {
-        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "Elige triunfo con cuatro cartas descubiertas. Sigue el grupo de salida cuando puedas. Gana suficientes puntos de carta en dieciséis bazas para llevarte la mano."
+        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "Elige triunfo con cuatro cartas descubiertas. Sigue el grupo de salida cuando puedas. Gana suficientes puntos de carta en dieciséis bazas para llevarte la mano.",
+        "Collect more card points than your opponent. First choose trump from the cards you can see.": "Recoge más puntos de cartas que tu oponente. Primero elige el triunfo de las cartas que puedas ver.",
+        "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "Elija clubes después de inspeccionar las tarjetas expuestas. Los clubes ahora tendrán potencia adicional en trucos.",
+        "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "Lidera el ocho de diamantes. Jugar la carta expuesta hará que la carta cubierta debajo de ella esté disponible.",
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "El oponente sigue diamantes con un nueve. Compare las dos filas, luego note las cartas recién expuestas para el siguiente truco."
       },
       "client_strings": {
         "seat": "Puesto {n}",
@@ -3160,7 +3164,11 @@
       "game_logic_rules": "Utilisez 32 cartes du sept à l’as dans quatre couleurs. Chaque joueur dispose de huit piles de deux cartes, la première visible et l’autre cachée. Le déclarant voit ses quatre premières cartes de dessus avant de choisir une couleur d’atout ou Grand. Les quatre valets sont atouts dans l’ordre trèfle, pique, cœur, carreau. En jeu de couleur, les autres cartes de cette couleur sont aussi atouts. Les autres rangs sont as, dix, roi, dame, neuf, huit, sept. Le déclarant entame avec une carte visible. Fournissez au groupe demandé si possible; les valets font partie des atouts. Sinon, jouez toute carte visible. Le plus fort atout gagne, ou la plus forte carte de la couleur d’entame en l’absence d’atout. Retournez les cartes libérées, puis le gagnant entame. L’as vaut 11, le dix 10, le roi 4, la dame 3, le valet 2 et les autres 0. Après 16 plis, le déclarant doit avoir au moins 61 des 120 points. En cas d’égalité le défenseur gagne. Le vainqueur marque 2 points de partie, 3 si le perdant a au plus 30 points de cartes ou 4 s’il remporte tous les plis. Jouez deux donnes en alternant le déclarant. Le meilleur total gagne; une égalité donne une partie nulle.",
       "game_ui_rules": "Votre jeu est en bas. Un bord visible indique une carte couverte. À l’annonce, choisissez une couleur ou Grand (seuls les valets sont atouts). Touchez une carte visible surlignée pour entamer ou répondre. Le centre montre l’entame ou le pli terminé et ses points. Les points de partie départagent après deux donnes. Les points de cartes et les plis repartent de zéro à chaque donne.",
       "tutorial_strings": {
-        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "Choisissez l’atout avec quatre cartes découvertes. Fournissez au groupe demandé si possible. Cumulez assez de points de cartes en seize plis pour gagner la donne."
+        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "Choisissez l’atout avec quatre cartes découvertes. Fournissez au groupe demandé si possible. Cumulez assez de points de cartes en seize plis pour gagner la donne.",
+        "Collect more card points than your opponent. First choose trump from the cards you can see.": "Recueillir plus de points de carte que votre adversaire. Choisissez d'abord le atout des cartes que vous pouvez voir.",
+        "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "Choisissez les clubs après avoir inspecté les cartes exposées. Les clubs auront maintenant plus de puissance dans les tours.",
+        "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "Menez le huit de diamants. Jouer à la carte exposée rendra la carte couverte disponible sous elle.",
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "L'adversaire suit des diamants avec un neuf. Comparez les deux rangs, puis remarquez les cartes nouvellement exposées pour le prochain tour."
       },
       "client_strings": {
         "seat": "Place {n}",
@@ -3199,7 +3207,11 @@
       "game_logic_rules": "Verwendet 32 Karten von Sieben bis Ass in allen vier Farben. Jeder Spieler hat acht Stapel aus je zwei Karten. Die obere Karte ist offen, die untere verdeckt. Vorhand sieht vor der Ansage einer Trumpffarbe oder Grand ihre ersten vier offenen Karten. Alle vier Buben sind in der Reihenfolge Kreuz, Pik, Herz und Karo Trumpf. Beim Farbspiel sind außerdem die übrigen Karten der Farbe Trumpf. Die anderen Karten rangieren Ass, Zehn, König, Dame, Neun, Acht, Sieben. Vorhand spielt eine offene Karte aus. Wenn möglich muss die ausgespielte Gruppe bedient werden; Buben zählen zu Trumpf. Sonst darf jede offene Karte gespielt werden. Der höchste Trumpf gewinnt oder, ohne Trumpf, die höchste Karte der angespielten Farbe. Freigelegte Karten werden nach dem Stich aufgedeckt, dann spielt der Gewinner aus. Ein Ass zählt 11 Augen, eine Zehn 10, ein König 4, eine Dame 3, ein Bube 2; die anderen Karten zählen 0. Vorhand braucht nach 16 Stichen mindestens 61 von 120 Augen. Bei Gleichstand gewinnt die Gegenhand. Der Gewinner erhält 2 Spielpunkte, 3 bei höchstens 30 Augen für den Verlierer oder 4 für alle Stiche. Gespielt werden zwei Runden mit wechselnder Vorhand. Die höhere Spielpunktzahl gewinnt; Gleichstand ist unentschieden.",
       "game_ui_rules": "Deine Auslage ist unten. Ein sichtbarer Rand markiert eine verdeckte Karte. Wähle bei der Ansage eine Farbe oder Grand (nur Buben sind Trumpf). Tippe zum Ausspielen oder Bedienen auf eine hervorgehobene offene Karte. In der Mitte siehst du das Ausspiel oder den fertigen Stich und seine Augen. Nach zwei Runden entscheiden die Spielpunkte. Augen und Stiche beginnen jede Runde bei null.",
       "tutorial_strings": {
-        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "Wähle den Trumpf anhand von vier Karten. Bediene nach Möglichkeit die angespielte Gruppe. Sammle über sechzehn Stiche genügend Augen für den Rundensieg."
+        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "Wähle den Trumpf anhand von vier Karten. Bediene nach Möglichkeit die angespielte Gruppe. Sammle über sechzehn Stiche genügend Augen für den Rundensieg.",
+        "Collect more card points than your opponent. First choose trump from the cards you can see.": "Sammeln Sie mehr Kartenpunkte als Ihr Gegner. Wählen Sie zuerst Trumpf aus den Karten, die Sie sehen können.",
+        "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "Wählen Sie Clubs nach der Prüfung der freigelegten Karten. Clubs haben jetzt zusätzliche Macht in Tricks.",
+        "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "Führen Sie die acht Diamanten. Das Spielen der freigelegten Karte macht die verdeckte Karte darunter verfügbar.",
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "Der Gegner folgt Diamanten mit einer Neun. Vergleichen Sie die beiden Ränge und beachten Sie dann die neu freigelegten Karten für den nächsten Stich."
       },
       "client_strings": {
         "seat": "Platz {n}",
@@ -3238,7 +3250,11 @@
       "game_logic_rules": "Use 32 cartas, de sete a ás nos quatro naipes. Cada pessoa tem oito pilhas de duas cartas: a de cima fica aberta e a de baixo, oculta. O declarante vê apenas as quatro primeiras cartas abertas antes de escolher um naipe de trunfo ou Grande. Os quatro valetes são trunfos na ordem paus, espadas, copas, ouros. Em jogo de naipe as demais cartas do naipe escolhido também são trunfos. Fora do trunfo, a ordem é ás, dez, rei, dama, nove, oito, sete. O declarante começa jogando uma carta aberta. Siga o grupo da saída se puder; valetes fazem parte do grupo de trunfos. Caso contrário, jogue qualquer carta aberta. Vence o maior trunfo, ou a maior carta do naipe da saída se não houve trunfo. Revele as cartas que ficaram descobertas e abra a próxima vaza com quem venceu. O ás vale 11, o dez 10, rei 4, dama 3, valete 2 e as outras 0. Após 16 vazas o declarante precisa de pelo menos 61 dos 120 pontos. O defensor vence a rodada empatada. A vitória vale 2 pontos de jogo, 3 se a outra pessoa fez até 30 pontos de carta ou 4 se o vencedor levou todas as vazas. Joguem duas rodadas, alternando a declaração. O maior total vence; totais iguais empatam.",
       "game_ui_rules": "Suas cartas ficam embaixo. Uma borda visível indica uma carta coberta. Quando for declarar, escolha um naipe ou Grande (só os valetes são trunfos). Toque numa carta descoberta destacada para abrir ou responder. O centro mostra a saída ou a vaza completa e seus pontos. Os pontos de jogo decidem após duas mãos. Os pontos de cartas e as vazas zeram entre as mãos.",
       "tutorial_strings": {
-        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "Escolha o trunfo com quatro cartas abertas. Siga o grupo de saída se puder. Consiga pontos de cartas suficientes em dezesseis vazas para vencer a rodada."
+        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "Escolha o trunfo com quatro cartas abertas. Siga o grupo de saída se puder. Consiga pontos de cartas suficientes em dezesseis vazas para vencer a rodada.",
+        "Collect more card points than your opponent. First choose trump from the cards you can see.": "Recolha mais pontos do que o seu adversário. Primeiro escolha trunfo das cartas que você pode ver.",
+        "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "Escolha os clubes depois de inspecionar as cartas expostas. Os clubes agora terão poder extra em truques.",
+        "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "Leve o oito de diamantes. Jogando a carta exposta vai tornar a carta coberta por baixo dela disponível.",
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "O oponente segue diamantes com nove. Compare as duas fileiras, em seguida, observe as cartas recentemente expostas para o próximo truque."
       },
       "client_strings": {
         "seat": "Lugar {n}",
@@ -3277,7 +3293,11 @@
       "game_logic_rules": "使用四个花色从七到 A 的三十二张牌。每人八叠，每叠两张，上层明牌、下层暗牌。庄家只看自己的前四张明牌，再选主牌花色或大满贯。四张 J 都是主牌，按梅花、黑桃、红桃、方块从大到小排列。有主花色时，该花色的其他牌也是主牌。其他牌序为 A、10、K、Q、9、8、7。庄家以一张明牌领出。能跟首出组别就必须跟牌，J 属于主牌组。不能跟时可打任意明牌。最大主牌赢墩，无主牌时首出花色的最大牌赢墩。每墩结束后翻开露出的暗牌，赢墩者领下一墩。A 值 11 分，10 值 10 分，K 值 4 分，Q 值 3 分，J 值 2 分，其余 0 分。十六墩后总牌分为 120，庄家至少拿到 61 分才赢，同分由防守者赢。胜方得 2 局分；败方牌分不超过 30 则得 3 局分；全拿则得 4 局分。共打两局，轮流做庄。总局分较高者获胜，同分打平。",
       "game_ui_rules": "你的牌区在下方。露出的边缘表示下方有暗牌。轮到叫牌时，选一个主花色或大满贯（仅 J 为主牌）。点高亮明牌领出或跟牌。中央显示首出牌或已完成的牌墩及其牌分。两局结束后，局分决定胜负；牌分和赢墩数每局清零。",
       "tutorial_strings": {
-        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "看四张牌决定主牌。能跟组必跟，在十六墩中拿到足够的牌分就赢局。"
+        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "看四张牌决定主牌。能跟组必跟，在十六墩中拿到足够的牌分就赢局。",
+        "Collect more card points than your opponent. First choose trump from the cards you can see.": "收集比对手更多的牌点。 从您可以看到的牌中先选择王牌 。",
+        "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "检查了曝光卡后选择俱乐部。 俱乐部现在将拥有额外的游戏能力 。",
+        "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "玩牌可以让盖子卡在下面",
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "对手跟随方块后, 使用 9 。 比较两排, 然后注意下个戏法的新暴露的牌 。"
       },
       "client_strings": {
         "seat": "座位 {n}",
@@ -3316,7 +3336,11 @@
       "game_logic_rules": "चारों सूट के सात से इक्के तक कुल 32 पत्ते लें। हर खिलाड़ी के सामने दो-दो पत्तों की आठ गड्डियाँ हैं। ऊपर का पत्ता खुला और नीचे का छिपा रहता है। घोषक अपने पहले चार खुले पत्ते देखकर तुरुप का सूट या ग्रांड चुनता है। चारों गुलाम तुरुप हैं। उनका क्रम चिड़ी, हुकुम, पान, ईंट है। सूट चुना हो तो उस सूट के बाकी पत्ते भी तुरुप हैं। दूसरे पत्तों का क्रम इक्का, दस, बादशाह, बेगम, नौ, आठ, सात है। घोषक एक खुला पत्ता चलाता है। संभव हो तो उसी समूह का पत्ता खेलें; गुलाम तुरुप में गिने जाते हैं। ऐसा न हो सके तो कोई खुला पत्ता खेलें। सबसे बड़ा तुरुप जीतता है, और तुरुप न हो तो शुरू के सूट का सबसे बड़ा पत्ता जीतता है। बाज़ी खत्म होने पर नीचे के खुले हुए पत्ते पलटें। बाज़ी जीतने वाला अगली चाल शुरू करता है। इक्का 11, दस 10, बादशाह 4, बेगम 3, गुलाम 2, बाकी शून्य अंक के हैं। 16 बाज़ियों के बाद घोषक को कुल 120 में कम से कम 61 अंक चाहिए। बराबरी पर रक्षक जीतता है। दौर का विजेता 2 खेल अंक पाता है, यदि हारने वाले के 30 या कम पत्ता अंक हों तो 3, और सारी बाज़ियाँ लेने पर 4। दो दौर में दोनों एक बार घोषणा करते हैं। अधिक खेल अंक वाला जीतता है; समान अंक पर बराबरी होती है।",
       "game_ui_rules": "आपके पत्ते नीचे हैं। दिखता किनारा किसी ढके पत्ते का संकेत है। घोषणा के समय सूट या ग्रांड चुनें (ग्रांड में सिर्फ़ जैक ट्रम्प हैं)। बाज़ी शुरू करने या जवाब देने के लिए उभरे खुले पत्ते पर टैप करें। बीच में पहला पत्ता या पूरी बाज़ी और उसके अंक दिखते हैं। दो डील के बाद खेल अंक मैच तय करते हैं। हर डील में पत्ता अंक और बाज़ियाँ फिर शून्य से शुरू होते हैं।",
       "tutorial_strings": {
-        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "चार खुले पत्तों से तुरुप चुनें। संभव हो तो शुरू के समूह का पत्ता खेलें। सोलह बाज़ियों में पर्याप्त पत्ता अंक लेकर दौर जीतें।"
+        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "चार खुले पत्तों से तुरुप चुनें। संभव हो तो शुरू के समूह का पत्ता खेलें। सोलह बाज़ियों में पर्याप्त पत्ता अंक लेकर दौर जीतें।",
+        "Collect more card points than your opponent. First choose trump from the cards you can see.": "कार्ड के ज्यादा मुद्दे अपने विरोधी से एकत्रित करें. पहले कार्ड से चुन लीजिए कि आप देख सकते हैं.",
+        "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "प्रत्यक्ष कार्ड का निरीक्षण करने के बाद चिड़ी चुनें. क्लब अब अधिक शक्ति चाल में होगा.",
+        "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "यह कार्ड बाइबल के नीचे दिया गया है ।",
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "दो वर्ग की तुलना कीजिए, फिर अगली चाल के नए कार्ड को नोट कीजिए ।"
       },
       "client_strings": {
         "seat": "स्थान {n}",
@@ -3355,7 +3379,11 @@
       "game_logic_rules": "استخدم 32 ورقة من السبعة إلى الآس في الأنواع الأربعة. أمام كل لاعب ثماني رصّات من ورقتين، العليا مكشوفة والسفلى مخفية. يرى المعلن أوراقه الأربع الأولى فقط قبل تحديد نوع الحكم أو غراند. الشبان الأربعة أحكام، وترتيبها السباتي ثم البستوني ثم القلوب ثم الديناري. عند اختيار نوع حكم تصبح بقية أوراقه أحكامًا أيضًا. ترتيب الأوراق العادية هو الآس ثم العشرة ثم الملك ثم الملكة ثم التسعة ثم الثمانية ثم السبعة. يفتتح المعلن بورقة مكشوفة. اتبع المجموعة المفتتحة إن أمكن؛ الشبان من مجموعة الحكم. وإلا فالعب أي ورقة مكشوفة. يفوز أعلى حكم، وإلا فأعلى ورقة من النوع المفتتح. بعد الأكلة اكشف الأوراق التي زال غطاؤها، ويبدأ الفائز التالية. الآس 11 نقطة والعشرة 10 والملك 4 والملكة 3 والشاب 2 والبقية صفر. بعد 16 أكلة يحتاج المعلن إلى 61 نقطة على الأقل من 120. يفوز المدافع عند التعادل. يأخذ الفائز بالجولة نقطتي لعب، أو ثلاثًا إذا كان لدى الخاسر 30 نقطة ورق فأقل، أو أربعًا عند أخذ كل الأكلات. لكل لاعب جولة واحدة بصفته المعلن. يفوز صاحب مجموع نقاط اللعب الأعلى، ويتعادلان إذا تساويا.",
       "game_ui_rules": "أوراقك في الأسفل. تشير الحافة الظاهرة إلى ورقة مغطاة. عندما يحين دور الإعلان، اختر نوعًا أو غراند (الشبان فقط حكم). اضغط ورقة مكشوفة مميزة للبدء أو الرد. يعرض الوسط الورقة الأولى أو الأكلة المكتملة ونقاطها. تحسم نقاط اللعب المباراة بعد توزيعين. تبدأ نقاط الورق والأكلات من الصفر في كل توزيع.",
       "tutorial_strings": {
-        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "اختر الحكم انطلاقًا من أربع أوراق. اتبع المجموعة المفتتحة إن أمكن. اجمع نقاط ورق كافية خلال ست عشرة أكلة لتفوز بالجولة."
+        "Choose trump from four cards. Follow the led group if you can. Win enough card points across sixteen tricks to take the deal.": "اختر الحكم انطلاقًا من أربع أوراق. اتبع المجموعة المفتتحة إن أمكن. اجمع نقاط ورق كافية خلال ست عشرة أكلة لتفوز بالجولة.",
+        "Collect more card points than your opponent. First choose trump from the cards you can see.": "اجمع نقاط بطاقات أكثر من خصمك. اختر أولاً ترامب من البطاقات التي يمكنك رؤيتها.",
+        "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.": "اختيار النوادي بعد فحص البطاقات المكشوفة. الأندية سوف يكون الآن قوة إضافية في الحيل.",
+        "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.": "يؤدي ثمانية من الماس. لعب بطاقة مكشوفة سيجعل البطاقة المغطاة تحتها المتاحة.",
+        "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.": "الخصم يتبع الماس مع تسعة. قارن بين الصفين ، ثم لاحظ البطاقات المكشوفة حديثًا للخدعة التالية."
       },
       "client_strings": {
         "seat": "المقعد {n}",
@@ -3388,5 +3416,30 @@
         "any_card": "العب أي ورقة مميزة"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect more card points than your opponent. First choose trump from the cards you can see."
+      },
+      {
+        "text": "Choose clubs after inspecting the exposed cards. Clubs will now have extra power in tricks.",
+        "move": {
+          "contract": 0
+        }
+      },
+      {
+        "text": "Lead the eight of diamonds. Playing the exposed card will make the covered card beneath it available.",
+        "move": {
+          "slot": 3
+        }
+      },
+      {
+        "text": "The opponent follows diamonds with a nine. Compare the two ranks, then notice the newly exposed cards for the next trick.",
+        "move": {
+          "slot": 3
+        }
+      }
+    ]
   }
 }

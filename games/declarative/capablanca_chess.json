@@ -5163,7 +5163,11 @@
       "game_ui_rules": "يبدأ الأبيض. تشير العلامات إلى القطع التي يمكن تحريكها. اختر قطعة ثم مربعًا مميزًا. اضغط القطعة نفسها مرة أخرى أو امسح التحديد لتختار من جديد. عندما يبلغ البيدق الصف الأخير، اختر قطعة الترقية.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "شطرنج كابابلانكا, الذي اخترعه بطل عالمي, يوسّع اللوحة إلى 10 في 8 ويضيف قطعتين هجينتين: رئيس الأساقفة (الأسقف زائد الحصان) والمستشار (القلعة زائد الحصان). يقود لاعبان جيوشًا كاملة على لوحة 10 في 8 ذات خانات متناوبة."
+        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "شطرنج كابابلانكا, الذي اخترعه بطل عالمي, يوسّع اللوحة إلى 10 في 8 ويضيف قطعتين هجينتين: رئيس الأساقفة (الأسقف زائد الحصان) والمستشار (القلعة زائد الحصان). يقود لاعبان جيوشًا كاملة على لوحة 10 في 8 ذات خانات متناوبة.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "كش ملك الملك على متن أوسع. يجمع رئيس الأساقفة بين تحركات الفارس والأسقف.",
+        "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "اللاعب 1 · اختر رئيس الأساقفة لـالأبيض على c1 → انتقل إلى d3\nالقفز رئيس الأساقفة على خط البيدق مثل فارس للوصول إلى مربع نشط.",
+        "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "اللاعب 2 · اختر بيدق لـالأسود على h7 → انتقل إلى h5\nالأسود يتقدم بيدق الجناح، وترك غرفة رئيس الأساقفة لإظهار حركتها الأخرى.",
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "اللاعب 1 · اختر رئيس الأساقفة لـالأبيض على d3 → انتقل إلى c4\nمزلق نفس رئيس الأساقفة قطريا مثل المطران. يمكن أن تختار إما نمط الحركة على كل منعطف."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -5211,7 +5215,11 @@
       "game_ui_rules": "Weiß beginnt. Markierte Figuren können ziehen. Wähle eine Figur und dann ein hervorgehobenes Feld. Tippe dieselbe Figur erneut an oder lösche die Auswahl, um neu zu wählen. Erreicht ein Bauer die letzte Reihe, wähle die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "Capablanca-Schach, von einem Weltmeister erfunden, verbreitert das Brett auf 10 mal 8 und fügt zwei Hybridfiguren hinzu: den Erzbischof (Läufer plus Springer) und den Kanzler (Turm plus Springer). Zwei Spieler befehligen volle Armeen auf einem 10-mal-8-Brett mit abwechselnden Feldern."
+        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "Capablanca-Schach, von einem Weltmeister erfunden, verbreitert das Brett auf 10 mal 8 und fügt zwei Hybridfiguren hinzu: den Erzbischof (Läufer plus Springer) und den Kanzler (Turm plus Springer). Zwei Spieler befehligen volle Armeen auf einem 10-mal-8-Brett mit abwechselnden Feldern.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Schachmat der König auf dem breiteren Brett. Der Erzbischof kombiniert die Bewegungen eines Ritters und Bischofs.",
+        "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "Spieler 1 · Weiß, Erzbischof auf c1 auswählen → Nach d3 ziehen\nÜber die Pfandlinie springen wie ein Ritter, um einen aktiven Platz zu erreichen.",
+        "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Spieler 2 · Schwarz, Bauer auf h7 auswählen → Nach h5 ziehen\nSchwarz rückt einen Seitenpfahl vor, verlässt den Erzbischofsraum, um seinen anderen Zug zu demonstrieren.",
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Spieler 1 · Weiß, Erzbischof auf d3 auswählen → Nach c4 ziehen\nSchieben Sie den gleichen Erzbischof diagonal wie ein Bischof. Es kann entweder Bewegung Muster auf jeder Drehung wählen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -5259,7 +5267,11 @@
       "game_ui_rules": "Las blancas empiezan. Las marcas indican las piezas que pueden moverse. Elige una pieza y luego una casilla resaltada. Para empezar de nuevo, vuelve a tocar la pieza o borra la selección. Cuando un peón llegue a la última fila, elige su nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "El ajedrez de Capablanca, inventado por un campeón mundial, ensancha el tablero a 10 por 8 y añade dos piezas híbridas: el arzobispo (alfil más caballo) y el canciller (torre más caballo). Dos jugadores comandan ejércitos completos en un tablero de 10 por 8 de casillas alternas."
+        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "El ajedrez de Capablanca, inventado por un campeón mundial, ensancha el tablero a 10 por 8 y añade dos piezas híbridas: el arzobispo (alfil más caballo) y el canciller (torre más caballo). Dos jugadores comandan ejércitos completos en un tablero de 10 por 8 de casillas alternas.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Jaque mate al rey en la tabla más amplia. El arzobispo combina los movimientos de un caballero y obispo.",
+        "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "Jugador 1 · Seleccionar arzobispo de Blancas en c1 → Mover a d3\nSalta al arzobispo sobre la línea de peón como un caballero para llegar a una plaza activa.",
+        "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Jugador 2 · Seleccionar peón de Negras en h7 → Mover a h5\nBlack avanza un peón del flanco, dejando la sala del arzobispo para demostrar su otro movimiento.",
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Jugador 1 · Seleccionar arzobispo de Blancas en d3 → Mover a c4\nDeslice el mismo arzobispo diagonalmente como un obispo. Puede elegir cualquiera de los patrones de movimiento en cada turno."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5307,7 +5319,11 @@
       "game_ui_rules": "Les blancs jouent en premier. Les marques signalent les pièces qui peuvent bouger. Choisissez une pièce, puis une case en surbrillance. Pour recommencer, touchez à nouveau la pièce ou effacez la sélection. Quand un pion atteint la dernière rangée, choisissez sa promotion.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "Les échecs Capablanca, inventés par un champion du monde, élargissent le plateau à 10 sur 8 et ajoutent deux pièces hybrides : l'archevêque (fou plus cavalier) et le chancelier (tour plus cavalier). Deux joueurs commandent des armées complètes sur un plateau de 10 sur 8 aux cases alternées."
+        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "Les échecs Capablanca, inventés par un champion du monde, élargissent le plateau à 10 sur 8 et ajoutent deux pièces hybrides : l'archevêque (fou plus cavalier) et le chancelier (tour plus cavalier). Deux joueurs commandent des armées complètes sur un plateau de 10 sur 8 aux cases alternées.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Vérifiez le roi sur le tableau plus large. L'archevêque combine les mouvements d'un chevalier et d'un évêque.",
+        "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "Joueur 1 · Sélectionner archevêque des Blancs en c1 → Déplacer en d3\nSautez l'archevêque sur la ligne de pions comme un chevalier pour atteindre une place active.",
+        "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Joueur 2 · Sélectionner pion des Noirs en h7 → Déplacer en h5\nLe noir avance un pion de flanc, laissant la salle de l'archevêque pour démontrer son autre mouvement.",
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Joueur 1 · Sélectionner archevêque des Blancs en d3 → Déplacer en c4\nFaites glisser le même archevêque en diagonale comme un évêque. Il peut choisir l'un ou l'autre motif de mouvement à chaque tour."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -5355,7 +5371,11 @@
       "game_ui_rules": "सफ़ेद पहले चलता है। निशान वाले मोहरे चल सकते हैं। मोहरा चुनें, फिर हाइलाइट किया गया खाना चुनें। फिर से चुनने के लिए उसी मोहरे पर टैप करें या चयन हटाएँ। प्यादा आखिरी पंक्ति तक पहुँचे तो नया मोहरा चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "कापाब्लांका शतरंज, जो एक विश्व चैंपियन ने बनाया, बोर्ड को 10 गुणा 8 तक चौड़ा करता है और दो संकर मोहरे जोड़ता है: आर्कबिशप (ऊँट जमा घोड़ा) और चांसलर (रूक जमा घोड़ा)। दो खिलाड़ी 10 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "कापाब्लांका शतरंज, जो एक विश्व चैंपियन ने बनाया, बोर्ड को 10 गुणा 8 तक चौड़ा करता है और दो संकर मोहरे जोड़ता है: आर्कबिशप (ऊँट जमा घोड़ा) और चांसलर (रूक जमा घोड़ा)। दो खिलाड़ी 10 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "राजा को बड़े बोर्ड पर चेक करें। पुजारी एक नायक और पुजारी के आंदोलनों को जोड़ता है।",
+        "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "खिलाड़ी 1 · c1 पर सफ़ेद का आर्चबिशप चुनें → d3 पर चलें\nएक सक्रिय चौराहे तक पहुंचने के लिए एक नायक की तरह पाउंड लाइन पर आर्किटेक्ट को कूदें।",
+        "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "खिलाड़ी 2 · h7 पर काला का प्यादा चुनें → h5 पर चलें\nब्लैक एक फ्लैन पाउंड को आगे बढ़ाता है, अपने दूसरे कदम को दिखाने के लिए आर्किटेक्चर रूम छोड़ देता है।",
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "खिलाड़ी 1 · d3 पर सफ़ेद का आर्चबिशप चुनें → c4 पर चलें\nएक ही आर्किटेक्चर को डायगोनल रूप से एक पुजारी के रूप में स्लाइड करें। यह प्रत्येक मोड़ पर किसी भी आंदोलन पैटर्न का चयन कर सकता है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5403,7 +5423,11 @@
       "game_ui_rules": "As brancas jogam primeiro. As marcas indicam as peças que podem mover-se. Escolha uma peça e depois uma casa destacada. Para recomeçar, toque de novo na peça ou limpe a seleção. Ao levar um peão à última fila, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "O xadrez de Capablanca, inventado por um campeão mundial, alarga o tabuleiro para 10 por 8 e acrescenta duas peças híbridas: o arcebispo (bispo mais cavalo) e o chanceler (torre mais cavalo). Dois jogadores comandam exércitos completos num tabuleiro de 10 por 8 de casas alternadas."
+        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "O xadrez de Capablanca, inventado por um campeão mundial, alarga o tabuleiro para 10 por 8 e acrescenta duas peças híbridas: o arcebispo (bispo mais cavalo) e o chanceler (torre mais cavalo). Dois jogadores comandam exércitos completos num tabuleiro de 10 por 8 de casas alternadas.",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "Checkmate o rei na prancha mais ampla. O arcebispo combina os movimentos de um cavaleiro e bispo.",
+        "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "Jogador 1 · Selecionar arcebispo das Brancas em c1 → Mover para d3\nSalte o arcebispo sobre a linha de penhora como um cavaleiro para alcançar uma praça ativa.",
+        "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "Jogador 2 · Selecionar peão das Pretas em h7 → Mover para h5\nBlack avança um peão de flanco, deixando o arcebispo para demonstrar o seu outro movimento.",
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "Jogador 1 · Selecionar arcebispo das Brancas em d3 → Mover para c4\nDeslize o mesmo arcebispo diagonal como um bispo. Pode escolher qualquer um dos movimentos padrão em cada volta."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5451,7 +5475,11 @@
       "game_ui_rules": "白方先走。带标记的棋子可以移动。先选择棋子，再选择高亮格。再次点选同一棋子或清除选择即可重选。兵到达底线时，选择升变后的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "卡帕布兰卡棋由一位世界冠军发明,将棋盘扩大到 10 乘 8,并加入两种混合棋子:大主教(象加马)和大臣(车加马)。 两名玩家在 10 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "卡帕布兰卡棋由一位世界冠军发明,将棋盘扩大到 10 乘 8,并加入两种混合棋子:大主教(象加马)和大臣(车加马)。 两名玩家在 10 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.": "将国王在更宽的板块上交关大主教把骑士和主教的动作结合起来",
+        "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.": "玩家 1 · 选择c1的白方大主教 → 移到 d3\n跳过当场 像个骑士一样 跳过大主教 到达一个活跃广场",
+        "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.": "玩家 2 · 选择h7的黑方兵 → 移到 h5\n黑色的黑衣人从侧翼进进一个棋子 离开大主教房间 展示另一招",
+        "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.": "玩家 1 · 选择d3的白方大主教 → 移到 c4\n向主教一样向右滑动。 它可以选择每个方向的移动模式 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5493,5 +5521,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-capablanca_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-capablanca_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the king on the wider board. The archbishop combines the moves of a knight and bishop.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select White archbishop on c1 → Move to d3\nJump the archbishop over the pawn line like a knight to reach an active square.",
+        "move": {
+          "from": 2,
+          "to": 23,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Select Black pawn on h7 → Move to h5\nBlack advances a flank pawn, leaving the archbishop room to demonstrate its other move.",
+        "move": {
+          "from": 67,
+          "to": 47,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 1 · Select White archbishop on d3 → Move to c4\nSlide the same archbishop diagonally like a bishop. It can choose either movement pattern on each turn.",
+        "move": {
+          "from": 23,
+          "to": 32,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

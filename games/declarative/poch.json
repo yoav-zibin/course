@@ -1236,7 +1236,11 @@
       "game_logic_rules": "يبدأ كل لاعب بثماني قطع ويأخذ قطعة إضافية عن كل 10 أو جاك أو ملكة أو ملك أو آس من لون الجوائز. إذا كان لديك زوج أو أفضل، راهن بقطعة أو مرّر. تفوز المجموعة الأكبر بالرهانات ويبدأ صاحبها اللعب. عند تساوي العدد تُقارن الرتب ثم تُرجّح ورقة لون الجوائز. إذا لم يزايد أحد يبدأ اللاعب 1. اضغط على ورقة مميزة. العب الرتبة التالية من اللون نفسه أو مرّر. حين تتوقف السلسلة يبدأ لاعب آخر ورقة سلسلة جديدة. أول من ينهي أوراقه يأخذ قطعة عن كل ورقة باقية لدى كل خصم ضمن رصيده. يفوز صاحب أكبر رصيد.",
       "game_ui_rules": "يبدأ كل لاعب بثماني قطع ويأخذ قطعة إضافية عن كل 10 أو جاك أو ملكة أو ملك أو آس من لون الجوائز. إذا كان لديك زوج أو أفضل، راهن بقطعة أو مرّر. تفوز المجموعة الأكبر بالرهانات ويبدأ صاحبها اللعب. عند تساوي العدد تُقارن الرتب ثم تُرجّح ورقة لون الجوائز. إذا لم يزايد أحد يبدأ اللاعب 1. اضغط على ورقة مميزة. العب الرتبة التالية من اللون نفسه أو مرّر. حين تتوقف السلسلة يبدأ لاعب آخر ورقة سلسلة جديدة. أول من ينهي أوراقه يأخذ قطعة عن كل ورقة باقية لدى كل خصم ضمن رصيده. يفوز صاحب أكبر رصيد.",
       "tutorial_strings": {
-        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins."
+        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.",
+        "Earn coins across the card rewards, betting and shedding stages.": "اربح عملات معدنية عبر مراحل المكافآت والرهان والسحب.",
+        "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "اللاعب 1 · راهن بقطعة واحدة\nمحاولة عملة واحدة على قوة مجموعة مطابقة رتبة.",
+        "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "اللاعب 2 · راهن بقطعة واحدة\nاللاعب التالي أيضا حصص واحدة. ينمو وعاء كما اللاعبين دعم مجموعاتهم.",
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "اللاعب 3 · راهن بقطعة واحدة\nعرض آخر يبقي اللاعب في المنافسة. قارن الوعاء بتكلفة البقاء فيه."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1279,7 +1283,11 @@
       "game_logic_rules": "Alle beginnen mit acht Münzen plus einer für jede 10, jeden Buben, jede Dame, jeden König und jedes Ass in der Prämienfarbe. Mit mindestens einem Paar kannst du eine Münze setzen oder passen. Der größte Satz gewinnt die Einsätze und spielt zuerst aus. Bei gleicher Anzahl zählt der Rang, dann die Prämienfarbe. Bietet niemand, beginnt Spieler 1. Tippe auf eine markierte Karte. Spiele die nächsthöhere Karte derselben Farbe oder passe. Endet die Reihe, spielt der letzte Spieler erneut aus. Wer zuerst leer ist, erhält je eine Münze pro Restkarte der Gegner, soweit sie zahlen können. Die meisten Münzen gewinnen.",
       "game_ui_rules": "Alle beginnen mit acht Münzen plus einer für jede 10, jeden Buben, jede Dame, jeden König und jedes Ass in der Prämienfarbe. Mit mindestens einem Paar kannst du eine Münze setzen oder passen. Der größte Satz gewinnt die Einsätze und spielt zuerst aus. Bei gleicher Anzahl zählt der Rang, dann die Prämienfarbe. Bietet niemand, beginnt Spieler 1. Tippe auf eine markierte Karte. Spiele die nächsthöhere Karte derselben Farbe oder passe. Endet die Reihe, spielt der letzte Spieler erneut aus. Wer zuerst leer ist, erhält je eine Münze pro Restkarte der Gegner, soweit sie zahlen können. Die meisten Münzen gewinnen.",
       "tutorial_strings": {
-        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins."
+        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.",
+        "Earn coins across the card rewards, betting and shedding stages.": "Verdienen Sie Münzen über die Kartenprämien, Wetten und Vergießen Phasen.",
+        "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "Spieler 1 · 1 Münze bieten\nBieten Sie eine Münze auf die Stärke einer passenden Gruppe.",
+        "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "Spieler 2 · 1 Münze bieten\nDer nächste Spieler setzt auch einen. Der Pot wächst, als Spieler zurück ihre Gruppen.",
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Spieler 3 · 1 Münze bieten\nEin anderes Gebot hält den Spieler in Streit. Vergleichen Sie den Pot mit den Kosten für den Aufenthalt in."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1322,7 +1330,11 @@
       "game_logic_rules": "Cada jugador empieza con ocho monedas más una por cada 10, jota, reina, rey o as del palo de premio. Con al menos una pareja, puja una moneda o pasa. El grupo más numeroso gana las apuestas y sale. A igual tamaño, decide el rango y luego la carta del palo de premio. Si nadie puja, sale el jugador 1. Toca una carta marcada. Sigue con el rango siguiente del mismo palo o pasa. Cuando termina la serie, vuelve a salir quien puso la última carta. Quien se queda sin cartas cobra una moneda por cada carta restante de cada rival, hasta lo que pueda pagar. Gana quien tenga más monedas.",
       "game_ui_rules": "Cada jugador empieza con ocho monedas más una por cada 10, jota, reina, rey o as del palo de premio. Con al menos una pareja, puja una moneda o pasa. El grupo más numeroso gana las apuestas y sale. A igual tamaño, decide el rango y luego la carta del palo de premio. Si nadie puja, sale el jugador 1. Toca una carta marcada. Sigue con el rango siguiente del mismo palo o pasa. Cuando termina la serie, vuelve a salir quien puso la última carta. Quien se queda sin cartas cobra una moneda por cada carta restante de cada rival, hasta lo que pueda pagar. Gana quien tenga más monedas.",
       "tutorial_strings": {
-        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins."
+        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.",
+        "Earn coins across the card rewards, betting and shedding stages.": "Gana monedas en las etapas de recompensas, apuestas y desposesión de cartas.",
+        "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "Jugador 1 · Pujar 1 moneda\nPilla una moneda a la fuerza de un grupo de rango igual.",
+        "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "Jugador 2 · Pujar 1 moneda\nEl siguiente jugador también apuesta uno. El bote crece como jugadores de vuelta a sus grupos.",
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Jugador 3 · Pujar 1 moneda\nOtra oferta mantiene al jugador en la contienda. Compare el bote con el costo de quedarse en."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1365,7 +1377,11 @@
       "game_logic_rules": "Chaque joueur commence avec huit pièces, plus une par 10, valet, dame, roi ou as de la couleur primée. Avec au moins une paire, misez une pièce ou passez. Le groupe le plus nombreux remporte les mises et entame. À nombre égal, le rang départage, puis la carte de la couleur primée. Si personne ne mise, le joueur 1 entame. Touchez une carte surlignée. Jouez le rang suivant de la même couleur ou passez. Quand la suite s’arrête, la dernière personne à avoir joué entame de nouveau. La première à vider sa main reçoit une pièce par carte restante chez chaque adversaire, dans la limite de ses pièces. Le plus de pièces l’emporte.",
       "game_ui_rules": "Chaque joueur commence avec huit pièces, plus une par 10, valet, dame, roi ou as de la couleur primée. Avec au moins une paire, misez une pièce ou passez. Le groupe le plus nombreux remporte les mises et entame. À nombre égal, le rang départage, puis la carte de la couleur primée. Si personne ne mise, le joueur 1 entame. Touchez une carte surlignée. Jouez le rang suivant de la même couleur ou passez. Quand la suite s’arrête, la dernière personne à avoir joué entame de nouveau. La première à vider sa main reçoit une pièce par carte restante chez chaque adversaire, dans la limite de ses pièces. Le plus de pièces l’emporte.",
       "tutorial_strings": {
-        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins."
+        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.",
+        "Earn coins across the card rewards, betting and shedding stages.": "Gagnez des pièces à travers les récompenses de carte, les paris et les étapes de défrichage.",
+        "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "Joueur 1 · Miser 1 pièce\nOffrez une pièce sur la force d'un groupe de classement.",
+        "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "Joueur 2 · Miser 1 pièce\nLe prochain joueur en a également un. Le pot grandit en arrière des joueurs de leurs groupes.",
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Joueur 3 · Miser 1 pièce\nUne autre offre maintient le joueur en conflit. Comparez le pot avec le coût de rester dans."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1408,7 +1424,11 @@
       "game_logic_rules": "हर खिलाड़ी आठ सिक्कों से शुरू करता है। इनामी सूट के हर 10, जैक, रानी, बादशाह या इक्के पर एक और सिक्का मिलता है। जोड़ी या बेहतर समूह हो तो एक सिक्के की बोली लगाएँ या छोड़ें। सबसे बड़ा समान रैंक का समूह दाँव जीतता है और पहले पत्ता खेलता है। संख्या बराबर हो तो ऊँची रैंक, फिर इनामी सूट का पत्ता जीतता है। कोई बोली न लगे तो खिलाड़ी 1 पहले खेलता है। चमकते पत्ते पर टैप करें। उसी सूट की अगली रैंक खेलें या पास करें। क्रम रुकने पर आखिरी पत्ता खेलने वाला फिर शुरू करता है। जिसके पत्ते पहले खत्म हों, उसे विरोधियों के हर बचे पत्ते के लिए एक सिक्का मिलता है, उनकी भुगतान क्षमता तक। सबसे ज़्यादा सिक्कों वाला जीतता है।",
       "game_ui_rules": "हर खिलाड़ी आठ सिक्कों से शुरू करता है। इनामी सूट के हर 10, जैक, रानी, बादशाह या इक्के पर एक और सिक्का मिलता है। जोड़ी या बेहतर समूह हो तो एक सिक्के की बोली लगाएँ या छोड़ें। सबसे बड़ा समान रैंक का समूह दाँव जीतता है और पहले पत्ता खेलता है। संख्या बराबर हो तो ऊँची रैंक, फिर इनामी सूट का पत्ता जीतता है। कोई बोली न लगे तो खिलाड़ी 1 पहले खेलता है। चमकते पत्ते पर टैप करें। उसी सूट की अगली रैंक खेलें या पास करें। क्रम रुकने पर आखिरी पत्ता खेलने वाला फिर शुरू करता है। जिसके पत्ते पहले खत्म हों, उसे विरोधियों के हर बचे पत्ते के लिए एक सिक्का मिलता है, उनकी भुगतान क्षमता तक। सबसे ज़्यादा सिक्कों वाला जीतता है।",
       "tutorial_strings": {
-        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins."
+        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.",
+        "Earn coins across the card rewards, betting and shedding stages.": "कार्ड पुरस्कारों, प्रतिस्पर्धा और फेंकने के चरणों के माध्यम से सिक्के कमाएं।",
+        "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "खिलाड़ी 1 · 1 सिक्के की बोली\nएक मैच-रैंक समूह की ताकत पर एक सिक्का दे।",
+        "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "खिलाड़ी 2 · 1 सिक्के की बोली\nअगले खिलाड़ी भी एक प्रतिस्पर्धा करता है। कटोरे बढ़ते हैं जैसे खिलाड़ी अपने समूहों को वापस करते हैं।",
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "खिलाड़ी 3 · 1 सिक्के की बोली\nएक और प्रस्ताव खिलाड़ी को विवाद में रखता है। बोतल को रहने की लागत के साथ तुलना करें।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1451,7 +1471,11 @@
       "game_logic_rules": "Todos começam com oito moedas, mais uma por cada 10, valete, dama, rei ou ás do naipe premiado. Com um par ou mais, aposte uma moeda ou passe. O maior grupo ganha as apostas e abre a sequência. Se o tamanho for igual, compare os valores e depois favoreça a carta do naipe premiado. Se ninguém apostar, o jogador 1 começa. Toque numa carta destacada. Jogue o valor seguinte do mesmo naipe ou passe. Quando a sequência termina, quem jogou por último começa de novo. Quem ficar sem cartas recebe uma moeda por carta restante de cada adversário, até o limite que ele puder pagar. Vence quem tiver mais moedas.",
       "game_ui_rules": "Todos começam com oito moedas, mais uma por cada 10, valete, dama, rei ou ás do naipe premiado. Com um par ou mais, aposte uma moeda ou passe. O maior grupo ganha as apostas e abre a sequência. Se o tamanho for igual, compare os valores e depois favoreça a carta do naipe premiado. Se ninguém apostar, o jogador 1 começa. Toque numa carta destacada. Jogue o valor seguinte do mesmo naipe ou passe. Quando a sequência termina, quem jogou por último começa de novo. Quem ficar sem cartas recebe uma moeda por carta restante de cada adversário, até o limite que ele puder pagar. Vence quem tiver mais moedas.",
       "tutorial_strings": {
-        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins."
+        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.",
+        "Earn coins across the card rewards, betting and shedding stages.": "Ganhe moedas em todo o cartão recompensas, apostas e estágios de despedimento.",
+        "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "Jogador 1 · Apostar 1 moeda\nOferece uma moeda na força de um grupo de igualamento-rank.",
+        "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "Jogador 2 · Apostar 1 moeda\nO próximo jogador também aposta um. O pote cresce como jogadores de volta seus grupos.",
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "Jogador 3 · Apostar 1 moeda\nOutra oferta mantém o jogador em contenda. Compare o pote com o custo de ficar em."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1494,7 +1518,11 @@
       "game_logic_rules": "每人初始有八枚金币，奖励花色的每张 10、J、Q、K、A 各多得一枚。有一对或更好的同点数组合时，可下注一枚金币或跳过。张数最多的组合赢得赌注并先出牌。张数相同则比点数，再比是否含奖励花色。若无人下注，玩家 1 先出。点击高亮牌。同花色接出下一点数，否则跳过。序列中止时，最后出牌者重新领出。最先出完的人按对手每张余牌收取一枚金币，以对手持有的金币为限。金币最多者胜。",
       "game_ui_rules": "每人初始有八枚金币，奖励花色的每张 10、J、Q、K、A 各多得一枚。有一对或更好的同点数组合时，可下注一枚金币或跳过。张数最多的组合赢得赌注并先出牌。张数相同则比点数，再比是否含奖励花色。若无人下注，玩家 1 先出。点击高亮牌。同花色接出下一点数，否则跳过。序列中止时，最后出牌者重新领出。最先出完的人按对手每张余牌收取一枚金币，以对手持有的金币为限。金币最多者胜。",
       "tutorial_strings": {
-        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins."
+        "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.": "Short three-stage Poch. Collect rewards for designated cards, bid on your matching-rank groups, then shed consecutive cards in suit order. Finish with the most coins.",
+        "Earn coins across the card rewards, betting and shedding stages.": "赢牌、赌注和退出等阶段的 收入硬币",
+        "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.": "玩家 1 · 下注 1 枚\n以一对一的配对组的实力 出一分钱",
+        "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.": "玩家 2 · 下注 1 枚\n下一个玩家也赌注在其中。 锅子随着球员的队伍而增长。",
+        "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.": "玩家 3 · 下注 1 枚\n另一幅出价让玩家陷入争议。 将锅和留在锅里的费用作比较。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1640,5 +1668,31 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Earn coins across the card rewards, betting and shedding stages.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Bid 1 coin\nBid one coin on the strength of a matching-rank group.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "text": "Player 2 · Bid 1 coin\nThe next player also stakes one. The pot grows as players back their groups.",
+        "move": {
+          "bid": 1
+        }
+      },
+      {
+        "text": "Player 3 · Bid 1 coin\nAnother bid keeps the player in contention. Compare the pot with the cost of staying in.",
+        "move": {
+          "bid": 1
+        }
+      }
+    ]
   }
 }

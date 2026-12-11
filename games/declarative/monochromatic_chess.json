@@ -4323,7 +4323,11 @@
       "game_ui_rules": "اختر قطعة تحمل علامة النقطة، ثم اضغط على مربع مميز. تشير الحلقة إلى الأخذ. إذا وصل بيدق إلى الصف الأخير، فاختر قطعة الترقية. تميز الرقعة الملك المهدد ومربعي بداية النقلة الأخيرة ونهايتها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "في الشطرنج أحادي اللون, تعيش كل قطعة وتموت على لون خانة بدايتها: لا تستطيع أي قطعة أن تهبط على اللون الآخر أبدًا. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
+        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "في الشطرنج أحادي اللون, تعيش كل قطعة وتموت على لون خانة بدايتها: لا تستطيع أي قطعة أن تهبط على اللون الآخر أبدًا. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+        "Checkmate the opposing king while keeping every piece on the color it began on. This changes which familiar chess moves are possible.": "كش ملك الملك المعارض مع الحفاظ على كل قطعة على اللون الذي بدأ عليه. هذه التغييرات التي التحركات الشطرنج مألوفة ممكنة.",
+        "Player 1 · Select piece on c2 → Move to c4. Move the pawn two squares so it lands on its original color. A normal single forward step would change color and is illegal here.": "اللاعب 1 · حدد القطعة على c2 → انتقل إلى c4. نقل بيدق مربعين بحيث تهبط على لونها الأصلي. خطوة واحدة إلى الأمام العادية من شأنه أن يغير اللون وغير قانوني هنا.",
+        "Player 2 · Select piece on f7 → Move to f5. The other pawn also uses a double step. Always check the destination color, even when the move looks normal for chess.": "اللاعب 2 · حدد القطعة على f7 → انتقل إلى f5. البيدق الآخر يستخدم أيضا خطوة مزدوجة. تحقق دائما لون الوجهة، حتى عندما تبدو الخطوة طبيعية للشطرنج.",
+        "Player 1 · Select piece on d1 → Move to c2. Kings step diagonally, bishops move as usual, and rooks and queens can slide an even number of squares along a rank or file.": "اللاعب 1 · حدد القطعة على d1 → انتقل إلى c2. يبدأ الأبيض من وضع الشطرنج المعتاد. يجب أن تهبط كل قطعة دائمًا على مربعات من لون مربعها الأول. تبقى الأحصنة في مكانها. يتحرك الملك خطوة قطرية، وتتحرك الفيلة كالمعتاد، ويمكن للرخ والوزير قطع عدد زوجي من المربعات على صف أو عمود. لا تقفز القطع طويلة المدى فوق قطع أخرى. يمكن للبيدق التقدم مربعين خاليين من صفه الأول، والأخذ قطريًا، بما في ذلك الأخذ بالتجاوز فور تقدم بيدق خصم مجاور مربعين. وعند الوصول إلى الصف الأخير يترقى إلى وزير أو رخ أو فيل أو حصان. يتعرض الملك للكش فقط إذا هاجمته قطعة قادرة على الوصول إليه بحركة تبقى على اللون نفسه. احمِ ملكك وحقق كش مات للفوز. يلعب BuildPlay بلا تبييت، وتنتهي المباراة بالتعادل عند الردب أو بقاء الملكين فقط أو مرور 300 نصف نقلة بلا فائز."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4363,7 +4367,11 @@
       "game_ui_rules": "Wähle eine Figur mit Punkt und tippe dann auf ein markiertes Zielfeld. Ein Ring zeigt einen Schlagzug an. Erreicht ein Bauer die letzte Reihe, wähle die Umwandlungsfigur. Das Brett markiert den König im Schach sowie Start und Ziel des letzten Zugs.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "Beim monochromen Schach lebt und stirbt jede Figur auf der Farbe ihres Startfelds: Keine Figur darf je auf der anderen Farbe landen. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
+        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "Beim monochromen Schach lebt und stirbt jede Figur auf der Farbe ihres Startfelds: Keine Figur darf je auf der anderen Farbe landen. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+        "Checkmate the opposing king while keeping every piece on the color it began on. This changes which familiar chess moves are possible.": "Schachmate den gegnerischen König, während jedes Stück auf der Farbe, die es begann. Diese Änderungen, die vertraut Schach bewegt sind möglich.",
+        "Player 1 · Select piece on c2 → Move to c4. Move the pawn two squares so it lands on its original color. A normal single forward step would change color and is illegal here.": "Spieler 1 · Figur auf c2 auswählen → Nach c4 ziehen. Bewegen Sie die Pfand zwei Quadrate, so dass es landet auf seiner ursprünglichen Farbe. Ein normaler einzelner Schritt nach vorne würde die Farbe ändern und ist hier illegal.",
+        "Player 2 · Select piece on f7 → Move to f5. The other pawn also uses a double step. Always check the destination color, even when the move looks normal for chess.": "Spieler 2 · Figur auf f7 auswählen → Nach f5 ziehen. Der andere Bauer verwendet auch einen doppelten Schritt. Überprüfen Sie immer die Zielfarbe, auch wenn der Zug normal für Schach aussieht.",
+        "Player 1 · Select piece on d1 → Move to c2. Kings step diagonally, bishops move as usual, and rooks and queens can slide an even number of squares along a rank or file.": "Spieler 1 · Figur auf d1 auswählen → Nach c2 ziehen. Weiß beginnt aus der üblichen Schachaufstellung. Jede Figur darf während der ganzen Partie nur auf Feldern ihrer Ausgangsfarbe landen. Springer bleiben stehen. Könige ziehen einen Schritt diagonal, Läufer wie gewohnt. Türme und Damen dürfen auf Reihen und Linien eine gerade Zahl von Feldern ziehen. Langschrittige Figuren dürfen nicht springen. Bauern dürfen aus ihrer Grundstellung zwei freie Felder vorziehen, diagonal schlagen (auch en passant unmittelbar nach dem Doppelschritt eines benachbarten gegnerischen Bauern) und sich auf der letzten Reihe in Dame, Turm, Läufer oder Springer umwandeln. Ein König steht nur im Schach, wenn ihn eine gegnerische Figur mit einem farbtreuen Zug angreifen könnte. Schütze deinen König und setze den gegnerischen König matt. Bei BuildPlay gibt es keine Rochade. Patt, zwei allein verbliebene Könige oder 300 Halbzüge ohne Sieger führen zum Remis."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4403,7 +4411,11 @@
       "game_ui_rules": "Elige una pieza marcada con un punto y toca un destino resaltado. Un círculo indica una captura. Si un peón llega a la última fila, elige su pieza de promoción. El tablero marca al rey en jaque y resalta el origen y el destino de la última jugada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "En el ajedrez monocromático, cada pieza vive y muere en el color de su casilla inicial: ninguna pieza puede aterrizar jamás en el otro color. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
+        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "En el ajedrez monocromático, cada pieza vive y muere en el color de su casilla inicial: ninguna pieza puede aterrizar jamás en el otro color. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+        "Checkmate the opposing king while keeping every piece on the color it began on. This changes which familiar chess moves are possible.": "Jaque mate al rey contrario mientras mantiene cada pieza en el color que comenzó. Esto cambia que movimientos de ajedrez familiares son posibles.",
+        "Player 1 · Select piece on c2 → Move to c4. Move the pawn two squares so it lands on its original color. A normal single forward step would change color and is illegal here.": "Jugador 1 · Seleccionar pieza en c2 → Mover a c4. Mueva el peón dos cuadrados para que aterrice en su color original. Un paso normal hacia adelante cambiaría de color y es ilegal aquí.",
+        "Player 2 · Select piece on f7 → Move to f5. The other pawn also uses a double step. Always check the destination color, even when the move looks normal for chess.": "Jugador 2 · Seleccionar pieza en f7 → Mover a f5. El otro peón también usa un doble paso. Siempre compruebe el color de destino, incluso cuando el movimiento se ve normal para el ajedrez.",
+        "Player 1 · Select piece on d1 → Move to c2. Kings step diagonally, bishops move as usual, and rooks and queens can slide an even number of squares along a rank or file.": "Jugador 1 · Seleccionar pieza en d1 → Mover a c2. Los reyes dan pasos en diagonal, los alfiles se mueven como de costumbre y las torres y damas pueden deslizarse un número par de casillas por una fila o columna."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4443,7 +4455,11 @@
       "game_ui_rules": "Choisissez une pièce marquée d’un point, puis touchez une destination en surbrillance. Un anneau indique une prise. Si un pion atteint la dernière rangée, choisissez sa pièce de promotion. Le plateau signale le roi en échec et met en évidence le départ et l’arrivée du dernier coup.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "Aux échecs monochromatiques, chaque pièce vit et meurt sur la couleur de sa case de départ : aucune pièce ne peut jamais atterrir sur l'autre couleur. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
+        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "Aux échecs monochromatiques, chaque pièce vit et meurt sur la couleur de sa case de départ : aucune pièce ne peut jamais atterrir sur l'autre couleur. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+        "Checkmate the opposing king while keeping every piece on the color it began on. This changes which familiar chess moves are possible.": "Vérifiez le roi adverse tout en gardant chaque pièce sur la couleur qu'il a commencé. Ce changement que les mouvements d'échecs familiers sont possibles.",
+        "Player 1 · Select piece on c2 → Move to c4. Move the pawn two squares so it lands on its original color. A normal single forward step would change color and is illegal here.": "Joueur 1 · Choisir la pièce en c2 → Déplacer en c4. Déplacez le pion deux carrés pour qu'il atterrisse sur sa couleur originale. Un pas normal en avant changerait de couleur et est illégal ici.",
+        "Player 2 · Select piece on f7 → Move to f5. The other pawn also uses a double step. Always check the destination color, even when the move looks normal for chess.": "Joueur 2 · Choisir la pièce en f7 → Déplacer en f5. L'autre pion utilise également une double étape. Vérifiez toujours la couleur de destination, même lorsque le mouvement semble normal pour les échecs.",
+        "Player 1 · Select piece on d1 → Move to c2. Kings step diagonally, bishops move as usual, and rooks and queens can slide an even number of squares along a rank or file.": "Joueur 1 · Choisir la pièce en d1 → Déplacer en c2. Les rois font un pas en diagonale, les fous se déplacent comme d’habitude et les tours et les dames peuvent avancer d’un nombre pair de cases sur une rangée ou une colonne."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4483,7 +4499,11 @@
       "game_ui_rules": "बिंदु वाली गोटी चुनें और फिर चमकते गंतव्य खाने पर टैप करें। घेरा मारने का संकेत है। प्यादा अंतिम पंक्ति पर पहुँचे तो पदोन्नति की गोटी चुनें। बोर्ड शह वाले राजा और पिछली चाल के दोनों खाने दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "मोनोक्रोमैटिक शतरंज में, हर मोहरा अपने शुरुआती घर के रंग पर ही जीता-मरता है: कोई मोहरा कभी दूसरे रंग पर नहीं उतर सकता। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "मोनोक्रोमैटिक शतरंज में, हर मोहरा अपने शुरुआती घर के रंग पर ही जीता-मरता है: कोई मोहरा कभी दूसरे रंग पर नहीं उतर सकता। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Checkmate the opposing king while keeping every piece on the color it began on. This changes which familiar chess moves are possible.": "विरोधी राजा को रंग में प्रत्येक टुकड़ा को बनाए रखने के दौरान यह रंग के अनुसार निर्भर करता है. यह परिवर्तन जो शतरंज चाल संभव है.",
+        "Player 1 · Select piece on c2 → Move to c4. Move the pawn two squares so it lands on its original color. A normal single forward step would change color and is illegal here.": "खिलाड़ी 1 · c2 की गोटी चुनें → c4 पर चलें. पैदल को दो वर्गो को खिसकाएँ ताकि यह इसके मूल रंग में देश करे. एक सामान्य आगे का एक चरण रंग बदलता है तथा यहाँ अवैध है.",
+        "Player 2 · Select piece on f7 → Move to f5. The other pawn also uses a double step. Always check the destination color, even when the move looks normal for chess.": "खिलाड़ी 2 · f7 की गोटी चुनें → f5 पर चलें. अन्य पैदल भी एक दोहरा चरण प्रयोग करता है. हमेशा गंतव्य रंग की जाँच करें, तब भी जब चाल शतरंज के लिए सामान्य दिखती है.",
+        "Player 1 · Select piece on d1 → Move to c2. Kings step diagonally, bishops move as usual, and rooks and queens can slide an even number of squares along a rank or file.": "खिलाड़ी 1 · d1 की गोटी चुनें → c2 पर चलें. सफ़ेद सामान्य शतरंज की शुरुआती स्थिति से पहली चाल चलता है। हर गोटी हमेशा अपने शुरुआती खाने के रंग वाले खाने पर ही उतरती है। घोड़े वहीं रहते हैं। राजा एक खाना तिरछा चलता है, ऊँट हमेशा की तरह चलते हैं, और हाथी व रानी पंक्ति या स्तंभ में सम संख्या में खाने चल सकते हैं। लंबी चाल वाली गोटियाँ दूसरी गोटियों के ऊपर से नहीं कूदतीं। प्यादा अपनी शुरुआती पंक्ति से दो खाली खाने आगे जा सकता है, तिरछा मार सकता है और अंतिम पंक्ति पर रानी, हाथी, ऊँट या घोड़ा बन सकता है। बगल का विरोधी प्यादा अभी दो खाने चला हो तो उसे एन पासां से मारा जा सकता है। शह तभी होती है जब विरोधी गोटी अपने खाने के रंग पर रहते हुए राजा पर हमला कर सके। अपना राजा सुरक्षित रखें और जीतने के लिए शहमात दें। BuildPlay में कैसलिंग नहीं है। गतिरोध, केवल दो राजा शेष रहने या विजेता के बिना 300 अर्धचालों के बाद मैच ड्रॉ होता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4523,7 +4543,11 @@
       "game_ui_rules": "Escolha uma peça marcada com um ponto e toque num destino destacado. Um anel indica uma captura. Se um peão chegar à última fileira, escolha a peça para a promoção. O tabuleiro marca o rei em xeque e destaca a origem e o destino do último lance.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "No xadrez monocromático, cada peça vive e morre na cor da sua casa inicial: nenhuma peça pode alguma vez pousar na outra cor. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
+        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "No xadrez monocromático, cada peça vive e morre na cor da sua casa inicial: nenhuma peça pode alguma vez pousar na outra cor. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+        "Checkmate the opposing king while keeping every piece on the color it began on. This changes which familiar chess moves are possible.": "Checkmate o rei oposto, mantendo cada peça na cor em que começou. Isto muda que movimentos de xadrez familiares são possíveis.",
+        "Player 1 · Select piece on c2 → Move to c4. Move the pawn two squares so it lands on its original color. A normal single forward step would change color and is illegal here.": "Jogador 1 · Selecionar peça em c2 → Mover para c4. Mova o peão dois quadrados para que ele aterrisse em sua cor original. Um passo normal para a frente mudaria a cor e é ilegal aqui.",
+        "Player 2 · Select piece on f7 → Move to f5. The other pawn also uses a double step. Always check the destination color, even when the move looks normal for chess.": "Jogador 2 · Selecionar peça em f7 → Mover para f5. O outro peão também usa um passo duplo. Verifique sempre a cor do destino, mesmo quando o movimento parece normal para xadrez.",
+        "Player 1 · Select piece on d1 → Move to c2. Kings step diagonally, bishops move as usual, and rooks and queens can slide an even number of squares along a rank or file.": "Jogador 1 · Selecionar peça em d1 → Mover para c2. O rei anda uma casa na diagonal, os bispos jogam como de costume e torres e damas podem avançar um número par de casas pela fileira ou coluna."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4563,7 +4587,11 @@
       "game_ui_rules": "选择带圆点标记的棋子，然后点击高亮的目标格。圆环表示吃子。兵到达底线时，请选择升变棋子。棋盘会标出被将军的王，并高亮上一着的起点和终点。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "在单色棋中,每个棋子一生的活动范围都限于其起始格的颜色:任何棋子都不能落到另一种颜色的格子上。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "In Monochromatic chess, every piece lives and dies on the colour of its starting square: no piece may ever land on the other colour. Two players command full armies on an 8 by 8 board of alternating squares.": "在单色棋中,每个棋子一生的活动范围都限于其起始格的颜色:任何棋子都不能落到另一种颜色的格子上。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Checkmate the opposing king while keeping every piece on the color it began on. This changes which familiar chess moves are possible.": "将对立国王的对立国王进行检查, 同时保留每一块其开始的颜色。 这种改变是可能的, 熟悉的象棋动作 。",
+        "Player 1 · Select piece on c2 → Move to c4. Move the pawn two squares so it lands on its original color. A normal single forward step would change color and is illegal here.": "玩家 1 · 选择 c2 上的棋子 → 移到 c4. 将当子移走两个方形, 使其以原始颜色降落。 普通的单向前一步会改变颜色, 并且在此是非法的 。",
+        "Player 2 · Select piece on f7 → Move to f5. The other pawn also uses a double step. Always check the destination color, even when the move looks normal for chess.": "玩家 2 · 选择 f7 上的棋子 → 移到 f5. 另一个当子也使用双步。 总是检查目的地颜色, 即使棋子看起来正常 。",
+        "Player 1 · Select piece on d1 → Move to c2. Kings step diagonally, bishops move as usual, and rooks and queens can slide an even number of squares along a rank or file.": "玩家 1 · 选择 d1 上的棋子 → 移到 c2. 从国际象棋标准开局开始，白方先走。每枚棋子始终只能落在与起始格同色的格子上。马无法移动。王只能斜走一格，象照常走，车和后沿横线或竖线必须走偶数格。长程棋子不能越过其他棋子。兵可从起始位置向前走两格，前提是两格均为空。兵可斜向吃子，也可在相邻敌兵刚前进两格后立即吃过路兵。到达底线时，兵可升变为后、车、象或马。只有能以同色走法攻击王的敌方棋子才构成将军。保护己方的王，将死对方即获胜。BuildPlay 采用无王车易位规则。逼和、仅剩双王或满 300 个半回合仍无胜者时判和。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4597,5 +4625,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-monochromatic_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-monochromatic_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the opposing king while keeping every piece on the color it began on. This changes which familiar chess moves are possible."
+      },
+      {
+        "text": "Player 1 · Select piece on c2 → Move to c4. Move the pawn two squares so it lands on its original color. A normal single forward step would change color and is illegal here.",
+        "move": {
+          "from": 10,
+          "to": 26,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on f7 → Move to f5. The other pawn also uses a double step. Always check the destination color, even when the move looks normal for chess.",
+        "move": {
+          "from": 53,
+          "to": 37,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on d1 → Move to c2. Kings step diagonally, bishops move as usual, and rooks and queens can slide an even number of squares along a rank or file.",
+        "move": {
+          "from": 3,
+          "to": 10,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

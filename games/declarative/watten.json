@@ -3734,7 +3734,11 @@
         "Five cards each from a 32-card pack. Three cards are always trump: the king of hearts (Maxi), the seven of bells (Belli, shown as diamonds) and the seven of acorns (Spritzer, shown as clubs).": "Cinco cartas para cada uno de un mazo de 32. Tres cartas son siempre triunfo: el rey de corazones (Maxi), el siete de cascabeles (Belli, mostrado como diamantes) y el siete de bellotas (Spritzer, mostrado como tréboles).",
         "The player who did not deal names the Schlag, a trump rank; the dealer then names the trump suit. The card that is both — the Hauptschlag — is the best trump after the three Kritische, and the other cards of the Schlag rank are trumps too.": "Quien no repartió nombra el Schlag, un rango de triunfo; quien repartió nombra después el palo de triunfo. La carta que es ambas cosas —el Hauptschlag— es el mejor triunfo tras las tres Kritische, y las demás cartas del rango Schlag también son triunfos.",
         "Play any card to a trick — there is no need to follow suit. The highest trump wins the trick, or the highest card of the suit led. Win three of the five tricks to win the hand and score the stake, which starts at 2 points.": "Juega cualquier carta en una baza — no hay que seguir el palo. El triunfo más alto gana la baza, o la carta más alta del palo de salida. Gana tres de las cinco bazas para ganar la mano y sumar la apuesta, que empieza en 2 puntos.",
-        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "En tu turno puedes ir: subir la apuesta un punto. Tu rival debe verlo y seguir jugando por la apuesta mayor, o rendirse y conceder la apuesta actual. Un jugador con 9 o 10 puntos está gespannt y no puede apostar. Gana quien llegue a 11 puntos."
+        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "En tu turno puedes ir: subir la apuesta un punto. Tu rival debe verlo y seguir jugando por la apuesta mayor, o rendirse y conceder la apuesta actual. Un jugador con 9 o 10 puntos está gespannt y no puede apostar. Gana quien llegue a 11 puntos.",
+        "Win three tricks in a hand. The named rank and suit set up the strongest cards.": "Gana tres trucos en una mano. El rango y el traje nombrado establecen las cartas más fuertes.",
+        "Player 2 · 8\nName eights as the trump rank. All players now evaluate their eights differently.": "Jugador 2 · 8\nNombra a los ochos como el rango triunfal. Todos los jugadores ahora evalúan sus ochos de manera diferente.",
+        "Player 1 · ♦ Bells\nChoose bells as the trump suit. Rank and suit together determine which cards are especially powerful.": "Jugador 1 · ♦ Cascabeles\nElige las campanas como el palo de triunfo. Rango y palo juntos determinan qué cartas son especialmente potentes.",
+        "Player 2 · Raise to 3\nRaise the stake to three. The other side must decide whether the hand is worth contesting.": "Jugador 2 · Subir a 3\nSube la apuesta a tres. La otra parte debe decidir si vale la pena impugnar la mano."
       },
       "client_strings": {
         "bet_button": "¡Ir! Subir la apuesta",
@@ -3840,7 +3844,11 @@
         "Five cards each from a 32-card pack. Three cards are always trump: the king of hearts (Maxi), the seven of bells (Belli, shown as diamonds) and the seven of acorns (Spritzer, shown as clubs).": "Cinq cartes chacun dans un jeu de 32 cartes. Trois cartes sont toujours atout : le roi de cœur (Maxi), le sept de grelots (Belli, montré en carreaux) et le sept de glands (Spritzer, montré en trèfles).",
         "The player who did not deal names the Schlag, a trump rank; the dealer then names the trump suit. The card that is both — the Hauptschlag — is the best trump after the three Kritische, and the other cards of the Schlag rank are trumps too.": "Le joueur qui n'a pas donné nomme le Schlag, un rang d'atout ; le donneur nomme ensuite la couleur d'atout. La carte qui est les deux — le Hauptschlag — est le meilleur atout après les trois Kritische, et les autres cartes du rang Schlag sont aussi des atouts.",
         "Play any card to a trick — there is no need to follow suit. The highest trump wins the trick, or the highest card of the suit led. Win three of the five tricks to win the hand and score the stake, which starts at 2 points.": "Jouez n'importe quelle carte à une levée — pas besoin de fournir. L'atout le plus fort gagne la levée, ou la plus forte carte de la couleur entamée. Gagnez trois des cinq levées pour gagner la main et marquer l'enjeu, qui commence à 2 points.",
-        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "À votre tour, vous pouvez aller : relever l'enjeu d'un point. Votre adversaire doit voir et continuer pour l'enjeu supérieur, ou abandonner et concéder l'enjeu en cours. Un joueur à 9 ou 10 points est gespannt et ne peut pas parier. Le premier à 11 points gagne."
+        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "À votre tour, vous pouvez aller : relever l'enjeu d'un point. Votre adversaire doit voir et continuer pour l'enjeu supérieur, ou abandonner et concéder l'enjeu en cours. Un joueur à 9 ou 10 points est gespannt et ne peut pas parier. Le premier à 11 points gagne.",
+        "Win three tricks in a hand. The named rank and suit set up the strongest cards.": "Gagnez trois tours dans une main. Le grade et le costume nommés ont mis en place les cartes les plus fortes.",
+        "Player 2 · 8\nName eights as the trump rank. All players now evaluate their eights differently.": "Joueur 2 · 8\nNommer huits comme rang de premier rang. Tous les joueurs évaluent maintenant leurs huits différemment.",
+        "Player 1 · ♦ Bells\nChoose bells as the trump suit. Rank and suit together determine which cards are especially powerful.": "Joueur 1 · ♦ Grelots\nChoisissez les cloches comme suit de la croupe. Classement et costume ensemble déterminer quelles cartes sont particulièrement puissantes.",
+        "Player 2 · Raise to 3\nRaise the stake to three. The other side must decide whether the hand is worth contesting.": "Joueur 2 · Relancer à 3\nÉlever le enjeu à trois. L'autre partie doit décider si la main vaut la peine de contester."
       },
       "client_strings": {
         "bet_button": "Aller ! Relever l'enjeu",
@@ -3946,7 +3954,11 @@
         "Five cards each from a 32-card pack. Three cards are always trump: the king of hearts (Maxi), the seven of bells (Belli, shown as diamonds) and the seven of acorns (Spritzer, shown as clubs).": "Fünf Karten für jeden aus einem Blatt mit 32 Karten. Drei Karten sind immer Trumpf: der Herzkönig (Maxi), die Schellen-Sieben (Belli, als Karo gezeigt) und die Eichel-Sieben (Spritzer, als Kreuz gezeigt).",
         "The player who did not deal names the Schlag, a trump rank; the dealer then names the trump suit. The card that is both — the Hauptschlag — is the best trump after the three Kritische, and the other cards of the Schlag rank are trumps too.": "Wer nicht gegeben hat, benennt den Schlag, einen Trumpfrang; der Geber benennt danach die Trumpffarbe. Die Karte, die beides ist — der Hauptschlag — ist nach den drei Kritischen der beste Trumpf, und auch die anderen Karten des Schlagrangs sind Trümpfe.",
         "Play any card to a trick — there is no need to follow suit. The highest trump wins the trick, or the highest card of the suit led. Win three of the five tricks to win the hand and score the stake, which starts at 2 points.": "Spiele eine beliebige Karte zu einem Stich — es gibt keinen Farbzwang. Der höchste Trumpf gewinnt den Stich, sonst die höchste Karte der ausgespielten Farbe. Gewinne drei der fünf Stiche, um die Hand und den Einsatz zu gewinnen, der bei 2 Punkten beginnt.",
-        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "An deinem Zug darfst du gehen: den Einsatz um einen Punkt erhöhen. Dein Gegner muss schauen und um den höheren Einsatz weiterspielen oder aufgeben und den aktuellen Einsatz überlassen. Ein Spieler mit 9 oder 10 Punkten ist gespannt und darf nicht wetten. Wer zuerst 11 Punkte erreicht, gewinnt."
+        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "An deinem Zug darfst du gehen: den Einsatz um einen Punkt erhöhen. Dein Gegner muss schauen und um den höheren Einsatz weiterspielen oder aufgeben und den aktuellen Einsatz überlassen. Ein Spieler mit 9 oder 10 Punkten ist gespannt und darf nicht wetten. Wer zuerst 11 Punkte erreicht, gewinnt.",
+        "Win three tricks in a hand. The named rank and suit set up the strongest cards.": "Gewinnen Sie drei Stiche in einer Hand. Der genannte Rang und die Farbe stellen die stärksten Karten auf.",
+        "Player 2 · 8\nName eights as the trump rank. All players now evaluate their eights differently.": "Spieler 2 · 8\nBezeichne Achten als Trumpfrang. Alle Spieler bewerten ihre Achten jetzt anders.",
+        "Player 1 · ♦ Bells\nChoose bells as the trump suit. Rank and suit together determine which cards are especially powerful.": "Spieler 1 · ♦ Schelle\nWählen Sie Glocken als Trumpffarbe. Rang und Farbe zusammen bestimmen, welche Karten besonders mächtig sind.",
+        "Player 2 · Raise to 3\nRaise the stake to three. The other side must decide whether the hand is worth contesting.": "Spieler 2 · Auf 3 erhöhen\nHeben Sie den Einsatz auf drei. Die andere Seite muss entscheiden, ob die Hand ist es wert, anfechtbar."
       },
       "client_strings": {
         "bet_button": "Gehen! Einsatz erhöhen",
@@ -4052,7 +4064,11 @@
         "Five cards each from a 32-card pack. Three cards are always trump: the king of hearts (Maxi), the seven of bells (Belli, shown as diamonds) and the seven of acorns (Spritzer, shown as clubs).": "Cinco cartas para cada um de um baralho de 32. Três cartas são sempre trunfo: o rei de copas (Maxi), o sete de sinos (Belli, mostrado como ouros) e o sete de bolotas (Spritzer, mostrado como paus).",
         "The player who did not deal names the Schlag, a trump rank; the dealer then names the trump suit. The card that is both — the Hauptschlag — is the best trump after the three Kritische, and the other cards of the Schlag rank are trumps too.": "Quem não distribuiu nomeia o Schlag, um posto de trunfo; quem distribuiu nomeia depois o naipe de trunfo. A carta que é ambas as coisas — o Hauptschlag — é o melhor trunfo depois das três Kritische, e as outras cartas do posto Schlag também são trunfos.",
         "Play any card to a trick — there is no need to follow suit. The highest trump wins the trick, or the highest card of the suit led. Win three of the five tricks to win the hand and score the stake, which starts at 2 points.": "Jogue qualquer carta numa vaza — não é preciso seguir o naipe. O trunfo mais alto ganha a vaza, ou a carta mais alta do naipe de saída. Ganhe três das cinco vazas para ganhar a mão e marcar a aposta, que começa em 2 pontos.",
-        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "Na sua vez pode ir: aumentar a aposta em um ponto. O seu adversário deve ver e continuar a jogar pela aposta maior, ou desistir e conceder a aposta atual. Um jogador com 9 ou 10 pontos está gespannt e não pode apostar. Vence quem chegar a 11 pontos."
+        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "Na sua vez pode ir: aumentar a aposta em um ponto. O seu adversário deve ver e continuar a jogar pela aposta maior, ou desistir e conceder a aposta atual. Um jogador com 9 ou 10 pontos está gespannt e não pode apostar. Vence quem chegar a 11 pontos.",
+        "Win three tricks in a hand. The named rank and suit set up the strongest cards.": "Ganhar três truques na mão. O nome da categoria e do fato estabeleceu as cartas mais fortes.",
+        "Player 2 · 8\nName eights as the trump rank. All players now evaluate their eights differently.": "Jogador 2 · 8\nNomeia oitos como o triunfo de rango. Todos os jogadores agora avaliar seus oitos de forma diferente.",
+        "Player 1 · ♦ Bells\nChoose bells as the trump suit. Rank and suit together determine which cards are especially powerful.": "Jogador 1 · ♦ Sinos\nEscolha sinos como o trunfo. Rank e fato juntos determinar quais cartas são especialmente poderosos.",
+        "Player 2 · Raise to 3\nRaise the stake to three. The other side must decide whether the hand is worth contesting.": "Jogador 2 · Aumentar para 3\nLevanta a estaca para três. O outro lado deve decidir se a mão vale a pena contestar."
       },
       "client_strings": {
         "bet_button": "Ir! Aumentar a aposta",
@@ -4158,7 +4174,11 @@
         "Five cards each from a 32-card pack. Three cards are always trump: the king of hearts (Maxi), the seven of bells (Belli, shown as diamonds) and the seven of acorns (Spritzer, shown as clubs).": "从 32 张牌中每人发五张。三张牌永远是主牌：红桃 K（Maxi）、铃铛 7（Belli，以方块显示）和橡子 7（Spritzer，以梅花显示）。",
         "The player who did not deal names the Schlag, a trump rank; the dealer then names the trump suit. The card that is both — the Hauptschlag — is the best trump after the three Kritische, and the other cards of the Schlag rank are trumps too.": "未发牌的一方指定 Schlag，即一个主牌点数；然后发牌方指定主牌花色。同时具备两者身份的牌——Hauptschlag——是仅次于三张 Kritische 的最大主牌，其余 Schlag 点数的牌也是主牌。",
         "Play any card to a trick — there is no need to follow suit. The highest trump wins the trick, or the highest card of the suit led. Win three of the five tricks to win the hand and score the stake, which starts at 2 points.": "任意出牌到一墩——无需跟花色。最大的主牌赢得该墩，否则由领出花色中最大的牌赢得。赢得五墩中的三墩即可赢下该手并获得注金，注金从 2 分开始。",
-        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "轮到你时可以 gehen：将注金提高一分。对手必须 schauen 跟注并以更高注金继续，或放弃并让出当前注金。拥有 9 或 10 分的玩家处于 gespannt 状态，不能下注。先到 11 分者获胜。"
+        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "轮到你时可以 gehen：将注金提高一分。对手必须 schauen 跟注并以更高注金继续，或放弃并让出当前注金。拥有 9 或 10 分的玩家处于 gespannt 状态，不能下注。先到 11 分者获胜。",
+        "Win three tricks in a hand. The named rank and suit set up the strongest cards.": "赢三把手。名副其实的军衔和西装 设置了最强的卡片",
+        "Player 2 · 8\nName eights as the trump rank. All players now evaluate their eights differently.": "玩家 2 · 8\n列八为王位现在所有球员对八分的评价都不同了",
+        "Player 1 · ♦ Bells\nChoose bells as the trump suit. Rank and suit together determine which cards are especially powerful.": "玩家 1 · ♦ 铃铛\n选择钟作为王牌西装。 等级和西装一起决定哪张牌特别强大。",
+        "Player 2 · Raise to 3\nRaise the stake to three. The other side must decide whether the hand is worth contesting.": "玩家 2 · 加到 3 分\n将赌注提高至3。另一方必须决定这只手是否值得竞争。"
       },
       "client_strings": {
         "bet_button": "gehen！提高注金",
@@ -4264,7 +4284,11 @@
         "Five cards each from a 32-card pack. Three cards are always trump: the king of hearts (Maxi), the seven of bells (Belli, shown as diamonds) and the seven of acorns (Spritzer, shown as clubs).": "32 कार्ड की गड्डी से प्रत्येक को पाँच कार्ड। तीन कार्ड हमेशा ट्रंप होते हैं: दिल का किंग (Maxi), घंटियों का सात (Belli, ईंट के रूप में दिखाया गया) और बलूत का सात (Spritzer, चिड़ी के रूप में दिखाया गया)।",
         "The player who did not deal names the Schlag, a trump rank; the dealer then names the trump suit. The card that is both — the Hauptschlag — is the best trump after the three Kritische, and the other cards of the Schlag rank are trumps too.": "जिसने नहीं बाँटा वह Schlag, एक ट्रंप रैंक, का नाम देता है; बाँटने वाला फिर ट्रंप सूट का नाम देता है। वह कार्ड जो दोनों है — Hauptschlag — तीनों Kritische के बाद सबसे अच्छा ट्रंप है, और Schlag रैंक के अन्य कार्ड भी ट्रंप हैं।",
         "Play any card to a trick — there is no need to follow suit. The highest trump wins the trick, or the highest card of the suit led. Win three of the five tricks to win the hand and score the stake, which starts at 2 points.": "किसी भी बाज़ी में कोई भी कार्ड खेलें — सूट का पालन ज़रूरी नहीं। सबसे ऊँचा ट्रंप बाज़ी जीतता है, या अगुवाई वाले सूट का सबसे ऊँचा कार्ड। पाँच में से तीन बाज़ियाँ जीतकर हैंड जीतें और दांव प्राप्त करें, जो 2 अंकों से शुरू होता है।",
-        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "अपनी बारी पर आप जा सकते हैं: दांव एक अंक बढ़ाएँ। आपके प्रतिद्वंद्वी को देखना होगा और बढ़े हुए दांव पर खेल जारी रखना होगा, या हार मानकर वर्तमान दांव देना होगा। 9 या 10 अंकों वाला खिलाड़ी gespannt होता है और दांव नहीं लगा सकता। 11 अंकों तक पहुँचने वाला जीतता है।"
+        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "अपनी बारी पर आप जा सकते हैं: दांव एक अंक बढ़ाएँ। आपके प्रतिद्वंद्वी को देखना होगा और बढ़े हुए दांव पर खेल जारी रखना होगा, या हार मानकर वर्तमान दांव देना होगा। 9 या 10 अंकों वाला खिलाड़ी gespannt होता है और दांव नहीं लगा सकता। 11 अंकों तक पहुँचने वाला जीतता है।",
+        "Win three tricks in a hand. The named rank and suit set up the strongest cards.": "एक हाथ में तीन ट्रिक्स जीतें। नामित रैंक और सूट सबसे मजबूत कार्ड बनाता है।",
+        "Player 2 · 8\nName eights as the trump rank. All players now evaluate their eights differently.": "खिलाड़ी 2 · 8\nनाम ट्रम्प रैंक के रूप में चमकता है। अब सभी खिलाड़ी अपनी आंखों का अलग-अलग मूल्यांकन करते हैं।",
+        "Player 1 · ♦ Bells\nChoose bells as the trump suit. Rank and suit together determine which cards are especially powerful.": "खिलाड़ी 1 · ♦ घंटियाँ\nट्रम्प के अनुरूप बेल चुनें। रैंक और फिट एक साथ निर्धारित करते हैं कि कौन से कार्ड विशेष रूप से शक्तिशाली हैं।",
+        "Player 2 · Raise to 3\nRaise the stake to three. The other side must decide whether the hand is worth contesting.": "खिलाड़ी 2 · 3 तक बढ़ाएँ\n3 पर प्रतिदान बढ़ाएं। दूसरे पक्ष को यह तय करना होगा कि हाथ का विरोध करने लायक है या नहीं।"
       },
       "client_strings": {
         "bet_button": "जाएँ! दांव बढ़ाएँ",
@@ -4370,7 +4394,11 @@
         "Five cards each from a 32-card pack. Three cards are always trump: the king of hearts (Maxi), the seven of bells (Belli, shown as diamonds) and the seven of acorns (Spritzer, shown as clubs).": "خمس أوراق لكل لاعب من مجموعة من 32 ورقة. ثلاث أوراق رابحة دائمًا: ملك القلوب (Maxi) وسبعة الأجراس (Belli، معروضة كديناري) وسبعة البلوط (Spritzer، معروضة كترفل).",
         "The player who did not deal names the Schlag, a trump rank; the dealer then names the trump suit. The card that is both — the Hauptschlag — is the best trump after the three Kritische, and the other cards of the Schlag rank are trumps too.": "اللاعب الذي لم يوزع يسمي Schlag، رتبة رابحة؛ ثم يسمي الموزع اللون الرابح. الورقة التي تجمع الأمرين — Hauptschlag — هي أفضل ورقة رابحة بعد Kritische الثلاث، والأوراق الأخرى من رتبة Schlag رابحة أيضًا.",
         "Play any card to a trick — there is no need to follow suit. The highest trump wins the trick, or the highest card of the suit led. Win three of the five tricks to win the hand and score the stake, which starts at 2 points.": "العب أي ورقة في أي جولة — لا حاجة لاتباع اللون. أعلى ورقة رابحة تفوز بالجولة، أو أعلى ورقة من لون القيادة. اربح ثلاثًا من الجولات الخمس لتفوز باليد وتحصل على الرهان الذي يبدأ بنقطتين.",
-        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "في دورك يمكنك الذهاب: رفع الرهان نقطة واحدة. يجب على خصمك المشاهدة ومواصلة اللعب بالرهان الأعلى، أو الاستسلام والتنازل عن الرهان الحالي. اللاعب الذي لديه 9 أو 10 نقاط هو gespannt ولا يمكنه المراهنة. أول من يصل إلى 11 نقطة يفوز."
+        "On your turn you may go: raise the stake by one point. Your opponent must see it and play on for the higher stake, or give up and concede the current stake. A player on 9 or 10 points is gespannt and cannot bet. First to 11 points wins.": "في دورك يمكنك الذهاب: رفع الرهان نقطة واحدة. يجب على خصمك المشاهدة ومواصلة اللعب بالرهان الأعلى، أو الاستسلام والتنازل عن الرهان الحالي. اللاعب الذي لديه 9 أو 10 نقاط هو gespannt ولا يمكنه المراهنة. أول من يصل إلى 11 نقطة يفوز.",
+        "Win three tricks in a hand. The named rank and suit set up the strongest cards.": "اربح ثلاث حيل في يد واحدة. الرتبة والبدلة المسماة وضعت أقوى البطاقات.",
+        "Player 2 · 8\nName eights as the trump rank. All players now evaluate their eights differently.": "اللاعب 2 · 8\nسمّي ثمانية كترتيب الرابح. الآن جميع اللاعبين تقييم ثمانية بهم بشكل مختلف.",
+        "Player 1 · ♦ Bells\nChoose bells as the trump suit. Rank and suit together determine which cards are especially powerful.": "اللاعب 1 · ♦ الأجراس\nاختر الأجراس كبدلة رابحة. يحدد الترتيب والتناسب معا البطاقات القوية بشكل خاص.",
+        "Player 2 · Raise to 3\nRaise the stake to three. The other side must decide whether the hand is worth contesting.": "اللاعب 2 · ارفع إلى 3\nارفع الرهان إلى ثلاثة. يجب أن يقرر الجانب الآخر ما إذا كانت اليد تستحق المنافسة."
       },
       "client_strings": {
         "bet_button": "اذهب! ارفع الرهان",
@@ -4635,5 +4663,33 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win three tricks in a hand. The named rank and suit set up the strongest cards.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · 8\nName eights as the trump rank. All players now evaluate their eights differently.",
+        "move": {
+          "action": "schlag",
+          "rank": "8"
+        }
+      },
+      {
+        "text": "Player 1 · ♦ Bells\nChoose bells as the trump suit. Rank and suit together determine which cards are especially powerful.",
+        "move": {
+          "action": "suit",
+          "suit": "D"
+        }
+      },
+      {
+        "text": "Player 2 · Raise to 3\nRaise the stake to three. The other side must decide whether the hand is worth contesting.",
+        "move": {
+          "action": "bet"
+        }
+      }
+    ]
   }
 }

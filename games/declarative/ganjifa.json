@@ -4807,7 +4807,11 @@
       "game_logic_rules": "استعمل رزمة مغولية من 96 قرصًا. يتلقى كل لاعب 32 قرصًا في مجموعات من أربعة، وتُكشف المجموعة الأولى والأخيرة لكل لاعب. ينتقل الدور يمينًا. المير والوزير أعلى قرصين في كل نوع. ترتيب تاج وسفيد وشمشير وغلام من العشرة إلى الواحد، وترتيب تشانغ وسرخ وبرات وقماش من الواحد إلى العشرة. تبدأ جولة النهار بمير سرخ ومعه قرص منخفض يختاره حامله. يتخلص الخصمان من قرص في كل من الأكلتين الأوليين، ويفوز بهما المفتتح. بعد ذلك، أعلى قرص لم يُلعب من كل نوع هو حكمه. إذا ملك المفتتح سلسلة من الأقراص العليا في نوع، يلعبها عدا أدنى قرص رابح فيها. إذا لم توجد سلسلة وكان لديه ثاني أعلى قرص دون الحكم، جاز إجراء ديني: يفتتح بقرص أدنى من النوع نفسه فيلزم حامل الحكم بالفوز بالأكلة مع بقاء حق الافتتاح لمن طلب. يمكن للفائز المضاعفة إذا حمل ثالث أعلى قرص. يساهم الجميع بقرص آخر ويحتفظ المفتتح الأصلي بالدور. إن لم توجد سلسلة أو ديني، العب ما بقي من الأحكام بطريقة أوتاري. إن لم يكن لديك حكم، يختار الجار إلى يمينك قرصًا من يدك المخلوطة والمقلوبة لتفتتح به. من لديه حكم النوع المفتتح يلعبه، والبقية يتخلصون من أي قرص. عند بقاء اثني عشر قرصًا أو أقل، تجاوز السلاسل والديني. العب الأحكام ثم يسمّي الجار الأيمن نوعًا. افتتح منه إن أمكن وإلا فاختر بالسحب الأعمى. عند بقاء قرصين افتتح بهما. يفوز من جمع أكبر عدد من الأقراص، ويتقاسم المتساوون المركز الأول.",
       "game_ui_rules": "ابدأ باتباع الإرشاد أعلى الطاولة. تشير علامة الصح على النوع إلى عدد أقراصه المتاحة للعب. اضغط على النوع ثم على قرص مميّز. حين يلزم الرد بقرص الحكم، يذكر الإرشاد القرص المطلوب. تحصي اللوحة الأقراص المكتسبة، وتبقي فائز الجولة السابقة ظاهرًا عند بدء التالية. استخدم أزرار الأقراص المكشوفة لرؤية الأقراص العلنية.",
       "tutorial_strings": {
-        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "راجع ترتيب النوع. اختر قرصًا مميزًا للافتتاح أو الرد، وتابع أعلى قرص لم يُلعب في كل نوع."
+        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "راجع ترتيب النوع. اختر قرصًا مميزًا للافتتاح أو الرد، وتابع أعلى قرص لم يُلعب في كل نوع.",
+        "Win tricks by tracking which discs are strongest in each suit.": "اربح الحيل من خلال تتبع الأقراص الأقوى في كل بدلة.",
+        "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "اللاعب 2 · سفيد · 1\nافتح الخدعة باستخدام قرص Saefd. كل دعوى لديها ترتيب الترتيب الخاص بها.",
+        "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "اللاعب 3 · تاج · 1\nالإجابة مع قرص تاج. انظر إلى البدلة قبل مقارنة الأرقام.",
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "اللاعب 1 · برات · 10\nلعب بارات عشرة. تذكر الأقراص التي تم تشغيلها بالفعل للحكم على أي منها لا تزال قوية."
       },
       "client_strings": {
         "barat": "برات",
@@ -4881,7 +4885,11 @@
       "game_logic_rules": "Verwendet ein Mogul-Spiel mit 96 Scheiben. Drei Spieler erhalten je 32 in Viererpäckchen. Das erste und letzte Päckchen sind offen. Gespielt wird nach rechts. Mir und Wazir sind in jeder Farbe am höchsten. Taj, Safed, Shamsher und Ghulam gehen von Zehn bis Eins, Chang, Surkh, Barat und Qimash von Eins bis Zehn. Diese Tagesrunde beginnt mit dem Surkh-Mir und einer niedrigen Scheibe seiner Wahl. Beide Gegner werfen auf beide ersten Stiche ab; der Ausspieler erhält sie. Danach ist die höchste noch nicht gespielte Scheibe jeder Farbe ihr Hukm. Wer ausspielt und eine Folge von Spitzenkarten einer Farbe hat, spielt die Folge bis auf die niedrigste aus. Ohne Folge, aber mit der zweithöchsten Karte und ohne Hukm, ist Deni möglich. Spiele eine niedrigere Scheibe der Farbe, damit der Besitzer des Hukms sticht; du behältst das Ausspiel. Der Stichgewinner kann mit der dritthöchsten Scheibe verdoppeln, falls er sie hält. Alle legen eine weitere Scheibe, und der Ausspieler bleibt am Zug. Ohne Folge oder Deni spiele deine übrigen Hukms als Utari aus. Ohne Hukm wählt der rechte Nachbar eine verdeckte Scheibe aus deiner gemischten Hand. Du musst sie ausspielen. Wer den Hukm der angespielten Farbe hat, muss ihn spielen; alle anderen werfen frei ab. Ab zwölf Scheiben entfallen Folgen und Deni. Spiele Hukms aus und lass den rechten Nachbarn eine Farbe nennen. Bediene diese falls möglich, sonst folge dem Blindzug. Bei zwei Scheiben spiele beide aus. Wer am meisten Scheiben sammelt, gewinnt; punktgleiche Spitzenplätze werden geteilt.",
       "game_ui_rules": "Folge dem Hinweis über dem Tisch. Ein Häkchen an einer Farbe zeigt, wie viele Karten du spielen kannst. Tippe auf die Farbe und dann auf eine hervorgehobene Karte. Ist ein Hukm vorgeschrieben, nennt der Hinweis die Karte. Die Anzeige zählt gewonnene Karten und zeigt beim nächsten Stich weiterhin den Gewinner des vorigen Stichs. Mit den Schaltflächen für offene Karten siehst du die öffentlichen Karten.",
       "tutorial_strings": {
-        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "Prüfe die Farbreihenfolge. Wähle ein markiertes Ausspiel oder eine Antwort und verfolge die höchste noch nicht gespielte Scheibe jeder Farbe."
+        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "Prüfe die Farbreihenfolge. Wähle ein markiertes Ausspiel oder eine Antwort und verfolge die höchste noch nicht gespielte Scheibe jeder Farbe.",
+        "Win tricks by tracking which discs are strongest in each suit.": "Gewinnen Sie Tricks, indem Sie verfolgen, welche Discs in jedem Anzug am stärksten sind.",
+        "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "Spieler 2 · Safed · 1\nÖffnen Sie den Trick mit einer Safed Disc. Jeder Anzug hat seine eigene Rangfolge.",
+        "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "Spieler 3 · Taj · 1\nAntwort mit einer Taj-Disc. Schauen Sie sich den Anzug vor dem Vergleich der Zahlen geführt.",
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Spieler 1 · Barat · 10\nSpielen Sie die Barat zehn. Denken Sie daran, die Discs bereits gespielt, um zu beurteilen, welche bleiben stark."
       },
       "client_strings": {
         "barat": "Barat",
@@ -4955,7 +4963,11 @@
       "game_logic_rules": "Se usa una baraja mogola de 96 discos. Cada uno de los tres jugadores recibe 32 en grupos de cuatro; el primer y el último grupo quedan públicos. El juego avanza hacia la derecha. El Mir y el Wazir encabezan todos los palos. Taj, Safed, Shamsher y Ghulam bajan del diez al uno; Chang, Surkh, Barat y Qimash bajan del uno al diez. La mano diurna empieza con el Mir de Surkh y un disco bajo que elige su dueño. Ambos rivales descartan en las dos primeras bazas, que gana quien abrió. Después, la carta mayor no jugada de cada palo es su hukm. Quien abre con una serie de cartas superiores del mismo palo juega primero toda la serie menos la última. Sin serie, quien tiene la segunda pero no la primera puede hacer deni: sale con una carta inferior del mismo palo y obliga al dueño del hukm a ganar, pero conserva el turno de salida. El ganador puede doblar con la tercera carta superior si la tiene; todos aportan un disco más y vuelve a abrir quien llamó. Sin serie ni deni, juega los hukm que le quedan como utari. Sin hukm, el vecino de la derecha elige al azar de tu mano barajada boca abajo y debes jugar ese disco. Si tienes el hukm del palo de salida, debes jugarlo; de lo contrario descarta lo que quieras. Con doce discos o menos se omiten las series y el deni. Juega tus hukm y deja que el vecino de la derecha nombre un palo; síguelo si puedes o haz un sorteo a ciegas. Con dos discos, juega ambos. Gana quien capture más discos; los líderes empatados comparten el primer puesto.",
       "game_ui_rules": "Sigue la indicación sobre la mesa. La marca de un palo indica cuántos discos puedes jugar. Toca el palo y luego un disco resaltado. Si debes responder con un hukm, se indica cuál. El marcador cuenta los discos ganados y sigue mostrando quién ganó la baza anterior cuando comienza otra. Usa los botones de discos visibles para consultar las cartas públicas.",
       "tutorial_strings": {
-        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "Consulta el orden del palo. Elige una salida o respuesta resaltada y sigue el disco más alto restante de cada palo."
+        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "Consulta el orden del palo. Elige una salida o respuesta resaltada y sigue el disco más alto restante de cada palo.",
+        "Win tricks by tracking which discs are strongest in each suit.": "Ganar trucos siguiendo qué discos son más fuertes en cada palo.",
+        "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "Jugador 2 · Safed · 1\nAbra el truco con un disco seguro. Cada palo tiene su propio orden de clasificación.",
+        "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "Jugador 3 · Taj · 1\nContesta con un disco Taj. Mira el traje llevado antes de comparar los números.",
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Jugador 1 · Barat · 10\nToca el Barat diez. Recuerda los discos que ya se han tocado para juzgar cuáles permanecen fuertes."
       },
       "client_strings": {
         "barat": "Barat",
@@ -5029,7 +5041,11 @@
       "game_logic_rules": "Utilisez un jeu moghol de 96 disques. Trois joueurs en reçoivent 32 par paquets de quatre; les premier et dernier paquets sont publics. Le jeu tourne vers la droite. Mir et Wazir dominent chaque couleur. Taj, Safed, Shamsher et Ghulam vont du dix à l’un; Chang, Surkh, Barat et Qimash de l’un au dix. Cette donne diurne débute avec le Mir de Surkh et un petit disque choisi par son détenteur. Les deux adversaires se défaussent sur les deux plis initiaux, gagnés par l’entameur. Ensuite, le plus fort disque non joué de chaque couleur est le hukm. Qui entame avec une suite de gagnantes joue d’abord cette suite sauf sa plus faible. Sans suite, détenir le deuxième disque sans le hukm permet un deni: entamez un disque plus faible de la couleur et forcez celui qui possède le hukm à prendre le pli, mais gardez l’entame. Ce gagnant peut doubler avec le troisième disque s’il l’a; tous ajoutent un disque et l’entameur revient en main. Sans suite ni deni, encaissez vos hukms restants en utari. Sans hukm, votre voisin de droite choisit un disque de votre main mélangée et cachée, que vous entamez. Le détenteur du hukm de la couleur d’entame doit le jouer; les autres se défaussent librement. À douze disques ou moins, ignorez suites et deni. Encaissez vos hukms, puis le voisin de droite nomme une couleur. Entamez-la si possible ou tirez à l’aveugle. À deux disques, entamez les deux. Le plus grand nombre de captures gagne; les premiers à égalité partagent la victoire.",
       "game_ui_rules": "Suivez la consigne au-dessus de la table. La coche d’une couleur indique combien de disques sont jouables. Touchez la couleur, puis un disque en surbrillance. Si vous devez répondre par un hukm, la consigne indique lequel. Le tableau compte les disques pris et affiche le gagnant du pli précédent dès le début du suivant. Les boutons des disques visibles montrent les cartes publiques.",
       "tutorial_strings": {
-        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "Vérifiez l’ordre des couleurs. Choisissez une entame ou réponse surlignée, puis suivez le plus fort disque restant dans chaque couleur."
+        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "Vérifiez l’ordre des couleurs. Choisissez une entame ou réponse surlignée, puis suivez le plus fort disque restant dans chaque couleur.",
+        "Win tricks by tracking which discs are strongest in each suit.": "Gagnez des tours en traquant quels disques sont les plus forts dans chaque combinaison.",
+        "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "Joueur 2 · Safed · 1\nOuvrez le truc avec un disque Safed. Chaque combinaison a son propre ordre de classement.",
+        "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "Joueur 3 · Taj · 1\nRépondez avec un disque Taj. Regardez le costume conduit avant de comparer les nombres.",
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Joueur 1 · Barat · 10\nJouez le Barat dix. Rappelez-vous les disques déjà joués pour juger ceux qui restent forts."
       },
       "client_strings": {
         "barat": "Barat",
@@ -5103,7 +5119,11 @@
       "game_logic_rules": "96 गोल पत्तों वाला मुग़ल सेट लें। तीनों को चार-चार करके 32 पत्ते मिलते हैं। हर खिलाड़ी के पहले और आखिरी चार पत्ते खुले हैं। बारी दाईं ओर जाती है। हर सूट में मीर और वज़ीर सबसे ऊँचे हैं। ताज, सफ़ेद, शमशेर और ग़ुलाम में दस से एक तक क्रम है। चंग, सुर्ख़, बरात और क़िमाश में एक ऊँचा और दस नीचा है। दिन की इस बाज़ी में सुर्ख़ मीर रखने वाला एक छोटे पत्ते के साथ शुरुआत करता है। दोनों विरोधी पहली दो बाज़ियों पर पत्ते छोड़ते हैं और शुरुआत करने वाला दोनों जीतता है। फिर सूट का सबसे ऊँचा न खेला गया पत्ता हुक्म है। शुरुआत करने वाले के पास एक सूट के लगातार ऊँचे पत्ते हों तो सबसे छोटा विजेता बचाकर बाकी चलाएँ। शृंखला न हो, दूसरा बड़ा पत्ता हो लेकिन हुक्म न हो, तो देनी करें: उसी सूट का छोटा पत्ता चलाएँ। हुक्म का मालिक बाज़ी जीतता है, लेकिन शुरुआत की बारी आपके पास रहती है। विजेता के पास तीसरा बड़ा पत्ता हो तो वह देनी दुगुनी कर सकता है। सब एक और पत्ता देते हैं और पुराना खिलाड़ी फिर शुरू करता है। शृंखला या देनी न हो तो उतारी में बाकी हुक्म चलाएँ। कोई हुक्म न हो तो दायाँ खिलाड़ी आपके मिले हुए उल्टे पत्तों में से एक चुनता है और आप उसे चलाते हैं। शुरू किए गए सूट का हुक्म हो तो वही खेलें; बाकी कोई भी पत्ता छोड़ सकते हैं। बारह या कम पत्तों पर शृंखला और देनी छोड़ें। हुक्म चलाने के बाद दायाँ खिलाड़ी सूट बताता है। हो तो उसी सूट का पत्ता चलाएँ, नहीं तो अंधी चुनाई करें। दो पत्तों पर दोनों चलाएँ। जिसने सबसे ज़्यादा पत्ते जीते, वह विजेता है; बराबर अधिकतम पर साझा जीत है।",
       "game_ui_rules": "मेज़ के ऊपर दिए संकेत से शुरू करें। सूट के पास सही का निशान बताता है कि उसके कितने पत्ते खेल सकते हैं। पहले सूट पर, फिर चमकते पत्ते पर टैप करें। हुक्म खेलना ज़रूरी हो तो संकेत उस पत्ते का नाम बताता है। स्कोर में जीते पत्ते गिने जाते हैं और नई चाल शुरू होने पर भी पिछली बाज़ी का विजेता दिखता है। खुले पत्तों के बटन से सार्वजनिक पत्ते देखें।",
       "tutorial_strings": {
-        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "सूट का क्रम देखें। उभरी शुरुआत या जवाब चुनें और हर सूट का बचा सबसे बड़ा पत्ता ध्यान में रखें।"
+        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "सूट का क्रम देखें। उभरी शुरुआत या जवाब चुनें और हर सूट का बचा सबसे बड़ा पत्ता ध्यान में रखें।",
+        "Win tricks by tracking which discs are strongest in each suit.": "प्रत्येक सूट में कौन से डिस्क सबसे मजबूत हैं, ट्रैकिंग करके चाल जीतें।",
+        "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "खिलाड़ी 2 · सफ़ेद · 1\nएक सुरक्षित डिस्क के साथ ट्रिक्स खोलें। प्रत्येक सूट में अपना रैंकिंग क्रम होता है।",
+        "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "खिलाड़ी 3 · ताज · 1\nएक ताज डिस्क के साथ जवाब दें। आंकड़ों की तुलना करने से पहले मार्गदर्शक सूट पर एक नज़र डालें।",
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "खिलाड़ी 1 · बरात · 10\nपश्चिम दस खेलते हैं। याद रखें कि डिस्क पहले से ही कौन सा मजबूत रहता है का न्याय करने के लिए खेला गया है।"
       },
       "client_strings": {
         "barat": "बरात",
@@ -5177,7 +5197,11 @@
       "game_logic_rules": "Use um baralho mogol de 96 discos. Três jogadores recebem 32 cada em grupos de quatro; o primeiro e o último grupo ficam públicos. Joga-se à direita. Mir e Wazir são maiores em todos os naipes. Taj, Safed, Shamsher e Ghulam vão de dez a um; Chang, Surkh, Barat e Qimash de um a dez. A rodada diurna abre com o Mir de Surkh e um disco baixo escolhido pelo seu dono. Cada adversário descarta nas duas primeiras vazas e quem abre ganha ambas. Depois, o maior disco ainda não jogado de cada naipe é seu hukm. Quem abre com uma sequência de discos superiores joga a sequência exceto o menor vencedor. Sem sequência, quem tem o segundo disco mas não o hukm pode fazer deni. Abra com um disco menor e obrigue o dono do hukm a ganhar, mas mantenha a saída. O vencedor pode dobrar se tiver o terceiro disco; todos jogam mais um e o jogador original continua abrindo. Sem sequência ou deni, jogue os hukms restantes em utari. Sem hukm, o vizinho da direita escolhe um disco de sua mão embaralhada e fechada para você abrir. Quem tem o hukm do naipe de saída deve jogá-lo; os outros descartam livremente. Com doze discos ou menos, pule sequências e deni. Jogue os hukms e o jogador à direita indica um naipe. Jogue desse naipe se puder ou use a compra às cegas. Com dois discos, abra ambos. Vence quem capturar mais discos; os líderes empatados dividem o primeiro lugar.",
       "game_ui_rules": "Siga a indicação acima da mesa. A marca num naipe indica quantos discos pode jogar. Toque no naipe e depois num disco realçado. Se tiver de responder com um hukm, a indicação diz qual. O placar conta os discos ganhos e mantém visível o vencedor da vaza anterior quando a próxima começa. Use os botões de discos abertos para ver as cartas públicas.",
       "tutorial_strings": {
-        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "Veja a ordem do naipe. Escolha uma saída ou resposta destacada e acompanhe o maior disco restante de cada naipe."
+        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "Veja a ordem do naipe. Escolha uma saída ou resposta destacada e acompanhe o maior disco restante de cada naipe.",
+        "Win tricks by tracking which discs are strongest in each suit.": "Vencer truques rastreando quais discos são mais fortes em cada fato.",
+        "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "Jogador 2 · Safed · 1\nAbre o truque com um disco Safed. Cada terno tem sua própria ordem de classificação.",
+        "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "Jogador 3 · Taj · 1\nResponda com um disco Taj. Olhe para o fato levado antes de comparar os números.",
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "Jogador 1 · Barat · 10\nReproduz o Barat dez. Lembre-se dos discos já tocados para julgar quais permanecem fortes."
       },
       "client_strings": {
         "barat": "Barat",
@@ -5251,7 +5275,11 @@
       "game_logic_rules": "使用九十六张莫卧儿圆牌。三人各得三十二张，每组四张；每人的首组和末组公开，向右轮流出牌。每种花色的米尔和瓦齐尔最大。塔吉、萨费德、沙姆谢尔和古拉姆的数字牌十最大、一最小；昌、苏尔赫、巴拉特和基马什则一最大、十最小。此日间玩法由苏尔赫米尔的持有者领出，并选择一张小牌。两个对手分别为开局的两墩弃牌，领出者赢得两墩。此后，每种花色未出现的最大牌称为胡克姆。领出者若握有一个花色从最大起的连续赢家，就要领出该序列中除最小一张外的所有牌。无序列而持第二大、不持最大牌时，可进行德尼：领一张同花色小牌，要求胡克姆持有者拿墩，但仍保留领出权。赢墩者若有第三大牌，可加倍；每人再打出一张，原领出者仍继续领出。无序列或德尼时，以乌塔里方式打出剩余胡克姆。没有胡克姆时，右侧玩家从你洗好的暗牌中选一张，由你领出。持该花色胡克姆者必须打它，其他人任意弃牌。剩十二张及以下时不再用连续赢家或德尼。兑现胡克姆后，由右侧玩家指定花色；有该花色则领出，否则盲抽。最后两张都领出。赢得圆牌最多者胜，相同最高分并列第一。",
       "game_ui_rules": "请按桌面上方的提示开始。花色旁的勾号显示该花色可打出的牌数。先点花色，再点高亮的牌。必须用 hukm 应牌时，提示会指出具体的牌。计分区统计赢得的牌数，下一墩开始时仍会显示上一墩的赢家。用公开牌按钮查看亮出的牌。",
       "tutorial_strings": {
-        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "查看花色顺序。选择高亮牌领出或回应，留意每种花色尚未出现的最大牌。"
+        "Check the suit order. Choose a highlighted lead or answer, then track the highest disc left in each suit.": "查看花色顺序。选择高亮牌领出或回应，留意每种花色尚未出现的最大牌。",
+        "Win tricks by tracking which discs are strongest in each suit.": "追踪每件西装最强的盘子 来赢取花招",
+        "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.": "玩家 2 · 萨费德 · 1\n用Safed盘打开把戏每套西装都有自己的排名顺序。",
+        "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.": "玩家 3 · 塔吉 · 1\n用泰姬盘回答对比数字之前先看看那件西装",
+        "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.": "玩家 1 · 巴拉特 · 10\n玩十号芭拉特记住已经播放的光盘,以判断谁仍然强壮。"
       },
       "client_strings": {
         "barat": "巴拉特",
@@ -5319,5 +5347,34 @@
         "choose_offer": "已无 hukm。让右手边的玩家接手。"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win tricks by tracking which discs are strongest in each suit.",
+        "move": null
+      },
+      {
+        "text": "Player 2 · Safed · 1\nOpen the trick with a Safed disc. Each suit has its own ranking order.",
+        "move": {
+          "kind": "open",
+          "card": 12
+        }
+      },
+      {
+        "text": "Player 3 · Taj · 1\nAnswer with a Taj disc. Look at the suit led before comparing the numbers.",
+        "move": {
+          "kind": "answer",
+          "card": 0
+        }
+      },
+      {
+        "text": "Player 1 · Barat · 10\nPlay the Barat ten. Remember the discs already played to judge which ones remain strong.",
+        "move": {
+          "kind": "answer",
+          "card": 81
+        }
+      }
+    ]
   }
 }

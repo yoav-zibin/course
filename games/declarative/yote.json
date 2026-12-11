@@ -1870,7 +1870,11 @@
       "game_ui_rules": "المس نقطة لوضع قطعة من الاحتياط أو اختر قطعة مميزة. المس دائرة للتحرك خطوة أو سهمًا للقفز. إذا أمكن أخذ قطعة ثانية، فالمس قطعة مميزة للخصم لإنهاء دورك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "ضع أو اخطُ أو اقفز — وبعد كل التقاط اختر قطعة عدو ثانية لإزالتها."
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "ضع أو اخطُ أو اقفز — وبعد كل التقاط اختر قطعة عدو ثانية لإزالتها.",
+        "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "التقاط أو تجميد القطع المعارضة. قد تزيل القفزة قطعة عدو ثانية كمكافأة.",
+        "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "مكان في b4. وضع رجل على متن الطائرة يعطيها خطوة ممكنة أو القفز على يتحول في وقت لاحق.",
+        "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "يضع الخصم في c4. هذا يترك عدو بجانب b4 ومربع فارغ مباشرة وراءه.",
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "القفز إلى d4 أكثر من c4. قطعة قفزت يخرج; لا يوجد أي قطعة العدو الأخرى على متن لإزالة كمكافأة."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1912,7 +1916,11 @@
       "game_ui_rules": "Tippe auf einen Punkt, um einen Reservestein zu setzen, oder wähle einen markierten Stein. Tippe auf einen Kreis für einen Schritt oder auf einen Pfeil für einen Sprung. Ist ein zweiter Schlag möglich, tippe auf einen markierten gegnerischen Stein, um den Zug abzuschließen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Setzen, schreiten oder springen — und nach jedem Schlagen einen zweiten gegnerischen Stein wählen und entfernen."
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Setzen, schreiten oder springen — und nach jedem Schlagen einen zweiten gegnerischen Stein wählen und entfernen.",
+        "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "Erfassen oder immobilisieren Sie die gegnerischen Stücke. Ein Sprung kann ein zweites feindliches Stück als Bonus entfernen.",
+        "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "Platz bei b4. Ein Mann auf das Brett zu setzen gibt ihm einen möglichen Schritt oder Sprung auf spätere Drehungen.",
+        "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "Der Gegner platziert bei c4. Dies lässt einen Feind neben b4 und ein leeres Quadrat direkt darüber hinaus.",
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Springe zu d4 über c4. Das gesprungene Stück kommt ab; es gibt kein anderes feindliches Stück auf dem Brett, das als Bonus entfernt werden kann."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1954,7 +1962,11 @@
       "game_ui_rules": "Toca un punto para colocar una ficha de la reserva o elige una ficha marcada. Toca un círculo para avanzar o una flecha para saltar. Si hay una segunda captura, toca una ficha rival marcada para terminar el turno.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Coloca, avanza o salta — y tras cada captura, elige una segunda pieza enemiga para retirar."
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Coloca, avanza o salta — y tras cada captura, elige una segunda pieza enemiga para retirar.",
+        "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "Capturar o inmovilizar las piezas opuestas. Un salto puede eliminar una segunda pieza enemiga como un bono.",
+        "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "Colocar en b4. Poner un hombre en la tabla le da un posible paso o saltar en vueltas posteriores.",
+        "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "El oponente se coloca en c4. Esto deja un enemigo junto a b4 y un cuadrado vacío directamente más allá.",
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Saltar a d4 sobre c4. La pieza saltó se deshace; no hay otra pieza enemiga en el tablero para quitar como un bono."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1996,7 +2008,11 @@
       "game_ui_rules": "Touchez un point pour poser un pion de la réserve ou choisissez un pion marqué. Touchez un cercle pour avancer ou une flèche pour sauter. Si une seconde prise est possible, touchez un pion adverse marqué pour terminer le tour.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Placez, avancez ou sautez — et après chaque capture, choisissez une deuxième pièce ennemie à retirer."
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Placez, avancez ou sautez — et après chaque capture, choisissez une deuxième pièce ennemie à retirer.",
+        "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "Capturer ou immobiliser les pièces adverses. Un saut peut enlever une deuxième pièce ennemie comme un bonus.",
+        "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "Placez à b4. Mettre un homme sur le tableau lui donne une étape possible ou sauter sur les tours plus tard.",
+        "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "L'adversaire place à c4. Cela laisse un ennemi à côté de b4 et un carré vide directement au-delà.",
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Sauter à d4 sur c4. La pièce sautée s'enlève; il n'y a pas d'autre pièce ennemie sur le tableau à retirer en bonus."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2038,7 +2054,11 @@
       "game_ui_rules": "भंडार से गोटी रखने के लिए बिंदु छुएँ या चिह्नित गोटी चुनें। एक कदम चलने के लिए गोला या छलाँग के लिए तीर छुएँ। अगर दूसरी गोटी पकड़ सकते हैं, तो बारी पूरी करने के लिए विरोधी की चिह्नित गोटी छुएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "रखें, चलें या छलांग लगाएँ — और हर कब्ज़े के बाद हटाने के लिए दूसरा शत्रु मोहरा चुनें।"
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "रखें, चलें या छलांग लगाएँ — और हर कब्ज़े के बाद हटाने के लिए दूसरा शत्रु मोहरा चुनें।",
+        "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "विरोधी टुकड़े कैप्चर या स्थिर. एक कूद एक दूसरे दुश्मन टुकड़े को एक stonus के रूप में हटा सकता है.",
+        "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "B4 पर एक आदमी को रखना. बोर्ड पर एक आदमी को रखना यह एक संभव कदम देता है या बाद में मोड़ पर कूद.",
+        "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "विरोधी स्थान जो सी4 में हैं. यह एक दुश्मन के अगले 4 को छोड़ देता है और एक खाली वर्ग सीधे बाहर.",
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "D4 पर जाएँ. कूद गया टुकड़ा बंद हो जाता है; कोई अन्य दुश्मन टुकड़ा एक bonus के रूप में हटाने के लिए बोर्ड पर नहीं है."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2080,7 +2100,11 @@
       "game_ui_rules": "Toque num ponto para colocar uma peça da reserva ou escolha uma peça marcada. Toque num círculo para avançar ou numa seta para saltar. Se houver uma segunda captura, toque numa peça adversária marcada para terminar o turno.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Coloque, avance ou salte — e após cada captura, escolha uma segunda peça inimiga para remover."
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "Coloque, avance ou salte — e após cada captura, escolha uma segunda peça inimiga para remover.",
+        "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "Capture ou imobilize as peças opostas. Um salto pode remover uma segunda peça inimiga como um bônus.",
+        "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "Coloque um homem no quadro, dá-lhe um possível passo ou pule em voltas posteriores.",
+        "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "O oponente coloca em c4. Isto deixa um inimigo ao lado de b4 e um quadrado vazio diretamente além.",
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "Salte para d4 sobre c4. A peça saltou sai; não há outra peça inimiga no quadro para remover como um bônus."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2122,7 +2146,11 @@
       "game_ui_rules": "轻触圆点放置储备棋子，或选中有标记的棋子。轻触圆圈移动一步，或轻触箭头跳吃。若还能再吃一枚，轻触标记的对方棋子以结束回合。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "放置、走步或跳吃——每次吃子后，再选一枚敌子移除。"
+        "Place, step or jump — and after every capture, choose a second enemy piece to remove.": "放置、走步或跳吃——每次吃子后，再选一枚敌子移除。",
+        "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus.": "跳跃可以将第二个敌人的碎片除去作为奖金",
+        "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.": "将一个人放在板上, 可能给它一个步骤或跳跃在后转。",
+        "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.": "对手将位置为 C4。 这样会留下一个敌人在 b4 旁边, 并且直径外方空方形 。",
+        "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.": "跳到 4 的 D4 上。 跳跃的碎片掉下来; 棋盘上没有其他敌人的碎片可以作为奖金删除 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2312,5 +2340,31 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-yote"
+  "game_addition_request_id_and_secret": "unpublished-example-yote",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Capture or immobilize the opposing pieces. A jump may remove a second enemy piece as a bonus."
+      },
+      {
+        "text": "Place at b4. Putting a man on the board gives it a possible step or jump on later turns.",
+        "move": {
+          "place": 7
+        }
+      },
+      {
+        "text": "The opponent places at c4. This leaves an enemy next to b4 and an empty square directly beyond.",
+        "move": {
+          "place": 8
+        }
+      },
+      {
+        "text": "Jump to d4 over c4. The jumped piece comes off; there is no other enemy piece on the board to remove as a bonus.",
+        "move": {
+          "from": 7,
+          "to": 9
+        }
+      }
+    ]
+  }
 }

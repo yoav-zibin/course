@@ -3208,7 +3208,11 @@
       "game_ui_rules": "في دورك أدخل كلمة إنجليزية من خمسة أحرف واختر «خمّن». كل تخمين مقبول يستهلك محاولة من محاولاتك السبع ويعطي أدلة للكلمتين. علامة الصح تعني الموضع الصحيح، والسهم يعني موضعًا آخر، وعلامة الخطأ تعني حرفًا غير مطابق، بما في ذلك التكرارات الزائدة. علامة الصح في عنوان الكلمة تعني أنها حُلّت. في اللعب الجماعي يفوز من يجد الكلمة الثانية حتى لو وجد شخص آخر الأولى.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "اكتب كلمة من خمسة أحرف واقرأ الأحرف الخضراء والصفراء لتضييق الخناق على الكلمة المخفية."
+        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "اكتب كلمة من خمسة أحرف واقرأ الأحرف الخضراء والصفراء لتضييق الخناق على الكلمة المخفية.",
+        "Every guess tests both; solve both to win.": "كل تخمين يختبر الاثنتين؛ حلّهما للفوز.",
+        "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "اللاعب 1 · التخمين · ARMOR. كلمة واحدة تختبر كل الكلمات السرية في وقت واحد. قارن صفين من ردود الفعل قبل اختيار التخمين التالي.",
+        "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "اللاعب 1 · التخمين · ABOVE. احتفظ بأحرف مفيدة من التخمين الأول أثناء اختبار الحروف الجديدة. يمكن أن يشير الدليل في اتجاهات مختلفة على اللوحين.",
+        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "اللاعب 1 · التخمين · ABOUT. تُحل اللوحة عندما يكتب أحدهم كلمتها بدقة."
       },
       "client_strings": {
         "waiting": "{name} يخمن.",
@@ -3247,7 +3251,11 @@
       "game_ui_rules": "Gib in deinem Zug ein englisches Wort mit fünf Buchstaben ein und wähle Raten. Jeder gültige Tipp verbraucht einen deiner sieben Versuche und liefert Hinweise für beide Wörter. Ein Häkchen markiert die richtige Stelle, ein Pfeil eine andere Stelle und ein Kreuz einen Buchstaben ohne Treffer, auch überzählige Wiederholungen. Ein Häkchen in der Überschrift zeigt ein gelöstes Wort. Im Mehrspielermodus gewinnt, wer das zweite Wort findet, auch wenn jemand anderes das erste gefunden hat.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "Tippe ein Wort mit fünf Buchstaben und lies die grünen und gelben Buchstaben, um das versteckte Wort einzukreisen."
+        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "Tippe ein Wort mit fünf Buchstaben und lies die grünen und gelben Buchstaben, um das versteckte Wort einzukreisen.",
+        "Every guess tests both; solve both to win.": "Jeder Tipp prüft beide; löse beide, um zu gewinnen.",
+        "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "Spieler 1 · Tipp · ARMOR. Ein Wort testet beide geheimen Wörter auf einmal. Vergleichen Sie seine zwei Reihen von Feedback, bevor Sie die nächste Vermutung.",
+        "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "Spieler 1 · Tipp · ABOVE. Halten Sie nützliche Buchstaben von der ersten Vermutung beim Testen neuer Buchstaben. Ein Hinweis kann in verschiedene Richtungen auf die beiden Bretter zeigen.",
+        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "Spieler 1 · Tipp · ABOUT. Ein Brett ist gelöst, wenn jemand sein Wort genau tippt."
       },
       "client_strings": {
         "waiting": "{name} rät.",
@@ -3286,7 +3294,11 @@
       "game_ui_rules": "En tu turno escribe una palabra inglesa de cinco letras y elige Adivinar. Cada intento aceptado usa una de tus siete oportunidades y da pistas para las dos palabras. La marca de verificación indica la posición correcta, la flecha otra posición y la cruz una letra sin pareja, incluidas las repeticiones de más. La marca en el encabezado indica una palabra resuelta. En multijugador gana quien encuentre la segunda palabra, aunque otra persona haya encontrado la primera.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "Escribe una palabra de cinco letras y lee las letras verdes y amarillas para acorralar la palabra oculta."
+        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "Escribe una palabra de cinco letras y lee las letras verdes y amarillas para acorralar la palabra oculta.",
+        "Every guess tests both; solve both to win.": "Cada intento prueba ambas; resuelve las dos para ganar.",
+        "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "Jugador 1 · Intento · ARMOR. Una palabra prueba ambas palabras secretas a la vez. Compare sus dos filas de retroalimentación antes de elegir la siguiente suposición.",
+        "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "Jugador 1 · Intento · ABOVE. Mantenga las letras útiles de la primera suposición mientras prueba las letras nuevas. Una pista puede apuntar en diferentes direcciones en las dos tablas.",
+        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "Jugador 1 · Intento · ABOUT. Un tablero se resuelve cuando alguien escribe su palabra exacta."
       },
       "client_strings": {
         "waiting": "{name} está adivinando.",
@@ -3325,7 +3337,11 @@
       "game_ui_rules": "À votre tour, saisissez un mot anglais de cinq lettres et choisissez Deviner. Chaque essai accepté utilise une de vos sept tentatives et donne des indices pour les deux mots. La coche indique la bonne place, la flèche une autre place et la croix une lettre sans correspondance, y compris les répétitions en trop. Une coche dans l’en-tête indique un mot trouvé. À plusieurs, la personne qui trouve le deuxième mot gagne, même si quelqu’un d’autre a trouvé le premier.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "Tapez un mot de cinq lettres et lisez les lettres vertes et jaunes pour cerner le mot caché."
+        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "Tapez un mot de cinq lettres et lisez les lettres vertes et jaunes pour cerner le mot caché.",
+        "Every guess tests both; solve both to win.": "Chaque proposition teste les deux ; résolvez les deux pour gagner.",
+        "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "Joueur 1 · Proposition · ARMOR. Un mot teste les deux mots secrets à la fois. Comparez ses deux lignes de rétroaction avant de choisir la prochaine supposition.",
+        "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "Joueur 1 · Proposition · ABOVE. Gardez des lettres utiles de la première supposition en testant de nouvelles lettres. Un indice peut pointer dans différentes directions sur les deux planches.",
+        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "Joueur 1 · Proposition · ABOUT. Un tableau est résolu quand quelqu'un tape son mot exactement."
       },
       "client_strings": {
         "waiting": "{name} devine.",
@@ -3364,7 +3380,11 @@
       "game_ui_rules": "अपनी बारी में पाँच अक्षरों का अंग्रेज़ी शब्द लिखें और अनुमान लगाएँ चुनें। हर मान्य अनुमान आपके सात प्रयासों में से एक लेता है और दोनों शब्दों के संकेत देता है। सही निशान सही जगह, तीर दूसरी जगह और क्रॉस बेमेल अक्षर बताता है, जिसमें अतिरिक्त प्रतियाँ भी शामिल हैं। शीर्षक में सही निशान सुलझा हुआ शब्द बताता है। कई खिलाड़ियों के खेल में दूसरा शब्द ढूँढने वाला जीतता है, भले ही पहला शब्द किसी और ने ढूँढा हो।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "पाँच अक्षरों का शब्द लिखें और हरे-पीले अक्षर पढ़कर छिपे शब्द को घेरें।"
+        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "पाँच अक्षरों का शब्द लिखें और हरे-पीले अक्षर पढ़कर छिपे शब्द को घेरें।",
+        "Every guess tests both; solve both to win.": "हर अनुमान दोनों को परखता है; दोनों हल करें तो जीत।",
+        "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "खिलाड़ी 1 · अनुमान · ARMOR. एक शब्द में दोनों गुप्त शब्दों की जाँच होती है ।",
+        "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "खिलाड़ी 1 · अनुमान · ABOVE. एक सुराग दो तख्तों पर अलग - अलग दिशाओं में जा सकता है ।",
+        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "खिलाड़ी 1 · अनुमान · ABOUT. जब कोई किसी बोर्ड का शब्द ठीक-ठीक लिख दे तो वह बोर्ड हल हो जाता है।"
       },
       "client_strings": {
         "waiting": "{name} अनुमान लगा रहा है।",
@@ -3403,7 +3423,11 @@
       "game_ui_rules": "Na sua vez, digite uma palavra inglesa de cinco letras e escolha Adivinhar. Cada palpite aceito consome uma das suas sete tentativas e dá pistas para as duas palavras. O visto marca a posição certa, a seta indica outra posição e a cruz marca uma letra sem par, inclusive cópias excedentes. Um visto no cabeçalho indica uma palavra resolvida. No multijogador, vence quem encontrar a segunda palavra, mesmo que outra pessoa tenha descoberto a primeira.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "Digite uma palavra de cinco letras e leia as letras verdes e amarelas para cercar a palavra oculta."
+        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "Digite uma palavra de cinco letras e leia as letras verdes e amarelas para cercar a palavra oculta.",
+        "Every guess tests both; solve both to win.": "Cada palpite testa as duas; resolva ambas para vencer.",
+        "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "Jogador 1 · Palpite · ARMOR. Uma palavra testa ambas as palavras secretas de uma só vez. Compare suas duas linhas de feedback antes de escolher o próximo palpite.",
+        "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "Jogador 1 · Palpite · ABOVE. Manter letras úteis do primeiro palpite enquanto testar novas letras. Uma pista pode apontar em diferentes direções nas duas placas.",
+        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "Jogador 1 · Palpite · ABOUT. Um quadro é resolvido quando alguém digita sua palavra exatamente."
       },
       "client_strings": {
         "waiting": "{name} está adivinhando.",
@@ -3442,7 +3466,11 @@
       "game_ui_rules": "轮到你时，输入一个五字母英文单词并选择“猜测”。每次有效猜测消耗你的七次机会之一，并为两个单词提供线索。对勾表示位置正确，箭头表示字母在其他位置，叉号表示未匹配的字母（包括多余的重复字母）。标题中的对勾表示该单词已解开。多人游戏中，猜中第二个单词的玩家获胜，即使第一个单词由别人猜中。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "输入一个五字母单词，阅读绿色和黄色字母，逐步锁定隐藏单词。"
+        "Type a five-letter word and read the green and yellow letters to corner the hidden word.": "输入一个五字母单词，阅读绿色和黄色字母，逐步锁定隐藏单词。",
+        "Every guess tests both; solve both to win.": "Dordle：同时隐藏两个五字母单词，每次猜测同时检验两个；解开两个才能获胜。",
+        "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.": "玩家 1 · 猜测 · ARMOR. 单词同时测试两个秘密单词。 比较两行反馈后再选择下一个猜想 。",
+        "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.": "玩家 1 · 猜测 · ABOVE. 测试新字母时保留第一个猜想中的有用信件。 线索可以指向两个棋盘的不同方向 。",
+        "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.": "玩家 1 · 猜测 · ABOUT. 当有人准确输入某个单词时，该面板即被解开。"
       },
       "client_strings": {
         "waiting": "{name} 正在猜。",
@@ -3475,5 +3503,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-dordle"
+  "game_addition_request_id_and_secret": "unpublished-example-dordle",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Every guess tests both; solve both to win."
+      },
+      {
+        "text": "Player 1 · Guess · ARMOR. One word tests both secret words at once. Compare its two rows of feedback before choosing the next guess.",
+        "move": {
+          "guess": "ARMOR"
+        }
+      },
+      {
+        "text": "Player 1 · Guess · ABOVE. Keep useful letters from the first guess while testing new letters. A clue can point in different directions on the two boards.",
+        "move": {
+          "guess": "ABOVE"
+        }
+      },
+      {
+        "text": "Player 1 · Guess · ABOUT. A board is solved when someone types its word exactly.",
+        "move": {
+          "guess": "ABOUT"
+        }
+      }
+    ]
+  }
 }

@@ -16707,7 +16707,11 @@
         "How to play": "Cómo jugar",
         "Phutball is played on a 19x15 field of points. The white football starts in the centre, and the black men belong to neither player.": "El Phutball se juega en un campo de puntos de 19x15. El balón blanco empieza en el centro, y los hombres negros no pertenecen a ningún jugador.",
         "On your turn either place one man on any empty point, or kick the football: it jumps in a straight line over a row of men to the first empty point beyond, and the men it jumps are removed. You may keep jumping, or stop, as you wish.": "En tu turno, coloca un hombre en cualquier punto vacío, o patea el balón: salta en línea recta sobre una fila de hombres hasta el primer punto vacío más allá, y los hombres que salta se retiran. Puedes seguir saltando, o parar, como quieras.",
-        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "Termina una jugada con el balón sobre la línea de gol de tu oponente o más allá — la fila lejana, o más allá de ella — para marcar el gol y ganar. Termina con él sobre tu propia línea o más allá y pierdes."
+        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "Termina una jugada con el balón sobre la línea de gol de tu oponente o más allá — la fila lejana, o más allá de ella — para marcar el gol y ganar. Termina con él sobre tu propia línea o más allá y pierdes.",
+        "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "Gana saltando la pelota hacia o sobre la línea de gol del oponente. Cualquiera de los jugadores puede utilizar cualquiera de los hombres negros.",
+        "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "Colocar un hombre en G11. Colocar a un hombre cerca de la pelota para iniciar un salto potencial. Pertenece a ninguno de los jugadores.",
+        "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "Colocar un hombre en G9. El oponente añade un hombre en otra dirección, creando otra posible ruta para la pelota compartida.",
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Apuntar el tiro → Patear el balón a F12. Salta la pelota sobre el hombre que intervenga. El hombre es removido, así que la misma ruta no puede ser reutilizada."
       },
       "client_strings": {
         "title": "Phutball",
@@ -16764,7 +16768,11 @@
         "How to play": "Comment jouer",
         "Phutball is played on a 19x15 field of points. The white football starts in the centre, and the black men belong to neither player.": "Le Phutball se joue sur un terrain de points de 19x15. Le ballon blanc commence au centre, et les hommes noirs n'appartiennent à aucun joueur.",
         "On your turn either place one man on any empty point, or kick the football: it jumps in a straight line over a row of men to the first empty point beyond, and the men it jumps are removed. You may keep jumping, or stop, as you wish.": "À votre tour, placez un homme sur un point libre, ou tirez le ballon : il saute en ligne droite par-dessus une rangée d'hommes jusqu'au premier point libre au-delà, et les hommes sautés sont retirés. Vous pouvez continuer à sauter, ou vous arrêter, comme vous voulez.",
-        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "Terminez un coup avec le ballon sur la ligne de but de votre adversaire ou au-delà — la rangée lointaine, ou plus loin — pour marquer le but et gagner. Terminez avec le ballon sur votre propre ligne ou au-delà et vous perdez."
+        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "Terminez un coup avec le ballon sur la ligne de but de votre adversaire ou au-delà — la rangée lointaine, ou plus loin — pour marquer le but et gagner. Terminez avec le ballon sur votre propre ligne ou au-delà et vous perdez.",
+        "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "Gagnez en sautant la balle sur la ligne de but de l'adversaire ou au-dessus.",
+        "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "Placer un homme sur G11. Placez un homme près de la balle pour lancer un saut potentiel. Il n'appartient à aucun joueur.",
+        "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "Placer un homme sur G9. L'adversaire ajoute un homme dans une autre direction, créant une autre route possible pour la balle partagée.",
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Viser le tir → Tirer le ballon vers F12. Sautez la balle sur l'homme qui intervient. L'homme est enlevé, de sorte que la même route ne peut pas être simplement réutilisée."
       },
       "client_strings": {
         "title": "Phutball",
@@ -16821,7 +16829,11 @@
         "How to play": "So wird gespielt",
         "Phutball is played on a 19x15 field of points. The white football starts in the centre, and the black men belong to neither player.": "Phutball wird auf einem Feld aus 19x15 Punkten gespielt. Der weiße Ball beginnt in der Mitte, und die schwarzen Männer gehören keinem Spieler.",
         "On your turn either place one man on any empty point, or kick the football: it jumps in a straight line over a row of men to the first empty point beyond, and the men it jumps are removed. You may keep jumping, or stop, as you wish.": "In deinem Zug setzt du entweder einen Mann auf einen freien Punkt oder schießt den Ball: Er springt in gerader Linie über eine Reihe von Männern zum ersten freien Punkt dahinter, und die übersprungenen Männer werden entfernt. Du darfst weiter springen oder anhalten, wie du willst.",
-        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "Beende einen Zug mit dem Ball auf oder hinter der Torlinie deines Gegners — der fernen Reihe oder darüber hinaus —, um das Tor zu erzielen und zu gewinnen. Endet er auf oder hinter deiner eigenen Linie, verlierst du."
+        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "Beende einen Zug mit dem Ball auf oder hinter der Torlinie deines Gegners — der fernen Reihe oder darüber hinaus —, um das Tor zu erzielen und zu gewinnen. Endet er auf oder hinter deiner eigenen Linie, verlierst du.",
+        "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "Gewinnen Sie, indem Sie den Ball zu oder über die Torlinie des Gegners springen. Jeder Spieler kann einen der schwarzen Männer verwenden.",
+        "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "Einen Mann auf G11 setzen. Legen Sie einen Mann in der Nähe des Balls, um einen möglichen Sprung zu starten.",
+        "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "Einen Mann auf G9 setzen. Der Gegner fügt einen Mann in eine andere Richtung hinzu, wodurch er eine weitere mögliche Route für den geteilten Ball schafft.",
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Schuss zielen → Den Ball nach F12 schießen. Springt den Ball über den dazwischenstehenden Mann. Der Mann wird entfernt, sodass die gleiche Route nicht einfach wiederverwendet werden kann."
       },
       "client_strings": {
         "title": "Phutball",
@@ -16878,7 +16890,11 @@
         "How to play": "Como jogar",
         "Phutball is played on a 19x15 field of points. The white football starts in the centre, and the black men belong to neither player.": "O Phutball é jogado em um campo de pontos de 19x15. A bola branca começa no centro, e os homens pretos não pertencem a nenhum jogador.",
         "On your turn either place one man on any empty point, or kick the football: it jumps in a straight line over a row of men to the first empty point beyond, and the men it jumps are removed. You may keep jumping, or stop, as you wish.": "Na sua vez, coloque um homem em qualquer ponto vazio, ou chute a bola: ela pula em linha reta sobre uma fileira de homens até o primeiro ponto vazio além, e os homens pulados são removidos. Você pode continuar pulando, ou parar, como quiser.",
-        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "Termine uma jogada com a bola sobre a linha de gol do oponente ou além dela — a fileira distante, ou mais além — para marcar o gol e vencer. Termine com ela sobre a sua própria linha ou além dela e você perde."
+        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "Termine uma jogada com a bola sobre a linha de gol do oponente ou além dela — a fileira distante, ou mais além — para marcar o gol e vencer. Termine com ela sobre a sua própria linha ou além dela e você perde.",
+        "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "Ganhar saltando a bola para ou sobre a linha de gol do adversário. Qualquer jogador pode usar qualquer um dos homens pretos.",
+        "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "Colocar um homem em G11. Coloque um homem perto da bola para começar um salto potencial.",
+        "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "Colocar um homem em G9. O oponente adiciona um homem em outra direção, criando outra rota possível para a bola compartilhada.",
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "Mirar o chute → Chutar a bola para F12. Salta a bola sobre o homem que intervém, o homem é removido, por isso a mesma rota não pode ser simplesmente reutilizada."
       },
       "client_strings": {
         "title": "Phutball",
@@ -16935,7 +16951,11 @@
         "How to play": "玩法",
         "Phutball is played on a 19x15 field of points. The white football starts in the centre, and the black men belong to neither player.": "Phutball 在 19x15 的点阵球场上进行。白色的足球从中心开始，黑色棋子不属于任何一方。",
         "On your turn either place one man on any empty point, or kick the football: it jumps in a straight line over a row of men to the first empty point beyond, and the men it jumps are removed. You may keep jumping, or stop, as you wish.": "轮到你时，在任意空点放置一枚棋子，或踢足球：它沿直线跳过一排棋子，落在后面第一个空点上，被跳过的棋子会被移除。你可以继续跳跃，也可以随时停下。",
-        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "让足球在一步结束时位于对方球门线上或越过它——最远的一行或其外——即可进球获胜。若结束时位于自己的线上或其外，你就会输。"
+        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "让足球在一步结束时位于对方球门线上或越过它——最远的一行或其外——即可进球获胜。若结束时位于自己的线上或其外，你就会输。",
+        "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "任何玩家都可以使用任何一个黑人",
+        "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "在 G11 放置一枚棋子. 让一个人靠近球开始跳跃, 它属于两个玩家 。",
+        "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "在 G9 放置一枚棋子. 对手在另一个方向上加了一个男人 创造了另一个共享球的可能路线",
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "瞄准踢球 → 把球踢向 F12. 跳过插管人的球 那个人被除掉 所以不能重复使用同一路线"
       },
       "client_strings": {
         "title": "Phutball",
@@ -16992,7 +17012,11 @@
         "How to play": "कैसे खेलें",
         "Phutball is played on a 19x15 field of points. The white football starts in the centre, and the black men belong to neither player.": "Phutball 19x15 बिंदुओं के मैदान पर खेला जाता है। सफ़ेद गेंद केंद्र से शुरू होती है, और काले आदमी किसी भी खिलाड़ी के नहीं होते।",
         "On your turn either place one man on any empty point, or kick the football: it jumps in a straight line over a row of men to the first empty point beyond, and the men it jumps are removed. You may keep jumping, or stop, as you wish.": "अपनी बारी पर किसी खाली बिंदु पर एक आदमी रखें, या गेंद को किक करें: वह आदमियों की एक पंक्ति के ऊपर सीधी रेखा में कूदकर उसके आगे के पहले खाली बिंदु पर पहुँचती है, और जिन आदमियों को वह कूदती है वे हटा दिए जाते हैं। आप कूदते रह सकते हैं, या जब चाहें रुक सकते हैं।",
-        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "गेंद को प्रतिद्वंद्वी की गोल रेखा पर या उससे आगे — दूर वाली पंक्ति पर, या उससे बाहर — रखकर चाल समाप्त करें, ताकि गोल करके जीत सकें। यदि वह आपकी अपनी रेखा पर या उससे आगे समाप्त होती है तो आप हार जाते हैं।"
+        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "गेंद को प्रतिद्वंद्वी की गोल रेखा पर या उससे आगे — दूर वाली पंक्ति पर, या उससे बाहर — रखकर चाल समाप्त करें, ताकि गोल करके जीत सकें। यदि वह आपकी अपनी रेखा पर या उससे आगे समाप्त होती है तो आप हार जाते हैं।",
+        "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "या तो खिलाड़ी काले पुरुषों में से किसी भी प्रकार का उपयोग कर सकते हैं.",
+        "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "G11 पर आदमी रखें. गेंद के पास एक आदमी स्थानपर कि वह कूदना शुरू करे. यह न तो खिलाड़ी का है और न ही खिलाड़ी है.",
+        "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "G9 पर आदमी रखें. विरोधी एक आदमी को एक और दिशा में और साझा गेंद के लिए एक और संभव मार्ग बनाता है ।",
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "किक का निशाना लगाएँ → गेंद को F12 की ओर किक करें. उस आदमी को हटा दिया जाता है, इसलिए उसी रास्ते को फिर से इस्तेमाल नहीं किया जा सकता ।"
       },
       "client_strings": {
         "title": "Phutball",
@@ -17049,7 +17073,11 @@
         "How to play": "كيفية اللعب",
         "Phutball is played on a 19x15 field of points. The white football starts in the centre, and the black men belong to neither player.": "تُلعب Phutball على ملعب من النقاط بأبعاد 19x15. تبدأ الكرة البيضاء في المركز، والرجال السود لا ينتمون إلى أي لاعب.",
         "On your turn either place one man on any empty point, or kick the football: it jumps in a straight line over a row of men to the first empty point beyond, and the men it jumps are removed. You may keep jumping, or stop, as you wish.": "في دورك، إما أن تضع رجلاً على أي نقطة فارغة، أو تركل الكرة: فهي تقفز في خط مستقيم فوق صف من الرجال إلى أول نقطة فارغة بعدها، ويُزال الرجال الذين تقفز فوقهم. يمكنك الاستمرار في القفز، أو التوقف، كما تشاء.",
-        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "أنهِ حركة والكرة على خط مرمى خصمك أو وراءه — الصف البعيد، أو أبعد منه — لتسجيل الهدف والفوز. وإذا انتهت على خطك أو وراءه تخسر."
+        "End a move with the football on or past your opponent's goal line — the far row, or beyond it — to score the goal and win. End with it on or past your own line and you lose.": "أنهِ حركة والكرة على خط مرمى خصمك أو وراءه — الصف البعيد، أو أبعد منه — لتسجيل الهدف والفوز. وإذا انتهت على خطك أو وراءه تخسر.",
+        "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men.": "الفوز عن طريق القفز الكرة إلى أو فوق خط هدف الخصم. يمكن لأي لاعب استخدام أي من الرجال السود.",
+        "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.": "ضع رجلاً على G11. ضع رجلاً بالقرب من الكرة لبدء قفزة محتملة. إنه لا ينتمي إلى أي لاعب.",
+        "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.": "ضع رجلاً على G9. يضيف الخصم رجلاً في اتجاه آخر ، مما يخلق طريقًا آخر محتملًا للكرة المشتركة.",
+        "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.": "التصويب → اركل الكرة إلى F12. القفز الكرة فوق الرجل المتدخل. تتم إزالة الرجل ، لذلك لا يمكن ببساطة إعادة استخدام نفس الطريق."
       },
       "client_strings": {
         "title": "Phutball",
@@ -17231,5 +17259,30 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-phutball"
+  "game_addition_request_id_and_secret": "unpublished-example-phutball",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win by jumping the ball to or over the opponent's goal line. Either player can use any of the black men."
+      },
+      {
+        "text": "Place a man on G11. Place a man near the ball to start a potential jump. It belongs to neither player.",
+        "move": {
+          "place": 156
+        }
+      },
+      {
+        "text": "Place a man on G9. The opponent adds a man in another direction, creating another possible route for the shared ball.",
+        "move": {
+          "place": 126
+        }
+      },
+      {
+        "text": "Aim kick → Kick the ball to F12. Jump the ball over the intervening man. The man is removed, so the same route cannot simply be reused.",
+        "move": {
+          "jump": 3
+        }
+      }
+    ]
+  }
 }

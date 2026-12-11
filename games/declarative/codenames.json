@@ -6645,7 +6645,11 @@
    "tutorial_strings": {
     "How to play": "Cómo jugar",
     "Spymasters give a one-word clue and a number. Operatives guess words on the 5 by 5 grid. Find all your team's words before the other team, and never guess the assassin.": "Los jefes de espías dan una pista de una palabra y un número. Los agentes adivinan palabras en la cuadrícula de 5 por 5. Encuentra todas las palabras de tu equipo antes que el otro equipo, y nunca adivines al asesino.",
-    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "El equipo rojo empieza con 9 palabras y el azul con 8. Un intento erróneo termina tu turno. El asesino termina la partida de inmediato."
+    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "El equipo rojo empieza con 9 palabras y el azul con 8. Un intento erróneo termina tu turno. El asesino termina la partida de inmediato.",
+    "Reveal your team's words before your rivals. The assassin ends the game immediately if guessed.": "Revela las palabras de tu equipo ante tus rivales, el asesino termina el juego inmediatamente si se adivina.",
+    "The spymaster gives FRUIT and the number one. The clue asks the teammate to find one related word.": "El maestro espía le da a FRUIT y al número uno. La pista le pide al compañero de equipo que encuentre una palabra relacionada.",
+    "The teammate chooses ORANGE, a fruit. The card changes color to show that it belongs to this team.": "El compañero de equipo elige ORANGE, una fruta. La tarjeta cambia de color para mostrar que pertenece a este equipo.",
+    "Pass after finding the requested word. A speculative extra guess could reveal an opponent's word or the assassin.": "Una conjetura especulativa podría revelar la palabra de un oponente o el asesino."
    },
    "client_strings": {
     "title": "Codenames",
@@ -6704,7 +6708,11 @@
    "tutorial_strings": {
     "How to play": "Comment jouer",
     "Spymasters give a one-word clue and a number. Operatives guess words on the 5 by 5 grid. Find all your team's words before the other team, and never guess the assassin.": "Les maîtres-espions donnent un indice d'un mot et un nombre. Les agents devinent des mots sur la grille de 5 par 5. Trouvez tous les mots de votre équipe avant l'autre équipe, et ne devinez jamais l'assassin.",
-    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "L'équipe rouge commence avec 9 mots et l'équipe bleue avec 8. Une devinette fausse met fin à votre tour. L'assassin met fin à la partie immédiatement."
+    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "L'équipe rouge commence avec 9 mots et l'équipe bleue avec 8. Une devinette fausse met fin à votre tour. L'assassin met fin à la partie immédiatement.",
+    "Reveal your team's words before your rivals. The assassin ends the game immediately if guessed.": "Révélez les paroles de votre équipe devant vos rivaux. L'assassin termine immédiatement le match si vous le devinez.",
+    "The spymaster gives FRUIT and the number one. The clue asks the teammate to find one related word.": "Le maître de l'espion donne FRUIT et le numéro un. L'indice demande au coéquipier de trouver un mot connexe.",
+    "The teammate chooses ORANGE, a fruit. The card changes color to show that it belongs to this team.": "Le coéquipier choisit ORANGE, un fruit. La carte change de couleur pour montrer qu'elle appartient à cette équipe.",
+    "Pass after finding the requested word. A speculative extra guess could reveal an opponent's word or the assassin.": "Une hypothèse supplémentaire peut révéler la parole d'un adversaire ou l'assassin."
    },
    "client_strings": {
     "title": "Codenames",
@@ -6763,7 +6771,11 @@
    "tutorial_strings": {
     "How to play": "So wird gespielt",
     "Spymasters give a one-word clue and a number. Operatives guess words on the 5 by 5 grid. Find all your team's words before the other team, and never guess the assassin.": "Spionagechefs geben einen Hinweis aus einem Wort und einer Zahl. Agenten raten Wörter auf dem 5-mal-5-Brett. Findet alle Wörter eures Teams vor dem anderen Team, und ratet niemals den Attentäter.",
-    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "Rot beginnt mit 9 Wörtern und Blau mit 8. Ein falscher Rateversuch beendet euren Zug. Der Attentäter beendet das Spiel sofort."
+    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "Rot beginnt mit 9 Wörtern und Blau mit 8. Ein falscher Rateversuch beendet euren Zug. Der Attentäter beendet das Spiel sofort.",
+    "Reveal your team's words before your rivals. The assassin ends the game immediately if guessed.": "Zeigen Sie die Worte Ihres Teams vor Ihren Rivalen. Der Attentäter beendet das Spiel sofort, wenn er erraten.",
+    "The spymaster gives FRUIT and the number one. The clue asks the teammate to find one related word.": "Der Spionagemeister gibt FRUIT und die Nummer eins. Der Hinweis bittet den Teamkollegen, ein verwandtes Wort zu finden.",
+    "The teammate chooses ORANGE, a fruit. The card changes color to show that it belongs to this team.": "Der Teamkollege wählt ORANGE, eine Frucht. Die Karte ändert die Farbe, um zu zeigen, dass sie zu diesem Team gehört.",
+    "Pass after finding the requested word. A speculative extra guess could reveal an opponent's word or the assassin.": "Nach dem Finden des gewünschten Wortes kann eine spekulative Extra-Ratung das Wort eines Gegners oder den Attentäter offenbaren."
    },
    "client_strings": {
     "title": "Codenames",
@@ -6822,7 +6834,11 @@
    "tutorial_strings": {
     "How to play": "Como jogar",
     "Spymasters give a one-word clue and a number. Operatives guess words on the 5 by 5 grid. Find all your team's words before the other team, and never guess the assassin.": "Os mestres-espiões dão uma dica de uma palavra e um número. Os agentes adivinham palavras na grade de 5 por 5. Encontre todas as palavras da sua equipe antes da outra equipe, e nunca adivinhe o assassino.",
-    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "O vermelho começa com 9 palavras e o azul com 8. Um palpite errado termina a sua vez. O assassino termina o jogo imediatamente."
+    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "O vermelho começa com 9 palavras e o azul com 8. Um palpite errado termina a sua vez. O assassino termina o jogo imediatamente.",
+    "Reveal your team's words before your rivals. The assassin ends the game immediately if guessed.": "Revela as palavras da tua equipa perante os teus rivais, o assassino termina o jogo imediatamente se adivinhado.",
+    "The spymaster gives FRUIT and the number one. The clue asks the teammate to find one related word.": "O espião-mestre dá FRUIT e o número um. A pista pede ao companheiro de equipe para encontrar uma palavra relacionada.",
+    "The teammate chooses ORANGE, a fruit. The card changes color to show that it belongs to this team.": "O companheiro de equipa escolhe ORANGE, um fruto. O cartão muda de cor para mostrar que pertence a esta equipe.",
+    "Pass after finding the requested word. A speculative extra guess could reveal an opponent's word or the assassin.": "Passar depois de encontrar a palavra solicitada. Um palpite especulativo extra pode revelar a palavra de um oponente ou o assassino."
    },
    "client_strings": {
     "title": "Codenames",
@@ -6881,7 +6897,11 @@
    "tutorial_strings": {
     "How to play": "如何玩",
     "Spymasters give a one-word clue and a number. Operatives guess words on the 5 by 5 grid. Find all your team's words before the other team, and never guess the assassin.": "间谍大师给出一个单词提示和一个数字。特工在 5×5 的网格上猜单词。在对方之前找到本队的所有单词，绝不要猜中杀手。",
-    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "红队从 9 个单词开始，蓝队从 8 个开始。猜错会结束你的回合。杀手会立即结束游戏。"
+    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "红队从 9 个单词开始，蓝队从 8 个开始。猜错会结束你的回合。杀手会立即结束游戏。",
+    "Reveal your team's words before your rivals. The assassin ends the game immediately if guessed.": "向对手们透露你们队的言辞 刺客若猜到就马上结束比赛",
+    "The spymaster gives FRUIT and the number one. The clue asks the teammate to find one related word.": "间谍总长给了FRUIT和第一 线索要求队友找到一个相关词",
+    "The teammate chooses ORANGE, a fruit. The card changes color to show that it belongs to this team.": "队友选择 OANGE , 一种水果。 牌变颜色以显示属于这个队 。",
+    "Pass after finding the requested word. A speculative extra guess could reveal an opponent's word or the assassin.": "找到要求的字后通过。 猜测外加猜测可能暴露对手或刺客的字眼。"
    },
    "client_strings": {
     "title": "行动代号",
@@ -6940,7 +6960,11 @@
    "tutorial_strings": {
     "How to play": "कैसे खेलें",
     "Spymasters give a one-word clue and a number. Operatives guess words on the 5 by 5 grid. Find all your team's words before the other team, and never guess the assassin.": "जासूस प्रमुख एक शब्द का संकेत और एक संख्या देते हैं। एजेंट 5 बनाम 5 के ग्रिड पर शब्दों का अनुमान लगाते हैं। दूसरी टीम से पहले अपनी टीम के सभी शब्द खोजें, और हत्यारे का अनुमान कभी न लगाएं।",
-    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "लाल टीम 9 शब्दों से और नीली टीम 8 शब्दों से शुरू करती है। गलत अनुमान आपकी बारी समाप्त कर देता है। हत्यारा खेल को तुरंत समाप्त कर देता है।"
+    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "लाल टीम 9 शब्दों से और नीली टीम 8 शब्दों से शुरू करती है। गलत अनुमान आपकी बारी समाप्त कर देता है। हत्यारा खेल को तुरंत समाप्त कर देता है।",
+    "Reveal your team's words before your rivals. The assassin ends the game immediately if guessed.": "अपने टीम के शब्दों को अपने आप के साथ. हत्यारे खेल को तुरंत समाप्त कर देते हैं अगर अनुमान लगाया.",
+    "The spymaster gives FRUIT and the number one. The clue asks the teammate to find one related word.": "जासूस अधिकारी FRTTA और संख्या देता है. सुराग एक संबंधित शब्द खोजने के लिए टीम को पूछता है.",
+    "The teammate chooses ORANGE, a fruit. The card changes color to show that it belongs to this team.": "ताश के रंग यह दिखाने के लिए कि यह टीम है, ताश के रंग को बदल देते हैं ।",
+    "Pass after finding the requested word. A speculative extra guess could reveal an opponent's word or the assassin.": "अनुरोधित शब्द प्राप्त करने के बाद पास. एक विजुअल अतिरिक्त अनुमान किसी विरोधी के शब्द या हत्यारे को प्रकट कर सकता है."
    },
    "client_strings": {
     "title": "कोडनेम्स",
@@ -6999,7 +7023,11 @@
    "tutorial_strings": {
     "How to play": "كيفية اللعب",
     "Spymasters give a one-word clue and a number. Operatives guess words on the 5 by 5 grid. Find all your team's words before the other team, and never guess the assassin.": "يقدم رؤساء الجواسيس تلميحًا من كلمة واحدة وعددًا، ويخمن العملاء الكلمات على شبكة 5 في 5. اعثر على جميع كلمات فريقك قبل الفريق الآخر، ولا تخمن القاتل أبدًا.",
-    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "يبدأ الفريق الأحمر بتسع كلمات والأزرق بثماني كلمات. التخمين الخاطئ ينهي دورك، والقاتل ينهي اللعبة فورًا."
+    "Red starts with 9 words and Blue with 8. A wrong guess ends your turn. The assassin ends the game at once.": "يبدأ الفريق الأحمر بتسع كلمات والأزرق بثماني كلمات. التخمين الخاطئ ينهي دورك، والقاتل ينهي اللعبة فورًا.",
+    "Reveal your team's words before your rivals. The assassin ends the game immediately if guessed.": "كشف كلمات فريقك أمام منافسيك. القاتل ينهي اللعبة على الفور إذا خمنت.",
+    "The spymaster gives FRUIT and the number one. The clue asks the teammate to find one related word.": "الجاسوس يعطي الفاكهة ورقم واحد. يطلب الدليل من زميله في الفريق العثور على كلمة واحدة ذات صلة.",
+    "The teammate chooses ORANGE, a fruit. The card changes color to show that it belongs to this team.": "يختار زميله البرتقال ، فاكهة. تتغير البطاقة اللون لإظهار أنها تنتمي إلى هذا الفريق.",
+    "Pass after finding the requested word. A speculative extra guess could reveal an opponent's word or the assassin.": "تمرير بعد العثور على الكلمة المطلوبة. تخمين إضافي المضاربة يمكن أن تكشف كلمة الخصم أو القاتل."
    },
    "client_strings": {
     "title": "كودنيمز",
@@ -7050,5 +7078,5 @@
     "one_guess": "بقي تخمين واحد"
    }
   }
- }
+ },"walkthrough": {"steps":[{"text":"Reveal your team's words before your rivals. The assassin ends the game immediately if guessed."},{"text":"The spymaster gives FRUIT and the number one. The clue asks the teammate to find one related word.","move":{"type":"clue","word":"FRUIT","number":1}},{"text":"The teammate chooses ORANGE, a fruit. The card changes color to show that it belongs to this team.","move":{"type":"guess","word":"ORANGE"}},{"text":"Pass after finding the requested word. A speculative extra guess could reveal an opponent's word or the assassin.","move":{"type":"pass"}}]}
 }

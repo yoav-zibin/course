@@ -184,7 +184,11 @@
       "game_logic_rules": "Sobrevivid a nueve oleadas. Cada tripulante elige una acción por oleada. +2 carga un carril, ◆ gasta una carga para interceptar una amenaza de ese carril y ♡ repara un punto de casco. Las amenazas restantes dañan el casco después de las acciones. Casco máximo de cinco.",
       "game_ui_rules": "Elige una acción resaltada. La fila de alertas muestra las amenazas pendientes y las recibidas. Cada amenaza pendiente causa un daño cuando todos han actuado.",
       "tutorial_strings": {
-        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "Sobrevivid a nueve oleadas. Cada tripulante elige una acción por oleada. +2 carga un carril, ◆ gasta una carga para interceptar una amenaza de ese carril y ♡ repara un punto de casco. Las amenazas restantes dañan el casco después de las acciones. Casco máximo de cinco."
+        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "Sobrevivid a nueve oleadas. Cada tripulante elige una acción por oleada. +2 carga un carril, ◆ gasta una carga para interceptar una amenaza de ese carril y ♡ repara un punto de casco. Las amenazas restantes dañan el casco después de las acciones. Casco máximo de cinco.",
+        "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "Sobrevivir a nueve olas juntos. Cargar carriles, interceptar amenazas y reparar el casco compartido.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "Jugador 1 · Preparar una intercepción en el carril 🌙\nHagan cola para interceptar en el carril lunar. Necesita carga almacenada para detener una amenaza entrante.",
+        "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "Jugador 2 · Preparar una intercepción en el carril 🌙\nOtro miembro de la tripulación hace cola para interceptar en el mismo carril. Compruebe si hay suficiente carga disponible para ambos.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Jugador 1 · Preparar una intercepción en el carril 🌙\nHaga cola en la siguiente defensa mientras observa la carga del carril y el casco. Las interceptaciones perdidas dejan otras amenazas descubiertas."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -220,7 +224,11 @@
       "game_logic_rules": "Survivez ensemble à neuf vagues. Chaque membre choisit une action par vague. +2 recharge une voie, ◆ dépense une charge pour intercepter une menace sur cette voie et ♡ répare un point de coque. Les menaces restantes touchent la coque après les actions. Coque maximale de cinq.",
       "game_ui_rules": "Choisissez une action en surbrillance. La ligne d’alerte indique les menaces restantes et entrantes. Chaque menace restante inflige un dégât après le tour de tout l’équipage.",
       "tutorial_strings": {
-        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "Survivez ensemble à neuf vagues. Chaque membre choisit une action par vague. +2 recharge une voie, ◆ dépense une charge pour intercepter une menace sur cette voie et ♡ répare un point de coque. Les menaces restantes touchent la coque après les actions. Coque maximale de cinq."
+        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "Survivez ensemble à neuf vagues. Chaque membre choisit une action par vague. +2 recharge une voie, ◆ dépense une charge pour intercepter une menace sur cette voie et ♡ répare un point de coque. Les menaces restantes touchent la coque après les actions. Coque maximale de cinq.",
+        "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "Survivre à neuf vagues ensemble. Charger les voies, intercepter les menaces et réparer la coque partagée.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "Joueur 1 · Préparer une interception dans le couloir 🌙\nFaites une intercepte dans la lune. Il a besoin de charge stockée pour arrêter une menace entrante.",
+        "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "Joueur 2 · Préparer une interception dans le couloir 🌙\nUn autre membre d'équipage fait une interceptation dans la même voie. Vérifiez si les deux types de charge sont suffisamment chargés.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Joueur 1 · Préparer une interception dans le couloir 🌙\nFaites la prochaine défense en regardant la charge de voie et la coque. Les interceptions gaspillées laissent d'autres menaces découvertes."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -256,7 +264,11 @@
       "game_logic_rules": "Überlebt gemeinsam neun Wellen. Pro Welle wählt jedes Crewmitglied eine Aktion. +2 lädt eine Spur, ◆ fängt dort für eine Ladung eine Gefahr ab und ♡ repariert einen Rumpfpunkt. Übrige Gefahren treffen danach den Rumpf. Maximal fünf Rumpfpunkte.",
       "game_ui_rules": "Wähle eine markierte Aktion. Die Warnzeile zeigt übrige und ankommende Bedrohungen. Jede übrige Bedrohung verursacht nach den Aktionen der Crew einen Schaden.",
       "tutorial_strings": {
-        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "Überlebt gemeinsam neun Wellen. Pro Welle wählt jedes Crewmitglied eine Aktion. +2 lädt eine Spur, ◆ fängt dort für eine Ladung eine Gefahr ab und ♡ repariert einen Rumpfpunkt. Übrige Gefahren treffen danach den Rumpf. Maximal fünf Rumpfpunkte."
+        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "Überlebt gemeinsam neun Wellen. Pro Welle wählt jedes Crewmitglied eine Aktion. +2 lädt eine Spur, ◆ fängt dort für eine Ladung eine Gefahr ab und ♡ repariert einen Rumpfpunkt. Übrige Gefahren treffen danach den Rumpf. Maximal fünf Rumpfpunkte.",
+        "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "Überlebe neun Wellen zusammen. Fahrspuren aufladen, Bedrohungen abfangen und den gemeinsamen Rumpf reparieren.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "Spieler 1 · Abfangen in Spur 🌙 vorbereiten\nWarte einen Abfang auf der Mondspur. Es braucht gespeicherte Ladung, um eine eingehende Bedrohung zu stoppen.",
+        "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "Spieler 2 · Abfangen in Spur 🌙 vorbereiten\nEin anderes Crewmitglied wartet einen Abfang auf derselben Spur. Prüfen Sie, ob genügend Ladung für beide verfügbar ist.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Spieler 1 · Abfangen in Spur 🌙 vorbereiten\nWarte die nächste Verteidigung ab, während du die Ladung und den Rumpf beobachtest. Vergeudete Abfangstellen lassen andere Bedrohungen offen."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -292,7 +304,11 @@
       "game_logic_rules": "Sobrevivam juntos a nove vagas. Cada tripulante escolhe uma ação por vaga. +2 carrega uma faixa, ◆ gasta uma carga para interceptar uma ameaça nessa faixa e ♡ repara um ponto de casco. As ameaças restantes atingem o casco depois das ações. Casco máximo de cinco.",
       "game_ui_rules": "Escolha uma ação destacada. A linha de alerta mostra as ameaças restantes e as que chegaram. Cada ameaça restante causa um dano após todos agirem.",
       "tutorial_strings": {
-        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "Sobrevivam juntos a nove vagas. Cada tripulante escolhe uma ação por vaga. +2 carrega uma faixa, ◆ gasta uma carga para interceptar uma ameaça nessa faixa e ♡ repara um ponto de casco. As ameaças restantes atingem o casco depois das ações. Casco máximo de cinco."
+        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "Sobrevivam juntos a nove vagas. Cada tripulante escolhe uma ação por vaga. +2 carrega uma faixa, ◆ gasta uma carga para interceptar uma ameaça nessa faixa e ♡ repara um ponto de casco. As ameaças restantes atingem o casco depois das ações. Casco máximo de cinco.",
+        "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "Sobreviver nove ondas juntas. Carregue vias, intercepte ameaças e conserte o casco compartilhado.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "Jogador 1 · Preparar uma interceção na faixa 🌙\nFaçam a fila de uma interceptação na faixa lunar. Precisa de carregamento armazenado para parar uma ameaça.",
+        "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "Jogador 2 · Preparar uma interceção na faixa 🌙\nOutro membro da tripulação faz fila de uma interceptação na mesma faixa. Verifique se há carga suficiente disponível para ambos.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "Jogador 1 · Preparar uma interceção na faixa 🌙\nFaça a fila da próxima defesa enquanto observa a carga da pista e o casco. Interceptações desperdiçadas deixam outras ameaças descobertas."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -328,7 +344,11 @@
       "game_logic_rules": "团队共同抵御九波威胁。每波每人选一个行动。+2 给通道充能，◆ 消耗一点能量拦截该通道的一次威胁，♡ 修复一点船体。行动结束后未拦截威胁伤害船体。船体最多五点。",
       "game_ui_rules": "选择一项高亮操作。警报行显示剩余威胁数与来袭威胁总数。全体船员行动后，每个剩余威胁造成一点伤害。",
       "tutorial_strings": {
-        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "团队共同抵御九波威胁。每波每人选一个行动。+2 给通道充能，◆ 消耗一点能量拦截该通道的一次威胁，♡ 修复一点船体。行动结束后未拦截威胁伤害船体。船体最多五点。"
+        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "团队共同抵御九波威胁。每波每人选一个行动。+2 给通道充能，◆ 消耗一点能量拦截该通道的一次威胁，♡ 修复一点船体。行动结束后未拦截威胁伤害船体。船体最多五点。",
+        "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "共活了九波海充电车道、拦截威胁和修理共用船体。",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "玩家 1 · 安排一次 🌙 航道拦截\n在月球路上拦截它需要存储电荷来阻止威胁的到来",
+        "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "玩家 2 · 安排一次 🌙 航道拦截\n另一名船员排队在同一条通道上拦截。检查是否对两者都有足够的收费。",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "玩家 1 · 安排一次 🌙 航道拦截\n观看车道和船体充电时 排出下一个防守队被浪费的拦截使其他威胁暴露出来。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -364,7 +384,11 @@
       "game_logic_rules": "मिलकर नौ लहरों से बचें। हर सदस्य हर लहर में एक चाल चुने। +2 मार्ग चार्ज करता है, ◆ एक चार्ज खर्च कर उस मार्ग का एक खतरा रोकता है और ♡ जहाज़ की एक मरम्मत करता है। बचे खतरे कार्रवाइयों के बाद टकराते हैं। मरम्मत की अधिकतम सीमा पाँच है।",
       "game_ui_rules": "कोई हाइलाइट की गई चाल चुनें। चेतावनी पंक्ति शेष और आने वाले खतरों की संख्या दिखाती है। सबकी चाल के बाद हर शेष खतरा एक नुकसान करता है।",
       "tutorial_strings": {
-        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "मिलकर नौ लहरों से बचें। हर सदस्य हर लहर में एक चाल चुने। +2 मार्ग चार्ज करता है, ◆ एक चार्ज खर्च कर उस मार्ग का एक खतरा रोकता है और ♡ जहाज़ की एक मरम्मत करता है। बचे खतरे कार्रवाइयों के बाद टकराते हैं। मरम्मत की अधिकतम सीमा पाँच है।"
+        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "मिलकर नौ लहरों से बचें। हर सदस्य हर लहर में एक चाल चुने। +2 मार्ग चार्ज करता है, ◆ एक चार्ज खर्च कर उस मार्ग का एक खतरा रोकता है और ♡ जहाज़ की एक मरम्मत करता है। बचे खतरे कार्रवाइयों के बाद टकराते हैं। मरम्मत की अधिकतम सीमा पाँच है।",
+        "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "नौ लहरों को एक साथ जीवित रखें। लोड लाइनों, खतरों को रोकें और साझा छेद की मरम्मत करें।",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "खिलाड़ी 1 · मार्ग 🌙 में एक खतरा रोकने की तैयारी करें\nचंद्रमा लाइन में एक इंटरसेप्ट का पता लगाएं। आने वाले खतरे को रोकने के लिए एक भंडारण शुल्क की आवश्यकता है।",
+        "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "खिलाड़ी 2 · मार्ग 🌙 में एक खतरा रोकने की तैयारी करें\nएक और चालक दल के सदस्य एक ही लाइन में एक कब्जा कर लेते हैं। जांचें कि दोनों के लिए पर्याप्त शुल्क उपलब्ध है या नहीं।",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "खिलाड़ी 1 · मार्ग 🌙 में एक खतरा रोकने की तैयारी करें\nअगले रक्षा को देखते हुए लाइन लोड और गड्ढे की निगरानी करें। अप्रचलित कब्जे अन्य खतरों को अनदेखा करते हैं।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -400,7 +424,11 @@
       "game_logic_rules": "واجهوا تسع موجات معًا. يختار كل فرد إجراءً في كل موجة. يشحن +2 مسارًا، ويستهلك ◆ شحنة لاعتراض تهديد في المسار، ويصلح ♡ نقطة واحدة. تضرب التهديدات المتبقية الهيكل بعد الإجراءات. الحد الأعلى للهيكل خمس نقاط.",
       "game_ui_rules": "اختر إجراءً مميزًا. يعرض سطر التحذير عدد التهديدات المتبقية والقادمة. يُلحق كل تهديد متبقٍ نقطة ضرر بعد أن يلعب الجميع.",
       "tutorial_strings": {
-        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "واجهوا تسع موجات معًا. يختار كل فرد إجراءً في كل موجة. يشحن +2 مسارًا، ويستهلك ◆ شحنة لاعتراض تهديد في المسار، ويصلح ♡ نقطة واحدة. تضرب التهديدات المتبقية الهيكل بعد الإجراءات. الحد الأعلى للهيكل خمس نقاط."
+        "Survive nine waves together. Each crew member queues one action per wave. +2 charges a lane, ◆ spends one charge to intercept one threat in that lane, and ♡ repairs one hull point. Unintercepted threats hit the hull after the crew acts. Five hull is the maximum.": "واجهوا تسع موجات معًا. يختار كل فرد إجراءً في كل موجة. يشحن +2 مسارًا، ويستهلك ◆ شحنة لاعتراض تهديد في المسار، ويصلح ♡ نقطة واحدة. تضرب التهديدات المتبقية الهيكل بعد الإجراءات. الحد الأعلى للهيكل خمس نقاط.",
+        "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.": "البقاء على قيد الحياة تسع موجات معا. شحن الممرات ، واعتراض التهديدات وإصلاح الهيكل المشترك.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.": "اللاعب 1 · جهّز اعتراضًا في المسار 🌙\nإصطفوا في الطابور في ممر القمر يحتاج إلى شحنة مخزنة لإيقاف تهديد قادم.",
+        "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.": "اللاعب 2 · جهّز اعتراضًا في المسار 🌙\nيقوم أحد أفراد الطاقم الآخرين بالوقوف في الطوابير في نفس الممر. تحقق مما إذا كانت هناك رسوم كافية متاحة لكليهما.",
+        "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.": "اللاعب 1 · جهّز اعتراضًا في المسار 🌙\nصف الدفاع التالي أثناء مشاهدة شحن الممر والهيكل. الاعتراضات الضائعة تترك تهديدات أخرى مكشوفة."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -2447,5 +2475,31 @@
       }
     ]
   },
-  "game_addition_request_id_and_secret": "example-package-relay_nine"
+  "game_addition_request_id_and_secret": "example-package-relay_nine",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Survive nine waves together. Charge lanes, intercept threats and repair the shared hull.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Queue one intercept in lane 🌙\nQueue an intercept in the moon lane. It needs stored charge to stop an incoming threat.",
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "text": "Player 2 · Queue one intercept in lane 🌙\nAnother crew member queues an intercept in the same lane. Check whether enough charge is available for both.",
+        "move": {
+          "index": 3
+        }
+      },
+      {
+        "text": "Player 1 · Queue one intercept in lane 🌙\nQueue the next defense while watching lane charge and the hull. Wasted intercepts leave other threats uncovered.",
+        "move": {
+          "index": 3
+        }
+      }
+    ]
+  }
 }

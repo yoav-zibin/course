@@ -1105,7 +1105,12 @@
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. ابدأ سلسلة بأي قيمة ثم العب القيمة التالية المعروضة. اضغط على تمرير إن لم تكن لديك ورقة بهذه القيمة. يمنحك لعب ورقة مكافأة الرقائق المعروضة. يفوز أول من يلعب كل أوراقه.",
       "tutorial_strings": {
-        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+        "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way.": "كن أول من يلعب كل بطاقة. تتسلق الرتب بالترتيب عبر البدلات ، ويمكن لبطاقات اللوحة كسب مكافآت على طول الطريق.",
+        "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "اللاعب 1 · 6♠. ابدأ الركض في السادسة. يجب أن تزيد اللعبة التالية من الرتبة ، بغض النظر عن الدعوى.",
+        "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "اللاعب 1 · 7♥. سبعة من قلوب يلي ستة من البستوني. عقد رتبة اللازمة يسمح هذا اللاعب للحفاظ على بطاقات سفك.",
+        "Player 1 · 8♣. The five board cards collect bonus counters.": "اللاعب 1 · 8♣. The five board cards collect bonus counters.",
+        "Player 1 · Pass. Pass when you cannot continue.": "اللاعب 1 · مرر. Pass when you cannot continue."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1138,7 +1143,12 @@
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie auszuspielen. Beginne eine Folge mit einem beliebigen Wert und spiele dann den angezeigten nächsten Wert. Tippe auf Passen, wenn dir dieser Wert fehlt. Eine Bonuskarte bringt die angezeigten Chips. Wer zuerst keine Karten mehr hat, gewinnt.",
       "tutorial_strings": {
-        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+        "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way.": "Seien Sie der Erste, um jede Karte zu spielen. Ranken klettern in Reihenfolge über Farben, und Brettkarten können Boni auf dem Weg zu verdienen.",
+        "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "Spieler 1 · 6♠. Beginnen Sie einen Lauf um sechs. Das nächste Spiel muss den Rang erhöhen, unabhängig von der Farbe.",
+        "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "Spieler 1 · 7♥. Die Herz-Sieb folgt den Pik-Sechs. Mit dem nötigen Rang kann dieser Spieler Karten vergießen.",
+        "Player 1 · 8♣. The five board cards collect bonus counters.": "Spieler 1 · 8♣. The five board cards collect bonus counters.",
+        "Player 1 · Pass. Pass when you cannot continue.": "Spieler 1 · Passen. Pass when you cannot continue."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1171,7 +1181,12 @@
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_ui_rules": "Toca una carta resaltada para jugarla. Abre una secuencia con cualquier valor y luego juega el siguiente valor indicado. Toca Pasar si no tienes cartas de ese valor. Al jugar una carta de premio ganas las fichas indicadas. Gana quien se queda sin cartas primero.",
       "tutorial_strings": {
-        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+        "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way.": "Sé el primero en jugar cada carta. Los rangos suben en orden entre palos, y las cartas de mesa pueden ganar bonos en el camino.",
+        "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "Jugador 1 · 6♠. Comienza una carrera a las seis. La siguiente jugada debe aumentar el rango, independientemente del palo.",
+        "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "Jugador 1 · 7♥. El siete de corazones sigue el seis de picas. Mantener el rango necesario permite a este jugador seguir despojando de cartas.",
+        "Player 1 · 8♣. The five board cards collect bonus counters.": "Jugador 1 · 8♣. The five board cards collect bonus counters.",
+        "Player 1 · Pass. Pass when you cannot continue.": "Jugador 1 · Pasar. Pass when you cannot continue."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1204,7 +1219,12 @@
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Ouvrez une suite avec n’importe quelle valeur, puis jouez la valeur suivante indiquée. Touchez Passer si vous n’avez aucune carte de cette valeur. Jouer une belle carte rapporte les jetons indiqués. Videz votre main en premier pour gagner.",
       "tutorial_strings": {
-        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+        "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way.": "Soyez d'abord à jouer chaque carte. Les classements grimpent dans l'ordre des costumes, et les cartes de bord peuvent gagner des bonus le long du chemin.",
+        "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "Joueur 1 · 6♠. Commencez à courir à six heures. La prochaine pièce doit augmenter le rang, peu importe le costume.",
+        "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "Joueur 1 · 7♥. Le sept de cœur suit le six de pique. Le fait de garder le rang nécessaire permet à ce joueur de garder des cartes de partage.",
+        "Player 1 · 8♣. The five board cards collect bonus counters.": "Joueur 1 · 8♣. The five board cards collect bonus counters.",
+        "Player 1 · Pass. Pass when you cannot continue.": "Joueur 1 · Passer. Pass when you cannot continue."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1237,7 +1257,12 @@
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_ui_rules": "उभरे हुए पत्ते पर टैप करके उसे खेलें। क्रम किसी भी दर्जे से शुरू करें, फिर दिखाया गया अगला दर्जा खेलें। उस दर्जे का पत्ता न हो तो पास पर टैप करें। बोनस पत्ता खेलने पर दिखाए गए टोकन मिलते हैं। सबसे पहले सारे पत्ते खेलने वाला जीतता है।",
       "tutorial_strings": {
-        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+        "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way.": "हर कार्ड को खेलने के लिए पहले ही कोशिश कीजिए ।",
+        "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "खिलाड़ी 1 · 6♠. छह बजे एक चलाना आरंभ करें. अगला खेल सूट के अनुसार संख्या को बढ़ानी चाहिए, चाहे सूट कितना भी हो.",
+        "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "खिलाड़ी 1 · 7♥. हुकुम की छक्का के बगल में लाल पान के सत्ता को रखें. आवश्यक रैंक को होल्ड करने से इस खिलाड़ी को शादी के कार्ड को रखने देता है.",
+        "Player 1 · 8♣. The five board cards collect bonus counters.": "खिलाड़ी 1 · 8♣. The five board cards collect bonus counters.",
+        "Player 1 · Pass. Pass when you cannot continue.": "खिलाड़ी 1 · पास. Pass when you cannot continue."
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1270,7 +1295,12 @@
       "game_logic_rules": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
       "game_ui_rules": "Toque em uma carta destacada para jogá-la. Inicie uma sequência com qualquer valor e depois jogue o próximo valor indicado. Toque em Passar se você não tiver uma carta desse valor. Jogar uma carta de bônus rende as fichas indicadas. Esvazie sua mão primeiro para vencer.",
       "tutorial_strings": {
-        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins."
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.",
+        "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way.": "Seja primeiro a jogar cada carta. Ranques escalar em ordem através de ternos, e cartas de bordo pode ganhar bônus ao longo do caminho.",
+        "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "Jogador 1 · 6♠. Comece uma corrida às seis. A próxima jogada deve aumentar a classificação, independentemente do fato.",
+        "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "Jogador 1 · 7♥. O sete de corações segue o seis de espadas. Manter a posição necessária permite que este jogador continue a jogar cartas.",
+        "Player 1 · 8♣. The five board cards collect bonus counters.": "Jogador 1 · 8♣. The five board cards collect bonus counters.",
+        "Player 1 · Pass. Pass when you cannot continue.": "Jogador 1 · Passar. Pass when you cannot continue."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1303,7 +1333,12 @@
       "game_logic_rules": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。",
       "game_ui_rules": "点按高亮的牌即可打出。可以用任意点数开新的一轮牌序，然后打出提示的下一个点数。没有对应点数的牌时，点按跳过。打出奖励牌可获得显示的筹码。最先出完手牌的人获胜。",
       "tutorial_strings": {
-        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。"
+        "Play ascending ranks regardless of suit. A king ends the run. Pass when you cannot continue. If everyone else passes, the last player starts a new run. The five board cards collect bonus counters. First to empty their hand wins.": "不分花色递增出牌。K 结束序列。无法接牌就跳过。其他人都跳过后，最后出牌者开新序列。五张盘面牌可拿奖励。先出完牌获胜。",
+        "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way.": "排队攀登, 并可以赚到奖金",
+        "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.": "玩家 1 · 6♠. 6点开始跑步 下一出戏必须提高军衔",
+        "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.": "玩家 1 · 7♥. 红桃 7 跟随黑桃 6 。 持有所需的级别可以让此玩家保持牌的停放。",
+        "Player 1 · 8♣. The five board cards collect bonus counters.": "玩家 1 · 8♣. 五张盘面牌可拿奖励。",
+        "Player 1 · Pass. Pass when you cannot continue.": "玩家 1 · 退出竞拍. 无法接牌就跳过。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1444,5 +1479,36 @@
       "table_play_hint": "Your hand · Tap a highlighted card"
     },
     "ui_code": "const WORDS = {\"title\": \"Nain Jaune\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"table_wins\": \"{name} wins\", \"table_turn\": \"Your turn\", \"table_wait\": \"Waiting for {name}\", \"table_hand\": \"Your hand\", \"table_lead\": \"Lead any rank\", \"table_need\": \"Next rank · {rank}\", \"table_waiting\": \"Waiting for play\", \"table_ended\": \"Match ended\", \"table_totals\": \"{cards} cards · +{bonus}\", \"table_blocked\": \"No {rank} in your hand\", \"table_passed\": \"{name} passed\", \"table_claim\": \"{name} played {card} · +{bonus} counters\", \"table_played\": \"{name} played {card}\", \"table_prizes\": \"Bonus cards · counters awarded\", \"table_play_hint\": \"Your hand · Tap a highlighted card\"};\n\nconst RANKS = 'A23456789'.split('').concat(['10', 'J', 'Q', 'K']);\nconst SUITS = '♣♦♥♠';\nconst PRIZES = [[21, 1], [9, 2], [49, 3], [37, 4], [18, 5]];\nconst rank = card => (card % 13 + 1) % 13;\nconst face = card => RANKS[rank(card)] + SUITS[Math.floor(card / 13)];\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => {\n      const characters = Array.from(player.name);\n      return characters.length > 13 ? characters.slice(0, 12).join('') + '…' : player.name;\n    });\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay && seat != null && turn === seat;\n    const choices = active ? view.choices : [];\n    const playable = new Map(choices.filter(move => move.card != null).map(move => [move.card, move]));\n    const pass = choices.find(move => move.pass);\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const moves = new Map();\n\n    function label(id, text, x, y, font_size, color = '#f7e8d9') {\n      scene.labels.push({id, text, x, y, font_size, color});\n    }\n    function piece(id, type, text, x, y) {\n      scene.pieces.push({id, type, text, board: 'main', position: {x, y}, actions: []});\n    }\n    function cardPiece(card, x, y, playable) {\n      const red = /[♦♥]$/.test(face(card));\n      const type = playable ? (red ? 'playable_red' : 'playable_black') : (red ? 'red' : 'cool');\n      piece('card_' + card, type, face(card), x, y);\n    }\n    function action(id, aria_label, x, y, width, height, move) {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      moves.set(id, move);\n    }\n\n    const winner = view.winners[0];\n    let status = turn == null ? t('table_waiting') : t('table_wait', {name: names[turn]});\n    if (over) status = winner == null ? t('table_ended') : t('table_wins', {name: names[winner]});\n    if (active) status = t('table_turn');\n    label('title', t('title'), 22, 12, 32);\n    label('status', status, 22, 50, 24, '#f4d58b');\n\n    view.counts.forEach((count, index) => {\n      const x = 22 + index % 4 * 149;\n      const y = 90 + Math.floor(index / 4) * 49;\n      label('seat_' + index, names[index], x, y, 18, index === turn || index === winner ? '#f4d58b' : '#f7e8d9');\n      label('total_' + index, t('table_totals', {cards: count, bonus: view.bonuses[index]}),\n        x, y + 22, 16, '#c0dcd6');\n    });\n\n    const nextRank = RANKS[view.need];\n    const lastWasPass = view.last >= 0 && (view.seat !== view.leader || (view.need < 0 && rank(view.last) !== 12));\n    if (!over) {\n      const prompt = pass ? t('table_blocked', {rank: nextRank}) :\n        nextRank == null ? t('table_lead') : t('table_need', {rank: nextRank});\n      label('next', prompt, 126, 196, 23, '#f4d58b');\n    }\n    if (pass) {\n      const text = t('pass');\n      piece('pass_button', 'pass_button', text, 519, 225);\n      action('pass', text, 519, 225, 154, 64, pass);\n    }\n    if (view.last >= 0) {\n      cardPiece(view.last, 65, 244, false);\n      if (lastWasPass) {\n        const passer = (view.seat + names.length - 1) % names.length;\n        label('last_pass', t('table_passed', {name: names[passer]}), 126, 228, 20);\n      }\n      const points = PRIZES.find(([card]) => card === view.last)?.[1];\n      const lastPlay = points ?\n        t('table_claim', {name: names[view.leader], card: face(view.last), bonus: points * names.length}) :\n        t('table_played', {name: names[view.leader], card: face(view.last)});\n      label('last_play', lastPlay, 126, 261, 19);\n    }\n\n    label('prizes', t('table_prizes'), 22, 293, 19, '#c0dcd6');\n    PRIZES.forEach(([card, value], index) => {\n      const x = 70 + 120 * index;\n      piece('prize_' + card, card === 18 ? 'yellow_prize' : 'prize',\n        face(card) + '  +' + value * names.length, x, 336);\n    });\n\n    if (view.hand.length) {\n      label('hand', t(playable.size ? 'table_play_hint' : 'table_hand'), 22, 371, 21, '#c0dcd6');\n      const hand = view.hand.slice().sort((a, b) => rank(a) - rank(b) || a - b);\n      hand.forEach((card, index) => {\n        const x = 70 + index % 5 * 120;\n        const y = 436 + Math.floor(index / 5) * 78;\n        const move = playable.get(card);\n        cardPiece(card, x, y, !!move);\n        if (move) action('play_' + card, face(card), x, y, 96, 72, move);\n      });\n    }\n\n    const move = event?.type === 'tap' ? moves.get(event.id) : null;\n    return move ? {scene, make_move: move} : {scene};\n  },\n};\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be first to play every card. Ranks climb in order across suits, and board cards can earn bonuses along the way."
+      },
+      {
+        "text": "Player 1 · 6♠. Begin a run at six. The next play must increase the rank, regardless of suit.",
+        "move": {
+          "card": 43
+        }
+      },
+      {
+        "text": "Player 1 · 7♥. The seven of hearts follows the six of spades. Holding the needed rank allows this player to keep shedding cards.",
+        "move": {
+          "card": 31
+        }
+      },
+      {
+        "text": "Player 1 · 8♣. The five board cards collect bonus counters.",
+        "move": {
+          "card": 6
+        }
+      },
+      {
+        "text": "Player 1 · Pass. Pass when you cannot continue.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
   }
 }

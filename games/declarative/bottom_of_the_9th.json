@@ -861,7 +861,10 @@
       "game_ui_rules": "يتناوب لاعبان على اللعب ولكل منهما ست محاولات. تمنح المحاولة الآمنة نقطة واحدة باحتمال 80٪، والعادية نقطتين باحتمال 50٪، والجريئة أربع نقاط باحتمال 25٪. لا نقاط للمحاولة الفاشلة. بعد اثنتي عشرة محاولة يفوز صاحب أعلى نتيجة. تساوي النتيجتين يعني التعادل.",
       "tutorial_strings": {
         "A quick sports version of Bottom of the 9th: choose safe, normal or bold plays and score the most.": "نسخة رياضية سريعة من Bottom of the 9th: اختر لعبات آمنة أو عادية أو جريئة وسجّل أكثر.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "الانتهاء مع المزيد من النقاط. كل منعطف يقدم درجة صغيرة أكثر أمانا أو أكبر خطورة واحدة.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "اختيار اللعب الآمن. لديها أفضل فرصة للتسجيل ولكن يستحق نقطة واحدة فقط.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "يجيب الجانب الآخر مع اللعب الآمن أيضا. قارن المجاميع الجديدة قبل أن تقرر ما إذا كانت لعبة أكبر وأكثر خطورة تستحق أخذها."
       },
       "client_strings": {
         "match_title": "المباراة",
@@ -897,7 +900,10 @@
       "game_ui_rules": "Zwei Spieler sind abwechselnd an der Reihe und haben je sechs Spielzüge. Sicher gibt mit 80 % Wahrscheinlichkeit 1 Punkt, normal mit 50 % 2 Punkte und gewagt mit 25 % 4 Punkte. Ein Fehlschlag bringt keine Punkte. Nach zwölf Zügen gewinnt der höhere Punktestand. Bei Gleichstand endet das Spiel unentschieden.",
       "tutorial_strings": {
         "A quick sports version of Bottom of the 9th: choose safe, normal or bold plays and score the most.": "Eine schnelle Sportversion von Bottom of the 9th: Wähle sichere, normale oder wagemutige Spielzüge und punkte am meisten.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "Mit mehr Punkten beenden. Jeder Zug bietet eine sicherere kleine Punktzahl oder eine riskantere größere.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Wählen Sie das sichere Spiel. Es hat die beste Chance, zu punkten, aber ist nur einen Punkt wert.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "Die andere Seite antwortet auch mit einem sicheren Spiel. Vergleichen Sie die neuen Gesamtwerte, bevor Sie entscheiden, ob ein größeres, riskanteres Spiel wert ist."
       },
       "client_strings": {
         "match_title": "Spiel",
@@ -933,7 +939,10 @@
       "game_ui_rules": "Dos jugadores se turnan para hacer seis jugadas cada uno. La jugada segura tiene un 80 % de probabilidad de dar 1 punto, la normal un 50 % de dar 2 y la audaz un 25 % de dar 4. Un fallo no da puntos. Tras doce jugadas, gana la puntuación más alta. Si son iguales, hay empate.",
       "tutorial_strings": {
         "A quick sports version of Bottom of the 9th: choose safe, normal or bold plays and score the most.": "Una versión deportiva rápida de Bottom of the 9th: elige jugadas seguras, normales o audaces y anota más.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "Termina con más puntos. Cada turno ofrece una puntuación más segura o una más arriesgada.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Elige el juego seguro. Tiene la mejor oportunidad de anotar, pero vale sólo un punto.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "La otra parte responde con un juego seguro también. Compare los nuevos totales antes de decidir si un juego más grande y arriesgado vale la pena."
       },
       "client_strings": {
         "match_title": "Partido",
@@ -969,7 +978,10 @@
       "game_ui_rules": "À tour de rôle, deux joueurs effectuent chacun six actions. Une action sûre donne 1 point avec 80 % de chances, une action normale 2 points avec 50 %, et une action audacieuse 4 points avec 25 %. Un échec ne rapporte rien. Après douze actions, le meilleur score gagne. Deux scores égaux donnent un match nul.",
       "tutorial_strings": {
         "A quick sports version of Bottom of the 9th: choose safe, normal or bold plays and score the most.": "Une version sportive rapide de Bottom of the 9th : choisissez des actions prudentes, normales ou audacieuses et marquez le plus.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "Finissez avec plus de points. Chaque tour offre un score plus sûr ou un plus grand risque.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Choisissez le jeu sûr. Il a la meilleure chance de marquer, mais ne vaut qu'un point.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "L'autre côté répond aussi avec un jeu sûr. Comparez les nouveaux totaux avant de décider si un jeu plus grand et plus risqué vaut la peine d'être pris."
       },
       "client_strings": {
         "match_title": "Match",
@@ -1005,7 +1017,10 @@
       "game_ui_rules": "दो खिलाड़ी बारी-बारी से छह-छह चालें चलते हैं। सुरक्षित चाल से 1 अंक पाने की 80% संभावना है, सामान्य चाल से 2 अंक पाने की 50% और साहसी चाल से 4 अंक पाने की 25%। असफल चाल पर कोई अंक नहीं मिलता। बारह चालों के बाद अधिक अंक वाला खिलाड़ी जीतता है। समान अंक होने पर मुकाबला बराबर रहता है।",
       "tutorial_strings": {
         "A quick sports version of Bottom of the 9th: choose safe, normal or bold plays and score the most.": "Bottom of the 9th का तेज़ खेल संस्करण: सुरक्षित, सामान्य या जोखिम भरी चालें चुनें और सबसे ज़्यादा अंक बनाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "और हर बार जब आप किसी से मिलते हैं तो आप उसे अपने साथ ले जाते हैं ।",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "सुरक्षित खेल चुनें. इसके पास कैंचिंग का सर्वोत्तम अवसर है लेकिन केवल एक ही बिंदु है.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "दूसरे पक्ष का जवाब एक सुरक्षित खेल के साथ भी है ।"
       },
       "client_strings": {
         "match_title": "मैच",
@@ -1041,7 +1056,10 @@
       "game_ui_rules": "Dois jogadores se revezam e fazem seis jogadas cada. A jogada segura tem 80% de chance de valer 1 ponto, a normal tem 50% de valer 2 e a ousada tem 25% de valer 4. Falhar não dá pontos. Após doze jogadas, vence a maior pontuação. Pontuações iguais dão empate.",
       "tutorial_strings": {
         "A quick sports version of Bottom of the 9th: choose safe, normal or bold plays and score the most.": "Uma versão desportiva rápida de Bottom of the 9th: escolha jogadas seguras, normais ou ousadas e marque mais.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "Termine com mais pontos. Cada turno oferece uma pontuação pequena mais segura ou uma maior mais arriscada.",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Escolha o jogo seguro. Tem a melhor chance de marcar, mas vale apenas um ponto.",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "O outro lado responde com um jogo seguro também. Compare os novos totais antes de decidir se um jogo maior e mais arriscado vale a pena tomar."
       },
       "client_strings": {
         "match_title": "Jogo",
@@ -1077,7 +1095,10 @@
       "game_ui_rules": "两名玩家轮流行动，各有六次机会。稳妥打法有 80% 的机会得 1 分，普通打法有 50% 的机会得 2 分，大胆打法有 25% 的机会得 4 分。失败不得分。十二次行动后，得分较高者获胜，同分则为平局。",
       "tutorial_strings": {
         "A quick sports version of Bottom of the 9th: choose safe, normal or bold plays and score the most.": "Bottom of the 9th的快节奏体育版：选择稳妥、普通或大胆的打法，争取得分最多。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Finish with more points. Every turn offers a safer small score or a riskier larger one.": "以更多分数结束。 每一个转弯都会带来更安全的小分数或更大的风险。",
+        "Choose the safe play. It has the best chance of scoring but is worth only one point.": "选择安全游戏。 它有最好的得分机会, 但只值一分。",
+        "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "另一边的答案也是安全的。 比较新的总数后再决定一个更大的、 风险更大的游戏是否值得使用 。"
       },
       "client_strings": {
         "match_title": "比赛",
@@ -1107,5 +1128,24 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-bottom_of_the_9th"
+  "game_addition_request_id_and_secret": "unpublished-example-bottom_of_the_9th",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Finish with more points. Every turn offers a safer small score or a riskier larger one."
+      },
+      {
+        "text": "Choose the safe play. It has the best chance of scoring but is worth only one point.",
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "text": "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.",
+        "move": {
+          "play": 0
+        }
+      }
+    ]
+  }
 }

@@ -2127,7 +2127,11 @@
       "game_logic_rules": "Mueve el balón un paso en cualquiera de ocho direcciones, trazando una línea que no se puede repetir ni seguir por la banda. Si caes en un punto que ya tiene línea o en el borde del campo, juegas otra vez. Entra en la portería rival para ganar; quien no pueda mover pierde. Tras 120 jugadas hay empate.",
       "game_ui_rules": "Toca un punto resaltado junto al balón para moverte allí. Las líneas verdes son del jugador 1 y las rosas del jugador 2. El jugador 1 ataca la portería de arriba y el jugador 2 la de abajo.",
       "tutorial_strings": {
-        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "Mueve el balón un paso en cualquiera de ocho direcciones, trazando una línea que no se puede repetir ni seguir por la banda. Si caes en un punto que ya tiene línea o en el borde del campo, juegas otra vez. Entra en la portería rival para ganar; quien no pueda mover pierde. Tras 120 jugadas hay empate."
+        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "Mueve el balón un paso en cualquiera de ocho direcciones, trazando una línea que no se puede repetir ni seguir por la banda. Si caes en un punto que ya tiene línea o en el borde del campo, juegas otra vez. Entra en la portería rival para ganar; quien no pueda mover pierde. Tras 120 jugadas hay empate.",
+        "Draw a path into the opposing goal. A previously used edge cannot be used again.": "Dibuja un camino hacia el objetivo opuesto. Un borde usado previamente no puede ser usado de nuevo.",
+        "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "Jugador 1 · Punto 40\nMueve la bola un paso y marca el borde. Esa línea no está disponible en el viaje de regreso.",
+        "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "Jugador 2 · Punto 48\nElija otra dirección del nuevo punto. Compruebe las líneas existentes antes de comprometerse a una ruta.",
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Jugador 1 · Punto 38\nAvance a lo largo de un borde fresco. Un punto ya visitado puede crear un rebote y extender un giro."
       },
       "client_strings": {
         "title": "Fútbol de papel",
@@ -2152,7 +2156,11 @@
       "game_logic_rules": "Déplacez le ballon d'un pas dans l'une des huit directions en traçant une ligne qui ne peut ni être réutilisée ni longer la touche. Arriver sur un point déjà relié ou sur le bord du terrain donne un nouveau coup. Entrez dans le but adverse pour gagner ; qui ne peut plus jouer perd. Après 120 coups, la partie est nulle.",
       "game_ui_rules": "Touchez un point surligné à côté du ballon pour vous y rendre. Les lignes vertes sont celles du joueur 1 et les roses celles du joueur 2. Le joueur 1 attaque le but du haut et le joueur 2 celui du bas.",
       "tutorial_strings": {
-        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "Déplacez le ballon d'un pas dans l'une des huit directions en traçant une ligne qui ne peut ni être réutilisée ni longer la touche. Arriver sur un point déjà relié ou sur le bord du terrain donne un nouveau coup. Entrez dans le but adverse pour gagner ; qui ne peut plus jouer perd. Après 120 coups, la partie est nulle."
+        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "Déplacez le ballon d'un pas dans l'une des huit directions en traçant une ligne qui ne peut ni être réutilisée ni longer la touche. Arriver sur un point déjà relié ou sur le bord du terrain donne un nouveau coup. Entrez dans le but adverse pour gagner ; qui ne peut plus jouer perd. Après 120 coups, la partie est nulle.",
+        "Draw a path into the opposing goal. A previously used edge cannot be used again.": "Dessinez un chemin vers l'objectif opposé. Un bord utilisé précédemment ne peut pas être utilisé à nouveau.",
+        "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "Joueur 1 · Point 40\nDéplacez la balle d'une marche et marquez le bord. Cette ligne est maintenant indisponible lors du voyage de retour.",
+        "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "Joueur 2 · Point 48\nChoisissez une autre direction à partir du nouveau point. Vérifiez les lignes existantes avant de vous engager sur une route.",
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Joueur 1 · Point 38\nAvancez le long d'un bord frais. Un point déjà visité peut créer un rebond et prolonger un virage."
       },
       "client_strings": {
         "title": "Football sur papier",
@@ -2177,7 +2185,11 @@
       "game_logic_rules": "Bewege den Ball einen Schritt in eine von acht Richtungen und zeichne eine Linie, die nicht wiederholt werden oder an der Seitenlinie entlanglaufen darf. Wer auf einem Punkt mit Linie oder am Spielfeldrand landet, darf noch einmal ziehen. Triff das gegnerische Tor, um zu gewinnen; wer nicht ziehen kann, verliert. Nach 120 Zügen ist es unentschieden.",
       "game_ui_rules": "Tippe auf einen markierten Punkt neben dem Ball, um dorthin zu ziehen. Grüne Linien gehören Spieler 1, rosa Linien Spieler 2. Spieler 1 greift das obere Tor an, Spieler 2 das untere.",
       "tutorial_strings": {
-        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "Bewege den Ball einen Schritt in eine von acht Richtungen und zeichne eine Linie, die nicht wiederholt werden oder an der Seitenlinie entlanglaufen darf. Wer auf einem Punkt mit Linie oder am Spielfeldrand landet, darf noch einmal ziehen. Triff das gegnerische Tor, um zu gewinnen; wer nicht ziehen kann, verliert. Nach 120 Zügen ist es unentschieden."
+        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "Bewege den Ball einen Schritt in eine von acht Richtungen und zeichne eine Linie, die nicht wiederholt werden oder an der Seitenlinie entlanglaufen darf. Wer auf einem Punkt mit Linie oder am Spielfeldrand landet, darf noch einmal ziehen. Triff das gegnerische Tor, um zu gewinnen; wer nicht ziehen kann, verliert. Nach 120 Zügen ist es unentschieden.",
+        "Draw a path into the opposing goal. A previously used edge cannot be used again.": "Zeichne einen Weg in das gegnerische Ziel. Eine zuvor verwendete Kante kann nicht wieder verwendet werden.",
+        "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "Spieler 1 · Punkt 40\nBewegen Sie den Ball einen Schritt und markieren Sie die Kante. Diese Linie ist jetzt auf der Rückfahrt nicht verfügbar.",
+        "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "Spieler 2 · Punkt 48\nWählen Sie eine andere Richtung aus dem neuen Punkt. Überprüfen Sie bestehende Linien, bevor Sie eine Route eingeben.",
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Spieler 1 · Punkt 38\nVorrücken entlang einer frischen Kante. Ein bereits besuchter Punkt kann einen Sprung erzeugen und eine Wendung verlängern."
       },
       "client_strings": {
         "title": "Papierfußball",
@@ -2202,7 +2214,11 @@
       "game_logic_rules": "Mova a bola um passo em uma das oito direções, desenhando uma linha que não pode ser repetida nem seguir a lateral. Cair em um ponto que já tem linha ou na borda do campo dá outra jogada. Entre no gol adversário para vencer; quem não puder jogar perde. Após 120 jogadas, empate.",
       "game_ui_rules": "Toque em um ponto destacado ao lado da bola para ir até lá. As linhas verdes são do jogador 1 e as rosas do jogador 2. O jogador 1 ataca o gol de cima e o jogador 2 o de baixo.",
       "tutorial_strings": {
-        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "Mova a bola um passo em uma das oito direções, desenhando uma linha que não pode ser repetida nem seguir a lateral. Cair em um ponto que já tem linha ou na borda do campo dá outra jogada. Entre no gol adversário para vencer; quem não puder jogar perde. Após 120 jogadas, empate."
+        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "Mova a bola um passo em uma das oito direções, desenhando uma linha que não pode ser repetida nem seguir a lateral. Cair em um ponto que já tem linha ou na borda do campo dá outra jogada. Entre no gol adversário para vencer; quem não puder jogar perde. Após 120 jogadas, empate.",
+        "Draw a path into the opposing goal. A previously used edge cannot be used again.": "Desenhe um caminho para o objetivo oposto. Uma borda previamente usada não pode ser usada novamente.",
+        "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "Jogador 1 · Ponto 40\nMova a bola um passo e marque a borda. Essa linha agora não está disponível na viagem de regresso.",
+        "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "Jogador 2 · Ponto 48\nEscolha outra direção do novo ponto. Verifique as linhas existentes antes de se comprometer a uma rota.",
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "Jogador 1 · Ponto 38\nAvance ao longo de uma borda fresca. Um ponto já visitado pode criar um rebote e estender uma volta."
       },
       "client_strings": {
         "title": "Futebol de papel",
@@ -2227,7 +2243,11 @@
       "game_logic_rules": "沿八个方向之一把球移动一步并画线，线不能重复，也不能沿边线。落在已有线的点或场地边缘时可再走一步。把球送入对方球门即获胜；无法移动的一方落败。满 120 步为平局。",
       "game_ui_rules": "点击球旁边高亮的点即可移动到那里。绿线是玩家 1 的走法，粉线是玩家 2 的走法。玩家 1 进攻上方球门，玩家 2 进攻下方球门。",
       "tutorial_strings": {
-        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "沿八个方向之一把球移动一步并画线，线不能重复，也不能沿边线。落在已有线的点或场地边缘时可再走一步。把球送入对方球门即获胜；无法移动的一方落败。满 120 步为平局。"
+        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "沿八个方向之一把球移动一步并画线，线不能重复，也不能沿边线。落在已有线的点或场地边缘时可再走一步。把球送入对方球门即获胜；无法移动的一方落败。满 120 步为平局。",
+        "Draw a path into the opposing goal. A previously used edge cannot be used again.": "绘制对立目标的路径。 无法再次使用先前使用的边缘 。",
+        "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "玩家 1 · 点 40\n球向前一步,标记边缘这条线路现在回程时无法接通。",
+        "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "玩家 2 · 点 48\n从新点选择另一个方向。 在承诺到一条路线之前检查现有的行 。",
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "玩家 1 · 点 38\n沿着新的边缘前进。 已经访问过的点可以产生反弹并延长转弯。"
       },
       "client_strings": {
         "title": "纸上足球",
@@ -2252,7 +2272,11 @@
       "game_logic_rules": "गेंद को आठ दिशाओं में से किसी एक में एक कदम चलाएँ और रेखा खींचें; रेखा दोहराई नहीं जा सकती और किनारे की रेखा पर नहीं चल सकती। पहले से रेखा वाले बिंदु या मैदान के किनारे पर पहुँचने पर एक और चाल मिलती है। विरोधी के गोल में पहुँचकर जीतें; जो चल न सके वह हार जाता है। 120 चालों के बाद खेल बराबर रहता है।",
       "game_ui_rules": "गेंद के पास चमकते बिंदु को दबाकर वहाँ जाएँ। हरी रेखाएँ खिलाड़ी 1 की और गुलाबी रेखाएँ खिलाड़ी 2 की चालें हैं। खिलाड़ी 1 ऊपरी गोल पर और खिलाड़ी 2 निचले गोल पर हमला करता है।",
       "tutorial_strings": {
-        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "गेंद को आठ दिशाओं में से किसी एक में एक कदम चलाएँ और रेखा खींचें; रेखा दोहराई नहीं जा सकती और किनारे की रेखा पर नहीं चल सकती। पहले से रेखा वाले बिंदु या मैदान के किनारे पर पहुँचने पर एक और चाल मिलती है। विरोधी के गोल में पहुँचकर जीतें; जो चल न सके वह हार जाता है। 120 चालों के बाद खेल बराबर रहता है।"
+        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "गेंद को आठ दिशाओं में से किसी एक में एक कदम चलाएँ और रेखा खींचें; रेखा दोहराई नहीं जा सकती और किनारे की रेखा पर नहीं चल सकती। पहले से रेखा वाले बिंदु या मैदान के किनारे पर पहुँचने पर एक और चाल मिलती है। विरोधी के गोल में पहुँचकर जीतें; जो चल न सके वह हार जाता है। 120 चालों के बाद खेल बराबर रहता है।",
+        "Draw a path into the opposing goal. A previously used edge cannot be used again.": "विपरीत लक्ष्य के लिए एक रास्ता बनाएं। पहले उपयोग किए गए कवर को फिर से इस्तेमाल नहीं किया जा सकता है।",
+        "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "खिलाड़ी 1 · बिंदु 40\nगेंद को एक कदम आगे बढ़ाएं और किनारे को चिह्नित करें। यह लाइन अब वापसी यात्रा पर उपलब्ध नहीं है।",
+        "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "खिलाड़ी 2 · बिंदु 48\nनए बिंदु से एक और दिशा चुनें। एक मार्ग पर जाने से पहले मौजूदा लाइनों की जांच करें।",
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "खिलाड़ी 1 · बिंदु 38\nएक ताजा किनारे के साथ आगे बढ़ें। एक पहले से ही देखा गया बिंदु एक बूउंस बना सकता है और एक टूर्नामेंट का विस्तार कर सकता है।"
       },
       "client_strings": {
         "title": "पेपर फुटबॉल",
@@ -2277,7 +2301,11 @@
       "game_logic_rules": "حرّك الكرة خطوة واحدة في أحد ثمانية اتجاهات مع رسم خط لا يمكن إعادة استخدامه ولا السير به على خط التماس. الهبوط على نقطة فيها خط أو على حافة الملعب يمنحك حركة أخرى. أدخل مرمى الخصم لتفوز؛ ومن لا يستطيع التحرك يخسر. بعد 120 حركة تنتهي المباراة بالتعادل.",
       "game_ui_rules": "اضغط نقطة مميزة بجوار الكرة للانتقال إليها. الخطوط الخضراء للاعب 1 والوردية للاعب 2. يهاجم اللاعب 1 المرمى العلوي واللاعب 2 المرمى السفلي.",
       "tutorial_strings": {
-        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "حرّك الكرة خطوة واحدة في أحد ثمانية اتجاهات مع رسم خط لا يمكن إعادة استخدامه ولا السير به على خط التماس. الهبوط على نقطة فيها خط أو على حافة الملعب يمنحك حركة أخرى. أدخل مرمى الخصم لتفوز؛ ومن لا يستطيع التحرك يخسر. بعد 120 حركة تنتهي المباراة بالتعادل."
+        "Move the ball one step along any of eight directions on the pitch, drawing a line that cannot be reused or run along the touchline. Landing on a point that already has a line, or the edge of the pitch, gives you another move. Enter the opponent's goal to win; a player who cannot move loses. After 120 moves the game is a draw.": "حرّك الكرة خطوة واحدة في أحد ثمانية اتجاهات مع رسم خط لا يمكن إعادة استخدامه ولا السير به على خط التماس. الهبوط على نقطة فيها خط أو على حافة الملعب يمنحك حركة أخرى. أدخل مرمى الخصم لتفوز؛ ومن لا يستطيع التحرك يخسر. بعد 120 حركة تنتهي المباراة بالتعادل.",
+        "Draw a path into the opposing goal. A previously used edge cannot be used again.": "ارسم مسارًا إلى الهدف المقابل. لا يمكن استخدام حافة مستعملة سابقًا مرة أخرى.",
+        "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.": "اللاعب 1 · النقطة 40\nحرك الكرة خطوة واحدة و ضع علامة على الحافة. هذا الخط غير متوفر الآن في رحلة العودة.",
+        "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.": "اللاعب 2 · النقطة 48\nاختر اتجاهًا آخر من النقطة الجديدة. تحقق من الخطوط الموجودة قبل الالتزام بمسار.",
+        "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.": "اللاعب 1 · النقطة 38\nتقدم على طول حافة جديدة. يمكن للنقطة التي تمت زيارتها بالفعل إنشاء ارتداد وتمديد منعطف."
       },
       "client_strings": {
         "title": "كرة القدم الورقية",
@@ -2296,5 +2324,31 @@
         "point": "النقطة {n}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Draw a path into the opposing goal. A previously used edge cannot be used again.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Point 40\nMove the ball one step and mark the edge. That line is now unavailable on the return trip.",
+        "move": {
+          "to": 39
+        }
+      },
+      {
+        "text": "Player 2 · Point 48\nChoose another direction from the new point. Check existing lines before committing to a route.",
+        "move": {
+          "to": 47
+        }
+      },
+      {
+        "text": "Player 1 · Point 38\nAdvance along a fresh edge. An already visited point can create a bounce and extend a turn.",
+        "move": {
+          "to": 37
+        }
+      }
+    ]
   }
 }

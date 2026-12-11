@@ -1958,7 +1958,12 @@
       "game_logic_rules": "يلعب أربعة أشخاص توزيعة واحدة من 13 ورقة لكل لاعب. لكل لاعب فرصة واحدة للتمرير أو رفع المزايدة من 5 إلى 13 أكلة. يختار صاحب أعلى مزايدة نوع الحكم ويبدأ الأكلة الأولى. إذا مرّ الجميع، يتولّى اللاعب الأول تعهّد 5 أكلات. اتبع نوع الورقة الأولى إن أمكن، وإلا فلك أن تلعب أي ورقة. تفوز أعلى ورقة حكم بالأكلة، وإن لم تُلعب ورقة حكم تفوز أعلى ورقة من النوع الذي بدأت به الأكلة. يبدأ الفائز الأكلة التالية. بعد 13 أكلة، يفوز اللاعب المنفرد إذا حقق تعهّده، وإلا يفوز المدافعون الثلاثة.",
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
       "tutorial_strings": {
-        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win."
+        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.",
+        "One player tries to win the number of tricks promised in the auction. The other three players win together if they stop the soloist.": "يحاول لاعب واحد الفوز بعدد الحيل التي وعد بها في المزاد. يفوز اللاعبون الثلاثة الآخرون معًا إذا أوقفوا عازف منفرد.",
+        "Player 1 · Bid 5. Bid five because this hand is willing to play alone for at least five tricks. The other three players will defend if the bid holds.": "اللاعب 1 · زايد بـ 5. المزايدة خمسة لأن هذه اليد على استعداد للعب وحدها لمدة خمس حيل على الأقل. سوف يدافع اللاعبون الثلاثة الآخرون إذا استمر العرض.",
+        "Player 2 · Pass. Passing gives up the chance to name trump and avoids promising six or more tricks.": "اللاعب 2 · مرّر. التخلي عن فرصة تسمية ترامب وتجنب وعد ستة أو أكثر من الحيل.",
+        "Player 3 · Pass. Each seat gets one chance to pass or raise the bid, from 5 to 13 tricks.": "اللاعب 3 · مرّر. يلعب أربعة أشخاص توزيعة واحدة من 13 ورقة لكل لاعب. لكل لاعب فرصة واحدة للتمرير أو رفع المزايدة من 5 إلى 13 أكلة. يختار صاحب أعلى مزايدة نوع الحكم ويبدأ الأكلة الأولى. إذا مرّ الجميع، يتولّى اللاعب الأول تعهّد 5 أكلات. اتبع نوع الورقة الأولى إن أمكن، وإلا فلك أن تلعب أي ورقة. تفوز أعلى ورقة حكم بالأكلة، وإن لم تُلعب ورقة حكم تفوز أعلى ورقة من النوع الذي بدأت به الأكلة. يبدأ الفائز الأكلة التالية. بعد 13 أكلة، يفوز اللاعب المنفرد إذا حقق تعهّده، وإلا يفوز المدافعون الثلاثة.",
+        "Player 4 · Pass. The highest bidder chooses trump and leads the first trick.": "اللاعب 4 · مرّر. يلعب أربعة أشخاص توزيعة واحدة من 13 ورقة لكل لاعب. لكل لاعب فرصة واحدة للتمرير أو رفع المزايدة من 5 إلى 13 أكلة. يختار صاحب أعلى مزايدة نوع الحكم ويبدأ الأكلة الأولى. إذا مرّ الجميع، يتولّى اللاعب الأول تعهّد 5 أكلات. اتبع نوع الورقة الأولى إن أمكن، وإلا فلك أن تلعب أي ورقة. تفوز أعلى ورقة حكم بالأكلة، وإن لم تُلعب ورقة حكم تفوز أعلى ورقة من النوع الذي بدأت به الأكلة. يبدأ الفائز الأكلة التالية. بعد 13 أكلة، يفوز اللاعب المنفرد إذا حقق تعهّده، وإلا يفوز المدافعون الثلاثة."
       },
       "client_strings": {
         "all_pass": "مرّ الجميع. يتولى اللاعب الأول تعهّد 5 أكلات.",
@@ -2000,7 +2005,12 @@
       "game_logic_rules": "Vier Spieler spielen eine Runde mit je 13 Karten. Jeder darf einmal passen oder das Gebot auf 5 bis 13 Stiche erhöhen. Wer am höchsten bietet, bestimmt Trumpf und spielt aus. Passen alle, übernimmt der erste Spieler ein Gebot von 5 Stichen. Bediene die ausgespielte Farbe, wenn du kannst. Sonst darfst du jede Karte spielen. Der höchste Trumpf gewinnt den Stich. Wird kein Trumpf gespielt, gewinnt die höchste Karte der ausgespielten Farbe. Der Gewinner spielt zum nächsten Stich aus. Nach 13 Stichen gewinnt der Solist, wenn er sein Gebot erfüllt hat. Sonst gewinnen alle drei Verteidiger.",
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
       "tutorial_strings": {
-        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win."
+        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.",
+        "One player tries to win the number of tricks promised in the auction. The other three players win together if they stop the soloist.": "Ein Spieler versucht, die Anzahl der in der Auktion versprochenen Tricks zu gewinnen. Die anderen drei Spieler gewinnen zusammen, wenn sie den Solisten aufhalten.",
+        "Player 1 · Bid 5. Bid five because this hand is willing to play alone for at least five tricks. The other three players will defend if the bid holds.": "Spieler 1 · 5 bieten. Fünf Gebote, weil diese Hand bereit ist, für mindestens fünf Stiche alleine zu spielen. Die anderen drei Spieler werden verteidigen, wenn das Gebot hält.",
+        "Player 2 · Pass. Passing gives up the chance to name trump and avoids promising six or more tricks.": "Spieler 2 · Passen. Durchgeben gibt die Chance auf Trumpf zu nennen und vermeidet vielversprechende sechs oder mehr Tricks.",
+        "Player 3 · Pass. Each seat gets one chance to pass or raise the bid, from 5 to 13 tricks.": "Spieler 3 · Passen. Vier Spieler spielen eine Runde mit je 13 Karten. Jeder darf einmal passen oder das Gebot auf 5 bis 13 Stiche erhöhen. Wer am höchsten bietet, bestimmt Trumpf und spielt aus. Passen alle, übernimmt der erste Spieler ein Gebot von 5 Stichen. Bediene die ausgespielte Farbe, wenn du kannst. Sonst darfst du jede Karte spielen. Der höchste Trumpf gewinnt den Stich. Wird kein Trumpf gespielt, gewinnt die höchste Karte der ausgespielten Farbe. Der Gewinner spielt zum nächsten Stich aus. Nach 13 Stichen gewinnt der Solist, wenn er sein Gebot erfüllt hat. Sonst gewinnen alle drei Verteidiger.",
+        "Player 4 · Pass. The highest bidder chooses trump and leads the first trick.": "Spieler 4 · Passen. Vier Spieler spielen eine Runde mit je 13 Karten. Jeder darf einmal passen oder das Gebot auf 5 bis 13 Stiche erhöhen. Wer am höchsten bietet, bestimmt Trumpf und spielt aus. Passen alle, übernimmt der erste Spieler ein Gebot von 5 Stichen. Bediene die ausgespielte Farbe, wenn du kannst. Sonst darfst du jede Karte spielen. Der höchste Trumpf gewinnt den Stich. Wird kein Trumpf gespielt, gewinnt die höchste Karte der ausgespielten Farbe. Der Gewinner spielt zum nächsten Stich aus. Nach 13 Stichen gewinnt der Solist, wenn er sein Gebot erfüllt hat. Sonst gewinnen alle drei Verteidiger."
       },
       "client_strings": {
         "all_pass": "Alle passen. Der erste Platz übernimmt ein Gebot von 5.",
@@ -2042,7 +2052,12 @@
       "game_logic_rules": "Se juega una mano con cuatro jugadores y 13 cartas por persona. Cada jugador puede pasar o subir la puja una vez, entre 5 y 13 bazas. Quien más puja elige el triunfo y abre la primera baza. Si todos pasan, el primer jugador asume un contrato de 5 bazas. Sigue el palo de salida si puedes. Si no puedes, juega cualquier carta. Gana el triunfo más alto o, si no se jugó triunfo, la carta más alta del palo de salida. Quien gana abre la siguiente baza. Tras 13 bazas, el solista gana si cumple su contrato. Si no, ganan los tres defensores.",
       "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
       "tutorial_strings": {
-        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win."
+        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.",
+        "One player tries to win the number of tricks promised in the auction. The other three players win together if they stop the soloist.": "Un jugador intenta ganar el número de trucos prometidos en la subasta. Los otros tres jugadores ganan juntos si paran al solista.",
+        "Player 1 · Bid 5. Bid five because this hand is willing to play alone for at least five tricks. The other three players will defend if the bid holds.": "Jugador 1 · Pujar 5. La oferta cinco porque esta mano está dispuesta a jugar sola por lo menos cinco trucos. Los otros tres jugadores defenderán si la oferta se mantiene.",
+        "Player 2 · Pass. Passing gives up the chance to name trump and avoids promising six or more tricks.": "Jugador 2 · Pasar. El paso renuncia a la oportunidad de nombrar triunfo y evita seis o más trucos prometedores.",
+        "Player 3 · Pass. Each seat gets one chance to pass or raise the bid, from 5 to 13 tricks.": "Jugador 3 · Pasar. Cada jugador puede pasar o subir la puja una vez, entre 5 y 13 bazas.",
+        "Player 4 · Pass. The highest bidder chooses trump and leads the first trick.": "Jugador 4 · Pasar. Quien más puja elige el triunfo y abre la primera baza."
       },
       "client_strings": {
         "all_pass": "Todos pasaron. El primer asiento toma la puja de 5.",
@@ -2084,7 +2099,12 @@
       "game_logic_rules": "Jouez une donne à quatre avec 13 cartes par joueur. Chaque joueur peut une fois passer ou surenchérir de 5 à 13 plis. Le meilleur enchérisseur choisit l’atout et entame. Si tout le monde passe, le premier joueur joue un contrat de 5 plis. Fournissez à la couleur demandée si possible. Sinon, jouez la carte de votre choix. Le plus fort atout remporte le pli. Sans atout joué, la plus forte carte de la couleur demandée l’emporte. Le gagnant entame le pli suivant. Après 13 plis, le soliste gagne s’il remplit son contrat. Sinon, les trois défenseurs gagnent.",
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
       "tutorial_strings": {
-        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win."
+        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.",
+        "One player tries to win the number of tricks promised in the auction. The other three players win together if they stop the soloist.": "Un joueur essaie de gagner le nombre de tours promis dans la vente aux enchères. Les trois autres joueurs gagnent ensemble s'ils arrêtent le soliste.",
+        "Player 1 · Bid 5. Bid five because this hand is willing to play alone for at least five tricks. The other three players will defend if the bid holds.": "Joueur 1 · Enchère 5. Enchérir cinq parce que cette main est prête à jouer seule pour au moins cinq tours. Les trois autres joueurs se défendront si l'enchérissement tient.",
+        "Player 2 · Pass. Passing gives up the chance to name trump and avoids promising six or more tricks.": "Joueur 2 · Passer. Passage donne la chance de nommer la prime et évite de promet six ou plus tours.",
+        "Player 3 · Pass. Each seat gets one chance to pass or raise the bid, from 5 to 13 tricks.": "Joueur 3 · Passer. Jouez une donne à quatre avec 13 cartes par joueur. Chaque joueur peut une fois passer ou surenchérir de 5 à 13 plis. Le meilleur enchérisseur choisit l’atout et entame. Si tout le monde passe, le premier joueur joue un contrat de 5 plis. Fournissez à la couleur demandée si possible. Sinon, jouez la carte de votre choix. Le plus fort atout remporte le pli. Sans atout joué, la plus forte carte de la couleur demandée l’emporte. Le gagnant entame le pli suivant. Après 13 plis, le soliste gagne s’il remplit son contrat. Sinon, les trois défenseurs gagnent.",
+        "Player 4 · Pass. The highest bidder chooses trump and leads the first trick.": "Joueur 4 · Passer. Jouez une donne à quatre avec 13 cartes par joueur. Chaque joueur peut une fois passer ou surenchérir de 5 à 13 plis. Le meilleur enchérisseur choisit l’atout et entame. Si tout le monde passe, le premier joueur joue un contrat de 5 plis. Fournissez à la couleur demandée si possible. Sinon, jouez la carte de votre choix. Le plus fort atout remporte le pli. Sans atout joué, la plus forte carte de la couleur demandée l’emporte. Le gagnant entame le pli suivant. Après 13 plis, le soliste gagne s’il remplit son contrat. Sinon, les trois défenseurs gagnent."
       },
       "client_strings": {
         "all_pass": "Tout le monde a passé. Le premier siège joue un contrat de 5.",
@@ -2126,7 +2146,12 @@
       "game_logic_rules": "चार खिलाड़ी खेलते हैं और हर खिलाड़ी को 13 पत्ते मिलते हैं। हर खिलाड़ी को एक बार पास करने या 5 से 13 चालों के बीच बोली बढ़ाने का मौका मिलता है। सबसे ऊँची बोली लगाने वाला तुरुप चुनता है और पहली चाल चलता है। अगर सभी पास करें, तो पहला खिलाड़ी 5 चालों की बोली लेता है। हो सके तो पहली चली गई चाल के सूट का पत्ता खेलें। वह सूट न हो तो कोई भी पत्ता खेलें। सबसे बड़ा तुरुप चाल जीतता है। तुरुप न हो तो शुरू के सूट का सबसे बड़ा पत्ता जीतता है। जीतने वाला अगली चाल शुरू करता है। 13 चालों के बाद एकल खिलाड़ी अपनी बोली पूरी करने पर जीतता है। वरना तीनों बचाव खिलाड़ी जीतते हैं।",
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
       "tutorial_strings": {
-        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win."
+        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.",
+        "One player tries to win the number of tricks promised in the auction. The other three players win together if they stop the soloist.": "एक खिलाड़ी ने रणनीति में प्रतिज्ञा की हुई चाल की संख्या जीतने की कोशिश की है. दूसरे तीन खिलाड़ी एक साथ जीते हैं अगर वे सोलोइसिस्ट को बन्द करें.",
+        "Player 1 · Bid 5. Bid five because this hand is willing to play alone for at least five tricks. The other three players will defend if the bid holds.": "खिलाड़ी 1 · 5 की बोली. Bd पाँच क्योंकि यह हाथ कम से कम पांच चाल के लिए अकेले खेलने के लिए तैयार है. अन्य तीन खिलाड़ी रक्षा करेगा यदि बोली जाता है.",
+        "Player 2 · Pass. Passing gives up the chance to name trump and avoids promising six or more tricks.": "खिलाड़ी 2 · पास. इस तरह, वे छः या उससे ज़्यादा तरीकों से अपना नाम नहीं बता पाते ।",
+        "Player 3 · Pass. Each seat gets one chance to pass or raise the bid, from 5 to 13 tricks.": "खिलाड़ी 3 · पास. चार खिलाड़ी खेलते हैं और हर खिलाड़ी को 13 पत्ते मिलते हैं। हर खिलाड़ी को एक बार पास करने या 5 से 13 चालों के बीच बोली बढ़ाने का मौका मिलता है। सबसे ऊँची बोली लगाने वाला तुरुप चुनता है और पहली चाल चलता है। अगर सभी पास करें, तो पहला खिलाड़ी 5 चालों की बोली लेता है। हो सके तो पहली चली गई चाल के सूट का पत्ता खेलें। वह सूट न हो तो कोई भी पत्ता खेलें। सबसे बड़ा तुरुप चाल जीतता है। तुरुप न हो तो शुरू के सूट का सबसे बड़ा पत्ता जीतता है। जीतने वाला अगली चाल शुरू करता है। 13 चालों के बाद एकल खिलाड़ी अपनी बोली पूरी करने पर जीतता है। वरना तीनों बचाव खिलाड़ी जीतते हैं।",
+        "Player 4 · Pass. The highest bidder chooses trump and leads the first trick.": "खिलाड़ी 4 · पास. चार खिलाड़ी खेलते हैं और हर खिलाड़ी को 13 पत्ते मिलते हैं। हर खिलाड़ी को एक बार पास करने या 5 से 13 चालों के बीच बोली बढ़ाने का मौका मिलता है। सबसे ऊँची बोली लगाने वाला तुरुप चुनता है और पहली चाल चलता है। अगर सभी पास करें, तो पहला खिलाड़ी 5 चालों की बोली लेता है। हो सके तो पहली चली गई चाल के सूट का पत्ता खेलें। वह सूट न हो तो कोई भी पत्ता खेलें। सबसे बड़ा तुरुप चाल जीतता है। तुरुप न हो तो शुरू के सूट का सबसे बड़ा पत्ता जीतता है। जीतने वाला अगली चाल शुरू करता है। 13 चालों के बाद एकल खिलाड़ी अपनी बोली पूरी करने पर जीतता है। वरना तीनों बचाव खिलाड़ी जीतते हैं।"
       },
       "client_strings": {
         "all_pass": "सभी पास हुए। पहला खिलाड़ी 5 की बोली लेता है।",
@@ -2168,7 +2193,12 @@
       "game_logic_rules": "Joga-se uma mão com quatro jogadores e 13 cartas por pessoa. Cada jogador pode passar ou subir o lance uma vez, de 5 a 13 vazas. Quem fizer o maior lance escolhe o trunfo e abre a primeira vaza. Se todos passarem, o primeiro jogador assume um contrato de 5 vazas. Segue o naipe de saída se puderes. Caso contrário, podes jogar qualquer carta. Ganha o trunfo mais alto ou, se ninguém jogar trunfo, a carta mais alta do naipe de saída. Quem ganha abre a próxima vaza. Após 13 vazas, o solista vence se cumprir o contrato. Caso contrário, os três defensores vencem.",
       "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
       "tutorial_strings": {
-        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win."
+        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.",
+        "One player tries to win the number of tricks promised in the auction. The other three players win together if they stop the soloist.": "Um jogador tenta ganhar o número de truques prometidos no leilão. Os outros três jogadores ganham juntos se eles pararem o solista.",
+        "Player 1 · Bid 5. Bid five because this hand is willing to play alone for at least five tricks. The other three players will defend if the bid holds.": "Jogador 1 · Licitar 5. Oferta cinco porque esta mão está disposta a jogar sozinho para pelo menos cinco truques. Os outros três jogadores vão defender se a oferta aguentar.",
+        "Player 2 · Pass. Passing gives up the chance to name trump and avoids promising six or more tricks.": "Jogador 2 · Passar. Passar dá a chance de nomear trunfo e evita prometer seis ou mais truques.",
+        "Player 3 · Pass. Each seat gets one chance to pass or raise the bid, from 5 to 13 tricks.": "Jogador 3 · Passar. Cada jogador pode passar ou subir o lance uma vez, de 5 a 13 vazas.",
+        "Player 4 · Pass. The highest bidder chooses trump and leads the first trick.": "Jogador 4 · Passar. Quem fizer o maior lance escolhe o trunfo e abre a primeira vaza."
       },
       "client_strings": {
         "all_pass": "Todos passaram. O primeiro lugar assume um lance de 5.",
@@ -2210,7 +2240,12 @@
       "game_logic_rules": "四位玩家各发 13 张牌，只打一局。每人只有一次机会跳过或提高叫牌，范围为 5 至 13 墩。叫牌最高者确定主牌花色并首攻。如果所有人都跳过，首位玩家承担 5 墩合约。手中有领出花色时必须跟牌，否则可打任意牌。有主牌时最大的主牌赢墩，否则领出花色最大的牌赢墩。赢墩者领出下一墩。打完 13 墩后，独家达到叫牌墩数即获胜，否则三位防守者获胜。",
       "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
       "tutorial_strings": {
-        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "单局独家 Boston。竞叫五至十三墩，再定主。能跟花色就跟。达到叫分墩数则独家获胜，否则防守者获胜。"
+        "One deal of solo Boston. Bid five to thirteen tricks, then choose trump. Follow suit when possible. The soloist wins by reaching the bid, otherwise the defenders win.": "单局独家 Boston。竞叫五至十三墩，再定主。能跟花色就跟。达到叫分墩数则独家获胜，否则防守者获胜。",
+        "One player tries to win the number of tricks promised in the auction. The other three players win together if they stop the soloist.": "其中一个玩家试图赢得拍卖中承诺的技巧。其他三个玩家如果阻止独唱者,就会一起赢。",
+        "Player 1 · Bid 5. Bid five because this hand is willing to play alone for at least five tricks. The other three players will defend if the bid holds.": "玩家 1 · 叫牌 5. 第五场投标是因为这只手愿意单独玩五把戏。 如果投标有效,其他三个球员将为自己辩护。",
+        "Player 2 · Pass. Passing gives up the chance to name trump and avoids promising six or more tricks.": "玩家 2 · 跳过. 传承放弃取王名的机会 避免六招或更多招数",
+        "Player 3 · Pass. Each seat gets one chance to pass or raise the bid, from 5 to 13 tricks.": "玩家 3 · 跳过. 四位玩家各发 13 张牌，只打一局。每人只有一次机会跳过或提高叫牌，范围为 5 至 13 墩。叫牌最高者确定主牌花色并首攻。如果所有人都跳过，首位玩家承担 5 墩合约。手中有领出花色时必须跟牌，否则可打任意牌。有主牌时最大的主牌赢墩，否则领出花色最大的牌赢墩。赢墩者领出下一墩。打完 13 墩后，独家达到叫牌墩数即获胜，否则三位防守者获胜。",
+        "Player 4 · Pass. The highest bidder chooses trump and leads the first trick.": "玩家 4 · 跳过. 四位玩家各发 13 张牌，只打一局。每人只有一次机会跳过或提高叫牌，范围为 5 至 13 墩。叫牌最高者确定主牌花色并首攻。如果所有人都跳过，首位玩家承担 5 墩合约。手中有领出花色时必须跟牌，否则可打任意牌。有主牌时最大的主牌赢墩，否则领出花色最大的牌赢墩。赢墩者领出下一墩。打完 13 墩后，独家达到叫牌墩数即获胜，否则三位防守者获胜。"
       },
       "client_strings": {
         "all_pass": "所有人都跳过，首位玩家承担 5 墩合约。",
@@ -2247,5 +2282,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-boston"
+  "game_addition_request_id_and_secret": "unpublished-example-boston",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "One player tries to win the number of tricks promised in the auction. The other three players win together if they stop the soloist."
+      },
+      {
+        "text": "Player 1 · Bid 5. Bid five because this hand is willing to play alone for at least five tricks. The other three players will defend if the bid holds.",
+        "move": {
+          "bid": 5
+        }
+      },
+      {
+        "text": "Player 2 · Pass. Passing gives up the chance to name trump and avoids promising six or more tricks.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 3 · Pass. Each seat gets one chance to pass or raise the bid, from 5 to 13 tricks.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 4 · Pass. The highest bidder chooses trump and leads the first trick.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
+  }
 }

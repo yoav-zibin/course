@@ -4475,7 +4475,16 @@
       "game_ui_rules": "يرمي كل لاعب نردًا واحدًا لتحديد البادئ. اختر قطعة أو خانة الاحتياط أو الحاجز المميّز، ثم اختر وجهة مميّزة. إذا أمكن الوصول إلى الوجهة بنردين مختلفين، فاختر زر الحركة الموافق للنرد. تعرض الخانات عدد قطع الاحتياط والمصابة والمخرجة. وتظهر آخر حركة على اللوحة.",
       "tutorial_strings": {
         "Enter from reserve or move an entered checker. Reenter hit checkers first. Use the maximum dice. A fully played 1–2 earns a chosen double; all four chosen moves earn another roll. Bring all fifteen home and bear off first.": "أدخل من الاحتياط أو حرك قطعة دخلت. أعد المضروبة أولًا. استخدم أكبر عدد من النرد. لعب 1 و2 بالكامل يمنح مزدوجًا تختاره؛ لعب حركاته الأربع كلها يمنح رمية أخرى. اجمع الخمس عشرة في البيت وأخرجها أولًا.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "أوصل قطعك الخمس عشرة إلى منطقتك الداخلية ثم أخرجها. يفوز أول من يخرجها كلها.",
+        "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "اللاعب 1 · جهّز اللوح. جميع خمسة عشر لعبة الداما تبدأ في الاحتياطي. إعداد المجلس حتى يتمكن اللاعبون من لفة لأول منعطف.",
+        "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "اللاعب 1 · ارمِ نردًا واحدًا. يحدد الموت الأول الرقم الذي يحتاج اللاعب الآخر إلى التغلب عليه. نرد البداية: 5 / —.",
+        "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "اللاعب 2 · ارمِ نردًا واحدًا. النرد الافتتاحي مربوط. لفة مرة أخرى قبل جلب المدقق على متن الطائرة.",
+        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "اللاعب 1 · ارمِ نردًا واحدًا. هذه رمية افتتاحية. قارِن نرد اللاعبَين لتعرف من يبدأ.",
+        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "اللاعب 2 · ارمِ نردًا واحدًا. جهّز اللوح ثم يرمي كل لاعب نردًا لتحديد من يبدأ.",
+        "Player 1 · Roll dice. Roll two dice to begin this turn.": "اللاعب 1 · ارم النرد. ارم نردين لبدء هذا الدور.",
+        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "اللاعب 1 · اختر الاحتياط → الاحتياط → 4 [4]. أدخل من الاحتياط أو حرك قطعة دخلت.",
+        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "اللاعب 1 · اختر الاحتياط → الاحتياط → 1 [1]. استخدم نرداً لهذه الحركة ثم خطط للحركة التالية باستخدام ما تبقى."
       },
       "client_strings": {
         "bar_word": "الحاجز",
@@ -4529,7 +4538,16 @@
       "game_ui_rules": "Jeder würfelt einmal um den Start. Wähle einen markierten Stein, die Reserve oder die Leiste und dann ein markiertes Ziel. Führen zwei Würfel zum selben Ziel, wähle die entsprechende Schaltfläche. Die Ablagen zählen Reservesteine, geschlagene und ausgewürfelte Steine. Das Brett markiert den letzten Zug.",
       "tutorial_strings": {
         "Enter from reserve or move an entered checker. Reenter hit checkers first. Use the maximum dice. A fully played 1–2 earns a chosen double; all four chosen moves earn another roll. Bring all fifteen home and bear off first.": "Setze aus der Reserve ein oder bewege einen eingesetzten Stein. Geschlagene Steine zuerst zurückbringen. Nutze maximal viele Würfel. Eine vollständige 1–2 gibt einen gewählten Pasch; alle vier Züge geben einen weiteren Wurf. Bringe alle fünfzehn heim und spiele sie zuerst aus.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "Bringe alle fünfzehn Steine ins Heimfeld und würfle sie dann aus. Wer zuerst alle entfernt, gewinnt.",
+        "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "Spieler 1 · Brett vorbereiten. Alle fünfzehn Dames beginnen in Reserve. Stellen Sie das Brett auf, damit die Spieler für die erste Runde rollen können.",
+        "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "Spieler 1 · Einen Würfel werfen. Der erste Würfel legt die Zahl fest, die der andere Spieler schlagen muss. Startwürfel: 5 / —.",
+        "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "Spieler 2 · Einen Würfel werfen. Die Öffnungswürfel werden gebunden. Rollen Sie wieder, bevor Sie einen Checker auf das Brett bringen.",
+        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "Spieler 1 · Einen Würfel werfen. Das ist ein Eröffnungswurf. Vergleiche beide Würfel, um zu sehen, wer beginnt.",
+        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "Spieler 2 · Einen Würfel werfen. Bereite das Brett vor. Dann würfelt jeder um den ersten Zug.",
+        "Player 1 · Roll dice. Roll two dice to begin this turn.": "Spieler 1 · Würfeln. Wirf zwei Würfel, um diesen Zug zu beginnen.",
+        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "Spieler 1 · Reserve wählen → Reserve → 4 [4]. Setze aus der Reserve ein oder bewege einen eingesetzten Stein.",
+        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "Spieler 1 · Reserve wählen → Reserve → 1 [1]. Verbrauche einen Würfel für diesen Zug. Plane dann mit den verbleibenden Würfeln weiter."
       },
       "client_strings": {
         "bar_word": "Bar",
@@ -4583,7 +4601,16 @@
       "game_ui_rules": "Cada jugador tira un dado para decidir quién empieza. Elige una ficha, la reserva o la barra resaltada y luego un destino resaltado. Si dos dados llevan al mismo destino, elige el botón con el dado correspondiente. Las bandejas muestran las fichas en reserva, capturadas y retiradas. El tablero marca la última jugada.",
       "tutorial_strings": {
         "Enter from reserve or move an entered checker. Reenter hit checkers first. Use the maximum dice. A fully played 1–2 earns a chosen double; all four chosen moves earn another roll. Bring all fifteen home and bear off first.": "Entra desde la reserva o mueve una ficha ya entrada. Reingresa primero las golpeadas. Usa el máximo de dados. Un 1–2 completo da dobles elegidos; sus cuatro movimientos completos dan otra tirada. Lleva las quince a casa y retíralas primero.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "Lleva las quince fichas a tu zona final y luego sácalas. Gana quien saque primero las quince.",
+        "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "Jugador 1 · Preparar el tablero. Las quince damas comienzan en reserva. Configure el tablero para que los jugadores puedan rodar para la primera vuelta.",
+        "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "Jugador 1 · Tirar un dado. El primer dado establece el número que el otro jugador necesita para vencer. Dados iniciales: 5 / —.",
+        "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "Jugador 2 · Tirar un dado. Los dados de apertura están atados. Rodar de nuevo antes de llevar una chequera en el tablero.",
+        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "Jugador 1 · Tirar un dado. Esta es una tirada inicial. Compara los dados para ver quién mueve primero.",
+        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "Jugador 2 · Tirar un dado. Prepara el tablero; después cada jugador lanza para decidir quién empieza.",
+        "Player 1 · Roll dice. Roll two dice to begin this turn.": "Jugador 1 · Lanzar dados. Lanza dos dados para iniciar este turno.",
+        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "Jugador 1 · Elegir reserva → reserva → 4 [4]. Entra desde la reserva o mueve una ficha ya entrada.",
+        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "Jugador 1 · Elegir reserva → reserva → 1 [1]. Gasta un dado en este movimiento. Después, planea la siguiente jugada con los dados restantes."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -4637,7 +4664,16 @@
       "game_ui_rules": "Chaque joueur lance un dé pour déterminer qui commence. Touchez un pion, la réserve ou la barre en surbrillance, puis une destination indiquée. Si deux dés mènent au même endroit, choisissez le bouton du dé voulu. Les bacs comptent les pions en réserve, frappés et sortis. Le plateau signale le dernier coup.",
       "tutorial_strings": {
         "Enter from reserve or move an entered checker. Reenter hit checkers first. Use the maximum dice. A fully played 1–2 earns a chosen double; all four chosen moves earn another roll. Bring all fifteen home and bear off first.": "Entrez de la réserve ou déplacez une dame entrée. Rentrez les dames frappées en premier. Utilisez le maximum de dés. Un 1–2 complet donne un double choisi ; ses quatre mouvements complets donnent une relance. Ramenez les quinze à la maison et sortez-les en premier.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "Ramenez les quinze pions dans votre jan intérieur puis sortez-les. Le premier à sortir les quinze gagne.",
+        "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "Joueur 1 · Préparer le plateau. Les quinze checkers commencent en réserve. Configurez le tableau pour que les joueurs puissent rouler au premier tour.",
+        "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "Joueur 1 · Lancer un dé. La première matrice établit le nombre que l'autre joueur doit battre. Dés initiaux : 5 / —.",
+        "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "Joueur 2 · Lancer un dé. Les dés d'ouverture sont liés. Roulez encore avant d'apporter un checker sur le plateau.",
+        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "Joueur 1 · Lancer un dé. C’est un lancer d’ouverture. Comparez les dés pour savoir qui jouera en premier.",
+        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "Joueur 2 · Lancer un dé. Préparez le plateau, puis chaque joueur lance pour décider du premier tour.",
+        "Player 1 · Roll dice. Roll two dice to begin this turn.": "Joueur 1 · Lancer les dés. Lancez deux dés pour commencer ce tour.",
+        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "Joueur 1 · Choisir réserve → réserve → 4 [4]. Entrez de la réserve ou déplacez une dame entrée.",
+        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "Joueur 1 · Choisir réserve → réserve → 1 [1]. Utilisez un dé pour ce déplacement. Prévoyez ensuite le mouvement suivant avec les dés restants."
       },
       "client_strings": {
         "bar_word": "barre",
@@ -4691,7 +4727,16 @@
       "game_ui_rules": "पहले खिलाड़ी का फैसला करने के लिए दोनों खिलाड़ी एक-एक पासा फेंकते हैं। हाइलाइट की गई गोटी, रिज़र्व या बार चुनें, फिर हाइलाइट किया गया गंतव्य चुनें। अगर दोनों पासों से उसी जगह पहुँचा जा सकता है, तो संबंधित चाल के बटन से पासा चुनें। ट्रे रिज़र्व, मारी गई और बाहर निकाली गई गोटियाँ गिनती हैं। बोर्ड पिछली चाल दिखाता है।",
       "tutorial_strings": {
         "Enter from reserve or move an entered checker. Reenter hit checkers first. Use the maximum dice. A fully played 1–2 earns a chosen double; all four chosen moves earn another roll. Bring all fifteen home and bear off first.": "रिज़र्व से प्रवेश करें या अंदर का मोहरा चलें। मारे हुए मोहरे पहले लौटाएँ। अधिकतम पासे चलें। पूरा 1–2 मनचाहा डबल देता है; उसकी चारों चालें पूरी होने पर फिर फेंकें। पंद्रहों को घर लाकर पहले बाहर निकालें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "अपने पंद्रह गोटों को गृह क्षेत्र में लाकर बाहर निकालें। जो पहले सारे पंद्रह निकालता है, जीतता है।",
+        "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "खिलाड़ी 1 · बोर्ड तैयार करें. सभी पंद्रह चेकर बची हुई प्रारंभ होते हैं. बोर्ड को पहले पलट कर वो बोर्डपर रख सकते है.",
+        "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "खिलाड़ी 1 · एक पासा फेंकें. पहले मर चुका है अन्य खिलाड़ी की संख्या को हरा करने की जरूरत है. शुरुआती पासे: 5 / —.",
+        "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "खिलाड़ी 2 · एक पासा फेंकें. खोलने के लिये पाँसे का बांध दिया गया है. बोर्ड पर चेक लाने से पहले फिर से फेंकें.",
+        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "खिलाड़ी 1 · एक पासा फेंकें. यह शुरुआती फेंक है। दोनों के पासे देखकर तय करें कि पहली चाल किसकी है।",
+        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "खिलाड़ी 2 · एक पासा फेंकें. बोर्ड तैयार करें, फिर दोनों खिलाड़ी पहली बारी के लिए एक पासा फेंकें।",
+        "Player 1 · Roll dice. Roll two dice to begin this turn.": "खिलाड़ी 1 · पासे फेंकें. यह बारी शुरू करने के लिए दो पासे फेंकें।",
+        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "खिलाड़ी 1 · रिज़र्व चुनें → रिज़र्व → 4 [4]. रिज़र्व से प्रवेश करें या अंदर का मोहरा चलें।",
+        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "खिलाड़ी 1 · रिज़र्व चुनें → रिज़र्व → 1 [1]. इस चाल पर एक पासा खर्च करें। फिर बचे पासों से अगली चाल सोचें।"
       },
       "client_strings": {
         "bar_word": "बार",
@@ -4745,7 +4790,16 @@
       "game_ui_rules": "Cada jogador lança um dado para decidir quem começa. Selecione uma peça, a reserva ou a barra destacada e depois um destino destacado. Se dois dados levarem ao mesmo destino, selecione o botão do dado desejado. As bandejas contam as peças na reserva, capturadas e retiradas. O tabuleiro marca a última jogada.",
       "tutorial_strings": {
         "Enter from reserve or move an entered checker. Reenter hit checkers first. Use the maximum dice. A fully played 1–2 earns a chosen double; all four chosen moves earn another roll. Bring all fifteen home and bear off first.": "Entre da reserva ou mova uma peça já entrada. Reentre primeiro as batidas. Use o máximo de dados. Um 1–2 completo dá um par escolhido; os quatro movimentos completos dão outro lançamento. Traga as quinze para casa e retire-as primeiro.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "Leve as quinze peças para sua casa e depois retire-as. Vence quem primeiro retirar todas.",
+        "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "Jogador 1 · Preparar o tabuleiro. Todos os quinze damas começam em reserva. Configurar o quadro para que os jogadores possam rolar para a primeira volta.",
+        "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "Jogador 1 · Lançar um dado. O primeiro die estabelece o número que o outro jogador precisa bater. Dados iniciais: 5 / —.",
+        "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "Jogador 2 · Lançar um dado. Os dados de abertura estão empatados. Role novamente antes de trazer um dama para o tabuleiro.",
+        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "Jogador 1 · Lançar um dado. Esta é uma jogada de abertura. Compare os dados para ver quem começa.",
+        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "Jogador 2 · Lançar um dado. Prepare o tabuleiro; depois cada jogador lança para decidir quem começa.",
+        "Player 1 · Roll dice. Roll two dice to begin this turn.": "Jogador 1 · Lançar dados. Lance dois dados para começar esta vez.",
+        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "Jogador 1 · Escolher reserva → reserva → 4 [4]. Entre da reserva ou mova uma peça já entrada.",
+        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "Jogador 1 · Escolher reserva → reserva → 1 [1]. Use um dado neste movimento. Depois planeje a próxima jogada com os dados restantes."
       },
       "client_strings": {
         "bar_word": "barra",
@@ -4799,7 +4853,16 @@
       "game_ui_rules": "双方各掷一颗骰子决定先手。选择高亮的棋子、储备槽或横栏，再选择高亮的落点。如果两颗骰子都能到达同一落点，请用对应的走棋按钮选择骰子。棋子槽显示储备、被击中和已移出的棋子数量，棋盘标记上一手。",
       "tutorial_strings": {
         "Enter from reserve or move an entered checker. Reenter hit checkers first. Use the maximum dice. A fully played 1–2 earns a chosen double; all four chosen moves earn another roll. Bring all fifteen home and bear off first.": "可从备用区入场或移动已入场的子。被击子优先重入。尽可能多用骰子。走完1和2可选双骰；四步全用完可再掷。让十五子全部回家并率先移出。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins.": "先将十五枚棋子全部移入内盘，再逐一移出。率先移出全部棋子者获胜。",
+        "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.": "玩家 1 · 准备棋盘. 15个棋手都准备开始预备 设置棋盘让球员可以开始第一回合",
+        "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.": "玩家 1 · 掷一颗骰子. 第一种死亡确定其他玩家需要击败的数 。 开局骰子：5 / —.",
+        "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.": "玩家 2 · 掷一颗骰子. 开盘骰子是绑着的,再滚动,再把棋子带上板",
+        "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.": "玩家 1 · 掷一颗骰子. 这是决定先手的掷骰。比较两人的点数，看谁先走。",
+        "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.": "玩家 2 · 掷一颗骰子. 先准备棋盘，再由双方各掷一颗骰子决定先手。",
+        "Player 1 · Roll dice. Roll two dice to begin this turn.": "玩家 1 · 掷骰子. 掷两颗骰子开始本回合。",
+        "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.": "玩家 1 · 选择 备用区 → 备用区 → 4 [4]. 可从备用区入场或移动已入场的子。",
+        "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.": "玩家 1 · 选择 备用区 → 备用区 → 1 [1]. 本步使用一个骰子点数，再根据剩余骰子规划接下来的走法。"
       },
       "client_strings": {
         "bar_word": "栏",
@@ -4965,5 +5028,65 @@
       "turn_pause_ms": 0
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-acey_deucey"
+  "game_addition_request_id_and_secret": "unpublished-example-acey_deucey",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bring all fifteen checkers into your home board, then bear them off. The first player to remove all fifteen wins."
+      },
+      {
+        "text": "Player 1 · Prepare the board. All fifteen checkers start in reserve. Set up the board so the players can roll for the first turn.",
+        "move": {
+          "prepare": true
+        }
+      },
+      {
+        "text": "Player 1 · Roll one die. The first die establishes the number the other player needs to beat. Opening dice: 5 / —.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "Player 2 · Roll one die. The opening dice are tied. Roll again before bringing a checker onto the board.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "Player 1 · Roll one die. This is an opening roll. Compare the two players’ dice to see who gets the first move.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "Player 2 · Roll one die. Prepare the board, then each player rolls for first turn.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "Player 1 · Roll dice. Roll two dice to begin this turn.",
+        "move": {
+          "roll": true
+        }
+      },
+      {
+        "text": "Player 1 · Select reserve → reserve → 4 [4]. Enter from reserve or move an entered checker.",
+        "move": {
+          "from": -2,
+          "to": 3,
+          "die": 4
+        }
+      },
+      {
+        "text": "Player 1 · Select reserve → reserve → 1 [1]. Spend a die on this move. After it is used, plan the next move with the dice that remain.",
+        "move": {
+          "from": -2,
+          "to": 0,
+          "die": 1
+        }
+      }
+    ],
+    "vary_seed": true
+  }
 }

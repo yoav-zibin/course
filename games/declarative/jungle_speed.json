@@ -2832,7 +2832,11 @@
         "A card-matching version of Jungle Speed: play a card that matches the top card and be first to empty your hand.": "نسخة مطابقة البطاقات من Jungle Speed: العب بطاقة تطابق العليا وكن أول من تفرغ يده.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Empty your hand by matching the rank or symbol of the top card.": "أفرغ يدك عن طريق مطابقة رتبة أو رمز البطاقة العليا.",
+        "Play the triangle two. The next card must now match either its triangle or its two.": "العب المثلث الثاني. يجب أن تتطابق البطاقة التالية الآن إما مثلثها أو مثلثين.",
+        "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "يحتفظ الخصم بالاثنين ولكن يغير الرمز إلى مربع. مباراة رتبة كافية.",
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "لعب مربع واحد على مربع اثنين. بعد الرمز يعمل الآن على الرغم من تغيير رتبة."
       },
       "client_strings": {
         "cards_count": "{count} بطاقات",
@@ -2871,7 +2875,11 @@
         "A card-matching version of Jungle Speed: play a card that matches the top card and be first to empty your hand.": "Eine Karten-Zuordnungsversion von Jungle Speed: Spiele eine Karte, die zur obersten passt, und sei als Erster deine Hand los.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Empty your hand by matching the rank or symbol of the top card.": "Leeren Sie Ihre Hand, indem Sie den Rang oder das Symbol der obersten Karte anpassen.",
+        "Play the triangle two. The next card must now match either its triangle or its two.": "Spiel das Dreieck zwei. Die nächste Karte muss nun entweder mit ihrem Dreieck oder mit ihren beiden Karten übereinstimmen.",
+        "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "Der Gegner behält die beiden, ändert aber das Symbol auf ein Quadrat. Ein Rang-Match ist ausreichend.",
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Spielen Sie das Quadrat eins auf dem Quadrat zwei. Nach dem Symbol funktioniert jetzt, obwohl der Rang ändert."
       },
       "client_strings": {
         "cards_count": "{count} Karten",
@@ -2910,7 +2918,11 @@
         "A card-matching version of Jungle Speed: play a card that matches the top card and be first to empty your hand.": "Una versión de emparejar cartas de Jungle Speed: juega una carta que coincida con la de arriba y sé el primero en quedarte sin cartas.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Empty your hand by matching the rank or symbol of the top card.": "Vacía tu mano haciendo coincidir el rango o símbolo de la carta superior.",
+        "Play the triangle two. The next card must now match either its triangle or its two.": "La siguiente carta debe coincidir con su triángulo o con sus dos.",
+        "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "El oponente mantiene los dos, pero cambia el símbolo a un cuadrado. Un partido de rango es suficiente.",
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jugar el cuadrado uno en el cuadrado dos. Siguiendo el símbolo ahora funciona a pesar de que el rango cambia."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -2949,7 +2961,11 @@
         "A card-matching version of Jungle Speed: play a card that matches the top card and be first to empty your hand.": "Une version appariement de cartes de Jungle Speed : jouez une carte qui correspond à celle du dessus et soyez le premier à vider votre main.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Empty your hand by matching the rank or symbol of the top card.": "Videz votre main en fonction du rang ou du symbole de la carte supérieure.",
+        "Play the triangle two. The next card must now match either its triangle or its two.": "Jouez le triangle deux. La carte suivante doit maintenant correspondre soit à son triangle, soit à ses deux.",
+        "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "L'adversaire garde les deux, mais change le symbole en carré. Un match de rang est suffisant.",
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jouer le carré sur le carré deux. Suivre le symbole fonctionne maintenant même si le rang change."
       },
       "client_strings": {
         "cards_count": "{count} cartes",
@@ -2988,7 +3004,11 @@
         "A card-matching version of Jungle Speed: play a card that matches the top card and be first to empty your hand.": "Jungle Speed का पत्ता-मिलान संस्करण: ऊपर के पत्ते से मेल खाता पत्ता खेलें और सबसे पहले अपना हाथ ख़ाली करें।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Empty your hand by matching the rank or symbol of the top card.": "शीर्ष कार्ड के अक्षर या प्रतीक से अपना हाथ खाली करें",
+        "Play the triangle two. The next card must now match either its triangle or its two.": "त्रिभुज दो खेलें. अगला कार्ड अब इसका त्रिभुज या इसके दो कार्ड से मेल खाए.",
+        "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "विरोधी दो पर बना रहता है लेकिन चिन्ह को वर्ग में बदल देता है. एक मैच पर्याप्त है.",
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "वर्ग 1 को एक वर्ग में खेलें. प्रतीक के बाद भी वह काम करता है हालांकि वर्ग परिवर्तनों को करता है."
       },
       "client_strings": {
         "cards_count": "{count} पत्ते",
@@ -3027,7 +3047,11 @@
         "A card-matching version of Jungle Speed: play a card that matches the top card and be first to empty your hand.": "Uma versão de emparelhar cartas de Jungle Speed: jogue uma carta que combine com a de cima e seja o primeiro a ficar sem cartas.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Empty your hand by matching the rank or symbol of the top card.": "Esvazia a mão combinando com o ranking ou símbolo da carta superior.",
+        "Play the triangle two. The next card must now match either its triangle or its two.": "Jogue o triângulo dois. A próxima carta deve agora corresponder ou ao seu triângulo ou ao seu dois.",
+        "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "O oponente mantém os dois, mas muda o símbolo para um quadrado. Uma luta de classificação é suficiente.",
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "Jogue o quadrado no quadrado dois. Seguindo o símbolo agora funciona, mesmo que a classificação muda."
       },
       "client_strings": {
         "cards_count": "{count} cartas",
@@ -3066,7 +3090,11 @@
         "A card-matching version of Jungle Speed: play a card that matches the top card and be first to empty your hand.": "Jungle Speed的配对出牌版：打出与顶牌匹配的牌，最先出完手牌的玩家获胜。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Empty your hand by matching the rank or symbol of the top card.": "匹配顶级卡片的级别或符号, 将手空空 。",
+        "Play the triangle two. The next card must now match either its triangle or its two.": "播放三角形 2。 下一张牌现在必须匹配三角形或两张。",
+        "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.": "对手保留两个, 但将符号更改为方形。 级别匹配即可 。",
+        "Play the square one on the square two. Following the symbol now works even though the rank changes.": "在 2 平方 中播放 方 。 符号后面的现在仍然有效, 尽管级别有变化 。"
       },
       "client_strings": {
         "cards_count": "{count} 张牌",
@@ -3097,5 +3125,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-jungle_speed"
+  "game_addition_request_id_and_secret": "unpublished-example-jungle_speed",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Empty your hand by matching the rank or symbol of the top card."
+      },
+      {
+        "text": "Play the triangle two. The next card must now match either its triangle or its two.",
+        "move": {
+          "play": 3
+        }
+      },
+      {
+        "text": "The opponent keeps the two but changes the symbol to a square. A rank match is sufficient.",
+        "move": {
+          "play": 0
+        }
+      },
+      {
+        "text": "Play the square one on the square two. Following the symbol now works even though the rank changes.",
+        "move": {
+          "play": 0
+        }
+      }
+    ]
+  }
 }

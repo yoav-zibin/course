@@ -1297,7 +1297,13 @@
       "game_ui_rules": "اضغط خانة مميزة لوضع عاملك. تتاح الخانات المشغولة مجددًا في الجولة التالية. يتطلب البناء والتجارة أيضًا الموارد المبينة على الخانات. الراحة متاحة دائمًا. يعرض الجدول موارد كل لاعب ونقاطه. بعد الجولة الخامسة، يضيف العمود الأخير مكافأة الموارد المتبقية.",
       "tutorial_strings": {
         "A simplified worker-placement version of Asara: gather resources, build and trade for the most points.": "نسخة مبسطة لوضع العمال من Asara: اجمع الموارد وابنِ وتاجر لتنال أكبر عدد من النقاط.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Collect resources with workers, then spend them on actions that score points. An occupied gathering space is blocked for the round.": "جمع الموارد مع العمال ، ثم إنفاقها على الإجراءات التي تسجل نقاط. يتم حظر مساحة تجمع مشغول للجولة.",
+        "Take wood while its space is free. Building needs both wood and stone, so this supplies half of that recipe.": "خذ الخشب بينما مساحته خالية. يحتاج البناء إلى كل من الخشب والحجر ، لذلك يوفر هذا نصف تلك الوصفة.",
+        "Take stone instead. The wood space is occupied, and stone can be saved for a later build.": "خذ الحجر بدلا من ذلك. المساحة الخشبية مشغولة ، ويمكن حفظ الحجر لبناء لاحق.",
+        "The gathering spaces reopen in the next round. Take stone to go with the wood already held.": "إعادة فتح مساحات التجمع في الجولة القادمة. خذ الحجر للذهاب مع الخشب بالفعل.",
+        "The rival takes wood and now also has both building materials. Watch who gets to the build space first.": "المنافس يأخذ الخشب والآن لديه أيضا كل من مواد البناء. مشاهدة من يحصل على مساحة البناء أولا.",
+        "Spend two wood and two stone to build for five points. This is why the earlier turns collected different resources.": "تنفق اثنين من الخشب واثنين من الحجر لبناء لمدة خمس نقاط. هذا هو السبب في المنعطفات السابقة جمعت موارد مختلفة."
       },
       "client_strings": {
         "over_none": "انتهت المباراة.",
@@ -1353,7 +1359,13 @@
       "game_ui_rules": "Tippe auf ein markiertes Feld, um deinen Arbeiter einzusetzen. Belegte Felder werden in der nächsten Runde frei. Bauen und Handeln erfordern außerdem die auf dem Feld angegebenen Rohstoffe. Ausruhen ist immer möglich. Die Tabelle zeigt Rohstoffe und Punkte aller Spieler. Nach Runde 5 zählt die letzte Spalte den Bonus für übrige Rohstoffe dazu.",
       "tutorial_strings": {
         "A simplified worker-placement version of Asara: gather resources, build and trade for the most points.": "Eine vereinfachte Arbeitereinsatz-Version von Asara: Sammle Ressourcen, baue und handle für die meisten Punkte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Collect resources with workers, then spend them on actions that score points. An occupied gathering space is blocked for the round.": "Sammeln Sie Ressourcen mit Arbeitern, dann verbringen Sie sie für Aktionen, die Punkte. Ein besetzter Sammelplatz ist für die Runde blockiert.",
+        "Take wood while its space is free. Building needs both wood and stone, so this supplies half of that recipe.": "Nehmen Sie Holz, während sein Raum frei ist. Gebäude braucht sowohl Holz und Stein, so dass die Hälfte dieses Rezepts liefert.",
+        "Take stone instead. The wood space is occupied, and stone can be saved for a later build.": "Nehmen Sie stattdessen Stein. Der Holzraum ist besetzt, und Stein kann für einen späteren Bau gespeichert werden.",
+        "The gathering spaces reopen in the next round. Take stone to go with the wood already held.": "Die Sammelplätze öffnen sich in der nächsten Runde wieder. Nehmen Sie Stein, um mit dem Holz bereits gehalten gehen.",
+        "The rival takes wood and now also has both building materials. Watch who gets to the build space first.": "Der Rivale nimmt Holz und hat jetzt auch beide Baumaterialien. Beobachten Sie, wer zuerst auf den Bauplatz kommt.",
+        "Spend two wood and two stone to build for five points. This is why the earlier turns collected different resources.": "Verbringen Sie zwei Holz und zwei Stein für fünf Punkte zu bauen. Deshalb die früheren Kurven gesammelt unterschiedliche Ressourcen."
       },
       "client_strings": {
         "over_none": "Die Partie ist beendet.",
@@ -1409,7 +1421,13 @@
       "game_ui_rules": "Toca una casilla resaltada para colocar tu trabajador. Las casillas ocupadas se liberan en la próxima ronda. Construir y Comerciar también requieren los recursos indicados. Descansar siempre está disponible. La tabla muestra los recursos y puntos de cada jugador. Tras la quinta ronda, la última columna suma la bonificación por recursos sobrantes.",
       "tutorial_strings": {
         "A simplified worker-placement version of Asara: gather resources, build and trade for the most points.": "Una versión simplificada de colocación de trabajadores de Asara: reúne recursos, construye y comercia para lograr más puntos.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Collect resources with workers, then spend them on actions that score points. An occupied gathering space is blocked for the round.": "Recopilar recursos con los trabajadores, luego gastarlos en acciones que anoten puntos. Un espacio ocupado de reunión está bloqueado para la ronda.",
+        "Take wood while its space is free. Building needs both wood and stone, so this supplies half of that recipe.": "Tome madera mientras su espacio es libre. La construcción necesita tanto madera como piedra, por lo que esto suministra la mitad de esa receta.",
+        "Take stone instead. The wood space is occupied, and stone can be saved for a later build.": "Tome la piedra en su lugar. El espacio de madera está ocupado, y la piedra se puede guardar para una construcción posterior.",
+        "The gathering spaces reopen in the next round. Take stone to go with the wood already held.": "Los espacios de reunión se reabrirán en la siguiente ronda. Tomen piedra para ir con la madera ya sostenida.",
+        "The rival takes wood and now also has both building materials. Watch who gets to the build space first.": "El rival toma madera y ahora también tiene ambos materiales de construcción. Mira quién llega al espacio de construcción primero.",
+        "Spend two wood and two stone to build for five points. This is why the earlier turns collected different resources.": "Gasta dos maderas y dos piedras para construir durante cinco puntos. Es por eso que los giros anteriores recogieron diferentes recursos."
       },
       "client_strings": {
         "over_none": "La partida terminó.",
@@ -1465,7 +1483,13 @@
       "game_ui_rules": "Touchez une case surlignée pour placer votre ouvrier. Les cases occupées se libèrent à la manche suivante. Construire et Commercer nécessitent aussi les ressources indiquées. La case Se reposer est toujours libre. Le tableau indique les ressources et les points de chacun. Après la cinquième manche, la dernière colonne ajoute le bonus des ressources restantes.",
       "tutorial_strings": {
         "A simplified worker-placement version of Asara: gather resources, build and trade for the most points.": "Une version simplifiée de Asara en placement d'ouvriers : récoltez des ressources, construisez et commercez pour marquer le plus de points.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Collect resources with workers, then spend them on actions that score points. An occupied gathering space is blocked for the round.": "Recueillir des ressources avec les travailleurs, puis les dépenser sur des actions qui marquent des points. Un espace de rassemblement occupé est bloqué pour le tour.",
+        "Take wood while its space is free. Building needs both wood and stone, so this supplies half of that recipe.": "Prenez du bois pendant que son espace est libre. La construction a besoin de bois et de pierre, donc cela fournit la moitié de cette recette.",
+        "Take stone instead. The wood space is occupied, and stone can be saved for a later build.": "Prenez la pierre à la place. L'espace en bois est occupé, et la pierre peut être sauvée pour une construction ultérieure.",
+        "The gathering spaces reopen in the next round. Take stone to go with the wood already held.": "Les espaces de rassemblement rouvrent dans la prochaine ronde. Prenez la pierre pour aller avec le bois déjà tenu.",
+        "The rival takes wood and now also has both building materials. Watch who gets to the build space first.": "Le rival prend du bois et a maintenant aussi les deux matériaux de construction.",
+        "Spend two wood and two stone to build for five points. This is why the earlier turns collected different resources.": "Dépensez deux bois et deux pierres pour construire pour cinq points. C'est pourquoi les tours précédents ont recueilli différentes ressources."
       },
       "client_strings": {
         "over_none": "La partie est terminée.",
@@ -1521,7 +1545,13 @@
       "game_ui_rules": "अपना मज़दूर रखने के लिए हाइलाइट किए गए स्थान पर टैप करें। लिए गए स्थान अगले राउंड में फिर खुलते हैं। निर्माण और व्यापार के लिए दिखाए गए संसाधन भी चाहिए। आराम हमेशा उपलब्ध है। तालिका में हर खिलाड़ी के संसाधन और अंक दिखते हैं। पाँचवें राउंड के बाद अंतिम कॉलम में बचे संसाधनों का बोनस जुड़ता है।",
       "tutorial_strings": {
         "A simplified worker-placement version of Asara: gather resources, build and trade for the most points.": "Asara का सरल कर्मचारी-नियोजन संस्करण: संसाधन जुटाएँ, निर्माण और व्यापार करके सबसे ज़्यादा अंक पाएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Collect resources with workers, then spend them on actions that score points. An occupied gathering space is blocked for the round.": "एक जगह पर इकट्ठा होना जगह को एक जगह पर रोक दिया जाता है ।",
+        "Take wood while its space is free. Building needs both wood and stone, so this supplies half of that recipe.": "लकड़ी को खाली रखिए ।",
+        "Take stone instead. The wood space is occupied, and stone can be saved for a later build.": "पत्थर को पत्थर से लेकर पत्थर तक ले जाइए ।",
+        "The gathering spaces reopen in the next round. Take stone to go with the wood already held.": "यह जगह, लकड़ी के साथ - साथ जाने के लिए पत्थर ले जाती है ।",
+        "The rival takes wood and now also has both building materials. Watch who gets to the build space first.": "विरोधी लकड़ी लेता है और अब भी निर्माण सामग्री है ।",
+        "Spend two wood and two stone to build for five points. This is why the earlier turns collected different resources.": "पाँच मुद्दों के लिए निर्माण के लिए दो लकड़ी और दो पत्थर खर्च कीजिए ।"
       },
       "client_strings": {
         "over_none": "खेल समाप्त हो गया।",
@@ -1577,7 +1607,13 @@
       "game_ui_rules": "Toca num espaço destacado para colocar o teu trabalhador. Os espaços ocupados voltam a ficar livres na próxima ronda. Construir e Comerciar também exigem os recursos indicados. Descansar está sempre disponível. A tabela mostra os recursos e pontos de cada jogador. Após a quinta ronda, a última coluna soma o bónus dos recursos restantes.",
       "tutorial_strings": {
         "A simplified worker-placement version of Asara: gather resources, build and trade for the most points.": "Uma versão simplificada de colocação de trabalhadores de Asara: recolha recursos, construa e comercie para obter mais pontos.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Collect resources with workers, then spend them on actions that score points. An occupied gathering space is blocked for the round.": "Recolha recursos com os trabalhadores, e gaste-os em ações que marquem pontos. Um espaço de recolha ocupado é bloqueado para a rodada.",
+        "Take wood while its space is free. Building needs both wood and stone, so this supplies half of that recipe.": "Leve madeira enquanto o seu espaço é livre. Construção precisa tanto de madeira como de pedra, por isso, este fornece metade daquela receita.",
+        "Take stone instead. The wood space is occupied, and stone can be saved for a later build.": "Em vez disso, pegue pedra. O espaço de madeira está ocupado, e a pedra pode ser guardada para uma construção posterior.",
+        "The gathering spaces reopen in the next round. Take stone to go with the wood already held.": "Os espaços de recolha reabriram na próxima rodada. Leve a pedra para ir com a madeira já realizada.",
+        "The rival takes wood and now also has both building materials. Watch who gets to the build space first.": "O rival leva madeira e agora também tem ambos os materiais de construção. Observe quem chega ao espaço de construção primeiro.",
+        "Spend two wood and two stone to build for five points. This is why the earlier turns collected different resources.": "Gaste duas madeiras e duas pedras para construir por cinco pontos. É por isso que as voltas anteriores coletaram diferentes recursos."
       },
       "client_strings": {
         "over_none": "A partida terminou.",
@@ -1633,7 +1669,13 @@
       "game_ui_rules": "点击高亮格派出工人。被占用的格子在下一轮重新开放。建造和交易还需要格子上注明的资源。休息始终可选。表格显示每位玩家的资源和分数。第 5 轮结束后，最后一列会加上剩余资源的奖励分。",
       "tutorial_strings": {
         "A simplified worker-placement version of Asara: gather resources, build and trade for the most points.": "Asara的简化工人放置版：采集资源、建造和交易，争取最高分。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Collect resources with workers, then spend them on actions that score points. An occupied gathering space is blocked for the round.": "将资源集中到工人身上,然后用在得分的行动上。 占据的集资空间被封锁,无法进行这一轮。",
+        "Take wood while its space is free. Building needs both wood and stone, so this supplies half of that recipe.": "建筑需要木头和石头,所以这提供了一半的食谱。",
+        "Take stone instead. The wood space is occupied, and stone can be saved for a later build.": "以石头代替石头。木质空间被占用, 石头可以保存下来, 以后再建。",
+        "The gathering spaces reopen in the next round. Take stone to go with the wood already held.": "集合空间在下一轮重新开放。 以石头与已经持有的木材一起进行。",
+        "The rival takes wood and now also has both building materials. Watch who gets to the build space first.": "对手拿木头,现在还有建筑材料。先看谁到达建筑空间。",
+        "Spend two wood and two stone to build for five points. This is why the earlier turns collected different resources.": "花两块木头和两块石头建五点,这就是为什么早期转弯收集了不同的资源。"
       },
       "client_strings": {
         "over_none": "比赛已结束。",
@@ -1683,5 +1725,42 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-asara"
+  "game_addition_request_id_and_secret": "unpublished-example-asara",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect resources with workers, then spend them on actions that score points. An occupied gathering space is blocked for the round."
+      },
+      {
+        "text": "Take wood while its space is free. Building needs both wood and stone, so this supplies half of that recipe.",
+        "move": {
+          "spot": 0
+        }
+      },
+      {
+        "text": "Take stone instead. The wood space is occupied, and stone can be saved for a later build.",
+        "move": {
+          "spot": 1
+        }
+      },
+      {
+        "text": "The gathering spaces reopen in the next round. Take stone to go with the wood already held.",
+        "move": {
+          "spot": 1
+        }
+      },
+      {
+        "text": "The rival takes wood and now also has both building materials. Watch who gets to the build space first.",
+        "move": {
+          "spot": 0
+        }
+      },
+      {
+        "text": "Spend two wood and two stone to build for five points. This is why the earlier turns collected different resources.",
+        "move": {
+          "spot": 3
+        }
+      }
+    ]
+  }
 }

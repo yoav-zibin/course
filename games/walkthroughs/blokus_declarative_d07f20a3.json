@@ -1,0 +1,104 @@
+{
+  "game_id": "d07f20a3-91b9-4dc7-8639-7ae7a54ed056",
+  "name": "Blokus (Declarative)",
+  "server_code_sha256": "ceb9007e9e0cbe791d3948e5af67fc21fc48a0204b0ee0f8ccb7c5adc8c9eed2",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Fit your pieces onto a 20 × 20 board. Start in a corner, then connect your pieces corner to corner.",
+        "move": null
+      },
+      {
+        "text": "Place the single square over the marked corner. This gives the next piece of that color a corner to touch.",
+        "move": {
+          "color": 0,
+          "piece": 0,
+          "ori": 0,
+          "row": 0,
+          "col": 0
+        }
+      },
+      {
+        "text": "Player 2 starts at the other marked corner. Each color needs its own starting point.",
+        "move": {
+          "color": 1,
+          "piece": 0,
+          "ori": 0,
+          "row": 0,
+          "col": 19
+        }
+      },
+      {
+        "text": "Set the two-square piece diagonally inward. A corner touches the first piece while their edges stay apart.",
+        "move": {
+          "color": 0,
+          "piece": 1,
+          "ori": 0,
+          "row": 1,
+          "col": 1
+        }
+      },
+      {
+        "text": "Player 2 makes the same diagonal connection. Each square placed now is one fewer unplayed square to count against that color.",
+        "move": {
+          "color": 1,
+          "piece": 1,
+          "ori": 0,
+          "row": 1,
+          "col": 17
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Fit your pieces onto a 20 × 20 board. Start in a corner, then connect your pieces corner to corner.": "将拼块放入 20 × 20 的棋盘。从起始角出发，让同色拼块的角相接。",
+      "Place the single square over the marked corner. This gives the next piece of that color a corner to touch.": "将单方块放在标记角上。 这样可以让该颜色的下一个角被该角的下一块点触碰 。",
+      "Player 2 starts at the other marked corner. Each color needs its own starting point.": "玩家 2 开始于另一个标记的角。 每个颜色都需要自己的起点 。",
+      "Set the two-square piece diagonally inward. A corner touches the first piece while their edges stay apart.": "将两平方块对角内置。 角落碰到第一个片, 而边缘却分开 。",
+      "Player 2 makes the same diagonal connection. Each square placed now is one fewer unplayed square to count against that color.": "玩家 2 的对角连接相同。 现在放置的每个正方块都少一个未玩耍的正方块, 以该颜色计数 。"
+    },
+    "ar": {
+      "Fit your pieces onto a 20 × 20 board. Start in a corner, then connect your pieces corner to corner.": "ضع قطعك على لوح 20 × 20. ابدأ من زاوية وصِل قطع اللون نفسه عبر الزوايا.",
+      "Place the single square over the marked corner. This gives the next piece of that color a corner to touch.": "ضع المربع المفرد فوق الزاوية المميزة. هذا يعطي القطعة التالية من هذا اللون زاوية للمس.",
+      "Player 2 starts at the other marked corner. Each color needs its own starting point.": "يبدأ اللاعب 2 من الزاوية الأخرى المميزة. يحتاج كل لون إلى نقطة انطلاق خاصة به.",
+      "Set the two-square piece diagonally inward. A corner touches the first piece while their edges stay apart.": "اضبط القطعة المكونة من مربعين قطرياً إلى الداخل. تمس الزاوية القطعة الأولى بينما تبقى حوافها منفصلة.",
+      "Player 2 makes the same diagonal connection. Each square placed now is one fewer unplayed square to count against that color.": "اللاعب 2 يجعل نفس الاتصال القطري. كل مربع يوضع الآن هو مربع واحد أقل غير محسوب لحساب ضد هذا اللون."
+    },
+    "fr": {
+      "Fit your pieces onto a 20 × 20 board. Start in a corner, then connect your pieces corner to corner.": "Disposez vos pièces sur un plateau de 20 × 20. Partez d'un coin et reliez vos pièces par les angles.",
+      "Place the single square over the marked corner. This gives the next piece of that color a corner to touch.": "Placez le carré sur le coin marqué. Cela donne à la pièce suivante de cette couleur un coin à toucher.",
+      "Player 2 starts at the other marked corner. Each color needs its own starting point.": "Le joueur 2 commence à l'autre coin marqué. Chaque couleur a besoin de son propre point de départ.",
+      "Set the two-square piece diagonally inward. A corner touches the first piece while their edges stay apart.": "Réglez la pièce à deux carrés en diagonale vers l'intérieur. Un coin touche la première pièce tandis que leurs bords restent séparés.",
+      "Player 2 makes the same diagonal connection. Each square placed now is one fewer unplayed square to count against that color.": "Le joueur 2 fait la même connexion diagonale. Chaque carré placé maintenant est un carré de moins non joué pour compter contre cette couleur."
+    },
+    "hi": {
+      "Fit your pieces onto a 20 × 20 board. Start in a corner, then connect your pieces corner to corner.": "20 × 20 के बोर्ड पर अपने टुकड़े जमाएँ। एक कोने से शुरू करें और समान रंग के टुकड़ों को कोनों से जोड़ें।",
+      "Place the single square over the marked corner. This gives the next piece of that color a corner to touch.": "एक वर्ग चिह्नित कोने के ऊपर रखें. यह रंग का अगला टुकड़ा है जिसे छूने के लिए एक कोने में.",
+      "Player 2 starts at the other marked corner. Each color needs its own starting point.": "खिलाड़ी 2 दूसरे चिह्नित कोने पर शुरू होता है. प्रत्येक रंग को अपनी आरंभिक बिंदु की जरूरत है.",
+      "Set the two-square piece diagonally inward. A corner touches the first piece while their edges stay apart.": "दो वर्गीय टुकड़े भीतर की ओर सेट करें. एक कोने में पहला टुकड़ा छूता है जब उनके किनारों के बीच रहें.",
+      "Player 2 makes the same diagonal connection. Each square placed now is one fewer unplayed square to count against that color.": "खिलाड़ी 2 एक ही समान कनेक्शन बनाता है. हर वर्ग दर्ज किया गया है उस रंग के खिलाफ गिनती करने के लिए कम से कम एक छोटा वर्ग है."
+    },
+    "pt": {
+      "Fit your pieces onto a 20 × 20 board. Start in a corner, then connect your pieces corner to corner.": "Encaixe as suas peças em um tabuleiro de 20 × 20. Comece em um canto e conecte as peças pelos vértices.",
+      "Place the single square over the marked corner. This gives the next piece of that color a corner to touch.": "Coloque o quadrado único sobre o canto marcado. Isto dá a próxima peça dessa cor um canto para tocar.",
+      "Player 2 starts at the other marked corner. Each color needs its own starting point.": "O jogador 2 começa no outro canto marcado. Cada cor precisa de seu próprio ponto de partida.",
+      "Set the two-square piece diagonally inward. A corner touches the first piece while their edges stay apart.": "Defina a peça de dois quadrados diagonalmente para dentro. Um canto toca a primeira peça enquanto as suas bordas permanecem separadas.",
+      "Player 2 makes the same diagonal connection. Each square placed now is one fewer unplayed square to count against that color.": "O jogador 2 faz a mesma ligação diagonal. Cada quadrado colocado agora é um quadrado menos não jogado para contar contra essa cor."
+    },
+    "de": {
+      "Fit your pieces onto a 20 × 20 board. Start in a corner, then connect your pieces corner to corner.": "Lege deine Steine auf ein 20 × 20 großes Brett. Beginne in einer Ecke und verbinde deine Steine über die Ecken.",
+      "Place the single square over the marked corner. This gives the next piece of that color a corner to touch.": "Platzieren Sie das einzelne Quadrat über die markierte Ecke. Dies gibt dem nächsten Stück dieser Farbe eine Ecke zu berühren.",
+      "Player 2 starts at the other marked corner. Each color needs its own starting point.": "Spieler 2 beginnt an der anderen markierten Ecke. Jede Farbe braucht ihren eigenen Ausgangspunkt.",
+      "Set the two-square piece diagonally inward. A corner touches the first piece while their edges stay apart.": "Stellen Sie das zweieckige Stück diagonal nach innen. Eine Ecke berührt das erste Stück, während ihre Kanten auseinander bleiben.",
+      "Player 2 makes the same diagonal connection. Each square placed now is one fewer unplayed square to count against that color.": "Spieler 2 macht die gleiche diagonale Verbindung. Jedes Quadrat jetzt platziert ist ein weniger ungespieltes Quadrat, um gegen diese Farbe zu zählen."
+    },
+    "es": {
+      "Fit your pieces onto a 20 × 20 board. Start in a corner, then connect your pieces corner to corner.": "Encaja tus piezas en un tablero de 20 × 20. Empieza en una esquina y conecta tus piezas por los vértices.",
+      "Place the single square over the marked corner. This gives the next piece of that color a corner to touch.": "Colocar el cuadrado único sobre la esquina marcada. Esto da a la siguiente pieza de ese color una esquina para tocar.",
+      "Player 2 starts at the other marked corner. Each color needs its own starting point.": "El jugador 2 comienza en la otra esquina marcada. Cada color necesita su propio punto de partida.",
+      "Set the two-square piece diagonally inward. A corner touches the first piece while their edges stay apart.": "Coloque la pieza de dos cuadrados diagonalmente hacia adentro. Una esquina toca la primera pieza mientras sus bordes permanecen separados.",
+      "Player 2 makes the same diagonal connection. Each square placed now is one fewer unplayed square to count against that color.": "El reproductor 2 hace la misma conexión diagonal. Cada cuadrado colocado ahora es un cuadrado menos sin jugar para contar contra ese color."
+    }
+  }
+}

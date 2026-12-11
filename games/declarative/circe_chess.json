@@ -2298,7 +2298,11 @@
       "game_logic_rules": "يبدأ الأبيض من وضع الشطرنج المعتاد. تعود القطعة المأسورة إلى مربع بدايتها إذا كان شاغرًا. يعود البيدق إلى صف بدايته في عمود الأسر. يعود الرخ والفيل والحصان إلى مربع البداية الذي يطابق لون مربع الأسر. يعود الوزير إلى d1 أو d8. تُزال القطعة إذا كان مربع عودتها مشغولًا. يجوز التبييت برخ عاد إذا لم يتحرك منذ عودته ولم يتحرك ملكه منذ بداية اللعب. يجب أن يبقى ملك اللاعب آمنًا بعد عودة القطعة. يفوز من يحقق كش مات. يحصل التعادل بالردب أو تكرار الوضع ثلاث مرات أو بقاء الملكين وحدهما أو مرور 50 نقلة لكل طرف بلا أخذ أو تحريك بيدق أو بلوغ 160 نصف نقلة إجمالًا.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
-        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "تعود القطع المأسورة إلى مربعات البداية إذا خلت. تعود البيادق في عمود الأسر. تعود القلاع والأحصنة والفيلة إلى لون مربع الأسر. يفوز من يحقق كش مات. الجمود أو التكرار أو بلوغ 160 نقلة قد يؤدي إلى التعادل."
+        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "تعود القطع المأسورة إلى مربعات البداية إذا خلت. تعود البيادق في عمود الأسر. تعود القلاع والأحصنة والفيلة إلى لون مربع الأسر. يفوز من يحقق كش مات. الجمود أو التكرار أو بلوغ 160 نقلة قد يؤدي إلى التعادل.",
+        "Checkmate the king. A captured piece can return to an empty home square.": "كش ملك الملك. يمكن للقطعة التي تم التقاطها العودة إلى ساحة منزل فارغة.",
+        "Player 1 · Select piece on e2 → Move to e4\nWhite opens with e4, claiming space in the center.": "اللاعب 1 · حدد القطعة على e2 → انتقل إلى e4\nيفتح الأبيض مع e4 ، مدعيا مساحة في المركز.",
+        "Player 2 · Select piece on d7 → Move to d5\nBlack offers a pawn on d5. Its home square on d7 is now empty.": "اللاعب 2 · حدد القطعة على d7 → انتقل إلى d5\nالأسود يقدم بيدق على d5. مربع منزله على d7 فارغ الآن.",
+        "Player 1 · Select piece on e4 → Capture on d5\nWhite captures on d5. In Circe the captured black pawn reappears on d7, so the capture gains space without removing that pawn from play.": "اللاعب 1 · حدد القطعة على e4 → خذ على d5\nالأبيض يلتقط على d5. في Circe يظهر البيدق الأسود الملتقط مرة أخرى على d7 ، وبالتالي فإن مساحة الالتقاط تكسب مساحة دون إزالة هذا البيدق من اللعب."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -2341,7 +2345,11 @@
       "game_logic_rules": "Weiß beginnt aus der normalen Schachaufstellung. Eine geschlagene Figur kehrt auf ihr freies Ausgangsfeld zurück. Ein Bauer kehrt auf seine Startreihe auf der Schlaglinie zurück. Türme, Läufer und Springer kehren auf ihr Ausgangsfeld in der Farbe des Schlagfelds zurück. Eine Dame kehrt nach d1 oder d8 zurück. Ist das Feld besetzt, scheidet die Figur aus. Ein wiedergeborener Turm darf rochieren, wenn er seit der Rückkehr und sein König seit Spielbeginn nicht gezogen haben. Der eigene König muss nach der Wiedergeburt sicher sein. Matt gewinnt. Patt, dreifache Wiederholung, nur noch Könige, 50 Züge je Seite ohne Schlag- oder Bauernzug oder 160 Halbzüge insgesamt ergeben Remis.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
-        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "Geschlagene Figuren kehren auf freie Ausgangsfelder zurück. Bauern kehren auf der Schlaglinie zurück. Türme, Springer und Läufer kehren auf ein Feld der Schlagfarbe zurück. Matt gewinnt. Patt, Wiederholung oder 160 Züge können Remis ergeben."
+        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "Geschlagene Figuren kehren auf freie Ausgangsfelder zurück. Bauern kehren auf der Schlaglinie zurück. Türme, Springer und Läufer kehren auf ein Feld der Schlagfarbe zurück. Matt gewinnt. Patt, Wiederholung oder 160 Züge können Remis ergeben.",
+        "Checkmate the king. A captured piece can return to an empty home square.": "Schachmat der König. Ein gefangenes Stück kann auf ein leeres Hausplatz zurück.",
+        "Player 1 · Select piece on e2 → Move to e4\nWhite opens with e4, claiming space in the center.": "Spieler 1 · Figur auf e2 auswählen → Nach e4 ziehen\nWeiß öffnet mit e4, die Platz in der Mitte beansprucht.",
+        "Player 2 · Select piece on d7 → Move to d5\nBlack offers a pawn on d5. Its home square on d7 is now empty.": "Spieler 2 · Figur auf d7 auswählen → Nach d5 ziehen\nSchwarz bietet eine Spielwiese auf d5. Sein Hausplatz auf d7 ist jetzt leer.",
+        "Player 1 · Select piece on e4 → Capture on d5\nWhite captures on d5. In Circe the captured black pawn reappears on d7, so the capture gains space without removing that pawn from play.": "Spieler 1 · Figur auf e4 auswählen → Auf d5 schlagen\nWeiß fängt auf d5. In Circe erscheint der gefangene schwarze Bauer wieder auf d7, so dass die Aufnahme Raum gewinnt, ohne diesen Bauer aus dem Spiel zu entfernen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -2384,7 +2392,11 @@
       "game_logic_rules": "Empiezan las blancas desde la posición inicial del ajedrez. Tras una captura, la pieza vuelve a su casilla de origen si está libre. Un peón vuelve a su fila inicial en la columna de captura. Torres, alfiles y caballos vuelven a su casilla de origen del mismo color que la casilla de captura. Una dama vuelve a d1 o d8. Si la casilla de origen está ocupada, se retira la pieza. Una torre renacida puede enrocar si no se ha movido desde que regresó y su rey nunca se ha movido. El rey propio debe quedar a salvo tras el renacimiento. Gana el mate. Hay tablas por ahogado, triple repetición, solo reyes, 50 jugadas por lado sin capturas ni movimientos de peón o 160 medias jugadas en total.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
-        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "Las piezas capturadas vuelven a su origen si está libre. Los peones vuelven por la columna de captura. Torres, caballos y alfiles vuelven a una casilla del color de captura. Gana el mate. Ahogado, repetición o 160 turnos pueden dar tablas."
+        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "Las piezas capturadas vuelven a su origen si está libre. Los peones vuelven por la columna de captura. Torres, caballos y alfiles vuelven a una casilla del color de captura. Gana el mate. Ahogado, repetición o 160 turnos pueden dar tablas.",
+        "Checkmate the king. A captured piece can return to an empty home square.": "Jaque mate el rey. Una pieza capturada puede volver a un cuadrado de casa vacía.",
+        "Player 1 · Select piece on e2 → Move to e4\nWhite opens with e4, claiming space in the center.": "Jugador 1 · Seleccionar pieza en e2 → Mover a e4\nEl blanco se abre con e4, reclamando espacio en el centro.",
+        "Player 2 · Select piece on d7 → Move to d5\nBlack offers a pawn on d5. Its home square on d7 is now empty.": "Jugador 2 · Seleccionar pieza en d7 → Mover a d5\nNegro ofrece un peón en d5. Su plaza de casa en d7 está ahora vacío.",
+        "Player 1 · Select piece on e4 → Capture on d5\nWhite captures on d5. In Circe the captured black pawn reappears on d7, so the capture gains space without removing that pawn from play.": "Jugador 1 · Seleccionar pieza en e4 → Capturar en d5\nCapturas blancas en d5. En Circe el peón negro capturado reaparece en d7, por lo que la captura gana espacio sin quitar ese peón de juego."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2427,7 +2439,11 @@
       "game_logic_rules": "Les Blancs commencent dans la position initiale des échecs. Une pièce capturée renaît sur sa case de départ si elle est libre. Un pion revient sur sa rangée initiale, dans la colonne de prise. Tours, fous et cavaliers reviennent sur leur case de départ de la même couleur que la case de prise. Une dame revient en d1 ou d8. Si la case est occupée, la pièce est retirée. Une tour renée peut roquer si elle n’a pas bougé depuis sa renaissance et si son roi n’a jamais bougé. Le roi du joueur doit rester en sécurité après la renaissance. Le mat gagne. La partie est nulle par pat, triple répétition, rois seuls, 50 coups par camp sans prise ni coup de pion ou 160 demi-coups au total.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
-        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "Les pièces prises reviennent sur leur case de départ libre. Les pions reviennent sur la colonne de prise. Tours, cavaliers et fous reviennent sur la couleur de la prise. Le mat gagne. Pat, répétition ou 160 tours peuvent donner la nulle."
+        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "Les pièces prises reviennent sur leur case de départ libre. Les pions reviennent sur la colonne de prise. Tours, cavaliers et fous reviennent sur la couleur de la prise. Le mat gagne. Pat, répétition ou 160 tours peuvent donner la nulle.",
+        "Checkmate the king. A captured piece can return to an empty home square.": "Vérifiez le roi. Une pièce capturée peut revenir à un carré vide.",
+        "Player 1 · Select piece on e2 → Move to e4\nWhite opens with e4, claiming space in the center.": "Joueur 1 · Choisir la pièce en e2 → Déplacer en e4\nWhite s'ouvre avec e4, revendiquant de l'espace au centre.",
+        "Player 2 · Select piece on d7 → Move to d5\nBlack offers a pawn on d5. Its home square on d7 is now empty.": "Joueur 2 · Choisir la pièce en d7 → Déplacer en d5\nBlack offre un pion sur d5. Sa place sur d7 est maintenant vide.",
+        "Player 1 · Select piece on e4 → Capture on d5\nWhite captures on d5. In Circe the captured black pawn reappears on d7, so the capture gains space without removing that pawn from play.": "Joueur 1 · Choisir la pièce en e4 → Prendre en d5\nCaptures blanches sur d5. Dans Circe, le pion noir capturé réapparaît sur d7, de sorte que la capture gagne de l'espace sans retirer ce pion du jeu."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -2470,7 +2486,11 @@
       "game_logic_rules": "मानक शतरंज की स्थिति से शुरू करें। सफ़ेद पहले चलता है। मारा गया मोहरा अपने खाली शुरुआती खाने पर लौटता है। प्यादा मारे जाने वाले स्तंभ में अपनी शुरुआती पंक्ति पर लौटता है। रुख, ऊँट और घोड़ा मारे जाने वाले खाने के रंग वाले अपने शुरुआती खाने पर लौटते हैं। वज़ीर d1 या d8 पर लौटता है। शुरुआती खाना भरा हो तो मोहरा हट जाता है। लौटा रुख कैसलिंग कर सकता है यदि वह लौटने के बाद और उसका राजा खेल शुरू होने के बाद कभी न चला हो। मोहरे की वापसी के बाद अपना राजा सुरक्षित होना चाहिए। शह-मात से जीत होती है। गतिरोध, तीन बार वही स्थिति, केवल राजा शेष, हर पक्ष की 50 चालों तक न मार न प्यादे की चाल, या कुल 160 अर्धचालों पर बराबरी होती है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
-        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "पकड़े मोहरे खाली शुरुआती घर पर लौटते हैं। प्यादे पकड़े गए खाने की फ़ाइल में लौटते हैं। हाथी, घोड़े और ऊँट उसी रंग के घर पर लौटते हैं। मात जीतती है। गतिरोध, दोहराव या 160 चालें बराबरी ला सकती हैं।"
+        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "पकड़े मोहरे खाली शुरुआती घर पर लौटते हैं। प्यादे पकड़े गए खाने की फ़ाइल में लौटते हैं। हाथी, घोड़े और ऊँट उसी रंग के घर पर लौटते हैं। मात जीतती है। गतिरोध, दोहराव या 160 चालें बराबरी ला सकती हैं।",
+        "Checkmate the king. A captured piece can return to an empty home square.": "राजा की जांच करें। एक पकड़ा गया टुकड़ा एक खाली घर वर्ग में वापस आ सकता है।",
+        "Player 1 · Select piece on e2 → Move to e4\nWhite opens with e4, claiming space in the center.": "खिलाड़ी 1 · e2 की गोटी चुनें → e4 पर चलें\nसफेद ई 4 के साथ खुलता है, जिससे केंद्र में स्थान की मांग होती है।",
+        "Player 2 · Select piece on d7 → Move to d5\nBlack offers a pawn on d5. Its home square on d7 is now empty.": "खिलाड़ी 2 · d7 की गोटी चुनें → d5 पर चलें\nब्लैक डी 5 पर एक पैन प्रदान करता है। D7 पर अपना घर चौराहे अब खाली है।",
+        "Player 1 · Select piece on e4 → Capture on d5\nWhite captures on d5. In Circe the captured black pawn reappears on d7, so the capture gains space without removing that pawn from play.": "खिलाड़ी 1 · e4 की गोटी चुनें → d5 पर मारें\nD5 पर सफेद कैप्चर। सर्कस में, पकड़े गए काले पाउंड डी 7 पर फिर से दिखाई देते हैं, इसलिए पकड़ने वाले को खेल से उस पाउंड को हटाने के बिना जगह मिलती है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -2513,7 +2533,11 @@
       "game_logic_rules": "As brancas começam na posição inicial do xadrez. Uma peça capturada volta à sua casa inicial se ela estiver livre. Um peão volta à fileira inicial na coluna da captura. Torres, bispos e cavalos voltam à casa inicial da mesma cor da casa da captura. Uma dama volta a d1 ou d8. Se a casa estiver ocupada, a peça é retirada. Uma torre renascida pode fazer roque se ainda não se moveu desde que retornou e seu rei nunca se moveu. O próprio rei deve ficar seguro após o renascimento. Xeque-mate vence. Empata por afogamento, repetição tripla, reis sozinhos, 50 lances por lado sem captura ou lance de peão, ou 160 meios-lances no total.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
-        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "Peças capturadas voltam à casa inicial livre. Peões voltam na coluna de captura. Torres, cavalos e bispos voltam a uma casa da cor da captura. Mate vence. Afogamento, repetição ou 160 turnos podem empatar."
+        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "Peças capturadas voltam à casa inicial livre. Peões voltam na coluna de captura. Torres, cavalos e bispos voltam a uma casa da cor da captura. Mate vence. Afogamento, repetição ou 160 turnos podem empatar.",
+        "Checkmate the king. A captured piece can return to an empty home square.": "Cheque-mate o rei. Uma peça capturada pode voltar para uma praça vazia.",
+        "Player 1 · Select piece on e2 → Move to e4\nWhite opens with e4, claiming space in the center.": "Jogador 1 · Selecionar peça em e2 → Mover para e4\nBranco abre com e4, reclamando espaço no centro.",
+        "Player 2 · Select piece on d7 → Move to d5\nBlack offers a pawn on d5. Its home square on d7 is now empty.": "Jogador 2 · Selecionar peça em d7 → Mover para d5\nPreto oferece um peão na d5. A sua casa quadrada na d7 está agora vazia.",
+        "Player 1 · Select piece on e4 → Capture on d5\nWhite captures on d5. In Circe the captured black pawn reappears on d7, so the capture gains space without removing that pawn from play.": "Jogador 1 · Selecionar peça em e4 → Capturar em d5\nCapturas brancas em d5. Em Circe o peão preto capturado reaparece no d7, assim a captura ganha espaço sem remover aquele peão do jogo."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -2556,7 +2580,11 @@
       "game_logic_rules": "采用标准国际象棋开局，白方先走。棋子被吃后，如果起始格为空，就在该格重生。兵在被吃格所在列的初始横排重生。车、象、马在与被吃格同色的起始格重生。后回到 d1 或 d8。重生格被占用时，棋子移出棋盘。重生的车自重生后未移动且己方王从未移动时，可以王车易位。重生后，走棋方的王必须安全。将死获胜。逼和、三次重复局面、仅剩双王、双方各走 50 步无吃子或兵的移动，或总计走满 160 个半回合，均为和棋。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
-        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "被吃的棋子在起始格为空时复活。兵在被吃格所在列复活。车、马、象在与被吃格同色的起始格复活。将死获胜。逼和、重复局面或达到 160 步限制可导致和棋。"
+        "Captured pieces return to their starting squares when those squares are empty. Pawns return on the capture file. Rooks, knights and bishops return to a square of the capture color. Checkmate wins. Draws include stalemate, repetition and the 160-turn limit.": "被吃的棋子在起始格为空时复活。兵在被吃格所在列复活。车、马、象在与被吃格同色的起始格复活。将死获胜。逼和、重复局面或达到 160 步限制可导致和棋。",
+        "Checkmate the king. A captured piece can return to an empty home square.": "将国王关进监狱被俘获的一块可以回到空的家广场",
+        "Player 1 · Select piece on e2 → Move to e4\nWhite opens with e4, claiming space in the center.": "玩家 1 · 选择 e2 上的棋子 → 移到 e4\n白色打开时有e4, 要求中间的空间。",
+        "Player 2 · Select piece on d7 → Move to d5\nBlack offers a pawn on d5. Its home square on d7 is now empty.": "玩家 2 · 选择 d7 上的棋子 → 移到 d5\n黑色提供D5的当子D7上的原居广场现在空无一人",
+        "Player 1 · Select piece on e4 → Capture on d5\nWhite captures on d5. In Circe the captured black pawn reappears on d7, so the capture gains space without removing that pawn from play.": "玩家 1 · 选择 e4 上的棋子 → 在 d5 吃子\n白捕获在d5. 圆圈中 被捕获的黑当子在D7上重新出现 所以捕捉空间在不去除 棋子的游戏中获得空间"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2594,5 +2622,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-circe_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-circe_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Checkmate the king. A captured piece can return to an empty home square.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Select piece on e2 → Move to e4\nWhite opens with e4, claiming space in the center.",
+        "move": {
+          "from": 52,
+          "to": 36,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 2 · Select piece on d7 → Move to d5\nBlack offers a pawn on d5. Its home square on d7 is now empty.",
+        "move": {
+          "from": 11,
+          "to": 27,
+          "promote": 0
+        }
+      },
+      {
+        "text": "Player 1 · Select piece on e4 → Capture on d5\nWhite captures on d5. In Circe the captured black pawn reappears on d7, so the capture gains space without removing that pawn from play.",
+        "move": {
+          "from": 36,
+          "to": 27,
+          "promote": 0
+        }
+      }
+    ]
+  }
 }

@@ -2143,7 +2143,11 @@
         "How to play": "كيفية اللعب",
         "Take turns grabbing story dice from the pool; matching pairs of a colour make your plan come together.": "تناوبوا على أخذ نرد القصة من المخزون؛ الأزواج المتماثلة اللون تجعل خطتك تنجح.",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "جمع النرد قصة مطابقة الألوان. القيم المطبوعة وتعيين المكافآت على حد سواء العد نحو النتيجة النهائية الخاصة بك.",
+        "Take a die worth three. This gives an immediate score and starts a collection in its color.": "خذ يموت يستحق ثلاثة. هذا يعطي النتيجة الفورية ويبدأ مجموعة في لونه.",
+        "The rival takes another die worth three. A die taken now is no longer available to either player.": "المنافس يأخذ يموت آخر يستحق ثلاثة. يموت اتخذت الآن لم يعد متاحا لأي لاعب.",
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "خذ يموت الثاني لمجموعتك. قارن قيمتها الاسمية مع المكافأة التي يمكن أن تكسبها من خلال مطابقة الألوان."
       },
       "client_strings": {
         "dice_title": "نرد القصة: خذ واحدًا (الرقم = النقاط)",
@@ -2177,7 +2181,11 @@
         "How to play": "So wird gespielt",
         "Take turns grabbing story dice from the pool; matching pairs of a colour make your plan come together.": "Nehmt reihum Geschichtenwürfel aus dem Vorrat; Paare derselben Farbe lassen deinen Plan aufgehen.",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "Sammeln Sie Story Würfel von passenden Farben. Die gedruckten Werte und die gesetzten Boni zählen beide auf Ihre letzte Punktzahl.",
+        "Take a die worth three. This gives an immediate score and starts a collection in its color.": "Nehmen Sie einen sterben im Wert von drei. Dies gibt eine sofortige Partitur und startet eine Sammlung in seiner Farbe.",
+        "The rival takes another die worth three. A die taken now is no longer available to either player.": "Der Rivale nimmt einen weiteren sterben im Wert von drei. Ein sterben jetzt genommen ist nicht mehr verfügbar für beide Spieler.",
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Nehmen Sie eine zweite sterben für Ihre Sammlung. Vergleichen Sie seinen Nennwert mit dem Bonus, den Sie durch passende Farben verdienen konnten."
       },
       "client_strings": {
         "dice_title": "Geschichtenwürfel: nimm einen (Zahl = Punkte)",
@@ -2211,7 +2219,11 @@
         "How to play": "Cómo jugar",
         "Take turns grabbing story dice from the pool; matching pairs of a colour make your plan come together.": "Por turnos, toma dados de historia del montón; las parejas del mismo color hacen que tu plan salga bien.",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "Recoge los dados de la historia de colores que coinciden. Los valores impresos y los bonos establecidos ambos cuentan hacia su puntuación final.",
+        "Take a die worth three. This gives an immediate score and starts a collection in its color.": "Tome un dado de tres. Esto da una puntuación inmediata y comienza una colección en su color.",
+        "The rival takes another die worth three. A die taken now is no longer available to either player.": "El rival toma otro dado que vale tres. Un dado tomado ahora ya no está disponible para cualquiera de los jugadores.",
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Tome un segundo morir para su colección. Compare su valor facial con el bono que podría ganar al igualar los colores."
       },
       "client_strings": {
         "dice_title": "Dados de historia: toma uno (número = puntos)",
@@ -2245,7 +2257,11 @@
         "How to play": "Comment jouer",
         "Take turns grabbing story dice from the pool; matching pairs of a colour make your plan come together.": "À tour de rôle, prenez des dés d'histoire dans la réserve ; les paires de même couleur font aboutir votre plan.",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "Recueillir des dés d'histoire de couleurs correspondantes. Les valeurs imprimées et les bonus de set comptent tous les deux vers votre score final.",
+        "Take a die worth three. This gives an immediate score and starts a collection in its color.": "Prenez une matrice de valeur trois. Cela donne une partition immédiate et commence une collection dans sa couleur.",
+        "The rival takes another die worth three. A die taken now is no longer available to either player.": "Le rival prend un autre mort vaut trois. Un mort pris maintenant n'est plus disponible pour aucun joueur.",
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Prenez une seconde mort pour votre collection. Comparez sa valeur faciale avec le bonus que vous pourriez gagner en assortissant les couleurs."
       },
       "client_strings": {
         "dice_title": "Dés d'histoire : prenez-en un (nombre = points)",
@@ -2279,7 +2295,11 @@
         "How to play": "कैसे खेलें",
         "Take turns grabbing story dice from the pool; matching pairs of a colour make your plan come together.": "बारी-बारी से भंडार से कहानी के पासे लें; एक रंग की जोड़ियाँ आपकी योजना को सफल बनाती हैं।",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "समान रंगों की कहानी ले जाएँ. मुद्रित मान हैं और अपने अंतिम अंक की तुलना में दोनों को गिनते हैं.",
+        "Take a die worth three. This gives an immediate score and starts a collection in its color.": "तीन के लायक तीन को लो. यह एक तत्काल अंक देता है और अपने रंग में संग्रह शुरू करता है.",
+        "The rival takes another die worth three. A die taken now is no longer available to either player.": "विरोधी एक और मर जाता है तीन के लायक है. अब एक मर चुका है या तो खिलाड़ी के लिए अब उपलब्ध नहीं है.",
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "अपने संग्रह के लिए दूसरी मृत्यु ले लो. इसका सामना Bonus के साथ करें आप मिल सकते हैं रंग से मिलता है."
       },
       "client_strings": {
         "dice_title": "कहानी के पासे: एक लें (संख्या = अंक)",
@@ -2313,7 +2333,11 @@
         "How to play": "Como jogar",
         "Take turns grabbing story dice from the pool; matching pairs of a colour make your plan come together.": "Por turnos, pegue dados de história da reserva; pares da mesma cor fazem o seu plano resultar.",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "Colete dados de história de cores correspondentes. Os valores impressos e os bônus definidos contam para a sua pontuação final.",
+        "Take a die worth three. This gives an immediate score and starts a collection in its color.": "Tomar um die vale três. Isto dá uma pontuação imediata e começa uma coleção na sua cor.",
+        "The rival takes another die worth three. A die taken now is no longer available to either player.": "O rival toma outro morto que vale três. Um morto agora não está mais disponível para nenhum dos jogadores.",
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "Tome um segundo die para a sua coleção. Compare seu valor facial com o bônus que você pode ganhar combinando cores."
       },
       "client_strings": {
         "dice_title": "Dados de história: tome um (número = pontos)",
@@ -2347,7 +2371,11 @@
         "How to play": "玩法",
         "Take turns grabbing story dice from the pool; matching pairs of a colour make your plan come together.": "轮流从骰池中拿故事骰；同色成对能让你的计划成功。",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score.": "收集匹配颜色的故事骰子。 打印值和设定奖金都算在最后分数上 。",
+        "Take a die worth three. This gives an immediate score and starts a collection in its color.": "以三分的命来计算,这能立即得分, 并开始以颜色来收集。",
+        "The rival takes another die worth three. A die taken now is no longer available to either player.": "对手再要一个三命 死后两个球员都不能再有",
+        "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.": "将您的收藏再死一次。 比较它的面值和您通过匹配颜色而获得的奖金。"
       },
       "client_strings": {
         "dice_title": "故事骰：拿一个（数字=分数）",
@@ -2373,5 +2401,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-fiasco"
+  "game_addition_request_id_and_secret": "unpublished-example-fiasco",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect story dice of matching colors. The printed values and set bonuses both count toward your final score."
+      },
+      {
+        "text": "Take a die worth three. This gives an immediate score and starts a collection in its color.",
+        "move": {
+          "take": 1
+        }
+      },
+      {
+        "text": "The rival takes another die worth three. A die taken now is no longer available to either player.",
+        "move": {
+          "take": 3
+        }
+      },
+      {
+        "text": "Take a second die for your collection. Compare its face value with the bonus you could earn by matching colors.",
+        "move": {
+          "take": 7
+        }
+      }
+    ]
+  }
 }

@@ -4672,7 +4672,13 @@
         "Every card is legal.": "كل ورقة قانونية.",
         "First to at least four game points wins. Two players: 61+ card points earns one game point; 60–60 earns none. Four players: 61–90 earns one; 91+ earns two; taking all ten tricks earns four. Taking 120 points but losing a zero-point trick earns only two. The dealer passes right after every deal, including a tie.": "يفوز أول من يبلغ أربع نقاط لعب على الأقل. لاعبان: 61+ نقطة أوراق تعطي نقطة لعب؛ 60–60 لا تعطي شيئاً. أربعة: 61–90 تعطي واحدة؛ 91+ اثنتين؛ الفوز بكل اللمات العشر يعطي أربعاً. جمع 120 نقطة مع خسارة لمة بلا قيمة يعطي اثنتين فقط. ينتقل الموزع إلى اليمين بعد كل جولة، حتى التعادل.",
         "Play any card, even when the stock is empty. Highest trump wins; without a trump, highest card of the led suit wins. The winner draws first, followed counter-clockwise, and leads the next trick. The visible trump card is drawn last. Play every card before counting points.": "يجوز لعب أي ورقة حتى بعد نفاد الرزمة. يفوز أعلى حكم؛ وإن لم يوجد حكم فأعلى ورقة من نوع البداية. يسحب الفائز أولاً ثم الآخرون عكس عقارب الساعة، ويبدأ اللمة التالية. تُسحب ورقة الحكم المكشوفة أخيراً. العب جميع الأوراق قبل عد النقاط.",
-        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "يضغط الموزع الأول جاهز ثم وزع الأوراق. تخلط أوراق كل جولة بصورة خاصة على الخادم."
+        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "يضغط الموزع الأول جاهز ثم وزع الأوراق. تخلط أوراق كل جولة بصورة خاصة على الخادم.",
+        "First to at least four game points wins.": "يفوز أول من يبلغ أربع نقاط لعب على الأقل.",
+        "Player 1 · Ready. The dealer confirms readiness before the private deal starts.": "اللاعب 1 · جاهز. يؤكد التاجر استعداده قبل بدء الصفقة الخاصة.",
+        "Player 1 · Deal cards. Dealing gives each player a hand and reveals the trump suit. Trump ♠.": "اللاعب 1 · وزع الأوراق. التعامل يعطي كل لاعب يد ويكشف عن الدعوى الرابحة. الحكم ♠.",
+        "Player 2 · Five of Clubs · 0 points. Lead a zero-point card to contest the trick without putting valuable points on the table.": "اللاعب 2 · خمسة من السباتي · 0 نقطة. يؤدي بطاقة نقطة الصفر للطعن في خدعة دون وضع نقاط قيمة على الطاولة.",
+        "Player 1 · King of Spades · 4 points. Highest trump wins; without a trump, highest card of the led suit wins.": "اللاعب 1 · ملك من البستوني · 4 نقطة. يفوز أعلى حكم؛ وإن لم يوجد حكم فأعلى ورقة من نوع البداية.",
+        "Player 1 · King of Diamonds · 4 points. The winner draws first, followed counter-clockwise, and leads the next trick.": "اللاعب 1 · ملك من الديناري · 4 نقطة. يسحب الفائز أولاً ثم الآخرون عكس عقارب الساعة، ويبدأ اللمة التالية."
       },
       "client_strings": {
         "ace": "آس",
@@ -4784,7 +4790,13 @@
         "Every card is legal.": "Jede Karte ist erlaubt.",
         "First to at least four game points wins. Two players: 61+ card points earns one game point; 60–60 earns none. Four players: 61–90 earns one; 91+ earns two; taking all ten tricks earns four. Taking 120 points but losing a zero-point trick earns only two. The dealer passes right after every deal, including a tie.": "Wer mindestens vier Spielpunkte erreicht, gewinnt. Zu zweit: 61+ Kartenpunkte ergeben einen Spielpunkt, 60–60 keinen. Zu viert: 61–90 einen, 91+ zwei, alle zehn Stiche vier. Wer 120 Punkte holt, aber einen wertlosen Stich verliert, erhält nur zwei. Nach jeder Runde, auch bei Gleichstand, wandert der Geber nach rechts.",
         "Play any card, even when the stock is empty. Highest trump wins; without a trump, highest card of the led suit wins. The winner draws first, followed counter-clockwise, and leads the next trick. The visible trump card is drawn last. Play every card before counting points.": "Spiele jede beliebige Karte, auch ohne Talon. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe. Der Sieger zieht zuerst, danach folgen die anderen gegen den Uhrzeigersinn, und spielt neu aus. Der offene Trumpf wird zuletzt gezogen. Erst nach allen Karten werden Punkte gezählt.",
-        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "Der erste Geber drückt Bereit und dann Karten geben. Jede Runde wird auf dem Server privat gemischt."
+        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "Der erste Geber drückt Bereit und dann Karten geben. Jede Runde wird auf dem Server privat gemischt.",
+        "First to at least four game points wins.": "Wer mindestens vier Spielpunkte erreicht, gewinnt.",
+        "Player 1 · Ready. The dealer confirms readiness before the private deal starts.": "Spieler 1 · Bereit. Der Händler bestätigt die Bereitschaft, bevor der private Deal beginnt.",
+        "Player 1 · Deal cards. Dealing gives each player a hand and reveals the trump suit. Trump ♠.": "Spieler 1 · Karten geben. Dealing gibt jedem Spieler eine Hand und zeigt den Trumpfanzug. Trumpf ♠.",
+        "Player 2 · Five of Clubs · 0 points. Lead a zero-point card to contest the trick without putting valuable points on the table.": "Spieler 2 · Fünf in Kreuz · 0 Punkte. Führen Sie eine Nullpunktkarte, um den Stich zu bestreiten, ohne wertvolle Punkte auf den Tisch zu legen.",
+        "Player 1 · King of Spades · 4 points. Highest trump wins; without a trump, highest card of the led suit wins.": "Spieler 1 · König in Pik · 4 Punkte. Der höchste Trumpf gewinnt, sonst die höchste Karte der angespielten Farbe.",
+        "Player 1 · King of Diamonds · 4 points. The winner draws first, followed counter-clockwise, and leads the next trick.": "Spieler 1 · König in Karo · 4 Punkte. Der Sieger zieht zuerst, danach folgen die anderen gegen den Uhrzeigersinn, und spielt neu aus."
       },
       "client_strings": {
         "ace": "Ass",
@@ -4896,7 +4908,13 @@
         "Every card is legal.": "Todas las cartas son legales.",
         "First to at least four game points wins. Two players: 61+ card points earns one game point; 60–60 earns none. Four players: 61–90 earns one; 91+ earns two; taking all ten tricks earns four. Taking 120 points but losing a zero-point trick earns only two. The dealer passes right after every deal, including a tie.": "Gana el primero en llegar a cuatro puntos de juego. Dos jugadores: 61+ puntos de cartas dan uno; 60–60 no da ninguno. Cuatro: 61–90 da uno; 91+ da dos; ganar las diez bazas da cuatro. Conseguir 120 puntos perdiendo una baza sin valor solo da dos. El reparto pasa a la derecha después de cada mano, incluidos los empates.",
         "Play any card, even when the stock is empty. Highest trump wins; without a trump, highest card of the led suit wins. The winner draws first, followed counter-clockwise, and leads the next trick. The visible trump card is drawn last. Play every card before counting points.": "Juega cualquier carta, incluso sin mazo. Gana el triunfo más alto; si no hay triunfos, la carta más alta del palo inicial. El ganador roba primero, seguido en sentido antihorario, y abre la siguiente baza. El triunfo visible se roba al final. Juega todas las cartas antes de contar puntos.",
-        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "El primer repartidor pulsa Listo y luego Repartir cartas. Cada reparto se baraja en privado en el servidor."
+        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "El primer repartidor pulsa Listo y luego Repartir cartas. Cada reparto se baraja en privado en el servidor.",
+        "First to at least four game points wins.": "Gana el primero en llegar a cuatro puntos de juego.",
+        "Player 1 · Ready. The dealer confirms readiness before the private deal starts.": "Jugador 1 · Listo. El distribuidor confirma la preparación antes de que comience el trato privado.",
+        "Player 1 · Deal cards. Dealing gives each player a hand and reveals the trump suit. Trump ♠.": "Jugador 1 · Repartir cartas. El reparto da a cada jugador una mano y revela el traje de triunfo. Triunfo ♠.",
+        "Player 2 · Five of Clubs · 0 points. Lead a zero-point card to contest the trick without putting valuable points on the table.": "Jugador 2 · Cinco de Tréboles · 0 puntos. Liderar una tarjeta de cero puntos para disputar el truco sin poner puntos valiosos sobre la mesa.",
+        "Player 1 · King of Spades · 4 points. Highest trump wins; without a trump, highest card of the led suit wins.": "Jugador 1 · Rey de Picas · 4 puntos. Gana el triunfo más alto; si no hay triunfos, la carta más alta del palo inicial.",
+        "Player 1 · King of Diamonds · 4 points. The winner draws first, followed counter-clockwise, and leads the next trick.": "Jugador 1 · Rey de Diamantes · 4 puntos. El ganador roba primero, seguido en sentido antihorario, y abre la siguiente baza."
       },
       "client_strings": {
         "ace": "As",
@@ -5008,7 +5026,13 @@
         "Every card is legal.": "Toutes les cartes sont légales.",
         "First to at least four game points wins. Two players: 61+ card points earns one game point; 60–60 earns none. Four players: 61–90 earns one; 91+ earns two; taking all ten tricks earns four. Taking 120 points but losing a zero-point trick earns only two. The dealer passes right after every deal, including a tie.": "Le premier à au moins quatre points de partie gagne. À deux : 61+ points de cartes rapporte un point ; 60–60 aucun. À quatre : 61–90 rapporte un ; 91+ deux ; les dix plis quatre. Prendre 120 points mais perdre un pli sans valeur ne rapporte que deux. Le donneur passe à droite après chaque donne, même nulle.",
         "Play any card, even when the stock is empty. Highest trump wins; without a trump, highest card of the led suit wins. The winner draws first, followed counter-clockwise, and leads the next trick. The visible trump card is drawn last. Play every card before counting points.": "Jouez toute carte, même sans pioche. Le plus fort atout gagne ; sans atout, la plus forte carte de la couleur entamée gagne. Le gagnant pioche d’abord, puis les autres dans le sens antihoraire, et entame le pli suivant. L’atout visible est pioché en dernier. Jouez toutes les cartes avant de compter les points.",
-        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "Le premier donneur appuie sur Prêt, puis Distribuer les cartes. Chaque donne est mélangée en privé sur le serveur."
+        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "Le premier donneur appuie sur Prêt, puis Distribuer les cartes. Chaque donne est mélangée en privé sur le serveur.",
+        "First to at least four game points wins.": "Le premier à au moins quatre points de partie gagne.",
+        "Player 1 · Ready. The dealer confirms readiness before the private deal starts.": "Joueur 1 · Prêt. Le concessionnaire confirme sa disponibilité avant le début de l'accord privé.",
+        "Player 1 · Deal cards. Dealing gives each player a hand and reveals the trump suit. Trump ♠.": "Joueur 1 · Distribuer les cartes. Dealing donne une main à chaque joueur et révèle le costume de la prime. Atout ♠.",
+        "Player 2 · Five of Clubs · 0 points. Lead a zero-point card to contest the trick without putting valuable points on the table.": "Joueur 2 · Cinq de Trèfle · 0 points. Menez une carte zéro point pour contester l'astuce sans mettre de points précieux sur la table.",
+        "Player 1 · King of Spades · 4 points. Highest trump wins; without a trump, highest card of the led suit wins.": "Joueur 1 · Roi de Pique · 4 points. Le plus fort atout gagne ; sans atout, la plus forte carte de la couleur entamée gagne.",
+        "Player 1 · King of Diamonds · 4 points. The winner draws first, followed counter-clockwise, and leads the next trick.": "Joueur 1 · Roi de Carreau · 4 points. Le gagnant pioche d’abord, puis les autres dans le sens antihoraire, et entame le pli suivant."
       },
       "client_strings": {
         "ace": "As",
@@ -5120,7 +5144,13 @@
         "Every card is legal.": "हर पत्ता वैध है।",
         "First to at least four game points wins. Two players: 61+ card points earns one game point; 60–60 earns none. Four players: 61–90 earns one; 91+ earns two; taking all ten tricks earns four. Taking 120 points but losing a zero-point trick earns only two. The dealer passes right after every deal, including a tie.": "पहले कम से कम चार खेल-अंक पाने वाला जीतता है। दो खिलाड़ी: 61+ पत्ता-अंक से एक खेल-अंक; 60–60 पर शून्य। चार खिलाड़ी: 61–90 पर एक; 91+ पर दो; सभी दस बाज़ियाँ जीतने पर चार। 120 अंक लेकर भी शून्य-अंक वाली बाज़ी हारने पर केवल दो मिलते हैं। हर दाँव के बाद, बराबरी पर भी, बाँटने वाला दाईं ओर बदलता है।",
         "Play any card, even when the stock is empty. Highest trump wins; without a trump, highest card of the led suit wins. The winner draws first, followed counter-clockwise, and leads the next trick. The visible trump card is drawn last. Play every card before counting points.": "ढेर खाली होने पर भी कोई पत्ता खेल सकते हैं। सबसे ऊँचा तुरुप जीतता है; तुरुप न हो तो शुरुआती रंग का ऊँचा पत्ता जीतता है। विजेता पहले पत्ता उठाता है, बाकी घड़ी की उलटी दिशा में उठाते हैं; विजेता अगली बाज़ी शुरू करता है। खुला तुरुप सबसे अंत में उठता है। सभी पत्ते खेलने के बाद अंक गिनें।",
-        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "पहला डीलर तैयार दबाता है, फिर पत्ते बाँटें। हर बाज़ी के पत्ते सर्वर पर निजी रूप से फेंटे जाते हैं।"
+        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "पहला डीलर तैयार दबाता है, फिर पत्ते बाँटें। हर बाज़ी के पत्ते सर्वर पर निजी रूप से फेंटे जाते हैं।",
+        "First to at least four game points wins.": "पहले कम से कम चार खेल-अंक पाने वाला जीतता है।",
+        "Player 1 · Ready. The dealer confirms readiness before the private deal starts.": "खिलाड़ी 1 · तैयार. डीलर निजी सौदा शुरू होने से पहले तैयार की पुष्टि करता है.",
+        "Player 1 · Deal cards. Dealing gives each player a hand and reveals the trump suit. Trump ♠.": "खिलाड़ी 1 · पत्ते बाँटें. हर खिलाड़ी के साथ व्यवहार करने से एक हाथ बढ़ा और वह सूट प्रकट करता है । तुरुप ♠.",
+        "Player 2 · Five of Clubs · 0 points. Lead a zero-point card to contest the trick without putting valuable points on the table.": "खिलाड़ी 2 · चिड़ी का पाँच · 0 अंक. तालिका पर मूल्यवान बिन्दुओं को रखने के बिना एक शून्य- बिन्दु कार्ड ले जाएँ.",
+        "Player 1 · King of Spades · 4 points. Highest trump wins; without a trump, highest card of the led suit wins.": "खिलाड़ी 1 · हुकुम का बादशाह · 4 अंक. सबसे ऊँचा तुरुप जीतता है; तुरुप न हो तो शुरुआती रंग का ऊँचा पत्ता जीतता है।",
+        "Player 1 · King of Diamonds · 4 points. The winner draws first, followed counter-clockwise, and leads the next trick.": "खिलाड़ी 1 · ईंट का बादशाह · 4 अंक. विजेता पहले पत्ता उठाता है, बाकी घड़ी की उलटी दिशा में उठाते हैं; विजेता अगली बाज़ी शुरू करता है।"
       },
       "client_strings": {
         "ace": "इक्का",
@@ -5232,7 +5262,13 @@
         "Every card is legal.": "Qualquer carta é legal.",
         "First to at least four game points wins. Two players: 61+ card points earns one game point; 60–60 earns none. Four players: 61–90 earns one; 91+ earns two; taking all ten tricks earns four. Taking 120 points but losing a zero-point trick earns only two. The dealer passes right after every deal, including a tie.": "Ganha quem alcançar pelo menos quatro jogos. A dois: 61+ pontos de cartas vale um jogo; 60–60 não vale nenhum. A quatro: 61–90 vale um; 91+ vale dois; ganhar as dez vazas vale quatro. Fazer 120 pontos mas perder uma vaza sem pontos só vale dois. O dador passa para a direita depois de cada jogo, incluindo empates.",
         "Play any card, even when the stock is empty. Highest trump wins; without a trump, highest card of the led suit wins. The winner draws first, followed counter-clockwise, and leads the next trick. The visible trump card is drawn last. Play every card before counting points.": "Pode jogar qualquer carta, mesmo sem monte. Ganha o maior trunfo; sem trunfos, a maior carta do naipe de saída. O vencedor bisca primeiro, seguido no sentido contrário aos ponteiros do relógio, e sai para a próxima vaza. O trunfo visível é a última carta a biscar. Jogam-se todas as cartas antes de contar pontos.",
-        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "O primeiro dador prime Pronto e depois Dar cartas. Cada jogo é baralhado em privado no servidor."
+        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "O primeiro dador prime Pronto e depois Dar cartas. Cada jogo é baralhado em privado no servidor.",
+        "First to at least four game points wins.": "Ganha quem alcançar pelo menos quatro jogos.",
+        "Player 1 · Ready. The dealer confirms readiness before the private deal starts.": "Jogador 1 · Pronto. O traficante confirma a disponibilidade antes do acordo privado começar.",
+        "Player 1 · Deal cards. Dealing gives each player a hand and reveals the trump suit. Trump ♠.": "Jogador 1 · Dar cartas. O negócio dá a cada jogador uma mão e revela o fato de triunfo. Trunfo ♠.",
+        "Player 2 · Five of Clubs · 0 points. Lead a zero-point card to contest the trick without putting valuable points on the table.": "Jogador 2 · Cinco de Paus · 0 pontos. Leve um cartão de ponto zero para contestar o truque sem colocar pontos valiosos na mesa.",
+        "Player 1 · King of Spades · 4 points. Highest trump wins; without a trump, highest card of the led suit wins.": "Jogador 1 · Rei de Espadas · 4 pontos. Ganha o maior trunfo; sem trunfos, a maior carta do naipe de saída.",
+        "Player 1 · King of Diamonds · 4 points. The winner draws first, followed counter-clockwise, and leads the next trick.": "Jogador 1 · Rei de Ouros · 4 pontos. O vencedor bisca primeiro, seguido no sentido contrário aos ponteiros do relógio, e sai para a próxima vaza."
       },
       "client_strings": {
         "ace": "Ás",
@@ -5344,7 +5380,13 @@
         "Every card is legal.": "所有手牌都可以出。",
         "First to at least four game points wins. Two players: 61+ card points earns one game point; 60–60 earns none. Four players: 61–90 earns one; 91+ earns two; taking all ten tricks earns four. Taking 120 points but losing a zero-point trick earns only two. The dealer passes right after every deal, including a tie.": "首先取得至少四个局分者获胜。双人：牌分61以上得一局分，60比60双方不得分。四人：61至90得一分，91以上得两分，赢下全部十墩得四分。即使拿到120牌分，只要丢过一墩零分牌，就只得两分。每局包括平局结束后，庄家向右轮换。",
         "Play any card, even when the stock is empty. Highest trump wins; without a trump, highest card of the led suit wins. The winner draws first, followed counter-clockwise, and leads the next trick. The visible trump card is drawn last. Play every card before counting points.": "任何时候都可以出任意手牌，牌堆空了也一样。有王牌时最大王牌获胜，否则首出花色中最大的牌获胜。赢家先摸牌，其余玩家按逆时针摸牌，赢家领出下一墩。明示王牌最后摸走。打完全部牌才统计分数。",
-        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "首位庄家先按“准备好了”，再按“发牌”。每局均在服务器上私密洗牌。"
+        "The first dealer presses Ready, then Deal cards. Every deal is shuffled privately on the server.": "首位庄家先按“准备好了”，再按“发牌”。每局均在服务器上私密洗牌。",
+        "First to at least four game points wins.": "首先取得至少四个局分者获胜。",
+        "Player 1 · Ready. The dealer confirms readiness before the private deal starts.": "玩家 1 · 准备好了. 交易商确认在私人交易开始前就绪",
+        "Player 1 · Deal cards. Dealing gives each player a hand and reveals the trump suit. Trump ♠.": "玩家 1 · 发牌. 交易给每个玩家一个手 并暴露王牌西装。 主牌 ♠.",
+        "Player 2 · Five of Clubs · 0 points. Lead a zero-point card to contest the trick without putting valuable points on the table.": "玩家 2 · 梅花五 · 0分. 领头一个零点卡 来挑战诡计 而不把有价值的点放在桌上。",
+        "Player 1 · King of Spades · 4 points. Highest trump wins; without a trump, highest card of the led suit wins.": "玩家 1 · 黑桃国王 · 4分. 有王牌时最大王牌获胜，否则首出花色中最大的牌获胜。",
+        "Player 1 · King of Diamonds · 4 points. The winner draws first, followed counter-clockwise, and leads the next trick.": "玩家 1 · 方块国王 · 4分. 赢家先摸牌，其余玩家按逆时针摸牌，赢家领出下一墩。"
       },
       "client_strings": {
         "ace": "A",
@@ -5605,5 +5647,45 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "First to at least four game points wins."
+      },
+      {
+        "text": "Player 1 · Ready. The dealer confirms readiness before the private deal starts.",
+        "move": {
+          "type": "ready"
+        }
+      },
+      {
+        "text": "Player 1 · Deal cards. Dealing gives each player a hand and reveals the trump suit. Trump ♠.",
+        "move": {
+          "type": "next"
+        }
+      },
+      {
+        "text": "Player 2 · Five of Clubs · 0 points. Lead a zero-point card to contest the trick without putting valuable points on the table.",
+        "move": {
+          "type": "play",
+          "card": 3
+        }
+      },
+      {
+        "text": "Player 1 · King of Spades · 4 points. Highest trump wins; without a trump, highest card of the led suit wins.",
+        "move": {
+          "type": "play",
+          "card": 37
+        }
+      },
+      {
+        "text": "Player 1 · King of Diamonds · 4 points. The winner draws first, followed counter-clockwise, and leads the next trick.",
+        "move": {
+          "type": "play",
+          "card": 17
+        }
+      }
+    ]
   }
 }

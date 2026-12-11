@@ -1,0 +1,101 @@
+{
+  "game_id": "65925258-7f49-404b-96ec-e6a4c94dbd1d",
+  "name": "Dominion: Cornucopia",
+  "server_code_sha256": "c78e269f888ce12ca2654fcb11f27f223b2607193645cce49a8658a69754e29a",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Play varied cards for rewards to build the deck worth the most points.",
+        "move": null
+      },
+      {
+        "text": "Spend three coins on Silver. When it comes back into your hand, that one card will provide two coins.",
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "text": "End the turn after the purchase. The Silver is in the discard pile and will enter the deck when it is reshuffled.",
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "text": "Player 2 also buys Silver to afford more expensive cards on a later turn.",
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "text": "End Player 2’s turn and draw a new hand. Your buying power changes with each draw.",
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "text": "Player 1 adds a new kind of card. Variety matters because Fairgrounds scores sets of five different card names.",
+        "move": {
+          "buy": 6
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Play varied cards for rewards to build the deck worth the most points.": "打出各式各样的牌来获得奖励，组建价值最高的牌组。",
+      "Spend three coins on Silver. When it comes back into your hand, that one card will provide two coins.": "银牌上花三分钱 当它回到你手中时",
+      "End the turn after the purchase. The Silver is in the discard pile and will enter the deck when it is reshuffled.": "购买后转折结束。 银牌在丢弃堆中, 将重新包装后进入甲板 。",
+      "Player 2 also buys Silver to afford more expensive cards on a later turn.": "玩家2也买银牌 以后买更贵的牌",
+      "End Player 2’s turn and draw a new hand. Your buying power changes with each draw.": "结束玩家 2 的回合并画出新手。 您的购买力随每次抽取而变化 。",
+      "Player 1 adds a new kind of card. Variety matters because Fairgrounds scores sets of five different card names.": "玩家1增加了一种新的牌。 不同的事情, 因为游览场分五组不同的牌名。"
+    },
+    "ar": {
+      "Play varied cards for rewards to build the deck worth the most points.": "العب بطاقات متنوعة للحصول على مكافآت وبناء المجموعة الأعلى نقاطًا.",
+      "Spend three coins on Silver. When it comes back into your hand, that one card will provide two coins.": "أنفق ثلاث عملات معدنية على الفضة. عندما يعود إلى يدك ، ستوفر هذه البطاقة عملتين.",
+      "End the turn after the purchase. The Silver is in the discard pile and will enter the deck when it is reshuffled.": "إنهاء بدوره بعد الشراء. الفضة في كومة التخلص من وسوف تدخل سطح السفينة عندما يتم تعديله.",
+      "Player 2 also buys Silver to afford more expensive cards on a later turn.": "لاعب 2 أيضا يشتري الفضة لتحمل بطاقات أكثر تكلفة على بدوره في وقت لاحق.",
+      "End Player 2’s turn and draw a new hand. Your buying power changes with each draw.": "بدوره نهاية لاعب 2 ورسم يد جديدة. تتغير قوتك الشرائية مع كل سحب.",
+      "Player 1 adds a new kind of card. Variety matters because Fairgrounds scores sets of five different card names.": "يضيف اللاعب 1 نوعًا جديدًا من البطاقات. التنوع مهم لأن Fairgrounds عشرات مجموعات من خمسة أسماء بطاقات مختلفة."
+    },
+    "fr": {
+      "Play varied cards for rewards to build the deck worth the most points.": "Jouez des cartes variées pour obtenir des récompenses et construire le deck qui vaut le plus de points.",
+      "Spend three coins on Silver. When it comes back into your hand, that one card will provide two coins.": "Dépensez trois pièces sur argent. Quand il revient dans votre main, cette une carte fournira deux pièces.",
+      "End the turn after the purchase. The Silver is in the discard pile and will enter the deck when it is reshuffled.": "Terminez le virage après l'achat. L'argent est dans la pile de jet et entrera dans le pont quand il est remanié.",
+      "Player 2 also buys Silver to afford more expensive cards on a later turn.": "Le joueur 2 achète également Silver pour se permettre des cartes plus chères à un tour ultérieur.",
+      "End Player 2’s turn and draw a new hand. Your buying power changes with each draw.": "Fin Player 2 , tourner et dessiner une nouvelle main. Votre pouvoir d'achat change à chaque tirage.",
+      "Player 1 adds a new kind of card. Variety matters because Fairgrounds scores sets of five different card names.": "Le joueur 1 ajoute un nouveau type de carte. Variété est importante parce que Fairgrounds scores ensembles de cinq noms de cartes différents."
+    },
+    "hi": {
+      "Play varied cards for rewards to build the deck worth the most points.": "सबसे ज़्यादा अंकों वाला डेक बनाने के लिए विविध कार्ड खेलकर पुरस्कार पाएँ।",
+      "Spend three coins on Silver. When it comes back into your hand, that one card will provide two coins.": "जब तेरी बारी आएगी, तब एक कार्ड दो सिक्के देगा ।",
+      "End the turn after the purchase. The Silver is in the discard pile and will enter the deck when it is reshuffled.": "मोल लेने के बाद बारी चली जाती है ।",
+      "Player 2 also buys Silver to afford more expensive cards on a later turn.": "खिलाड़ी 2 और भी कीमती कार्ड खरीदने के लिए कहता है ।",
+      "End Player 2’s turn and draw a new hand. Your buying power changes with each draw.": "खिलाड़ी 2 की बारी का अंत करके एक नया हाथ खींच लीजिए ।",
+      "Player 1 adds a new kind of card. Variety matters because Fairgrounds scores sets of five different card names.": "खिलाड़ी 1 एक नया कार्ड जोड़ता है. Vieicat मामले क्योंकि पांच अलग कार्ड नामों के लिए सेट करते हैं."
+    },
+    "pt": {
+      "Play varied cards for rewards to build the deck worth the most points.": "Jogue cartas variadas para obter recompensas e construir o baralho que vale mais pontos.",
+      "Spend three coins on Silver. When it comes back into your hand, that one card will provide two coins.": "Gaste três moedas em Prata. Quando ele voltar em sua mão, que um cartão vai fornecer duas moedas.",
+      "End the turn after the purchase. The Silver is in the discard pile and will enter the deck when it is reshuffled.": "Termine a virada após a compra. A Prata está na pilha de desembarque e irá entrar no convés quando for remodelada.",
+      "Player 2 also buys Silver to afford more expensive cards on a later turn.": "O jogador 2 também compra Silver para pagar cartas mais caras em uma volta posterior.",
+      "End Player 2’s turn and draw a new hand. Your buying power changes with each draw.": "Final Player 2 .s virar e desenhar uma mão nova. O seu poder de compra muda com cada empate.",
+      "Player 1 adds a new kind of card. Variety matters because Fairgrounds scores sets of five different card names.": "O jogador 1 adiciona um novo tipo de carta. A variedade importa porque Fairgrounds marca conjuntos de cinco nomes de cartas diferentes."
+    },
+    "de": {
+      "Play varied cards for rewards to build the deck worth the most points.": "Spiele abwechslungsreiche Karten für Belohnungen, um das Deck mit den meisten Punkten zu bauen.",
+      "Spend three coins on Silver. When it comes back into your hand, that one card will provide two coins.": "Vergeben Sie drei Münzen auf Silber. Wenn es wieder in Ihre Hand kommt, wird diese eine Karte zwei Münzen liefern.",
+      "End the turn after the purchase. The Silver is in the discard pile and will enter the deck when it is reshuffled.": "Beenden Sie die Spielzeit nach dem Kauf. Das Silber befindet sich im Ablagestapel und wird das Deck betreten, wenn es neu gemischt wird.",
+      "Player 2 also buys Silver to afford more expensive cards on a later turn.": "Spieler 2 kauft auch Silber, um teurere Karten auf einem späteren Turn zu leisten.",
+      "End Player 2’s turn and draw a new hand. Your buying power changes with each draw.": "End Player 2 . Drehen und ziehen Sie eine neue Hand. Ihre Kaufkraft ändert sich mit jedem Ziehen.",
+      "Player 1 adds a new kind of card. Variety matters because Fairgrounds scores sets of five different card names.": "Spieler 1 fügt eine neue Art von Karte. Vielfalt zählt, weil Fairgrounds Punktesätze von fünf verschiedenen Kartennamen."
+    },
+    "es": {
+      "Play varied cards for rewards to build the deck worth the most points.": "Juega cartas variadas para conseguir recompensas y construir el mazo que valga más puntos.",
+      "Spend three coins on Silver. When it comes back into your hand, that one card will provide two coins.": "Gasta tres monedas en Plata. Cuando vuelva a tu mano, esa carta te proporcionará dos monedas.",
+      "End the turn after the purchase. The Silver is in the discard pile and will enter the deck when it is reshuffled.": "Finalizar el turno después de la compra. La Plata está en la pila de descartes y entrará en la cubierta cuando se reorganice.",
+      "Player 2 also buys Silver to afford more expensive cards on a later turn.": "El jugador 2 también compra Plata para pagar cartas más caras en un turno posterior.",
+      "End Player 2’s turn and draw a new hand. Your buying power changes with each draw.": "Fin del turno del jugador 2 y dibujar una nueva mano. Su poder de compra cambia con cada sorteo.",
+      "Player 1 adds a new kind of card. Variety matters because Fairgrounds scores sets of five different card names.": "El jugador 1 añade un nuevo tipo de tarjeta. La variedad importa porque Fairgrounds puntúa conjuntos de cinco nombres de cartas diferentes."
+    }
+  }
+}

@@ -1737,7 +1737,11 @@
         "If nobody solves a target after every player has tried, the target is skipped. After 8 targets, the most points wins.": "إذا لم يحل أحد الهدف بعد أن جرّبه جميع اللاعبين، يُتخطى الهدف. بعد 8 أهداف، يفوز من لديه أكبر عدد من النقاط.",
         "On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point.": "في دورك، حرّك الروبوتات لإيصال الروبوت المستهدف إلى مربع الهدف خلال 8 انزلاقات لكسب نقطة.",
         "Play on an 8 by 8 board with 2 to 4 players.": "العب على لوحة 8 في 8 مع لاعبين إلى 4 لاعبين.",
-        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "تنزلق الروبوتات في خط مستقيم حتى تصطدم بجدار أو بالحافة أو بروبوت آخر."
+        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "تنزلق الروبوتات في خط مستقيم حتى تصطدم بجدار أو بالحافة أو بروبوت آخر.",
+        "After 8 targets, the most points wins.": "بعد 8 أهداف، يفوز من لديه أكبر عدد من النقاط.",
+        "Player 1 · Row 3, column 1: Red robot → Up: row 1, column 1. Move the red robot until an obstacle stops it. A robot cannot simply stop on an arbitrary square along its path.": "اللاعب 1 · الصف 3، العمود 1: الروبوت أحمر → أعلى: الصف 1، العمود 1. حرك الروبوت الأحمر حتى توقفه عقبة. لا يمكن للروبوت أن يتوقف ببساطة على مربع تعسفي على طول مساره.",
+        "Player 1 · Row 1, column 6: Blue robot → Down: row 6, column 6. Move the blue robot too. Even a robot of the wrong color can become the obstacle that stops the target robot in the right place.": "اللاعب 1 · الصف 1، العمود 6: الروبوت أزرق → أسفل: الصف 6، العمود 6. نقل الروبوت الأزرق أيضا. حتى الروبوت من اللون الخطأ يمكن أن تصبح العقبة التي توقف الروبوت الهدف في المكان المناسب.",
+        "Player 1 · Row 1, column 1: Red robot → Right: row 1, column 8. On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point. Score 1 · 0.": "اللاعب 1 · الصف 1، العمود 1: الروبوت أحمر → يمين: الصف 1، العمود 8. في دورك، حرّك الروبوتات لإيصال الروبوت المستهدف إلى مربع الهدف خلال 8 انزلاقات لكسب نقطة. النتيجة 1 · 0."
       },
       "client_strings": {
         "attempts_line": "المحاولة {count}/{total}",
@@ -1794,7 +1798,11 @@
         "If nobody solves a target after every player has tried, the target is skipped. After 8 targets, the most points wins.": "Wenn niemand ein Ziel löst, nachdem alle Spieler es versucht haben, wird das Ziel übersprungen. Nach 8 Zielen gewinnt, wer die meisten Punkte hat.",
         "On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point.": "Verschiebe in deinem Zug Roboter, um den Zielroboter innerhalb von 8 Zügen auf das Zielfeld zu bringen und einen Punkt zu erzielen.",
         "Play on an 8 by 8 board with 2 to 4 players.": "Spielt auf einem 8-mal-8-Brett mit 2 bis 4 Spielern.",
-        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "Roboter gleiten in gerader Linie, bis sie auf eine Wand, den Rand oder einen anderen Roboter treffen."
+        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "Roboter gleiten in gerader Linie, bis sie auf eine Wand, den Rand oder einen anderen Roboter treffen.",
+        "After 8 targets, the most points wins.": "Nach 8 Zielen gewinnt, wer die meisten Punkte hat.",
+        "Player 1 · Row 3, column 1: Red robot → Up: row 1, column 1. Move the red robot until an obstacle stops it. A robot cannot simply stop on an arbitrary square along its path.": "Spieler 1 · Zeile 3, Spalte 1: Rot Roboter → Oben: Zeile 1, Spalte 1. Bewegen Sie den roten Roboter, bis ein Hindernis ihn stoppt. Ein Roboter kann nicht einfach auf einem beliebigen Quadrat entlang seines Pfades anhalten.",
+        "Player 1 · Row 1, column 6: Blue robot → Down: row 6, column 6. Move the blue robot too. Even a robot of the wrong color can become the obstacle that stops the target robot in the right place.": "Spieler 1 · Zeile 1, Spalte 6: Blau Roboter → Unten: Zeile 6, Spalte 6. Bewegen Sie den blauen Roboter auch. Selbst ein Roboter der falschen Farbe kann das Hindernis werden, das den Zielroboter an der richtigen Stelle stoppt.",
+        "Player 1 · Row 1, column 1: Red robot → Right: row 1, column 8. On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point. Score 1 · 0.": "Spieler 1 · Zeile 1, Spalte 1: Rot Roboter → Rechts: Zeile 1, Spalte 8. Verschiebe in deinem Zug Roboter, um den Zielroboter innerhalb von 8 Zügen auf das Zielfeld zu bringen und einen Punkt zu erzielen. Punktestand 1 · 0."
       },
       "client_strings": {
         "attempts_line": "Versuch {count}/{total}",
@@ -1851,7 +1859,11 @@
         "If nobody solves a target after every player has tried, the target is skipped. After 8 targets, the most points wins.": "Si nadie resuelve un objetivo después de que todos los jugadores lo hayan intentado, el objetivo se salta. Después de 8 objetivos, gana quien tenga más puntos.",
         "On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point.": "En tu turno, desliza robots para llevar el robot objetivo a la casilla objetivo en un máximo de 8 deslizamientos y ganar un punto.",
         "Play on an 8 by 8 board with 2 to 4 players.": "Juega en un tablero de 8 por 8 con 2 a 4 jugadores.",
-        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "Los robots se deslizan en línea recta hasta chocar con una pared, el borde o otro robot."
+        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "Los robots se deslizan en línea recta hasta chocar con una pared, el borde o otro robot.",
+        "After 8 targets, the most points wins.": "Después de 8 objetivos, gana quien tenga más puntos.",
+        "Player 1 · Row 3, column 1: Red robot → Up: row 1, column 1. Move the red robot until an obstacle stops it. A robot cannot simply stop on an arbitrary square along its path.": "Jugador 1 · Fila 3, columna 1: robot Rojo → Arriba: fila 1, columna 1. Mueva el robot rojo hasta que un obstáculo lo detenga. Un robot no puede simplemente detenerse en un cuadrado arbitrario a lo largo de su camino.",
+        "Player 1 · Row 1, column 6: Blue robot → Down: row 6, column 6. Move the blue robot too. Even a robot of the wrong color can become the obstacle that stops the target robot in the right place.": "Jugador 1 · Fila 1, columna 6: robot Azul → Abajo: fila 6, columna 6. Mueve el robot azul también. Incluso un robot del color equivocado puede convertirse en el obstáculo que detiene al robot objetivo en el lugar correcto.",
+        "Player 1 · Row 1, column 1: Red robot → Right: row 1, column 8. On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point. Score 1 · 0.": "Jugador 1 · Fila 1, columna 1: robot Rojo → Derecha: fila 1, columna 8. En tu turno, desliza robots para llevar el robot objetivo a la casilla objetivo en un máximo de 8 deslizamientos y ganar un punto. Puntuación 1 · 0."
       },
       "client_strings": {
         "attempts_line": "Intento {count}/{total}",
@@ -1908,7 +1920,11 @@
         "If nobody solves a target after every player has tried, the target is skipped. After 8 targets, the most points wins.": "Si personne ne résout un objectif après que tous les joueurs l'ont essayé, l'objectif est ignoré. Après 8 objectifs, le plus de points gagne.",
         "On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point.": "À votre tour, faites glisser les robots pour amener le robot cible sur la case cible en 8 glissades maximum et marquer un point.",
         "Play on an 8 by 8 board with 2 to 4 players.": "Jouez sur un plateau de 8 sur 8 avec 2 à 4 joueurs.",
-        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "Les robots glissent en ligne droite jusqu'à heurter un mur, le bord ou un autre robot."
+        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "Les robots glissent en ligne droite jusqu'à heurter un mur, le bord ou un autre robot.",
+        "After 8 targets, the most points wins.": "Après 8 objectifs, le plus de points gagne.",
+        "Player 1 · Row 3, column 1: Red robot → Up: row 1, column 1. Move the red robot until an obstacle stops it. A robot cannot simply stop on an arbitrary square along its path.": "Joueur 1 · Ligne 3, colonne 1 : robot Rouge → Haut : ligne 1, colonne 1. Déplacez le robot rouge jusqu'à ce qu'un obstacle l'arrête. Un robot ne peut pas simplement s'arrêter sur un carré arbitraire le long de son chemin.",
+        "Player 1 · Row 1, column 6: Blue robot → Down: row 6, column 6. Move the blue robot too. Even a robot of the wrong color can become the obstacle that stops the target robot in the right place.": "Joueur 1 · Ligne 1, colonne 6 : robot Bleu → Bas : ligne 6, colonne 6. Déplacez le robot bleu aussi. Même un robot de la mauvaise couleur peut devenir l'obstacle qui arrête le robot cible au bon endroit.",
+        "Player 1 · Row 1, column 1: Red robot → Right: row 1, column 8. On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point. Score 1 · 0.": "Joueur 1 · Ligne 1, colonne 1 : robot Rouge → Droite : ligne 1, colonne 8. À votre tour, faites glisser les robots pour amener le robot cible sur la case cible en 8 glissades maximum et marquer un point. Score 1 · 0."
       },
       "client_strings": {
         "attempts_line": "Essai {count}/{total}",
@@ -1965,7 +1981,11 @@
         "If nobody solves a target after every player has tried, the target is skipped. After 8 targets, the most points wins.": "यदि सभी खिलाड़ियों के प्रयास के बाद भी कोई लक्ष्य हल नहीं होता, तो वह लक्ष्य छोड़ दिया जाता है। 8 लक्ष्यों के बाद सबसे ज़्यादा अंक वाला जीतता है।",
         "On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point.": "अपनी बारी में रोबोटों को स्लाइड करके लक्ष्य रोबोट को 8 स्लाइड के भीतर लक्ष्य वर्ग पर लाएँ और एक अंक पाएँ।",
         "Play on an 8 by 8 board with 2 to 4 players.": "2 से 4 खिलाड़ियों के साथ 8 गुणा 8 के बोर्ड पर खेलें।",
-        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "रोबोट सीधी रेखा में तब तक सरकते हैं जब तक वे किसी दीवार, किनारे या दूसरे रोबोट से न टकरा जाएँ।"
+        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "रोबोट सीधी रेखा में तब तक सरकते हैं जब तक वे किसी दीवार, किनारे या दूसरे रोबोट से न टकरा जाएँ।",
+        "After 8 targets, the most points wins.": "8 लक्ष्यों के बाद सबसे ज़्यादा अंक वाला जीतता है।",
+        "Player 1 · Row 3, column 1: Red robot → Up: row 1, column 1. Move the red robot until an obstacle stops it. A robot cannot simply stop on an arbitrary square along its path.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 1: लाल रोबोट → ऊपर: पंक्ति 1, स्तंभ 1. एक रोबोट को अपने रास्ते पर बस एक मनमानी चौक पर रोक नहीं सकता ।",
+        "Player 1 · Row 1, column 6: Blue robot → Down: row 6, column 6. Move the blue robot too. Even a robot of the wrong color can become the obstacle that stops the target robot in the right place.": "खिलाड़ी 1 · पंक्ति 1, स्तंभ 6: नीला रोबोट → नीचे: पंक्ति 6, स्तंभ 6. नीला रोबोट भी ले जाएँ. यहाँ तक कि गलत रंग का एक रोबोट भी बाधा बन सकता है जो लक्ष्य रोबोट को सही जगह पर रोक देता है.",
+        "Player 1 · Row 1, column 1: Red robot → Right: row 1, column 8. On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point. Score 1 · 0.": "खिलाड़ी 1 · पंक्ति 1, स्तंभ 1: लाल रोबोट → दाएँ: पंक्ति 1, स्तंभ 8. अपनी बारी में रोबोटों को स्लाइड करके लक्ष्य रोबोट को 8 स्लाइड के भीतर लक्ष्य वर्ग पर लाएँ और एक अंक पाएँ। स्कोर 1 · 0."
       },
       "client_strings": {
         "attempts_line": "प्रयास {count}/{total}",
@@ -2022,7 +2042,11 @@
         "If nobody solves a target after every player has tried, the target is skipped. After 8 targets, the most points wins.": "Se ninguém resolver um objetivo depois que todos os jogadores tentaram, o objetivo é pulado. Após 8 objetivos, vence quem tiver mais pontos.",
         "On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point.": "No seu turno, deslize os robôs para levar o robô-alvo até a casa-alvo em até 8 deslizes e marcar um ponto.",
         "Play on an 8 by 8 board with 2 to 4 players.": "Jogue em um tabuleiro de 8 por 8 com 2 a 4 jogadores.",
-        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "Os robôs deslizam em linha reta até bater em uma parede, na borda ou em outro robô."
+        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "Os robôs deslizam em linha reta até bater em uma parede, na borda ou em outro robô.",
+        "After 8 targets, the most points wins.": "Após 8 objetivos, vence quem tiver mais pontos.",
+        "Player 1 · Row 3, column 1: Red robot → Up: row 1, column 1. Move the red robot until an obstacle stops it. A robot cannot simply stop on an arbitrary square along its path.": "Jogador 1 · Linha 3, coluna 1: robô Vermelho → Cima: linha 1, coluna 1. Mova o robô vermelho até que um obstáculo o pare. Um robô não pode simplesmente parar em um quadrado arbitrário ao longo do seu caminho.",
+        "Player 1 · Row 1, column 6: Blue robot → Down: row 6, column 6. Move the blue robot too. Even a robot of the wrong color can become the obstacle that stops the target robot in the right place.": "Jogador 1 · Linha 1, coluna 6: robô Azul → Baixo: linha 6, coluna 6. Mova o robô azul também. Até um robô da cor errada pode se tornar o obstáculo que impede o robô alvo no lugar certo.",
+        "Player 1 · Row 1, column 1: Red robot → Right: row 1, column 8. On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point. Score 1 · 0.": "Jogador 1 · Linha 1, coluna 1: robô Vermelho → Direita: linha 1, coluna 8. No seu turno, deslize os robôs para levar o robô-alvo até a casa-alvo em até 8 deslizes e marcar um ponto. Pontuação 1 · 0."
       },
       "client_strings": {
         "attempts_line": "Tentativa {count}/{total}",
@@ -2079,7 +2103,11 @@
         "If nobody solves a target after every player has tried, the target is skipped. After 8 targets, the most points wins.": "如果所有玩家都尝试过仍无人解出目标，则跳过该目标。8 个目标结束后，得分最高者获胜。",
         "On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point.": "轮到你时，滑动机器人，在 8 次滑动内将目标机器人移到目标格上即可得 1 分。",
         "Play on an 8 by 8 board with 2 to 4 players.": "在 8 乘 8 的棋盘上进行，2 至 4 名玩家参加。",
-        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "机器人沿直线滑动，直到撞上墙壁、棋盘边缘或另一个机器人。"
+        "Robots slide in a straight line until they hit a wall, the edge, or another robot.": "机器人沿直线滑动，直到撞上墙壁、棋盘边缘或另一个机器人。",
+        "After 8 targets, the most points wins.": "8 个目标结束后，得分最高者获胜。",
+        "Player 1 · Row 3, column 1: Red robot → Up: row 1, column 1. Move the red robot until an obstacle stops it. A robot cannot simply stop on an arbitrary square along its path.": "玩家 1 · 第 3 行，第 1 列：红色机器人 → 上：第1行，第1列. 红色机器人移动到障碍物阻止它。 机器人不能简单地在任意的广场上停留。",
+        "Player 1 · Row 1, column 6: Blue robot → Down: row 6, column 6. Move the blue robot too. Even a robot of the wrong color can become the obstacle that stops the target robot in the right place.": "玩家 1 · 第 1 行，第 6 列：蓝色机器人 → 下：第6行，第6列. 蓝色机器人也移动。 即使一个颜色不对的机器人也会成为障碍, 阻止目标机器人在正确的地方出现。",
+        "Player 1 · Row 1, column 1: Red robot → Right: row 1, column 8. On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point. Score 1 · 0.": "玩家 1 · 第 1 行，第 1 列：红色机器人 → 右：第1行，第8列. 轮到你时，滑动机器人，在 8 次滑动内将目标机器人移到目标格上即可得 1 分。 得分 1 · 0."
       },
       "client_strings": {
         "attempts_line": "第 {count}/{total} 次尝试",
@@ -2298,5 +2326,33 @@
       "move_ms": 260
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-ricochet_robots"
+  "game_addition_request_id_and_secret": "unpublished-example-ricochet_robots",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "After 8 targets, the most points wins."
+      },
+      {
+        "text": "Player 1 · Row 3, column 1: Red robot → Up: row 1, column 1. Move the red robot until an obstacle stops it. A robot cannot simply stop on an arbitrary square along its path.",
+        "move": {
+          "robot": 0,
+          "dir": 0
+        }
+      },
+      {
+        "text": "Player 1 · Row 1, column 6: Blue robot → Down: row 6, column 6. Move the blue robot too. Even a robot of the wrong color can become the obstacle that stops the target robot in the right place.",
+        "move": {
+          "robot": 1,
+          "dir": 1
+        }
+      },
+      {
+        "text": "Player 1 · Row 1, column 1: Red robot → Right: row 1, column 8. On your turn, slide robots to bring the target robot onto the target square within 8 slides to score a point. Score 1 · 0.",
+        "move": {
+          "robot": 0,
+          "dir": 3
+        }
+      }
+    ]
+  }
 }

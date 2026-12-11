@@ -3294,7 +3294,10 @@
         "A search version of Squeak Piggy Squeak: each guess is answered hot, warm or cold; the first to find the target wins.": "نسخة بحث من Squeak Piggy Squeak: يُجاب كل تخمين بساخن أو دافئ أو بارد؛ ويفوز أول من يجد الهدف.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "اللاعب 1 · 1. في دورك تفتّش موضعًا لم يفتشه أحد بعد.",
+        "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "اللاعب 2 · 2. وإلا يُعلَّم الموضع بـ ساخن إن كان بجوار الهدف، ودافئ إن كان على بعد خطوتين، وبارد إن كان أبعد.",
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "اللاعب 1 · 3. قارن هذه النتيجة بالتلميح السابق واحتفظ بالاحتمالات التي تناسب الاثنين."
       },
       "client_strings": {
         "cold": "بارد",
@@ -3332,7 +3335,10 @@
         "A search version of Squeak Piggy Squeak: each guess is answered hot, warm or cold; the first to find the target wins.": "Eine Suchversion von Squeak Piggy Squeak: Jeder Tipp wird mit heiß, warm oder kalt beantwortet; wer das Ziel zuerst findet, gewinnt.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "Spieler 1 · 1. Wer am Zug ist, durchsucht einen Platz, den noch niemand durchsucht hat.",
+        "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "Spieler 2 · 2. Sonst wird der Platz als Heiß markiert, wenn er neben dem Ziel liegt, als Warm bei zwei Schritten Abstand und als Kalt, wenn er weiter weg ist.",
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Spieler 1 · 3. Vergleiche dieses Ergebnis mit dem letzten Hinweis. Behalte nur Möglichkeiten, die zu beiden passen."
       },
       "client_strings": {
         "cold": "Kalt",
@@ -3370,7 +3376,10 @@
         "A search version of Squeak Piggy Squeak: each guess is answered hot, warm or cold; the first to find the target wins.": "Una versión de búsqueda de Squeak Piggy Squeak: cada intento recibe caliente, tibio o frío; gana el primero que encuentre el objetivo.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "Jugador 1 · 1. En tu turno registras un lugar que nadie haya registrado.",
+        "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "Jugador 2 · 2. Si no, el lugar se marca como Caliente si está junto al objetivo, Tibio si está a dos pasos y Frío si está más lejos.",
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Jugador 1 · 3. Compara el resultado con la pista anterior. Conserva las opciones que encajan con ambas y descarta las demás."
       },
       "client_strings": {
         "cold": "Frío",
@@ -3408,7 +3417,10 @@
         "A search version of Squeak Piggy Squeak: each guess is answered hot, warm or cold; the first to find the target wins.": "Une version recherche de Squeak Piggy Squeak : chaque essai reçoit chaud, tiède ou froid ; le premier à trouver la cible gagne.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "Joueur 1 · 1. À votre tour, fouillez un endroit que personne n'a encore fouillé.",
+        "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "Joueur 2 · 2. Sinon l'endroit est marqué Chaud s'il est à côté de la cible, Tiède à deux pas et Froid au-delà.",
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Joueur 1 · 3. Comparez ce résultat à l’indice précédent. Gardez les possibilités compatibles avec les deux indices."
       },
       "client_strings": {
         "cold": "Froid",
@@ -3446,7 +3458,10 @@
         "A search version of Squeak Piggy Squeak: each guess is answered hot, warm or cold; the first to find the target wins.": "Squeak Piggy Squeak का खोज संस्करण: हर अनुमान का उत्तर गरम, गुनगुना या ठंडा मिलता है; लक्ष्य सबसे पहले खोजने वाला जीतता है।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "खिलाड़ी 1 · 1. अपनी बारी पर ऐसी जगह खोजें जिसे अब तक किसी ने नहीं खोजा।",
+        "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "खिलाड़ी 2 · 2. नहीं तो जगह पर निशान लगता है: लक्ष्य के बग़ल में हो तो गरम, दो क़दम दूर हो तो गुनगुना, और उससे दूर हो तो ठंडा।",
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "खिलाड़ी 1 · 3. इस नतीजे की पिछले सुराग से तुलना करें। केवल वे विकल्प रखें जो दोनों पर खरे उतरें।"
       },
       "client_strings": {
         "cold": "ठंडा",
@@ -3484,7 +3499,10 @@
         "A search version of Squeak Piggy Squeak: each guess is answered hot, warm or cold; the first to find the target wins.": "Uma versão de busca de Squeak Piggy Squeak: cada tentativa recebe quente, morno ou frio; ganha o primeiro a encontrar o alvo.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "Jogador 1 · 1. Na sua vez procure um lugar que ninguém tenha procurado.",
+        "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "Jogador 2 · 2. Caso contrário o lugar é marcado como Quente se estiver junto ao alvo, Morno a dois passos e Frio se estiver mais longe.",
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Jogador 1 · 3. Compare o resultado com a pista anterior. Mantenha apenas as opções compatíveis com as duas."
       },
       "client_strings": {
         "cold": "Frio",
@@ -3522,7 +3540,10 @@
         "A search version of Squeak Piggy Squeak: each guess is answered hot, warm or cold; the first to find the target wins.": "Squeak Piggy Squeak的搜索版：每次猜测得到热、暖或冷的提示，最先找到目标的玩家获胜。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Player 1 · 1. On your turn you search one spot that nobody has searched yet.": "玩家 1 · 1. 轮到你时搜查一个还没人搜查过的位置。",
+        "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.": "玩家 2 · 2. 否则该位置标记为：紧挨着目标是“热”，相隔两步是“暖”，更远是“冷”。",
+        "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "玩家 1 · 3. 把这个结果与上一条线索比较，只保留同时符合两条线索的可能。"
       },
       "client_strings": {
         "cold": "冷",
@@ -3552,5 +3573,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-squeak_piggy_squeak"
+  "game_addition_request_id_and_secret": "unpublished-example-squeak_piggy_squeak",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A search version of Squeak Piggy Squeak: each guess is answered hot, warm or cold; the first to find the target wins."
+      },
+      {
+        "text": "Player 1 · 1. On your turn you search one spot that nobody has searched yet.",
+        "move": {
+          "cell": 0
+        }
+      },
+      {
+        "text": "Player 2 · 2. Otherwise the spot is marked Hot if it is next to the target, Warm if it is two steps away, and Cold if it is further.",
+        "move": {
+          "cell": 1
+        }
+      },
+      {
+        "text": "Player 1 · 3. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.",
+        "move": {
+          "cell": 2
+        }
+      }
+    ]
+  }
 }

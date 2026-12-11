@@ -9145,7 +9145,11 @@
         "Choose an entrance and the clockwise rotation of the spare. The previous ejection entrance is unavailable.": "اختر المدخل والدوران مع عقارب الساعة. مدخل الخروج السابق غير متاح.",
         "First rotate and insert the spare tile. The tile pushed out becomes the next spare. A pawn pushed off wraps to the inserted tile. Then move along connected corridors, or stay. Claim only your current treasure at your destination. Collect every card, then return to your own corner. You cannot immediately reverse the previous push.": "أدر البلاطة الإضافية وأدخلها أولًا. تصبح البلاطة الخارجة هي الإضافية التالية. تنتقل القطعة المدفوعة خارج اللوح إلى البلاطة الجديدة. تحرك عبر الممرات المتصلة أو ابق في مكانك. اجمع كنزك الحالي فقط عند التوقف عليه. اعثر على جميع بطاقاتك ثم عد إلى زاويتك. لا يجوز عكس الدفعة السابقة فورًا.",
         "Highlighted squares are connected to your pawn. You may stay in place.": "المربعات المضيئة متصلة بقطعتك. يمكنك البقاء مكانك.",
-        "How the maze works": "كيف تعمل المتاهة"
+        "How the maze works": "كيف تعمل المتاهة",
+        "Collect your secret goals in order, then return home. The corridors shift every turn.": "اجمع أهدافك السرية بالترتيب ، ثم عد إلى المنزل. الممرات تحول كل منعطف.",
+        "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "اللاعب 1 · أدخل من الأسفل · العمود 2 بدوران 0°\nأدخل البلاط الغيار من أسفل. هذا يدفع عمود ويغير الممرات المتصلة.",
+        "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "اللاعب 1 · انتقل إلى الصف 3، العمود 3\nالمشي إلى مربع يمكن الوصول إليه على طول الممر الجديد. تأتي الحركة بعد تحولات المجلس.",
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "اللاعب 2 · أدخل من اليمين · الصف 6 بدوران 0°\nيدفع اللاعب الآخر من اليمين. إعادة فحص مسارات كل بدوره لأن مسار مفتوح يمكن إغلاق."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9223,7 +9227,11 @@
         "Choose an entrance and the clockwise rotation of the spare. The previous ejection entrance is unavailable.": "Wähle einen Eingang und die Drehung im Uhrzeigersinn. Der letzte Ausgang ist gesperrt.",
         "First rotate and insert the spare tile. The tile pushed out becomes the next spare. A pawn pushed off wraps to the inserted tile. Then move along connected corridors, or stay. Claim only your current treasure at your destination. Collect every card, then return to your own corner. You cannot immediately reverse the previous push.": "Drehe zuerst das freie Plättchen und schiebe es ein. Das herausgeschobene Plättchen wird das nächste freie. Eine herausgeschobene Figur kommt auf das eingeschobene Plättchen. Ziehe anschließend durch verbundene Gänge oder bleibe stehen. Sammle nur deinen aktuellen Schatz auf dem Zielfeld. Finde alle Karten und kehre in deine Ecke zurück. Den letzten Schub darfst du nicht sofort rückgängig machen.",
         "Highlighted squares are connected to your pawn. You may stay in place.": "Hervorgehobene Felder sind mit deiner Figur verbunden. Du darfst stehen bleiben.",
-        "How the maze works": "So funktioniert das Labyrinth"
+        "How the maze works": "So funktioniert das Labyrinth",
+        "Collect your secret goals in order, then return home. The corridors shift every turn.": "Sammeln Sie Ihre geheimen Ziele in Ordnung, dann nach Hause zurückkehren. Die Korridore verschieben sich immer wieder.",
+        "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "Spieler 1 · Bei Unten · Spalte 2 einschieben, um 0° gedreht\nLegen Sie die Ersatzfliese von unten. Dies drückt eine Spalte und ändert die angeschlossenen Passagen.",
+        "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "Spieler 1 · Zu Zeile 3, Spalte 3 ziehen\nGehen Sie zu einem erreichbaren Platz entlang des neuen Korridors. Bewegung kommt nach dem Brettwechsel.",
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Spieler 2 · Bei Rechts · Zeile 6 einschieben, um 0° gedreht\nDer andere Spieler drückt von rechts. Überprüfen Sie Routen jeden Zug, weil ein offener Pfad schließen kann."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9301,7 +9309,11 @@
         "Choose an entrance and the clockwise rotation of the spare. The previous ejection entrance is unavailable.": "Elige una entrada y el giro horario de la loseta. La última salida no está disponible.",
         "First rotate and insert the spare tile. The tile pushed out becomes the next spare. A pawn pushed off wraps to the inserted tile. Then move along connected corridors, or stay. Claim only your current treasure at your destination. Collect every card, then return to your own corner. You cannot immediately reverse the previous push.": "Primero gira e introduce la loseta sobrante. La loseta expulsada será la siguiente sobrante. Un peón expulsado reaparece sobre la loseta introducida. Después avanza por pasillos conectados o quédate. Solo consigues tu tesoro actual al terminar sobre él. Encuentra todas tus cartas y vuelve a tu esquina. No puedes deshacer inmediatamente el desplazamiento anterior.",
         "Highlighted squares are connected to your pawn. You may stay in place.": "Las casillas resaltadas están conectadas con tu peón. Puedes quedarte.",
-        "How the maze works": "Cómo funciona el laberinto"
+        "How the maze works": "Cómo funciona el laberinto",
+        "Collect your secret goals in order, then return home. The corridors shift every turn.": "Recoge tus objetivos secretos en orden, y luego regresa a casa. Los pasillos cambian cada vez.",
+        "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "Jugador 1 · Introducir por Abajo · columna 2, giro de 0°\nInserte la ficha de repuesto desde abajo. Esto empuja una columna y cambia los pasajes conectados.",
+        "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "Jugador 1 · Ir a fila 3, columna 3\nCaminar a una plaza accesible a lo largo del nuevo pasillo. Movimiento viene después de los turnos de la tabla.",
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Jugador 2 · Introducir por Derecha · fila 6, giro de 0°\nEl otro jugador empuja por la derecha. Recomprueba las rutas cada turno porque una ruta abierta puede cerrarse."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9379,7 +9391,11 @@
         "Choose an entrance and the clockwise rotation of the spare. The previous ejection entrance is unavailable.": "Choisissez une entrée et une rotation horaire. La dernière sortie n'est pas disponible.",
         "First rotate and insert the spare tile. The tile pushed out becomes the next spare. A pawn pushed off wraps to the inserted tile. Then move along connected corridors, or stay. Claim only your current treasure at your destination. Collect every card, then return to your own corner. You cannot immediately reverse the previous push.": "Tournez puis insérez la tuile libre. La tuile éjectée devient la suivante. Un pion éjecté revient sur la tuile insérée. Déplacez-vous ensuite dans les couloirs reliés, ou restez sur place. Seul votre trésor actuel est récupéré sur la case d'arrivée. Trouvez toutes vos cartes puis revenez à votre coin. Il est interdit d'annuler immédiatement la poussée précédente.",
         "Highlighted squares are connected to your pawn. You may stay in place.": "Les cases éclairées sont reliées à votre pion. Vous pouvez rester.",
-        "How the maze works": "Le fonctionnement du labyrinthe"
+        "How the maze works": "Le fonctionnement du labyrinthe",
+        "Collect your secret goals in order, then return home. The corridors shift every turn.": "Recueillez vos objectifs secrets dans l'ordre, puis rentrez chez vous. Les couloirs changent à chaque virage.",
+        "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "Joueur 1 · Insérer par Bas · colonne 2, rotation de 0°\nInsérez la tuile de rechange du bas. Cela pousse une colonne et change les passages connectés.",
+        "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "Joueur 1 · Aller ligne 3, colonne 3\nMarchez sur une place accessible le long du nouveau couloir. Le mouvement vient après les quarts de travail.",
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Joueur 2 · Insérer par Droite · ligne 6, rotation de 0°\nL'autre joueur pousse à droite. Revérifiez les itinéraires à chaque tour parce qu'un chemin ouvert peut se fermer."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9457,7 +9473,11 @@
         "Choose an entrance and the clockwise rotation of the spare. The previous ejection entrance is unavailable.": "प्रवेश और टाइल का दक्षिणावर्त घुमाव चुनें। पिछले निकास से डालना मना है।",
         "First rotate and insert the spare tile. The tile pushed out becomes the next spare. A pawn pushed off wraps to the inserted tile. Then move along connected corridors, or stay. Claim only your current treasure at your destination. Collect every card, then return to your own corner. You cannot immediately reverse the previous push.": "पहले अतिरिक्त टाइल घुमाकर अंदर डालें। बाहर निकली टाइल अगली अतिरिक्त टाइल बनती है। बाहर धकेली गई गोटी नई डाली टाइल पर आ जाती है। फिर जुड़े रास्तों पर चलें या वहीं रहें। मंज़िल पर केवल अपना वर्तमान खज़ाना पाएँ। सभी कार्ड खोजें, फिर अपने शुरुआती कोने में लौटें। पिछले धक्के को तुरंत उलटना मना है।",
         "Highlighted squares are connected to your pawn. You may stay in place.": "चमकते खाने आपकी गोटी से जुड़े हैं। आप वहीं रह सकते हैं।",
-        "How the maze works": "भूलभुलैया कैसे चलती है"
+        "How the maze works": "भूलभुलैया कैसे चलती है",
+        "Collect your secret goals in order, then return home. The corridors shift every turn.": "अपने गुप्त लक्ष्यों को क्रम में इकट्ठा करें, फिर घर लौटें। गलियारे हर मोड़ में बदलते हैं।",
+        "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "खिलाड़ी 1 · नीचे · स्तंभ 2 से डालें, 0° घुमाकर\nनीचे से आरक्षण ट्रिगर डालें। यह एक स्तंभ को धक्का देता है और कनेक्ट किए गए पारगमन को बदलता है।",
+        "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 3 पर चलें\nनए गलियारे के साथ एक पहुंचने योग्य वर्ग तक चलना। बोर्ड बदलने के बाद आंदोलन आता है।",
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "खिलाड़ी 2 · दाएँ · पंक्ति 6 से डालें, 0° घुमाकर\nदूसरा खिलाड़ी दाईं ओर से धक्का देता है। रेचकेक मार्ग प्रत्येक घूमते हैं क्योंकि एक खुला मार्ग बंद हो सकता है।"
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9535,7 +9555,11 @@
         "Choose an entrance and the clockwise rotation of the spare. The previous ejection entrance is unavailable.": "Escolha uma entrada e a rotação horária da peça. A última saída está indisponível.",
         "First rotate and insert the spare tile. The tile pushed out becomes the next spare. A pawn pushed off wraps to the inserted tile. Then move along connected corridors, or stay. Claim only your current treasure at your destination. Collect every card, then return to your own corner. You cannot immediately reverse the previous push.": "Primeiro gire e insira a peça extra. A peça expulsa será a próxima extra. Um peão expulso reaparece na peça inserida. Depois avance por corredores conectados ou fique parado. Recolha apenas seu tesouro atual ao terminar sobre ele. Encontre todas as cartas e volte ao seu canto. Não é permitido desfazer imediatamente o deslocamento anterior.",
         "Highlighted squares are connected to your pawn. You may stay in place.": "As casas destacadas estão conectadas ao seu peão. Você pode ficar parado.",
-        "How the maze works": "Como funciona o labirinto"
+        "How the maze works": "Como funciona o labirinto",
+        "Collect your secret goals in order, then return home. The corridors shift every turn.": "Recolha seus objetivos secretos em ordem, e depois volte para casa. Os corredores mudam de vez em quando.",
+        "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "Jogador 1 · Inserir em Base · coluna 2, rotação de 0°\nInsira a peça de reposição a partir de abaixo. Isto empurra uma coluna e altera as passagens conectadas.",
+        "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "Jogador 1 · Ir à linha 3, coluna 3\nCaminhe até uma praça acessível ao longo do novo corredor. Movimento vem depois de o quadro de turnos.",
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "Jogador 2 · Inserir em Direita · linha 6, rotação de 0°\nO outro jogador empurra pela direita. Reverifique as rotas de cada virada porque um caminho aberto pode fechar."
       },
       "client_strings": {
         "angle": "{n}°",
@@ -9613,7 +9637,11 @@
         "Choose an entrance and the clockwise rotation of the spare. The previous ejection entrance is unavailable.": "选择入口与顺时针旋转角度。上次推出板块的入口不可用。",
         "First rotate and insert the spare tile. The tile pushed out becomes the next spare. A pawn pushed off wraps to the inserted tile. Then move along connected corridors, or stay. Claim only your current treasure at your destination. Collect every card, then return to your own corner. You cannot immediately reverse the previous push.": "先旋转备用板块并推入迷宫。推出的板块成为新的备用板块。被推出的棋子立即移至刚推入的板块。然后沿相连的通道移动，或留在原地。只有停在当前目标宝物上才算找到它。找到全部宝物后回到自己的起始角落。不得立即反向撤销上一次推动。",
         "Highlighted squares are connected to your pawn. You may stay in place.": "高亮格子与棋子之间有连通的道路。你也可以不动。",
-        "How the maze works": "迷宫玩法"
+        "How the maze works": "迷宫玩法",
+        "Collect your secret goals in order, then return home. The corridors shift every turn.": "收集秘密目标,然后回家走廊每转一圈就转移",
+        "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.": "玩家 1 · 从下方 · 第 2 列推入，旋转 0°\n从下面插入备用牌。 这推一列并更改连接的段落 。",
+        "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.": "玩家 1 · 移动至第 3 行、第 3 列\n沿着新的走廊步行到可达的广场。轮班后运动就来了",
+        "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.": "玩家 2 · 从右侧 · 第 6 行推入，旋转 0°\n其它玩家从右侧推动。 每一个转弯都检查路径, 因为打开路径可以关闭 。"
       },
       "client_strings": {
         "angle": "{n}°",
@@ -10044,5 +10072,36 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-labyrinth"
+  "game_addition_request_id_and_secret": "unpublished-example-labyrinth",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Collect your secret goals in order, then return home. The corridors shift every turn.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Insert at Bottom · column 2, rotated 0°\nInsert the spare tile from below. This pushes a column and changes the connected passages.",
+        "move": {
+          "type": "push",
+          "entry": 6,
+          "rotation": 0
+        }
+      },
+      {
+        "text": "Player 1 · Walk to row 3, column 3\nWalk to a reachable square along the new corridor. Movement comes after the board shifts.",
+        "move": {
+          "type": "walk",
+          "to": 16
+        }
+      },
+      {
+        "text": "Player 2 · Insert at Right · row 6, rotated 0°\nThe other player pushes from the right. Recheck routes each turn because an open path can close.",
+        "move": {
+          "type": "push",
+          "entry": 5,
+          "rotation": 0
+        }
+      }
+    ]
+  }
 }

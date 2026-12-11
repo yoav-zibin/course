@@ -2505,7 +2505,11 @@
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "Seis cartas para cada uno de un mazo de 35 cartas: sin reyes, reinas, jotas ni doses, y se retira el as de picas — el Jefe —, así que el 10 es la carta de picas más alta.",
         "The leader plays any card. You must follow suit if you can; a card of another suit can never win the trick. There is no trump.": "Quien abre juega cualquier carta. Debes seguir el palo si puedes; una carta de otro palo nunca puede ganar la baza. No hay triunfo.",
         "The highest card of the led suit wins the trick, and the winner leads the next trick.": "La carta más alta del palo de salida gana la baza, y quien la gana abre la siguiente.",
-        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Las primeras cinco bazas no cuentan para nada. Gana la sexta y última baza para ganar la partida."
+        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Las primeras cinco bazas no cuentan para nada. Gana la sexta y última baza para ganar la partida.",
+        "Win the sixth and last trick to win the game.": "Gana la sexta y última baza para ganar la partida.",
+        "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "Jugador 1 · Jugar 5♠. Liderar una pala baja. Ganar este truco es opcional, por lo que el as de los clubes puede permanecer en la mano para más tarde.",
+        "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "Jugador 2 · Jugar 4♦. No hay nada que hacer. Descartar un diamante bajo ahorra una carta más fuerte, pero no puede ganar este truco. P1 ganó con 5♠.",
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Jugador 1 · Jugar 5♦. La carta más alta del palo de salida gana la baza, y quien la gana abre la siguiente."
       },
       "client_strings": {
         "agram_empty": "Sin cartas en la mesa",
@@ -2544,7 +2548,11 @@
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "Six cartes chacun, tirées d'un jeu de 35 cartes : pas de rois, de dames, de valets ni de deux, et l'as de pique — le Chef — est retiré, donc le 10 est la plus forte carte de pique.",
         "The leader plays any card. You must follow suit if you can; a card of another suit can never win the trick. There is no trump.": "Le joueur qui entame joue n'importe quelle carte. Vous devez fournir la couleur si vous le pouvez ; une carte d'une autre couleur ne peut jamais remporter le pli. Il n'y a pas d'atout.",
         "The highest card of the led suit wins the trick, and the winner leads the next trick.": "La carte la plus forte de la couleur entamée remporte le pli, et le gagnant entame le pli suivant.",
-        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Les cinq premiers plis ne comptent pour rien. Remportez le sixième et dernier pli pour gagner la partie."
+        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Les cinq premiers plis ne comptent pour rien. Remportez le sixième et dernier pli pour gagner la partie.",
+        "Win the sixth and last trick to win the game.": "Remportez le sixième et dernier pli pour gagner la partie.",
+        "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "Joueur 1 · Jouer 5♠. Menez une petite pique. Gagner ce tour est facultatif, de sorte que l'as des clubs peut rester en main pour plus tard.",
+        "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "Joueur 2 · Jouer 4♦. Il n'y a pas de pique à suivre avec. Jeter un diamant faible sauve une carte plus forte, mais ne peut pas gagner ce tour. P1 a remporté le pli avec 5♠.",
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Joueur 1 · Jouer 5♦. La carte la plus forte de la couleur entamée remporte le pli, et le gagnant entame le pli suivant."
       },
       "client_strings": {
         "agram_empty": "Aucune carte jouée",
@@ -2583,7 +2591,11 @@
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "Jeder erhält sechs Karten aus einem Blatt mit 35 Karten: keine Könige, Damen, Buben und Zweien, und das Pik-Ass — der Häuptling — wird entfernt, also ist die 10 die höchste Pik-Karte.",
         "The leader plays any card. You must follow suit if you can; a card of another suit can never win the trick. There is no trump.": "Wer anspielt, spielt eine beliebige Karte. Man muss die Farbe bedienen, wenn man kann; eine Karte einer anderen Farbe kann den Stich nie gewinnen. Es gibt keinen Trumpf.",
         "The highest card of the led suit wins the trick, and the winner leads the next trick.": "Die höchste Karte der angespielten Farbe gewinnt den Stich, und der Gewinner spielt zum nächsten Stich an.",
-        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Die ersten fünf Stiche zählen nichts. Gewinne den sechsten und letzten Stich, um das Spiel zu gewinnen."
+        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "Die ersten fünf Stiche zählen nichts. Gewinne den sechsten und letzten Stich, um das Spiel zu gewinnen.",
+        "Win the sixth and last trick to win the game.": "Gewinne den sechsten und letzten Stich, um das Spiel zu gewinnen.",
+        "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "Spieler 1 · 5♠ spielen. Führen Sie eine niedrige Spaten. Gewinnen Sie diesen Trick ist optional, so dass das Ass der Vereine in der Hand für später bleiben kann.",
+        "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "Spieler 2 · 4♦ spielen. Es gibt keinen Spaten, mit dem man folgen kann. Ein niedriger Diamant zu verwerfen spart eine stärkere Karte, kann diesen Stich aber nicht gewinnen. P1 gewann mit 5♠.",
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Spieler 1 · 5♦ spielen. Die höchste Karte der angespielten Farbe gewinnt den Stich, und der Gewinner spielt zum nächsten Stich an."
       },
       "client_strings": {
         "agram_empty": "Noch keine Karte gespielt",
@@ -2622,7 +2634,11 @@
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "Seis cartas para cada um de um baralho de 35 cartas: sem reis, damas, valetes nem dois, e o ás de espadas — o Chefe — é removido, então o 10 é a carta de espadas mais alta.",
         "The leader plays any card. You must follow suit if you can; a card of another suit can never win the trick. There is no trump.": "Quem sai joga qualquer carta. Você deve seguir o naipe se puder; uma carta de outro naipe nunca pode ganhar a vaza. Não há trunfo.",
         "The highest card of the led suit wins the trick, and the winner leads the next trick.": "A carta mais alta do naipe de saída ganha a vaza, e o vencedor sai para a próxima.",
-        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "As primeiras cinco vazas não contam para nada. Ganhe a sexta e última vaza para vencer o jogo."
+        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "As primeiras cinco vazas não contam para nada. Ganhe a sexta e última vaza para vencer o jogo.",
+        "Win the sixth and last trick to win the game.": "Ganhe a sexta e última vaza para vencer o jogo.",
+        "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "Jogador 1 · Jogar 5♠. Leve uma espada baixa. Ganhar este truque é opcional, para que o ás de clubes possa ficar na mão para mais tarde.",
+        "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "Jogador 2 · Jogar 4♦. Não há nenhuma espada para seguir. Descartar um diamante baixo salva um cartão mais forte, mas não pode ganhar este truque. P1 ganhou com 5♠.",
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "Jogador 1 · Jogar 5♦. A carta mais alta do naipe de saída ganha a vaza, e o vencedor sai para a próxima."
       },
       "client_strings": {
         "agram_empty": "Nenhuma carta na mesa",
@@ -2661,7 +2677,11 @@
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "每人从一副 35 张的牌中发 6 张：没有 K、Q、J 和 2，黑桃 A——“酋长”——也被移除，因此 10 是最大的黑桃。",
         "The leader plays any card. You must follow suit if you can; a card of another suit can never win the trick. There is no trump.": "领出者可任意出一张牌。你有花色就必须跟花色；其他花色的牌永远赢不了这一墩。没有主牌。",
         "The highest card of the led suit wins the trick, and the winner leads the next trick.": "领出花色中最大的牌赢得这一墩，赢家领出下一墩。",
-        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "前五墩完全不算数。赢下第六墩、也是最后一墩，即可赢得比赛。"
+        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "前五墩完全不算数。赢下第六墩、也是最后一墩，即可赢得比赛。",
+        "Win the sixth and last trick to win the game.": "赢下第六墩、也是最后一墩，即可赢得比赛。",
+        "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "玩家 1 · 打出 5♠. 领导一个低级的阵营。 赢得这个把戏是可选的, 所以俱乐部的A可以留手待会。",
+        "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "玩家 2 · 打出 4♦. 没有要跟随的拼盘。 丢弃低方块可以省下更强的牌, 但无法赢得这个把戏 。 P1 用 5♠ 赢下上一墩.",
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "玩家 1 · 打出 5♦. 领出花色中最大的牌赢得这一墩，赢家领出下一墩。"
       },
       "client_strings": {
         "agram_empty": "尚未出牌",
@@ -2700,7 +2720,11 @@
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "35 पत्तों के समूह से हर खिलाड़ी को छह पत्ते: कोई बादशाह, बेगम, गुलाम और दुक्की नहीं, और हुकुम का इक्का — सरदार — हटा दिया जाता है, इसलिए 10 हुकुम का सबसे बड़ा पत्ता है।",
         "The leader plays any card. You must follow suit if you can; a card of another suit can never win the trick. There is no trump.": "शुरुआत करने वाला कोई भी पत्ता खेल सकता है। हो सके तो आपको उसी रंग का पत्ता खेलना होगा; दूसरे रंग का पत्ता बाज़ी कभी नहीं जीत सकता। कोई तुरुप नहीं है।",
         "The highest card of the led suit wins the trick, and the winner leads the next trick.": "खेले गए रंग का सबसे बड़ा पत्ता बाज़ी जीतता है, और विजेता अगली बाज़ी की शुरुआत करता है।",
-        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "पहली पाँच बाज़ियाँ किसी काम की नहीं हैं। छठी और अंतिम बाज़ी जीतकर खेल जीतें।"
+        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "पहली पाँच बाज़ियाँ किसी काम की नहीं हैं। छठी और अंतिम बाज़ी जीतकर खेल जीतें।",
+        "Win the sixth and last trick to win the game.": "छठी और अंतिम बाज़ी जीतकर खेल जीतें।",
+        "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "खिलाड़ी 1 · 5♠ खेलें. कम स्पैड ले जाओ. इस चाल को सहज है, इसलिए क्लब का इक्का बाद में रह सकता है.",
+        "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "खिलाड़ी 2 · 4♦ खेलें. हीरे को एक मज़बूत कार्ड को फेंकना, लेकिन यह चाल जीत नहीं सकती । P1 ने 5♠ से चाल जीती.",
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "खिलाड़ी 1 · 5♦ खेलें. खेले गए रंग का सबसे बड़ा पत्ता बाज़ी जीतता है, और विजेता अगली बाज़ी की शुरुआत करता है।"
       },
       "client_strings": {
         "agram_empty": "अभी कोई पत्ता नहीं खेला गया",
@@ -2739,7 +2763,11 @@
         "Six cards each from a 35-card pack: no kings, queens, jacks or twos, and the ace of spades — the Chief — is removed, so the 10 is the highest spade.": "ست بطاقات لكل لاعب من مجموعة من 35 بطاقة: بدون ملوك أو ملكات أو أولاد أو اثنينات، وتُزال آس البستوني — الزعيم —، لذا فإن 10 هي أعلى بطاقة بستوني.",
         "The leader plays any card. You must follow suit if you can; a card of another suit can never win the trick. There is no trump.": "يبدأ القائد بأي بطاقة. يجب أن تتبع نفس النوع إن استطعت؛ وبطاقة من نوع آخر لا يمكنها أبدًا أن تربح الجولة. لا يوجد ورق رابح.",
         "The highest card of the led suit wins the trick, and the winner leads the next trick.": "أعلى بطاقة من النوع الذي بدأت به الجولة تربحها، والفائز يبدأ الجولة التالية.",
-        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "الجولات الخمس الأولى لا قيمة لها. اربح الجولة السادسة والأخيرة لتفوز باللعبة."
+        "The first five tricks count for nothing. Win the sixth and last trick to win the game.": "الجولات الخمس الأولى لا قيمة لها. اربح الجولة السادسة والأخيرة لتفوز باللعبة.",
+        "Win the sixth and last trick to win the game.": "اربح الجولة السادسة والأخيرة لتفوز باللعبة.",
+        "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.": "اللاعب 1 · العب 5♠. يؤدي إلى باسد منخفضة. الفوز بهذه الخدعة اختياري ، لذلك يمكن أن تبقى أس الأندية في متناول اليد في وقت لاحق.",
+        "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.": "اللاعب 2 · العب 4♦. لا يوجد باسد لمتابعة مع. التخلص من الماس منخفضة يحفظ بطاقة أقوى، ولكن لا يمكن الفوز هذه الخدعة. فاز P1 بالورقة 5♠.",
+        "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.": "اللاعب 1 · العب 5♦. أعلى بطاقة من النوع الذي بدأت به الجولة تربحها، والفائز يبدأ الجولة التالية."
       },
       "client_strings": {
         "agram_empty": "لم تُلعب أي ورقة",
@@ -2769,5 +2797,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-agram"
+  "game_addition_request_id_and_secret": "unpublished-example-agram",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win the sixth and last trick to win the game."
+      },
+      {
+        "text": "Player 1 · Play 5♠. Lead a low spade. Winning this trick is optional, so the ace of clubs can stay in hand for later.",
+        "move": {
+          "card": "5S"
+        }
+      },
+      {
+        "text": "Player 2 · Play 4♦. There is no spade to follow with. Discarding a low diamond saves a stronger card, but cannot win this trick. P1 won with 5♠.",
+        "move": {
+          "card": "4D"
+        }
+      },
+      {
+        "text": "Player 1 · Play 5♦. The highest card of the led suit wins the trick, and the winner leads the next trick.",
+        "move": {
+          "card": "5D"
+        }
+      }
+    ]
+  }
 }

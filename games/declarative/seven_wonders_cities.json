@@ -383,7 +383,11 @@
         "Draft cards, build your wonder, and finish with the most victory points.": "اختر البطاقات، وابنِ أعجوبتك، وأنهِ اللعبة بأكبر عدد من نقاط النصر.",
         "How to play 7 Wonders: Cities": "كيفية لعب 7 Wonders: Cities",
         "On your turn, pick one card from your hand: build it, use it for a wonder stage, or discard it for 3 coins.": "في دورك، اختر بطاقة من يدك: ابنِها، أو استخدمها لمرحلة أعجوبة، أو تخلَّص منها مقابل 3 عملات.",
-        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "مجموعات العلم تساوي 7 نقاط؛ والعملات تساوي نقطة واحدة لكل 3؛ والديون تكلف نقطة واحدة لكل منها. من لديه أكبر عدد من النقاط يفوز."
+        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "مجموعات العلم تساوي 7 نقاط؛ والعملات تساوي نقطة واحدة لكل 3؛ والديون تكلف نقطة واحدة لكل منها. من لديه أكبر عدد من النقاط يفوز.",
+        "Draft and build cards that earn the most points for your city.": "قم بصياغة وبناء البطاقات التي تكسب أكبر عدد من النقاط لمدينتك.",
+        "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "اللاعب 1 · خشب. التكلفة: مجاني. +1 خشب → ابنِ\nبناء منتج الخشب مجانا. مورد دائم يمكن أن تساعد في دفع ثمن بطاقات في وقت لاحق.",
+        "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "اللاعب 2 · سفارة. التكلفة: 3 عملات. 3 نقاط، تخطَّ النزاع التالي → ابنِ\nبناء سفارة لثلاث عملات معدنية. يمنح النقاط ويسمح للمدينة بتجنب الصراع.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "اللاعب 3 · خام. التكلفة: مجاني. +1 خام → ابنِ\nبناء إنتاج خام. الموارد المختلفة تجعل البناء في المستقبل أسهل في تحمله."
       }
     },
     "de": {
@@ -482,7 +486,11 @@
         "Draft cards, build your wonder, and finish with the most victory points.": "Wähle Karten, baue dein Wunder und beende das Spiel mit den meisten Siegpunkten.",
         "How to play 7 Wonders: Cities": "So spielt man 7 Wonders: Cities",
         "On your turn, pick one card from your hand: build it, use it for a wonder stage, or discard it for 3 coins.": "Wähle in deinem Zug eine Karte von deiner Hand: baue sie, nutze sie für eine Wunderstufe oder lege sie für 3 Münzen ab.",
-        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "Wissenschaftssätze geben 7 Punkte; Münzen geben 1 Punkt pro 3; Schulden kosten je 1 Punkt. Die meisten Punkte gewinnen."
+        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "Wissenschaftssätze geben 7 Punkte; Münzen geben 1 Punkt pro 3; Schulden kosten je 1 Punkt. Die meisten Punkte gewinnen.",
+        "Draft and build cards that earn the most points for your city.": "Ziehe und baue Karten, die die meisten Punkte für deine Stadt verdienen.",
+        "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "Spieler 1 · Holz. Kosten: Kostenlos. +1 Holz → Bauen\nBauen Sie einen freien Holzproduzenten. Eine dauerhafte Ressource kann helfen, für spätere Karten zu bezahlen.",
+        "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "Spieler 2 · Botschaft. Kosten: 3 Münzen. 3 SP, nächsten Konflikt auslassen → Bauen\nBauen Sie eine Botschaft für drei Münzen. Es vergibt Punkte und lässt die Stadt einen Konflikt vermeiden.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Spieler 3 · Erz. Kosten: Kostenlos. +1 Erz → Bauen\nBauen Sie die Erzproduktion. Verschiedene Ressourcen machen zukünftige Konstruktion einfacher zu leisten."
       }
     },
     "es": {
@@ -581,7 +589,11 @@
         "Draft cards, build your wonder, and finish with the most victory points.": "Elige cartas, construye tu maravilla y termina con más puntos de victoria.",
         "How to play 7 Wonders: Cities": "Cómo jugar a 7 Wonders: Cities",
         "On your turn, pick one card from your hand: build it, use it for a wonder stage, or discard it for 3 coins.": "En tu turno, elige una carta de tu mano: constrúyela, úsala para una etapa de maravilla o descártala por 3 monedas.",
-        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "Los conjuntos de ciencia valen 7 puntos; las monedas valen 1 punto por cada 3; las deudas cuestan 1 punto cada una. Gana quien tenga más puntos."
+        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "Los conjuntos de ciencia valen 7 puntos; las monedas valen 1 punto por cada 3; las deudas cuestan 1 punto cada una. Gana quien tenga más puntos.",
+        "Draft and build cards that earn the most points for your city.": "Borra y construye cartas que ganen más puntos para tu ciudad.",
+        "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "Jugador 1 · Madera. Coste: Gratis. +1 Madera → Construir\nConstruir un productor de madera libre. Un recurso permanente puede ayudar a pagar las tarjetas posteriores.",
+        "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "Jugador 2 · Embajada. Coste: 3 monedas. 3 PV, omite el próximo conflicto → Construir\nConstruye una embajada por tres monedas. Concede puntos y permite a la ciudad evitar un conflicto.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Jugador 3 · Mineral. Coste: Gratis. +1 Mineral → Construir\nConstruir la producción de mineral. Diferentes recursos hacen la construcción futura más fácil de pagar."
       }
     },
     "fr": {
@@ -680,7 +692,11 @@
         "Draft cards, build your wonder, and finish with the most victory points.": "Choisissez des cartes, construisez votre merveille et terminez avec le plus de points de victoire.",
         "How to play 7 Wonders: Cities": "Comment jouer à 7 Wonders: Cities",
         "On your turn, pick one card from your hand: build it, use it for a wonder stage, or discard it for 3 coins.": "À votre tour, choisissez une carte de votre main : construisez-la, utilisez-la pour une étape de merveille ou défaussez-la pour 3 pièces.",
-        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "Les séries de science valent 7 points ; les pièces valent 1 point par 3 ; les dettes coûtent 1 point chacune. Le plus de points gagne."
+        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "Les séries de science valent 7 points ; les pièces valent 1 point par 3 ; les dettes coûtent 1 point chacune. Le plus de points gagne.",
+        "Draft and build cards that earn the most points for your city.": "Draft et build cartes qui gagnent le plus de points pour votre ville.",
+        "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "Joueur 1 · Bois. Coût : Gratuit. +1 Bois → Construire\nConstruisez un producteur de bois gratuit. Une ressource permanente peut aider à payer les cartes ultérieures.",
+        "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "Joueur 2 · Ambassade. Coût : 3 pièces. 3 PV, passe le prochain conflit → Construire\nConstruire une ambassade pour trois pièces. Il récompense des points et permet à la ville d'éviter un conflit.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Joueur 3 · Minerai. Coût : Gratuit. +1 Minerai → Construire\nBâtir la production de minerai. Différentes ressources rendent la construction future plus facile à se permettre."
       }
     },
     "hi": {
@@ -779,7 +795,11 @@
         "Draft cards, build your wonder, and finish with the most victory points.": "कार्ड चुनें, अपना अजूबा बनाएँ, और सबसे ज़्यादा विजय अंकों के साथ समाप्त करें।",
         "How to play 7 Wonders: Cities": "7 Wonders: Cities कैसे खेलें",
         "On your turn, pick one card from your hand: build it, use it for a wonder stage, or discard it for 3 coins.": "अपनी बारी में, अपने हाथ से एक कार्ड चुनें: उसे बनाएँ, अजूबा चरण के लिए उपयोग करें, या 3 सिक्कों के लिए फेंक दें।",
-        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "विज्ञान सेट 7 अंक देते हैं; सिक्के प्रति 3 पर 1 अंक; कर्ज़ प्रति 1 अंक काटता है। सबसे ज़्यादा अंक वाला जीतता है।"
+        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "विज्ञान सेट 7 अंक देते हैं; सिक्के प्रति 3 पर 1 अंक; कर्ज़ प्रति 1 अंक काटता है। सबसे ज़्यादा अंक वाला जीतता है।",
+        "Draft and build cards that earn the most points for your city.": "डिजाइन करें और कार्ड बनाएं जो आपके शहर के लिए सबसे अधिक अंक कमाते हैं।",
+        "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "खिलाड़ी 1 · लकड़ी। लागत: मुफ़्त। +1 लकड़ी → बनाएँ\nएक मुक्त लकड़ी निर्माता बनाएं। एक स्थायी संसाधन बाद के कार्ड के लिए भुगतान करने में मदद कर सकता है।",
+        "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "खिलाड़ी 2 · दूतावास। लागत: 3 सिक्के। 3 अंक, अगला संघर्ष छोड़ें → बनाएँ\nतीन सिक्के के लिए एक दूतावास बनाएं। यह बिंदुओं को पुरस्कृत करता है और शहर को संघर्ष से बचने की अनुमति देता है।",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "खिलाड़ी 3 · अयस्क। लागत: मुफ़्त। +1 अयस्क → बनाएँ\nघड़ी का निर्माण करें। अलग-अलग संसाधन भविष्य के निर्माण को आसानी से भुगतान करते हैं।"
       }
     },
     "pt": {
@@ -878,7 +898,11 @@
         "Draft cards, build your wonder, and finish with the most victory points.": "Escolha cartas, construa sua maravilha e termine com mais pontos de vitória.",
         "How to play 7 Wonders: Cities": "Como jogar 7 Wonders: Cities",
         "On your turn, pick one card from your hand: build it, use it for a wonder stage, or discard it for 3 coins.": "No seu turno, escolha uma carta da sua mão: construa-a, use-a para uma etapa da maravilha ou descarte-a por 3 moedas.",
-        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "Conjuntos de ciência valem 7 pontos; moedas valem 1 ponto por cada 3; dívidas custam 1 ponto cada. Quem tiver mais pontos vence."
+        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "Conjuntos de ciência valem 7 pontos; moedas valem 1 ponto por cada 3; dívidas custam 1 ponto cada. Quem tiver mais pontos vence.",
+        "Draft and build cards that earn the most points for your city.": "Redigir e construir cartas que ganham mais pontos para a sua cidade.",
+        "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "Jogador 1 · Madeira. Custo: Grátis. +1 Madeira → Construir\nConstruir um produtor de madeira livre. Um recurso permanente pode ajudar a pagar por cartões posteriores.",
+        "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "Jogador 2 · Embaixada. Custo: 3 moedas. 3 PV, pula o próximo conflito → Construir\nConstruir uma embaixada para três moedas. Ele premia pontos e permite que a cidade evite um conflito.",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "Jogador 3 · Minério. Custo: Grátis. +1 Minério → Construir\nConstruir a produção de minério. Diferentes recursos tornam a construção futura mais fácil de pagar."
       }
     },
     "zh": {
@@ -977,7 +1001,11 @@
         "Draft cards, build your wonder, and finish with the most victory points.": "起草卡牌，建造奇观，最终获得最多胜利点数者获胜。",
         "How to play 7 Wonders: Cities": "如何玩 7 Wonders: Cities",
         "On your turn, pick one card from your hand: build it, use it for a wonder stage, or discard it for 3 coins.": "轮到你时，从手牌中选择一张牌：建造它、用于奇观阶段，或弃置它获得 3 金币。",
-        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "科技套装得 7 分；每 3 金币得 1 分；每张债务扣 1 分。分数最高者获胜。"
+        "Science sets score 7 points; coins are worth 1 point per 3; debts cost 1 point each. Most points wins.": "科技套装得 7 分；每 3 金币得 1 分；每张债务扣 1 分。分数最高者获胜。",
+        "Draft and build cards that earn the most points for your city.": "发牌和造牌 赢得你城市最丰厚的分数",
+        "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.": "玩家 1 · 木材。费用：免费。+1 木材 → 建造\n建立一个免费的木制生产者。永久资源可以帮助支付以后的卡片。",
+        "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.": "玩家 2 · 大使馆。费用：3 金币。3 分，跳过下次冲突 → 建造\n为三个硬币建大使馆奖项得分 让城市避免冲突",
+        "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.": "玩家 3 · 矿石。费用：免费。+1 矿石 → 建造\n建立矿石生产。不同的资源使得今后的建筑工程更容易负担得起。"
       }
     }
   },
@@ -6195,5 +6223,31 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Draft and build cards that earn the most points for your city.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Wood. Cost: Free. +1 Wood → Build\nBuild a free wood producer. A permanent resource can help pay for later cards.",
+        "move": {
+          "build": 0
+        }
+      },
+      {
+        "text": "Player 2 · Embassy. Cost: 3 coins. 3 VP, skip next conflict → Build\nBuild an embassy for three coins. It awards points and lets the city avoid a conflict.",
+        "move": {
+          "build": 15
+        }
+      },
+      {
+        "text": "Player 3 · Ore. Cost: Free. +1 Ore → Build\nBuild ore production. Different resources make future construction easier to afford.",
+        "move": {
+          "build": 3
+        }
+      }
+    ]
   }
 }

@@ -1786,7 +1786,12 @@
       "tutorial_strings": {
         "Four players form two teams, with partners across the table. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10. The high bidder chooses trump and leads. If everyone passes, the first seat plays a contract of 80.": "Cuatro jugadores forman dos equipos de parejas enfrentadas. Cada jugador dispone de un turno para pasar o subir la puja de 80 a 160 en pasos de 10. Quien más puja elige el triunfo y sale. Si todos pasan, el primer asiento juega un contrato de 80.",
         "Follow the led suit if you can. If you are out of that suit and your partner is winning, you may play any card. Otherwise you must trump if able, even with a lower trump. Whenever you must play trump, overtrump if able. The highest trump wins, or the highest card of the led suit if nobody trumps. The winner leads next.": "Sigue el palo de salida si puedes. Si no tienes ese palo y tu pareja va ganando, puedes jugar cualquier carta. En otro caso, si tienes triunfo debes jugarlo, aunque sea inferior. Cuando debas jugar triunfo, supera el más alto si puedes. Gana el triunfo más alto o, si nadie juega triunfo, la carta más alta del palo de salida. El ganador abre la baza siguiente.",
-        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "El orden del triunfo es J, 9, A, 10, K, Q, 8, 7. Los demás palos siguen A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q y J valen 11, 10, 4, 3 y 2. La J y el 9 de triunfo valen 20 y 14. La última baza suma 10, para un total de 162. Gana el equipo que pujó si alcanza su objetivo; si no, gana la defensa."
+        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "El orden del triunfo es J, 9, A, 10, K, Q, 8, 7. Los demás palos siguen A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q y J valen 11, 10, 4, 3 y 2. La J y el 9 de triunfo valen 20 y 14. La última baza suma 10, para un total de 162. Gana el equipo que pujó si alcanza su objetivo; si no, gana la defensa.",
+        "Bid for a point target, choose trump, and win tricks to make the contract.": "Puja por un objetivo de puntos, elige el triunfo y gana bazas para cumplir el contrato.",
+        "Player 1 · Bid 80. Bid 80 to set a points target for the partnership. Winning the auction also gives the bidders the choice of trump.": "Jugador 1 · Pujar 80. La oferta 80 para establecer un objetivo de puntos para la asociación. Ganar la subasta también da a los ofertantes la elección de triunfo.",
+        "Player 2 · Pass. Pass instead of raising the target. If the other team wins the auction, the defenders can concentrate on stopping its contract.": "Jugador 2 · Pasar. Pase en lugar de elevar el objetivo. Si el otro equipo gana la subasta, los defensores pueden concentrarse en detener su contrato.",
+        "Player 3 · Pass. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10.": "Jugador 3 · Pasar. Cada jugador dispone de un turno para pasar o subir la puja de 80 a 160 en pasos de 10.",
+        "Player 4 · Pass. The high bidder chooses trump and leads.": "Jugador 4 · Pasar. Quien más puja elige el triunfo y sale."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1826,7 +1831,12 @@
       "tutorial_strings": {
         "Four players form two teams, with partners across the table. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10. The high bidder chooses trump and leads. If everyone passes, the first seat plays a contract of 80.": "Quatre joueurs forment deux équipes de partenaires assis face à face. Chacun dispose d’un tour pour passer ou surenchérir, de 80 à 160 par paliers de 10. Le meilleur enchérisseur choisit l’atout et entame. Si tout le monde passe, le premier siège joue un contrat de 80.",
         "Follow the led suit if you can. If you are out of that suit and your partner is winning, you may play any card. Otherwise you must trump if able, even with a lower trump. Whenever you must play trump, overtrump if able. The highest trump wins, or the highest card of the led suit if nobody trumps. The winner leads next.": "Fournissez la couleur demandée si possible. Si vous ne l’avez pas et que votre partenaire tient le pli, jouez la carte de votre choix. Sinon, coupez si vous avez de l’atout, même avec un atout inférieur. Lorsque vous devez jouer atout, montez si possible. Le plus fort atout gagne le pli, ou la plus forte carte de la couleur demandée en l’absence d’atout. Le gagnant entame le pli suivant.",
-        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "À l’atout, l’ordre est V, 9, A, 10, R, D, 8, 7. Ailleurs, l’ordre est A, 10, R, D, V, 9, 8, 7. A, 10, R, D et V valent 11, 10, 4, 3 et 2. Le V et le 9 d’atout valent 20 et 14. Le dernier pli ajoute 10, pour un total de 162. Les preneurs gagnent s’ils atteignent leur enchère. Sinon, la défense gagne."
+        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "À l’atout, l’ordre est V, 9, A, 10, R, D, 8, 7. Ailleurs, l’ordre est A, 10, R, D, V, 9, 8, 7. A, 10, R, D et V valent 11, 10, 4, 3 et 2. Le V et le 9 d’atout valent 20 et 14. Le dernier pli ajoute 10, pour un total de 162. Les preneurs gagnent s’ils atteignent leur enchère. Sinon, la défense gagne.",
+        "Bid for a point target, choose trump, and win tricks to make the contract.": "Enchérissez sur un objectif, choisissez l’atout et remportez des plis pour réussir le contrat.",
+        "Player 1 · Bid 80. Bid 80 to set a points target for the partnership. Winning the auction also gives the bidders the choice of trump.": "Joueur 1 · Enchère 80. Offre 80 pour fixer une cible de points pour le partenariat. Gagner l'enchère donne également aux soumissionnaires le choix de la prime.",
+        "Player 2 · Pass. Pass instead of raising the target. If the other team wins the auction, the defenders can concentrate on stopping its contract.": "Joueur 2 · Passer. Passons au lieu d'élever la cible. Si l'autre équipe gagne la vente aux enchères, les défenseurs peuvent se concentrer sur l'arrêt de son contrat.",
+        "Player 3 · Pass. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10.": "Joueur 3 · Passer. Chacun dispose d’un tour pour passer ou surenchérir, de 80 à 160 par paliers de 10.",
+        "Player 4 · Pass. The high bidder chooses trump and leads.": "Joueur 4 · Passer. Le meilleur enchérisseur choisit l’atout et entame."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1866,7 +1876,12 @@
       "tutorial_strings": {
         "Four players form two teams, with partners across the table. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10. The high bidder chooses trump and leads. If everyone passes, the first seat plays a contract of 80.": "Vier Spieler bilden zwei Teams mit gegenüber sitzenden Partnern. Jeder ist einmal an der Reihe, um zu passen oder das Gebot von 80 bis 160 in Zehnerschritten zu erhöhen. Wer am höchsten bietet, wählt Trumpf und spielt aus. Passen alle, spielt der erste Platz einen Kontrakt über 80 Punkte.",
         "Follow the led suit if you can. If you are out of that suit and your partner is winning, you may play any card. Otherwise you must trump if able, even with a lower trump. Whenever you must play trump, overtrump if able. The highest trump wins, or the highest card of the led suit if nobody trumps. The winner leads next.": "Bediene die ausgespielte Farbe, wenn du kannst. Hast du die Farbe nicht und dein Partner hält den Stich, darfst du jede Karte spielen. Andernfalls musst du trumpfen, wenn du kannst, auch mit einem niedrigeren Trumpf. Spiele einen höheren Trumpf, wenn du trumpfen musst und es kannst. Der höchste Trumpf gewinnt, sonst die höchste Karte der ausgespielten Farbe. Der Gewinner spielt zum nächsten Stich aus.",
-        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "Die Trumpfreihenfolge ist B, 9, A, 10, K, D, 8, 7. Sonst gilt A, 10, K, D, B, 9, 8, 7. A, 10, K, D und B zählen 11, 10, 4, 3 und 2. Trumpf-B und Trumpf-9 zählen 20 und 14. Der letzte Stich bringt 10 zusätzliche Punkte; insgesamt gibt es 162. Das bietende Team gewinnt, wenn es sein Gebot erreicht. Sonst gewinnt die Verteidigung."
+        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "Die Trumpfreihenfolge ist B, 9, A, 10, K, D, 8, 7. Sonst gilt A, 10, K, D, B, 9, 8, 7. A, 10, K, D und B zählen 11, 10, 4, 3 und 2. Trumpf-B und Trumpf-9 zählen 20 und 14. Der letzte Stich bringt 10 zusätzliche Punkte; insgesamt gibt es 162. Das bietende Team gewinnt, wenn es sein Gebot erreicht. Sonst gewinnt die Verteidigung.",
+        "Bid for a point target, choose trump, and win tricks to make the contract.": "Biete auf ein Punkteziel, wähle Trumpf und gewinne Stiche für den Kontrakt.",
+        "Player 1 · Bid 80. Bid 80 to set a points target for the partnership. Winning the auction also gives the bidders the choice of trump.": "Spieler 1 · 80 bieten. Bieten 80 Punkte Ziel für die Partnerschaft. Gewinnen der Auktion gibt auch die Bieter die Wahl des Trumpfs.",
+        "Player 2 · Pass. Pass instead of raising the target. If the other team wins the auction, the defenders can concentrate on stopping its contract.": "Spieler 2 · Passen. Pass statt der Erhöhung des Ziels. Wenn das andere Team gewinnt die Auktion, können die Verteidiger auf die Beendigung ihres Vertrags konzentrieren.",
+        "Player 3 · Pass. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10.": "Spieler 3 · Passen. Jeder ist einmal an der Reihe, um zu passen oder das Gebot von 80 bis 160 in Zehnerschritten zu erhöhen.",
+        "Player 4 · Pass. The high bidder chooses trump and leads.": "Spieler 4 · Passen. Wer am höchsten bietet, wählt Trumpf und spielt aus."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1906,7 +1921,12 @@
       "tutorial_strings": {
         "Four players form two teams, with partners across the table. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10. The high bidder chooses trump and leads. If everyone passes, the first seat plays a contract of 80.": "Quatro jogadores formam duas equipas com os parceiros frente a frente. Cada jogador tem uma vez para passar ou aumentar o lance, de 80 a 160 em passos de 10. Quem fizer o maior lance escolhe o trunfo e sai. Se todos passarem, o primeiro lugar joga um contrato de 80.",
         "Follow the led suit if you can. If you are out of that suit and your partner is winning, you may play any card. Otherwise you must trump if able, even with a lower trump. Whenever you must play trump, overtrump if able. The highest trump wins, or the highest card of the led suit if nobody trumps. The winner leads next.": "Segue o naipe de saída se puderes. Se não tiveres esse naipe e o teu parceiro estiver a ganhar, podes jogar qualquer carta. Caso contrário, corta se tiveres trunfo, mesmo que seja inferior. Sempre que tiveres de jogar trunfo, joga um mais alto se puderes. Ganha o maior trunfo ou, se ninguém cortar, a maior carta do naipe de saída. O vencedor abre a vaza seguinte.",
-        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "A ordem do trunfo é J, 9, A, 10, K, Q, 8, 7. Nos outros naipes é A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q e J valem 11, 10, 4, 3 e 2. O J e o 9 de trunfo valem 20 e 14. A última vaza soma 10, num total de 162. A equipa que licitou ganha se alcançar a sua meta. Caso contrário, ganha a defesa."
+        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "A ordem do trunfo é J, 9, A, 10, K, Q, 8, 7. Nos outros naipes é A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q e J valem 11, 10, 4, 3 e 2. O J e o 9 de trunfo valem 20 e 14. A última vaza soma 10, num total de 162. A equipa que licitou ganha se alcançar a sua meta. Caso contrário, ganha a defesa.",
+        "Bid for a point target, choose trump, and win tricks to make the contract.": "Licita uma meta de pontos, escolhe o trunfo e ganha vazas para cumprir o contrato.",
+        "Player 1 · Bid 80. Bid 80 to set a points target for the partnership. Winning the auction also gives the bidders the choice of trump.": "Jogador 1 · Licitar 80. Oferta 80 para definir um alvo de pontos para a parceria. Ganhar o leilão também dá aos licitadores a escolha de trunfo.",
+        "Player 2 · Pass. Pass instead of raising the target. If the other team wins the auction, the defenders can concentrate on stopping its contract.": "Jogador 2 · Passar. Passar em vez de elevar o alvo. Se a outra equipe ganhar o leilão, os defensores podem concentrar-se em parar seu contrato.",
+        "Player 3 · Pass. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10.": "Jogador 3 · Passar. Cada jogador tem uma vez para passar ou aumentar o lance, de 80 a 160 em passos de 10.",
+        "Player 4 · Pass. The high bidder chooses trump and leads.": "Jogador 4 · Passar. Quem fizer o maior lance escolhe o trunfo e sai."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1946,7 +1966,12 @@
       "tutorial_strings": {
         "Four players form two teams, with partners across the table. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10. The high bidder chooses trump and leads. If everyone passes, the first seat plays a contract of 80.": "四人分为两队，对家是搭档。每人有一次叫牌机会，可以跳过，也可以在 80 至 160 之间以 10 分为单位加叫。最高叫牌者选择主牌花色并首出。若所有人跳过，首位玩家打 80 分定约。",
         "Follow the led suit if you can. If you are out of that suit and your partner is winning, you may play any card. Otherwise you must trump if able, even with a lower trump. Whenever you must play trump, overtrump if able. The highest trump wins, or the highest card of the led suit if nobody trumps. The winner leads next.": "有首出花色就必须跟牌。没有该花色且搭档暂时领先时，可出任意牌。否则，有主牌就必须出主牌，即使无法盖过桌上的主牌。必须出主牌时，能盖过就必须盖过。有主牌时由最大的主牌赢墩；没有主牌时由首出花色的最大牌赢墩。赢墩者首出下一墩。",
-        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "主牌从大到小为 J、9、A、10、K、Q、8、7，其他花色为 A、10、K、Q、J、9、8、7。A、10、K、Q、J 分别计 11、10、4、3、2 分；主牌 J 和 9 改计 20 和 14 分。最后一墩加 10 分，总共 162 分。定约方达到叫牌分数即获胜，否则防守方获胜。"
+        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "主牌从大到小为 J、9、A、10、K、Q、8、7，其他花色为 A、10、K、Q、J、9、8、7。A、10、K、Q、J 分别计 11、10、4、3、2 分；主牌 J 和 9 改计 20 和 14 分。最后一墩加 10 分，总共 162 分。定约方达到叫牌分数即获胜，否则防守方获胜。",
+        "Bid for a point target, choose trump, and win tricks to make the contract.": "叫出目标分数、选择主牌，再赢墩完成定约。",
+        "Player 1 · Bid 80. Bid 80 to set a points target for the partnership. Winning the auction also gives the bidders the choice of trump.": "玩家 1 · 叫牌 80. 投标人可以选择胜算。",
+        "Player 2 · Pass. Pass instead of raising the target. If the other team wins the auction, the defenders can concentrate on stopping its contract.": "玩家 2 · 跳过. 如果另一队赢得拍卖,捍卫者可以集中精力停止合同。",
+        "Player 3 · Pass. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10.": "玩家 3 · 跳过. 每人有一次叫牌机会，可以跳过，也可以在 80 至 160 之间以 10 分为单位加叫。",
+        "Player 4 · Pass. The high bidder chooses trump and leads.": "玩家 4 · 跳过. 最高叫牌者选择主牌花色并首出。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1986,7 +2011,12 @@
       "tutorial_strings": {
         "Four players form two teams, with partners across the table. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10. The high bidder chooses trump and leads. If everyone passes, the first seat plays a contract of 80.": "चार खिलाड़ी आमने-सामने बैठे साझेदारों की दो टीमें बनाते हैं। हर खिलाड़ी को एक बार पास करने या बोली बढ़ाने का मौका मिलता है। बोलियाँ 80 से 160 तक 10 के अंतर पर हैं। सबसे ऊँची बोली वाला तुरुप चुनकर पहला पत्ता चलता है। सबके पास करने पर पहली सीट 80 का अनुबंध खेलती है।",
         "Follow the led suit if you can. If you are out of that suit and your partner is winning, you may play any card. Otherwise you must trump if able, even with a lower trump. Whenever you must play trump, overtrump if able. The highest trump wins, or the highest card of the led suit if nobody trumps. The winner leads next.": "शुरुआती सूट का पत्ता हो तो वही सूट खेलें। वह सूट न हो और साथी आगे हो तो कोई भी पत्ता चल सकते हैं। वरना तुरुप हो तो खेलना ज़रूरी है, भले ही वह छोटा हो। जब तुरुप चलना ज़रूरी हो, तो संभव हो तो पहले से खेला सबसे बड़ा तुरुप पछाड़ें। सबसे बड़ा तुरुप, या तुरुप न होने पर शुरुआती सूट का सबसे बड़ा पत्ता, चाल जीतता है। विजेता अगली चाल शुरू करता है।",
-        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "तुरुप का क्रम J, 9, A, 10, K, Q, 8, 7 है। बाकी सूटों का क्रम A, 10, K, Q, J, 9, 8, 7 है। A, 10, K, Q और J के 11, 10, 4, 3 और 2 अंक हैं। तुरुप के J और 9 के 20 और 14 अंक हैं। आखिरी चाल के 10 अतिरिक्त अंक मिलते हैं और कुल 162 अंक हैं। बोली लगाने वाली टीम अपना लक्ष्य पाने पर जीतती है; वरना बचाव करने वाली टीम जीतती है।"
+        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "तुरुप का क्रम J, 9, A, 10, K, Q, 8, 7 है। बाकी सूटों का क्रम A, 10, K, Q, J, 9, 8, 7 है। A, 10, K, Q और J के 11, 10, 4, 3 और 2 अंक हैं। तुरुप के J और 9 के 20 और 14 अंक हैं। आखिरी चाल के 10 अतिरिक्त अंक मिलते हैं और कुल 162 अंक हैं। बोली लगाने वाली टीम अपना लक्ष्य पाने पर जीतती है; वरना बचाव करने वाली टीम जीतती है।",
+        "Bid for a point target, choose trump, and win tricks to make the contract.": "अंकों के लक्ष्य की बोली लगाएँ, तुरुप चुनें और अनुबंध पूरा करने के लिए चालें जीतें।",
+        "Player 1 · Bid 80. Bid 80 to set a points target for the partnership. Winning the auction also gives the bidders the choice of trump.": "खिलाड़ी 1 · 80 की बोली. Bd 80 से मिलकर साझा के लिए लक्ष्य निर्धारित करने के लिए लक्ष्य सेट करने के लिए. Pratocents भी आदेश देता है.",
+        "Player 2 · Pass. Pass instead of raising the target. If the other team wins the auction, the defenders can concentrate on stopping its contract.": "खिलाड़ी 2 · पास. लक्ष्य को उठाने के बजाय ।",
+        "Player 3 · Pass. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10.": "खिलाड़ी 3 · पास. चार खिलाड़ी आमने-सामने बैठे साझेदारों की दो टीमें बनाते हैं। हर खिलाड़ी को एक बार पास करने या बोली बढ़ाने का मौका मिलता है। बोलियाँ 80 से 160 तक 10 के अंतर पर हैं। सबसे ऊँची बोली वाला तुरुप चुनकर पहला पत्ता चलता है। सबके पास करने पर पहली सीट 80 का अनुबंध खेलती है।",
+        "Player 4 · Pass. The high bidder chooses trump and leads.": "खिलाड़ी 4 · पास. चार खिलाड़ी आमने-सामने बैठे साझेदारों की दो टीमें बनाते हैं। हर खिलाड़ी को एक बार पास करने या बोली बढ़ाने का मौका मिलता है। बोलियाँ 80 से 160 तक 10 के अंतर पर हैं। सबसे ऊँची बोली वाला तुरुप चुनकर पहला पत्ता चलता है। सबके पास करने पर पहली सीट 80 का अनुबंध खेलती है।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -2026,7 +2056,12 @@
       "tutorial_strings": {
         "Four players form two teams, with partners across the table. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10. The high bidder chooses trump and leads. If everyone passes, the first seat plays a contract of 80.": "يشكّل أربعة لاعبين فريقين، ويجلس كل شريكين متقابلين. لكل لاعب دور واحد للتمرير أو رفع المزايدة من 80 إلى 160 بفارق عشر نقاط. يختار صاحب أعلى مزايدة الحكم ويبدأ اللعب. إذا مرّر الجميع، يلعب صاحب المقعد الأول عقد 80.",
         "Follow the led suit if you can. If you are out of that suit and your partner is winning, you may play any card. Otherwise you must trump if able, even with a lower trump. Whenever you must play trump, overtrump if able. The highest trump wins, or the highest card of the led suit if nobody trumps. The winner leads next.": "العب من النوع الذي بدأت به الأكلة إن أمكن. إذا لم يكن لديك من ذلك النوع وكان شريكك متقدماً، فلك أن تلعب أي ورقة. وإلا وجب لعب الحكم إن كان معك، حتى إن كان أدنى. عند وجوب لعب الحكم، العب حكماً أعلى من المطروح إن استطعت. يفوز أعلى حكم، أو أعلى ورقة من النوع الأول إذا لم يُلعب حكم. يبدأ الفائز الأكلة التالية.",
-        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "ترتيب الحكم من الأعلى هو J ثم 9 ثم A ثم 10 ثم K ثم Q ثم 8 ثم 7. وترتيب الأنواع الأخرى هو A ثم 10 ثم K ثم Q ثم J ثم 9 ثم 8 ثم 7. قيم A و10 وK وQ وJ هي 11 و10 و4 و3 و2. ويبلغ حكم J و9 عشرين وأربع عشرة نقطة. تضيف الأكلة الأخيرة 10 نقاط ليبلغ المجموع 162. يفوز الفريق المزايد إذا بلغ هدفه، وإلا فاز المدافعون."
+        "Trump ranks from high to low: J, 9, A, 10, K, Q, 8, 7. Other suits rank A, 10, K, Q, J, 9, 8, 7. A, 10, K, Q and J score 11, 10, 4, 3 and 2. The trump J and 9 score 20 and 14. The final trick adds 10, for 162 total. The bidding team wins if it reaches its bid; otherwise the defenders win.": "ترتيب الحكم من الأعلى هو J ثم 9 ثم A ثم 10 ثم K ثم Q ثم 8 ثم 7. وترتيب الأنواع الأخرى هو A ثم 10 ثم K ثم Q ثم J ثم 9 ثم 8 ثم 7. قيم A و10 وK وQ وJ هي 11 و10 و4 و3 و2. ويبلغ حكم J و9 عشرين وأربع عشرة نقطة. تضيف الأكلة الأخيرة 10 نقاط ليبلغ المجموع 162. يفوز الفريق المزايد إذا بلغ هدفه، وإلا فاز المدافعون.",
+        "Bid for a point target, choose trump, and win tricks to make the contract.": "زايد على هدف من النقاط، واختر الحكم واربح الأكلات لتحقيق العقد.",
+        "Player 1 · Bid 80. Bid 80 to set a points target for the partnership. Winning the auction also gives the bidders the choice of trump.": "اللاعب 1 · زايد بـ 80. عرض 80 لتحديد هدف النقاط للشراكة. الفوز في المزاد يعطي أيضا مقدمي العروض اختيار ترامب.",
+        "Player 2 · Pass. Pass instead of raising the target. If the other team wins the auction, the defenders can concentrate on stopping its contract.": "اللاعب 2 · مرّر. تمرير بدلا من رفع الهدف. إذا فاز الفريق الآخر في المزاد ، يمكن للمدافعين التركيز على إيقاف العقد.",
+        "Player 3 · Pass. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10.": "اللاعب 3 · مرّر. لكل لاعب دور واحد للتمرير أو رفع المزايدة من 80 إلى 160 بفارق عشر نقاط.",
+        "Player 4 · Pass. The high bidder chooses trump and leads.": "اللاعب 4 · مرّر. يختار صاحب أعلى مزايدة الحكم ويبدأ اللعب."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -2059,5 +2094,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-coinche"
+  "game_addition_request_id_and_secret": "unpublished-example-coinche",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Bid for a point target, choose trump, and win tricks to make the contract."
+      },
+      {
+        "text": "Player 1 · Bid 80. Bid 80 to set a points target for the partnership. Winning the auction also gives the bidders the choice of trump.",
+        "move": {
+          "bid": 80
+        }
+      },
+      {
+        "text": "Player 2 · Pass. Pass instead of raising the target. If the other team wins the auction, the defenders can concentrate on stopping its contract.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 3 · Pass. Each player gets one turn to pass or raise the bid from 80 to 160 in steps of 10.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 4 · Pass. The high bidder chooses trump and leads.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
+  }
 }

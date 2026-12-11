@@ -1977,7 +1977,11 @@
       "tutorial_strings": {
         "Empty your hand to be safe. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "فرّغ يدك لتصبح آمناً. اللاعب الذي يبقى ممسكاً ببطاقات في النهاية يحمل الملكة الوحيدة — العجوز — ويخسر.",
         "How to play": "طريقة اللعب",
-        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "في دورك، انقر على إحدى البطاقات المقلوبة في يد خصمك لسحبها. إذا طابقت قيمة بطاقة في يدك، يُتخلص من الزوج فوراً."
+        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "في دورك، انقر على إحدى البطاقات المقلوبة في يد خصمك لسحبها. إذا طابقت قيمة بطاقة في يدك، يُتخلص من الزوج فوراً.",
+        "Empty your hand to be safe.": "فرّغ يدك لتصبح آمناً.",
+        "Player 1 · Draw card 2 from P2. Draw a hidden card from the opponent. A matching rank immediately becomes a pair that can be discarded. You drew 6♣ and cleared a pair.": "اللاعب 1 · اسحب البطاقة 2 من P2. ارسم بطاقة مخفية من الخصم. تصبح رتبة مطابقة على الفور زوجًا يمكن التخلص منه. سحبت 6♣ وأزلت زوجًا.",
+        "Player 2 · Draw card 2 from P1. This draw makes a pair. Discarding both cards shortens the hand and reduces the risk of ending with the unmatched card. P2 drew a card and discarded a pair.": "اللاعب 2 · اسحب البطاقة 2 من P1. هذا التعادل يجعل الزوج. إهمال كلتا البطاقتين يقصر اليد ويقلل من خطر الانتهاء بالبطاقة التي لا مثيل لها. سحب P2 بطاقة وتخلص من زوج.",
+        "Player 1 · Draw card 1 from P2. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "اللاعب 1 · اسحب البطاقة 1 من P2. اللاعب الذي يبقى ممسكاً ببطاقات في النهاية يحمل الملكة الوحيدة — العجوز — ويخسر."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -2017,7 +2021,11 @@
       "tutorial_strings": {
         "Empty your hand to be safe. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "Leere deine Hand, um sicher zu sein. Wer am Ende noch Karten hält, hält die einzige Dame — die Old Maid — und verliert.",
         "How to play": "So wird gespielt",
-        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "Klicke in deinem Zug auf eine der verdeckten Karten in der Hand deines Gegners, um sie zu ziehen. Passt sie im Rang zu einer Karte in deiner Hand, wird das Paar sofort abgelegt."
+        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "Klicke in deinem Zug auf eine der verdeckten Karten in der Hand deines Gegners, um sie zu ziehen. Passt sie im Rang zu einer Karte in deiner Hand, wird das Paar sofort abgelegt.",
+        "Empty your hand to be safe.": "Leere deine Hand, um sicher zu sein.",
+        "Player 1 · Draw card 2 from P2. Draw a hidden card from the opponent. A matching rank immediately becomes a pair that can be discarded. You drew 6♣ and cleared a pair.": "Spieler 1 · Karte 2 von P2 ziehen. Ziehe eine verdeckte Karte vom Gegner. Ein passender Rang wird sofort zu einem Paar, das verworfen werden kann. Du hast 6♣ gezogen und ein Paar abgelegt.",
+        "Player 2 · Draw card 2 from P1. This draw makes a pair. Discarding both cards shortens the hand and reduces the risk of ending with the unmatched card. P2 drew a card and discarded a pair.": "Spieler 2 · Karte 2 von P1 ziehen. Dieses Ziehen macht ein Paar. Das Verwerfen beider Karten verkürzt die Hand und reduziert das Risiko, mit der unerreichten Karte zu enden. P2 zog eine Karte und legte ein Paar ab.",
+        "Player 1 · Draw card 1 from P2. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "Spieler 1 · Karte 1 von P2 ziehen. Wer am Ende noch Karten hält, hält die einzige Dame — die Old Maid — und verliert."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -2057,7 +2065,11 @@
       "tutorial_strings": {
         "Empty your hand to be safe. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "Vacía tu mano para estar a salvo. El jugador que se quede con cartas al final tiene la única dama —la Old Maid— y pierde.",
         "How to play": "Cómo jugar",
-        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "En tu turno, haz clic en una de las cartas boca abajo de la mano de tu oponente para robarla. Si coincide en valor con una carta de tu mano, la pareja se descarta al instante."
+        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "En tu turno, haz clic en una de las cartas boca abajo de la mano de tu oponente para robarla. Si coincide en valor con una carta de tu mano, la pareja se descarta al instante.",
+        "Empty your hand to be safe.": "Vacía tu mano para estar a salvo.",
+        "Player 1 · Draw card 2 from P2. Draw a hidden card from the opponent. A matching rank immediately becomes a pair that can be discarded. You drew 6♣ and cleared a pair.": "Jugador 1 · Roba la carta 2 de P2. Dibuja una carta oculta del oponente. Un rango que coincida inmediatamente se convierte en un par que puede ser descartado. Sacaste 6♣ y descartaste una pareja.",
+        "Player 2 · Draw card 2 from P1. This draw makes a pair. Discarding both cards shortens the hand and reduces the risk of ending with the unmatched card. P2 drew a card and discarded a pair.": "Jugador 2 · Roba la carta 2 de P1. Este sorteo hace un par. Descartar ambas cartas acorta la mano y reduce el riesgo de terminar con la carta sin igual. P2 robó una carta y descartó una pareja.",
+        "Player 1 · Draw card 1 from P2. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "Jugador 1 · Roba la carta 1 de P2. El jugador que se quede con cartas al final tiene la única dama —la Old Maid— y pierde."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -2097,7 +2109,11 @@
       "tutorial_strings": {
         "Empty your hand to be safe. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "Vide ta main pour être sauf. Le joueur qui a encore des cartes à la fin détient la dame unique — la Old Maid — et perd.",
         "How to play": "Comment jouer",
-        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "À ton tour, clique sur l'une des cartes face cachée dans la main de ton adversaire pour la tirer. Si sa valeur correspond à celle d'une carte de ta main, la paire est défaussée aussitôt."
+        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "À ton tour, clique sur l'une des cartes face cachée dans la main de ton adversaire pour la tirer. Si sa valeur correspond à celle d'une carte de ta main, la paire est défaussée aussitôt.",
+        "Empty your hand to be safe.": "Vide ta main pour être sauf.",
+        "Player 1 · Draw card 2 from P2. Draw a hidden card from the opponent. A matching rank immediately becomes a pair that can be discarded. You drew 6♣ and cleared a pair.": "Joueur 1 · Piocher la carte 2 chez P2. Dessinez une carte cachée de l'adversaire. Un rang correspondant devient immédiatement une paire qui peut être supprimée. Vous avez tiré 6♣ et écarté une paire.",
+        "Player 2 · Draw card 2 from P1. This draw makes a pair. Discarding both cards shortens the hand and reduces the risk of ending with the unmatched card. P2 drew a card and discarded a pair.": "Joueur 2 · Piocher la carte 2 chez P1. Ce tirage fait une paire. Le fait de ne pas avoir les deux cartes raccourcit la main et réduit le risque de se terminer avec la carte non assortie. P2 a tiré une carte et défaussé une paire.",
+        "Player 1 · Draw card 1 from P2. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "Joueur 1 · Piocher la carte 1 chez P2. Le joueur qui a encore des cartes à la fin détient la dame unique — la Old Maid — et perd."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -2137,7 +2153,11 @@
       "tutorial_strings": {
         "Empty your hand to be safe. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "सुरक्षित रहने के लिए अपना हाथ खाली करें। अंत में जिसके पास कार्ड बचते हैं, उसके पास इकलौती रानी — ओल्ड मेड — होती है और वह हारता है।",
         "How to play": "कैसे खेलें",
-        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "अपनी बारी में, अपने प्रतिद्वंद्वी के हाथ के उल्टे कार्डों में से एक पर क्लिक करके उसे निकालें। यदि वह आपके हाथ के किसी कार्ड के रैंक से मेल खाता है, तो जोड़ी तुरंत हटा दी जाती है।"
+        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "अपनी बारी में, अपने प्रतिद्वंद्वी के हाथ के उल्टे कार्डों में से एक पर क्लिक करके उसे निकालें। यदि वह आपके हाथ के किसी कार्ड के रैंक से मेल खाता है, तो जोड़ी तुरंत हटा दी जाती है।",
+        "Empty your hand to be safe.": "सुरक्षित रहने के लिए अपना हाथ खाली करें।",
+        "Player 1 · Draw card 2 from P2. Draw a hidden card from the opponent. A matching rank immediately becomes a pair that can be discarded. You drew 6♣ and cleared a pair.": "खिलाड़ी 1 · P2 से पत्ता 2 खींचें. विरोधी से एक छुपा कार्ड बनाएँ. एक जोड़ी तत्काल जोड़ा हो जाता है कि छोड़ दिया जा सकता है. आपने 6♣ खींचकर जोड़ी हटाई.",
+        "Player 2 · Draw card 2 from P1. This draw makes a pair. Discarding both cards shortens the hand and reduces the risk of ending with the unmatched card. P2 drew a card and discarded a pair.": "खिलाड़ी 2 · P1 से पत्ता 2 खींचें. इस तरह एक जोड़ा अपनी तरफ से हाथ बढ़ा सकता है और दोनों कार्ड को खत्म करने का खतरा कम कर देता है । P2 ने एक कार्ड निकाला और एक जोड़ी हटा दी।",
+        "Player 1 · Draw card 1 from P2. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "खिलाड़ी 1 · P2 से पत्ता 1 खींचें. अंत में जिसके पास कार्ड बचते हैं, उसके पास इकलौती रानी — ओल्ड मेड — होती है और वह हारता है।"
       },
       "client_strings": {
         "draw": "यह ड्रॉ है।",
@@ -2177,7 +2197,11 @@
       "tutorial_strings": {
         "Empty your hand to be safe. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "Esvazie a sua mão para ficar seguro. Quem ainda tiver cartas no final está com a única dama — a Old Maid — e perde.",
         "How to play": "Como jogar",
-        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "Na sua vez, clique numa das cartas viradas para baixo na mão do seu oponente para comprá-la. Se ela tiver o mesmo valor de uma carta na sua mão, o par é descartado na hora."
+        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "Na sua vez, clique numa das cartas viradas para baixo na mão do seu oponente para comprá-la. Se ela tiver o mesmo valor de uma carta na sua mão, o par é descartado na hora.",
+        "Empty your hand to be safe.": "Esvazie a sua mão para ficar seguro.",
+        "Player 1 · Draw card 2 from P2. Draw a hidden card from the opponent. A matching rank immediately becomes a pair that can be discarded. You drew 6♣ and cleared a pair.": "Jogador 1 · Compre a carta 2 de P2. Desenhe uma carta escondida do oponente. Uma classificação correspondente se torna imediatamente um par que pode ser descartado. Você tirou 6♣ e descartou um par.",
+        "Player 2 · Draw card 2 from P1. This draw makes a pair. Discarding both cards shortens the hand and reduces the risk of ending with the unmatched card. P2 drew a card and discarded a pair.": "Jogador 2 · Compre a carta 2 de P1. Este sorteio faz um par. Descartar ambas as cartas encurta a mão e reduz o risco de terminar com a carta incomparável. P2 comprou uma carta e descartou um par.",
+        "Player 1 · Draw card 1 from P2. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "Jogador 1 · Compre a carta 1 de P2. Quem ainda tiver cartas no final está com a única dama — a Old Maid — e perde."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -2217,7 +2241,11 @@
       "tutorial_strings": {
         "Empty your hand to be safe. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "清空手牌即可安全。最后还持有手牌的玩家持有那张唯一的Q——鬼牌——并落败。",
         "How to play": "玩法",
-        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "轮到你时，点击对手手牌中一张牌背来抽牌。如果它与你手中的某张牌点数相同，这一对会立即被打出。"
+        "On your turn, click one of the face-down cards in your opponent's hand to draw it. If it matches the rank of a card in your hand, the pair is discarded at once.": "轮到你时，点击对手手牌中一张牌背来抽牌。如果它与你手中的某张牌点数相同，这一对会立即被打出。",
+        "Empty your hand to be safe.": "清空手牌即可安全。",
+        "Player 1 · Draw card 2 from P2. Draw a hidden card from the opponent. A matching rank immediately becomes a pair that can be discarded. You drew 6♣ and cleared a pair.": "玩家 1 · 抽取 P2 的第 2 张牌. 从对手中绘制隐藏的牌。 匹配的牌位立即成为可丢弃的对 。 你抽到 6♣ 并移除了一对.",
+        "Player 2 · Draw card 2 from P1. This draw makes a pair. Discarding both cards shortens the hand and reduces the risk of ending with the unmatched card. P2 drew a card and discarded a pair.": "玩家 2 · 抽取 P1 的第 2 张牌. 这张图可以配对。 丢弃两张卡片会缩短手, 并降低用不匹配卡片结束的风险 。 P2 抽了一张牌并打出了一对。",
+        "Player 1 · Draw card 1 from P2. The player left holding cards at the end holds the single queen — the Old Maid — and loses.": "玩家 1 · 抽取 P2 的第 1 张牌. 最后还持有手牌的玩家持有那张唯一的Q——鬼牌——并落败。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -2384,5 +2412,30 @@
       "width": 384,
       "height": 410
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Empty your hand to be safe."
+      },
+      {
+        "text": "Player 1 · Draw card 2 from P2. Draw a hidden card from the opponent. A matching rank immediately becomes a pair that can be discarded. You drew 6♣ and cleared a pair.",
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "text": "Player 2 · Draw card 2 from P1. This draw makes a pair. Discarding both cards shortens the hand and reduces the risk of ending with the unmatched card. P2 drew a card and discarded a pair.",
+        "move": {
+          "draw": 1
+        }
+      },
+      {
+        "text": "Player 1 · Draw card 1 from P2. The player left holding cards at the end holds the single queen — the Old Maid — and loses.",
+        "move": {
+          "draw": 0
+        }
+      }
+    ]
   }
 }

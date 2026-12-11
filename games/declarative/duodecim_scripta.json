@@ -3619,7 +3619,11 @@
       "game_ui_rules": "Sigue el color de tus fichas y el recorrido numerado. Elige una ficha o barra resaltada y toca un destino resaltado o arrastra la ficha seleccionada. Si puedes sacar una ficha con varios dados, elige cuál gastar. Si la tirada está bloqueada, pulsa Pasar. Las bandejas muestran cuántas fichas están en la barra y cuántas han salido.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gasta tus dados, golpea los blots, trae a todos a casa y sé el primero en sacarlos."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gasta tus dados, golpea los blots, trae a todos a casa y sé el primero en sacarlos.",
+        "Two players race fifteen checkers around 36 points and off the board, one die at a time.": "Dos jugadores hacen correr quince fichas alrededor de 36 puntos y fuera del tablero, un dado a la vez.",
+        "Player 1 · Move to 3. Spend your dice, hit blots, bring everyone home, and bear off first.": "Jugador 1 · Mover a 3. Gasta tus dados, golpea los blots, trae a todos a casa y sé el primero en sacarlos.",
+        "P1, point 3, checkers: 1 → Move to 5. Stepping forward brings this piece closer to the squares both sides want to control.": "P1, punto 3, fichas: 1 → Mover a 5. Avanzar acerca esta pieza a las casillas que ambos bandos quieren controlar.",
+        "P1, point 5, checkers: 1 → Move to 6. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "P1, punto 5, fichas: 1 → Mover a 6. Observa qué espacios aún puede alcanzar el rival. Quitarle uno puede importar tanto como ganar otro."
       },
       "client_strings": {
         "turn": "Turno de {name}",
@@ -3659,7 +3663,11 @@
       "game_ui_rules": "Repérez la couleur de vos pions et le parcours numéroté. Sélectionnez un pion ou la barre en surbrillance, puis touchez une destination marquée ou faites-y glisser le pion sélectionné. Si plusieurs dés permettent de sortir un pion, choisissez lequel utiliser. Si aucun déplacement n’est possible, sélectionnez Passer. Les zones indiquent le nombre de pions sur la barre et de pions sortis.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Dépensez vos dés, frappez les blots, ramenez tout le monde à la maison et sortez le premier."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Dépensez vos dés, frappez les blots, ramenez tout le monde à la maison et sortez le premier.",
+        "Two players race fifteen checkers around 36 points and off the board, one die at a time.": "Deux joueurs font courir quinze dames autour de 36 cases et hors du plateau, un dé à la fois.",
+        "Player 1 · Move to 3. Spend your dice, hit blots, bring everyone home, and bear off first.": "Joueur 1 · Déplacer vers 3. Dépensez vos dés, frappez les blots, ramenez tout le monde à la maison et sortez le premier.",
+        "P1, point 3, checkers: 1 → Move to 5. Stepping forward brings this piece closer to the squares both sides want to control.": "P1, case 3, pions : 1 → Déplacer vers 5. En avançant, cette pièce se rapproche des cases que les deux camps veulent contrôler.",
+        "P1, point 5, checkers: 1 → Move to 6. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "P1, case 5, pions : 1 → Déplacer vers 6. Surveillez les cases encore accessibles à l’autre camp. En fermer une peut compter autant qu’en gagner une."
       },
       "client_strings": {
         "turn": "Tour de {name}",
@@ -3699,7 +3707,11 @@
       "game_ui_rules": "Orientiere dich an deiner Steinfarbe und der nummerierten Strecke. Wähle einen markierten Stein oder die markierte Bar aus. Tippe dann auf ein markiertes Ziel oder ziehe den gewählten Stein dorthin. Wenn mehrere Würfel das Ausspielen erlauben, wähle einen aus. Wähle Passen, wenn kein Zug möglich ist. Die Ablagen zeigen die Steine auf der Bar und die herausgewürfelten Steine.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Verbrauche deine Würfel, schlag Blots, bring alle nach Hause und würfle zuerst aus."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Verbrauche deine Würfel, schlag Blots, bring alle nach Hause und würfle zuerst aus.",
+        "Two players race fifteen checkers around 36 points and off the board, one die at a time.": "Zwei Spieler lassen fünfzehn Steine um 36 Punkte und vom Brett laufen, einen Würfel nach dem anderen.",
+        "Player 1 · Move to 3. Spend your dice, hit blots, bring everyone home, and bear off first.": "Spieler 1 · Nach 3 ziehen. Verbrauche deine Würfel, schlag Blots, bring alle nach Hause und würfle zuerst aus.",
+        "P1, point 3, checkers: 1 → Move to 5. Stepping forward brings this piece closer to the squares both sides want to control.": "P1, Feld 3, Steine: 1 → Nach 5 ziehen. Dieser Vorstoß bringt die Figur näher an die Felder, um die beide Seiten kämpfen.",
+        "P1, point 5, checkers: 1 → Move to 6. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "P1, Feld 5, Steine: 1 → Nach 6 ziehen. Behalte erreichbare Felder der Gegenseite im Blick. Ein Feld zu versperren kann so wertvoll sein wie eines zu gewinnen."
       },
       "client_strings": {
         "turn": "{name} ist am Zug",
@@ -3739,7 +3751,11 @@
       "game_ui_rules": "Siga a cor das suas peças e o percurso numerado. Selecione uma peça ou a barra destacada. Depois toque num destino destacado ou arraste a peça selecionada para lá. Se puder retirar uma peça com mais de um dado, escolha qual usar. Se não houver jogada válida, selecione Passar. As bandejas mostram quantas peças estão na barra e quantas já saíram.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gaste os seus dados, bata nos blots, traga todos para casa e retire-os primeiro."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gaste os seus dados, bata nos blots, traga todos para casa e retire-os primeiro.",
+        "Two players race fifteen checkers around 36 points and off the board, one die at a time.": "Dois jogadores fazem correr quinze peças ao redor de 36 pontos e para fora do tabuleiro, um dado de cada vez.",
+        "Player 1 · Move to 3. Spend your dice, hit blots, bring everyone home, and bear off first.": "Jogador 1 · Mover para 3. Gaste os seus dados, bata nos blots, traga todos para casa e retire-os primeiro.",
+        "P1, point 3, checkers: 1 → Move to 5. Stepping forward brings this piece closer to the squares both sides want to control.": "P1, casa 3, peças: 1 → Mover para 5. Avançar aproxima a peça das casas que os dois lados querem controlar.",
+        "P1, point 5, checkers: 1 → Move to 6. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "P1, casa 5, peças: 1 → Mover para 6. Observe as casas ainda acessíveis ao adversário. Tirar uma opção dele pode valer tanto quanto ganhar uma."
       },
       "client_strings": {
         "turn": "Vez de {name}",
@@ -3779,7 +3795,11 @@
       "game_ui_rules": "按己方棋子颜色和编号路线走棋。选择高亮棋子或横栏，再点击高亮目的地，或把选中的棋子拖到那里。如果有多个骰子都能移出该棋子，请选择要使用的骰子。无合法走法时选择跳过。托盘显示横栏上和已移出的棋子数量。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "用掉骰子,打击弱点,把所有棋子带回家,并率先移出。"
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "用掉骰子,打击弱点,把所有棋子带回家,并率先移出。",
+        "Two players race fifteen checkers around 36 points and off the board, one die at a time.": "两名玩家让十五枚棋子绕 36 个点竞速并移出棋盘,每次用一颗骰子。",
+        "Player 1 · Move to 3. Spend your dice, hit blots, bring everyone home, and bear off first.": "玩家 1 · 移到3. 用掉骰子,打击弱点,把所有棋子带回家,并率先移出。",
+        "P1, point 3, checkers: 1 → Move to 5. Stepping forward brings this piece closer to the squares both sides want to control.": "P1，点位3，棋子数：1 → 移到5. 向前走一步，这枚棋子就更接近双方争夺的格子。",
+        "P1, point 5, checkers: 1 → Move to 6. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "P1，点位5，棋子数：1 → 移到6. 留意对方还能走到哪些位置。封住对方的一条路，有时和自己多占一格同样重要。"
       },
       "client_strings": {
         "turn": "轮到{name}",
@@ -3819,7 +3839,11 @@
       "game_ui_rules": "अपनी गोटियों के रंग और क्रमांक वाले रास्ते को देखें। चिह्नित गोटी या बार चुनें, फिर चिह्नित खाने पर टैप करें या चुनी हुई गोटी वहाँ खींचें। यदि एक से अधिक पासों से गोटी निकल सकती है तो इस्तेमाल करने वाला पासा चुनें। कोई चाल संभव न हो तो बारी छोड़ें। ट्रे में बार की और निकाली गई गोटियों की संख्या दिखती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "अपने पासे खर्च करें, ब्लॉट मारें, सबको घर लाएँ, और सबसे पहले बाहर निकालें।"
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "अपने पासे खर्च करें, ब्लॉट मारें, सबको घर लाएँ, और सबसे पहले बाहर निकालें।",
+        "Two players race fifteen checkers around 36 points and off the board, one die at a time.": "दो खिलाड़ी पंद्रह मोहरों को 36 बिंदुओं के चारों ओर और बोर्ड से बाहर दौड़ाते हैं, एक बार में एक पासा।",
+        "Player 1 · Move to 3. Spend your dice, hit blots, bring everyone home, and bear off first.": "खिलाड़ी 1 · 3 पर जाएँ. अपने पासे खर्च करें, ब्लॉट मारें, सबको घर लाएँ, और सबसे पहले बाहर निकालें।",
+        "P1, point 3, checkers: 1 → Move to 5. Stepping forward brings this piece closer to the squares both sides want to control.": "P1, खाना 3, गोटियाँ: 1 → 5 पर जाएँ. आगे बढ़ने से यह मोहरा उन खानों के करीब पहुँचता है जिन पर दोनों पक्ष नियंत्रण चाहते हैं।",
+        "P1, point 5, checkers: 1 → Move to 6. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "P1, खाना 5, गोटियाँ: 1 → 6 पर जाएँ. देखें कि विरोधी अब भी किन खानों तक पहुँच सकता है। उसका रास्ता रोकना अपने लिए जगह बनाने जितना अहम हो सकता है।"
       },
       "client_strings": {
         "turn": "{name} की बारी",
@@ -3859,7 +3883,11 @@
       "game_ui_rules": "اتبع لون قطعك والمسار المرقم. اختر قطعة مميّزة أو صينية الحاجز، ثم اضغط على وجهة مميّزة أو اسحب القطعة المختارة إليها. إذا أمكن إخراج قطعة بأكثر من حجر نرد، فاختر الحجر الذي ستستخدمه. إن تعذرت الحركة، اختر تمرير الدور. تعرض الصواني عدد القطع على الحاجز وعدد القطع التي خرجت.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Spend your dice, hit blots, bring everyone home, and bear off first.": "انفق نردك، واضرب البلوتات، واجلب الجميع إلى البيت، واخرج أولًا."
+        "Spend your dice, hit blots, bring everyone home, and bear off first.": "انفق نردك، واضرب البلوتات، واجلب الجميع إلى البيت، واخرج أولًا.",
+        "Two players race fifteen checkers around 36 points and off the board, one die at a time.": "يتسابق لاعبان بخمس عشرة قطعة حول 36 نقطة وإلى خارج اللوحة، بنرد واحد في كل مرة.",
+        "Player 1 · Move to 3. Spend your dice, hit blots, bring everyone home, and bear off first.": "اللاعب 1 · الانتقال إلى 3. انفق نردك، واضرب البلوتات، واجلب الجميع إلى البيت، واخرج أولًا.",
+        "P1, point 3, checkers: 1 → Move to 5. Stepping forward brings this piece closer to the squares both sides want to control.": "P1، النقطة 3، القطع: 1 → الانتقال إلى 5. يقرّب التقدم هذه القطعة من المربعات التي يتنافس عليها الطرفان.",
+        "P1, point 5, checkers: 1 → Move to 6. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.": "P1، النقطة 5، القطع: 1 → الانتقال إلى 6. راقب الخانات التي لا يزال الخصم قادرًا على بلوغها. قد يكون سدّ إحداها بمثل أهمية كسب خانة."
       },
       "client_strings": {
         "turn": "دور {name}",
@@ -3893,5 +3921,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-duodecim_scripta"
+  "game_addition_request_id_and_secret": "unpublished-example-duodecim_scripta",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Two players race fifteen checkers around 36 points and off the board, one die at a time."
+      },
+      {
+        "text": "Player 1 · Move to 3. Spend your dice, hit blots, bring everyone home, and bear off first.",
+        "move": {
+          "from": 0,
+          "to": 2,
+          "die": 2
+        }
+      },
+      {
+        "text": "P1, point 3, checkers: 1 → Move to 5. Stepping forward brings this piece closer to the squares both sides want to control.",
+        "move": {
+          "from": 2,
+          "to": 4,
+          "die": 2
+        }
+      },
+      {
+        "text": "P1, point 5, checkers: 1 → Move to 6. Keep track of the spaces the other side can still reach. Taking one away can matter as much as gaining one.",
+        "move": {
+          "from": 4,
+          "to": 5,
+          "die": 1
+        }
+      }
+    ]
+  }
 }

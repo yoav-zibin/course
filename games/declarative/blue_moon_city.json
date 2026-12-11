@@ -1208,7 +1208,10 @@
       "short_description": "نسخة مبسطة للتحكم في المناطق من Blue Moon City: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
       "tutorial_strings": {
         "A simplified area-control version of Blue Moon City: place units, attack neighbouring regions and hold the most valuable map.": "نسخة مبسطة للتحكم في المناطق من Blue Moon City: ضع الوحدات وهاجم المناطق المجاورة واحتفظ بأغنى خريطة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "P1 deployed in region 6. Stars make this region worth holding even with just one unit.": "نشر اللاعب 1 وحدة في المنطقة 6. تجعل النجوم السيطرة على هذه المنطقة مجدية ولو بوحدة واحدة.",
+        "P2 deployed in region 3. Claiming an empty region adds its stars without risking a battle.": "نشر اللاعب 2 وحدة في المنطقة 3. احتلال منطقة فارغة يمنح نجومها من دون مخاطرة القتال.",
+        "P1 deployed in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "نشر اللاعب 1 وحدة في المنطقة 4. راقب الاحتياط. عندما يقلّ يصبح الحفاظ على هذه المناطق أهم من التوسع."
       }
     },
     "de": {
@@ -1254,7 +1257,10 @@
       "short_description": "Eine vereinfachte Gebietskontroll-Version von Blue Moon City: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
       "tutorial_strings": {
         "A simplified area-control version of Blue Moon City: place units, attack neighbouring regions and hold the most valuable map.": "Eine vereinfachte Gebietskontroll-Version von Blue Moon City: Setze Einheiten, greife Nachbargebiete an und halte die wertvollste Karte.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "P1 deployed in region 6. Stars make this region worth holding even with just one unit.": "P1 hat in Gebiet 6 eingesetzt. Dank der Sterne lohnt es sich, diese Region schon mit einer einzigen Einheit zu halten.",
+        "P2 deployed in region 3. Claiming an empty region adds its stars without risking a battle.": "P2 hat in Gebiet 3 eingesetzt. Eine leere Region bringt ihre Sterne ohne Kampfrisiko.",
+        "P1 deployed in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "P1 hat in Gebiet 4 eingesetzt. Achte auf die Reserve. Wird sie knapp, ist das Halten dieser Regionen wichtiger als Expansion."
       }
     },
     "es": {
@@ -1300,7 +1306,10 @@
       "short_description": "Una versión simplificada de control de territorios de Blue Moon City: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
       "tutorial_strings": {
         "A simplified area-control version of Blue Moon City: place units, attack neighbouring regions and hold the most valuable map.": "Una versión simplificada de control de territorios de Blue Moon City: coloca unidades, ataca regiones vecinas y domina el mapa más valioso.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "P1 deployed in region 6. Stars make this region worth holding even with just one unit.": "P1 colocó en la región 6. Las estrellas hacen que merezca la pena controlar esta región incluso con una sola unidad.",
+        "P2 deployed in region 3. Claiming an empty region adds its stars without risking a battle.": "P2 colocó en la región 3. Ocupar una región vacía suma sus estrellas sin arriesgar una batalla.",
+        "P1 deployed in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "P1 colocó en la región 4. Vigila la reserva. Cuando escasea, conservar estas regiones importa más que expandirse."
       }
     },
     "fr": {
@@ -1346,7 +1355,10 @@
       "short_description": "Une version simplifiée de Blue Moon City centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
       "tutorial_strings": {
         "A simplified area-control version of Blue Moon City: place units, attack neighbouring regions and hold the most valuable map.": "Une version simplifiée de Blue Moon City centrée sur le contrôle de territoires : placez des unités, attaquez les régions voisines et tenez la carte la plus précieuse.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "P1 deployed in region 6. Stars make this region worth holding even with just one unit.": "P1 a placé une unité en région 6. Les étoiles rendent cette région précieuse, même avec une seule unité.",
+        "P2 deployed in region 3. Claiming an empty region adds its stars without risking a battle.": "P2 a placé une unité en région 3. Occuper une région vide rapporte ses étoiles sans risquer une bataille.",
+        "P1 deployed in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "P1 a placé une unité en région 4. Surveillez la réserve. Quand elle s’épuise, mieux vaut tenir ces régions que s’étendre."
       }
     },
     "hi": {
@@ -1392,7 +1404,10 @@
       "short_description": "Blue Moon City का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
       "tutorial_strings": {
         "A simplified area-control version of Blue Moon City: place units, attack neighbouring regions and hold the most valuable map.": "Blue Moon City का सरल क्षेत्र-नियंत्रण संस्करण: इकाइयाँ रखें, पड़ोसी क्षेत्रों पर हमला करें और सबसे क़ीमती नक़्शे पर क़ब्ज़ा रखें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "P1 deployed in region 6. Stars make this region worth holding even with just one unit.": "खिलाड़ी 1 ने क्षेत्र 6 में इकाई रखी।. सितारों की वजह से एक ही इकाई से भी इस क्षेत्र पर कब्ज़ा रखना फ़ायदेमंद है।",
+        "P2 deployed in region 3. Claiming an empty region adds its stars without risking a battle.": "खिलाड़ी 2 ने क्षेत्र 3 में इकाई रखी।. खाली क्षेत्र पर कब्ज़ा करने से बिना लड़ाई के उसके सितारे मिलते हैं।",
+        "P1 deployed in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "खिलाड़ी 1 ने क्षेत्र 4 में इकाई रखी।. रिज़र्व पर नज़र रखें। इसके घटने पर विस्तार से ज़्यादा ज़रूरी इन क्षेत्रों को बचाना है।"
       }
     },
     "pt": {
@@ -1438,7 +1453,10 @@
       "short_description": "Uma versão simplificada de controlo de territórios de Blue Moon City: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
       "tutorial_strings": {
         "A simplified area-control version of Blue Moon City: place units, attack neighbouring regions and hold the most valuable map.": "Uma versão simplificada de controlo de territórios de Blue Moon City: coloque unidades, ataque regiões vizinhas e domine o mapa mais valioso.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "P1 deployed in region 6. Stars make this region worth holding even with just one unit.": "P1 colocou na região 6. As estrelas fazem valer a pena controlar esta região mesmo com uma só unidade.",
+        "P2 deployed in region 3. Claiming an empty region adds its stars without risking a battle.": "P2 colocou na região 3. Ocupar uma região vazia rende suas estrelas sem arriscar uma batalha.",
+        "P1 deployed in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "P1 colocou na região 4. Observe a reserva. Quando ela diminui, manter essas regiões importa mais que expandir."
       }
     },
     "zh": {
@@ -1484,9 +1502,37 @@
       "short_description": "Blue Moon City的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
       "tutorial_strings": {
         "A simplified area-control version of Blue Moon City: place units, attack neighbouring regions and hold the most valuable map.": "Blue Moon City的简化区域控制版：放置单位、进攻相邻区域，占据最有价值的地图。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "P1 deployed in region 6. Stars make this region worth holding even with just one unit.": "玩家 1 在区域 6 部署了单位。 有了星星，即使只驻扎一个单位，控制这片地区也很划算。",
+        "P2 deployed in region 3. Claiming an empty region adds its stars without risking a battle.": "玩家 2 在区域 3 部署了单位。 占领无人区可以拿到星星，无须冒险交战。",
+        "P1 deployed in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.": "玩家 1 在区域 4 部署了单位。 留意后备单位。所剩不多时，守好这些地区比继续扩张更重要。"
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-blue_moon_city"
+  "game_addition_request_id_and_secret": "unpublished-example-blue_moon_city",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "A simplified area-control version of Blue Moon City: place units, attack neighbouring regions and hold the most valuable map."
+      },
+      {
+        "text": "P1 deployed in region 6. Stars make this region worth holding even with just one unit.",
+        "move": {
+          "place": 5
+        }
+      },
+      {
+        "text": "P2 deployed in region 3. Claiming an empty region adds its stars without risking a battle.",
+        "move": {
+          "place": 2
+        }
+      },
+      {
+        "text": "P1 deployed in region 4. Keep an eye on the reserve. Once it runs low, holding these regions matters more than expanding.",
+        "move": {
+          "place": 3
+        }
+      }
+    ]
+  }
 }

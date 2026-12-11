@@ -2339,7 +2339,11 @@
       "game_ui_rules": "في دورك اختر 3 أرقام مختلفة وأرسل التخمين. يمكنك حذف الرقم الأخير. استخدم السجل العام لمقارنة التخمينات وعدد الثيران والأبقار.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Make a guess and use the bulls and cows to narrow down the code.": "جرّب تخمينًا واستعن بالثيران والأبقار لتضييق الاحتمالات."
+        "Make a guess and use the bulls and cows to narrow down the code.": "جرّب تخمينًا واستعن بالثيران والأبقار لتضييق الاحتمالات.",
+        "All players race to crack one hidden code made of 3 different digits from 0 to 9. A code can start with 0. Take turns guessing. A bull is a matching digit in the right place. A cow is a matching digit in a different place. The first player to get 3 bulls wins. If everyone uses all 8 guesses, the match is a draw.": "يتسابق الجميع لكشف رمز سري واحد من 3 أرقام مختلفة من 0 إلى 9. يمكن أن يبدأ الرمز بصفر. خمنوا بالتناوب. الثور رقم صحيح في موضعه، والبقرة رقم صحيح في موضع آخر. يفوز أول من يحصل على 3 ثيران. إذا استنفد الجميع محاولاتهم الثماني تنتهي المباراة بالتعادل.",
+        "Player 1 · 269. The first guess gives a baseline. Its feedback tells you which possibilities to test next.": "اللاعب 1 · 269. يمنحك التخمين الأول نقطة بداية. وتدلّك نتيجته على الاحتمالات التي تختبرها لاحقًا.",
+        "Player 2 · 269. Every typed guess is answered with bulls and cows.": "اللاعب 2 · 269. كل تخمين مكتوب يُجاب عنه بالثيران والأبقار.",
+        "Player 1 · 215. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "اللاعب 1 · 215. قارن هذه النتيجة بالتلميح السابق واحتفظ بالاحتمالات التي تناسب الاثنين."
       },
       "client_strings": {
         "draw": "تعادل. لم يكشف أحد الرمز.",
@@ -2374,7 +2378,11 @@
       "game_ui_rules": "Wähle in deinem Zug 3 verschiedene Ziffern und drücke Raten. Du kannst die letzte Ziffer löschen. Im öffentlichen Verlauf kannst du Versuche sowie Bullen und Kühe vergleichen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Make a guess and use the bulls and cows to narrow down the code.": "Gib einen Tipp ab und nutze Bullen und Kühe, um den Code einzugrenzen."
+        "Make a guess and use the bulls and cows to narrow down the code.": "Gib einen Tipp ab und nutze Bullen und Kühe, um den Code einzugrenzen.",
+        "All players race to crack one hidden code made of 3 different digits from 0 to 9. A code can start with 0. Take turns guessing. A bull is a matching digit in the right place. A cow is a matching digit in a different place. The first player to get 3 bulls wins. If everyone uses all 8 guesses, the match is a draw.": "Alle versuchen, denselben Geheimcode aus 3 verschiedenen Ziffern von 0 bis 9 zu knacken. Der Code darf mit 0 beginnen. Ratet reihum. Ein Bulle ist eine richtige Ziffer an der richtigen Stelle. Eine Kuh ist eine richtige Ziffer an einer anderen Stelle. Wer zuerst 3 Bullen hat, gewinnt. Sind alle 8 Versuche pro Person verbraucht, endet die Partie unentschieden.",
+        "Player 1 · 269. The first guess gives a baseline. Its feedback tells you which possibilities to test next.": "Spieler 1 · 269. Der erste Versuch liefert einen Ausgangspunkt. Seine Rückmeldung zeigt, was du als Nächstes prüfen kannst.",
+        "Player 2 · 269. Every typed guess is answered with bulls and cows.": "Spieler 2 · 269. Jeder getippte Tipp wird mit Bullen und Kühen beantwortet.",
+        "Player 1 · 215. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Spieler 1 · 215. Vergleiche dieses Ergebnis mit dem letzten Hinweis. Behalte nur Möglichkeiten, die zu beiden passen."
       },
       "client_strings": {
         "draw": "Unentschieden. Der Code bleibt ungeknackt.",
@@ -2409,7 +2417,11 @@
       "game_ui_rules": "En tu turno, elige 3 dígitos distintos y pulsa Adivinar. Puedes borrar el último dígito. Consulta el historial público para comparar los intentos y sus toros y vacas.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Make a guess and use the bulls and cows to narrow down the code.": "Haz un intento y usa los toros y las vacas para deducir el código."
+        "Make a guess and use the bulls and cows to narrow down the code.": "Haz un intento y usa los toros y las vacas para deducir el código.",
+        "All players race to crack one hidden code made of 3 different digits from 0 to 9. A code can start with 0. Take turns guessing. A bull is a matching digit in the right place. A cow is a matching digit in a different place. The first player to get 3 bulls wins. If everyone uses all 8 guesses, the match is a draw.": "Todos compiten por descubrir un código oculto de 3 dígitos distintos del 0 al 9. El código puede empezar por 0. Adivinad por turnos. Un toro es un dígito correcto en su sitio. Una vaca es un dígito correcto en otro sitio. Gana quien consiga primero 3 toros. Si todos agotan sus 8 intentos, hay empate.",
+        "Player 1 · 269. The first guess gives a baseline. Its feedback tells you which possibilities to test next.": "Jugador 1 · 269. La primera suposición sirve de referencia. Su resultado indica qué posibilidades probar después.",
+        "Player 2 · 269. Every typed guess is answered with bulls and cows.": "Jugador 2 · 269. Cada intento escrito recibe toros y vacas.",
+        "Player 1 · 215. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Jugador 1 · 215. Compara el resultado con la pista anterior. Conserva las opciones que encajan con ambas y descarta las demás."
       },
       "client_strings": {
         "draw": "Empate. Nadie acertó el código.",
@@ -2444,7 +2456,11 @@
       "game_ui_rules": "À ton tour, choisis 3 chiffres différents et valide ton essai. Tu peux effacer le dernier chiffre. L’historique public permet de comparer les essais et leurs taureaux et vaches.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Make a guess and use the bulls and cows to narrow down the code.": "Fais un essai et utilise les taureaux et les vaches pour déduire le code."
+        "Make a guess and use the bulls and cows to narrow down the code.": "Fais un essai et utilise les taureaux et les vaches pour déduire le code.",
+        "All players race to crack one hidden code made of 3 different digits from 0 to 9. A code can start with 0. Take turns guessing. A bull is a matching digit in the right place. A cow is a matching digit in a different place. The first player to get 3 bulls wins. If everyone uses all 8 guesses, the match is a draw.": "Tout le monde cherche le même code secret de 3 chiffres différents de 0 à 9. Le code peut commencer par 0. Proposez un code à tour de rôle. Un taureau est un chiffre correct bien placé. Une vache est un chiffre correct mal placé. Le premier à obtenir 3 taureaux gagne. Si tout le monde épuise ses 8 essais, la partie est nulle.",
+        "Player 1 · 269. The first guess gives a baseline. Its feedback tells you which possibilities to test next.": "Joueur 1 · 269. Le premier essai sert de référence. Sa réponse indique quelles possibilités tester ensuite.",
+        "Player 2 · 269. Every typed guess is answered with bulls and cows.": "Joueur 2 · 269. Chaque proposition tapée reçoit des taureaux et des vaches.",
+        "Player 1 · 215. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Joueur 1 · 215. Comparez ce résultat à l’indice précédent. Gardez les possibilités compatibles avec les deux indices."
       },
       "client_strings": {
         "draw": "Match nul. Code non trouvé.",
@@ -2479,7 +2495,11 @@
       "game_ui_rules": "अपनी बारी पर 3 अलग अंक चुनें और अनुमान भेजें। आप अंतिम अंक मिटा सकते हैं। सभी अनुमानों तथा बैलों और गायों की गिनती की तुलना सार्वजनिक सूची में करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Make a guess and use the bulls and cows to narrow down the code.": "एक अनुमान लगाएँ और बैलों और गायों के संकेतों से कोड खोजें।"
+        "Make a guess and use the bulls and cows to narrow down the code.": "एक अनुमान लगाएँ और बैलों और गायों के संकेतों से कोड खोजें।",
+        "All players race to crack one hidden code made of 3 different digits from 0 to 9. A code can start with 0. Take turns guessing. A bull is a matching digit in the right place. A cow is a matching digit in a different place. The first player to get 3 bulls wins. If everyone uses all 8 guesses, the match is a draw.": "सभी खिलाड़ी 0 से 9 तक के 3 अलग-अलग अंकों वाला एक गुप्त कोड खोजते हैं। कोड 0 से शुरू हो सकता है। बारी-बारी से अनुमान लगाएँ। सही जगह पर सही अंक एक बैल है। दूसरी जगह पर सही अंक एक गाय है। पहले 3 बैल पाने वाला जीतता है। अगर सभी के 8 प्रयास खत्म हो जाएँ तो खेल बराबर होता है।",
+        "Player 1 · 269. The first guess gives a baseline. Its feedback tells you which possibilities to test next.": "खिलाड़ी 1 · 269. पहला अनुमान एक आधार देता है। उससे मिली प्रतिक्रिया बताती है कि आगे क्या आज़माएँ।",
+        "Player 2 · 269. Every typed guess is answered with bulls and cows.": "खिलाड़ी 2 · 269. हर लिखे अनुमान पर बुल और काउ मिलते हैं।",
+        "Player 1 · 215. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "खिलाड़ी 1 · 215. इस नतीजे की पिछले सुराग से तुलना करें। केवल वे विकल्प रखें जो दोनों पर खरे उतरें।"
       },
       "client_strings": {
         "draw": "बराबरी। किसी ने कोड नहीं खोजा।",
@@ -2514,7 +2534,11 @@
       "game_ui_rules": "Na tua vez, escolhe 3 algarismos diferentes e confirma o palpite. Podes apagar o último algarismo. Usa o histórico público para comparar tentativas e as contagens de touros e vacas.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Make a guess and use the bulls and cows to narrow down the code.": "Faz uma tentativa e usa os touros e as vacas para deduzir o código."
+        "Make a guess and use the bulls and cows to narrow down the code.": "Faz uma tentativa e usa os touros e as vacas para deduzir o código.",
+        "All players race to crack one hidden code made of 3 different digits from 0 to 9. A code can start with 0. Take turns guessing. A bull is a matching digit in the right place. A cow is a matching digit in a different place. The first player to get 3 bulls wins. If everyone uses all 8 guesses, the match is a draw.": "Todos tentam descobrir o mesmo código secreto de 3 algarismos diferentes de 0 a 9. O código pode começar por 0. Joguem à vez. Um touro é um algarismo certo na posição certa. Uma vaca é um algarismo certo noutra posição. Ganha quem conseguir primeiro 3 touros. Se todos gastarem as 8 tentativas, há empate.",
+        "Player 1 · 269. The first guess gives a baseline. Its feedback tells you which possibilities to test next.": "Jogador 1 · 269. O primeiro palpite dá uma referência. O resultado indica quais possibilidades testar depois.",
+        "Player 2 · 269. Every typed guess is answered with bulls and cows.": "Jogador 2 · 269. Cada palpite digitado recebe touros e vacas.",
+        "Player 1 · 215. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "Jogador 1 · 215. Compare o resultado com a pista anterior. Mantenha apenas as opções compatíveis com as duas."
       },
       "client_strings": {
         "draw": "Empate. Ninguém descobriu o código.",
@@ -2549,7 +2573,11 @@
       "game_ui_rules": "轮到你时，选三个不同的数字并提交。你可以删除最后一位数字。查看公开记录，比较每次猜测的公牛和母牛数。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Make a guess and use the bulls and cows to narrow down the code.": "先猜一次，再用公牛和母牛提供的线索缩小范围。"
+        "Make a guess and use the bulls and cows to narrow down the code.": "先猜一次，再用公牛和母牛提供的线索缩小范围。",
+        "All players race to crack one hidden code made of 3 different digits from 0 to 9. A code can start with 0. Take turns guessing. A bull is a matching digit in the right place. A cow is a matching digit in a different place. The first player to get 3 bulls wins. If everyone uses all 8 guesses, the match is a draw.": "所有玩家都要破解同一个由 0 到 9 中三个不同数字组成的密码，首位可以是 0。轮流猜测。数字和位置都对记一头公牛；数字对但位置不对记一头母牛。先获得三头公牛的玩家获胜。所有玩家都用完八次机会时为平局。",
+        "Player 1 · 269. The first guess gives a baseline. Its feedback tells you which possibilities to test next.": "玩家 1 · 269. 第一次猜测建立了参照。根据反馈决定下一次该试哪些可能。",
+        "Player 2 · 269. Every typed guess is answered with bulls and cows.": "玩家 2 · 269. 每次输入的猜测都会得到公牛和母牛的反馈。",
+        "Player 1 · 215. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.": "玩家 1 · 215. 把这个结果与上一条线索比较，只保留同时符合两条线索的可能。"
       },
       "client_strings": {
         "draw": "平局。无人破解密码。",
@@ -2578,5 +2606,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-mini_bulls_and_cows"
+  "game_addition_request_id_and_secret": "unpublished-example-mini_bulls_and_cows",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "All players race to crack one hidden code made of 3 different digits from 0 to 9. A code can start with 0. Take turns guessing. A bull is a matching digit in the right place. A cow is a matching digit in a different place. The first player to get 3 bulls wins. If everyone uses all 8 guesses, the match is a draw."
+      },
+      {
+        "text": "Player 1 · 269. The first guess gives a baseline. Its feedback tells you which possibilities to test next.",
+        "move": {
+          "guess": "269"
+        }
+      },
+      {
+        "text": "Player 2 · 269. Every typed guess is answered with bulls and cows.",
+        "move": {
+          "guess": "269"
+        }
+      },
+      {
+        "text": "Player 1 · 215. Compare this result with the previous clue. Keep what fits both clues and rule out the rest.",
+        "move": {
+          "guess": "215"
+        }
+      }
+    ]
+  }
 }

@@ -768,7 +768,12 @@
       "game_logic_rules": "Lanza o planta. Un uno pierde lo acumulado del turno. Los demás resultados lo suman. Plantarse lo guarda y pasa. Primero en llegar a 30 gana. Tras 300 acciones gana la puntuación guardada mayor.",
       "game_ui_rules": "Toca un destino legal resaltado o usa un botón. El tablero se adapta a la pantalla. Solo tu turno es interactivo.",
       "tutorial_strings": {
-        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "Lanza o planta. Un uno pierde lo acumulado del turno. Los demás resultados lo suman. Plantarse lo guarda y pasa. Primero en llegar a 30 gana. Tras 300 acciones gana la puntuación guardada mayor."
+        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "Lanza o planta. Un uno pierde lo acumulado del turno. Los demás resultados lo suman. Plantarse lo guarda y pasa. Primero en llegar a 30 gana. Tras 300 acciones gana la puntuación guardada mayor.",
+        "Roll to build a turn total. Hold to move those points into your score before a one wipes them out.": "Rodar para construir un total de giro. Mantener para mover esos puntos en su puntuación antes de que uno los borra.",
+        "The first two starts the turn total at two. The player's bank is still empty.": "Los dos primeros comienzan el total de turnos en dos. El banco del jugador todavía está vacío.",
+        "Roll another two. Four points are now at risk if the next die shows one.": "Cuatro puntos están en riesgo si el siguiente dado muestra uno.",
+        "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "El siguiente jugador comienza desde cero para su propio turno.",
+        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "El siguiente rollo añade dos al total de turnos del nuevo jugador. No puede tocar los cuatro puntos ya bancarios."
       },
       "client_strings": {
         "title": "Pig (30 puntos)",
@@ -789,7 +794,12 @@
       "game_logic_rules": "Lancez ou gardez. Un un perd le total du tour. Les autres dés s’y ajoutent. Garder encaisse et passe. Le premier à 30 gagne. Après 300 actions, le plus grand score encaissé gagne.",
       "game_ui_rules": "Touchez une cible légale surlignée ou un bouton. Le plateau s’adapte à l’écran. Seul votre tour est interactif.",
       "tutorial_strings": {
-        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "Lancez ou gardez. Un un perd le total du tour. Les autres dés s’y ajoutent. Garder encaisse et passe. Le premier à 30 gagne. Après 300 actions, le plus grand score encaissé gagne."
+        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "Lancez ou gardez. Un un perd le total du tour. Les autres dés s’y ajoutent. Garder encaisse et passe. Le premier à 30 gagne. Après 300 actions, le plus grand score encaissé gagne.",
+        "Roll to build a turn total. Hold to move those points into your score before a one wipes them out.": "Roulez pour construire un total de tour. Tenez pour déplacer ces points dans votre score avant qu'un seul les efface.",
+        "The first two starts the turn total at two. The player's bank is still empty.": "Les deux premiers commencent le tour à deux. La banque du joueur est toujours vide.",
+        "Roll another two. Four points are now at risk if the next die shows one.": "Quatre points sont maintenant en danger si la prochaine mort en montre un.",
+        "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "Tenez-vous prêt à déplacer les quatre points dans la banque. Le joueur suivant commence à zéro pour son propre tour.",
+        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "Le prochain rouleau ajoute deux points au total du tour du nouveau joueur. Il ne peut pas toucher les quatre points déjà encaissés."
       },
       "client_strings": {
         "title": "Pig (30 points)",
@@ -810,7 +820,12 @@
       "game_logic_rules": "Würfle oder sichere. Eine Eins verliert die Zugpunkte. Andere Würfe werden addiert. Sichern speichert und gibt ab. Zuerst 30 gewinnt. Nach 300 Aktionen gewinnt der höhere gesicherte Punktestand.",
       "game_ui_rules": "Tippe auf ein markiertes legales Ziel oder eine Aktion. Das Brett passt sich dem Bildschirm an. Nur dein Zug ist interaktiv.",
       "tutorial_strings": {
-        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "Würfle oder sichere. Eine Eins verliert die Zugpunkte. Andere Würfe werden addiert. Sichern speichert und gibt ab. Zuerst 30 gewinnt. Nach 300 Aktionen gewinnt der höhere gesicherte Punktestand."
+        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "Würfle oder sichere. Eine Eins verliert die Zugpunkte. Andere Würfe werden addiert. Sichern speichert und gibt ab. Zuerst 30 gewinnt. Nach 300 Aktionen gewinnt der höhere gesicherte Punktestand.",
+        "Roll to build a turn total. Hold to move those points into your score before a one wipes them out.": "Rollen Sie, um eine Drehung insgesamt zu bauen. Halten Sie diese Punkte in Ihre Punktzahl zu bewegen, bevor eine sie auslöscht.",
+        "The first two starts the turn total at two. The player's bank is still empty.": "Die ersten beiden beginnen mit dem Spielzug auf zwei. Die Spielerbank ist noch leer.",
+        "Roll another two. Four points are now at risk if the next die shows one.": "Vier Punkte sind jetzt gefährdet, wenn der nächste Würfel einen zeigt.",
+        "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "Halten Sie an, um alle vier Punkte in die Bank zu bewegen. Der nächste Spieler beginnt von Null für ihren eigenen Zug.",
+        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "Die nächste Rolle fügt zwei der neuen Spieler an der Reihe insgesamt. Es kann nicht berühren die vier Punkte bereits Bank."
       },
       "client_strings": {
         "title": "Pig (30 Punkte)",
@@ -831,7 +846,12 @@
       "game_logic_rules": "Role ou guarde. Um perde o total do turno. Outros resultados somam. Guardar salva e passa. Primeiro a 30 vence. Após 300 ações, vence o maior total guardado.",
       "game_ui_rules": "Toque num destino legal destacado ou use um botão. O tabuleiro se adapta à tela. Só a sua vez é interativa.",
       "tutorial_strings": {
-        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "Role ou guarde. Um perde o total do turno. Outros resultados somam. Guardar salva e passa. Primeiro a 30 vence. Após 300 ações, vence o maior total guardado."
+        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "Role ou guarde. Um perde o total do turno. Outros resultados somam. Guardar salva e passa. Primeiro a 30 vence. Após 300 ações, vence o maior total guardado.",
+        "Roll to build a turn total. Hold to move those points into your score before a one wipes them out.": "Role para construir um total de volta. Manter para mover esses pontos para a sua pontuação antes que um os elimina.",
+        "The first two starts the turn total at two. The player's bank is still empty.": "Os dois primeiros começam a viragem total em dois. O banco do jogador ainda está vazio.",
+        "Roll another two. Four points are now at risk if the next die shows one.": "Mais dois, quatro pontos estão em risco se o próximo morrer mostrar um.",
+        "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "Manter para mover os quatro pontos para o banco. O próximo jogador começa a partir de zero para a sua própria vez.",
+        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "O próximo rolo adiciona dois para o turno total do novo jogador. Não pode tocar os quatro pontos já balançados."
       },
       "client_strings": {
         "title": "Pig (30 pontos)",
@@ -852,7 +872,12 @@
       "game_logic_rules": "选择掷骰或保留。掷出一失去本回合累计，其他点数累加。保留将累计入账并换人。先到30分获胜。300次行动后总分高者胜。",
       "game_ui_rules": "点击高亮合法目标或操作按钮。棋盘适应屏幕。仅在自己的回合可操作。",
       "tutorial_strings": {
-        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "选择掷骰或保留。掷出一失去本回合累计，其他点数累加。保留将累计入账并换人。先到30分获胜。300次行动后总分高者胜。"
+        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "选择掷骰或保留。掷出一失去本回合累计，其他点数累加。保留将累计入账并换人。先到30分获胜。300次行动后总分高者胜。",
+        "Roll to build a turn total. Hold to move those points into your score before a one wipes them out.": "滚动以构建一个转折总计。 抓住这些点移到分数中, 然后再擦掉它们 。",
+        "The first two starts the turn total at two. The player's bank is still empty.": "头两个是转转数的第二个。 玩家的银行仍然空着 。",
+        "Roll another two. Four points are now at risk if the next die shows one.": "再来两下 如果下次死亡显示是4点 现在有危险",
+        "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "将所有四个点都移动到银行。 下一个玩家从零开始, 由自己来转 。",
+        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "下一卷在新玩家转转总和中增加两个。 它无法触动已经存入的四点 。"
       },
       "client_strings": {
         "title": "掷骰子（30分）",
@@ -873,7 +898,12 @@
       "game_logic_rules": "पासा फेंकें या बचाएँ। एक आने पर बारी के अंक खोते हैं। अन्य अंक जुड़ते हैं। बचाने पर जमा होकर बारी बदलती है। पहले 30 जीतते हैं। 300 क्रियाओं के बाद अधिक जमा अंक जीतते हैं।",
       "game_ui_rules": "दिखाए वैध लक्ष्य या बटन दबाएँ। बोर्ड स्क्रीन के अनुसार ढलता है। केवल अपनी बारी में खेलें।",
       "tutorial_strings": {
-        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "पासा फेंकें या बचाएँ। एक आने पर बारी के अंक खोते हैं। अन्य अंक जुड़ते हैं। बचाने पर जमा होकर बारी बदलती है। पहले 30 जीतते हैं। 300 क्रियाओं के बाद अधिक जमा अंक जीतते हैं।"
+        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "पासा फेंकें या बचाएँ। एक आने पर बारी के अंक खोते हैं। अन्य अंक जुड़ते हैं। बचाने पर जमा होकर बारी बदलती है। पहले 30 जीतते हैं। 300 क्रियाओं के बाद अधिक जमा अंक जीतते हैं।",
+        "Roll to build a turn total. Hold to move those points into your score before a one wipes them out.": "बारी बारी बनाने के लिए इसे एक बारी से रंग दें. उन बिन्दुओं को अपने अंक में लाने से पहले उन्हें मिटा दें.",
+        "The first two starts the turn total at two. The player's bank is still empty.": "पहले दो में से पहले के कुल पलट शुरू होता है. खिलाड़ी के बैंक अभी भी खाली है.",
+        "Roll another two. Four points are now at risk if the next die shows one.": "दूसरे दो को रोल. चार बिन्दु अभी ख़तरे में हैं यदि अगले मर जाते हैं.",
+        "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "बैंक में सभी चार बिन्दुओं को खिसकाने के लिए होल्ड करें. अगला खिलाड़ी शून्य से अपनी बारी के लिए शून्य से शुरू होता है.",
+        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "अगला रोल नए खिलाड़ी की बारी कुल में दो बार जोड़ता है. यह चार बिन्दुओं को पहले से ही बैंक किया जा सकता है."
       },
       "client_strings": {
         "title": "पिग (30 अंक)",
@@ -894,7 +924,12 @@
       "game_logic_rules": "ارمِ أو احتفظ. الواحد يخسر مجموع الدور. النتائج الأخرى تُضاف. الاحتفاظ يُودع المجموع وينقل الدور. أول من يبلغ 30 يفوز. بعد 300 حركة يفوز المجموع المودع الأعلى.",
       "game_ui_rules": "اضغط هدفًا قانونيًا مميزًا أو زر إجراء. تتكيف اللوحة مع الشاشة. التفاعل متاح في دورك فقط.",
       "tutorial_strings": {
-        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "ارمِ أو احتفظ. الواحد يخسر مجموع الدور. النتائج الأخرى تُضاف. الاحتفاظ يُودع المجموع وينقل الدور. أول من يبلغ 30 يفوز. بعد 300 حركة يفوز المجموع المودع الأعلى."
+        "Roll or hold. A one loses the turn total. Other rolls add to it. Hold banks it and passes. First to 30 wins. After 300 actions, the higher banked score wins.": "ارمِ أو احتفظ. الواحد يخسر مجموع الدور. النتائج الأخرى تُضاف. الاحتفاظ يُودع المجموع وينقل الدور. أول من يبلغ 30 يفوز. بعد 300 حركة يفوز المجموع المودع الأعلى.",
+        "Roll to build a turn total. Hold to move those points into your score before a one wipes them out.": "لفة لبناء مجموع بدوره. عقد لنقل تلك النقاط إلى درجاتك قبل واحد يمسح بها.",
+        "The first two starts the turn total at two. The player's bank is still empty.": "يبدأ أول اثنين من مجموع بدوره في اثنين. بنك اللاعب لا يزال فارغا.",
+        "Roll another two. Four points are now at risk if the next die shows one.": "أربع نقاط الآن في خطر إذا أظهر الموت التالي واحدة",
+        "Hold to move all four points into the bank. The next player starts from zero for their own turn.": "عقد لنقل جميع النقاط الأربع في البنك. يبدأ اللاعب التالي من الصفر لدوره الخاص.",
+        "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.": "يضيف اللفة التالية نقطتين إلى إجمالي دوران اللاعب الجديد. لا يمكن أن تلمس النقاط الأربع التي تم إيداعها بالفعل."
       },
       "client_strings": {
         "title": "بيغ (٣٠ نقطة)",
@@ -909,5 +944,36 @@
         "score": "{a} : {b}"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Roll to build a turn total. Hold to move those points into your score before a one wipes them out."
+      },
+      {
+        "text": "The first two starts the turn total at two. The player's bank is still empty.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Roll another two. Four points are now at risk if the next die shows one.",
+        "move": {
+          "action": "roll"
+        }
+      },
+      {
+        "text": "Hold to move all four points into the bank. The next player starts from zero for their own turn.",
+        "move": {
+          "action": "hold"
+        }
+      },
+      {
+        "text": "The next roll adds two to the new player's turn total. It cannot touch the four points already banked.",
+        "move": {
+          "action": "roll"
+        }
+      }
+    ]
   }
 }

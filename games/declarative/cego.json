@@ -5230,7 +5230,11 @@
       "game_logic_rules": "Vier Personen spielen vier Geben, sodass jede einmal austeilt. Das Blatt enthält 22 feste Trümpfe und je acht Karten pro Farbe. Zehn Karten bilden den verdeckten Blinden. Zuerst werden Ulti und dann Solo abgefragt. Gegen ein Solo kann Gegensolo angesagt werden. Ohne Solo können Piccolo oder Bettel gewählt werden, bevor das Reizen mit Cego beginnt. Erhöhe jeweils um eine Stufe. Der bisherige Bieter kann mit Selbst halten. Wird Cego nicht überboten, kann Vorhand Räuber wählen. Je nach Ansage behältst du vor Aufnahme des Blinden bestimmte Karten, zeigst niedrige Karten ohne Stichkraft oder drückst einen vorgeschriebenen Trumpf. Bediene die ausgespielte Farbe, wenn du kannst. Sonst trumpfe, wenn du Trumpf hast. Der höchste Trumpf gewinnt, andernfalls die höchste Karte der ausgespielten Farbe. Bei einem normalen Spiel zählen Blinde und Ablage nur für den Alleinspieler, wenn er mindestens einen Stich macht. Er benötigt 40 von 79 Kartenpunkten. Ulti verlangt den letzten Stich mit Trumpf 1, Piccolo genau einen Stich und Bettel keinen. Beim Räuber verliert, wer die meisten Kartenpunkte hat. Höhere Ansagen zählen mehr Spielpunkte. Der höchste Gesamtstand nach vier Geben gewinnt.",
       "game_ui_rules": "Oben stehen Geben, Spielstände und Ansage. Zum Reizen nutzt du die Schaltflächen unter dem Tisch. Markierte Karten sind für die aktuelle Aktion zulässig. Wähle beim Tausch zuerst die erlaubten Karten zum Behalten und drücke dann die verlangte Karte. Beim Stechen sind nur zulässige Karten markiert. Der letzte Stich bleibt bis zum nächsten Ausspiel sichtbar.",
       "tutorial_strings": {
-        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "Wähle ein Spiel. Je nach Ansage behältst du deine Hand oder tauschst mit dem verdeckten Blinden. Bediene die angespielte Farbe. Hast du keine, musst du trumpfen, sofern du Trumpf hast. In einem normalen Spiel brauchst du mindestens 40 Kartenpunkte."
+        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "Wähle ein Spiel. Je nach Ansage behältst du deine Hand oder tauschst mit dem verdeckten Blinden. Bediene die angespielte Farbe. Hast du keine, musst du trumpfen, sofern du Trumpf hast. In einem normalen Spiel brauchst du mindestens 40 Kartenpunkte.",
+        "Choose a contract for the talon only if the hand can deliver it. The auction decides who takes the declarer's risk.": "Wählen Sie einen Vertrag für den Talon nur, wenn die Hand kann es liefern. Die Auktion entscheidet, wer das Risiko des Alleinstellers.",
+        "The first bidder passes after inspecting their cards. They do not take responsibility for the opening contract.": "Der erste Bieter geht nach der Prüfung seiner Karten. Sie übernehmen keine Verantwortung für den Eröffnungsvertrag.",
+        "The next bidder also declines. A pass leaves the opportunity to the remaining seats.": "Der nächste Bieter geht ebenfalls zurück. Ein Pass überlässt die Möglichkeit den verbleibenden Sitzen.",
+        "Another pass hands the decision on. Watch how the auction, rather than a card trick, determines the roles at the start.": "Ein anderer Pass übergibt die Entscheidung. Sehen Sie sich an, wie die Auktion, anstatt ein Kartentrick, die Rollen am Anfang bestimmt."
       },
       "client_strings": {
         "title": "Cego",
@@ -5322,7 +5326,11 @@
       "game_logic_rules": "Juegan cuatro personas durante cuatro manos, con un reparto por asiento. Hay 22 triunfos permanentes y ocho cartas por palo. Diez cartas quedan boca abajo en el talón. Se anuncian primero Ulti y después Solo, que admite un contra-Solo. Si no hay Solo, se puede anunciar Piccolo o Bettel antes de la subasta normal. La subasta comienza en Cego. Las pujas suben de una en una y el postor anterior puede igualar. Si nadie supera el Cego inicial, el primer jugador puede elegir Räuber. En los contratos de talón, conserva las cartas que correspondan antes de recogerlo. Algunas cartas bajas se muestran y no pueden ganar bazas. Algunos contratos exigen descartar un triunfo concreto. Sigue el palo de salida cuando sea posible; si no tienes, juega un triunfo si puedes. Gana el triunfo más alto o, si no se juega ninguno, la carta más alta del palo de salida. En un contrato normal, el declarante necesita 40 de los 79 puntos de cartas. El talón y los descartes solo puntúan para él si gana una baza. Ulti exige ganar la última baza con el triunfo 1. Piccolo exige exactamente una y Bettel, ninguna. En Räuber pierde quien captura más puntos. Los contratos más altos valen más en el marcador y gana el mayor total tras cuatro manos.",
       "game_ui_rules": "Consulta el reparto actual, la puntuación y el contrato en la parte superior. Utiliza los botones para pujar. Las cartas resaltadas son válidas en el paso actual. En el intercambio, conserva las que permite el contrato y realiza el descarte indicado. Solo se resaltan las jugadas legales. La baza anterior queda a la vista hasta la siguiente salida.",
       "tutorial_strings": {
-        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "Elige un contrato y juega con tus cartas originales o intercámbialas con el talón oculto, según corresponda. Sigue el palo de salida. Si no tienes ese palo, juega triunfo cuando puedas. En un contrato normal necesitas al menos 40 puntos de cartas."
+        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "Elige un contrato y juega con tus cartas originales o intercámbialas con el talón oculto, según corresponda. Sigue el palo de salida. Si no tienes ese palo, juega triunfo cuando puedas. En un contrato normal necesitas al menos 40 puntos de cartas.",
+        "Choose a contract for the talon only if the hand can deliver it. The auction decides who takes the declarer's risk.": "Elija un contrato para la garra sólo si la mano puede entregarlo. La subasta decide quién se lleva el riesgo del declarante.",
+        "The first bidder passes after inspecting their cards. They do not take responsibility for the opening contract.": "El primer postor pasa después de inspeccionar sus tarjetas. No se hace responsable del contrato de apertura.",
+        "The next bidder also declines. A pass leaves the opportunity to the remaining seats.": "El siguiente postor también declina. Un pase deja la oportunidad a los asientos restantes.",
+        "Another pass hands the decision on. Watch how the auction, rather than a card trick, determines the roles at the start.": "Otro pasa las manos de la decisión. Mira cómo la subasta, en lugar de un truco de cartas, determina los papeles al principio."
       },
       "client_strings": {
         "title": "Cego",
@@ -5414,7 +5422,11 @@
       "game_logic_rules": "Quatre personnes jouent quatre donnes, avec une donne par siège. Le jeu comporte 22 atouts permanents et huit cartes par couleur. Dix cartes forment le talon caché. On annonce d’abord Ulti, puis Solo, auquel on peut opposer un contre-Solo. Sans Solo, Piccolo ou Bettel peuvent précéder les enchères ordinaires. Celles-ci commencent à Cego et montent d’un cran à la fois. Le preneur en tête peut tenir au même niveau. Si personne ne surenchérit au Cego initial, le premier joueur peut choisir Räuber. Dans les contrats au talon, gardez les cartes autorisées avant de relever le talon. Certains contrats exposent des cartes basses incapables de faire un pli ou imposent un écart d’atout précis. Fournissez dans la couleur demandée si possible; à défaut, coupez si vous avez un atout. Le plus fort atout remporte le pli, sinon la carte la plus forte de la couleur demandée. Dans un contrat ordinaire, le preneur doit faire au moins un pli pour compter le talon et l’écart, et doit obtenir 40 des 79 points de cartes. Ulti exige le dernier pli avec l’atout 1. Piccolo exige exactement un pli et Bettel aucun. En Räuber, le plus haut total de points de cartes perd. Les contrats supérieurs valent davantage et le meilleur total après quatre donnes l’emporte.",
       "game_ui_rules": "Retrouvez la donne, les scores et le contrat en haut de la table. Utilisez les boutons pour les enchères. Les cartes mises en évidence sont autorisées à cette étape. Lors de l’échange, sélectionnez les cartes à garder puis effectuez l’écart demandé. Le dernier pli reste affiché jusqu’à la prochaine entame.",
       "tutorial_strings": {
-        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "Choisissez un contrat. Selon votre annonce, gardez votre main ou faites un échange avec le talon caché. Fournissez dans la couleur demandée. Si vous n’en avez plus, coupez si vous le pouvez. Un contrat ordinaire demande au moins 40 points de cartes."
+        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "Choisissez un contrat. Selon votre annonce, gardez votre main ou faites un échange avec le talon caché. Fournissez dans la couleur demandée. Si vous n’en avez plus, coupez si vous le pouvez. Un contrat ordinaire demande au moins 40 points de cartes.",
+        "Choose a contract for the talon only if the hand can deliver it. The auction decides who takes the declarer's risk.": "Choisissez un contrat pour le talon seulement si la main peut le livrer. L'enchère décide qui prend le risque du déclarant.",
+        "The first bidder passes after inspecting their cards. They do not take responsibility for the opening contract.": "Le premier soumissionnaire passe après avoir inspecté ses cartes et ne prend pas la responsabilité du contrat d'ouverture.",
+        "The next bidder also declines. A pass leaves the opportunity to the remaining seats.": "Le prochain soumissionnaire décline également. Un laissez-passer laisse la possibilité aux sièges restants.",
+        "Another pass hands the decision on. Watch how the auction, rather than a card trick, determines the roles at the start.": "Regardez comment l'enchère, plutôt qu'un tour de carte, détermine les rôles au début."
       },
       "client_strings": {
         "title": "Cego",
@@ -5506,7 +5518,11 @@
       "game_logic_rules": "Quatro pessoas jogam quatro mãos, com um distribuidor diferente em cada mão. Há 22 trunfos permanentes e oito cartas por naipe. Dez cartas ficam viradas para baixo no talão. Primeiro pode-se anunciar Ulti, depois Solo, que pode receber um contra-Solo. Sem Solo, pode-se anunciar Piccolo ou Bettel antes dos lances comuns. Esses lances começam em Cego, sobem uma etapa por vez e o jogador na frente pode igualá-los. Se ninguém superar o Cego inicial, quem abriu pode escolher Räuber. Nos contratos de talão, separe primeiro as cartas que pode manter. Alguns contratos exigem expor cartas baixas que não ganham vazas ou descartar um trunfo determinado. Siga o naipe inicial se puder. Se não tiver o naipe, jogue um trunfo quando possível. Vence o maior trunfo, ou a maior carta do naipe inicial se ninguém jogar trunfo. Em um contrato comum, o declarante precisa de 40 dos 79 pontos de cartas. O talão e os descartes só contam para ele se ganhar uma vaza. Ulti exige a última vaza com o trunfo 1. Piccolo exige exatamente uma e Bettel nenhuma. No Räuber perde quem captura mais pontos de cartas. Contratos mais altos valem mais e vence o maior total em quatro mãos.",
       "game_ui_rules": "Veja no alto a mão atual, os placares e o contrato. Use os botões para dar lances. Cartas destacadas são válidas na etapa atual. Durante a troca, selecione as cartas permitidas e descarte conforme o contrato. Na vaza, só as jogadas legais ficam destacadas. A vaza anterior permanece visível até a próxima saída.",
       "tutorial_strings": {
-        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "Escolha um contrato. Conforme o lance, jogue com a mão original ou troque cartas com o talão escondido. Siga o naipe da primeira carta. Se não tiver esse naipe, jogue um trunfo quando possível. Em um contrato comum, você precisa de pelo menos 40 pontos de cartas."
+        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "Escolha um contrato. Conforme o lance, jogue com a mão original ou troque cartas com o talão escondido. Siga o naipe da primeira carta. Se não tiver esse naipe, jogue um trunfo quando possível. Em um contrato comum, você precisa de pelo menos 40 pontos de cartas.",
+        "Choose a contract for the talon only if the hand can deliver it. The auction decides who takes the declarer's risk.": "Escolha um contrato para a garra só se a mão puder entregá-lo. O leilão decide quem assume o risco do declarante.",
+        "The first bidder passes after inspecting their cards. They do not take responsibility for the opening contract.": "O primeiro licitante passa depois de inspecionar os seus cartões. Eles não assumem a responsabilidade pelo contrato de abertura.",
+        "The next bidder also declines. A pass leaves the opportunity to the remaining seats.": "O próximo lance também declina. Um passe deixa a oportunidade para os restantes lugares.",
+        "Another pass hands the decision on. Watch how the auction, rather than a card trick, determines the roles at the start.": "Outro passe mãos a decisão em. Assista como o leilão, em vez de um truque de cartão, determina os papéis no início."
       },
       "client_strings": {
         "title": "Cego",
@@ -5598,7 +5614,11 @@
       "game_logic_rules": "四人共打四局，每人发牌一次。全副牌有22张固定将牌及每个花色各八张牌。十张牌面朝下构成底牌。先询问是否叫乌尔蒂，再询问独打。有人叫独打时可以反独打。无人独打时可在普通叫牌前叫一墩或零墩。普通叫牌由塞戈开始，每次只升一级，当前叫家可以同级跟叫。首叫无人争叫时，首家可改打拉乌伯。使用底牌的定约要求先保留指定牌，然后拿取底牌。有的定约要亮出不能赢墩的低牌，或指定弃掉一张将牌。能跟首出花色必须跟；不能跟而手中有将牌则必须出将。最大的将牌赢墩；无将牌则首出花色最大的牌赢墩。普通定约须拿到79分中的至少40分，且庄家须赢至少一墩才可计入底牌及弃牌。乌尔蒂要求以1号将赢最后一墩，一墩定约须恰好赢一墩，零墩不能赢墩。拉乌伯中牌点最高者输。较高级的定约得分权重较高，四局后总分最高者胜。",
       "game_ui_rules": "顶部显示局数、比分和定约。使用按钮参与叫牌。高亮牌可在当前步骤操作。交换底牌时，先按定约选择保留牌，再按要求弃牌。出牌时只高亮合法牌。上一墩会显示到下一次首出。",
       "tutorial_strings": {
-        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "选择定约，保留原手牌或和暗底牌交换。能跟首出花色必须跟。不能跟且有将牌必须出将。普通定约至少需要40牌点。"
+        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "选择定约，保留原手牌或和暗底牌交换。能跟首出花色必须跟。不能跟且有将牌必须出将。普通定约至少需要40牌点。",
+        "Choose a contract for the talon only if the hand can deliver it. The auction decides who takes the declarer's risk.": "只有在手能交付的情况下才能选择铁链合同。 拍卖决定谁承担宣告者的风险。",
+        "The first bidder passes after inspecting their cards. They do not take responsibility for the opening contract.": "第一投标人在检查其卡片后通过,不负责开标合同。",
+        "The next bidder also declines. A pass leaves the opportunity to the remaining seats.": "下一个投标者也下降,一个通行证让剩余席位有机会。",
+        "Another pass hands the decision on. Watch how the auction, rather than a card trick, determines the roles at the start.": "另一个人将决定交给其他人。 注意拍卖, 而不是玩牌, 如何决定一开始的角色 。"
       },
       "client_strings": {
         "title": "塞戈",
@@ -5690,7 +5710,11 @@
       "game_logic_rules": "चार खिलाड़ी चार बाज़ियाँ खेलते हैं और हर खिलाड़ी एक बार पत्ते बाँटता है। गड्डी में 22 स्थायी तुरुप और हर रंग के आठ पत्ते हैं। दस पत्ते बीच में उलटे रहते हैं। पहले उल्टी और फिर सोलो की बोली होती है। सोलो को काउंटर-सोलो से चुनौती दी जा सकती है। सोलो न हो तो सामान्य बोली से पहले पिकोलो या बेटेल चुना जा सकता है। सामान्य बोली सेगो से शुरू होती है। एक बार में एक स्तर बढ़ाएँ, या मौजूदा बोली को बराबर करें। यदि शुरुआती सेगो को कोई चुनौती न दे तो पहला खिलाड़ी रॉएबर चुन सकता है। छिपी गड्डी उठाने के पहले अनुबंध के मुताबिक पत्ते रखें। कुछ अनुबंधों में ऐसे छोटे पत्ते दिखाए जाते हैं जो चाल नहीं जीत सकते, या खास तुरुप छोड़ना पड़ता है। पहला रंग हो तो उसी रंग का पत्ता दें। वह रंग न हो तो तुरुप दें, यदि आपके पास है। सबसे बड़ा तुरुप जीतता है, वरना पहले रंग का सबसे बड़ा पत्ता। सामान्य अनुबंध में 79 में से 40 अंक चाहिए। छिपी गड्डी और छोड़े हुए पत्ते तभी गिने जाते हैं जब बोली लगाने वाला एक चाल जीते। उल्टी में तुरुप 1 से अंतिम चाल, पिकोलो में ठीक एक चाल और बेटेल में कोई चाल नहीं जीतनी है। रॉएबर में सबसे अधिक पत्ता अंक लेने वाला हारता है। ऊँचे अनुबंध अधिक अंक देते हैं। चार बाज़ियों का सबसे बड़ा कुल जीतता है।",
       "game_ui_rules": "ऊपर बाज़ी, अंक और अनुबंध हैं। बोली के लिए बटन दबाएँ। चमकते पत्ते मौजूदा कदम पर मान्य हैं। अदला-बदली के समय पहले रखने वाले पत्ते चुनें और फिर तय पत्ता छोड़ें। पिछली चाल अगली पहली चाल तक दिखाई देती है।",
       "tutorial_strings": {
-        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "अनुबंध चुनें। उसके अनुसार मूल हाथ से खेलें या छिपी गड्डी से पत्ते बदलें। पहला रंग हो तो उसी रंग का पत्ता दें। वह रंग न हो और तुरुप हो तो तुरुप दें। सामान्य अनुबंध के लिए कम से कम 40 पत्ता अंक चाहिए।"
+        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "अनुबंध चुनें। उसके अनुसार मूल हाथ से खेलें या छिपी गड्डी से पत्ते बदलें। पहला रंग हो तो उसी रंग का पत्ता दें। वह रंग न हो और तुरुप हो तो तुरुप दें। सामान्य अनुबंध के लिए कम से कम 40 पत्ता अंक चाहिए।",
+        "Choose a contract for the talon only if the hand can deliver it. The auction decides who takes the declarer's risk.": ". वरके जोखिम लेता है जो .",
+        "The first bidder passes after inspecting their cards. They do not take responsibility for the opening contract.": "पहला कथनी से उनके कार्ड का निरीक्षण करने के बाद जाता है ।",
+        "The next bidder also declines. A pass leaves the opportunity to the remaining seats.": "अगले उपदेश देने से भी देर हो जाती है ।",
+        "Another pass hands the decision on. Watch how the auction, rather than a card trick, determines the roles at the start.": "एक और फैसला आगे बढ़ता है ।"
       },
       "client_strings": {
         "title": "सेगो",
@@ -5782,7 +5806,11 @@
       "game_logic_rules": "يلعب أربعة أشخاص أربع توزيعات، بحيث يوزع كل لاعب مرة واحدة. تضم الرزمة 22 ورقة رابحة دائمة وثماني ورقات من كل فئة. توضع عشر ورقات مقلوبة في الوسط. تعرض مزايدة أولتي أولاً، ثم سولو التي يمكن تحديها بمضاد سولو. إن لم يعلن أحد سولو، يمكن إعلان بيكولو أو بيتل قبل بدء المزايدة العادية. تبدأ المزايدة العادية بسيغو. ترتفع المزايدات درجة درجة، ولصاحب المزايدة الحالية أن يعادلها. إذا لم يتحد أحد سيغو الأولى، يجوز للاعب الأول اختيار رويبر. في عقود الرزمة، احتفظ بالأوراق المحددة قبل أخذ الرزمة المخفية. بعض العقود تفرض كشف أوراق منخفضة لا تفوز باللَمّة أو طرح ورقة رابحة محددة. اتبع فئة الورقة الأولى إن أمكن، وإلا فالعب ورقة رابحة إن كانت لديك. تفوز أعلى ورقة رابحة، وإلا فأعلى ورقة في فئة البداية. يحتاج المعلن في العقد العادي إلى 40 من أصل 79 نقطة ورق، ولا تحتسب الرزمة والطرح له إلا إذا فاز بلمّة. تتطلب أولتي اللمّة الأخيرة بالورقة الرابحة 1، وبيكولو لمّة واحدة، وبيتل عدم الفوز بأي لمّة. في رويبر يخسر من جمع أكثر نقاط الورق. العقود الأعلى تساوي نقاط لعب أكثر، ويفوز أعلى مجموع بعد أربع توزيعات.",
       "game_ui_rules": "تظهر التوزيعة والنتائج والعقد أعلى الطاولة. استخدم الأزرار للمزايدة. تشير الإضاءة إلى الأوراق المسموح بها في الخطوة الحالية. عند التبادل اختر أولاً أوراق الاحتفاظ ثم اطرح الورقة المطلوبة. تبقى اللمّة السابقة ظاهرة حتى تبدأ التالية.",
       "tutorial_strings": {
-        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "اختر عقداً. العب بأوراقك الأصلية أو استبدلها مع الرزمة المخفية حسب العقد. اتبع فئة البداية. إن لم تكن لديك تلك الفئة، فالعب ورقة رابحة إن أمكن. يتطلب العقد العادي 40 نقطة ورق على الأقل."
+        "Choose a contract, then either keep your original hand or exchange cards with the hidden talon. Follow the led suit. If you have none, you must play a trump when possible. Win at least 40 card points in a standard contract.": "اختر عقداً. العب بأوراقك الأصلية أو استبدلها مع الرزمة المخفية حسب العقد. اتبع فئة البداية. إن لم تكن لديك تلك الفئة، فالعب ورقة رابحة إن أمكن. يتطلب العقد العادي 40 نقطة ورق على الأقل.",
+        "Choose a contract for the talon only if the hand can deliver it. The auction decides who takes the declarer's risk.": "اختر عقدًا لـ talon فقط إذا كانت اليد قادرة على تسليمه. يحدد المزاد من يتحمل مخاطر المعلن.",
+        "The first bidder passes after inspecting their cards. They do not take responsibility for the opening contract.": "يمر أول مزايد بعد فحص بطاقاتهم. لا يتحملون مسؤولية عقد الافتتاح.",
+        "The next bidder also declines. A pass leaves the opportunity to the remaining seats.": "المزايد التالي أيضاً يتنازل. تمريرة يترك الفرصة للمقاعد المتبقية.",
+        "Another pass hands the decision on. Watch how the auction, rather than a card trick, determines the roles at the start.": "تمرير آخر يسلم القرار. شاهد كيف يحدد المزاد ، بدلاً من خدعة البطاقة ، الأدوار في البداية."
       },
       "client_strings": {
         "title": "سيغو",
@@ -5868,5 +5896,30 @@
         "open_card": "{card}، مكشوفة"
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Choose a contract for the talon only if the hand can deliver it. The auction decides who takes the declarer's risk."
+      },
+      {
+        "text": "The first bidder passes after inspecting their cards. They do not take responsibility for the opening contract.",
+        "move": {
+          "bid": "pass"
+        }
+      },
+      {
+        "text": "The next bidder also declines. A pass leaves the opportunity to the remaining seats.",
+        "move": {
+          "bid": "pass"
+        }
+      },
+      {
+        "text": "Another pass hands the decision on. Watch how the auction, rather than a card trick, determines the roles at the start.",
+        "move": {
+          "bid": "pass"
+        }
+      }
+    ]
   }
 }

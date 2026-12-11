@@ -2412,7 +2412,11 @@
       "game_ui_rules": "Cuando tu nombre aparezca arriba, toca una de las dos tarjetas para registrar tu voto secreto. El tablero indica cuántas personas han votado y quién sumó un punto en la ronda anterior. Si compartís un dispositivo, pásalo a la persona cuyo nombre aparezca arriba después de votar.",
       "tutorial_strings": {
         "Everyone secretly picks an option each round; the players in the smaller group are the odd ones out and score.": "Cada ronda todos eligen una opción en secreto; los del grupo más pequeño son los raros y puntúan.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Choose a side in secret. Here the smaller group wants to be in the minority.": "Escoge un lado en secreto. Aquí el grupo más pequeño quiere estar en la minoría.",
+        "A dog. The first vote picks one option while the other votes are still hidden.": "Un perro. La primera votación elige una opción mientras que las otras votaciones siguen ocultas.",
+        "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "Un perro. El segundo votante elige el mismo lado. Compartir una elección puede hacer más difícil anotar.",
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Un perro. El voto restante revela cómo los grupos se dividen. Elegir una respuesta popular es arriesgado en este juego."
       },
       "client_strings": {
         "answers_title": "Respuestas",
@@ -2481,7 +2485,11 @@
       "game_ui_rules": "Quand votre nom apparaît en haut, touchez l’une des deux cartes pour valider votre vote secret. Le plateau indique le nombre de votants et qui a marqué un point lors de la dernière manche. Sur un appareil partagé, passez-le à la personne indiquée en haut après avoir voté.",
       "tutorial_strings": {
         "Everyone secretly picks an option each round; the players in the smaller group are the odd ones out and score.": "À chaque manche, chacun choisit une option en secret ; les joueurs du plus petit groupe sont les originaux et marquent.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Choose a side in secret. Here the smaller group wants to be in the minority.": "Choisissez un côté en secret. Ici, le groupe plus petit veut être dans la minorité.",
+        "A dog. The first vote picks one option while the other votes are still hidden.": "Un chien. Le premier vote choisit une option alors que les autres votes sont encore cachés.",
+        "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "Un chien. Le deuxième électeur choisit le même côté. Partager un choix peut rendre le score plus difficile.",
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Un chien. Le vote restant révèle comment les groupes se sont séparés. Choisir une réponse populaire est risqué dans ce jeu."
       },
       "client_strings": {
         "answers_title": "Réponses",
@@ -2550,7 +2558,11 @@
       "game_ui_rules": "Wenn dein Name oben erscheint, tippe auf eine der beiden Antwortkarten, um geheim abzustimmen. Das Brett zeigt, wie viele Personen abgestimmt haben und wer in der letzten Runde gepunktet hat. Reiche ein gemeinsam genutztes Gerät nach deiner Wahl an die oben genannte Person weiter.",
       "tutorial_strings": {
         "Everyone secretly picks an option each round; the players in the smaller group are the odd ones out and score.": "In jeder Runde wählt jeder heimlich eine Option; die Spieler der kleineren Gruppe sind die Außenseiter und punkten.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Choose a side in secret. Here the smaller group wants to be in the minority.": "Wählen Sie eine Seite im Verborgenen. Hier will die kleinere Gruppe in der Minderheit sein.",
+        "A dog. The first vote picks one option while the other votes are still hidden.": "Einen Hund. Die erste Abstimmung wählt eine Option, während die anderen Stimmen noch versteckt sind.",
+        "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "Einen Hund. Der zweite Wähler wählt die gleiche Seite. Eine Wahl zu teilen kann es schwieriger machen, zu punkten.",
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Einen Hund. Die verbleibende Abstimmung zeigt, wie die Gruppen sich teilen. Eine beliebte Antwort zu wählen, ist riskant in diesem Spiel."
       },
       "client_strings": {
         "answers_title": "Antworten",
@@ -2619,7 +2631,11 @@
       "game_ui_rules": "Quando seu nome aparecer no topo, toque em uma das duas cartas para registrar seu voto secreto. O tabuleiro mostra quantas pessoas votaram e quem marcou ponto na última rodada. Se estiverem compartilhando um dispositivo, passe-o para a pessoa indicada no topo depois de votar.",
       "tutorial_strings": {
         "Everyone secretly picks an option each round; the players in the smaller group are the odd ones out and score.": "Em cada ronda todos escolhem uma opção em segredo; os do grupo mais pequeno são os diferentes e pontuam.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Choose a side in secret. Here the smaller group wants to be in the minority.": "Escolha um lado em segredo. Aqui o grupo menor quer estar na minoria.",
+        "A dog. The first vote picks one option while the other votes are still hidden.": "Um cão. O primeiro voto escolhe uma opção enquanto os outros votos ainda estão escondidos.",
+        "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "Um cão. O segundo eleitor escolhe o mesmo lado. Compartilhar uma escolha pode tornar mais difícil anotar.",
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "Um cão. O restante da votação revela como os grupos se dividiram. Escolher uma resposta popular é arriscado neste jogo."
       },
       "client_strings": {
         "answers_title": "Respostas",
@@ -2688,7 +2704,11 @@
       "game_ui_rules": "你的名字出现在顶部时，点按两张答题卡中的一张以确认秘密投票。界面会显示已投票人数和上一轮得分者。如果共用设备，投完后请交给顶部显示的玩家。",
       "tutorial_strings": {
         "Everyone secretly picks an option each round; the players in the smaller group are the odd ones out and score.": "每轮每个人秘密选一个选项；属于少数一方的“怪人”得分。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Choose a side in secret. Here the smaller group wants to be in the minority.": "秘密选择一面。 在这里, 较小组想成为少数。",
+        "A dog. The first vote picks one option while the other votes are still hidden.": "狗. 第一票选择一种选择,而其他投票则仍然被隐藏。",
+        "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "狗. 第二名选民选择了同一一边。 分享一个选择会让得分更加困难。",
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "狗. 其余的选票显示这些团体是如何分裂的。 选择大众答案在这场比赛中是危险的。"
       },
       "client_strings": {
         "answers_title": "答案",
@@ -2757,7 +2777,11 @@
       "game_ui_rules": "जब आपका नाम ऊपर दिखे, तो गुप्त वोट पक्का करने के लिए दो जवाब कार्डों में से एक पर टैप करें। बोर्ड दिखाता है कि कितने खिलाड़ियों ने वोट दिया और पिछले दौर में किसे अंक मिला। एक ही डिवाइस पर खेल रहे हैं तो वोट देने के बाद उसे ऊपर नामित खिलाड़ी को दें।",
       "tutorial_strings": {
         "Everyone secretly picks an option each round; the players in the smaller group are the odd ones out and score.": "हर राउंड में सब गुप्त रूप से एक विकल्प चुनते हैं; छोटे समूह के खिलाड़ी अलग निकलते हैं और अंक पाते हैं।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Choose a side in secret. Here the smaller group wants to be in the minority.": "गुप्त में एक बाजू चुनें. यहाँ छोटे समूह को अल्पस्थान में होना चाहिए.",
+        "A dog. The first vote picks one option while the other votes are still hidden.": "कुत्ता. पहला वोट एक विकल्प चुनता है जब अन्य वोट अभी भी छुपा है.",
+        "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "कुत्ता. दूसरा वोटनेवाला एक ही पक्ष चुनता है. चुनाव को साझा करना अंक के लिए कठिन हो सकता है.",
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "कुत्ता. शेष वोट प्रकट करता है कि समूह कैसे विभाजित हो जाते हैं. इस खेल में एक लोकप्रिय जवाब चुनना जोखिम भरा है."
       },
       "client_strings": {
         "answers_title": "उत्तर",
@@ -2826,7 +2850,11 @@
       "game_ui_rules": "عندما يظهر اسمك في الأعلى، اضغط إحدى بطاقتَي الإجابة لتأكيد تصويتك السري. تعرض اللوحة عدد المصوّتين ومن كسب نقطة في الجولة السابقة. إذا كنتم تتشاركون جهازًا، فمرّره إلى اللاعب المذكور في الأعلى بعد التصويت.",
       "tutorial_strings": {
         "Everyone secretly picks an option each round; the players in the smaller group are the odd ones out and score.": "في كل جولة يختار الجميع خيارًا سرًا؛ ويكسب اللاعبون في المجموعة الأصغر نقاطًا لأنهم الاستثناء.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Choose a side in secret. Here the smaller group wants to be in the minority.": "اختر جانبًا في السر. هنا تريد المجموعة الأصغر أن تكون في الأقلية.",
+        "A dog. The first vote picks one option while the other votes are still hidden.": "كلب. يختار التصويت الأول خيارًا واحدًا بينما لا تزال الأصوات الأخرى مخفية.",
+        "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.": "كلب. الناخب الثاني يختار نفس الجانب. تقاسم الاختيار يمكن أن يجعل من الصعب تسجيل.",
+        "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.": "كلب. التصويت المتبقي يكشف كيف تنقسم المجموعات. اختيار إجابة شعبية أمر محفوف بالمخاطر في هذه اللعبة."
       },
       "client_strings": {
         "answers_title": "الإجابات",
@@ -2889,5 +2917,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-relative_insanity"
+  "game_addition_request_id_and_secret": "unpublished-example-relative_insanity",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Choose a side in secret. Here the smaller group wants to be in the minority."
+      },
+      {
+        "text": "A dog. The first vote picks one option while the other votes are still hidden.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "A dog. The second voter chooses the same side. Sharing a choice can make it harder to score.",
+        "move": {
+          "pick": 0
+        }
+      },
+      {
+        "text": "A dog. The remaining vote reveals how the groups split. Picking a popular answer is risky in this game.",
+        "move": {
+          "pick": 0
+        }
+      }
+    ]
+  }
 }

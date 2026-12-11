@@ -3675,7 +3675,10 @@
       "game_ui_rules": "المس ستة ألوان ثم اختر أرسل التخمين. يمكنك إزالة القطعة الأخيرة قبل الإرسال. في مكانها يحسب القطع الصحيحة في اللون والموقع. في مكان آخر يحسب الألوان الصحيحة في مواقع مختلفة. استخدم التخمينات السابقة والتخمينات التالية لمراجعة السجل.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "المس ستة ألوان ثم اختر أرسل التخمين. يمكنك إزالة القطعة الأخيرة قبل الإرسال. في مكانها يحسب القطع الصحيحة في اللون والموقع. في مكان آخر يحسب الألوان الصحيحة في مواقع مختلفة. استخدم التخمينات السابقة والتخمينات التالية لمراجعة السجل."
+        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "المس ستة ألوان ثم اختر أرسل التخمين. يمكنك إزالة القطعة الأخيرة قبل الإرسال. في مكانها يحسب القطع الصحيحة في اللون والموقع. في مكان آخر يحسب الألوان الصحيحة في مواقع مختلفة. استخدم التخمينات السابقة والتخمينات التالية لمراجعة السجل.",
+        "Discover all six secret pegs. Black feedback pegs mean exact positions and white pegs mean correct colors in the wrong places.": "اكتشاف جميع الأوتاد السرية الستة. تعني أوتاد التغذية المرتدة السوداء المواقف الدقيقة وتعني أوتاد بيضاء الألوان الصحيحة في الأماكن الخاطئة.",
+        "Player 1\nThe opening row earns four white pegs and no black pegs. Four colors belong in the code, but none are correctly placed yet.": "اللاعب 1\nالصف الافتتاحي يكسب أربعة أوتاد بيضاء ولا أوتاد سوداء. تنتمي أربعة ألوان إلى الكود ، لكن لا يتم وضع أي منها بشكل صحيح بعد.",
+        "Player 1\nThe new row earns six black pegs. Rearranging the matching colors and changing the others produces the exact code.": "اللاعب 1\nالصف الجديد يكسب ستة أوتاد سوداء. إعادة ترتيب الألوان المطابقة وتغيير الآخرين ينتج الكود الدقيق."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -3726,7 +3729,10 @@
       "game_ui_rules": "Tippe sechs Farben an und wähle Tipp senden. Vor dem Senden kannst du den letzten Stift entfernen. Am Platz zählt richtige Farben an der richtigen Stelle. Woanders zählt richtige Farben an einer anderen Stelle. Mit Frühere Versuche und Spätere Versuche blätterst du durch den Verlauf.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "Tippe sechs Farben an und wähle Tipp senden. Vor dem Senden kannst du den letzten Stift entfernen. Am Platz zählt richtige Farben an der richtigen Stelle. Woanders zählt richtige Farben an einer anderen Stelle. Mit Frühere Versuche und Spätere Versuche blätterst du durch den Verlauf."
+        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "Tippe sechs Farben an und wähle Tipp senden. Vor dem Senden kannst du den letzten Stift entfernen. Am Platz zählt richtige Farben an der richtigen Stelle. Woanders zählt richtige Farben an einer anderen Stelle. Mit Frühere Versuche und Spätere Versuche blätterst du durch den Verlauf.",
+        "Discover all six secret pegs. Black feedback pegs mean exact positions and white pegs mean correct colors in the wrong places.": "Entdecken Sie alle sechs geheimen Stifte. Schwarze Rückkopplung Stifte bedeuten genaue Positionen und weiße Stifte bedeuten korrekte Farben an den falschen Stellen.",
+        "Player 1\nThe opening row earns four white pegs and no black pegs. Four colors belong in the code, but none are correctly placed yet.": "Spieler 1\nDie Eröffnungsreihe verdient vier weiße und keine schwarzen Stifte. Vier Farben gehören in den Code, aber keine sind noch richtig platziert.",
+        "Player 1\nThe new row earns six black pegs. Rearranging the matching colors and changing the others produces the exact code.": "Spieler 1\nDie neue Reihe verdient sechs schwarze Stifte. Die passenden Farben neu zu ordnen und die anderen zu ändern, produziert den genauen Code."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -3777,7 +3783,10 @@
       "game_ui_rules": "Toca seis colores y pulsa Enviar intento. Quitar ficha elimina la última ficha antes de enviar. Exactos cuenta las fichas con el color y la posición correctos. En otro lugar cuenta los colores correctos en posiciones distintas. Usa Intentos anteriores e Intentos posteriores para revisar el historial.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "Toca seis colores y pulsa Enviar intento. Quitar ficha elimina la última ficha antes de enviar. Exactos cuenta las fichas con el color y la posición correctos. En otro lugar cuenta los colores correctos en posiciones distintas. Usa Intentos anteriores e Intentos posteriores para revisar el historial."
+        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "Toca seis colores y pulsa Enviar intento. Quitar ficha elimina la última ficha antes de enviar. Exactos cuenta las fichas con el color y la posición correctos. En otro lugar cuenta los colores correctos en posiciones distintas. Usa Intentos anteriores e Intentos posteriores para revisar el historial.",
+        "Discover all six secret pegs. Black feedback pegs mean exact positions and white pegs mean correct colors in the wrong places.": "Descubre las seis clavijas secretas. Las clavijas negras de retroalimentación significan posiciones exactas y las clavijas blancas significan colores correctos en los lugares equivocados.",
+        "Player 1\nThe opening row earns four white pegs and no black pegs. Four colors belong in the code, but none are correctly placed yet.": "Jugador 1\nLa fila de apertura gana cuatro clavijas blancas y ninguna clavijas negras. Cuatro colores pertenecen al código, pero ninguna se coloca correctamente todavía.",
+        "Player 1\nThe new row earns six black pegs. Rearranging the matching colors and changing the others produces the exact code.": "Jugador 1\nLa nueva fila gana seis clavijas negras. Reorganizando los colores coincidentes y cambiando los otros produce el código exacto."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -3828,7 +3837,10 @@
       "game_ui_rules": "Touchez six couleurs, puis validez l’essai. Vous pouvez retirer le dernier pion avant de valider. Bien placés compte les pions de la bonne couleur au bon endroit. Mal placés compte les bonnes couleurs au mauvais endroit. Les boutons Essais précédents et Essais suivants permettent de revoir les essais.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "Touchez six couleurs, puis validez l’essai. Vous pouvez retirer le dernier pion avant de valider. Bien placés compte les pions de la bonne couleur au bon endroit. Mal placés compte les bonnes couleurs au mauvais endroit. Les boutons Essais précédents et Essais suivants permettent de revoir les essais."
+        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "Touchez six couleurs, puis validez l’essai. Vous pouvez retirer le dernier pion avant de valider. Bien placés compte les pions de la bonne couleur au bon endroit. Mal placés compte les bonnes couleurs au mauvais endroit. Les boutons Essais précédents et Essais suivants permettent de revoir les essais.",
+        "Discover all six secret pegs. Black feedback pegs mean exact positions and white pegs mean correct colors in the wrong places.": "Découvrez les six points secrets. Les points noirs de rétroaction signifient des positions exactes et les points blancs signifient des couleurs correctes dans les mauvais endroits.",
+        "Player 1\nThe opening row earns four white pegs and no black pegs. Four colors belong in the code, but none are correctly placed yet.": "Joueur 1\nLa rangée d'ouverture gagne quatre pigs blancs et pas de pigs noirs. Quatre couleurs appartiennent au code, mais aucune n'est correctement placée.",
+        "Player 1\nThe new row earns six black pegs. Rearranging the matching colors and changing the others produces the exact code.": "Joueur 1\nLa nouvelle ligne gagne six picots noirs. Réorganiser les couleurs correspondantes et changer les autres produit le code exact."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -3879,7 +3891,10 @@
       "game_ui_rules": "छह रंग चुनें, फिर अनुमान भेजें दबाएँ। भेजने से पहले आखिरी गोटी हटा सकते हैं। सही जगह में रंग और स्थान दोनों सही हैं। दूसरी जगह में रंग सही है, पर स्थान अलग है। इतिहास देखने के लिए पहले के अनुमान और बाद के अनुमान चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "छह रंग चुनें, फिर अनुमान भेजें दबाएँ। भेजने से पहले आखिरी गोटी हटा सकते हैं। सही जगह में रंग और स्थान दोनों सही हैं। दूसरी जगह में रंग सही है, पर स्थान अलग है। इतिहास देखने के लिए पहले के अनुमान और बाद के अनुमान चुनें।"
+        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "छह रंग चुनें, फिर अनुमान भेजें दबाएँ। भेजने से पहले आखिरी गोटी हटा सकते हैं। सही जगह में रंग और स्थान दोनों सही हैं। दूसरी जगह में रंग सही है, पर स्थान अलग है। इतिहास देखने के लिए पहले के अनुमान और बाद के अनुमान चुनें।",
+        "Discover all six secret pegs. Black feedback pegs mean exact positions and white pegs mean correct colors in the wrong places.": "सभी छह गुप्त पिक का पता लगाएं। काले प्रतिक्रिया पिक सटीक स्थिति का मतलब है और सफेद पिक गलत स्थानों पर सही रंग का मतलब है।",
+        "Player 1\nThe opening row earns four white pegs and no black pegs. Four colors belong in the code, but none are correctly placed yet.": "खिलाड़ी 1\nखुलने की पंक्ति में चार सफेद पैक और कोई काला पैक नहीं मिलता है। कोड में चार रंग शामिल हैं, लेकिन अभी तक कोई भी सही ढंग से रखा नहीं गया है।",
+        "Player 1\nThe new row earns six black pegs. Rearranging the matching colors and changing the others produces the exact code.": "खिलाड़ी 1\nनई पंक्ति छह ब्लैक पिक जीतती है। फिट रंगों को फिर से व्यवस्थित करना और दूसरों को बदलना सटीक कोड उत्पन्न करता है।"
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -3930,7 +3945,10 @@
       "game_ui_rules": "Toque em seis cores e selecione Enviar tentativa. Antes de enviar, você pode remover o último pino. Exatos conta os pinos com a cor e a posição certas. Em outro lugar conta as cores certas em posições diferentes. Use Tentativas anteriores e Tentativas posteriores para rever o histórico.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "Toque em seis cores e selecione Enviar tentativa. Antes de enviar, você pode remover o último pino. Exatos conta os pinos com a cor e a posição certas. Em outro lugar conta as cores certas em posições diferentes. Use Tentativas anteriores e Tentativas posteriores para rever o histórico."
+        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "Toque em seis cores e selecione Enviar tentativa. Antes de enviar, você pode remover o último pino. Exatos conta os pinos com a cor e a posição certas. Em outro lugar conta as cores certas em posições diferentes. Use Tentativas anteriores e Tentativas posteriores para rever o histórico.",
+        "Discover all six secret pegs. Black feedback pegs mean exact positions and white pegs mean correct colors in the wrong places.": "Descubra todos os seis pinos secretos. Pinos de feedback pretos significam posições exatas e pinos brancos significam cores corretas nos lugares errados.",
+        "Player 1\nThe opening row earns four white pegs and no black pegs. Four colors belong in the code, but none are correctly placed yet.": "Jogador 1\nA linha de abertura ganha quatro pinos brancos e nenhum pino preto. Quatro cores pertencem ao código, mas nenhuma está corretamente colocada ainda.",
+        "Player 1\nThe new row earns six black pegs. Rearranging the matching colors and changing the others produces the exact code.": "Jogador 1\nA nova linha ganha seis pinos pretos. Rearranjar as cores correspondentes e mudar os outros produz o código exato."
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -3981,7 +3999,10 @@
       "game_ui_rules": "点选六次颜色，再选择“提交猜测”。提交前可撤销最后一枚棋子。“位置正确”表示颜色和位置都正确，“位置不同”表示颜色正确但位置不同。用“较早的猜测”和“较晚的猜测”查看历史。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "点选六次颜色，再选择“提交猜测”。提交前可撤销最后一枚棋子。“位置正确”表示颜色和位置都正确，“位置不同”表示颜色正确但位置不同。用“较早的猜测”和“较晚的猜测”查看历史。"
+        "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.": "点选六次颜色，再选择“提交猜测”。提交前可撤销最后一枚棋子。“位置正确”表示颜色和位置都正确，“位置不同”表示颜色正确但位置不同。用“较早的猜测”和“较晚的猜测”查看历史。",
+        "Discover all six secret pegs. Black feedback pegs mean exact positions and white pegs mean correct colors in the wrong places.": "发现全部六个秘密密格。 黑色反馈密格代表准确位置, 白色密格意味着错误位置的正确颜色 。",
+        "Player 1\nThe opening row earns four white pegs and no black pegs. Four colors belong in the code, but none are correctly placed yet.": "玩家 1\n开行的单行可挣得四个白色钉子, 但没有黑钉子。 四种颜色属于代码, 但还没有正确设置 。",
+        "Player 1\nThe new row earns six black pegs. Rearranging the matching colors and changing the others produces the exact code.": "玩家 1\n新行赚到6个黑钉。 重新排列匹配的颜色并更改其它颜色, 产生精确的代码 。"
       },
       "client_strings": {
         "color_names": "RBGYOPNK",
@@ -4026,5 +4047,39 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-ultimate_mastermind"
+  "game_addition_request_id_and_secret": "unpublished-example-ultimate_mastermind",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Discover all six secret pegs. Black feedback pegs mean exact positions and white pegs mean correct colors in the wrong places.",
+        "move": null
+      },
+      {
+        "text": "Player 1\nThe opening row earns four white pegs and no black pegs. Four colors belong in the code, but none are correctly placed yet.",
+        "move": {
+          "guess": [
+            4,
+            5,
+            3,
+            4,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "text": "Player 1\nThe new row earns six black pegs. Rearranging the matching colors and changing the others produces the exact code.",
+        "move": {
+          "guess": [
+            2,
+            0,
+            1,
+            1,
+            3,
+            4
+          ]
+        }
+      }
+    ]
+  }
 }

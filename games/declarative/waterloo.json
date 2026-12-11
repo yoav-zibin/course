@@ -2079,7 +2079,12 @@
       "game_ui_rules": "اختر وحدة مميزة ثم اضغط على الوجهة، أو اسحب الوحدة إليها. يشير الأخضر إلى الحركة والبرتقالي إلى الهجوم. تعرض كل وحدة حرف جيشها وقوتها. تميّز اللوحة آخر حركة وتعرض القوة المتبقية للجيشين.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Waterloo on a small board: step, attack and out-muscle your opponent.": "نسخة تكتيكية مبسطة من Waterloo بجيشين على رقعة صغيرة: تقدم وهاجم وتفوق على خصمك.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares.": "القضاء على الجيش المعارض أو إنهاء قدما في الحد العمل. وحدة القوة تقرر الاشتباكات للساحات المحتلة.",
+        "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "تقدم وحدة قوية من A5 إلى A4. هو الآن خطوة أقرب إلى الطعن في الملف.",
+        "The opponent answers from A1 to A2. Both sides are developing on the same route.": "المنافس يجيب من A1 إلى A2. كلا الجانبين يتطوران على نفس الطريق.",
+        "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "تقدم إلى A3. الوحدات الآن متجاورة ، مما يجعل الصدام ممكنًا في الخطوة التالية.",
+        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "هجوم من A2 إلى A3. تحقق من نتيجة مقارنة القوة قبل التخطيط للتقدم التالي."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2119,7 +2124,12 @@
       "game_ui_rules": "Wähle eine markierte Einheit und tippe auf ein Zielfeld oder ziehe die Einheit dorthin. Grün steht für einen Schritt. Orange steht für einen Angriff. Jede Einheit zeigt den Buchstaben ihrer Armee und ihre Stärke. Das Brett markiert den letzten Zug und zeigt die verbleibende Stärke beider Armeen.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Waterloo on a small board: step, attack and out-muscle your opponent.": "Eine vereinfachte Taktikversion von Waterloo mit zwei Armeen auf einem kleinen Brett: ziehen, angreifen und den Gegner überwältigen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares.": "Beseitigen Sie die gegnerische Armee oder beenden Sie vor der Aktionsgrenze. Einheit Stärken entscheiden über Zusammenstöße für besetzte Plätze.",
+        "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "Vorrücken einer starken Einheit von A5 auf A4. Es ist jetzt ein Schritt näher an der Datei anzufechten.",
+        "The opponent answers from A1 to A2. Both sides are developing on the same route.": "Der Gegner antwortet von A1 auf A2. Beide Seiten entwickeln sich auf der gleichen Route.",
+        "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "Vorwärts zur A3. Die Einheiten sind jetzt angrenzend, was einen Zusammenstoß im nächsten Zug möglich macht.",
+        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "Angriff von A2 in A3. Überprüfen Sie das Ergebnis des Stärkevergleichs, bevor Sie den nächsten Vorschuss planen."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2159,7 +2169,12 @@
       "game_ui_rules": "Elige una unidad resaltada y toca un destino, o arrastra la unidad hasta allí. El verde marca un movimiento. El naranja marca un ataque. Cada unidad muestra la letra de su ejército y su fuerza. El tablero marca el último movimiento y muestra la fuerza restante de ambos ejércitos.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Waterloo on a small board: step, attack and out-muscle your opponent.": "Una versión simplificada de Waterloo de tácticas entre dos ejércitos en un tablero pequeño: avanza, ataca y supera a tu oponente.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares.": "Elimina el ejército opuesto o termina adelante en el límite de acción. La fuerza de la unidad decide los enfrentamientos para las plazas ocupadas.",
+        "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "Avance una unidad fuerte de A5 a A4. Ahora es un paso más cerca de la impugnación del archivo.",
+        "The opponent answers from A1 to A2. Both sides are developing on the same route.": "Las respuestas del oponente de A1 a A2. Ambos lados se están desarrollando en la misma ruta.",
+        "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "Avance a A3. Las unidades ahora son adyacentes, haciendo posible un choque en el siguiente movimiento.",
+        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "Ataque de A2 a A3. Compruebe el resultado de la comparación de resistencia antes de planificar el siguiente avance."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2199,7 +2214,12 @@
       "game_ui_rules": "Sélectionnez une unité surlignée, puis touchez une case de destination, ou faites-y glisser l’unité. Le vert indique un déplacement. L’orange indique une attaque. Chaque unité affiche la lettre de son armée et sa force. Le plateau marque le dernier déplacement et affiche la force restante des deux armées.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Waterloo on a small board: step, attack and out-muscle your opponent.": "Une version simplifiée de Waterloo avec deux armées sur un petit plateau : avancez, attaquez et dominez votre adversaire.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares.": "Éliminer l'armée adverse ou terminer devant la limite d'action. Les forces de l'unité décident des affrontements pour les places occupées.",
+        "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "Avancez une unité solide de A5 à A4. C'est maintenant un pas plus près de contester le dossier.",
+        "The opponent answers from A1 to A2. Both sides are developing on the same route.": "Les réponses de l'adversaire de A1 à A2. Les deux côtés se développent sur la même route.",
+        "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "Avance vers l'A3. Les unités sont maintenant adjacentes, ce qui rend possible un choc sur le prochain mouvement.",
+        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "Attaque de A2 à A3. Vérifiez le résultat de la comparaison de la force avant de planifier la prochaine avance."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2239,7 +2259,12 @@
       "game_ui_rules": "चमकती टुकड़ी चुनकर फिर उसके गंतव्य पर टैप करें, या टुकड़ी को वहाँ खींचें। हरा निशान चाल का और नारंगी निशान हमले का है। हर टुकड़ी पर उसकी सेना का अक्षर और ताकत दिखती है। बोर्ड पिछली चाल और दोनों सेनाओं की बची ताकत दिखाता है।",
       "tutorial_strings": {
         "A simplified two-army tactics version of Waterloo on a small board: step, attack and out-muscle your opponent.": "Waterloo का छोटे बोर्ड पर दो सेनाओं वाला सरल रणनीतिक संस्करण: आगे बढ़ें, हमला करें और विरोधी को मात दें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares.": "विरोधी सेना को हटा दें या कार्रवाई सीमा पर आगे समाप्त हो जाएगा. इकाई शक्‍ति वर्ग के लिए संघर्ष का निर्णय करती है.",
+        "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "A5 से A4 तक एक मजबूत इकाई को उन्नत करता है. यह फ़ाइल को प्रतियोगिता में लाने के लिए अब एक कदम है.",
+        "The opponent answers from A1 to A2. Both sides are developing on the same route.": "विरोधी उत्तर A1 से A2 तक. दोनों पक्षों एक ही रास्ते पर बढ़ रहे हैं.",
+        "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "ए3 में पहले से ही। इकाइयों अब एक निकट है, और अगली चाल पर एक संघर्ष संभव कर रही है।",
+        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "A2 में से हमला. अगले पहले पहले योजना की तुलना में बल के परिणाम की जाँच करें."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2279,7 +2304,12 @@
       "game_ui_rules": "Selecione uma unidade destacada e toque no destino, ou arraste a unidade até lá. Verde indica um deslocamento. Laranja indica um ataque. Cada unidade mostra a letra do seu exército e sua força. O tabuleiro marca a última jogada e mostra a força restante dos dois exércitos.",
       "tutorial_strings": {
         "A simplified two-army tactics version of Waterloo on a small board: step, attack and out-muscle your opponent.": "Uma versão simplificada de Waterloo com dois exércitos num tabuleiro pequeno: avance, ataque e supere o adversário.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares.": "Eliminar o exército oposto ou terminar à frente no limite de ação. Forças da unidade decidir choques para quadrados ocupados.",
+        "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "Avance uma unidade forte de A5 para A4. Agora é um passo mais perto de contestar o arquivo.",
+        "The opponent answers from A1 to A2. Both sides are developing on the same route.": "O adversário responde de A1 a A2. Ambos os lados estão se desenvolvendo na mesma rota.",
+        "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "Avançar para A3. As unidades estão agora adjacentes, tornando possível um choque no próximo movimento.",
+        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "Ataque de A2 para A3. Verifique o resultado da comparação de força antes de planejar o próximo avanço."
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2319,7 +2349,12 @@
       "game_ui_rules": "选择高亮单位后点击目标格，也可直接拖动单位。绿色表示移动，橙色表示攻击。每个单位标有所属军队字母和战力。棋盘会标出上一步行动，并显示双方的剩余战力。",
       "tutorial_strings": {
         "A simplified two-army tactics version of Waterloo on a small board: step, attack and out-muscle your opponent.": "Waterloo的简化双军战术版，在小棋盘上前进、进攻并压倒对手。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares.": "部队实力决定了被占领广场的冲突。",
+        "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.": "将一个强大的单位从A5推进到A4, 更接近于对文件进行质疑。",
+        "The opponent answers from A1 to A2. Both sides are developing on the same route.": "对方从A1到A2的回答 双方都在同一条路上发展",
+        "Advance to A3. The units are now adjacent, making a clash possible on the next move.": "向A3部队前进,部队现在相邻,因此在下一步行动时有可能发生冲突。",
+        "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.": "从A2到A3攻击。 在计划下一个预发计划之前,先检查强度比较的结果。"
       },
       "client_strings": {
         "title": "Waterloo",
@@ -2353,5 +2388,40 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-waterloo"
+  "game_addition_request_id_and_secret": "unpublished-example-waterloo",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Eliminate the opposing army or finish ahead at the action limit. Unit strengths decide clashes for occupied squares."
+      },
+      {
+        "text": "Advance a strong unit from A5 to A4. It is now a step closer to contesting the file.",
+        "move": {
+          "from": 20,
+          "to": 15
+        }
+      },
+      {
+        "text": "The opponent answers from A1 to A2. Both sides are developing on the same route.",
+        "move": {
+          "from": 0,
+          "to": 5
+        }
+      },
+      {
+        "text": "Advance to A3. The units are now adjacent, making a clash possible on the next move.",
+        "move": {
+          "from": 15,
+          "to": 10
+        }
+      },
+      {
+        "text": "Attack from A2 into A3. Check the result of the strength comparison before planning the next advance.",
+        "move": {
+          "from": 5,
+          "to": 10
+        }
+      }
+    ]
+  }
 }

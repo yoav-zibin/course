@@ -1,0 +1,80 @@
+{
+  "game_id": "fd0d9e26-e912-4777-a13d-d03a30f7ab24",
+  "name": "Ingenious",
+  "server_code_sha256": "662b8280889ecad8128ac0855d19df25c6d270125b0f8be822e3f0642f257fdd",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Keep all six of your colour scores growing: at the end, scores are compared weakest colour first."
+      },
+      {
+        "text": "Your first tile must sit next to a matching printed corner symbol, and each corner can only open for one player. Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.",
+        "move": {
+          "t": 0,
+          "c1": 31,
+          "c2": 35
+        }
+      },
+      {
+        "text": "Each symbol scores the unbroken lines of its own colour running away from the tile's other half, in five directions; printed corner symbols count toward lines.",
+        "move": {
+          "t": 2,
+          "c1": 26,
+          "c2": 20
+        }
+      },
+      {
+        "text": "Reaching 18 in a colour earns an immediate bonus placement, but that colour never scores again.",
+        "move": {
+          "t": 5,
+          "c1": 25,
+          "c2": 19
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "الحفاظ على كل ستة من ألوان النتيجة تنمو: في نهاية المطاف، يتم مقارنة النتيجة أضعف اللون أولا.",
+      "Your first tile must sit next to a matching printed corner symbol, and each corner can only open for one player. Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "يجب أن يجلس الستار الأول بجانب رمز الزاوية المطبوعة ، ويمكن فتح كل زاوية للاعب واحد فقط. الحفاظ على كل ستة من ألوان النتيجة تنمو: في نهاية المطاف، يتم مقارنة النتيجة أضعف اللون أولا.",
+      "Each symbol scores the unbroken lines of its own colour running away from the tile's other half, in five directions; printed corner symbols count toward lines.": "كل رمز يسجل الخطوط غير المكسورة لونها الخاص يخرج بعيدا عن النصف الآخر من الشريط، في خمسة اتجاهات؛ والرموز الزاوية المطبوعة حساب نحو الخطوط.",
+      "Reaching 18 in a colour earns an immediate bonus placement, but that colour never scores again.": "إن الوصول إلى 18 في لون واحد يحصل على وضع مكافأة فوري ، لكن هذا اللون لا يعود أبداً."
+    },
+    "de": {
+      "Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "Halten Sie alle sechs Ihrer Farbenpunkte wachsen: am Ende werden die Punkte zuerst die schwachen Farben verglichen.",
+      "Your first tile must sit next to a matching printed corner symbol, and each corner can only open for one player. Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "Ihre erste Strecke muss neben einem angeschlagenen Ecke-Symbol sitzen, und jeder Ecke kann nur für einen Spieler geöffnet werden. Halten Sie alle sechs Ihrer Farbenpunkte wachsen: am Ende werden die Punkte zuerst die schwachen Farben verglichen.",
+      "Each symbol scores the unbroken lines of its own colour running away from the tile's other half, in five directions; printed corner symbols count toward lines.": "Jedes Symbol beurteilt die unbrechenden Linien seiner eigenen Farbe, die von der anderen Hälfte des Teils entfernt sind, in fünf Richtungen; gedruckte Ecksymbole zählen in Richtung Linien.",
+      "Reaching 18 in a colour earns an immediate bonus placement, but that colour never scores again.": "18 in einer Farbe gewinnt eine sofortige Bonusposition, aber diese Farbe scoren nie wieder."
+    },
+    "es": {
+      "Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "Mantenga sus seis puntuaciones de color creciendo: al final, las puntuaciones se comparan con el color más débil primero.",
+      "Your first tile must sit next to a matching printed corner symbol, and each corner can only open for one player. Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "Su primera hoja debe sentarse junto a un símbolo de esquina impreso, y cada esquina sólo puede abrirse para un jugador. Mantenga sus seis puntuaciones de color creciendo: al final, las puntuaciones se comparan con el color más débil primero.",
+      "Each symbol scores the unbroken lines of its own colour running away from the tile's other half, in five directions; printed corner symbols count toward lines.": "Cada símbolo ponga las líneas ininterrumpidas de su color que se alejan de la otra mitad de la tela, en cinco direcciones; los símbolos de esquina impresos cuentan hacia las líneas.",
+      "Reaching 18 in a colour earns an immediate bonus placement, but that colour never scores again.": "El alcance de 18 en un color gana una ubicación de bonificación inmediata, pero ese color nunca vuelve a marcar."
+    },
+    "fr": {
+      "Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "Gardez toutes les six notes de couleur croissantes : à la fin, les notes sont comparées avec la couleur la plus faible d'abord.",
+      "Your first tile must sit next to a matching printed corner symbol, and each corner can only open for one player. Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "Votre premier panier doit s'asseoir à côté d'un symbole de coin imprimé, et chaque coin ne peut être ouvert qu'à un seul joueur. Gardez toutes les six notes de couleur croissantes : à la fin, les notes sont comparées avec la couleur la plus faible d'abord.",
+      "Each symbol scores the unbroken lines of its own colour running away from the tile's other half, in five directions; printed corner symbols count toward lines.": "Chaque symbole score les lignes non brisées de sa propre couleur qui s'éloignent de l'autre moitié de la plaque, en cinq directions; les symboles de coin imprimés comptent vers les lignes.",
+      "Reaching 18 in a colour earns an immediate bonus placement, but that colour never scores again.": "Atteindre 18 dans une couleur gagne un placement de bonus immédiat, mais cette couleur ne fait plus jamais de scores."
+    },
+    "hi": {
+      "Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "अपने सभी छह रंग स्कोर बढ़ते रहें: अंत में, स्कोर सबसे कमजोर रंग की तुलना की जाती है।",
+      "Your first tile must sit next to a matching printed corner symbol, and each corner can only open for one player. Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "आपका पहला टाइल एक फिट मुद्रित कोने का प्रतीक के बगल में बैठना चाहिए, और प्रत्येक कोने केवल एक खिलाड़ी के लिए खुला हो सकता है। अपने सभी छह रंग स्कोर बढ़ते रहें: अंत में, स्कोर सबसे कमजोर रंग की तुलना की जाती है।",
+      "Each symbol scores the unbroken lines of its own colour running away from the tile's other half, in five directions; printed corner symbols count toward lines.": "प्रत्येक प्रतीक पांच दिशाओं में टाइल के दूसरे छमाही से दूर चलने वाले अपने स्वयं के रंग की अविनाशी लाइनों को स्कोर करता है; मुद्रित कोने के प्रतीक लाइनों की ओर गिनती करते हैं।",
+      "Reaching 18 in a colour earns an immediate bonus placement, but that colour never scores again.": "एक रंग में 18 तक पहुंचने के लिए एक तुरंत बोनस स्थान प्राप्त होता है, लेकिन यह रंग कभी फिर से स्कोर नहीं करता है।"
+    },
+    "pt": {
+      "Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "Mantenha todas as seis suas pontuações de cor crescendo: no final, as pontuações são comparadas com a cor mais fraca primeiro.",
+      "Your first tile must sit next to a matching printed corner symbol, and each corner can only open for one player. Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "Sua primeira fila deve sentar-se ao lado de um símbolo de ângulo impresso, e cada ângulo pode ser aberto apenas para um jogador. Mantenha todas as seis suas pontuações de cor crescendo: no final, as pontuações são comparadas com a cor mais fraca primeiro.",
+      "Each symbol scores the unbroken lines of its own colour running away from the tile's other half, in five directions; printed corner symbols count toward lines.": "Cada símbolo coloca as linhas ininterruptas de sua própria cor que se afastam da outra metade da tela, em cinco direções; os símbolos de canto impressos contam para as linhas.",
+      "Reaching 18 in a colour earns an immediate bonus placement, but that colour never scores again.": "Atingir 18 em uma cor ganha uma posição de bônus imediata, mas essa cor nunca ponta mais."
+    },
+    "zh": {
+      "Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "保持所有六种颜色分数的增长:最终,分数是比较最弱的颜色首先。",
+      "Your first tile must sit next to a matching printed corner symbol, and each corner can only open for one player. Keep all six of your colour scores growing: at the end, scores are compared weakest colour first.": "您的第一条绳子必须坐在相匹配的印刷角象征旁边,每个角只能为一个玩家打开。 保持所有六种颜色分数的增长:最终,分数是比较最弱的颜色首先。",
+      "Each symbol scores the unbroken lines of its own colour running away from the tile's other half, in five directions; printed corner symbols count toward lines.": "每个符号在五个方向上记录了其自己的颜色的无缝线,从字体的另一半分开,印刷的角形符号向线数。",
+      "Reaching 18 in a colour earns an immediate bonus placement, but that colour never scores again.": "到达18在一个颜色赢得了即时的奖金,但这个颜色永远不会再得分。"
+    }
+  }
+}

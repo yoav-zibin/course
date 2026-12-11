@@ -2411,7 +2411,10 @@
         "How to play": "كيفية اللعب",
         "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points.": "يختار المزارع زوجة وطفلًا وممرضة وغيرهم: اختر الشخصيات بالتناوب وأكمل عائلات كاملة لتنال نقاط مكافأة.",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "اللاعب 1 · 3. مشروع حرف بقيمة ثلاثة. قارن لونه وكذلك قيمته المطبوعة لأن جمع الأسرة يمكن أن يضيف مكافأة. P1 (أنت): 3.",
+        "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "اللاعب 2 · 3. ثلاثة أخرى لها نفس القيمة الفورية. اختيار لون بالفعل في مجموعتك يمكن أن يجعل هذا الاختيار أكثر قيمة في وقت لاحق. P2: 3.",
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "اللاعب 3 · 3. نتيجتك هي مجموع عناصرك مضافًا إليه 4 نقاط مكافأة عن كل لون تملكه كاملًا (3 عناصر)."
       },
       "client_strings": {
         "characters_title": "الشخصيات: خذ واحدة (الرقم = النقاط)",
@@ -2445,7 +2448,10 @@
         "How to play": "So wird gespielt",
         "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points.": "Der Bauer wählt eine Frau, ein Kind, eine Krankenschwester und mehr: Wähle reihum Figuren und vervollständige ganze Familien für Bonuspunkte.",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "Spieler 1 · 3. Entwirf einen dreiwertigen Charakter. Vergleiche seine Farbe sowie seinen gedruckten Wert, weil das Sammeln einer Familie einen Bonus hinzufügen kann. P1 (du): 3.",
+        "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "Spieler 2 · 3. Weitere drei haben den gleichen unmittelbaren Wert. Die Wahl einer Farbe bereits in Ihrer Sammlung kann diese Wahl später wertvoller machen. P2: 3.",
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Spieler 3 · 3. Deine Punktzahl ist die Summe deiner Gegenstände plus 4 Bonuspunkte für jede Farbe, die du vollständig besitzt (3 Gegenstände)."
       },
       "client_strings": {
         "characters_title": "Figuren: nimm eine (Zahl = Punkte)",
@@ -2479,7 +2485,10 @@
         "How to play": "Cómo jugar",
         "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points.": "El granjero elige esposa, hijo, enfermera y más: elige personajes por turnos y completa familias enteras para ganar bonificación.",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "Jugador 1 · 3. Borra un personaje que valga tres. Compara su color así como su valor impreso porque recolectar una familia puede agregar un bono. P1 (tú): 3.",
+        "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "Jugador 2 · 3. Otros tres tienen el mismo valor inmediato. Elegir un color ya en su colección puede hacer que esa elección sea más valiosa más tarde. P2: 3.",
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Jugador 3 · 3. Tu puntuación es la suma de tus objetos más 4 puntos de bonificación por cada color que tengas completo (3 objetos)."
       },
       "client_strings": {
         "characters_title": "Personajes: toma uno (número = puntos)",
@@ -2513,7 +2522,10 @@
         "How to play": "Comment jouer",
         "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points.": "Le fermier choisit une épouse, un enfant, une infirmière et plus : choisissez des personnages à tour de rôle et complétez des familles pour des points bonus.",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "Joueur 1 · 3. Dresser un personnage en valeur trois. Comparez sa couleur ainsi que sa valeur imprimée parce que la collecte d'une famille peut ajouter un bonus. P1 (vous) : 3.",
+        "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "Joueur 2 · 3. Trois autres ont la même valeur immédiate. Choisir une couleur déjà dans votre collection peut rendre ce choix plus précieux plus tard. P2 : 3.",
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Joueur 3 · 3. Votre score est le total de vos objets plus 4 points de bonus pour chaque couleur que vous possédez en entier (3 objets)."
       },
       "client_strings": {
         "characters_title": "Personnages : prenez-en un (nombre = points)",
@@ -2547,7 +2559,10 @@
         "How to play": "कैसे खेलें",
         "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points.": "किसान पत्नी, बच्चा, नर्स और बहुत कुछ चुनता है: बारी-बारी से पात्र चुनें और पूरे परिवार जोड़कर बोनस अंक पाएँ।",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "खिलाड़ी 1 · 3. इसके रंग और उसके मुद्रित मूल्य की तुलना करें क्योंकि परिवार को इकट्ठा करना एक बुआरस को जोड़ सकता है । P1 (आप): 3.",
+        "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "खिलाड़ी 2 · 3. एक और तीन के पास एक ही समान तुरन्त मूल्य है । P2: 3.",
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "खिलाड़ी 3 · 3. आपका स्कोर आपकी वस्तुओं का कुल है और हर पूरे रंग (3 वस्तुएँ) पर 4 बोनस अंक मिलते हैं।"
       },
       "client_strings": {
         "characters_title": "पात्र: एक लें (संख्या = अंक)",
@@ -2581,7 +2596,10 @@
         "How to play": "Como jogar",
         "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points.": "O fazendeiro escolhe uma esposa, um filho, uma enfermeira e mais: escolha personagens por turnos e complete famílias inteiras para ganhar bónus.",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "Jogador 1 · 3. Redigir um personagem que vale três. Compare a sua cor, bem como o seu valor impresso, porque coletar uma família pode adicionar um bônus. P1 (você): 3.",
+        "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "Jogador 2 · 3. Outros três têm o mesmo valor imediato. Escolher uma cor já em sua coleção pode fazer essa escolha mais valiosa mais tarde. P2: 3.",
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "Jogador 3 · 3. A sua pontuação é o total dos seus objetos mais 4 pontos de bónus por cada cor que tenha completa (3 objetos)."
       },
       "client_strings": {
         "characters_title": "Personagens: tome um (número = pontos)",
@@ -2615,7 +2633,10 @@
         "How to play": "玩法",
         "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points.": "农夫选妻子、孩子、护士等等：轮流挑选角色，凑齐整个家族可获得奖励分。",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.": "玩家 1 · 3. 起草一个值三元的字符。 比较它的颜色和印刷价值, 因为收集家庭可以增加奖金 。 P1（你）：3.",
+        "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.": "玩家 2 · 3. 其它三个具有相同的直接价值。 选择一个已经在收藏中的颜色可以让这个选择在稍后更有价值 。 P2：3.",
+        "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).": "玩家 3 · 3. 你的得分是你拿到的物品总分，再加上每集齐一种颜色（3件）的4分奖励。"
       },
       "client_strings": {
         "characters_title": "角色：拿一个（数字=分数）",
@@ -2641,5 +2662,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-the_farmer_in_the_dell"
+  "game_addition_request_id_and_secret": "unpublished-example-the_farmer_in_the_dell",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The farmer picks a wife, a child, a nurse and more: draft characters in turn and complete whole families for bonus points."
+      },
+      {
+        "text": "Player 1 · 3. Draft a character worth three. Compare its color as well as its printed value because collecting a family can add a bonus. P1 (you): 3.",
+        "move": {
+          "take": 3
+        }
+      },
+      {
+        "text": "Player 2 · 3. Another three has the same immediate value. Choosing a color already in your collection can make that choice more valuable later. P2: 3.",
+        "move": {
+          "take": 7
+        }
+      },
+      {
+        "text": "Player 3 · 3. Your score is the total of your items plus 4 bonus points for each colour you hold completely (3 items).",
+        "move": {
+          "take": 8
+        }
+      }
+    ]
+  }
 }

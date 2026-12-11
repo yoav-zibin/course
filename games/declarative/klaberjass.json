@@ -2058,7 +2058,11 @@
       "game_ui_rules": "اقبل نوع الورقة المكشوفة أو مرّر. بعد تمريرين، اختر نوعًا آخر أو مرّر. بعد التمرير الثالث، يجب على الموزّع الاختيار. العب ورقة مميّزة باللون الذهبي. تعرض الطاولة اللمّة الحالية والسابقة مع نقاطها والفائز بالتوزيعة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Only make trump if your hand can beat the other score, not just win tricks.": "لا تثبت الحكم إلا إذا كانت يدك قادرة على هزيمة نتيجة الخصم، لا مجرد الفوز بالأكلات."
+        "Only make trump if your hand can beat the other score, not just win tricks.": "لا تثبت الحكم إلا إذا كانت يدك قادرة على هزيمة نتيجة الخصم، لا مجرد الفوز بالأكلات.",
+        "Make trump only if you can outscore the other side with card points and declarations.": "جعل ترامب فقط إذا كنت يمكن أن تفوق الجانب الآخر مع بطاقات وتصريحات.",
+        "Player 1 · Accept ♣\nAccept clubs as trump. The player making this choice takes on the scoring obligation.": "اللاعب 1 · اقبل ♣\nتقبل الأندية كترامب. يأخذ اللاعب الذي يقوم بهذا الاختيار على التزام التسجيل.",
+        "Player 1 · Play J♦\nLead the jack of diamonds. A lead outside trump can probe the other hand.": "اللاعب 1 · العب J♦\nقيادة جاك الماس. يمكن لزعيم خارج ترامب أن يحقق في اليد الأخرى.",
+        "Player 2 · Play A♦\nAnswer with the ace of diamonds, which follows suit and can capture the jack's card points.": "اللاعب 2 · العب A♦\nالإجابة مع الآس من الماس، الذي يتبع الدعوى ويمكن التقاط نقاط بطاقة جاك."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -2106,7 +2110,11 @@
       "game_ui_rules": "Nimm die aufgedeckte Farbe an oder passe. Nach zweimaligem Passen kannst du eine andere Farbe wählen oder passen. Nach dem dritten Passen muss der Geber wählen. Spiele eine golden markierte Karte. Der Tisch zeigt den aktuellen Stich, den letzten Stich mit seinen Punkten und den Gewinner.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Only make trump if your hand can beat the other score, not just win tricks.": "Mache nur dann Trumpf, wenn deine Hand den gegnerischen Punktestand schlagen kann, nicht nur Stiche gewinnt."
+        "Only make trump if your hand can beat the other score, not just win tricks.": "Mache nur dann Trumpf, wenn deine Hand den gegnerischen Punktestand schlagen kann, nicht nur Stiche gewinnt.",
+        "Make trump only if you can outscore the other side with card points and declarations.": "Trumpf nur, wenn Sie die andere Seite mit Kartenpunkten und Erklärungen übertreffen können.",
+        "Player 1 · Accept ♣\nAccept clubs as trump. The player making this choice takes on the scoring obligation.": "Spieler 1 · ♣ annehmen\nAkzeptieren Sie Vereine als Trumpf. Der Spieler, der diese Wahl trifft, übernimmt die Scoring-Pflicht.",
+        "Player 1 · Play J♦\nLead the jack of diamonds. A lead outside trump can probe the other hand.": "Spieler 1 · J♦ spielen\nFühren Sie den Buben von Diamanten. Ein Blei außerhalb Trumpf kann die andere Hand zu prüfen.",
+        "Player 2 · Play A♦\nAnswer with the ace of diamonds, which follows suit and can capture the jack's card points.": "Spieler 2 · A♦ spielen\nAntwort mit dem Ass von Diamanten, die Farbe folgt und kann die Kartenpunkte des Jacks erfassen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -2154,7 +2162,11 @@
       "game_ui_rules": "Acepta el palo descubierto o pasa. Tras dos pases, elige otro palo o pasa; después del tercer pase, el repartidor debe elegir. Juega una carta resaltada en dorado. La mesa muestra la baza actual, la anterior con sus puntos y quién gana la mano.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Only make trump if your hand can beat the other score, not just win tricks.": "Solo fija triunfo si tu mano puede superar el marcador rival, no solo ganar bazas."
+        "Only make trump if your hand can beat the other score, not just win tricks.": "Solo fija triunfo si tu mano puede superar el marcador rival, no solo ganar bazas.",
+        "Make trump only if you can outscore the other side with card points and declarations.": "Hacer triunfo sólo si puedes superar el otro lado con puntos de tarjeta y declaraciones.",
+        "Player 1 · Accept ♣\nAccept clubs as trump. The player making this choice takes on the scoring obligation.": "Jugador 1 · Aceptar ♣\nAcepta los clubes como triunfo. El jugador que toma esta decisión asume la obligación de puntuación.",
+        "Player 1 · Play J♦\nLead the jack of diamonds. A lead outside trump can probe the other hand.": "Jugador 1 · Jugar J♦\nLidera la jota de diamantes. Un triunfo de plomo fuera puede sondear la otra mano.",
+        "Player 2 · Play A♦\nAnswer with the ace of diamonds, which follows suit and can capture the jack's card points.": "Jugador 2 · Jugar A♦\nContesta con el as de diamantes, que sigue el palo y puede capturar los puntos de la carta de la jota."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2202,7 +2214,11 @@
       "game_ui_rules": "Acceptez la couleur retournée ou passez. Après deux passes, choisissez une autre couleur ou passez ; après la troisième passe, le donneur doit choisir. Jouez une carte surlignée en doré. La table affiche le pli en cours, le précédent avec ses points et le vainqueur de la donne.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Only make trump if your hand can beat the other score, not just win tricks.": "Ne fixez l'atout que si votre main peut battre le score adverse, pas seulement gagner des levées."
+        "Only make trump if your hand can beat the other score, not just win tricks.": "Ne fixez l'atout que si votre main peut battre le score adverse, pas seulement gagner des levées.",
+        "Make trump only if you can outscore the other side with card points and declarations.": "Faites la prime seulement si vous pouvez surpasser l'autre côté avec les points de carte et les déclarations.",
+        "Player 1 · Accept ♣\nAccept clubs as trump. The player making this choice takes on the scoring obligation.": "Joueur 1 · Accepter ♣\nAccepter les clubs comme la prime. Le joueur faisant ce choix prend l'obligation de marquer.",
+        "Player 1 · Play J♦\nLead the jack of diamonds. A lead outside trump can probe the other hand.": "Joueur 1 · Jouer J♦\nDirigez le cric de diamants. Une avance extérieure peut sonder l'autre main.",
+        "Player 2 · Play A♦\nAnswer with the ace of diamonds, which follows suit and can capture the jack's card points.": "Joueur 2 · Jouer A♦\nRépondez avec l'as de diamants, qui suit la combinaison et peut capturer les points de carte du jack."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2250,7 +2266,11 @@
       "game_ui_rules": "खुले पत्ते का सूट स्वीकार करें या पास करें। दो पास के बाद दूसरा सूट चुनें या पास करें। तीसरे पास के बाद डीलर को चुनना होगा। सुनहरे निशान वाला पत्ता चलें। मेज़ पर मौजूदा चाल, पिछली चाल के अंक और इस बाज़ी का विजेता दिखते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Only make trump if your hand can beat the other score, not just win tricks.": "तुरुप तभी बनाएँ जब आपका हाथ केवल चालें नहीं, प्रतिद्वंद्वी के अंक भी हरा सके।"
+        "Only make trump if your hand can beat the other score, not just win tricks.": "तुरुप तभी बनाएँ जब आपका हाथ केवल चालें नहीं, प्रतिद्वंद्वी के अंक भी हरा सके।",
+        "Make trump only if you can outscore the other side with card points and declarations.": "केवल अगर आप कार्ड बिंदुओं और बयानों के साथ दूसरी तरफ स्कोर कर सकते हैं तो ट्रम्प करें।",
+        "Player 1 · Accept ♣\nAccept clubs as trump. The player making this choice takes on the scoring obligation.": "खिलाड़ी 1 · ♣ चुनें\nक्लबों को ट्रम्प के रूप में स्वीकार करें। जो खिलाड़ी इस विकल्प को बनाता है वह स्कोर करने के दायरे पर ले जाता है।",
+        "Player 1 · Play J♦\nLead the jack of diamonds. A lead outside trump can probe the other hand.": "खिलाड़ी 1 · J♦ खेलें\nडायमंड के जैक का नेतृत्व करें। ट्रम्प के बाहर एक नेता दूसरे हाथ की जांच कर सकता है।",
+        "Player 2 · Play A♦\nAnswer with the ace of diamonds, which follows suit and can capture the jack's card points.": "खिलाड़ी 2 · A♦ खेलें\nडायमंड के एसी के साथ जवाब दें, जो सूट का अनुसरण करता है और जैक के कार्ड बिंदुओं को पकड़ सकता है।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -2298,7 +2318,11 @@
       "game_ui_rules": "Aceite o naipe virado ou passe. Após dois passes, escolha outro naipe ou passe. Após o terceiro passe, o dador tem de escolher. Jogue uma carta realçada a dourado. A mesa mostra a vaza atual, a anterior com os seus pontos e quem ganhou a mão.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Only make trump if your hand can beat the other score, not just win tricks.": "Só fixe trunfo se a sua mão puder bater a pontuação rival, não apenas vencer vazas."
+        "Only make trump if your hand can beat the other score, not just win tricks.": "Só fixe trunfo se a sua mão puder bater a pontuação rival, não apenas vencer vazas.",
+        "Make trump only if you can outscore the other side with card points and declarations.": "Faça trunfo apenas se você puder superar o outro lado com pontos de cartão e declarações.",
+        "Player 1 · Accept ♣\nAccept clubs as trump. The player making this choice takes on the scoring obligation.": "Jogador 1 · Aceitar ♣\nAceite clubes como trunfo. O jogador que faz esta escolha assume a obrigação de pontuação.",
+        "Player 1 · Play J♦\nLead the jack of diamonds. A lead outside trump can probe the other hand.": "Jogador 1 · Jogar J♦\nDirija o valete de diamantes. Uma pista lá fora pode sondar a outra mão.",
+        "Player 2 · Play A♦\nAnswer with the ace of diamonds, which follows suit and can capture the jack's card points.": "Jogador 2 · Jogar A♦\nResponda com o ás de diamantes, que segue o traje e pode capturar os pontos do cartão do valete."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -2346,7 +2370,11 @@
       "game_ui_rules": "接受翻开的花色或跳过。两次跳过后，可以选择其他花色或再跳过。第三次跳过后，发牌者必须选定将牌。点选金色高亮的牌。牌桌显示当前一墩、上一墩及其得分，以及本局胜者。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Only make trump if your hand can beat the other score, not just win tricks.": "只有当你的牌能超过对方的分数时才定主牌,而不只是赢墩。"
+        "Only make trump if your hand can beat the other score, not just win tricks.": "只有当你的牌能超过对方的分数时才定主牌,而不只是赢墩。",
+        "Make trump only if you can outscore the other side with card points and declarations.": "只有用卡点和声明 才能超越对方才能取得胜利",
+        "Player 1 · Accept ♣\nAccept clubs as trump. The player making this choice takes on the scoring obligation.": "玩家 1 · 接受 ♣\n接受俱乐部为王牌。 选择此选项的玩家将承担评分义务 。",
+        "Player 1 · Play J♦\nLead the jack of diamonds. A lead outside trump can probe the other hand.": "玩家 1 · 打出 J♦\n领导钻石 J。外面的王牌可以探探另一只手",
+        "Player 2 · Play A♦\nAnswer with the ace of diamonds, which follows suit and can capture the jack's card points.": "玩家 2 · 打出 A♦\n回答钻石A,它会紧跟其后 并能够捕捉到杰克的卡点"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2388,5 +2416,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-klaberjass"
+  "game_addition_request_id_and_secret": "unpublished-example-klaberjass",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Make trump only if you can outscore the other side with card points and declarations.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Accept ♣\nAccept clubs as trump. The player making this choice takes on the scoring obligation.",
+        "move": {
+          "accept": true
+        }
+      },
+      {
+        "text": "Player 1 · Play J♦\nLead the jack of diamonds. A lead outside trump can probe the other hand.",
+        "move": {
+          "card": 20
+        }
+      },
+      {
+        "text": "Player 2 · Play A♦\nAnswer with the ace of diamonds, which follows suit and can capture the jack's card points.",
+        "move": {
+          "card": 23
+        }
+      }
+    ]
+  }
 }

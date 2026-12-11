@@ -979,7 +979,11 @@
       "game_ui_rules": "2 or 3 لاعبين يتعاونون ضد اللعبة. في دورك تختار إجراءً: هجوم (احتمال 70 بالمئة لكسب 2 تقدم وإلا 1)، أو رفع الدروع (+2 درع لهذه الجولة)، أو إصلاح (+1 صحة للفريق حتى 6). بعد أن يتصرف الجميع يضرب التهديد بضرر من 1 إلى 3 ناقص الدرع. يفوز الفريق معًا إذا بلغ التقدم 10 قبل نفاد صحة الفريق (6 عند البداية) أو مرور 8 جولات.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "نسخة تعاونية من XCOM: The Board Game: يهاجم الفريق كله ويدافع ويصلح ليهزموا التهديد معًا.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "يفوز الفريق معًا إذا بلغ التقدم 10 قبل نفاد صحة الفريق (6 عند البداية) أو مرور 8 جولات.",
+        "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "اللاعب 1 · هجوم. الهجوم لدفع الهدف المشترك. يفوز الفريق معًا ، لذلك يستفيد كلا اللاعبين من هذا التقدم.",
+        "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "اللاعب 2 · هجوم. هجوم مرة أخرى في حين أن الدفاعات لا تزال قادرة على تحمل التهديد التالي. استمرار الهجوم يجعل الدفاع في وقت لاحق أو إصلاح أكثر أهمية.",
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "اللاعب 1 · ارفع الدروع. 2 or 3 لاعبين يتعاونون ضد اللعبة."
       },
       "client_strings": {
         "act_attack": "هجوم",
@@ -1019,7 +1023,11 @@
       "game_ui_rules": "2 or 3 Spieler arbeiten gemeinsam gegen das Spiel. Wer am Zug ist, wählt eine Aktion: angreifen (70 Prozent für 2 Fortschritt, sonst 1), Schilde hochfahren (+2 Schild für diese Runde) oder reparieren (+1 Teamgesundheit, höchstens 6). Haben alle gehandelt, trifft die Bedrohung mit 1 bis 3 Schaden abzüglich des Schilds. Das Team gewinnt gemeinsam, wenn der Fortschritt 10 erreicht, bevor die Teamgesundheit (6 zu Beginn) aufgebraucht ist oder 8 Runden vergehen.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Eine kooperative Version von XCOM: The Board Game: Das ganze Team greift an, verteidigt und repariert, um die Bedrohung gemeinsam zu besiegen.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "Das Team gewinnt gemeinsam, wenn der Fortschritt 10 erreicht, bevor die Teamgesundheit (6 zu Beginn) aufgebraucht ist oder 8 Runden vergehen.",
+        "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "Spieler 1 · Angreifen. Angriff auf das gemeinsame Ziel. Das Team gewinnt zusammen, so dass beide Spieler profitieren von diesem Fortschritt.",
+        "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "Spieler 2 · Angreifen. Angriff wieder, während die Verteidigung kann immer noch der nächsten Bedrohung standhalten. Fortsetzung zu Angriff macht später Verteidigung oder Reparatur wichtiger.",
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Spieler 1 · Schilde hochfahren. 2 or 3 Spieler arbeiten gemeinsam gegen das Spiel."
       },
       "client_strings": {
         "act_attack": "Angreifen",
@@ -1059,7 +1067,11 @@
       "game_ui_rules": "2 or 3 jugadores cooperan contra el juego. En tu turno eliges una acción: atacar (70 por ciento de ganar 2 de progreso, si no 1), levantar escudos (+2 de escudo esta ronda) o reparar (+1 de salud del equipo, hasta 6). Cuando todos han actuado, la amenaza golpea con 1 a 3 de daño menos el escudo. El equipo gana junto si el progreso llega a 10 antes de que se agote la salud del equipo (6 al empezar) o pasen 8 rondas.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Una versión cooperativa de XCOM: The Board Game: todo el equipo ataca, defiende y repara para vencer juntos a la amenaza.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "El equipo gana junto si el progreso llega a 10 antes de que se agote la salud del equipo (6 al empezar) o pasen 8 rondas.",
+        "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "Jugador 1 · Atacar. Ataque para avanzar en el objetivo compartido. El equipo gana juntos, por lo que ambos jugadores se benefician de ese progreso.",
+        "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "Jugador 2 · Atacar. Ataque de nuevo mientras que las defensas todavía pueden resistir la siguiente amenaza. Continuar con el ataque hace más importante la defensa posterior o reparación.",
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Jugador 1 · Levantar escudos. 2 or 3 jugadores cooperan contra el juego."
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -1099,7 +1111,11 @@
       "game_ui_rules": "2 or 3 joueurs coopèrent contre le jeu. À votre tour, choisissez une action : attaquer (70 pour cent de gagner 2 de progression, sinon 1), lever les boucliers (+2 de bouclier pour cette manche) ou réparer (+1 de santé d'équipe, jusqu'à 6). Quand tous ont agi, la menace frappe de 1 à 3 dégâts moins le bouclier. L'équipe gagne ensemble si la progression atteint 10 avant que la santé de l'équipe (6 au départ) tombe à zéro ou que 8 manches passent.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Une version coopérative de XCOM: The Board Game : toute l'équipe attaque, défend et répare pour vaincre ensemble la menace.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "L'équipe gagne ensemble si la progression atteint 10 avant que la santé de l'équipe (6 au départ) tombe à zéro ou que 8 manches passent.",
+        "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "Joueur 1 · Attaquer. Attaque pour faire avancer l'objectif commun. L'équipe gagne ensemble, de sorte que les deux joueurs profitent de ce progrès.",
+        "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "Joueur 2 · Attaquer. Attaque encore alors que les défenses peuvent encore résister à la prochaine menace. Continuer à attaquer rend la défense ou la réparation ultérieure plus importante.",
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Joueur 1 · Lever les boucliers. 2 or 3 joueurs coopèrent contre le jeu."
       },
       "client_strings": {
         "act_attack": "Attaquer",
@@ -1139,7 +1155,11 @@
       "game_ui_rules": "2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं। अपनी बारी पर एक कार्रवाई चुनें: हमला (70 प्रतिशत संभावना से 2 प्रगति, नहीं तो 1), ढाल उठाएँ (इस राउंड के लिए +2 ढाल) या मरम्मत (टीम की सेहत +1, अधिकतम 6)। सबके कार्रवाई करने के बाद ख़तरा 1 से 3 नुक़सान में से ढाल घटाकर चोट करता है। अगर टीम की सेहत (शुरू में 6) ख़त्म होने या 8 राउंड बीतने से पहले प्रगति 10 तक पहुँचे तो टीम साथ जीतती है।",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "XCOM: The Board Game का सहयोगी संस्करण: पूरी टीम हमला, बचाव और मरम्मत करके मिलकर ख़तरे को हराती है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "अगर टीम की सेहत (शुरू में 6) ख़त्म होने या 8 राउंड बीतने से पहले प्रगति 10 तक पहुँचे तो टीम साथ जीतती है।",
+        "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "खिलाड़ी 1 · हमला करें. टीम एक साथ जीत लेती है, सो दोनों खिलाड़ियों को उस प्रगति से लाभ होता है ।",
+        "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "खिलाड़ी 2 · हमला करें. फिर से हमला करना और बचाव करना",
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "खिलाड़ी 1 · ढाल उठाएँ. 2 or 3 खिलाड़ी खेल के ख़िलाफ़ मिलकर खेलते हैं।"
       },
       "client_strings": {
         "act_attack": "हमला करें",
@@ -1179,7 +1199,11 @@
       "game_ui_rules": "2 or 3 jogadores cooperam contra o jogo. Na sua vez escolhe uma ação: atacar (70 por cento de ganhar 2 de progresso, senão 1), levantar escudos (+2 de escudo nesta ronda) ou reparar (+1 de saúde da equipa, até 6). Depois de todos agirem, a ameaça atinge com 1 a 3 de dano menos o escudo. A equipa ganha em conjunto se o progresso chegar a 10 antes de a saúde da equipa (6 no início) acabar ou de passarem 8 rondas.",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "Uma versão cooperativa de XCOM: The Board Game: toda a equipa ataca, defende e repara para vencer a ameaça em conjunto.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "A equipa ganha em conjunto se o progresso chegar a 10 antes de a saúde da equipa (6 no início) acabar ou de passarem 8 rondas.",
+        "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "Jogador 1 · Atacar. Ataque para avançar o objetivo compartilhado. A equipe ganha juntos, para que ambos os jogadores se beneficiem desse progresso.",
+        "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "Jogador 2 · Atacar. Ataque novamente enquanto as defesas ainda podem suportar a próxima ameaça. Continuar a atacar torna mais importante a defesa ou reparação posterior.",
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "Jogador 1 · Levantar escudos. 2 or 3 jogadores cooperam contra o jogo."
       },
       "client_strings": {
         "act_attack": "Atacar",
@@ -1219,7 +1243,11 @@
       "game_ui_rules": "2 or 3名玩家合作对抗游戏。轮到你时选择一个行动：进攻（70%几率获得2点进度，否则1点）、升起护盾（本轮+2护盾）或修复（团队生命+1，上限6）。所有玩家行动后，威胁造成1到3点伤害，减去护盾。如果进度在团队生命（开局6）耗尽或经过8轮之前达到10，团队共同获胜。",
       "tutorial_strings": {
         "A cooperative version of XCOM: The Board Game: the whole team attacks, defends and repairs to beat the threat together.": "XCOM: The Board Game的合作版：全队一起进攻、防守和修复，共同击败威胁。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass.": "如果进度在团队生命（开局6）耗尽或经过8轮之前达到10，团队共同获胜。",
+        "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.": "玩家 1 · 进攻. 球队一起赢,所以双方都从这一进展中受益。",
+        "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.": "玩家 2 · 进攻. 国防部队仍然能够承受下一个威胁时再次进攻。 继续进攻使得以后的防御或修复更加重要。",
+        "Player 1 · Raise shields. 2 or 3 players cooperate against the game.": "玩家 1 · 升起护盾. 2 or 3名玩家合作对抗游戏。"
       },
       "client_strings": {
         "act_attack": "进攻",
@@ -1253,5 +1281,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-xcom_the_board_game"
+  "game_addition_request_id_and_secret": "unpublished-example-xcom_the_board_game",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The team wins together if progress reaches 10 before team health (6 at the start) runs out or 8 rounds pass."
+      },
+      {
+        "text": "Player 1 · Attack. Attack to advance the shared objective. The team wins together, so both players benefit from that progress.",
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "text": "Player 2 · Attack. Attack again while the defenses can still withstand the next threat. Continuing to attack makes later defense or repair more important.",
+        "move": {
+          "attack": 1
+        }
+      },
+      {
+        "text": "Player 1 · Raise shields. 2 or 3 players cooperate against the game.",
+        "move": {
+          "defend": 1
+        }
+      }
+    ]
+  }
 }

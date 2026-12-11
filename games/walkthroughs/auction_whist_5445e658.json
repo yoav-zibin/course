@@ -1,0 +1,91 @@
+{
+  "game_id": "5445e658-3052-4e91-b273-6b7e713bce21",
+  "name": "Auction Whist",
+  "server_code_sha256": "0a6d45c5d705017446efc99b3b4e18f19e16c066b57a276d182fa1665cca9b6e",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Auction Whist: classic partnership whist with an auction. The highest bid names trump and must make its contract.",
+        "move": null
+      },
+      {
+        "text": "Player 1 bids three with hearts. The partnership is offering to take nine tricks, six plus the bid.",
+        "move": {
+          "bid": 3,
+          "trump": 2
+        }
+      },
+      {
+        "text": "Player 2 passes. An overbid would commit their partnership to winning a difficult contract.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 3 offers three with spades. The target stays at nine tricks, but spades outrank hearts in the auction.",
+        "move": {
+          "bid": 3,
+          "trump": 3
+        }
+      },
+      {
+        "text": "Player 4 raises to four with diamonds. Their partnership must now win ten tricks with diamonds as trump.",
+        "move": {
+          "bid": 4,
+          "trump": 1
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "zh": {
+      "Auction Whist: classic partnership whist with an auction. The highest bid names trump and must make its contract.": "竞叫惠斯特：带竞价的经典搭档惠斯特。最高叫牌决定主牌，且必须完成定约。",
+      "Player 1 bids three with hearts. The partnership is offering to take nine tricks, six plus the bid.": "玩家1出3票 心心出3票 合伙人提出玩九把戏",
+      "Player 2 passes. An overbid would commit their partnership to winning a difficult contract.": "超标会让合伙人 以赢得艰难的合同",
+      "Player 3 offers three with spades. The target stays at nine tricks, but spades outrank hearts in the auction.": "玩家 3 提供三个黑桃。 目标保持九把戏, 但黑桃在拍卖中排在心前。",
+      "Player 4 raises to four with diamonds. Their partnership must now win ten tricks with diamonds as trump.": "玩家四号加到四号加到钻石,他们的合伙人现在必须赢十把金刚石"
+    },
+    "ar": {
+      "Auction Whist: classic partnership whist with an auction. The highest bid names trump and must make its contract.": "ويست المزاد: ويست الشراكة الكلاسيكي مع مزاد. أعلى مزايدة تسمي الحكم ويجب أن تحقق عقدها.",
+      "Player 1 bids three with hearts. The partnership is offering to take nine tricks, six plus the bid.": "اللاعب 1 يقدم ثلاثة عروض مع القلوب. الشراكة تعرض أن تأخذ تسع حيل ، ستة بالإضافة إلى العرض.",
+      "Player 2 passes. An overbid would commit their partnership to winning a difficult contract.": "يمر اللاعب 2. سوف يلتزم المزايدة المفرطة بشراكتهم للفوز بعقد صعب.",
+      "Player 3 offers three with spades. The target stays at nine tricks, but spades outrank hearts in the auction.": "لاعب 3 يقدم ثلاثة مع البستوني. الهدف يبقى في تسع الحيل، ولكن البستوني تفوقت قلوب في المزاد.",
+      "Player 4 raises to four with diamonds. Their partnership must now win ten tricks with diamonds as trump.": "لاعب 4 يرفع إلى أربعة مع الماس. يجب أن تفوز شراكتهم الآن بعشرة حيل مع الماس كترامب."
+    },
+    "fr": {
+      "Auction Whist: classic partnership whist with an auction. The highest bid names trump and must make its contract.": "Whist aux Enchères : le whist classique en partenariat avec enchères. La plus haute enchère nomme l'atout et doit remplir son contrat.",
+      "Player 1 bids three with hearts. The partnership is offering to take nine tricks, six plus the bid.": "Le joueur 1 offre trois avec cœur. Le partenariat offre de prendre neuf tours, six plus l'offre.",
+      "Player 2 passes. An overbid would commit their partnership to winning a difficult contract.": "Un surenchérisseur engagerait son partenariat à gagner un contrat difficile.",
+      "Player 3 offers three with spades. The target stays at nine tricks, but spades outrank hearts in the auction.": "Le joueur 3 offre trois avec des piques. La cible reste à neuf tours, mais les piques ont dépassé les cœurs dans la vente aux enchères.",
+      "Player 4 raises to four with diamonds. Their partnership must now win ten tricks with diamonds as trump.": "Le joueur 4 monte à quatre avec des diamants. Leur partenariat doit maintenant gagner dix tours avec des diamants comme atout."
+    },
+    "hi": {
+      "Auction Whist: classic partnership whist with an auction. The highest bid names trump and must make its contract.": "नीलामी व्हिस्ट: नीलामी वाला क्लासिक साझेदारी व्हिस्ट। सबसे ऊँची बोली तुरुप तय करती है और उसे ठेका पूरा करना होगा।",
+      "Player 1 bids three with hearts. The partnership is offering to take nine tricks, six plus the bid.": "खिलाड़ी 1 दिल के साथ तीन का आदेश देता है. साझेदारी नौ चाल लेने के लिए प्रस्ताव है, छह प्लस आदेश.",
+      "Player 2 passes. An overbid would commit their partnership to winning a difficult contract.": "खिलाड़ी 2 चला जाता है. एक भारी अनुबंध जीतने के लिए उनके साझेदारी में प्रवेश करेगा.",
+      "Player 3 offers three with spades. The target stays at nine tricks, but spades outrank hearts in the auction.": "खिलाड़ी 3 हुकुम के साथ तीन प्रस्ताव देता है. लक्ष्य नौ चाल पर रहता है, लेकिन हुकुम के दिल को चित्र में दिखाने के लिए.",
+      "Player 4 raises to four with diamonds. Their partnership must now win ten tricks with diamonds as trump.": "खिलाड़ी 4 ईंट के साथ 4 तक उठता है. उनकी साझेदारी अब ईंट के साथ दस चाल को चलता है."
+    },
+    "pt": {
+      "Auction Whist: classic partnership whist with an auction. The highest bid names trump and must make its contract.": "Whist de Leilão: o whist clássico de parcerias com leilão. O maior lance nomeia o trunfo e deve cumprir o contrato.",
+      "Player 1 bids three with hearts. The partnership is offering to take nine tricks, six plus the bid.": "Jogador 1 oferece três com corações. A parceria está oferecendo para aceitar nove truques, seis mais a oferta.",
+      "Player 2 passes. An overbid would commit their partnership to winning a difficult contract.": "Jogador 2 passes. Um superobbed comprometeria sua parceria para ganhar um contrato difícil.",
+      "Player 3 offers three with spades. The target stays at nine tricks, but spades outrank hearts in the auction.": "O jogador 3 oferece três com espadas. O alvo fica em nove truques, mas espadas de nível superior corações no leilão.",
+      "Player 4 raises to four with diamonds. Their partnership must now win ten tricks with diamonds as trump.": "O jogador 4 eleva para quatro com diamantes. A parceria deles agora deve ganhar dez truques com diamantes como trunfo."
+    },
+    "de": {
+      "Auction Whist: classic partnership whist with an auction. The highest bid names trump and must make its contract.": "Auktions-Whist: klassisches Partner-Whist mit Auktion. Das höchste Gebot nennt Trumpf und muss seinen Kontrakt erfüllen.",
+      "Player 1 bids three with hearts. The partnership is offering to take nine tricks, six plus the bid.": "Spieler 1 bietet drei mit Herzen. Die Partnerschaft bietet neun Tricks, sechs plus das Gebot zu nehmen.",
+      "Player 2 passes. An overbid would commit their partnership to winning a difficult contract.": "Spieler 2 geht. Ein überbietete würde ihre Partnerschaft verpflichten, einen schwierigen Vertrag zu gewinnen.",
+      "Player 3 offers three with spades. The target stays at nine tricks, but spades outrank hearts in the auction.": "Spieler 3 bietet drei Pik-Treffer. Das Ziel bleibt bei neun Stichen, aber Pik-Treffer übertreffen die Herzen in der Auktion.",
+      "Player 4 raises to four with diamonds. Their partnership must now win ten tricks with diamonds as trump.": "Spieler 4 erhöht sich auf vier mit Diamanten. Ihre Partnerschaft muss nun zehn Tricks mit Diamanten als Trumpf gewinnen."
+    },
+    "es": {
+      "Auction Whist: classic partnership whist with an auction. The highest bid names trump and must make its contract.": "Whist de Subasta: el whist clásico por parejas con subasta. La puja más alta nombra el triunfo y debe cumplir su contrato.",
+      "Player 1 bids three with hearts. The partnership is offering to take nine tricks, six plus the bid.": "El jugador 1 ofrece tres con corazones, la asociación ofrece tomar nueve trucos, seis más la oferta.",
+      "Player 2 passes. An overbid would commit their partnership to winning a difficult contract.": "Jugador 2 pasa. Un overbid comprometería su asociación a ganar un contrato difícil.",
+      "Player 3 offers three with spades. The target stays at nine tricks, but spades outrank hearts in the auction.": "El jugador 3 ofrece tres con picas. El objetivo se queda en nueve trucos, pero picas supera a los corazones en la subasta.",
+      "Player 4 raises to four with diamonds. Their partnership must now win ten tricks with diamonds as trump.": "Jugador 4 aumenta a cuatro con diamantes. Su asociación ahora debe ganar diez trucos con diamantes como triunfo."
+    }
+  }
+}

@@ -4367,7 +4367,11 @@
       "game_ui_rules": "اضغط قطعة مميزة ثم نقطة للنقل أو مربعًا محددًا للأخذ. عند الترقية بلا أخذ اختر القطعة الجديدة. تشير المربعات البرتقالية إلى مواضع القطع التي أزالها الانفجار.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "في الشطرنج الذري, كل أسر ينفجر: القطعة الآسرة والقطعة المأسورة وكل القطع غير الجنود بجوار الانفجار تُقذف خارج اللوحة. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "في الشطرنج الذري, كل أسر ينفجر: القطعة الآسرة والقطعة المأسورة وكل القطع غير الجنود بجوار الانفجار تُقذف خارج اللوحة. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+        "Threaten the enemy king while keeping your own king clear of explosions. Captures remove both the moving and captured pieces.": "تهديد ملك العدو مع الحفاظ على ملكك الخاص بعيدا عن الانفجارات. يلتقط إزالة كل من القطع المتحركة والتقاطها.",
+        "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "الأبيض يتقدم بيدق الملك إلى e4، مع أخذ مساحة في الوسط وفتح طريق للأسقف.",
+        "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "يتحدى الأسود المركز بيدق على d5. يقف الآن قطريا بجانب البيدق الأبيض.",
+        "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "الأبيض يلتقط على d5. تختفي كلا البيادق في الانفجار. قبل أي التقاط ، تحقق من القطع القريبة التي ستفقد أيضًا."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4408,7 +4412,11 @@
       "game_ui_rules": "Tippe auf eine markierte Figur, dann auf einen Punkt zum Ziehen oder einen Rahmen zum Schlagen. Wähle bei einer Umwandlung ohne Schlag die neue Figur. Orange Felder zeigen, wo Figuren explodiert sind.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "Beim Atomschach explodiert jeder Schlag: Die schlagende Figur, die geschlagene Figur und alle Nichtbauern neben der Explosion werden vom Brett gefegt. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "Beim Atomschach explodiert jeder Schlag: Die schlagende Figur, die geschlagene Figur und alle Nichtbauern neben der Explosion werden vom Brett gefegt. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+        "Threaten the enemy king while keeping your own king clear of explosions. Captures remove both the moving and captured pieces.": "Drohen Sie den feindlichen König, während Sie Ihren eigenen König von Explosionen frei halten.",
+        "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "White rückt die Bauerschaft des Königs auf e4, Raum in der Mitte und öffnet eine Route für den Bischof.",
+        "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "Schwarz fordert das Zentrum mit einem Pfand auf d5 heraus. Es steht jetzt diagonal neben dem weißen Pfand.",
+        "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "Weiße Einschlüsse auf d5. Beide Bauern verschwinden in der Explosion. Vor jeder Einschlag, überprüfen Sie, welche in der Nähe Stücke würden auch verloren gehen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4449,7 +4457,11 @@
       "game_ui_rules": "Toca una pieza marcada y luego un punto para mover o un recuadro para capturar. Si el peón corona sin capturar, elige la nueva pieza. Las casillas naranjas muestran qué piezas eliminó la explosión.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "En el ajedrez atómico cada captura explota: la pieza que captura, la capturada y todas las que no sean peones junto a la explosión salen volando del tablero. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "En el ajedrez atómico cada captura explota: la pieza que captura, la capturada y todas las que no sean peones junto a la explosión salen volando del tablero. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+        "Threaten the enemy king while keeping your own king clear of explosions. Captures remove both the moving and captured pieces.": "Amenazar al rey enemigo mientras mantiene a su propio rey libre de explosiones. Capturas quitar tanto las piezas en movimiento y capturado.",
+        "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "White avanza el peón del rey a e4, tomando espacio en el centro y abriendo una ruta para el obispo.",
+        "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "El negro desafía el centro con un peón en d5. Ahora se encuentra diagonalmente junto al peón blanco.",
+        "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "Capturas blancas en d5. Ambos peones desaparecen en la explosión. Antes de cualquier captura, compruebe qué piezas cercanas también se perderían."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4490,7 +4502,11 @@
       "game_ui_rules": "Touchez une pièce marquée, puis un point pour jouer ou un cadre pour capturer. Choisissez la pièce voulue si un pion arrive sans prise sur la dernière rangée. Les cases orange indiquent les pièces détruites par l’explosion.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "Aux échecs atomiques, chaque capture explose : la pièce qui capture, la pièce capturée et toutes les pièces non-pions près de l'explosion sont soufflées hors du plateau. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "Aux échecs atomiques, chaque capture explose : la pièce qui capture, la pièce capturée et toutes les pièces non-pions près de l'explosion sont soufflées hors du plateau. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+        "Threaten the enemy king while keeping your own king clear of explosions. Captures remove both the moving and captured pieces.": "Menacez le roi ennemi tout en gardant votre propre roi à l'écart des explosions. Captures enlever les pièces mobiles et capturées.",
+        "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "White avance le pion du roi à e4, prenant place au centre et ouvrant une route pour l'évêque.",
+        "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "Le noir défie le centre avec un pion sur d5. Il se tient maintenant diagonalement à côté du pion blanc.",
+        "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "Les deux pions disparaissent dans l'explosion. Avant toute capture, vérifiez quelles pièces voisines seraient également perdues."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4531,7 +4547,11 @@
       "game_ui_rules": "चिह्नित मोहरा दबाएँ, फिर चलने के लिए बिंदु या मारने के लिए चौखटा दबाएँ। बिना मारे पदोन्नति हो तो नया मोहरा चुनें। नारंगी खाने बताते हैं कि विस्फोट में कहाँ से मोहरे हटे।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "एटॉमिक शतरंज में हर मार विस्फोट करती है: मारने वाला मोहरा, मारा गया मोहरा, और विस्फोट के आस-पास के सभी गैर-प्यादे मोहरे बोर्ड से उड़ जाते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "एटॉमिक शतरंज में हर मार विस्फोट करती है: मारने वाला मोहरा, मारा गया मोहरा, और विस्फोट के आस-पास के सभी गैर-प्यादे मोहरे बोर्ड से उड़ जाते हैं। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Threaten the enemy king while keeping your own king clear of explosions. Captures remove both the moving and captured pieces.": "दुश्मन राजा को खतरा है जब तक आप अपने स्वयं के राजा को विस्फोटों के स्पष्ट रखने के. बढ़ते हुए और पकड़ के दोनों टुकड़े हटा दो.",
+        "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "सफेद प्रभाग को E4 में राजा के पैदल प्रगति, केंद्र में जगह ले और बिशप के लिए एक मार्ग खोलने.",
+        "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "अब यह सफेद पैदल के पास ही एकदम सीधी तरह खड़ा है ।",
+        "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "D5 पर सफेद कैप्चर. दोनों पैदल विस्फोट में गायब हो जाते हैं. किसी भी कैप्चर से पहले, जाँच कीजिए कि पास के टुकड़े भी गुम हो जाएँगे."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4572,7 +4592,11 @@
       "game_ui_rules": "Toque numa peça marcada, depois num ponto para mover ou num contorno para capturar. Se houver promoção sem captura, escolha a nova peça. As casas laranja mostram onde a explosão retirou peças.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "No xadrez atómico, cada captura explode: a peça que captura, a capturada e todas as peças que não sejam peões junto à explosão são varridas do tabuleiro. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "No xadrez atómico, cada captura explode: a peça que captura, a capturada e todas as peças que não sejam peões junto à explosão são varridas do tabuleiro. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+        "Threaten the enemy king while keeping your own king clear of explosions. Captures remove both the moving and captured pieces.": "Ameaça o rei inimigo enquanto mantém o seu próprio rei longe de explosões. Capturas removem ambas as peças em movimento e capturadas.",
+        "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "White avança o peão do rei para e4, tomando espaço no centro e abrindo uma rota para o bispo.",
+        "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "Preto desafia o centro com um peão em d5. Ele agora está diagonal ao lado do peão branco.",
+        "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "Capturas brancas em d5. Ambos os peões desaparecem na explosão. Antes de qualquer captura, verifique quais peças próximas também seriam perdidas."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4613,7 +4637,11 @@
       "game_ui_rules": "点选有标记的棋子，然后点圆点移动或点方框吃子。兵未吃子而升变时，请选择新棋子。橙色格标示爆炸移除棋子的地方。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "在原子棋中,每次吃子都会爆炸:吃子方、被吃方以及爆炸点周围所有非兵棋子都会被炸出棋盘。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "In Atomic chess every capture explodes: the capturing piece, the captured piece, and every non-pawn next to the blast are blown off the board. Two players command full armies on an 8 by 8 board of alternating squares.": "在原子棋中,每次吃子都会爆炸:吃子方、被吃方以及爆炸点周围所有非兵棋子都会被炸出棋盘。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Threaten the enemy king while keeping your own king clear of explosions. Captures remove both the moving and captured pieces.": "敌人国王在保持自己的国王不受爆炸威胁的同时,将敌人国王置于危险之中。",
+        "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "白种人把国王的棋子推进到4 占据中间的空位 开辟主教的路线",
+        "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "黑人用D5上的棋子挑战中心,现在它站在白棋旁。",
+        "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "白捕获在 d5. 爆炸中两个棋子消失。 在任何捕获之前, 检查附近哪些碎片也会丢失 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4648,5 +4676,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-atomic_chess"
+  "game_addition_request_id_and_secret": "unpublished-example-atomic_chess",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Threaten the enemy king while keeping your own king clear of explosions. Captures remove both the moving and captured pieces."
+      },
+      {
+        "text": "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.",
+        "move": {
+          "from": 12,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.",
+        "move": {
+          "from": 51,
+          "to": 35,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.",
+        "move": {
+          "from": 28,
+          "to": 35,
+          "promo": ""
+        }
+      }
+    ]
+  }
 }

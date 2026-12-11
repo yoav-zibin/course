@@ -896,7 +896,11 @@
       "game_ui_rules": "اضغط على ارمِ في دورك. راقب الخانة المميزة والنقاط المكتسبة. تعرض اللوحة المكافآت ومضاعفات كل مقعد، والمجموع الموزون بجانب الاسم.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Your recipe is not your neighbour's — the same space pays you differently.": "وصفتك ليست وصفة جارك — فالمربع نفسه يدفع لك بشكل مختلف."
+        "Your recipe is not your neighbour's — the same space pays you differently.": "وصفتك ليست وصفة جارك — فالمربع نفسه يدفع لك بشكل مختلف.",
+        "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "الوصول إلى 240 نقطة نجاح من خلال جمع الشهرة والقلوب والمال. وصفة كل لاعب يعطي المكافآت أوزان مختلفة.",
+        "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "لفة اثنين والانتقال إلى مساحة المكافأة. الوحدات الثلاث التي تم جمعها هنا تستحق ست نقاط نجاح للاعب الأول.",
+        "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "اللاعب الآخر أيضا لفات لجمع مكافأة الهبوط. انظر إلى الوصفة: لا تحتاج المكافآت المتطابقة إلى إضافة نفس عدد نقاط النجاح.",
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "لفة مرة أخرى من المربع الجديد. قارن المجاميع المحدثة بدلاً من مجرد حساب المسافة التي سافرها كل لاعب."
       },
       "client_strings": {
         "draw": "إنه تعادل.",
@@ -928,7 +932,11 @@
       "game_ui_rules": "Tippe in deinem Zug auf Würfeln. Das Zielfeld und die gewonnenen Punkte werden angezeigt. Die Übersicht zeigt die gesammelten Werte und Multiplikatoren sowie die gewichtete Summe neben dem Namen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Your recipe is not your neighbour's — the same space pays you differently.": "Dein Rezept ist nicht das deines Nachbarn — dasselbe Feld zahlt dir anders."
+        "Your recipe is not your neighbour's — the same space pays you differently.": "Dein Rezept ist nicht das deines Nachbarn — dasselbe Feld zahlt dir anders.",
+        "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "Erreichen 240 Erfolgspunkte durch das Sammeln von Fame, Hearts und Geld. Jedes Spieler Rezept gibt die Belohnungen verschiedene Gewichte.",
+        "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "Rollen Sie zwei und bewegen Sie sich auf den Belohnungsraum. Die drei Einheiten hier gesammelt sind wert sechs Erfolgspunkte auf den ersten Spieler.",
+        "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "Der andere Spieler rollt auch, um die Landing Belohnung zu sammeln. Schauen Sie sich das Rezept: identische Belohnungen müssen nicht die gleiche Anzahl von Erfolg Punkten hinzufügen.",
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Rollen Sie wieder von der neuen Platz. Vergleichen Sie die aktualisierten Gesamtwerte anstatt einfach zu zählen, wie weit jeder Spieler reist hat."
       },
       "client_strings": {
         "draw": "Unentschieden.",
@@ -960,7 +968,11 @@
       "game_ui_rules": "En tu turno, pulsa Lanzar. Mira la casilla resaltada y los puntos obtenidos. El marcador muestra las recompensas y los multiplicadores de cada asiento, con el total ponderado junto al nombre.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Your recipe is not your neighbour's — the same space pays you differently.": "Tu receta no es la de tu vecino — la misma casilla te paga distinto."
+        "Your recipe is not your neighbour's — the same space pays you differently.": "Tu receta no es la de tu vecino — la misma casilla te paga distinto.",
+        "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "Alcanzar 240 puntos de éxito mediante la recogida de Fama, Corazones y Dinero. Cada receta de jugador da las recompensas diferentes pesos.",
+        "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "Rodar dos y pasar al espacio de recompensa. Las tres unidades recogidas aquí valen seis puntos de éxito para el primer jugador.",
+        "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "El otro jugador también rueda para recoger la recompensa de aterrizaje. Mira la receta: recompensas idénticas no necesitan añadir el mismo número de puntos de éxito.",
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Retroceda desde el nuevo cuadrado. Compare los totales actualizados en lugar de simplemente contar hasta dónde ha viajado cada jugador."
       },
       "client_strings": {
         "draw": "Es un empate.",
@@ -992,7 +1004,11 @@
       "game_ui_rules": "À votre tour, appuyez sur Lancer. Repérez la case en surbrillance et les points gagnés. Le tableau affiche les gains et les multiplicateurs de chaque place, avec le total pondéré près du nom.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Your recipe is not your neighbour's — the same space pays you differently.": "Votre recette n'est pas celle de votre voisin — la même case vous paie différemment."
+        "Your recipe is not your neighbour's — the same space pays you differently.": "Votre recette n'est pas celle de votre voisin — la même case vous paie différemment.",
+        "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "Atteindre 240 points de succès en recueillant la renommée, les coeurs et l'argent. La recette de chaque joueur donne les différents poids.",
+        "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "Roulez deux et passez à l'espace de récompense. Les trois unités recueillies ici valent six points de succès pour le premier joueur.",
+        "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "L'autre joueur se lance également pour recueillir la récompense d'atterrissage. Regardez la recette: les récompenses identiques n'ont pas besoin d'ajouter le même nombre de points de succès.",
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Roulez encore à partir du nouveau carré. Comparez les totaux actualisés plutôt que de simplement compter jusqu'où chaque joueur a voyagé."
       },
       "client_strings": {
         "draw": "Match nul.",
@@ -1024,7 +1040,11 @@
       "game_ui_rules": "अपनी बारी में पासा फेंकें। चमकता खाना और मिले अंक देखें। स्कोरबोर्ड हर सीट के इनाम, गुणक और नाम के पास गुणकों से निकला कुल स्कोर दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Your recipe is not your neighbour's — the same space pays you differently.": "आपका नुस्खा आपके पड़ोसी का नहीं है — वही खाना आपको अलग तरह से देता है।"
+        "Your recipe is not your neighbour's — the same space pays you differently.": "आपका नुस्खा आपके पड़ोसी का नहीं है — वही खाना आपको अलग तरह से देता है।",
+        "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "18 सफलता के आधार पर हासिल करने के लिए, दिल और पैसा जमा करने के द्वारा. हर खिलाड़ी की रेसिपि अलग अलग वज़न देती है.",
+        "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "इनाम जगह पर ले जाएँ और अंत में पाने के लिए तीन इकाई यहाँ ले जाएँ. पहली खिलाड़ी के लिए 6 सफल बिन्दु हैं.",
+        "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "दूसरे खिलाड़ी भी उतर जाते हैं, क्योंकि वे नीचे उतर रहे हैं ।",
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "नए वर्ग से फिर से रोल. अद्यतन योग की तुलना सिर्फ गिने कि प्रत्येक खिलाड़ी ने कितना दूर यात्रा की है."
       },
       "client_strings": {
         "draw": "यह बराबरी है।",
@@ -1056,7 +1076,11 @@
       "game_ui_rules": "No seu turno, toque em Rolar. Veja a casa destacada e os pontos ganhos. O placar mostra as recompensas e os multiplicadores de cada lugar, com o total ponderado junto ao nome.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Your recipe is not your neighbour's — the same space pays you differently.": "A sua receita não é a do seu vizinho — a mesma casa paga-lhe de forma diferente."
+        "Your recipe is not your neighbour's — the same space pays you differently.": "A sua receita não é a do seu vizinho — a mesma casa paga-lhe de forma diferente.",
+        "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "Alcance 240 pontos de sucesso, coletando Fama, Corações e Dinheiro. A receita de cada jogador dá os diferentes pesos das recompensas.",
+        "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "Role dois e mova para o espaço de recompensa. As três unidades coletadas aqui valem seis pontos de sucesso para o primeiro jogador.",
+        "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "O outro jogador também roda para coletar a recompensa de aterragem. Veja a receita: recompensas idênticas não precisam adicionar o mesmo número de pontos de sucesso.",
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "Role novamente do novo quadrado. Compare os totais atualizados em vez de simplesmente contar até onde cada jogador viajou."
       },
       "client_strings": {
         "draw": "É um empate.",
@@ -1088,7 +1112,11 @@
       "game_ui_rules": "轮到你时，点击掷骰。查看高亮的落脚格和所得分数。计分栏显示每个座位的奖励数量和倍率，加权总分位于名字旁。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Your recipe is not your neighbour's — the same space pays you differently.": "你的秘方和邻座不同——同一格付给你的也不同。"
+        "Your recipe is not your neighbour's — the same space pays you differently.": "你的秘方和邻座不同——同一格付给你的也不同。",
+        "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights.": "收集名人、心人和金钱,成功达到240个成功点。每个玩家的配方给予奖赏的分量不同。",
+        "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.": "滚第二圈,然后移动到奖励空间。在这里收集的三个单元 值得六分成功 与第一个玩家。",
+        "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.": "另一个玩家也滚动来收集着陆奖励。 看看配方:相同的奖励不需要加相同数目的成功点。",
+        "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.": "从新广场再次滚动。 比较更新的总数, 而不是简单地计算每个玩家的行进距离 。"
       },
       "client_strings": {
         "draw": "平局。",
@@ -1239,5 +1267,30 @@
       "points_earned": "+{n} success points"
     },
     "ui_code": "const WORDS = {\"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"your_turn\": \"Your turn · {name}\", \"turn_for\": \"{name}’s turn\", \"goal\": \"Goal · 240 points\", \"turn_limit\": \"300-turn limit reached\", \"start\": \"Roll to start\", \"fame\": \"★  +3 Fame\", \"hearts\": \"♥  +3 Hearts\", \"money\": \"$  +3 Money\", \"mixed\": \"★ ♥ $  +1 each\", \"position\": \"{name} · space {n}\", \"die_result\": \"Rolled {n}\", \"rolled\": \"{name} rolled\", \"points_earned\": \"+{n} success points\"};\n\nconst TRACK = [\n  ...Array.from({length: 6}, (_, i) => ({x: 40 + i * 80, y: 208})),\n  ...Array.from({length: 5}, (_, i) => ({x: 440, y: 208 + (i + 1) * 68})),\n  ...Array.from({length: 5}, (_, i) => ({x: 360 - i * 80, y: 548})),\n  ...Array.from({length: 4}, (_, i) => ({x: 40, y: 480 - i * 68})),\n];\nconst ICONS = ['★', '♥', '$'];\nconst REWARD_NAMES = ['fame', 'hearts', 'money', 'mixed'];\nconst REWARD_TEXT = ['+3 ★', '+3 ♥', '+3 $', '★ ♥ $'];\nconst WEIGHTS = [[6, 2, 2], [2, 6, 2], [2, 2, 6], [4, 3, 3]];\nconst PALETTE = ['#ffdc91', '#abe1ff', '#dfc8fa', '#ffbfb2'];\n\nfunction pawnPosition(space, seat) {\n  return {x: TRACK[space].x - 27 + seat * 18, y: TRACK[space].y + 25};\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const names = state.players.map(player => Array.from(player.name).slice(0, 12).join(''));\n    const over = view.over || state.status === 'over';\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const roll = active ? view.options.find(move => move.go) : null;\n    const scene = {labels: [], pieces: [], controls: [], paths: []};\n    const label = (id, text, x, y, font_size, color = '#f7f1e7') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, text, extra = {}) =>\n      scene.pieces.push({id, type, position, text, board: 'main', actions: [], ...extra});\n\n    let status = t('waiting_for', {name: names[view.seat]});\n    if (over) status = view.winner == null ? t('draw') : t('wins', {name: names[view.winner]});\n    else if (state.replay) status = t('turn_for', {name: names[view.seat]});\n    else if (roll) status = t('your_turn', {name: names[view.seat]});\n    label('status', status, 16, 12, 25);\n    const atLimit = over && view.plies_left === 0 && Math.max(...view.scores) < 240;\n    label('goal', t(atLimit ? 'turn_limit' : 'goal'), 16, 43, 19, '#cfdfd8');\n\n    names.forEach((name, seat) => {\n      const x = 17 + (seat % 2) * 234;\n      const y = 77 + Math.floor(seat / 2) * 53;\n      const current = over ? view.winner === seat : view.seat === seat;\n      piece('seat_' + seat, 'pawn_' + seat, {x: x + 9, y: y + 13}, String(seat + 1));\n      label('name_' + seat, Array.from(name).slice(0, 9).join(''), x + 25, y, 21, PALETTE[seat]);\n      label('score_' + seat, String(view.scores[seat]), x + 177, y, 22, current ? '#ffffff' : '#cfdfd8');\n      label('weights_' + seat, WEIGHTS[seat].map((weight, i) => ICONS[i] + view.st[seat][i] + '×' + weight).join('   '),\n        x + 25, y + 24, 17, '#cfdfd8');\n    });\n\n    scene.paths.push({id: 'loop', points: [...TRACK, TRACK[0]], color: '#809f96', width: 4});\n    const last = view.last_move;\n    for (const [space, position] of TRACK.entries()) {\n      const reward = space % 4;\n      if (last && space === view.pos[last.seat]) {\n        piece('landing', 'landing', position, '');\n      }\n      piece('space_' + space, REWARD_NAMES[reward], position, REWARD_TEXT[reward],\n        {aria_label: t(REWARD_NAMES[reward])});\n    }\n    view.pos.forEach((space, seat) => {\n      piece('pawn_' + seat, 'pawn_' + seat, pawnPosition(space, seat), String(seat + 1),\n        {aria_label: t('position', {name: names[seat], n: space + 1})});\n    });\n\n    if (last) {\n      piece('die', 'die', {x: 119, y: 313}, '',\n        {die_value: last.die, aria_label: t('die_result', {n: last.die}), animation: {kind: 'roll', key: 'roll_' + view.plies_left}});\n      label('last_roll', t('rolled', {name: names[last.seat]}), 151, 287, 21, PALETTE[last.seat]);\n      label('last_reward', t('points_earned', {n: last.points}), 151, 316, 21);\n    } else {\n      label('start', t('start'), 105, 300, 22);\n    }\n    label('fame', t('fame'), 105, 363, 20);\n    label('hearts', t('hearts'), 105, 392, 20);\n    label('money', t('money'), 105, 421, 20);\n    label('mixed', t('mixed'), 105, 450, 20);\n\n    if (roll) scene.controls.push({id: 'roll', kind: 'button', label: t('go_word')});\n    const event = message.event;\n    return {scene, ...(roll && event?.type === 'tap' && event.id === 'roll' ? {make_move: roll} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const last = view.last_move;\n    if (!last) return [];\n    return [{\n      piece_id: 'pawn_' + last.seat,\n      duration_ms: 100 * last.die,\n      path: Array.from({length: last.die + 1}, (_, step) => ({\n        board: 'main',\n        position: pawnPosition((last.from + step) % TRACK.length, last.seat),\n      })),\n    }];\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const BUDGET=300;const GOAL=240;const W=[[6,2,2],[2,6,2],[2,2,6],[4,3,3]];function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=h*31+s.charCodeAt(i)>>>0}return h}function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function spin(state,ctx,salt,n){if(state.random_dice)return Math.floor(ctx.random()*n);const text=ctx.players.map(p=>p.id).join(\"|\")+\"|\"+state.plies+\"|\"+state.seat+salt;return hashStr(text)%n}function rewardOf(space){const kind=space%4;if(kind===0)return[3,0,0];if(kind===1)return[0,3,0];if(kind===2)return[0,0,3];return[1,1,1]}function scoreOf(state,seat){const w=W[seat];const s=state.st[seat];return s[0]*w[0]+s[1]*w[1]+s[2]*w[2]}function legalMoves(state){if(state.over)return[];return[{go:true}]}function sameMove(a,b){return a.go===b.go}function finishScores(st,ctx){const scores=ctx.players.map((p,i)=>scoreOf(st,i));const top=Math.max(...scores);const winners=scores.map((v,i)=>v===top?i:-1).filter(i=>i>=0);st.over=true;if(winners.length>1){st.draw=true;return{state:st,turn:null,payouts:settle(null,ctx)}}st.winner=winners[0];return{state:st,turn:null,payouts:settle(ctx.players[winners[0]].id,ctx)}}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{pos:state.pos,st:state.st,scores:ctx.players.map((p,i)=>scoreOf(state,i)),seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,plies_left:BUDGET-state.plies,...state.last_move?{last_move:state.last_move}:{},options:yourSeat===state.seat?legalMoves(state):[]}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Reach 240 success points by collecting Fame, Hearts and Money. Each player's recipe gives the rewards different weights."
+      },
+      {
+        "text": "Roll two and move onto the reward space. The three units collected here are worth six success points to the first player.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "The other player also rolls to collect the landing reward. Look at the recipe: identical rewards need not add the same number of success points.",
+        "move": {
+          "go": true
+        }
+      },
+      {
+        "text": "Roll again from the new square. Compare the updated totals rather than simply counting how far each player has traveled.",
+        "move": {
+          "go": true
+        }
+      }
+    ]
   }
 }

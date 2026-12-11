@@ -1238,7 +1238,11 @@
       "game_logic_rules": "Cuatro jugadores disputan un reparto de ocho bazas sin triunfo. Sigue el palo de salida si puedes. Si no, juega cualquier carta. La carta más alta del palo de salida gana la baza y su jugador abre la siguiente. El as es la carta más alta. Cada jota capturada suma 1 punto de penalización, y la de picas suma 2. Gana el menor total. Si hay empate en el menor total, la partida queda empatada.",
       "game_ui_rules": "Toca una carta resaltada para jugarla. La mesa muestra el palo de salida y quién ganó la baza anterior, con sus puntos de penalización.",
       "tutorial_strings": {
-        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Sigue el palo si puedes. La carta más alta de ese palo gana. Las jotas valen un punto de penalización y la jota de picas vale dos. Gana el menor total tras una mano."
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Sigue el palo si puedes. La carta más alta de ese palo gana. Las jotas valen un punto de penalización y la jota de picas vale dos. Gana el menor total tras una mano.",
+        "Lowest score after one deal wins.": "Gana el menor total tras una mano.",
+        "Player 1 · Play 7♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 1 · Jugar 7♠. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza.",
+        "Player 2 · Play 9♠. The highest card of that suit takes the trick.": "Jugador 2 · Jugar 9♠. La carta más alta de ese palo gana.",
+        "Player 3 · Play 10♠. Jacks cost one point, and the jack of spades costs two.": "Jugador 3 · Jugar 10♠. Las jotas valen un punto de penalización y la jota de picas vale dos."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1270,7 +1274,11 @@
       "game_logic_rules": "Quatre joueurs disputent une donne de huit plis sans atout. Fournissez la couleur demandée si possible. Sinon, jouez n’importe quelle carte. La carte la plus forte de la couleur demandée prend le pli et son joueur entame le suivant. L’as est la carte la plus forte. Chaque valet pris vaut 1 point de pénalité, sauf le valet de pique, qui en vaut 2. Le plus petit total gagne. Une égalité au plus petit total donne un match nul.",
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. La table indique la couleur demandée, qui a pris le pli précédent et les points de pénalité reçus.",
       "tutorial_strings": {
-        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne le pli. Les valets coûtent un point, le valet de pique deux. Le plus petit score après une donne gagne."
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Suivez la couleur si possible. La plus haute carte de cette couleur gagne le pli. Les valets coûtent un point, le valet de pique deux. Le plus petit score après une donne gagne.",
+        "Lowest score after one deal wins.": "Le plus petit score après une donne gagne.",
+        "Player 1 · Play 7♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 1 · Jouer 7♠. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit.",
+        "Player 2 · Play 9♠. The highest card of that suit takes the trick.": "Joueur 2 · Jouer 9♠. La plus haute carte de cette couleur gagne le pli.",
+        "Player 3 · Play 10♠. Jacks cost one point, and the jack of spades costs two.": "Joueur 3 · Jouer 10♠. Les valets coûtent un point, le valet de pique deux."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1302,7 +1310,11 @@
       "game_logic_rules": "Vier Personen spielen eine Runde mit acht Stichen ohne Trumpf. Bediene die ausgespielte Farbe, wenn du kannst. Sonst darfst du jede Karte spielen. Die höchste Karte der ausgespielten Farbe gewinnt den Stich und spielt zum nächsten aus. Das Ass ist am höchsten. Jeder gefangene Bube zählt 1 Strafpunkt, der Pikbube zählt 2. Die niedrigste Summe gewinnt. Bei Gleichstand um den niedrigsten Wert endet das Spiel unentschieden.",
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Der Tisch zeigt die ausgespielte Farbe, wer den vorigen Stich nahm und welche Strafpunkte dabei anfielen.",
       "tutorial_strings": {
-        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Bediene die Farbe wenn möglich. Die höchste Karte der Farbe gewinnt den Stich. Buben kosten einen Punkt, der Pikbube zwei. Nach einer Hand gewinnt die niedrigste Punktzahl."
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Bediene die Farbe wenn möglich. Die höchste Karte der Farbe gewinnt den Stich. Buben kosten einen Punkt, der Pikbube zwei. Nach einer Hand gewinnt die niedrigste Punktzahl.",
+        "Lowest score after one deal wins.": "Nach einer Hand gewinnt die niedrigste Punktzahl.",
+        "Player 1 · Play 7♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 1 · 7♠ spielen. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich.",
+        "Player 2 · Play 9♠. The highest card of that suit takes the trick.": "Spieler 2 · 9♠ spielen. Die höchste Karte der Farbe gewinnt den Stich.",
+        "Player 3 · Play 10♠. Jacks cost one point, and the jack of spades costs two.": "Spieler 3 · 10♠ spielen. Buben kosten einen Punkt, der Pikbube zwei."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1334,7 +1346,11 @@
       "game_logic_rules": "Quatro jogadores disputam uma mão de oito vazas sem trunfo. Siga o naipe de saída se puder. Caso contrário, jogue qualquer carta. A carta mais alta do naipe de saída leva a vaza, e quem a jogou abre a próxima. O ás é a carta mais alta. Cada valete capturado vale 1 ponto de penalização, exceto o de espadas, que vale 2. Vence o menor total. Se houver empate no menor total, a partida termina empatada.",
       "game_ui_rules": "Toque numa carta destacada para jogá-la. A mesa mostra o naipe de saída, quem levou a vaza anterior e os pontos de penalização recebidos.",
       "tutorial_strings": {
-        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Segue o naipe se possível. A carta mais alta desse naipe ganha a vaza. Valetes custam um ponto, o de espadas dois. Vence o menor total após uma mão."
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "Segue o naipe se possível. A carta mais alta desse naipe ganha a vaza. Valetes custam um ponto, o de espadas dois. Vence o menor total após uma mão.",
+        "Lowest score after one deal wins.": "Vence o menor total após uma mão.",
+        "Player 1 · Play 7♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 1 · Jogar 7♠. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa.",
+        "Player 2 · Play 9♠. The highest card of that suit takes the trick.": "Jogador 2 · Jogar 9♠. A carta mais alta desse naipe ganha a vaza.",
+        "Player 3 · Play 10♠. Jacks cost one point, and the jack of spades costs two.": "Jogador 3 · Jogar 10♠. Valetes custam um ponto, o de espadas dois."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1366,7 +1382,11 @@
       "game_logic_rules": "四人只打一局，共八墩，无主牌。能跟首出花色时必须跟牌，否则可出任意牌。首出花色中点数最高的牌赢得该墩，赢家首出下一墩。A 最大。每赢得一张 J 加 1 罚分，黑桃 J 加 2 罚分。总罚分最低者获胜，最低分并列则平局。",
       "game_ui_rules": "点击高亮的手牌出牌。牌桌会显示首出花色、上一墩的赢家及其所得罚分。",
       "tutorial_strings": {
-        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "能跟花色时必须跟。同花色中最大牌赢墩。J 罚一分，黑桃 J 罚两分。一局后最低分获胜。"
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "能跟花色时必须跟。同花色中最大牌赢墩。J 罚一分，黑桃 J 罚两分。一局后最低分获胜。",
+        "Lowest score after one deal wins.": "一局后最低分获胜。",
+        "Player 1 · Play 7♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 1 · 打出 7♠. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。",
+        "Player 2 · Play 9♠. The highest card of that suit takes the trick.": "玩家 2 · 打出 9♠. 同花色中最大牌赢墩。",
+        "Player 3 · Play 10♠. Jacks cost one point, and the jack of spades costs two.": "玩家 3 · 打出 10♠. J 罚一分，黑桃 J 罚两分。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1398,7 +1418,11 @@
       "game_logic_rules": "चार खिलाड़ी बिना तुरुप के आठ चालों की एक बाज़ी खेलते हैं। पहला सूट हो तो उसी का पत्ता खेलें। नहीं हो तो कोई भी पत्ता खेल सकते हैं। पहले सूट का सबसे बड़ा पत्ता चाल लेता है और उसका खिलाड़ी अगली चाल शुरू करता है। इक्का सबसे बड़ा है। हाथ लगी हर जैक पर 1 दंड अंक और हुकुम की जैक पर 2 दंड अंक मिलते हैं। सबसे कम कुल अंक वाला जीतता है। सबसे कम अंक बराबर हों तो बाज़ी बराबर है।",
       "game_ui_rules": "हाइलाइट किया हुआ पत्ता टैप करके खेलें। मेज़ पर पहला सूट, पिछली चाल लेने वाला खिलाड़ी और उसके दंड अंक दिखते हैं।",
       "tutorial_strings": {
-        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "यदि संभव हो तो वही सूट खेलें। उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है। गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है। एक हाथ बाद सबसे कम अंक जीतते हैं।"
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "यदि संभव हो तो वही सूट खेलें। उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है। गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है। एक हाथ बाद सबसे कम अंक जीतते हैं।",
+        "Lowest score after one deal wins.": "एक हाथ बाद सबसे कम अंक जीतते हैं।",
+        "Player 1 · Play 7♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 1 · 7♠ खेलें. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।",
+        "Player 2 · Play 9♠. The highest card of that suit takes the trick.": "खिलाड़ी 2 · 9♠ खेलें. उस सूट का सबसे बड़ा पत्ता बाज़ी लेता है।",
+        "Player 3 · Play 10♠. Jacks cost one point, and the jack of spades costs two.": "खिलाड़ी 3 · 10♠ खेलें. गुलाम का एक और हुकुम के गुलाम का दो दंड अंक है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1430,7 +1454,11 @@
       "game_logic_rules": "يلعب أربعة لاعبين توزيعة واحدة من ثماني أكلات من دون حكم. اتبع نوع الورقة الأولى إن استطعت، وإلا فالعب أي ورقة. أعلى ورقة من النوع المطلوب تأخذ الأكلة ويبدأ صاحبها الأكلة التالية. الآس هو الأعلى. كل ورقة ولد تؤخذ تضيف نقطة جزاء، وولد البستوني يضيف نقطتين. يفوز صاحب أقل مجموع. إذا تساوى لاعبان أو أكثر في أقل مجموع تنتهي المباراة بالتعادل.",
       "game_ui_rules": "اضغط على ورقة مميزة للعبها. تعرض الطاولة النوع المطلوب ومن أخذ الأكلة السابقة ونقاط الجزاء التي حصل عليها.",
       "tutorial_strings": {
-        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "اتبع النوع إن أمكن. تأخذ أعلى بطاقة من النوع نفسه اللفة. يكلف الولد نقطة وولد البستوني نقطتين. يفوز أقل مجموع بعد توزيع واحد."
+        "Follow the led suit when possible. The highest card of that suit takes the trick. Jacks cost one point, and the jack of spades costs two. Lowest score after one deal wins.": "اتبع النوع إن أمكن. تأخذ أعلى بطاقة من النوع نفسه اللفة. يكلف الولد نقطة وولد البستوني نقطتين. يفوز أقل مجموع بعد توزيع واحد.",
+        "Lowest score after one deal wins.": "يفوز أقل مجموع بعد توزيع واحد.",
+        "Player 1 · Play 7♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 1 · العب 7♠. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة.",
+        "Player 2 · Play 9♠. The highest card of that suit takes the trick.": "اللاعب 2 · العب 9♠. تأخذ أعلى بطاقة من النوع نفسه اللفة.",
+        "Player 3 · Play 10♠. Jacks cost one point, and the jack of spades costs two.": "اللاعب 3 · العب 10♠. يكلف الولد نقطة وولد البستوني نقطتين."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1457,5 +1485,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-polignac"
+  "game_addition_request_id_and_secret": "unpublished-example-polignac",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Lowest score after one deal wins."
+      },
+      {
+        "text": "Player 1 · Play 7♠. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
+        "move": {
+          "card": 44
+        }
+      },
+      {
+        "text": "Player 2 · Play 9♠. The highest card of that suit takes the trick.",
+        "move": {
+          "card": 46
+        }
+      },
+      {
+        "text": "Player 3 · Play 10♠. Jacks cost one point, and the jack of spades costs two.",
+        "move": {
+          "card": 47
+        }
+      }
+    ]
+  }
 }

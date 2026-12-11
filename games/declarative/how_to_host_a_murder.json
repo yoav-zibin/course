@@ -3187,7 +3187,10 @@
         "A code-breaking version of How to Host a Murder: each guess tells you how many positions are right; crack the code first to win.": "نسخة كسر الرموز من How to Host a Murder: يخبرك كل تخمين بعدد المواضع الصحيحة؛ ومن يكسر الرمز أولًا يفوز.",
         "How to play": "كيفية اللعب",
         "The match ends automatically and the winner is shown at the top.": "تنتهي المباراة تلقائيًا ويظهر الفائز في الأعلى.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "عندما يحين دورك، المس عنصرًا محددًا أو أحد الأزرار لتلعب.",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "ابحث عن النمط السري قبل اللاعب الآخر من خلال مقارنة كل تخمين مع التعليقات.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "اختبار النمط الأول. تحسب النتيجة المواقف المطابقة دون إخبارك بالمواقف المتطابقة.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "تغيير نمط ومقارنة ردود الفعل. مباراة كاملة يكشف عن السر وينتهي اللعبة."
       },
       "client_strings": {
         "code_title": "الرموز المجرَّبة (المواضع الصحيحة)",
@@ -3221,7 +3224,10 @@
         "A code-breaking version of How to Host a Murder: each guess tells you how many positions are right; crack the code first to win.": "Eine Codeknacker-Version von How to Host a Murder: Jeder Tipp verrät, wie viele Positionen stimmen; wer den Code zuerst knackt, gewinnt.",
         "How to play": "So wird gespielt",
         "The match ends automatically and the winner is shown at the top.": "Die Partie endet automatisch und der Gewinner wird oben angezeigt.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Wenn du am Zug bist, tippe ein markiertes Element oder eine Taste an, um zu ziehen.",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "Finde das geheime Muster vor dem anderen Spieler, indem du jede Vermutung mit dem Feedback vergleichst.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "Testen Sie das erste Muster. Das Ergebnis zählt passende Positionen, ohne Ihnen zu sagen, welche Positionen übereinstimmen.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "Ändern Sie das Muster und vergleichen Sie das Feedback. Ein vollständiges Spiel zeigt das Geheimnis und beendet das Spiel."
       },
       "client_strings": {
         "code_title": "Probierte Codes (richtige Positionen)",
@@ -3255,7 +3261,10 @@
         "A code-breaking version of How to Host a Murder: each guess tells you how many positions are right; crack the code first to win.": "Una versión de descifrado de códigos de How to Host a Murder: cada intento indica cuántas posiciones son correctas; descifra el código primero para ganar.",
         "How to play": "Cómo jugar",
         "The match ends automatically and the winner is shown at the top.": "La partida termina sola y el ganador aparece arriba.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Cuando sea tu turno, toca un elemento resaltado o uno de los botones para jugar.",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "Encuentra el patrón secreto antes que el otro jugador comparando cada suposición con la retroalimentación.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "Prueba el primer patrón. El resultado cuenta las posiciones coincidentes sin indicarte qué posiciones coinciden.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "Cambia el patrón y compara la retroalimentación. Una coincidencia completa revela el secreto y termina el juego."
       },
       "client_strings": {
         "code_title": "Códigos probados (posiciones correctas)",
@@ -3289,7 +3298,10 @@
         "A code-breaking version of How to Host a Murder: each guess tells you how many positions are right; crack the code first to win.": "Une version décryptage de How to Host a Murder : chaque essai indique combien de positions sont justes ; déchiffrez le code le premier pour gagner.",
         "How to play": "Comment jouer",
         "The match ends automatically and the winner is shown at the top.": "La partie se termine automatiquement et le gagnant est affiché en haut.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quand c'est votre tour, touchez un élément en surbrillance ou un des boutons pour jouer.",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "Trouvez le motif secret avant l'autre joueur en comparant chaque devinette avec le feedback.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "Testez le premier motif. Le résultat compte des positions correspondantes sans vous dire quelles positions correspondent.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "Changez le motif et comparez les commentaires. Un match complet révèle le secret et termine le jeu."
       },
       "client_strings": {
         "code_title": "Codes essayés (positions justes)",
@@ -3323,7 +3335,10 @@
         "A code-breaking version of How to Host a Murder: each guess tells you how many positions are right; crack the code first to win.": "How to Host a Murder का कोड-तोड़ संस्करण: हर अनुमान बताता है कि कितनी जगहें सही हैं; सबसे पहले कोड तोड़ने वाला जीतता है।",
         "How to play": "कैसे खेलें",
         "The match ends automatically and the winner is shown at the top.": "खेल अपने आप समाप्त हो जाता है और विजेता ऊपर दिखाया जाता है।",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "जब आपकी बारी हो, तो चाल चलने के लिए कोई चमकता आइटम या बटन छुएँ।",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "अन्य खिलाड़ी द्वारा प्रश्नात्मक पैटर्न को किसी भी दीन की तुलना में ढूंढें",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "प्रथम पैटर्न जाँच. परिणाम ऐसे पदों को मिलाने के लिए जो स्तर मेल खाते हैं, बिना उचित संख्या के",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "पैटर्न बदलें तथा फ़ीडबैक की तुलना करें. पूरे जोड़ से भेद प्रकट होता है तथा खेल को समाप्त करता है."
       },
       "client_strings": {
         "code_title": "आज़माए कोड (सही जगहें)",
@@ -3357,7 +3372,10 @@
         "A code-breaking version of How to Host a Murder: each guess tells you how many positions are right; crack the code first to win.": "Uma versão de decifração de códigos de How to Host a Murder: cada tentativa diz quantas posições estão certas; decifre o código primeiro para ganhar.",
         "How to play": "Como jogar",
         "The match ends automatically and the winner is shown at the top.": "A partida termina sozinha e o vencedor aparece no topo.",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar."
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "Quando for a sua vez, toque num item destacado ou num dos botões para jogar.",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "Encontre o padrão secreto antes do outro jogador comparando cada palpite com o feedback.",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "Teste o primeiro padrão. O resultado conta as posições correspondentes sem lhe dizer quais posições correspondem.",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "Mude o padrão e compare o feedback. Uma partida completa revela o segredo e termina o jogo."
       },
       "client_strings": {
         "code_title": "Códigos tentados (posições certas)",
@@ -3391,7 +3409,10 @@
         "A code-breaking version of How to Host a Murder: each guess tells you how many positions are right; crack the code first to win.": "How to Host a Murder的破译版：每次猜测都会告诉你有几个位置正确，最先破解密码的玩家获胜。",
         "How to play": "玩法",
         "The match ends automatically and the winner is shown at the top.": "比赛会自动结束，获胜者显示在顶部。",
-        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。"
+        "When it is your turn, tap a highlighted item or one of the buttons to make your move.": "轮到你时，点按高亮的项目或其中一个按钮来行动。",
+        "Find the secret pattern before the other player by comparing each guess with the feedback.": "将每个猜想和反馈进行比较, 从而在另一个玩家之前找到秘密模式 。",
+        "Test the first pattern. The result counts matching positions without telling you which positions matched.": "测试第一个模式。 结果会计算对应的位置, 而不告诉你哪个位置匹配 。",
+        "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.": "更改图案并比较反馈。 完全匹配会显示秘密, 结束游戏 。"
       },
       "client_strings": {
         "code_title": "已试密码（正确位置数）",
@@ -3417,5 +3438,24 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-how_to_host_a_murder"
+  "game_addition_request_id_and_secret": "unpublished-example-how_to_host_a_murder",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Find the secret pattern before the other player by comparing each guess with the feedback."
+      },
+      {
+        "text": "Test the first pattern. The result counts matching positions without telling you which positions matched.",
+        "move": {
+          "guess": 0
+        }
+      },
+      {
+        "text": "Change the pattern and compare the feedback. A full match reveals the secret and ends the game.",
+        "move": {
+          "guess": 4
+        }
+      }
+    ]
+  }
 }

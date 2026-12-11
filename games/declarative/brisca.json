@@ -3087,7 +3087,11 @@
         "Three cards each from a 40-card pack. The next card turned up sets the trump suit and is drawn last.": "Tres cartas por jugador de una baraja de 40 cartas. La siguiente carta descubierta fija el palo de triunfo y se roba al final.",
         "Lead any card — there is no need to follow suit. The highest trump wins the trick; if no trump is played, the highest card of the led suit wins.": "Abre con cualquier carta: no hay obligación de seguir el palo. El triunfo más alto gana la baza; si no se juega ningún triunfo, gana la carta más alta del palo abierto.",
         "The trick winner collects the cards and draws first; the loser draws second. Aces score 11, threes 10, kings 4, queens 3 and jacks 2 — 120 points in all.": "Quien gana la baza recoge las cartas y roba primero; quien pierde roba después. Los ases valen 11, los treses 10, los reyes 4, las reinas 3 y las jotas 2: 120 puntos en total.",
-        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "Consigue más puntos que tu rival para ganar la mano. Sesenta puntos para cada uno es un empate."
+        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "Consigue más puntos que tu rival para ganar la mano. Sesenta puntos para cada uno es un empate.",
+        "Take valuable cards in tricks. Aces and threes are worth far more than most cards, and trump can beat the led suit.": "Tome cartas valiosas en los trucos. Los ases y los tres valen mucho más que la mayoría de las cartas, y el triunfo puede vencer al palo de led.",
+        "Lead a low five of hearts. This puts no card points at risk while testing the other hand.": "Lleva un bajo cinco de corazones. Esto no pone en riesgo puntos de tarjeta mientras prueba la otra mano.",
+        "The opponent plays a two of spades. There is no obligation to follow suit, but the first player wins this trick for zero points.": "El oponente juega un dos de picas. No hay obligación de seguir el ejemplo, pero el primer jugador gana este truco por cero puntos.",
+        "Lead another low five, this time diamonds. Winning the last trick earned the lead and first draw from the stock.": "Lidera otros cinco bajos, esta vez diamantes. Ganando el último truco ganó el plomo y el primer sorteo de la acción."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3122,7 +3126,11 @@
         "Three cards each from a 40-card pack. The next card turned up sets the trump suit and is drawn last.": "Trois cartes chacun, avec un paquet de 40 cartes. La carte suivante retournée fixe la couleur d'atout et sera piochée en dernier.",
         "Lead any card — there is no need to follow suit. The highest trump wins the trick; if no trump is played, the highest card of the led suit wins.": "Ouvrez avec n'importe quelle carte : il n'est pas nécessaire de suivre la couleur. L'atout le plus fort remporte la levée ; si aucun atout n'est joué, c'est la carte la plus forte de la couleur demandée qui gagne.",
         "The trick winner collects the cards and draws first; the loser draws second. Aces score 11, threes 10, kings 4, queens 3 and jacks 2 — 120 points in all.": "Le gagnant de la levée ramasse les cartes et pioche en premier ; le perdant pioche ensuite. Les as valent 11, les trois 10, les rois 4, les dames 3 et les valets 2 : 120 points en tout.",
-        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "Marquez plus de points que votre adversaire pour gagner la main. Soixante points chacun, c'est une égalité."
+        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "Marquez plus de points que votre adversaire pour gagner la main. Soixante points chacun, c'est une égalité.",
+        "Take valuable cards in tricks. Aces and threes are worth far more than most cards, and trump can beat the led suit.": "Prenez des cartes de valeur dans les tours. As et trois valent beaucoup plus que la plupart des cartes, et la crosse peut battre le costume led.",
+        "Lead a low five of hearts. This puts no card points at risk while testing the other hand.": "Dirigez un petit cinq de cœurs. Cela ne met pas de points de carte en danger tout en testant l'autre main.",
+        "The opponent plays a two of spades. There is no obligation to follow suit, but the first player wins this trick for zero points.": "L'adversaire joue un deux de piques. Il n'y a aucune obligation de suivre le même, mais le premier joueur gagne ce tour pour zéro point.",
+        "Lead another low five, this time diamonds. Winning the last trick earned the lead and first draw from the stock.": "Conduisez un autre petit cinq, cette fois diamants. Gagner le dernier tour a gagné le premier tir de la réserve."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -3157,7 +3165,11 @@
         "Three cards each from a 40-card pack. The next card turned up sets the trump suit and is drawn last.": "Drei Karten pro Spieler aus einem 40-Karten-Blatt. Die nächste aufgedeckte Karte bestimmt die Trumpffarbe und wird zuletzt gezogen.",
         "Lead any card — there is no need to follow suit. The highest trump wins the trick; if no trump is played, the highest card of the led suit wins.": "Spiele eine beliebige Karte aus — die Farbe muss nicht bedient werden. Der höchste Trumpf gewinnt den Stich; wird kein Trumpf gespielt, gewinnt die höchste Karte der ausgespielten Farbe.",
         "The trick winner collects the cards and draws first; the loser draws second. Aces score 11, threes 10, kings 4, queens 3 and jacks 2 — 120 points in all.": "Wer den Stich gewinnt, nimmt die Karten und zieht zuerst; der Verlierer zieht danach. Asse zählen 11, Dreien 10, Könige 4, Damen 3 und Buben 2 — insgesamt 120 Punkte.",
-        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "Hole mehr Punkte als dein Gegner, um die Hand zu gewinnen. Sechzig Punkte für jeden ist ein Unentschieden."
+        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "Hole mehr Punkte als dein Gegner, um die Hand zu gewinnen. Sechzig Punkte für jeden ist ein Unentschieden.",
+        "Take valuable cards in tricks. Aces and threes are worth far more than most cards, and trump can beat the led suit.": "Nimm wertvolle Karten in Stichen. Asse und Dreier sind weit mehr wert als die meisten Karten, und Trumpf kann die geführte Farbe schlagen.",
+        "Lead a low five of hearts. This puts no card points at risk while testing the other hand.": "Führen Sie eine niedrige fünf Herzen. Dies stellt keine Kartenpunkte auf Gefahr, während die andere Hand testen.",
+        "The opponent plays a two of spades. There is no obligation to follow suit, but the first player wins this trick for zero points.": "Der Gegner spielt zwei Pik-Spiele. Es besteht keine Verpflichtung, dem Spiel zu folgen, aber der erste Spieler gewinnt diesen Stich für Nullpunkte.",
+        "Lead another low five, this time diamonds. Winning the last trick earned the lead and first draw from the stock.": "Führen Sie noch eine niedrige fünf, diesmal Diamanten. Gewinnen der letzte Trick verdient die Führung und erste Ziehen aus dem Bestand."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3192,7 +3204,11 @@
         "Three cards each from a 40-card pack. The next card turned up sets the trump suit and is drawn last.": "Três cartas por jogador, de um baralho de 40 cartas. A próxima carta virada define o naipe de trunfo e é comprada por último.",
         "Lead any card — there is no need to follow suit. The highest trump wins the trick; if no trump is played, the highest card of the led suit wins.": "Abra com qualquer carta — não é preciso seguir o naipe. O trunfo mais alto vence a vaza; se nenhum trunfo for jogado, vence a carta mais alta do naipe aberto.",
         "The trick winner collects the cards and draws first; the loser draws second. Aces score 11, threes 10, kings 4, queens 3 and jacks 2 — 120 points in all.": "Quem vence a vaza recolhe as cartas e compra primeiro; quem perde compra depois. Ases valem 11, três valem 10, reis 4, damas 3 e valetes 2 — 120 pontos no total.",
-        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "Marque mais pontos que o adversário para vencer a mão. Sessenta pontos para cada um é empate."
+        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "Marque mais pontos que o adversário para vencer a mão. Sessenta pontos para cada um é empate.",
+        "Take valuable cards in tricks. Aces and threes are worth far more than most cards, and trump can beat the led suit.": "Aces e três valem muito mais do que a maioria das cartas, e o trunfo pode vencer o fato led.",
+        "Lead a low five of hearts. This puts no card points at risk while testing the other hand.": "Leve um baixo cinco de corações. Isso coloca nenhum ponto de cartão em risco enquanto testar a outra mão.",
+        "The opponent plays a two of spades. There is no obligation to follow suit, but the first player wins this trick for zero points.": "O oponente joga um dois de espadas. Não há obrigação de seguir o mesmo, mas o primeiro jogador ganha este truque para zero pontos.",
+        "Lead another low five, this time diamonds. Winning the last trick earned the lead and first draw from the stock.": "Leve mais cinco baixos, desta vez diamantes. Ganhar o último truque ganhou a liderança e primeiro sortear da ação."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -3227,7 +3243,11 @@
         "Three cards each from a 40-card pack. The next card turned up sets the trump suit and is drawn last.": "每人三张牌，使用 40 张牌的牌组。翻开的下一张牌决定王牌花色，并且最后被摸走。",
         "Lead any card — there is no need to follow suit. The highest trump wins the trick; if no trump is played, the highest card of the led suit wins.": "任意首出一张牌——不必跟花色。最大的王牌赢得这一墩；如果没有人出王牌，则领出花色中最大的牌获胜。",
         "The trick winner collects the cards and draws first; the loser draws second. Aces score 11, threes 10, kings 4, queens 3 and jacks 2 — 120 points in all.": "赢墩者收走牌并先摸牌，输者随后摸牌。A 计 11 分，3 计 10 分，K 计 4 分，Q 计 3 分，J 计 2分——总共 120 分。",
-        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "比对手得到更多分数即可赢得这一手牌。双方各 60 分为平局。"
+        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "比对手得到更多分数即可赢得这一手牌。双方各 60 分为平局。",
+        "Take valuable cards in tricks. Aces and threes are worth far more than most cards, and trump can beat the led suit.": "高手能打败领头的西装",
+        "Lead a low five of hearts. This puts no card points at risk while testing the other hand.": "引导红心的低五分位。 这样测试另一只手时不会让卡点处于危险之中。",
+        "The opponent plays a two of spades. There is no obligation to follow suit, but the first player wins this trick for zero points.": "对手玩黑桃 2 。 不存在追逐义务, 但第一个玩家以零点赢得这个游戏 。",
+        "Lead another low five, this time diamonds. Winning the last trick earned the lead and first draw from the stock.": "这场是钻石的胜利 赢得了最后的一招 赢得了领先 并首先从股票中提取"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -3262,7 +3282,11 @@
         "Three cards each from a 40-card pack. The next card turned up sets the trump suit and is drawn last.": "40 पत्तों की गड्डी से प्रत्येक खिलाड़ी को तीन पत्ते। अगला पलटा गया पत्ता तुरुप का रंग तय करता है और सबसे अंत में उठाया जाता है।",
         "Lead any card — there is no need to follow suit. The highest trump wins the trick; if no trump is played, the highest card of the led suit wins.": "कोई भी पत्ता चलें — उसी रंग का पत्ता खेलना ज़रूरी नहीं है। सबसे बड़ा तुरुप बाज़ी जीतता है; यदि कोई तुरुप न खेला जाए, तो खुले रंग का सबसे बड़ा पत्ता जीतता है।",
         "The trick winner collects the cards and draws first; the loser draws second. Aces score 11, threes 10, kings 4, queens 3 and jacks 2 — 120 points in all.": "बाज़ी जीतने वाला पत्ते उठाता है और पहले नया पत्ता खींचता है; हारने वाला बाद में खींचता है। इक्के के 11, तिग्गी के 10, बादशाह के 4, बेगम के 3 और गुलाम के 2 अंक — कुल 120 अंक।",
-        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "हाथ जीतने के लिए अपने विरोधी से अधिक अंक बनाएँ। प्रत्येक के 60 अंक बराबरी है।"
+        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "हाथ जीतने के लिए अपने विरोधी से अधिक अंक बनाएँ। प्रत्येक के 60 अंक बराबरी है।",
+        "Take valuable cards in tricks. Aces and threes are worth far more than most cards, and trump can beat the led suit.": "चाल में मूल्यवान कार्ड ले लो. और तीन और अधिक से अधिक ताश के लायक हैं, और bucuts सूट हरा सकता है.",
+        "Lead a low five of hearts. This puts no card points at risk while testing the other hand.": "दूसरी तरफ, यह कार्ड कार्ड को दूसरी तरफ जाँच करने के दौरान नहीं बताता ।",
+        "The opponent plays a two of spades. There is no obligation to follow suit, but the first player wins this trick for zero points.": "विरोधी हुकुम का दो खेल खेलता है. सूट का पालन करने का कोई बाध्यता नहीं है, लेकिन पहला खिलाड़ी शून्य बिन्दुओं के लिए इस चाल को जीता है.",
+        "Lead another low five, this time diamonds. Winning the last trick earned the lead and first draw from the stock.": "एक और पांच नीचे ले जाएँ, इस बार ईंट. अंतिम चाल का लाभ उठाना और पहले शेयर से आकर्षित करना."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -3297,7 +3321,11 @@
         "Three cards each from a 40-card pack. The next card turned up sets the trump suit and is drawn last.": "ثلاث بطاقات لكل لاعب من رزمة من 40 بطاقة. البطاقة التالية المكشوفة تحدد لون الرابح وتُسحب أخيرًا.",
         "Lead any card — there is no need to follow suit. The highest trump wins the trick; if no trump is played, the highest card of the led suit wins.": "العب أي بطاقة — لا حاجة لاتباع اللون. أعلى ورقة رابحة تفوز بالجولة؛ وإذا لم تُلعب أي ورقة رابحة، تفوز أعلى بطاقة من اللون المطلوب.",
         "The trick winner collects the cards and draws first; the loser draws second. Aces score 11, threes 10, kings 4, queens 3 and jacks 2 — 120 points in all.": "الفائز بالجولة يجمع البطاقات ويسحب أولًا؛ والخاسر يسحب بعده. الآس بـ11، والثلاثة بـ10، والملك بـ4، والملكة بـ3، والجاك بـ2 — 120 نقطة في المجموع.",
-        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "سجّل نقاطًا أكثر من خصمك للفوز بالجولة. ستون نقطة لكل لاعب تعادل."
+        "Score more points than your opponent to win the hand. Sixty points each is a draw.": "سجّل نقاطًا أكثر من خصمك للفوز بالجولة. ستون نقطة لكل لاعب تعادل.",
+        "Take valuable cards in tricks. Aces and threes are worth far more than most cards, and trump can beat the led suit.": "خذ بطاقات قيمة في الحيل. الآسات والثلاثيات تستحق أكثر بكثير من معظم البطاقات ، ويمكن لترامب التغلب على البدلة التي تقودها.",
+        "Lead a low five of hearts. This puts no card points at risk while testing the other hand.": "يؤدي إلى انخفاض خمسة من القلوب. هذا لا يضع أي نقاط بطاقة في خطر أثناء اختبار اليد الأخرى.",
+        "The opponent plays a two of spades. There is no obligation to follow suit, but the first player wins this trick for zero points.": "يلعب الخصم اثنين من البستوني. ليس هناك التزام لمتابعة حذوها، ولكن أول لاعب يفوز هذه الخدعة لصفر نقطة.",
+        "Lead another low five, this time diamonds. Winning the last trick earned the lead and first draw from the stock.": "يؤدي آخر انخفاض خمسة، هذه المرة الماس. الفوز في خدعة الماضي حصل على الرصاص والسحب الأول من الأسهم."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3323,5 +3351,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-brisca"
+  "game_addition_request_id_and_secret": "unpublished-example-brisca",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Take valuable cards in tricks. Aces and threes are worth far more than most cards, and trump can beat the led suit."
+      },
+      {
+        "text": "Lead a low five of hearts. This puts no card points at risk while testing the other hand.",
+        "move": {
+          "card": "5H"
+        }
+      },
+      {
+        "text": "The opponent plays a two of spades. There is no obligation to follow suit, but the first player wins this trick for zero points.",
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "text": "Lead another low five, this time diamonds. Winning the last trick earned the lead and first draw from the stock.",
+        "move": {
+          "card": "5D"
+        }
+      }
+    ]
+  }
 }

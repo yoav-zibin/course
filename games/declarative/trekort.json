@@ -2741,7 +2741,10 @@
         "Three cards each from a 36-card pack. The next card turned up sets the trump suit.": "Tres cartas por jugador de una baraja de 36 cartas. La siguiente carta descubierta fija el palo de triunfo.",
         "First say whether you will play or pass. If both players pass, the hand is a draw.": "Primero di si vas a jugar o pasar. Si ambos jugadores pasan, la mano es un empate.",
         "Lead a card. Follow suit if you can. The highest trump wins the trick, otherwise the highest card of the led suit. To the second trick, you must lead a high trump (jack or higher) if you have one — the trump ace first, then the king.": "Abre con una carta. Sigue el palo si puedes. El triunfo más alto gana la baza; si no, la carta más alta del palo abierto. Para la segunda baza, debes abrir con un triunfo alto (jota o mayor) si tienes uno: primero el as de triunfo, luego el rey.",
-        "Win the most of the three tricks to win the hand.": "Gana la mayoría de las tres bazas para ganar la mano."
+        "Win the most of the three tricks to win the hand.": "Gana la mayoría de las tres bazas para ganar la mano.",
+        "Choose whether to play the hand. If both players enter, winning tricks determines the deal.": "Elija si jugar la mano. Si ambos jugadores entran, ganar trucos determina el trato.",
+        "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "Dos de las tres cartas son clubes y los clubes son el triunfo, así que esta mano tiene razón para competir.",
+        "The opponent passes. The player who declared play wins immediately without needing to play the three tricks.": "El oponente pasa. El jugador que declaró jugar gana inmediatamente sin necesidad de jugar los tres trucos."
       },
       "client_strings": {
         "declare_pass": "Pasar",
@@ -2797,7 +2800,10 @@
         "Three cards each from a 36-card pack. The next card turned up sets the trump suit.": "Trois cartes chacun, avec un paquet de 36 cartes. La carte suivante retournée fixe la couleur d'atout.",
         "First say whether you will play or pass. If both players pass, the hand is a draw.": "Dites d'abord si vous jouez ou si vous passez. Si les deux joueurs passent, la main est nulle.",
         "Lead a card. Follow suit if you can. The highest trump wins the trick, otherwise the highest card of the led suit. To the second trick, you must lead a high trump (jack or higher) if you have one — the trump ace first, then the king.": "Ouvrez avec une carte. Suivez la couleur si vous le pouvez. L'atout le plus fort remporte la levée, sinon la carte la plus forte de la couleur demandée. Pour la deuxième levée, vous devez ouvrir avec un atout fort (valet ou plus) si vous en avez un : l'as d'atout d'abord, puis le roi.",
-        "Win the most of the three tricks to win the hand.": "Remportez la majorité des trois levées pour gagner la main."
+        "Win the most of the three tricks to win the hand.": "Remportez la majorité des trois levées pour gagner la main.",
+        "Choose whether to play the hand. If both players enter, winning tricks determines the deal.": "Choisissez s'il faut jouer la main. Si les deux joueurs entrent, les astuces gagnantes déterminent l'affaire.",
+        "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "Deux des trois cartes sont des clubs et les clubs sont des truffes, donc cette main a des raisons de rivaliser.",
+        "The opponent passes. The player who declared play wins immediately without needing to play the three tricks.": "L'adversaire passe. Le joueur qui a déclaré jouer gagne immédiatement sans avoir à jouer les trois tours."
       },
       "client_strings": {
         "declare_pass": "Passer",
@@ -2853,7 +2859,10 @@
         "Three cards each from a 36-card pack. The next card turned up sets the trump suit.": "Drei Karten pro Spieler aus einem 36-Karten-Blatt. Die nächste aufgedeckte Karte bestimmt die Trumpffarbe.",
         "First say whether you will play or pass. If both players pass, the hand is a draw.": "Sage zuerst, ob du spielst oder passt. Wenn beide Spieler passen, endet die Hand unentschieden.",
         "Lead a card. Follow suit if you can. The highest trump wins the trick, otherwise the highest card of the led suit. To the second trick, you must lead a high trump (jack or higher) if you have one — the trump ace first, then the king.": "Spiele eine Karte aus. Bediene die Farbe, wenn du kannst. Der höchste Trumpf gewinnt den Stich, sonst die höchste Karte der ausgespielten Farbe. Zum zweiten Stich musst du einen hohen Trumpf (Bube oder höher) ausspielen, wenn du einen hast: zuerst das Trumpfass, dann den Trumpfkönig.",
-        "Win the most of the three tricks to win the hand.": "Gewinne die Mehrheit der drei Stiche, um die Hand zu gewinnen."
+        "Win the most of the three tricks to win the hand.": "Gewinne die Mehrheit der drei Stiche, um die Hand zu gewinnen.",
+        "Choose whether to play the hand. If both players enter, winning tricks determines the deal.": "Wählen Sie, ob Sie die Hand spielen. Wenn beide Spieler geben, entscheiden gewinnende Tricks den Deal.",
+        "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "Zwei der drei Karten sind Vereine und Vereine sind Trumpf, also hat diese Hand Grund zum Wettbewerb.",
+        "The opponent passes. The player who declared play wins immediately without needing to play the three tricks.": "Der Gegner geht. Der Spieler, der das Spiel erklärt, gewinnt sofort, ohne die drei Stiche spielen zu müssen."
       },
       "client_strings": {
         "declare_pass": "Passen",
@@ -2909,7 +2918,10 @@
         "Three cards each from a 36-card pack. The next card turned up sets the trump suit.": "Três cartas por jogador, de um baralho de 36 cartas. A próxima carta virada define o naipe de trunfo.",
         "First say whether you will play or pass. If both players pass, the hand is a draw.": "Primeiro diga se vai jogar ou passar. Se os dois jogadores passarem, a mão empata.",
         "Lead a card. Follow suit if you can. The highest trump wins the trick, otherwise the highest card of the led suit. To the second trick, you must lead a high trump (jack or higher) if you have one — the trump ace first, then the king.": "Abra com uma carta. Siga o naipe se puder. O trunfo mais alto vence a vaza; se não houver trunfo, vence a carta mais alta do naipe aberto. Para a segunda vaza, você deve abrir com um trunfo alto (valete ou maior) se tiver um: primeiro o ás de trunfo, depois o rei.",
-        "Win the most of the three tricks to win the hand.": "Vença a maioria das três vazas para ganhar a mão."
+        "Win the most of the three tricks to win the hand.": "Vença a maioria das três vazas para ganhar a mão.",
+        "Choose whether to play the hand. If both players enter, winning tricks determines the deal.": "Escolha se jogar a mão. Se ambos os jogadores entrar, tricks vencedores determina o negócio.",
+        "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "Declarem o jogo. Duas das três cartas são clubes e clubes são trunfo, por isso esta mão tem razão para competir.",
+        "The opponent passes. The player who declared play wins immediately without needing to play the three tricks.": "O oponente passa. O jogador que declarou jogar ganha imediatamente sem precisar jogar os três truques."
       },
       "client_strings": {
         "declare_pass": "Passar",
@@ -2965,7 +2977,10 @@
         "Three cards each from a 36-card pack. The next card turned up sets the trump suit.": "每人三张牌，使用 36 张牌的牌组。翻开的下一张牌决定王牌花色。",
         "First say whether you will play or pass. If both players pass, the hand is a draw.": "先声明参加还是不参加。如果两名玩家都不参加，这一手牌为平局。",
         "Lead a card. Follow suit if you can. The highest trump wins the trick, otherwise the highest card of the led suit. To the second trick, you must lead a high trump (jack or higher) if you have one — the trump ace first, then the king.": "首出一张牌。有同花色必须跟牌。最大的王牌赢得这一墩，否则以领出花色的最大牌获胜。第二墩时，如果你有高王牌（J 或以上），必须首出高王牌——先出王牌 A，再出王牌 K。",
-        "Win the most of the three tricks to win the hand.": "赢得三墩中的多数即可赢得这一手牌。"
+        "Win the most of the three tricks to win the hand.": "赢得三墩中的多数即可赢得这一手牌。",
+        "Choose whether to play the hand. If both players enter, winning tricks determines the deal.": "选择是否玩手。 如果两个玩家都输入, 胜者技巧决定交易 。",
+        "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "宣布比赛。三张牌中有两张是俱乐部, 俱乐部是王牌,所以这只手有理由竞争。",
+        "The opponent passes. The player who declared play wins immediately without needing to play the three tricks.": "对手通过。 宣布玩耍的玩家马上赢, 不需要玩这三招。"
       },
       "client_strings": {
         "declare_pass": "不参加",
@@ -3021,7 +3036,10 @@
         "Three cards each from a 36-card pack. The next card turned up sets the trump suit.": "36 पत्तों की गड्डी से प्रत्येक खिलाड़ी को तीन पत्ते। अगला पलटा गया पत्ता तुरुप का रंग तय करता है।",
         "First say whether you will play or pass. If both players pass, the hand is a draw.": "पहले बताएँ कि आप खेलेंगे या पास करेंगे। यदि दोनों खिलाड़ी पास करते हैं, तो हाथ बराबर रहता है।",
         "Lead a card. Follow suit if you can. The highest trump wins the trick, otherwise the highest card of the led suit. To the second trick, you must lead a high trump (jack or higher) if you have one — the trump ace first, then the king.": "एक पत्ता चलें। यदि हो सके तो उसी रंग का पत्ता खेलें। सबसे बड़ा तुरुप बाज़ी जीतता है, वरना खुले रंग का सबसे बड़ा पत्ता जीतता है। दूसरी बाज़ी में, यदि आपके पास ऊँचा तुरुप (गुलाम या उससे बड़ा) हो, तो आपको उसी से शुरुआत करनी होगी — पहले तुरुप का इक्का, फिर बादशाह।",
-        "Win the most of the three tricks to win the hand.": "हाथ जीतने के लिए तीन बाज़ियों में से अधिकतर जीतें।"
+        "Win the most of the three tricks to win the hand.": "हाथ जीतने के लिए तीन बाज़ियों में से अधिकतर जीतें।",
+        "Choose whether to play the hand. If both players enter, winning tricks determines the deal.": "चुनें कि हाथ कैसे चलाएँ. यदि दोनों खिलाड़ियों के प्रवेश करें, जीत चाल सौदा निर्धारित करती है.",
+        "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "खेल का वर्णन करो. तीन कार्डस् के दो कार्ड क्लब और क्लबों में से एक है, इसलिए इस हाथ में प्रतिस्पर्धा करने का कारण है.",
+        "The opponent passes. The player who declared play wins immediately without needing to play the three tricks.": "विरोधी चला जाता है. खिलाड़ी जिसने खेलों को तुरंत जीता है वह तीन चाल खेलने की आवश्यकता के बिना."
       },
       "client_strings": {
         "declare_pass": "पास करें",
@@ -3077,7 +3095,10 @@
         "Three cards each from a 36-card pack. The next card turned up sets the trump suit.": "ثلاث بطاقات لكل لاعب من رزمة من 36 بطاقة. البطاقة التالية المكشوفة تحدد لون الرابح.",
         "First say whether you will play or pass. If both players pass, the hand is a draw.": "أعلن أولًا ما إذا كنت ستلعب أو تمرّر. إذا مرّر اللاعبان معًا، تنتهي الجولة بالتعادل.",
         "Lead a card. Follow suit if you can. The highest trump wins the trick, otherwise the highest card of the led suit. To the second trick, you must lead a high trump (jack or higher) if you have one — the trump ace first, then the king.": "العب بطاقة. اتبع اللون إن استطعت. أعلى ورقة رابحة تفوز بالجولة، وإلا فأعلى بطاقة من اللون المطلوب. في الجولة الثانية، إذا كان لديك ورقة رابحة عالية (جاك أو أعلى)، فيجب أن تبدأ بها — آس الرابح أولًا، ثم الملك.",
-        "Win the most of the three tricks to win the hand.": "اربح أغلبية الجولات الثلاث للفوز بالجولة."
+        "Win the most of the three tricks to win the hand.": "اربح أغلبية الجولات الثلاث للفوز بالجولة.",
+        "Choose whether to play the hand. If both players enter, winning tricks determines the deal.": "اختر ما إذا كنت تريد لعب اليد. إذا دخل كلا اللاعبين ، فإن الحيل الفائزة تحدد الصفقة.",
+        "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "أعلنوا اللعب. اثنان من البطاقات الثلاثة هي النوادي والنوادي رابحة ، لذلك هذه اليد لديها سبب للتنافس.",
+        "The opponent passes. The player who declared play wins immediately without needing to play the three tricks.": "يمر الخصم. اللاعب الذي أعلن اللعب يفوز على الفور دون الحاجة للعب الحيل الثلاث."
       },
       "client_strings": {
         "declare_pass": "مرّر",
@@ -3234,5 +3255,24 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Choose whether to play the hand. If both players enter, winning tricks determines the deal."
+      },
+      {
+        "text": "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.",
+        "move": {
+          "declare": "play"
+        }
+      },
+      {
+        "text": "The opponent passes. The player who declared play wins immediately without needing to play the three tricks.",
+        "move": {
+          "declare": "pass"
+        }
+      }
+    ]
   }
 }

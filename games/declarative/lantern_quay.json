@@ -6225,7 +6225,11 @@
         "server_choose": "Elige un botón."
       },
       "tutorial_strings": {
-        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "Avanza con un dado. Cobra dos monedas por vuelta. Compra atraques libres y paga en los ajenos. Las parejas duplican la tarifa. El primer impago termina la partida. Gana el mayor saldo y los atraques desempatan."
+        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "Avanza con un dado. Cobra dos monedas por vuelta. Compra atraques libres y paga en los ajenos. Las parejas duplican la tarifa. El primer impago termina la partida. Gana el mayor saldo y los atraques desempatan.",
+        "Buy berths, collect fees and earn coins as crews sail around the harbor.": "Compra amarres, cobra cuotas y gana monedas mientras las tripulaciones navegan por el puerto.",
+        "Player 1 · Open harbor\nOpen the harbor to set the boats and available berths for the race.": "Jugador 1 · Abrir puerto\nAbra el puerto para establecer los barcos y los amarres disponibles para la carrera.",
+        "Player 1 · Roll die\nRoll the die to sail. Your landing position determines whether you can buy or must pay.": "Jugador 1 · Tirar dado\nDa la vuelta al dado para navegar. Su posición de aterrizaje determina si usted puede comprar o debe pagar.",
+        "Player 1 · Buy berth ¤1\nBuy the unclaimed berth for one coin. Later visitors can generate income for its owner.": "Jugador 1 · Comprar atraque ¤1\nCompra el amarre no reclamado por una moneda. Los visitantes posteriores pueden generar ingresos para su propietario."
       }
     },
     "fr": {
@@ -6258,7 +6262,11 @@
         "server_choose": "Choisissez un bouton."
       },
       "tutorial_strings": {
-        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "Avancez au dé et gagnez deux pièces par tour de piste. Achetez les places libres et payez chez les autres. Une paire double le tarif. Au premier impayé, le plus riche gagne. La valeur des places départage les égalités."
+        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "Avancez au dé et gagnez deux pièces par tour de piste. Achetez les places libres et payez chez les autres. Une paire double le tarif. Au premier impayé, le plus riche gagne. La valeur des places départage les égalités.",
+        "Buy berths, collect fees and earn coins as crews sail around the harbor.": "Achetez des postes d'amarrage, collectez des frais et gagnez des pièces alors que les équipages naviguent autour du port.",
+        "Player 1 · Open harbor\nOpen the harbor to set the boats and available berths for the race.": "Joueur 1 · Ouvrir le port\nOuvrez le port pour définir les bateaux et les postes d'amarrage disponibles pour la course.",
+        "Player 1 · Roll die\nRoll the die to sail. Your landing position determines whether you can buy or must pay.": "Joueur 1 · Lancer le dé\nRoulez la matrice pour naviguer. Votre position d'atterrissage détermine si vous pouvez acheter ou doit payer.",
+        "Player 1 · Buy berth ¤1\nBuy the unclaimed berth for one coin. Later visitors can generate income for its owner.": "Joueur 1 · Acheter la place ¤1\nAchetez le poste d'amarrage non réclamé pour une pièce. Plus tard, les visiteurs peuvent générer des revenus pour son propriétaire."
       }
     },
     "de": {
@@ -6291,7 +6299,11 @@
         "server_choose": "Wähle eine Schaltfläche."
       },
       "tutorial_strings": {
-        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "Würfle und erhalte zwei Münzen pro Runde. Kaufe freie Plätze und zahle an fremden. Farbpaare verdoppeln die Gebühr. Beim ersten Zahlungsausfall gewinnt das meiste Bargeld, bei Gleichstand der höhere Besitzwert."
+        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "Würfle und erhalte zwei Münzen pro Runde. Kaufe freie Plätze und zahle an fremden. Farbpaare verdoppeln die Gebühr. Beim ersten Zahlungsausfall gewinnt das meiste Bargeld, bei Gleichstand der höhere Besitzwert.",
+        "Buy berths, collect fees and earn coins as crews sail around the harbor.": "Kaufe Liegeplätze, sammle Gebühren und verdiene Münzen, während Besatzungen um den Hafen fahren.",
+        "Player 1 · Open harbor\nOpen the harbor to set the boats and available berths for the race.": "Spieler 1 · Hafen öffnen\nÖffnen Sie den Hafen, um die Boote und verfügbaren Liegeplätze für das Rennen zu setzen.",
+        "Player 1 · Roll die\nRoll the die to sail. Your landing position determines whether you can buy or must pay.": "Spieler 1 · Würfeln\nRollen Sie den Stempel zum Segeln. Ihre Landungsposition bestimmt, ob Sie kaufen können oder müssen zahlen.",
+        "Player 1 · Buy berth ¤1\nBuy the unclaimed berth for one coin. Later visitors can generate income for its owner.": "Spieler 1 · Platz kaufen ¤1\nKaufen Sie den unbeanspruchten Liegeplatz für eine Münze. Spätere Besucher können Einkommen für ihren Besitzer generieren."
       }
     },
     "pt": {
@@ -6324,7 +6336,11 @@
         "server_choose": "Escolha um botão."
       },
       "tutorial_strings": {
-        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "Avance pelo dado e receba duas moedas por volta. Compre vagas livres e pague nas rivais. Pares dobram a taxa. A primeira dívida impaga encerra o jogo. Ganha o maior saldo, com desempate pelos bens."
+        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "Avance pelo dado e receba duas moedas por volta. Compre vagas livres e pague nas rivais. Pares dobram a taxa. A primeira dívida impaga encerra o jogo. Ganha o maior saldo, com desempate pelos bens.",
+        "Buy berths, collect fees and earn coins as crews sail around the harbor.": "Compre camas, recolha taxas e ganhe moedas enquanto tripulações navegam em torno do porto.",
+        "Player 1 · Open harbor\nOpen the harbor to set the boats and available berths for the race.": "Jogador 1 · Abrir porto\nAbra o porto para definir os barcos e os atracos disponíveis para a corrida.",
+        "Player 1 · Roll die\nRoll the die to sail. Your landing position determines whether you can buy or must pay.": "Jogador 1 · Lançar dado\nRole o die para navegar. Sua posição de aterragem determina se você pode comprar ou deve pagar.",
+        "Player 1 · Buy berth ¤1\nBuy the unclaimed berth for one coin. Later visitors can generate income for its owner.": "Jogador 1 · Comprar vaga ¤1\nCompre o atraque não reclamado para uma moeda. Mais tarde, os visitantes podem gerar renda para o seu proprietário."
       }
     },
     "zh": {
@@ -6357,7 +6373,11 @@
         "server_choose": "请选择按钮。"
       },
       "tutorial_strings": {
-        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "掷骰前进，每圈收入两枚硬币。买下空泊位，在对手泊位付费。同色双泊位收费翻倍。首次无法付款时结束，剩余玩家中现金最多者获胜，平局比较资产。"
+        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "掷骰前进，每圈收入两枚硬币。买下空泊位，在对手泊位付费。同色双泊位收费翻倍。首次无法付款时结束，剩余玩家中现金最多者获胜，平局比较资产。",
+        "Buy berths, collect fees and earn coins as crews sail around the harbor.": "买泊位,收钱,赚钱 当船员在港口附近航行时",
+        "Player 1 · Open harbor\nOpen the harbor to set the boats and available berths for the race.": "玩家 1 · 开港\n开港口,为比赛安排船位和泊位",
+        "Player 1 · Roll die\nRoll the die to sail. Your landing position determines whether you can buy or must pay.": "玩家 1 · 掷骰\n滚动的船要起航您的着陆位置决定您是否可以购买或必须支付。",
+        "Player 1 · Buy berth ¤1\nBuy the unclaimed berth for one coin. Later visitors can generate income for its owner.": "玩家 1 · 购买泊位 ¤1\n买下无人认领的泊位, 买一个硬币。 以后的访客可以为车主创收 。"
       }
     },
     "hi": {
@@ -6390,7 +6410,11 @@
         "server_choose": "एक बटन चुनें।"
       },
       "tutorial_strings": {
-        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "पासे से चलें और हर चक्कर पर दो सिक्के लें। खाली घाट खरीदें और दूसरे के घाट पर शुल्क दें। जोड़ी पर शुल्क दोगुना है। पहला भुगतान चूकने पर सबसे अधिक नकद वाला शेष खिलाड़ी जीतता है। बराबरी पर संपत्ति देखें।"
+        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "पासे से चलें और हर चक्कर पर दो सिक्के लें। खाली घाट खरीदें और दूसरे के घाट पर शुल्क दें। जोड़ी पर शुल्क दोगुना है। पहला भुगतान चूकने पर सबसे अधिक नकद वाला शेष खिलाड़ी जीतता है। बराबरी पर संपत्ति देखें।",
+        "Buy berths, collect fees and earn coins as crews sail around the harbor.": "बैट्स खरीदें, शुल्क इकट्ठा करें और कप्तानों को बंदरगाह के चारों ओर तैरने के रूप में सिक्के कमाएं।",
+        "Player 1 · Open harbor\nOpen the harbor to set the boats and available berths for the race.": "खिलाड़ी 1 · बंदरगाह खोलें\nबंदरगाह खोलने के लिए जहाजों को स्थापित करने और दौड़ के लिए उपलब्ध बर्ट्स।",
+        "Player 1 · Roll die\nRoll the die to sail. Your landing position determines whether you can buy or must pay.": "खिलाड़ी 1 · पासा फेंकें\nजहाज में मरने के लिए रोल करें। आपकी लैंडिंग स्थिति यह निर्धारित करती है कि क्या आप खरीद सकते हैं या भुगतान करना चाहिए।",
+        "Player 1 · Buy berth ¤1\nBuy the unclaimed berth for one coin. Later visitors can generate income for its owner.": "खिलाड़ी 1 · घाट खरीदें ¤1\nएक सिक्के के लिए अवांछित बैच खरीदें। बाद में आगंतुकों अपने मालिक के लिए आय उत्पन्न कर सकते हैं।"
       }
     },
     "ar": {
@@ -6423,8 +6447,38 @@
         "server_choose": "اختر أحد الأزرار."
       },
       "tutorial_strings": {
-        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "تحرك بالنرد وخذ قطعتين لكل دورة. اشتر الأرصفة الشاغرة وادفع عند أرصفة الخصوم. يضاعف الزوج الرسم. ينتهي اللعب عند أول عجز عن الدفع ويفوز صاحب أكبر رصيد ثم أعلى قيمة أرصفة."
+        "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.": "تحرك بالنرد وخذ قطعتين لكل دورة. اشتر الأرصفة الشاغرة وادفع عند أرصفة الخصوم. يضاعف الزوج الرسم. ينتهي اللعب عند أول عجز عن الدفع ويفوز صاحب أكبر رصيد ثم أعلى قيمة أرصفة.",
+        "Buy berths, collect fees and earn coins as crews sail around the harbor.": "شراء الأرصفة ، وجمع الرسوم وكسب القطع النقدية كما تبحر الطواقم حول الميناء.",
+        "Player 1 · Open harbor\nOpen the harbor to set the boats and available berths for the race.": "اللاعب 1 · افتح الميناء\nفتح الميناء لضبط القوارب والمراسي المتاحة للسباق.",
+        "Player 1 · Roll die\nRoll the die to sail. Your landing position determines whether you can buy or must pay.": "اللاعب 1 · ارم النرد\nلفة يموت للابحار. موقع الهبوط الخاص بك يحدد ما إذا كان يمكنك شراء أو يجب أن تدفع.",
+        "Player 1 · Buy berth ¤1\nBuy the unclaimed berth for one coin. Later visitors can generate income for its owner.": "اللاعب 1 · اشتر رصيفًا ¤1\nاشتري الرصيف غير المطالب به مقابل عملة واحدة. يمكن للزوار في وقت لاحق توليد الدخل لصاحبها."
       }
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Buy berths, collect fees and earn coins as crews sail around the harbor.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Open harbor\nOpen the harbor to set the boats and available berths for the race.",
+        "move": {
+          "type": "begin"
+        }
+      },
+      {
+        "text": "Player 1 · Roll die\nRoll the die to sail. Your landing position determines whether you can buy or must pay.",
+        "move": {
+          "type": "roll"
+        }
+      },
+      {
+        "text": "Player 1 · Buy berth ¤1\nBuy the unclaimed berth for one coin. Later visitors can generate income for its owner.",
+        "move": {
+          "type": "buy"
+        }
+      }
+    ]
   }
 }

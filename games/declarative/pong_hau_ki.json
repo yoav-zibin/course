@@ -1116,7 +1116,11 @@
       "game_ui_rules": "اسحب قطعة مميزة إلى النقطة الفارغة، أو المس القطعة ثم النقطة. يوضح اللوح آخر حركة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "قطعتان لكل لاعب على زوايا لوحة من خمس نقاط. كل الزوايا متصلة بالمركز؛ توجد الأضلاع العلوي والأيمن والسفلي ولا يوجد الأيسر. تحرك على حافة إلى النقطة الفارغة الوحيدة. من لا يستطيع الوصول يخسر. التكرار الثالث لنفس الموضع واللاعب صاحب الدور يؤدي إلى التعادل."
+        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "قطعتان لكل لاعب على زوايا لوحة من خمس نقاط. كل الزوايا متصلة بالمركز؛ توجد الأضلاع العلوي والأيمن والسفلي ولا يوجد الأيسر. تحرك على حافة إلى النقطة الفارغة الوحيدة. من لا يستطيع الوصول يخسر. التكرار الثالث لنفس الموضع واللاعب صاحب الدور يؤدي إلى التعادل.",
+        "Trap the opposing stones so they have no legal slide.": "فخ الحجارة المتعارضة بحيث لا يكون لديهم شريحة قانونية.",
+        "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "اللاعب 1 · قطعة P1 عند النقطة 1 → العب في الموضع 3\nانزلق حجراً إلى المركز الفارغ. يصبح موضعه القديم النقطة الوحيدة الشاغرة.",
+        "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "اللاعب 2 · قطعة P2 عند النقطة 2 → العب في الموضع 1\nيستخدم الخصم الفجوة الجديدة. يمكن أن تنزلق القطع فقط على طول الاتصالات المميزة.",
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "اللاعب 1 · قطعة P1 عند النقطة 3 → العب في الموضع 2\nانتقل إلى النقطة الفارغة التالية. تحقق مما إذا كان الخصم لا يزال لديه طريق متصل به."
       },
       "client_strings": {
         "server_legal": "اختر حركة قانونية",
@@ -1144,7 +1148,11 @@
       "game_ui_rules": "Ziehe einen markierten Stein auf den freien Punkt oder tippe erst den Stein und dann den Punkt an. Das Brett markiert den letzten Zug.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
-        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "Je zwei Steine besetzen die Ecken eines Bretts mit fünf Punkten. Alle Ecken sind mit dem Zentrum verbunden; oben, rechts und unten gibt es Außenkanten, links nicht. Ziehe entlang einer Kante zum einzigen freien Punkt. Ohne Zug verlierst du. Die dritte Wiederholung derselben Stellung mit demselben Zugrecht ist unentschieden."
+        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "Je zwei Steine besetzen die Ecken eines Bretts mit fünf Punkten. Alle Ecken sind mit dem Zentrum verbunden; oben, rechts und unten gibt es Außenkanten, links nicht. Ziehe entlang einer Kante zum einzigen freien Punkt. Ohne Zug verlierst du. Die dritte Wiederholung derselben Stellung mit demselben Zugrecht ist unentschieden.",
+        "Trap the opposing stones so they have no legal slide.": "Fallen Sie die gegnerischen Steine, so dass sie keine legale Folie haben.",
+        "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Spieler 1 · Stein von P1 auf Punkt 1 → Auf Feld 3 spielen\nSchieben Sie einen Stein in die leere Mitte. Seine alte Position wird der einzige freie Punkt.",
+        "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Spieler 2 · Stein von P2 auf Punkt 2 → Auf Feld 1 spielen\nDer Gegner verwendet die neue Lücke. Stücke können nur entlang der markierten Verbindungen schieben.",
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Spieler 1 · Stein von P1 auf Punkt 3 → Auf Feld 2 spielen\nBewegen Sie sich in den nächsten leeren Punkt. Prüfen Sie, ob der Gegner noch eine verbundene Route zu ihm hat."
       },
       "client_strings": {
         "server_legal": "Wähle einen erlaubten Zug",
@@ -1172,7 +1180,11 @@
       "game_ui_rules": "Arrastra una ficha marcada al punto vacío, o toca la ficha y después ese punto. El tablero marca la última jugada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "Dos piezas por jugador ocupan las cuatro esquinas de un tablero de cinco puntos. Cada esquina une al centro; hay bordes superior, derecho e inferior, pero no izquierdo. Mueve por un borde al único punto vacío. Quien no pueda llegar pierde. La tercera repetición de la misma posición y turno es un empate."
+        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "Dos piezas por jugador ocupan las cuatro esquinas de un tablero de cinco puntos. Cada esquina une al centro; hay bordes superior, derecho e inferior, pero no izquierdo. Mueve por un borde al único punto vacío. Quien no pueda llegar pierde. La tercera repetición de la misma posición y turno es un empate.",
+        "Trap the opposing stones so they have no legal slide.": "Trampa las piedras opuestas para que no tengan diapositiva legal.",
+        "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Jugador 1 · Ficha de P1 en el punto 1 → Juega en la posición 3\nDeslice una piedra en el centro vacío. Su antigua posición se convierte en el único punto vacío.",
+        "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Jugador 2 · Ficha de P2 en el punto 2 → Juega en la posición 1\nEl oponente utiliza el nuevo hueco. Las piezas sólo pueden deslizarse a lo largo de las conexiones marcadas.",
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jugador 1 · Ficha de P1 en el punto 3 → Juega en la posición 2\nMuevase al siguiente punto vacío. Compruebe si el oponente todavía tiene una ruta conectada a él."
       },
       "client_strings": {
         "server_legal": "Elige una jugada legal",
@@ -1200,7 +1212,11 @@
       "game_ui_rules": "Glissez une pierre marquée vers le point libre, ou touchez la pierre puis ce point. Le plateau indique le dernier déplacement.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
-        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "Deux pièces par joueur occupent les quatre coins d’un plateau à cinq points. Les coins rejoignent le centre ; les bords haut, droit et bas existent, pas le gauche. Déplacez une pièce sur une arête vers le seul point vide. Sans accès, vous perdez. La troisième répétition de la même position et du même tour donne un match nul."
+        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "Deux pièces par joueur occupent les quatre coins d’un plateau à cinq points. Les coins rejoignent le centre ; les bords haut, droit et bas existent, pas le gauche. Déplacez une pièce sur une arête vers le seul point vide. Sans accès, vous perdez. La troisième répétition de la même position et du même tour donne un match nul.",
+        "Trap the opposing stones so they have no legal slide.": "Tracez les pierres adverses pour qu'elles n'aient pas de diapositive légale.",
+        "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Joueur 1 · Pierre de P1 au point 1 → Jouer en position 3\nGlissez une pierre dans le centre vide. Sa position ancienne devient le seul point vacant.",
+        "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Joueur 2 · Pierre de P2 au point 2 → Jouer en position 1\nL'adversaire utilise la nouvelle ouverture. Les pièces ne peuvent glisser que le long des connexions marquées.",
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Joueur 1 · Pierre de P1 au point 3 → Jouer en position 2\nDéplacez-vous dans le point vide suivant. Vérifiez si l'adversaire a encore une route connectée à elle."
       },
       "client_strings": {
         "server_legal": "Choisissez un coup légal",
@@ -1228,7 +1244,11 @@
       "game_ui_rules": "चमकती गोटी को खाली बिंदु तक खींचें या पहले गोटी और फिर उस बिंदु पर टैप करें। बोर्ड पिछली चाल दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "पाँच बिंदुओं के बोर्ड के चार कोनों पर दोनों के दो-दो मोहरे हैं। सभी कोने केंद्र से जुड़े हैं; ऊपर, दाएँ, नीचे किनारे हैं, बायाँ नहीं। एक रेखा से अकेले खाली बिंदु पर चलें। वहाँ न पहुँच सकें तो हार। समान स्थिति और समान खिलाड़ी की बारी तीसरी बार आए तो बराबरी होती है।"
+        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "पाँच बिंदुओं के बोर्ड के चार कोनों पर दोनों के दो-दो मोहरे हैं। सभी कोने केंद्र से जुड़े हैं; ऊपर, दाएँ, नीचे किनारे हैं, बायाँ नहीं। एक रेखा से अकेले खाली बिंदु पर चलें। वहाँ न पहुँच सकें तो हार। समान स्थिति और समान खिलाड़ी की बारी तीसरी बार आए तो बराबरी होती है।",
+        "Trap the opposing stones so they have no legal slide.": "विपरीत पत्थरों को पकड़ो ताकि उनके पास कानूनी स्लाइड न हो।",
+        "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "खिलाड़ी 1 · P1 की गोटी, बिंदु 1 पर → स्थान 3 पर खेलें\nएक पत्थर को खाली केंद्र में डाल दें। इसकी पुरानी स्थिति एकमात्र खाली बिंदु बन जाती है।",
+        "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "खिलाड़ी 2 · P2 की गोटी, बिंदु 2 पर → स्थान 1 पर खेलें\nविरोधी नए अंतर का उपयोग करते हैं। टुकड़े केवल चिह्नित कनेक्शन के साथ स्लाइड कर सकते हैं।",
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "खिलाड़ी 1 · P1 की गोटी, बिंदु 3 पर → स्थान 2 पर खेलें\nअगले खाली बिंदु पर जाएं। जांचें कि क्या विरोधी अभी भी इसके लिए एक कनेक्ट मार्ग है।"
       },
       "client_strings": {
         "server_legal": "वैध चाल चुनें",
@@ -1256,7 +1276,11 @@
       "game_ui_rules": "Arraste uma peça marcada até o ponto vazio ou toque na peça e depois nesse ponto. O tabuleiro marca a última jogada.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "Duas peças por jogador ocupam os cantos de cinco pontos. Todos os cantos ligam ao centro; existem as bordas superior, direita e inferior, não a esquerda. Mova por uma aresta ao único ponto vazio. Quem não puder chegar perde. A terceira repetição da mesma posição e vez resulta em empate."
+        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "Duas peças por jogador ocupam os cantos de cinco pontos. Todos os cantos ligam ao centro; existem as bordas superior, direita e inferior, não a esquerda. Mova por uma aresta ao único ponto vazio. Quem não puder chegar perde. A terceira repetição da mesma posição e vez resulta em empate.",
+        "Trap the opposing stones so they have no legal slide.": "Prendam as pedras opostas para não terem nenhum deslize legal.",
+        "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "Jogador 1 · Peça de P1 no ponto 1 → Jogar na posição 3\nDeslize uma pedra para o centro vazio. Sua posição antiga torna-se o único ponto vazio.",
+        "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "Jogador 2 · Peça de P2 no ponto 2 → Jogar na posição 1\nO adversário usa a nova lacuna. As peças só podem deslizar ao longo das conexões marcadas.",
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "Jogador 1 · Peça de P1 no ponto 3 → Jogar na posição 2\nMova-se para o próximo ponto vazio. Verifique se o adversário ainda tem uma rota conectada a ele."
       },
       "client_strings": {
         "server_legal": "Escolha uma jogada válida",
@@ -1284,7 +1308,11 @@
       "game_ui_rules": "将高亮的棋子拖到空点，或先点击棋子再点击空点。棋盘会标出上一步。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "五点棋盘四角由双方各两子占据。四角均连中心，外框有上、右、下三边，没有左边。每回合沿一条边将一子移至唯一空点。两子均无法到空点的一方输。 同一局面且同一方走棋第三次出现时为平局。"
+        "Two pieces per player occupy the four corners of a five-point board. All corners join the center; the top, right and bottom outside edges exist but the left edge does not. Move one piece along one edge to the only empty point. A player whose two pieces cannot reach that point loses. The third occurrence of the same position and side to move is a draw.": "五点棋盘四角由双方各两子占据。四角均连中心，外框有上、右、下三边，没有左边。每回合沿一条边将一子移至唯一空点。两子均无法到空点的一方输。 同一局面且同一方走棋第三次出现时为平局。",
+        "Trap the opposing stones so they have no legal slide.": "利用对立石来打,这样他们就没有合法的滑动片。",
+        "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.": "玩家 1 · P1 的棋子，位于第 1 点 → 在位置 3 落子\n将一块石头滑入空心中心。 它的旧位置成为唯一的空位点 。",
+        "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.": "玩家 2 · P2 的棋子，位于第 2 点 → 在位置 1 落子\n对手使用新空格。 碎片只能沿着标记连接滑动 。",
+        "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.": "玩家 1 · P1 的棋子，位于第 3 点 → 在位置 2 落子\n移动到下一个空点。 检查对手是否仍然有连接到它的路径 。"
       },
       "client_strings": {
         "server_legal": "请选择合法走法",
@@ -1306,5 +1334,37 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-pong_hau_ki"
+  "game_addition_request_id_and_secret": "unpublished-example-pong_hau_ki",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Trap the opposing stones so they have no legal slide.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · P1's stone at point 1 → Play at position 3\nSlide a stone into the empty center. Its old position becomes the only vacant point.",
+        "move": {
+          "a": 0,
+          "b": 2,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 2 · P2's stone at point 2 → Play at position 1\nThe opponent uses the new gap. Pieces can slide only along the marked connections.",
+        "move": {
+          "a": 1,
+          "b": 0,
+          "c": 0
+        }
+      },
+      {
+        "text": "Player 1 · P1's stone at point 3 → Play at position 2\nMove into the next empty point. Check whether the opponent still has a connected route to it.",
+        "move": {
+          "a": 2,
+          "b": 1,
+          "c": 0
+        }
+      }
+    ]
+  }
 }

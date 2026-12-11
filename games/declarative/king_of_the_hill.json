@@ -293,7 +293,15 @@
       "short_description": "ملك التل يضيف طريقة ثانية للفوز: امشِ بملكك إلى أي من الخانات المركزية الأربع. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "ملك التل يضيف طريقة ثانية للفوز: امشِ بملكك إلى أي من الخانات المركزية الأربع. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
+        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "ملك التل يضيف طريقة ثانية للفوز: امشِ بملكك إلى أي من الخانات المركزية الأربع. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+        "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route.": "اربح عن طريق كش ملك أو عن طريق الوصول إلى أحد المربعات الوسطى الأربعة مع ملك آمن. هذه اللعبة تظهر الطريق الثاني.",
+        "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "الأبيض يتقدم e-pawn مربعين. هذا مسح e2 حتى يتمكن الملك من مغادرة مربع البداية.",
+        "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "يستخدم الأسود بيدق الجناح لأخذ مساحة. هذا لا يفعل سوى القليل لتحدي طريق الملك عبر المركز.",
+        "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "الأبيض الخطوات الملك لE2. قد الملك الاقتراب من تلة مربع واحد في وقت واحد، ولكن قد لا تدخل الاختيار.",
+        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "الأسود يدفع نفس بيدق الجناح. الأبيض لا يزال لديه طريق دون عائق على الملف الإلكتروني.",
+        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "الأبيض يصل إلى e3 ، بجانب كل من e4 و d4. يجب أن تتحكم القطع السوداء الآن في مربعات الدخول لإيقاف الفوز.",
+        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "الأسود يتقدم بيدق الجناح آخر ويترك d4 دون حراسة. المواد لا تزال حتى ، ولكن التل يتعرض.",
+        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "خطوات بيضاء إلى d4 ويفوز على الفور. لم يتم فحص الأسود أبداً ؛ وصل الملك إلى التل بأمان."
       }
     },
     "de": {
@@ -339,7 +347,15 @@
       "short_description": "König des Hügels fügt einen zweiten Siegweg hinzu: Bringe deinen König auf eines der vier Mittelfelder. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "König des Hügels fügt einen zweiten Siegweg hinzu: Bringe deinen König auf eines der vier Mittelfelder. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
+        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "König des Hügels fügt einen zweiten Siegweg hinzu: Bringe deinen König auf eines der vier Mittelfelder. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+        "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route.": "Gewinnen Sie durch Schachmatt oder durch Erreichen eines der vier mittleren Quadrate mit einem sicheren König. Dieses Spiel zeigt die zweite Route.",
+        "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "Weiß rückt die E-Pädchen zwei Quadrate. Dies klärt e2 so kann der König seinen Startplatz verlassen.",
+        "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "Schwarz benutzt eine flankierende Pfand, um Raum zu nehmen. Das tut wenig, um die Route des Königs durch die Mitte herauszufordern.",
+        "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "Weiß tritt den König zu e2. Ein König kann sich dem Hügel ein Quadrat nach dem anderen nähern, darf aber nie in die Prüfung eintreten.",
+        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "Schwarz schiebt dieselbe Flanke. Weiß hat noch eine ungehinderte Route auf der E-Datei.",
+        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "Weiß erreicht e3, neben e4 und d4. Die schwarzen Stücke müssen nun die Eingabefelder steuern, um den Sieg zu stoppen.",
+        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "Schwarz geht einen weiteren Flankepfaun voran und lässt d4 unbewacht. Material ist noch gleichmäßig, aber der Hügel ist freigelegt.",
+        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "Weiße Schritte zu d4 und gewinnt sofort. Schwarz wurde nie kontrolliert; der König erreichte den Hügel sicher."
       }
     },
     "es": {
@@ -385,7 +401,15 @@
       "short_description": "Rey de la colina añade una segunda forma de ganar: lleva tu rey a cualquiera de las cuatro casillas centrales. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "Rey de la colina añade una segunda forma de ganar: lleva tu rey a cualquiera de las cuatro casillas centrales. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
+        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "Rey de la colina añade una segunda forma de ganar: lleva tu rey a cualquiera de las cuatro casillas centrales. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+        "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route.": "Ganar por jaque mate o por llegar a uno de los cuatro cuadrados medios con un rey seguro. Este juego muestra la segunda ruta.",
+        "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "White avanza el e-pawn dos cuadrados. Esto limpia e2 para que el rey pueda dejar su cuadrado de partida.",
+        "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "Black usa un peón de flanco para tomar espacio, pero eso no hace mucho para desafiar la ruta del rey a través del centro.",
+        "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "Blanco pasos el rey a e2. Un rey puede acercarse a la colina de un cuadrado a la vez, pero nunca puede entrar en cheque.",
+        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "El negro empuja el mismo peón del flanco. White todavía tiene una ruta sin obstáculos en el archivo electrónico.",
+        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "Blanco alcanza e3, junto a e4 y d4. Las piezas negras deben ahora controlar los cuadrados de entrada para detener la victoria.",
+        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "El negro avanza otro peón del flanco y deja d4 sin protección. El material sigue siendo uniforme, pero la colina está expuesta.",
+        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "Pasos blancos a d4 y gana inmediatamente. Negro nunca fue jaquemated; el rey llegó a la colina a salvo."
       }
     },
     "fr": {
@@ -431,7 +455,15 @@
       "short_description": "Le roi de la colline ajoute une deuxième façon de gagner : amenez votre roi sur l'une des quatre cases centrales. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "Le roi de la colline ajoute une deuxième façon de gagner : amenez votre roi sur l'une des quatre cases centrales. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
+        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "Le roi de la colline ajoute une deuxième façon de gagner : amenez votre roi sur l'une des quatre cases centrales. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+        "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route.": "Gagnez par checkmate ou en atteignant l'une des quatre places du milieu avec un roi sûr. Ce jeu montre la deuxième route.",
+        "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "Le blanc avance le pion e deux carrés. Cela permet de dégager e2 pour que le roi puisse laisser sa place de départ.",
+        "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "Black utilise un pion pour prendre de l'espace. Cela fait peu de défi à la route du roi à travers le centre.",
+        "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "Le roi blanc monte à e2. Un roi peut approcher la colline une place à la fois, mais ne peut jamais entrer dans le chèque.",
+        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "Le blanc a toujours une route dégagée sur le fichier électronique.",
+        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "Les pièces noires doivent maintenant contrôler les carrés d'entrée pour arrêter la victoire.",
+        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "Le noir avance un autre pion de flanc et laisse d4 sans surveillance. Le matériel est encore uniforme, mais la colline est exposée.",
+        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "Blanc marche à d4 et gagne immédiatement. Noir n'a jamais été vérifié; le roi a atteint la colline en toute sécurité."
       }
     },
     "hi": {
@@ -477,7 +509,15 @@
       "short_description": "किंग ऑफ़ द हिल जीतने का दूसरा तरीका जोड़ता है: अपने राजा को चार केंद्रीय घरों में से किसी एक पर ले जाएँ। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "किंग ऑफ़ द हिल जीतने का दूसरा तरीका जोड़ता है: अपने राजा को चार केंद्रीय घरों में से किसी एक पर ले जाएँ। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "किंग ऑफ़ द हिल जीतने का दूसरा तरीका जोड़ता है: अपने राजा को चार केंद्रीय घरों में से किसी एक पर ले जाएँ। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+        "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route.": "एक सुरक्षित राजा के साथ चार मध्य वर्ग में से एक तक या एक पर विजय पाने के द्वारा जीते हैं. यह खेल दूसरा रास्ता दिखाता है.",
+        "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "सफेद प्रेस Ephpls दो वर्ग. यह ई2 स्पष्ट है ताकि राजा इसके प्रारंभ वर्ग छोड़ सकते हैं.",
+        "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "काला किनारा लेने के लिए जगह लेने के लिए एक दिशा पैदल उपयोग करता है. यह कुछ भी नहीं है केंद्र के माध्यम से राजा के मार्ग को चुनौती देना.",
+        "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "राजा को ई2 के लिए सफेद कदम. एक राजा शायद एक समय पर एक वर्ग में एक वर्ग के पास जा सकता है, लेकिन कभी भी चेक नहीं किया जा सकता.",
+        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "काला को एक ही दिशा पैदल को ढकेलता है. सफेद अभी भी एक अनबर्जित मार्ग है e-file पर.",
+        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "सफेद तक पहुँचता है E3, अगला ई4 और D4. काला टुकड़े अब प्रविष्टि वर्ग को नियंत्रित करना होगा जीतने के लिए.",
+        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "ब्लैक प्रेस एक अन्य दिशा पैदल आगे बढ़ती है और D4 बिना रखे छोड़ देता है ।",
+        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "D4 और जीत के लिए सफेद कदम. ब्लैक को कभी नहीं जाँचा गया था; राजा सुरक्षित रूप से पहाड़ी पर पहुँच गया."
       }
     },
     "pt": {
@@ -523,7 +563,15 @@
       "short_description": "Rei da colina acrescenta uma segunda forma de vencer: leve o seu rei a qualquer uma das quatro casas centrais. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "Rei da colina acrescenta uma segunda forma de vencer: leve o seu rei a qualquer uma das quatro casas centrais. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
+        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "Rei da colina acrescenta uma segunda forma de vencer: leve o seu rei a qualquer uma das quatro casas centrais. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+        "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route.": "Ganhar por xadrez ou por alcançar um dos quatro quadrados do meio com um rei seguro. Este jogo mostra a segunda rota.",
+        "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "White avança o e-pawn dois quadrados. Isto limpa e2 para que o rei possa deixar o seu quadrado de partida.",
+        "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "O preto usa um peão de flanco para tomar espaço, o que faz pouco para desafiar a rota do rei através do centro.",
+        "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "White passos o rei para e2. Um rei pode se aproximar da colina um quadrado de cada vez, mas pode nunca entrar cheque.",
+        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "O preto empurra o mesmo peão de flanco. O branco ainda tem uma rota livre no arquivo eletrônico.",
+        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "Branco atinge e3, ao lado de e4 e d4. As peças pretas agora devem controlar os quadrados de entrada para parar a vitória.",
+        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "Preto avança outro peão flanco e deixa d4 desprotegido. Material ainda está quieto, mas a colina é exposta.",
+        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "Passos brancos para d4 e ganha imediatamente. Preto nunca foi checkmated; o rei chegou à colina com segurança."
       }
     },
     "zh": {
@@ -569,7 +617,15 @@
       "short_description": "山丘之王增加了第二种获胜方式:把你的王走到四个中心格中的任意一个。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "山丘之王增加了第二种获胜方式:把你的王走到四个中心格中的任意一个。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
+        "King of the Hill adds a second way to win: march your king onto any of the four centre squares. Two players command full armies on an 8 by 8 board of alternating squares.": "山丘之王增加了第二种获胜方式:把你的王走到四个中心格中的任意一个。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+        "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route.": "以死棋胜胜或以安全国王到达四个中间方形中的一个。 此游戏显示第二条路线 。",
+        "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.": "白种人先进电子手awn两方形,这可以清除e2,这样国王就可以离开起点方形。",
+        "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.": "黑衣人用侧翼棋子占着太空 很难挑战国王穿过中心的道路",
+        "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.": "国王可以一次进入山丘 一次一个广场 但永远不能进入",
+        "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.": "黑衣人推着同样的侧翼棋子 白衣人电子文件上还有一条未受阻碍的路线",
+        "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.": "白种人到达e3, 靠近e4和d4。 黑块现在必须控制进入方块以阻止胜利。",
+        "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.": "黑黑的从侧面向另一侧推进,D4没有防守。 材料仍然平衡,但山丘暴露。",
+        "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.": "白步走D4, 立即获胜。 黑从没有被检查过; 国王安全到达山丘 。"
       }
     }
   },
@@ -4814,5 +4870,68 @@
       ],
       "type": "object"
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win by checkmate or by reaching one of the four middle squares with a safe king. This game shows the second route."
+      },
+      {
+        "text": "White advances the e-pawn two squares. This clears e2 so the king can leave its starting square.",
+        "move": {
+          "from": 12,
+          "to": 28,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black uses a flank pawn to take space. That does little to challenge the king's route through the center.",
+        "move": {
+          "from": 48,
+          "to": 40,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White steps the king to e2. A king may approach the hill one square at a time, but may never enter check.",
+        "move": {
+          "from": 4,
+          "to": 12,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black pushes the same flank pawn. White still has an unobstructed route on the e-file.",
+        "move": {
+          "from": 40,
+          "to": 32,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White reaches e3, next to both e4 and d4. The black pieces must now control the entry squares to stop the win.",
+        "move": {
+          "from": 12,
+          "to": 20,
+          "promo": ""
+        }
+      },
+      {
+        "text": "Black advances another flank pawn and leaves d4 unguarded. Material is still even, but the hill is exposed.",
+        "move": {
+          "from": 49,
+          "to": 41,
+          "promo": ""
+        }
+      },
+      {
+        "text": "White steps to d4 and wins immediately. Black was never checkmated; the king reached the hill safely.",
+        "move": {
+          "from": 20,
+          "to": 27,
+          "promo": ""
+        }
+      }
+    ]
   }
 }

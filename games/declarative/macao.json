@@ -886,7 +886,12 @@
       "game_ui_rules": "ارمِ نردًا مرارًا للاقتراب من تسعة دون تجاوزها. يمكنك الاحتفاظ بالمجموع بعد أي رمية. تسعة تنهي الدور والتجاوز يسجل صفرًا. بعد دوريهما يفوز أكبر مجموع لا يتجاوز تسعة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "ارمِ نردًا مرارًا للاقتراب من تسعة دون تجاوزها. يمكنك الاحتفاظ بالمجموع بعد أي رمية. تسعة تنهي الدور والتجاوز يسجل صفرًا. بعد دوريهما يفوز أكبر مجموع لا يتجاوز تسعة."
+        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "ارمِ نردًا مرارًا للاقتراب من تسعة دون تجاوزها. يمكنك الاحتفاظ بالمجموع بعد أي رمية. تسعة تنهي الدور والتجاوز يسجل صفرًا. بعد دوريهما يفوز أكبر مجموع لا يتجاوز تسعة.",
+        "Get close to nine without going over. A total above nine scores zero for the turn.": "اقترب من تسعة دون المرور فوق تسعة درجات صفر للدور",
+        "Roll to start a total. You need at least one roll before you can choose to bank.": "لفة لبدء المجموع. تحتاج إلى لفة واحدة على الأقل قبل أن تتمكن من اختيار البنك.",
+        "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "إقترب من التاسعة كلما اقتربت أكثر كلما زادت الوجوه الميتة",
+        "Try once more and reach seven. A roll of three or higher would now bust.": "حاول مرة أخرى واذهب إلى سبعة لفة من ثلاثة أو أعلى ستنهار الآن",
+        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "حافظ على سبعة. الخصم لديه هدف للفوز ، ولا يمكن أن تضيع سبعة الخاص بك إلى لفة سيئة."
       },
       "client_strings": {
         "title": "Macao",
@@ -919,7 +924,12 @@
       "game_ui_rules": "Würfle wiederholt, um neun möglichst nahe zu kommen. Du darfst nach jedem Wurf stoppen. Neun beendet den Zug; mehr als neun zählt null. Nach beiden Zügen gewinnt die höchste Summe bis neun.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
-        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Würfle wiederholt, um neun möglichst nahe zu kommen. Du darfst nach jedem Wurf stoppen. Neun beendet den Zug; mehr als neun zählt null. Nach beiden Zügen gewinnt die höchste Summe bis neun."
+        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Würfle wiederholt, um neun möglichst nahe zu kommen. Du darfst nach jedem Wurf stoppen. Neun beendet den Zug; mehr als neun zählt null. Nach beiden Zügen gewinnt die höchste Summe bis neun.",
+        "Get close to nine without going over. A total above nine scores zero for the turn.": "Kommen Sie fast neun, ohne zu übergehen. Insgesamt über neun Punkte Null für den Turn.",
+        "Roll to start a total. You need at least one roll before you can choose to bank.": "Roll, um eine Gesamt zu starten. Sie brauchen mindestens eine Rolle, bevor Sie wählen können, um Bank.",
+        "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "Rollt wieder, um näher an neun zu kommen. Je näher ihr kommt, desto mehr sterben Gesichter werden euch daran vorbeibringen.",
+        "Try once more and reach seven. A roll of three or higher would now bust.": "Noch einmal versuchen und sieben erreichen. Eine Rolle von drei oder höher würde jetzt brechen.",
+        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "Der Gegner hat ein Ziel zu schlagen, und Ihre sieben kann nicht zu einer schlechten Rolle verloren gehen."
       },
       "client_strings": {
         "title": "Macao",
@@ -952,7 +962,12 @@
       "game_ui_rules": "Lanza un dado repetidamente para acercarte a nueve sin pasarte. Puedes guardar tras cada tirada. Nueve termina tu turno; más de nueve puntúa cero. Tras jugar ambos, gana el total más alto sin superar nueve.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lanza un dado repetidamente para acercarte a nueve sin pasarte. Puedes guardar tras cada tirada. Nueve termina tu turno; más de nueve puntúa cero. Tras jugar ambos, gana el total más alto sin superar nueve."
+        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lanza un dado repetidamente para acercarte a nueve sin pasarte. Puedes guardar tras cada tirada. Nueve termina tu turno; más de nueve puntúa cero. Tras jugar ambos, gana el total más alto sin superar nueve.",
+        "Get close to nine without going over. A total above nine scores zero for the turn.": "Un total de más de nueve puntos cero para el turno.",
+        "Roll to start a total. You need at least one roll before you can choose to bank.": "Roll para iniciar un total. Necesitas al menos un rollo antes de que puedas elegir a banco.",
+        "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "Mientras más te acerques, más caras te llevarán más allá.",
+        "Try once more and reach seven. A roll of three or higher would now bust.": "Intenta una vez más y alcanza las siete, un rollo de tres o más, ahora se rompería.",
+        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "El oponente tiene un objetivo que vencer, y tus siete no pueden perderse en un mal rollo."
       },
       "client_strings": {
         "title": "Macao",
@@ -985,7 +1000,12 @@
       "game_ui_rules": "Lancez un dé pour approcher neuf sans dépasser. Vous pouvez garder après tout lancer. Neuf termine le tour ; dépasser vaut zéro. Après les deux joueurs, le meilleur total inférieur ou égal à neuf gagne.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lancez un dé pour approcher neuf sans dépasser. Vous pouvez garder après tout lancer. Neuf termine le tour ; dépasser vaut zéro. Après les deux joueurs, le meilleur total inférieur ou égal à neuf gagne."
+        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lancez un dé pour approcher neuf sans dépasser. Vous pouvez garder après tout lancer. Neuf termine le tour ; dépasser vaut zéro. Après les deux joueurs, le meilleur total inférieur ou égal à neuf gagne.",
+        "Get close to nine without going over. A total above nine scores zero for the turn.": "Ne vous approchez pas de neuf sans passer par là. Un total supérieur à neuf points zéro pour le tour.",
+        "Roll to start a total. You need at least one roll before you can choose to bank.": "Roulez pour commencer un total. Vous avez besoin d'au moins un rouleau avant de choisir de banquer.",
+        "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "Roulez encore pour vous rapprocher de neuf, plus vous vous rapprochez, plus vous aurez de visages morts.",
+        "Try once more and reach seven. A roll of three or higher would now bust.": "Essayez encore une fois et atteindre sept. Un rouleau de trois ou plus allait maintenant tomber.",
+        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "Gardez sept. L'adversaire a une cible à battre, et vos sept ne peuvent pas être perdus à un mauvais lancer."
       },
       "client_strings": {
         "title": "Macao",
@@ -1018,7 +1038,12 @@
       "game_ui_rules": "एक पासा बार-बार फेंककर नौ के पास जाएँ, उससे अधिक नहीं। हर फेंक के बाद रुक सकते हैं। नौ पर बारी समाप्त; नौ से अधिक शून्य अंक। दोनों के बाद नौ तक सबसे बड़ा योग जीतता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "एक पासा बार-बार फेंककर नौ के पास जाएँ, उससे अधिक नहीं। हर फेंक के बाद रुक सकते हैं। नौ पर बारी समाप्त; नौ से अधिक शून्य अंक। दोनों के बाद नौ तक सबसे बड़ा योग जीतता है।"
+        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "एक पासा बार-बार फेंककर नौ के पास जाएँ, उससे अधिक नहीं। हर फेंक के बाद रुक सकते हैं। नौ पर बारी समाप्त; नौ से अधिक शून्य अंक। दोनों के बाद नौ तक सबसे बड़ा योग जीतता है।",
+        "Get close to nine without going over. A total above nine scores zero for the turn.": "नौ के पास जाओ, तो नौ में से नौ में से एक की तरफ मुड़ो.",
+        "Roll to start a total. You need at least one roll before you can choose to bank.": "कुल मिलाकर शुरू करने के लिए पाँसा फेंकें. बैंक में आप कम से कम एक रोल की जरूरत है.",
+        "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "नौ के निकट जाने के लिए दोबारा रोल. करीब है, और अधिक मृत्यु चेहरे आपको इसे पिछले ले जाएगा.",
+        "Try once more and reach seven. A roll of three or higher would now bust.": "एक बार फिर सात बजे तक पहुँचने की कोशिश कीजिए ।",
+        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "सात को रखें. विरोधी को मारने का लक्ष्य है, और आपका सात हार नहीं जा सकता."
       },
       "client_strings": {
         "title": "Macao",
@@ -1051,7 +1076,12 @@
       "game_ui_rules": "Lance um dado para chegar perto de nove sem ultrapassar. Pode guardar após qualquer lançamento. Nove encerra o turno; mais de nove vale zero. Após ambos jogarem, vence o maior total até nove.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lance um dado para chegar perto de nove sem ultrapassar. Pode guardar após qualquer lançamento. Nove encerra o turno; mais de nove vale zero. Após ambos jogarem, vence o maior total até nove."
+        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "Lance um dado para chegar perto de nove sem ultrapassar. Pode guardar após qualquer lançamento. Nove encerra o turno; mais de nove vale zero. Após ambos jogarem, vence o maior total até nove.",
+        "Get close to nine without going over. A total above nine scores zero for the turn.": "Fique perto de nove sem passar, um total acima de nove pontos zero para a volta.",
+        "Roll to start a total. You need at least one roll before you can choose to bank.": "Rola para começar um total. Você precisa de pelo menos um rolo antes de poder escolher fazer o banco.",
+        "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "Role novamente para se aproximar de nove. Quanto mais perto você chegar, mais caras morrer vai levá-lo além dela.",
+        "Try once more and reach seven. A roll of three or higher would now bust.": "Tente mais uma vez e alcance sete. Um rolo de três ou mais agora iria quebrar.",
+        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "Mantém o 7o. O oponente tem um alvo para bater, e os teus 7 não podem ser perdidos para um mau rolamento."
       },
       "client_strings": {
         "title": "Macao",
@@ -1084,7 +1114,12 @@
       "game_ui_rules": "反复掷一颗骰子，尽量接近九且不超过。每次投掷后可保留总数。正好九自动结束回合，超过九记零分。双方完成后，不超过九的最大总数获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "反复掷一颗骰子，尽量接近九且不超过。每次投掷后可保留总数。正好九自动结束回合，超过九记零分。双方完成后，不超过九的最大总数获胜。"
+        "Roll one die repeatedly to approach nine without going over. You may keep your total after any roll. Nine ends your turn automatically; more than nine scores zero. After both players finish, the highest total at or below nine wins.": "反复掷一颗骰子，尽量接近九且不超过。每次投掷后可保留总数。正好九自动结束回合，超过九记零分。双方完成后，不超过九的最大总数获胜。",
+        "Get close to nine without going over. A total above nine scores zero for the turn.": "接近九点,不经过这里 转弯时超过九分零",
+        "Roll to start a total. You need at least one roll before you can choose to bank.": "滚动以开始一个总计。您需要至少一个滚动才能选择银行 。",
+        "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.": "转动,再向九点方向走去,越靠近, 越多的死脸会越过它",
+        "Try once more and reach seven. A roll of three or higher would now bust.": "再试一次,再达到七点 三个以上,现在就会爆裂",
+        "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.": "保持7。对手有一个目标要击败, 你的7不能输给一个坏的一卷。"
       },
       "client_strings": {
         "title": "Macao",
@@ -1111,5 +1146,36 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-macao"
+  "game_addition_request_id_and_secret": "unpublished-example-macao",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Get close to nine without going over. A total above nine scores zero for the turn."
+      },
+      {
+        "text": "Roll to start a total. You need at least one roll before you can choose to bank.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Roll again to move closer to nine. The closer you get, the more die faces will take you past it.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Try once more and reach seven. A roll of three or higher would now bust.",
+        "move": {
+          "a": "roll"
+        }
+      },
+      {
+        "text": "Keep seven. The opponent has a target to beat, and your seven cannot be lost to a bad roll.",
+        "move": {
+          "a": "bank"
+        }
+      }
+    ]
+  }
 }

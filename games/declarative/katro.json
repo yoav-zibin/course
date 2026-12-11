@@ -1808,7 +1808,11 @@
       "game_ui_rules": "المس حفرة ذهبية للبذر. صفّاك بجوار اسمك. بدءًا من الصف السفلي، يسير البذر عبر الصفوف الأربعة يمينًا ثم يسارًا ثم يمينًا ثم يسارًا، ويعود إلى الصف السفلي. تشير النقطة الزرقاء إلى موضع سقوط آخر بذرة. في النهاية يشمل مجموع كل لاعب البذور المأسورة والبذور المتبقية في جانبه.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "ابذر بالتتابع، واسقط في حفرة داخلية فارغة، واحصد العمود المقابل."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "ابذر بالتتابع، واسقط في حفرة داخلية فارغة، واحصد العمود المقابل.",
+        "The match ends when one side's pits are all empty; stones still in pits go to their owner's store, and the player with the most stones wins.": "تنتهي المباراة عندما تفرغ حفر أحد الجانبين؛ وتذهب الحجارة الباقية في الحفر إلى مخزن صاحبها، ويفوز من يجمع أكثر الحجارة.",
+        "Choose a pit with seeds. Count out its contents in the sowing direction to predict where the last seed will fall.": "اختر حفرة مع البذور. عد محتوياته في اتجاه البذر للتنبؤ بمكان سقوط البذور الأخيرة.",
+        "The opponent now has a changed row of pits. Look for a sowing path whose last seed meets this game's capture rule.": "الخصم الآن لديه صف متغير من الحفر. ابحث عن مسار البذر الذي تلبي بذرته الأخيرة قاعدة التقاط هذه اللعبة.",
+        "Choose from the new position rather than remembering the opening counts. Earlier sowing has changed both the available seeds and the landing pits.": "اختر من الموقع الجديد بدلاً من تذكر العد الافتتاحي. لقد غير البذر المبكر كل من البذور المتاحة وحفر الهبوط."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -1837,7 +1841,11 @@
       "game_ui_rules": "Tippe zum Säen auf eine goldene Mulde. Deine beiden Reihen liegen bei deinem Namen. Von unten verläuft die Saat über vier Reihen nach rechts, links, rechts und links und kehrt dann zur unteren Reihe zurück. Der blaue Punkt markiert den letzten abgelegten Samen. Am Ende zählen erbeutete Samen und die Samen auf der eigenen Seite.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Säe in Staffeln, lande in einer leeren inneren Grube und ernte die Spalte gegenüber."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Säe in Staffeln, lande in einer leeren inneren Grube und ernte die Spalte gegenüber.",
+        "The match ends when one side's pits are all empty; stones still in pits go to their owner's store, and the player with the most stones wins.": "Die Partie endet, wenn die Gruben einer Seite alle leer sind; Steine, die noch in Gruben liegen, gehen in den Speicher ihres Besitzers, und wer die meisten Steine hat, gewinnt.",
+        "Choose a pit with seeds. Count out its contents in the sowing direction to predict where the last seed will fall.": "Wählen Sie eine Grube mit Samen. Zählen Sie ihren Inhalt in der Aussaat Richtung vorhersagen, wo der letzte Samen fallen wird.",
+        "The opponent now has a changed row of pits. Look for a sowing path whose last seed meets this game's capture rule.": "Der Gegner hat jetzt eine geänderte Reihe von Boxen. Suchen Sie nach einem Aussaatpfad, dessen letzter Same erfüllt dieses Spiel die Fangregel.",
+        "Choose from the new position rather than remembering the opening counts. Earlier sowing has changed both the available seeds and the landing pits.": "Wählen Sie aus der neuen Position statt der Erinnerung an die Eröffnung zählt. Frühere Aussaat hat sowohl die verfügbaren Samen und die Landung Gruben geändert."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -1866,7 +1874,11 @@
       "game_ui_rules": "Toca un hoyo dorado para sembrar. Tus dos filas están junto a tu nombre. Desde la fila inferior, la siembra recorre las cuatro filas hacia la derecha, izquierda, derecha e izquierda antes de volver a la inferior. El punto azul indica dónde cayó la última semilla. Al final, el total de cada jugador incluye las semillas capturadas y las que quedan en su lado.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Siembra por relevos, cae en un hoyo interior vacío y cosecha la columna de enfrente."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Siembra por relevos, cae en un hoyo interior vacío y cosecha la columna de enfrente.",
+        "The match ends when one side's pits are all empty; stones still in pits go to their owner's store, and the player with the most stones wins.": "La partida termina cuando los hoyos de un bando quedan vacíos; las piedras que queden en los hoyos van al almacén de su dueño, y gana quien tenga más piedras.",
+        "Choose a pit with seeds. Count out its contents in the sowing direction to predict where the last seed will fall.": "Elija un pozo con semillas. Cuente su contenido en la dirección de siembra para predecir dónde caerá la última semilla.",
+        "The opponent now has a changed row of pits. Look for a sowing path whose last seed meets this game's capture rule.": "El oponente ahora tiene una fila cambiada de hoyos. Busque un camino de siembra cuya última semilla cumple con la regla de captura de este juego.",
+        "Choose from the new position rather than remembering the opening counts. Earlier sowing has changed both the available seeds and the landing pits.": "Elija entre la nueva posición en lugar de recordar los recuentos de apertura. La siembra anterior ha cambiado tanto las semillas disponibles como los pozos de aterrizaje."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -1895,7 +1907,11 @@
       "game_ui_rules": "Touchez un trou doré pour semer. Vos deux rangées sont près de votre nom. En partant du bas, le semis parcourt les quatre rangées vers la droite, la gauche, la droite puis la gauche avant de revenir en bas. Le point bleu indique où est tombée la dernière graine. À la fin, le total de chaque joueur comprend les graines capturées et celles qui restent dans son camp.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Semez en relais, tombez dans un trou intérieur vide et récoltez la colonne d'en face."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Semez en relais, tombez dans un trou intérieur vide et récoltez la colonne d'en face.",
+        "The match ends when one side's pits are all empty; stones still in pits go to their owner's store, and the player with the most stones wins.": "La partie se termine quand les trous d'un camp sont tous vides ; les graines restantes vont au magasin de leur propriétaire, et le joueur qui en a le plus gagne.",
+        "Choose a pit with seeds. Count out its contents in the sowing direction to predict where the last seed will fall.": "Choisissez un puits avec des graines. Comptez son contenu dans la direction de semis pour prédire où la dernière graine tombera.",
+        "The opponent now has a changed row of pits. Look for a sowing path whose last seed meets this game's capture rule.": "L'adversaire a maintenant une rangée de fosses changée. Cherchez un chemin de semis dont la dernière graine répond à la règle de capture de ce jeu.",
+        "Choose from the new position rather than remembering the opening counts. Earlier sowing has changed both the available seeds and the landing pits.": "Choisissez parmi la nouvelle position plutôt que de se souvenir des dénombrements d'ouverture. Le semis antérieur a changé à la fois les graines disponibles et les fosses d'atterrissage."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -1924,7 +1940,11 @@
       "game_ui_rules": "बोने के लिए सुनहरा गड्ढा छुएँ। आपकी दो पंक्तियाँ आपके नाम के पास हैं। सबसे नीचे से शुरू होकर बुवाई चार पंक्तियों में दाएँ, बाएँ, दाएँ, फिर बाएँ जाती है और वापस सबसे नीचे लौटती है। नीला बिंदु दिखाता है कि आखिरी बीज कहाँ पड़ा। अंत में हर खिलाड़ी का कुल उसके जीते हुए और उसकी तरफ़ बचे हुए बीजों को मिलाकर बनता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "रिले में बोएँ, खाली आंतरिक गड्ढे में गिरें, और सामने का स्तंभ काटें।"
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "रिले में बोएँ, खाली आंतरिक गड्ढे में गिरें, और सामने का स्तंभ काटें।",
+        "The match ends when one side's pits are all empty; stones still in pits go to their owner's store, and the player with the most stones wins.": "खेल तब समाप्त होता है जब एक दल के गड्ढे सारे खाली हो जाएँ; गड्ढों में बचे बीज उनके मालिक के भंडार में जाते हैं, और जिसके पास सबसे अधिक बीज हों वह जीतता है।",
+        "Choose a pit with seeds. Count out its contents in the sowing direction to predict where the last seed will fall.": "बीज के साथ एक गड़हा चुनें ।",
+        "The opponent now has a changed row of pits. Look for a sowing path whose last seed meets this game's capture rule.": "विरोधी अब गड्ढों की एक बदली हुई कतार है. एक बोने के लिए देखो जिसके अंतिम बीज इस खेल के कैप्चर शासन से मिलते हैं.",
+        "Choose from the new position rather than remembering the opening counts. Earlier sowing has changed both the available seeds and the landing pits.": "शुरूआती महत्त्व को याद करने के बजाय नयी स्थिति से चुनें ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1953,7 +1973,11 @@
       "game_ui_rules": "Toque numa cova dourada para semear. As suas duas fileiras ficam junto ao seu nome. A partir da fileira inferior, a semeadura percorre as quatro fileiras para a direita, esquerda, direita e esquerda antes de voltar à fileira inferior. O ponto azul marca onde caiu a última semente. No fim, o total de cada jogador inclui as sementes capturadas e as que restam no seu lado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Semeie por revezamento, caia numa cova interior vazia e colha a coluna em frente."
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "Semeie por revezamento, caia numa cova interior vazia e colha a coluna em frente.",
+        "The match ends when one side's pits are all empty; stones still in pits go to their owner's store, and the player with the most stones wins.": "A partida termina quando as covas de um lado ficam todas vazias; as pedras que restarem nas covas vão para o armazém do seu dono, e vence quem tiver mais pedras.",
+        "Choose a pit with seeds. Count out its contents in the sowing direction to predict where the last seed will fall.": "Escolha um poço com sementes. Conte o seu conteúdo na direção de semeadura para prever onde a última semente cairá.",
+        "The opponent now has a changed row of pits. Look for a sowing path whose last seed meets this game's capture rule.": "O adversário agora tem uma linha mudada de poços. Procure um caminho de semeadura cuja última semente encontra a regra de captura deste jogo.",
+        "Choose from the new position rather than remembering the opening counts. Earlier sowing has changed both the available seeds and the landing pits.": "Escolha a partir da nova posição em vez de lembrar as contagens de abertura. Semeadura anterior mudou tanto as sementes disponíveis como os poços de desembarque."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -1982,7 +2006,11 @@
       "game_ui_rules": "点击金色洞播种。名字旁边的两排是你的。从底排开始，依次向右、向左、向右、向左播过四排，再回到底排。蓝点标出最后一颗种子的落点。结束时，每位玩家的总分包括捕获的种子和己方剩余的种子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "接力播撒,落入内排空洞,收获对面一列。"
+        "Sow in relays, land in an empty inner pit, and harvest the column facing it.": "接力播撒,落入内排空洞,收获对面一列。",
+        "The match ends when one side's pits are all empty; stones still in pits go to their owner's store, and the player with the most stones wins.": "当一方的洞全部空时本局结束;洞中余子归入其主人的仓库,棋子多者胜。",
+        "Choose a pit with seeds. Count out its contents in the sowing direction to predict where the last seed will fall.": "选择一个种子坑。 计数种子的种子内容, 以预测最后种子会落到哪里 。",
+        "The opponent now has a changed row of pits. Look for a sowing path whose last seed meets this game's capture rule.": "对手现在换了一排坑。 寻找一个种子最后的种子符合游戏捕获规则的播种路径 。",
+        "Choose from the new position rather than remembering the opening counts. Earlier sowing has changed both the available seeds and the landing pits.": "从新位置选择, 而不是记住开始计数。 早些时候播种改变了可用种子和着陆坑 。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2005,5 +2033,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-katro"
+  "game_addition_request_id_and_secret": "unpublished-example-katro",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "The match ends when one side's pits are all empty; stones still in pits go to their owner's store, and the player with the most stones wins."
+      },
+      {
+        "text": "Choose a pit with seeds. Count out its contents in the sowing direction to predict where the last seed will fall.",
+        "move": {
+          "pit": 8
+        }
+      },
+      {
+        "text": "The opponent now has a changed row of pits. Look for a sowing path whose last seed meets this game's capture rule.",
+        "move": {
+          "pit": 19
+        }
+      },
+      {
+        "text": "Choose from the new position rather than remembering the opening counts. Earlier sowing has changed both the available seeds and the landing pits.",
+        "move": {
+          "pit": 1
+        }
+      }
+    ]
+  }
 }

@@ -3953,7 +3953,10 @@
       "tutorial_strings": {
         "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "المجموع 8 أو 9 طبيعي وينهي الجولة. وإلا تسحب اليدان وفق الجدول الثابت ويفوز المجموع الأعلى؛ واللاعب الذي يطابق رهانه النتيجة يأخذ الوعاء، والجولة التي لم يراهن أحد عليها دفعٌ يقسم الوعاء.",
         "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "يراهن كل لاعب على اللاعب أو المصرف أو التعادل. ثم توزَّع ورقتان ليد اللاعب وورقتان ليد المصرف. الأوراق 2-9 بقيمتها الاسمية، والعشرات وأوراق الوجوه تساوي 0، والآسات تساوي 1، ومجموع اليد هو مجموعها modulo 10.",
-        "How to play": "طريقة اللعب"
+        "How to play": "طريقة اللعب",
+        "Predict which hand will finish closest to nine, or bet on a tie.": "توقع أي يد ستنتهي أقرب إلى تسعة ، أو راهن على التعادل.",
+        "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "مصرفي خلفي قبل أن يتم توزيع أي بطاقات. الرهان يتنبأ اليد ، أيا كان يجلس في هذا المقعد.",
+        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "الرهان الثاني يؤدي إلى الصفقة. كلتا اليدين تنتهيان على اثنين ، لذلك لا يفوز رهان Banker. كان الرهان التعادل سيطابق هذه النتيجة."
       },
       "client_strings": {
         "banker_hand_label": "يد المصرف",
@@ -3996,7 +3999,10 @@
       "tutorial_strings": {
         "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "Eine Summe von 8 oder 9 ist ein Natural und beendet den Coup. Andernfalls ziehen die Hände nach dem festen Tableau und die höhere Summe gewinnt; ein Spieler, dessen Einsatz zum Ergebnis passt, nimmt den Pot, und ein Coup, auf den niemand gesetzt hat, ist ein Push, der den Pot teilt.",
         "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "Jeder Spieler setzt auf Spieler, Bank oder Unentschieden. Dann werden zwei Karten an die Hand des Spielers und zwei an die Hand der Bank gegeben. Karten 2-9 zählen zum Nennwert, 10er und Bildkarten zählen 0, Asse zählen 1, und die Summe einer Hand ist ihre Summe modulo 10.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Predict which hand will finish closest to nine, or bet on a tie.": "Vorhersage, welche Hand am nächsten zu neun, oder Wette auf einer Krawatte.",
+        "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "Die Wette sagt eine Hand voraus, wer auch immer auf diesem Platz sitzt.",
+        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "Die zweite Wette löst den Deal aus. Beide Hände beenden auf zwei, also gewinnt keine Banker Wette. Eine Unentschiedenwette hätte dieses Ergebnis erreicht."
       },
       "client_strings": {
         "banker_hand_label": "Hand der Bank",
@@ -4039,7 +4045,10 @@
       "tutorial_strings": {
         "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "Un total de 8 o 9 es un natural y termina la mano. En caso contrario, las manos roban según el reglamento fijo y gana el total más alto; el jugador cuya apuesta coincide con el resultado se lleva el bote, y una mano que nadie acertó es un push que reparte el bote.",
         "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "Cada jugador apuesta al Jugador, a la Banca o al Empate. Luego se reparten dos cartas a la mano del Jugador y dos a la mano de la Banca. Las cartas 2-9 valen su valor nominal, los 10 y las figuras valen 0, los ases valen 1, y el total de una mano es su suma módulo 10.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Predict which hand will finish closest to nine, or bet on a tie.": "Predecir qué mano terminará más cerca de nueve, o apostar a una corbata.",
+        "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "La apuesta predice una mano, quien esté sentado en este asiento.",
+        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "La segunda apuesta desencadena el acuerdo. Ambas manos terminan en dos, así que ninguna apuesta de banquero gana. Una apuesta de empate habría coincidido con este resultado."
       },
       "client_strings": {
         "banker_hand_label": "Mano de la Banca",
@@ -4082,7 +4091,10 @@
       "tutorial_strings": {
         "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "Un total de 8 ou 9 est une naturelle et termine le coup. Sinon, les mains tirent selon le tableau fixe et le total le plus élevé gagne ; un joueur dont le pari correspond au résultat prend le pot, et un coup sur lequel personne n'a misé est un push qui partage le pot.",
         "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "Chaque joueur parie sur Joueur, Banque ou Égalité. Deux cartes sont ensuite distribuées à la main du Joueur et deux à la main de la Banque. Les cartes 2-9 valent leur valeur nominale, les 10 et les figures valent 0, les as valent 1, et le total d'une main est sa somme modulo 10.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Predict which hand will finish closest to nine, or bet on a tie.": "Prévoyez quelle main finira le plus près de neuf, ou pariez sur une cravate.",
+        "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "Le pari prédit une main, qui est assis dans ce siège.",
+        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "Le deuxième pari déclenche l'accord. Les deux mains terminent sur deux, donc aucun des paris Banker ne gagne. Un pari de cravate aurait égalé ce résultat."
       },
       "client_strings": {
         "banker_hand_label": "Main de la Banque",
@@ -4125,7 +4137,10 @@
       "tutorial_strings": {
         "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "कुल 8 या 9 नैचुरल होता है और हाथ समाप्त हो जाता है। अन्यथा हाथ निश्चित नियमतालिका से खींचते हैं और ऊँचा कुल जीतता है; जिस खिलाड़ी की बाज़ी परिणाम से मेल खाती है वह बर्तन लेता है, और जिस हाथ पर किसी ने बाज़ी नहीं लगाई वह पुश होता है जो बर्तन बाँटता है।",
         "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "हर खिलाड़ी खिलाड़ी, बैंकर या टाई पर बाज़ी लगाता है। फिर खिलाड़ी के हाथ को दो पत्ते और बैंकर के हाथ को दो पत्ते बाँटे जाते हैं। पत्ते 2-9 अंकित मान से गिने जाते हैं, 10 और चेहरे वाले पत्ते 0 गिने जाते हैं, इक्के 1 गिने जाते हैं, और किसी हाथ का कुल उसके योग का 10 से शेष होता है।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Predict which hand will finish closest to nine, or bet on a tie.": "यह तय कीजिए कि हाथ नौ से खत्म हो जाएगा या एक टाई पर ।",
+        "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "किसी कार्ड के डील करने से पहले बैंकर, एक हाथ का अनुमान लगाता है, जो इस सीट पर बैठे है.",
+        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "दूसरा तरीक़ा है सौदा शुरू करता है. दोनों हाथों दो पर समाप्त हो जाता है, इसलिए बैंकर नहीं जीतता. एक टाई इस परिणाम से मेल खाता."
       },
       "client_strings": {
         "banker_hand_label": "बैंकर का हाथ",
@@ -4168,7 +4183,10 @@
       "tutorial_strings": {
         "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "Um total de 8 ou 9 é um natural e encerra a mão. Caso contrário, as mãos compram pela tabela fixa e o total mais alto vence; o jogador cuja aposta coincide com o resultado leva o pote, e uma mão que ninguém acertou é um push que divide o pote.",
         "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "Cada jogador aposta no Jogador, na Banca ou no Empate. Em seguida, são distribuídas duas cartas para a mão do Jogador e duas para a mão da Banca. As cartas 2-9 valem seu valor de face, os 10 e as figuras valem 0, os ases valem 1, e o total de uma mão é sua soma módulo 10.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Predict which hand will finish closest to nine, or bet on a tie.": "Prevê que mão vai terminar mais perto de nove, ou apostar em um empate.",
+        "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "A aposta prevê uma mão, quem estiver sentado neste assento.",
+        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "A segunda aposta desencadeia o acordo. Ambas as mãos terminam em dois, então nenhuma aposta do Banker ganha."
       },
       "client_strings": {
         "banker_hand_label": "Mão da Banca",
@@ -4211,7 +4229,10 @@
       "tutorial_strings": {
         "A total of 8 or 9 is a natural and ends the coup. Otherwise the hands draw by the fixed tableau and the higher total wins; a player whose bet matches the outcome takes the pot, and a coup nobody backed is a push that splits the pot.": "合计 8 或 9 点是天牌，立即结束该局。否则双方按固定牌例摸牌，点数较高者获胜；押中结果的玩家赢得奖池，无人押中的局面为退注，奖池平分。",
         "Each player bets on Player, Banker or Tie. Two cards are then dealt to the Player hand and two to the Banker hand. Cards 2-9 count at face value, 10s and face cards count 0, aces count 1, and a hand's total is its sum mod 10.": "每位玩家押闲家、庄家或和局。然后给闲家手牌发两张牌，给庄家手牌发两张牌。2-9 按面值计，10 和人头牌计 0，A 计 1，一手牌的点数是其总和除以 10 的余数。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Predict which hand will finish closest to nine, or bet on a tie.": "预测谁能完成最接近9的比赛 或者打赌打平",
+        "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.": "赌注预测有人会动手 谁坐在这座位上",
+        "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.": "第二场赌注触发了交易。 双手对两局都打完,所以银行家都赢不了。 一张赌注会和这一结果相符。"
       },
       "client_strings": {
         "banker_hand_label": "庄家手牌",
@@ -4376,5 +4397,24 @@
       "move_ms": 180
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-baccarat"
+  "game_addition_request_id_and_secret": "unpublished-example-baccarat",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Predict which hand will finish closest to nine, or bet on a tie."
+      },
+      {
+        "text": "Back Banker before any cards are dealt. The bet predicts a hand, whoever is sitting in this seat.",
+        "move": {
+          "bet": "banker"
+        }
+      },
+      {
+        "text": "The second bet triggers the deal. Both hands finish on two, so neither Banker bet wins. A tie bet would have matched this result.",
+        "move": {
+          "bet": "banker"
+        }
+      }
+    ]
+  }
 }

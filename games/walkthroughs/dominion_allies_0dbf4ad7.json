@@ -1,0 +1,74 @@
+{
+  "game_id": "0dbf4ad7-c153-4349-b9e4-acb8aa458c30",
+  "name": "Dominion: Allies",
+  "server_code_sha256": "ab8ce7a70c9a9cde703b5d9e62d25eb09ef33cf5d4141a79574bdd13ff9cdd6f",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Earn the most victory points. Early purchases can improve what your deck produces on later turns."
+      },
+      {
+        "text": "Buy Silver. It earns more coins than Copper when drawn, helping pay for more expensive cards.",
+        "move": {
+          "buy": 1
+        }
+      },
+      {
+        "text": "End the turn and draw a fresh hand. The new Silver is in the discard pile for a later shuffle.",
+        "move": {
+          "end": true
+        }
+      },
+      {
+        "text": "The rival buys an action card instead. Its ability will be available when that new card cycles into hand.",
+        "move": {
+          "buy": 6
+        }
+      }
+    ]
+  },
+  "tutorial_strings": {
+    "ar": {
+      "Earn the most victory points. Early purchases can improve what your deck produces on later turns.": "اكسب أكبر عدد من نقاط النصر. يمكن للمشتريات المبكرة تحسين ما ينتجه سطح السفينة في المنعطفات اللاحقة.",
+      "Buy Silver. It earns more coins than Copper when drawn, helping pay for more expensive cards.": "اشتري الفضة. تكسب عملات معدنية أكثر من النحاس عند السحب ، مما يساعد على دفع ثمن البطاقات الأكثر تكلفة.",
+      "End the turn and draw a fresh hand. The new Silver is in the discard pile for a later shuffle.": "انهي الدور وارسمي يدًا جديدة. الفضة الجديدة في كومة الرمي لخلط لاحق.",
+      "The rival buys an action card instead. Its ability will be available when that new card cycles into hand.": "المنافس يشتري بطاقة عمل بدلا من ذلك. سوف تكون قدرتها متاحة عندما تدور تلك البطاقة الجديدة في متناول اليد."
+    },
+    "de": {
+      "Earn the most victory points. Early purchases can improve what your deck produces on later turns.": "Verdienen Sie die meisten Siegespunkte. Frühe Einkäufe können verbessern, was Ihr Deck produziert auf späteren Runden.",
+      "Buy Silver. It earns more coins than Copper when drawn, helping pay for more expensive cards.": "Kaufen Sie Silber. Es verdient mehr Münzen als Kupfer, wenn gezogen, helfen, für teurere Karten zu bezahlen.",
+      "End the turn and draw a fresh hand. The new Silver is in the discard pile for a later shuffle.": "Beenden Sie die Runde und ziehen Sie eine frische Hand. Das neue Silber ist im Ablagestapel für ein späteres Mischen.",
+      "The rival buys an action card instead. Its ability will be available when that new card cycles into hand.": "Der Rivale kauft stattdessen eine Aktionskarte. Seine Fähigkeit wird verfügbar sein, wenn diese neue Karte in die Hand kreist."
+    },
+    "es": {
+      "Earn the most victory points. Early purchases can improve what your deck produces on later turns.": "Ganar la mayoría de los puntos de victoria. Las compras tempranas pueden mejorar lo que tu baraja produce en turnos posteriores.",
+      "Buy Silver. It earns more coins than Copper when drawn, helping pay for more expensive cards.": "Comprar Plata. Gana más monedas que cobre cuando se dibuja, ayudando a pagar por tarjetas más caras.",
+      "End the turn and draw a fresh hand. The new Silver is in the discard pile for a later shuffle.": "Finaliza el turno y dibuja una mano fresca. La nueva Plata está en el montón de descartes para un baraja posterior.",
+      "The rival buys an action card instead. Its ability will be available when that new card cycles into hand.": "El rival compra una tarjeta de acción en su lugar. Su capacidad estará disponible cuando los ciclos de la nueva tarjeta en mano."
+    },
+    "fr": {
+      "Earn the most victory points. Early purchases can improve what your deck produces on later turns.": "Gagnez le plus de points de victoire. Les achats anticipés peuvent améliorer ce que votre pont produit sur les tours ultérieurs.",
+      "Buy Silver. It earns more coins than Copper when drawn, helping pay for more expensive cards.": "Acheter argent. Il gagne plus de pièces que le cuivre quand tiré, aidant à payer pour des cartes plus chères.",
+      "End the turn and draw a fresh hand. The new Silver is in the discard pile for a later shuffle.": "Finissez le tour et tirez une main fraîche. Le nouvel argent est dans la pile de déchets pour un mélange ultérieur.",
+      "The rival buys an action card instead. Its ability will be available when that new card cycles into hand.": "Le rival achète une carte d'action à la place. Sa capacité sera disponible lorsque cette nouvelle carte se déroule entre les mains."
+    },
+    "hi": {
+      "Earn the most victory points. Early purchases can improve what your deck produces on later turns.": "सबसे बड़ी जीत के मुद्दे को कान से सुनिए ।",
+      "Buy Silver. It earns more coins than Copper when drawn, helping pay for more expensive cards.": "यह बहुत ही महँगी और महँगी होती है ।",
+      "End the turn and draw a fresh hand. The new Silver is in the discard pile for a later shuffle.": "दूसरी तरफ, एक नयी चान्दी को ढेरों ढेरों ढेरों ढेरों चीज़ें मिल जाती हैं ।",
+      "The rival buys an action card instead. Its ability will be available when that new card cycles into hand.": "इसके बजाय, विरोधी एक क्रिया कार्ड खरीदता है ।"
+    },
+    "pt": {
+      "Earn the most victory points. Early purchases can improve what your deck produces on later turns.": "Ganhe os pontos mais vitória. Compras precoces podem melhorar o que o seu deck produz em turnos posteriores.",
+      "Buy Silver. It earns more coins than Copper when drawn, helping pay for more expensive cards.": "Comprar Prata. Ganha mais moedas do que cobre quando tirado, ajudando a pagar por cartões mais caros.",
+      "End the turn and draw a fresh hand. The new Silver is in the discard pile for a later shuffle.": "Termine a virada e desenhe uma mão nova. A nova Prata está na pilha de desembarque para um posterior shuffle.",
+      "The rival buys an action card instead. Its ability will be available when that new card cycles into hand.": "O rival compra um cartão de ação em vez disso. Sua capacidade estará disponível quando esse novo cartão se enrola em mãos."
+    },
+    "zh": {
+      "Earn the most victory points. Early purchases can improve what your deck produces on later turns.": "赢得最丰厚的胜利点。 提前购买可以改善您的甲板在以后的轮转上生产的产品。",
+      "Buy Silver. It earns more coins than Copper when drawn, helping pay for more expensive cards.": "买银,比画时铜挣得多 帮助买更贵的卡",
+      "End the turn and draw a fresh hand. The new Silver is in the discard pile for a later shuffle.": "转弯结束,画出新的手。新的银牌在丢弃堆里, 以后再打牌。",
+      "The rival buys an action card instead. Its ability will be available when that new card cycles into hand.": "对手购买了行动卡。 当新的卡片周期到来时, 其能力将可用。"
+    }
+  }
+}

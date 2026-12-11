@@ -910,7 +910,13 @@
       "game_ui_rules": "في دورك، اختر الرمي أو الرمي مع Vari. يبدّل Vari مجموعات الفوز والخسارة لهذه الرمية فقط. الرمية المحايدة تنقل النرد إلى الخصم بلا نقاط. ينال الفائز بالجولة نقطة ويرمي في الدور التالي. أول من يفوز بثلاث جولات يفوز بالمباراة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "ارمِ نردين. 3-3 أو 5-5 أو 6-6 أو 5-6 تفوز للرامي؛ 1-1 أو 2-2 أو 4-4 أو 1-2 تخسر. غير ذلك يمرر النرد. اختر vari قبل الرمي لعكس النتائج. الفائز يرمي تاليًا. ثلاث جولات تكسب المباراة."
+        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "ارمِ نردين. 3-3 أو 5-5 أو 6-6 أو 5-6 تفوز للرامي؛ 1-1 أو 2-2 أو 4-4 أو 1-2 تخسر. غير ذلك يمرر النرد. اختر vari قبل الرمي لعكس النتائج. الفائز يرمي تاليًا. ثلاث جولات تكسب المباراة.",
+        "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.": "كن أول من يفوز بثلاث جولات. أزواج ومجموعات محددة ، بدلاً من المجموع وحده ، تقرر كل لفة.",
+        "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "اللاعب 1 · ارمِ\n2 و 4 محايد. لا لاعب يسجل ويمر النرد.",
+        "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "اللاعب 2 · ارمِ\nواحد و أربعة أيضاً محايدان. هذا هو المزيج الدقيق الذي يهم.",
+        "Player 1 · Roll\nSix and three again passes the dice without scoring.": "اللاعب 1 · ارمِ\nستة وثلاثة يمر النرد مرة أخرى دون تسجيل.",
+        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "اللاعب 2 · ارمِ\nأربعة مزدوجة يفقد الجولة للدحرجة، وإعطاء الخصم نقطة.",
+        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "اللاعب 1 · ارمِ\nستة انتصارات مزدوجة للبكرات. الفائز يتدحرج مرة أخرى والآن لديه نقطتين."
       },
       "client_strings": {
         "waiting": "في انتظار المنصة…",
@@ -942,7 +948,13 @@
       "game_ui_rules": "Wähle in deinem Zug Würfeln oder Mit Vari würfeln. Vari vertauscht die Gewinn- und Verlustkombinationen für diesen Wurf. Bei einem neutralen Wurf wechseln die Würfel ohne Punkt. Wer die Runde gewinnt, erhält einen Punkt und würfelt als Nächstes. Drei gewonnene Runden entscheiden das Spiel.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
-        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Würfle zwei Würfel. 3-3, 5-5, 6-6 oder 5-6 gewinnt; 1-1, 2-2, 4-4 oder 1-2 verliert. Sonst wechseln die Würfel. Vari kehrt Gewinne und Verluste um. Der Rundensieger würfelt weiter. Drei Rundensiege gewinnen."
+        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Würfle zwei Würfel. 3-3, 5-5, 6-6 oder 5-6 gewinnt; 1-1, 2-2, 4-4 oder 1-2 verliert. Sonst wechseln die Würfel. Vari kehrt Gewinne und Verluste um. Der Rundensieger würfelt weiter. Drei Rundensiege gewinnen.",
+        "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.": "Seien Sie der erste, der drei Runden gewinnt. Spezifische Paare und Kombinationen, anstatt die Summe allein, entscheiden jede Rolle.",
+        "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "Spieler 1 · Würfeln\nEin Zwei und Vier ist neutral. Weder Spieler punktet und die Würfel passieren.",
+        "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "Spieler 2 · Würfeln\nEin Eins und vier ist ebenfalls neutral. Es ist die exakte Kombination, die zählt.",
+        "Player 1 · Roll\nSix and three again passes the dice without scoring.": "Spieler 1 · Würfeln\nSechs und drei gehen wieder die Würfel ohne Punkte.",
+        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "Spieler 2 · Würfeln\nDie Runde verliert die Doppel Vier für die Rolle, was dem Gegner einen Punkt gibt.",
+        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "Spieler 1 · Würfeln\nDoppelt sechs gewinnt für die Rolle. Der Gewinner rollt wieder und hat jetzt zwei Punkte."
       },
       "client_strings": {
         "waiting": "Warten auf die Plattform…",
@@ -974,7 +986,13 @@
       "game_ui_rules": "En tu turno, elige Tirar o Tirar con Vari. Vari intercambia las combinaciones ganadoras y perdedoras en esa tirada. Una tirada neutra pasa los dados sin dar puntos. Quien gana la ronda suma un punto y tira a continuación. Gana la partida quien gane tres rondas primero.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lanza dos dados. 3-3, 5-5, 6-6 o 5-6 gana la ronda; 1-1, 2-2, 4-4 o 1-2 la pierde. Otros resultados pasan los dados. Puedes elegir vari para invertir victorias y derrotas. El ganador lanza después. Tres rondas ganadas vencen."
+        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lanza dos dados. 3-3, 5-5, 6-6 o 5-6 gana la ronda; 1-1, 2-2, 4-4 o 1-2 la pierde. Otros resultados pasan los dados. Puedes elegir vari para invertir victorias y derrotas. El ganador lanza después. Tres rondas ganadas vencen.",
+        "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.": "Sé el primero en ganar tres rondas. Los pares y combinaciones específicos, en lugar de la totalidad, deciden cada rollo.",
+        "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "Jugador 1 · Lanzar\nUn dos y cuatro es neutral. Ninguno de los dos resultados y los dados pasan.",
+        "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "Jugador 2 · Lanzar\nUn uno y cuatro también son neutrales. Es la combinación exacta lo que importa.",
+        "Player 1 · Roll\nSix and three again passes the dice without scoring.": "Jugador 1 · Lanzar\nSeis y tres pasan de nuevo los dados sin anotar.",
+        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "Jugador 2 · Lanzar\nEl doble cuatro pierde la ronda por el rodillo, dando al oponente un punto.",
+        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "Jugador 1 · Lanzar\nDoble seis victorias para el rodillo. El ganador vuelve a rodar y ahora tiene dos puntos."
       },
       "client_strings": {
         "waiting": "Esperando la plataforma…",
@@ -1006,7 +1024,13 @@
       "game_ui_rules": "À votre tour, choisissez Lancer ou Lancer avec Vari. Vari inverse les combinaisons gagnantes et perdantes pour ce lancer. Un lancer neutre passe les dés sans donner de point. Le gagnant de la manche marque un point et lance ensuite. Le premier à gagner trois manches remporte la partie.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lancez deux dés. 3-3, 5-5, 6-6 ou 5-6 gagne ; 1-1, 2-2, 4-4 ou 1-2 perd. Sinon, passez les dés. Choisissez vari avant de lancer pour inverser gains et pertes. Le gagnant relance. Trois manches gagnées donnent la victoire."
+        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lancez deux dés. 3-3, 5-5, 6-6 ou 5-6 gagne ; 1-1, 2-2, 4-4 ou 1-2 perd. Sinon, passez les dés. Choisissez vari avant de lancer pour inverser gains et pertes. Le gagnant relance. Trois manches gagnées donnent la victoire.",
+        "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.": "Soyez le premier à gagner trois tours. Des paires et des combinaisons spécifiques, plutôt que le total seul, décident chaque rouleau.",
+        "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "Joueur 1 · Lancer\nUn deux et quatre est neutre. Ni les scores des joueurs ni le passe des dés.",
+        "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "Joueur 2 · Lancer\nUn et quatre sont également neutres. C'est la combinaison exacte qui compte.",
+        "Player 1 · Roll\nSix and three again passes the dice without scoring.": "Joueur 1 · Lancer\nSix et trois passe encore les dés sans marquer.",
+        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "Joueur 2 · Lancer\nLe double quatre perd le round pour le rouleau, donnant un point à l'adversaire.",
+        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "Joueur 1 · Lancer\nDouble six victoires pour le rouleau. Le gagnant roule encore et a maintenant deux points."
       },
       "client_strings": {
         "waiting": "En attente de la plateforme…",
@@ -1038,7 +1062,13 @@
       "game_ui_rules": "अपनी बारी पर फेंकें या Vari के साथ फेंकें चुनें। Vari उस रोल में जीत और हार वाले जोड़ों को उलट देता है। तटस्थ रोल पर कोई अंक नहीं मिलता और पासे दूसरे खिलाड़ी को जाते हैं। राउंड जीतने वाले को एक अंक मिलता है और वही अगली बार फेंकता है। पहले तीन राउंड जीतने वाला मैच जीतता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "दो पासे फेंकें। 3-3, 5-5, 6-6 या 5-6 फेंकने वाले को दौर जिताते हैं; 1-1, 2-2, 4-4 या 1-2 हराते हैं। अन्य पर पासे दूसरे को दें। vari से जीत-हार उलटें। विजेता फिर फेंकता है। तीन दौर जीतें।"
+        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "दो पासे फेंकें। 3-3, 5-5, 6-6 या 5-6 फेंकने वाले को दौर जिताते हैं; 1-1, 2-2, 4-4 या 1-2 हराते हैं। अन्य पर पासे दूसरे को दें। vari से जीत-हार उलटें। विजेता फिर फेंकता है। तीन दौर जीतें।",
+        "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.": "तीन रन जीतने के लिए पहले व्यक्ति बनें। विशिष्ट जोड़े और संयोजन, कुल के बजाय अकेले, प्रत्येक रोल का फैसला करते हैं।",
+        "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "खिलाड़ी 1 · फेंकें\n2 और 4 तटस्थ हैं। कोई भी खिलाड़ी स्कोर नहीं करता है और डीजल पारित होता है।",
+        "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "खिलाड़ी 2 · फेंकें\nएक और चार भी तटस्थ हैं। यह सटीक संयोजन है जो महत्वपूर्ण है।",
+        "Player 1 · Roll\nSix and three again passes the dice without scoring.": "खिलाड़ी 1 · फेंकें\nछह और तीन बार फिर से बिना स्कोर किए गेंद को पार करते हैं।",
+        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "खिलाड़ी 2 · फेंकें\nडबल चार रोलर के लिए रेंज खो देता है, प्रतिद्वंद्वी को एक बिंदु देता है।",
+        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "खिलाड़ी 1 · फेंकें\nरॉलर के लिए दोगुना छह जीतें। विजेता फिर से रोल कर रहे हैं और अब दो अंक है।"
       },
       "client_strings": {
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
@@ -1070,7 +1100,13 @@
       "game_ui_rules": "Na sua vez, escolha Rolar ou Rolar com Vari. Vari troca as combinações vencedoras e perdedoras nessa rolagem. Em uma rolagem neutra, os dados passam sem pontuar. Quem ganha a rodada marca um ponto e rola em seguida. Vence a partida quem ganhar três rodadas primeiro.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lance dois dados. 3-3, 5-5, 6-6 ou 5-6 vence; 1-1, 2-2, 4-4 ou 1-2 perde. Outros resultados passam os dados. Vari inverte vitórias e derrotas antes de lançar. O vencedor lança depois. Três rodadas vencidas ganham."
+        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "Lance dois dados. 3-3, 5-5, 6-6 ou 5-6 vence; 1-1, 2-2, 4-4 ou 1-2 perde. Outros resultados passam os dados. Vari inverte vitórias e derrotas antes de lançar. O vencedor lança depois. Três rodadas vencidas ganham.",
+        "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.": "Seja o primeiro a ganhar três rodadas. Pares específicos e combinações, em vez do total sozinho, decidir cada rolo.",
+        "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "Jogador 1 · Lançar\nUm dois e quatro é neutro. Nenhum dos jogadores marca e os dados passam.",
+        "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "Jogador 2 · Lançar\nUm e quatro também são neutros. É a combinação exata que importa.",
+        "Player 1 · Roll\nSix and three again passes the dice without scoring.": "Jogador 1 · Lançar\nSeis e três passam os dados sem marcar.",
+        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "Jogador 2 · Lançar\nDuplo quatro perde a rodada para o rolo, dando ao oponente um ponto.",
+        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "Jogador 1 · Lançar\nDuplo seis vitórias para o rolo. O vencedor roda novamente e agora tem dois pontos."
       },
       "client_strings": {
         "waiting": "Aguardando a plataforma…",
@@ -1102,7 +1138,13 @@
       "game_ui_rules": "轮到你时，选择掷骰或使用 Vari 掷骰。Vari 只对本次掷骰交换取胜和落败的组合。掷出中性组合时，双方均不得分，换对手掷骰。每轮胜者得一分并掷下一次。先赢三轮者获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "掷两骰。3-3、5-5、6-6或5-6让投掷者赢本局；1-1、2-2、4-4或1-2让其输。其他结果交换骰子且不结算。投掷前可选vari反转胜负。局胜者继续投，先赢三局者获胜。"
+        "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.": "掷两骰。3-3、5-5、6-6或5-6让投掷者赢本局；1-1、2-2、4-4或1-2让其输。其他结果交换骰子且不结算。投掷前可选vari反转胜负。局胜者继续投，先赢三局者获胜。",
+        "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.": "得三轮比赛第一胜者。 特定的对子和组合,而不是全部,决定每一卷。",
+        "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.": "玩家 1 · 掷骰\nA2和4是中立的。玩家的分数和骰子球都没有",
+        "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.": "玩家 2 · 掷骰\nA和4也是中立的。重要的是两者的完全结合。",
+        "Player 1 · Roll\nSix and three again passes the dice without scoring.": "玩家 1 · 掷骰\n六和三 再一次通过骰子 而不得分",
+        "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.": "玩家 2 · 掷骰\n双倍四分让滚轮输掉回合 给对手一个点",
+        "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.": "玩家 1 · 掷骰\n滚轮队双赢六胜赢家再次滚动 现在有两分"
       },
       "client_strings": {
         "waiting": "正在等待平台…",
@@ -1128,5 +1170,48 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-barbut"
+  "game_addition_request_id_and_secret": "unpublished-example-barbut",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Be the first to win three rounds. Specific pairs and combinations, rather than the total alone, decide each roll.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Roll\nA two and four is neutral. Neither player scores and the dice pass.",
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "text": "Player 2 · Roll\nA one and four is also neutral. It is the exact combination that matters.",
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "text": "Player 1 · Roll\nSix and three again passes the dice without scoring.",
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "text": "Player 2 · Roll\nDouble four loses the round for the roller, giving the opponent a point.",
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      },
+      {
+        "text": "Player 1 · Roll\nDouble six wins for the roller. The winner rolls again and now has two points.",
+        "move": {
+          "a": "roll",
+          "n": 0
+        }
+      }
+    ]
+  }
 }

@@ -2702,7 +2702,11 @@
         "Deal 13 cards each. The upcard's suit is trump.": "Reparte 13 cartas a cada jugador. El palo de la carta boca arriba es el triunfo.",
         "Lead a card. Follow suit if you can. The highest card of the led suit wins the trick, unless a trump is played.": "Abre una carta. Sigue el palo si puedes. La carta más alta del palo abierto gana la baza, salvo que se juegue un triunfo.",
         "In the first 13 tricks, the winner takes the upcard and the loser draws from the talon. In the last 13 tricks, no cards are drawn.": "En las 13 primeras bazas, el ganador toma la carta boca arriba y el perdedor roba del talón. En las 13 últimas bazas, no se roban cartas.",
-        "Win the most tricks in the last 13 tricks to win the hand.": "Gana más bazas en las 13 últimas bazas para ganar la mano."
+        "Win the most tricks in the last 13 tricks to win the hand.": "Gana más bazas en las 13 últimas bazas para ganar la mano.",
+        "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "Utilice los trucos de apertura para recoger buenas cartas, luego ganar la mayoría de trucos en la segunda mitad del trato.",
+        "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "Lidera el dos de picas. Un bajo riesgo de plomo pierde la tarjeta de premio visible, pero guarda las cartas más altas para más tarde.",
+        "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "Sigue con el seis de picas para ganar el truco. El ganador obtiene la carta de stock visible; el otro jugador obtiene la oculta.",
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "El ganador del truco lleva un cuatro de corazones a continuación. Mira el nuevo premio antes de gastar una tarjeta alta para desafiarlo."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -2749,7 +2753,11 @@
         "Deal 13 cards each. The upcard's suit is trump.": "Distribuez 13 cartes à chaque joueur. La couleur de la carte retournée est l'atout.",
         "Lead a card. Follow suit if you can. The highest card of the led suit wins the trick, unless a trump is played.": "Entamez une carte. Suivez la couleur si vous le pouvez. La carte la plus forte de la couleur entamée gagne le pli, sauf si un atout est joué.",
         "In the first 13 tricks, the winner takes the upcard and the loser draws from the talon. In the last 13 tricks, no cards are drawn.": "Dans les 13 premiers plis, le gagnant prend la carte retournée et le perdant pioche dans le talon. Dans les 13 derniers plis, aucune carte n'est piochée.",
-        "Win the most tricks in the last 13 tricks to win the hand.": "Gagnez le plus de plis dans les 13 derniers plis pour gagner la donne."
+        "Win the most tricks in the last 13 tricks to win the hand.": "Gagnez le plus de plis dans les 13 derniers plis pour gagner la donne.",
+        "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "Utilisez les astuces d'ouverture pour collecter de bonnes cartes, puis gagnez le plus de astuces dans la seconde moitié de l'affaire.",
+        "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "Dirigez les deux de piques. Un faible plomb risque de perdre la carte de prix visible, mais garde des cartes plus élevées pour plus tard.",
+        "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "Suivez avec les six piques pour gagner le tour. Le gagnant obtient la carte de stock visible; l'autre joueur obtient le caché.",
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "Le gagnant de la ruse mène quatre de cœurs ensuite. Regardez le nouveau prix avant de dépenser une carte haute pour le défier."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -2796,7 +2804,11 @@
         "Deal 13 cards each. The upcard's suit is trump.": "Geben Sie jedem Spieler 13 Karten. Die Farbe der aufgedeckten Karte ist Trumpf.",
         "Lead a card. Follow suit if you can. The highest card of the led suit wins the trick, unless a trump is played.": "Spielen Sie eine Karte an. Bedienen Sie die Farbe, wenn Sie können. Die höchste Karte der angespielten Farbe gewinnt den Stich, es sei denn, ein Trumpf wird gespielt.",
         "In the first 13 tricks, the winner takes the upcard and the loser draws from the talon. In the last 13 tricks, no cards are drawn.": "In den ersten 13 Stichen nimmt der Gewinner die aufgedeckte Karte und der Verlierer zieht vom Talon. In den letzten 13 Stichen werden keine Karten gezogen.",
-        "Win the most tricks in the last 13 tricks to win the hand.": "Gewinnen Sie die meisten Stiche in den letzten 13 Stichen, um das Spiel zu gewinnen."
+        "Win the most tricks in the last 13 tricks to win the hand.": "Gewinnen Sie die meisten Stiche in den letzten 13 Stichen, um das Spiel zu gewinnen.",
+        "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "Verwenden Sie die Eröffnungstricks, um gute Karten zu sammeln, dann gewinnen Sie die meisten Tricks in der zweiten Hälfte des Deals.",
+        "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "Führen Sie die Pik-Zwei. Ein geringes Blei Risiko, die sichtbare Preiskarte zu verlieren, aber spart höhere Karten für später.",
+        "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "Folgen Sie mit den Pik-Sechs, um den Stich zu gewinnen. Der Gewinner erhält die sichtbare Aktienkarte; der andere Spieler bekommt die versteckte Karte.",
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "Der Stichgewinner führt als nächstes eine Herz-Vier. Schaut euch den neuen Preis an, bevor ihr eine hohe Karte ausgibt, um sie herauszufordern."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht am Zug",
@@ -2843,7 +2855,11 @@
         "Deal 13 cards each. The upcard's suit is trump.": "Distribua 13 cartas a cada jogador. O naipe da carta virada para cima é o trunfo.",
         "Lead a card. Follow suit if you can. The highest card of the led suit wins the trick, unless a trump is played.": "Abra uma carta. Siga o naipe se puder. A carta mais alta do naipe aberto ganha a vaza, salvo se for jogado um trunfo.",
         "In the first 13 tricks, the winner takes the upcard and the loser draws from the talon. In the last 13 tricks, no cards are drawn.": "Nas 13 primeiras vazas, o vencedor toma a carta virada para cima e o perdedor compra do talão. Nas 13 últimas vazas, não se compram cartas.",
-        "Win the most tricks in the last 13 tricks to win the hand.": "Ganhe mais vazas nas 13 últimas vazas para ganhar a mão."
+        "Win the most tricks in the last 13 tricks to win the hand.": "Ganhe mais vazas nas 13 últimas vazas para ganhar a mão.",
+        "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "Use os truques de abertura para coletar cartas boas, em seguida, ganhar a maioria de truques na segunda metade do negócio.",
+        "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "Leve o dois de espadas. Um lead baixo corre o risco de perder o cartão de prémio visível, mas guarda cartas mais altas para mais tarde.",
+        "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "Siga com o seis de espadas para ganhar o truque. O vencedor recebe a carta visível de estoque; o outro jogador fica com a oculta.",
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "O vencedor do truque lidera um quatro de corações a seguir. Olhe para o novo prêmio antes de gastar um cartão alto para desafiar."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a tua vez",
@@ -2890,7 +2906,11 @@
         "Deal 13 cards each. The upcard's suit is trump.": "每人发13张牌。明牌的花色为王牌。",
         "Lead a card. Follow suit if you can. The highest card of the led suit wins the trick, unless a trump is played.": "领出一张牌。如果有该花色必须跟牌。领出花色中最大的牌赢墩，除非有人出了王牌。",
         "In the first 13 tricks, the winner takes the upcard and the loser draws from the talon. In the last 13 tricks, no cards are drawn.": "在前13墩中，赢墩者拿走明牌，输墩者从牌堆抽牌。在后13墩中，不再抽牌。",
-        "Win the most tricks in the last 13 tricks to win the hand.": "在后13墩中赢得最多墩，即可赢得这一局。"
+        "Win the most tricks in the last 13 tricks to win the hand.": "在后13墩中赢得最多墩，即可赢得这一局。",
+        "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "利用开场游戏来收集好牌 然后赢得交易后半部分最顶尖的把戏",
+        "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "领导黑桃 2。 低铅风险会丢失可见奖卡, 但会留高卡等以后使用 。",
+        "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "跟随黑桃 6 来赢得游戏。 赢者获得可见的股票卡; 另一个玩家获得隐藏的牌 。",
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "魔术赢家接下来会带领四颗心。先看看新奖,然后花大牌去挑战它。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -2937,7 +2957,11 @@
         "Deal 13 cards each. The upcard's suit is trump.": "प्रत्येक खिलाड़ी को 13 पत्ते दें। खुले पत्ते का सूट ट्रम्प है।",
         "Lead a card. Follow suit if you can. The highest card of the led suit wins the trick, unless a trump is played.": "एक पत्ता खेलें। यदि हो सके तो सूट का अनुसरण करें। खेले गए सूट का सबसे ऊँचा पत्ता ट्रिक जीतता है, जब तक कि ट्रम्प न खेला जाए।",
         "In the first 13 tricks, the winner takes the upcard and the loser draws from the talon. In the last 13 tricks, no cards are drawn.": "पहली 13 ट्रिक्स में, विजेता खुला पत्ता लेता है और हारने वाला टैलन से लेता है। आखिरी 13 ट्रिक्स में, कोई पत्ता नहीं लिया जाता।",
-        "Win the most tricks in the last 13 tricks to win the hand.": "हाथ जीतने के लिए आखिरी 13 ट्रिक्स में सबसे अधिक ट्रिक्स जीतें।"
+        "Win the most tricks in the last 13 tricks to win the hand.": "हाथ जीतने के लिए आखिरी 13 ट्रिक्स में सबसे अधिक ट्रिक्स जीतें।",
+        "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "अच्छे कार्ड इकट्ठा करने के लिए शुरूआती चाल का इस्तेमाल करें, फिर सौदा के दूसरे आधे में सबसे बड़ी चाल जीते.",
+        "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "एक कम से कम कारण से वह दृश्‍य पुरस्कार कार्ड को खोने का जोखिम उठाता है, लेकिन बाद में उच्च कार्ड पहुँचाता है ।",
+        "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "चाल जीतने के लिए हुकुम के छक्का के साथ का अनुसरण करें. विजेता ने दृश्‍य स्टॉक कार्ड को बनाया है; अन्य खिलाड़ी छुपाकर एक हो जाता है.",
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "एक उच्च कार्ड को चुनौती देने से पहले एक नए इनाम पर नज़र डालिए ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
@@ -2984,7 +3008,11 @@
         "Deal 13 cards each. The upcard's suit is trump.": "وزّع 13 ورقة على كل لاعب. لون الورقة المكشوفة هو الرابح.",
         "Lead a card. Follow suit if you can. The highest card of the led suit wins the trick, unless a trump is played.": "العب ورقة. اتبع اللون إذا استطعت. أعلى ورقة من اللون المبدوء به تفوز بالحيلة، ما لم تُلعب ورقة رابحة.",
         "In the first 13 tricks, the winner takes the upcard and the loser draws from the talon. In the last 13 tricks, no cards are drawn.": "في الحيل الـ13 الأولى، يأخذ الفائز الورقة المكشوفة ويسحب الخاسر من الكومة. وفي الحيل الـ13 الأخيرة، لا تُسحب أوراق.",
-        "Win the most tricks in the last 13 tricks to win the hand.": "احرز أكبر عدد من الحيل في الحيل الـ13 الأخيرة لتفوز بالجولة."
+        "Win the most tricks in the last 13 tricks to win the hand.": "احرز أكبر عدد من الحيل في الحيل الـ13 الأخيرة لتفوز بالجولة.",
+        "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal.": "استخدم الحيل الافتتاحية لجمع بطاقات جيدة ، ثم الفوز بمعظم الحيل في النصف الثاني من الصفقة.",
+        "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.": "يؤدي اثنين من البستوني. انخفاض الرصاص يخاطر بفقدان بطاقة الجائزة المرئية ، لكنه يحفظ البطاقات الأعلى لوقت لاحق.",
+        "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.": "اتبع مع ستة البستوني للفوز خدعة. الفائز يحصل على بطاقة الأسهم مرئية. لاعب آخر يحصل على واحد مخفي.",
+        "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.": "الفائز خدعة يقود أربعة من قلوب المقبل. ننظر إلى الجائزة الجديدة قبل أن تنفق بطاقة عالية لتحدي ذلك."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3022,5 +3050,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-german_whist"
+  "game_addition_request_id_and_secret": "unpublished-example-german_whist",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Use the opening tricks to collect good cards, then win the most tricks in the second half of the deal."
+      },
+      {
+        "text": "Lead the two of spades. A low lead risks losing the visible prize card, but saves higher cards for later.",
+        "move": {
+          "card": "2S"
+        }
+      },
+      {
+        "text": "Follow with the six of spades to win the trick. The winner gets the visible stock card; the other player gets the hidden one.",
+        "move": {
+          "card": "6S"
+        }
+      },
+      {
+        "text": "The trick winner leads a four of hearts next. Look at the new prize before spending a high card to challenge it.",
+        "move": {
+          "card": "4H"
+        }
+      }
+    ]
+  }
 }

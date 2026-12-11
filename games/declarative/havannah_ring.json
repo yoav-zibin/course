@@ -2140,7 +2140,11 @@
       "game_ui_rules": "تدلّ النقطة الممتلئة بجوار الاسم على الأحجار الكهرمانية، وتدلّ الدائرة الفارغة على الأحجار الزرقاء. في دورك، المس خانة فارغة محدّدة. تميّز الخانات الذهبية الزوايا الست، ويحدّد إطار آخر حجر وُضع.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Threaten two endings at once — ring, bridge, or fork.": "هدّد بنهايتين معاً — حلقة أو جسر أو شوكة."
+        "Threaten two endings at once — ring, bridge, or fork.": "هدّد بنهايتين معاً — حلقة أو جسر أو شوكة.",
+        "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "يبدأ اللاعب الكهرماني على لوحة من 61 خانة، خمس خانات على كل ضلع. يضع اللاعبان بالتناوب حجرًا في خانة فارغة ويحتفظ كل لاعب بلونه طوال المباراة. تفوز بمجموعة متصلة من حجارتك تكوّن حلقة تحيط بخانة واحدة على الأقل (فارغة أو يشغلها أي لاعب)، أو جسرًا يصل بين زاويتين، أو تشعّبًا يصل بين ثلاثة أضلاع مختلفة. لا تُحسب خانات الزوايا ضمن الأضلاع عند تكوين التشعّب. إذا امتلأت اللوحة من دون فائز فالمباراة تعادل.",
+        "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "اللاعب 1 · الخلية 31. مكان بالقرب من الوسط لترك عدة اتجاهات ممكنة لمجموعة متصلة.",
+        "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "اللاعب 2 · الخلية 32. الحجر المجاور يتنافس في تلك المنطقة. إبقاء العين على المسارات المحتملة إلى الزوايا والجانبين وكذلك الحلقات.",
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "اللاعب 1 · الخلية 30. هدّد بنهايتين معاً — حلقة أو جسر أو شوكة."
       },
       "client_strings": {
         "cell_label": "الخلية {n}",
@@ -2167,7 +2171,11 @@
       "game_ui_rules": "Die Namen zeigen die bernsteinfarbenen Steine mit Punkt und die blauen mit Ring. Tippe am Zug auf ein markiertes freies Feld. Goldene Felder markieren die sechs Ecken, eine Umrandung den zuletzt gesetzten Stein.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Threaten two endings at once — ring, bridge, or fork.": "Drohe mit zwei Enden zugleich — Ring, Brücke oder Gabel."
+        "Threaten two endings at once — ring, bridge, or fork.": "Drohe mit zwei Enden zugleich — Ring, Brücke oder Gabel.",
+        "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "Zum Sieg braucht man einen Ring um mindestens ein Feld (frei oder von einer beliebigen Farbe besetzt), eine Brücke zwischen zwei Ecken oder eine Gabel zu drei verschiedenen Seiten.",
+        "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "Spieler 1 · Feld 31. Platz in der Nähe der Mitte, um mehrere mögliche Richtungen für eine verbundene Gruppe zu verlassen.",
+        "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "Spieler 2 · Feld 32. Der benachbarte Stein konkurriert diesen Bereich. Behalten Sie die möglichen Wege zu Ecken und Seiten sowie Ringe im Auge.",
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Spieler 1 · Feld 30. Drohe mit zwei Enden zugleich — Ring, Brücke oder Gabel."
       },
       "client_strings": {
         "cell_label": "Feld {n}",
@@ -2194,7 +2202,11 @@
       "game_ui_rules": "Los nombres identifican las piedras ámbar con punto y las azules con círculo. En tu turno, toca una celda vacía resaltada. Las celdas doradas marcan las seis esquinas y un contorno señala la última piedra.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Threaten two endings at once — ring, bridge, or fork.": "Amenaza dos finales a la vez — anillo, puente u horca."
+        "Threaten two endings at once — ring, bridge, or fork.": "Amenaza dos finales a la vez — anillo, puente u horca.",
+        "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "Gana quien forme un anillo que rodee al menos una celda (vacía u ocupada por cualquier jugador), un puente entre dos esquinas o una horquilla que una tres lados distintos.",
+        "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "Jugador 1 · Celda 31. Colocar cerca del medio para dejar varias direcciones posibles para un grupo conectado.",
+        "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "Jugador 2 · Celda 32. La piedra vecina disputa esa zona. Mantenga un ojo en posibles caminos a esquinas y lados, así como anillos.",
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Jugador 1 · Celda 30. Amenaza dos finales a la vez — anillo, puente u horca."
       },
       "client_strings": {
         "cell_label": "Celda {n}",
@@ -2221,7 +2233,11 @@
       "game_ui_rules": "Les noms indiquent les pierres ambre au point plein et les pierres bleues au cercle vide. À votre tour, touchez une case vide surlignée. Les cases dorées marquent les six coins et un contour signale la dernière pierre posée.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Threaten two endings at once — ring, bridge, or fork.": "Menacez deux fins à la fois — anneau, pont ou fourche."
+        "Threaten two endings at once — ring, bridge, or fork.": "Menacez deux fins à la fois — anneau, pont ou fourche.",
+        "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "Gagnez avec un anneau qui entoure au moins une case (vide ou occupée par l’un ou l’autre joueur), un pont qui relie deux coins ou une fourche qui relie trois côtés différents.",
+        "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "Joueur 1 · Case 31. Placez près du milieu pour laisser plusieurs directions possibles pour un groupe connecté.",
+        "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "Joueur 2 · Case 32. La pierre voisine conteste cette zone. Gardez un oeil sur les chemins possibles aux coins et aux côtés ainsi que les anneaux.",
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Joueur 1 · Case 30. Menacez deux fins à la fois — anneau, pont ou fourche."
       },
       "client_strings": {
         "cell_label": "Case {n}",
@@ -2248,7 +2264,11 @@
       "game_ui_rules": "नाम के आगे ठोस बिंदु अंबर गोटी और खाली वृत्त नीली गोटी दिखाता है। अपनी बारी पर चिह्नित खाली खाना दबाएँ। सुनहरे खाने छह कोने हैं और बाहरी रेखा आखिरी गोटी दिखाती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Threaten two endings at once — ring, bridge, or fork.": "एक साथ दो अंतों की धमकी दें — वलय, पुल या काँटा।"
+        "Threaten two endings at once — ring, bridge, or fork.": "एक साथ दो अंतों की धमकी दें — वलय, पुल या काँटा।",
+        "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "खिलाड़ी बारी-बारी से किसी खाली खाने में एक गोटी रखते हैं और पूरे मैच में अपना रंग रखते हैं।",
+        "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "खिलाड़ी 1 · खाना 31. एक जुड़े समूह के लिए कई संभव निर्देशों को मध्य में रखें.",
+        "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "खिलाड़ी 2 · खाना 32. पड़ोसी पत्थर के बीच की प्रतियोगिता ।",
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "खिलाड़ी 1 · खाना 30. एक साथ दो अंतों की धमकी दें — वलय, पुल या काँटा।"
       },
       "client_strings": {
         "cell_label": "खाना {n}",
@@ -2275,7 +2295,11 @@
       "game_ui_rules": "Os nomes identificam as pedras âmbar com ponto e as azuis com círculo. Na sua vez, toque numa casa vazia destacada. As casas douradas marcam os seis cantos e um contorno marca a última pedra jogada.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Threaten two endings at once — ring, bridge, or fork.": "Ameace dois finais de uma vez — anel, ponte ou garfo."
+        "Threaten two endings at once — ring, bridge, or fork.": "Ameace dois finais de uma vez — anel, ponte ou garfo.",
+        "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "Vence quem formar um anel em torno de pelo menos uma casa (vazia ou ocupada por qualquer jogador), uma ponte entre dois cantos ou uma forquilha que ligue três lados diferentes.",
+        "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "Jogador 1 · Casa 31. Coloque perto do meio para deixar várias direções possíveis para um grupo conectado.",
+        "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "Jogador 2 · Casa 32. A pedra vizinha disputa essa área. Fique de olho em possíveis caminhos para cantos e lados, bem como anéis.",
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "Jogador 1 · Casa 30. Ameace dois finais de uma vez — anel, ponte ou garfo."
       },
       "client_strings": {
         "cell_label": "Casa {n}",
@@ -2302,7 +2326,11 @@
       "game_ui_rules": "玩家姓名旁的实心点和空心圆分别对应琥珀色和蓝色棋子。轮到你时，点击高亮的空格落子。金色格子标出六个角，额外的边框标出最后一枚棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Threaten two endings at once — ring, bridge, or fork.": "同时威胁两种终局——环、桥或叉。"
+        "Threaten two endings at once — ring, bridge, or fork.": "同时威胁两种终局——环、桥或叉。",
+        "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides.": "棋盘有61格，每边5格。琥珀色先手，双方轮流在空格中放一枚棋子，整局颜色固定。率先用同一组相连的棋子完成以下任一棋形即可获胜：围住至少一格的环（环内可以是空格，也可以有任意一方的棋子）、连接两个角的桥，或连接三条不同边的叉。判定叉时，角格不计入任何一边。棋盘下满且无人获胜则为平局。",
+        "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.": "玩家 1 · 第 31 格. 位于中间方,为连接的组留有多个可能的方向。",
+        "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.": "玩家 2 · 第 32 格. 周围的石头与该地区竞争,",
+        "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.": "玩家 1 · 第 30 格. 同时威胁两种终局——环、桥或叉。"
       },
       "client_strings": {
         "cell_label": "第 {n} 格",
@@ -2760,5 +2788,30 @@
       "latest_stone": "{name}, cell {n}, latest move"
     },
     "ui_code": "const WORDS = {\"your_move\": \"Your turn. Tap a marked cell.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"cell_label\": \"Cell {n}\", \"draw\": \"The board is full. It’s a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"wins_ring\": \"{name} wins with a ring.\", \"wins_bridge\": \"{name} wins with a bridge.\", \"wins_fork\": \"{name} wins with a fork.\", \"finished\": \"Match ended.\", \"reviewing\": \"Reviewing the match.\", \"named_stone\": \"{name}, cell {n}\", \"latest_stone\": \"{name}, cell {n}, latest move\"};\n\nconst STONES = [\n  {symbol: '●', color: '#f5bc75'},\n  {symbol: '○', color: '#92d4e7'},\n];\nconst TARGET = {\n  kind: 'polygon',\n  points: [{x: 0, y: -25}, {x: 22, y: -13}, {x: 22, y: 13},\n    {x: 0, y: 25}, {x: -22, y: 13}, {x: -22, y: -13}],\n};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const {view} = state;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay\n      && state.acting_for_player_index === view.seat;\n    const scene = {labels: [], pieces: [], targets: []};\n\n    STONES.forEach(({symbol, color}, seat) => {\n      scene.labels.push({id: 'seat_' + seat, text: symbol + ' ' + (names[seat] ?? ''),\n        x: 18 + 248 * seat, y: 20, font_size: 23, color});\n    });\n\n    const winner = view.winner;\n    let status;\n    if (winner != null) {\n      const key = view.formation ? 'wins_' + view.formation : 'wins';\n      status = t(key, {name: names[winner]});\n    } else if (view.draw) {\n      status = t('draw');\n    } else if (over) {\n      status = t('finished');\n    } else if (state.replay) {\n      status = t('reviewing');\n    } else if (active) {\n      status = t('your_move');\n    } else {\n      status = t('waiting_for', {name: names[view.seat]});\n    }\n    scene.labels.push({id: 'status', text: status, x: 18, y: 56, font_size: 24,\n      color: winner != null ? STONES[winner].color : '#f1ecff'});\n\n    view.cells.forEach((stone, cell) => {\n      if (!stone) return;\n      const last = cell === view.last_cell;\n      scene.pieces.push({id: 'stone_' + cell, type: 'stone_' + (stone - 1), board: 'main',\n        position: {cell: String(cell)}, text: STONES[stone - 1].symbol,\n        selected: last, z: last ? 1 : 0,\n        aria_label: t(last ? 'latest_stone' : 'named_stone', {name: names[stone - 1], n: cell + 1})});\n    });\n\n    let makeMove;\n    for (const move of active ? view.options : []) {\n      const id = 'play_' + move.cell;\n      scene.targets.push({id, board: 'main', position: {cell: String(move.cell)},\n        color: '#e1e9ff20', hit_shape: TARGET, aria_label: t('cell_label', {n: move.cell + 1})});\n      if (message.event?.type === 'tap' && message.event.id === id) makeMove = move;\n    }\n    return makeMove ? {scene, make_move: makeMove} : {scene};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const CELLS=[[0,-4],[1,-4],[2,-4],[3,-4],[4,-4],[-1,-3],[0,-3],[1,-3],[2,-3],[3,-3],[4,-3],[-2,-2],[-1,-2],[0,-2],[1,-2],[2,-2],[3,-2],[4,-2],[-3,-1],[-2,-1],[-1,-1],[0,-1],[1,-1],[2,-1],[3,-1],[4,-1],[-4,0],[-3,0],[-2,0],[-1,0],[0,0],[1,0],[2,0],[3,0],[4,0],[-4,1],[-3,1],[-2,1],[-1,1],[0,1],[1,1],[2,1],[3,1],[-4,2],[-3,2],[-2,2],[-1,2],[0,2],[1,2],[2,2],[-4,3],[-3,3],[-2,3],[-1,3],[0,3],[1,3],[-4,4],[-3,4],[-2,4],[-1,4],[0,4]];const N=CELLS.length,BUDGET=N,RAD=4;const IDX={};CELLS.forEach((c,k)=>{IDX[c[0]+\",\"+c[1]]=k});const DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function isBoundary(q,r){return Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))===RAD}const NEIGHBORS=CELLS.map(([q,r])=>DIRS.map(([dq,dr])=>IDX[q+dq+\",\"+(r+dr)]).filter(index=>index!==void 0));const BOUNDARY=CELLS.map(([q,r])=>isBoundary(q,r));const CORNERS=CELLS.map(([q,r],index)=>BOUNDARY[index]&&(q===0||r===0||q+r===0));const SIDES=CELLS.map(([q,r],index)=>{if(!BOUNDARY[index]||CORNERS[index])return-1;return[q,r,-q-r,-q,-r,q+r].indexOf(RAD)});function enclosesCell(chain){const outside=new Uint8Array(N);const frontier=[];for(let cell=0;cell<N;cell++){if(BOUNDARY[cell]&&!chain.has(cell)){outside[cell]=1;frontier.push(cell)}}while(frontier.length){for(const neighbor of NEIGHBORS[frontier.pop()]){if(!outside[neighbor]&&!chain.has(neighbor)){outside[neighbor]=1;frontier.push(neighbor)}}}return NEIGHBORS.some((neighbors,cell)=>!BOUNDARY[cell]&&!outside[cell]&&!neighbors.some(neighbor=>outside[neighbor]))}function winningFormation(cells,placed){const color=cells[placed];const chain=new Set([placed]);let corners=0;const sides=new Set;for(const cell of chain){if(CORNERS[cell])corners++;if(SIDES[cell]!==-1)sides.add(SIDES[cell]);for(const neighbor of NEIGHBORS[cell]){if(cells[neighbor]===color)chain.add(neighbor)}}if(corners>=2)return\"bridge\";if(sides.size>=3)return\"fork\";if(chain.size>=6&&enclosesCell(chain))return\"ring\";return null}function legalMoves(state){if(state.over)return[];const moves=[];state.cells.forEach((v,i)=>{if(v===0)moves.push({cell:i})});return moves}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{cells:state.cells,seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,last_cell:state.last_cell??null,formation:state.formation??null,plies:state.plies,plies_left:BUDGET-state.plies,options:legalMoves(state)}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Win by completing a ring around at least one cell (empty or occupied by either player), a bridge joining two corners, or a fork joining three different sides."
+      },
+      {
+        "text": "Player 1 · Cell 31. Place near the middle to leave several possible directions for a connected group.",
+        "move": {
+          "cell": 30
+        }
+      },
+      {
+        "text": "Player 2 · Cell 32. The neighboring stone contests that area. Keep an eye on possible paths to corners and sides as well as rings.",
+        "move": {
+          "cell": 31
+        }
+      },
+      {
+        "text": "Player 1 · Cell 30. Threaten two endings at once — ring, bridge, or fork.",
+        "move": {
+          "cell": 29
+        }
+      }
+    ]
   }
 }

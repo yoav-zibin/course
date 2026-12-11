@@ -5009,7 +5009,11 @@
         "Four players in two partnerships. You get four cards, bid for the right to name trumps, then get four more. Cards rank Jack, 9, Ace, 10, King, Queen, 8, 7, and Jacks score 3 points, 9s score 2, Aces and 10s score 1 — 28 points in the cards, plus 1 for the last trick.": "Cuatro jugadores en dos parejas. Recibes cuatro cartas, pujas por el derecho a nombrar el triunfo y luego recibes cuatro más. Las cartas ordenan jota, 9, as, 10, rey, dama, 8, 7, y las jotas valen 3 puntos, los nueves 2, los ases y los dieces 1 — 28 puntos en las cartas, más 1 por la última baza.",
         "Bid from 15 to 29 points or pass. Passing is final, and if the first three players pass, the dealer must bid 15. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "Puja de 15 a 29 puntos o pasa. Pasar es definitivo, y si los tres primeros jugadores pasan, el repartidor debe pujar 15. El mejor postor elige en secreto el palo de triunfo — ni siquiera su pareja lo sabe.",
         "The dealer's left leads. Follow suit if you can. If you cannot, you must ask for the trump to be declared: it is shown to everyone, and trumps win tricks from then on. You may still play any card.": "El jugador a la izquierda del repartidor sale. Sigue el palo si puedes. Si no puedes, debes pedir que se declare el triunfo: se muestra a todos, y los triunfos ganan las bazas desde entonces. Aun así puedes jugar cualquier carta.",
-        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "Si tienes el rey y la dama de triunfos después de declarado el triunfo, puedes declarar la Pareja justo después de que tu bando gane una baza: mueve en 4 los puntos que el bando que pujó necesita. Después de ocho bazas, el bando que pujó gana si alcanzó la exigencia; en caso contrario ganan los defensores."
+        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "Si tienes el rey y la dama de triunfos después de declarado el triunfo, puedes declarar la Pareja justo después de que tu bando gane una baza: mueve en 4 los puntos que el bando que pujó necesita. Después de ocho bazas, el bando que pujó gana si alcanzó la exigencia; en caso contrario ganan los defensores.",
+        "Player 2 · Bid 22. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Jugador 2 · Pujar 22. Una oferta inicial moderada permite aspirar al contrato sin impedir que suban las manos más fuertes.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jugador 3 · Pasar. Pasar deja el contrato a otro postor, que tendrá que cumplir su oferta.",
+        "Player 4 · Pass. Passing is final, and if the first three players pass, the dealer must bid 15.": "Jugador 4 · Pasar. Pasar es definitivo, y si los tres primeros jugadores pasan, el repartidor debe pujar 15.",
+        "Player 1 · Pass. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "Jugador 1 · Pasar. El mejor postor elige en secreto el palo de triunfo — ni siquiera su pareja lo sabe."
       },
       "client_strings": {
         "bid_button": "Pujar {bid}",
@@ -5080,7 +5084,11 @@
         "Four players in two partnerships. You get four cards, bid for the right to name trumps, then get four more. Cards rank Jack, 9, Ace, 10, King, Queen, 8, 7, and Jacks score 3 points, 9s score 2, Aces and 10s score 1 — 28 points in the cards, plus 1 for the last trick.": "Quatre joueurs en deux partenariats. Vous recevez quatre cartes, vous enchérissez pour le droit de nommer l'atout, puis vous en recevez quatre de plus. Les cartes se classent valet, 9, as, 10, roi, dame, 8, 7, et les valets valent 3 points, les 9 : 2, les as et les 10 : 1 — 28 points dans les cartes, plus 1 pour le dernier pli.",
         "Bid from 15 to 29 points or pass. Passing is final, and if the first three players pass, the dealer must bid 15. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "Enchérissez de 15 à 29 points ou passez. Passer est définitif, et si les trois premiers joueurs passent, le donneur doit enchérir 15. Le plus fort enchérisseur choisit secrètement la couleur d'atout — même son partenaire ne la connaît pas.",
         "The dealer's left leads. Follow suit if you can. If you cannot, you must ask for the trump to be declared: it is shown to everyone, and trumps win tricks from then on. You may still play any card.": "Le joueur à la gauche du donneur entame. Fournissez de la couleur si vous pouvez. Sinon, vous devez demander la déclaration de l'atout : il est montré à tous, et les atouts gagnent les plis dès lors. Vous pouvez quand même jouer n'importe quelle carte.",
-        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "Si vous tenez le roi et la dame d'atout après la déclaration de l'atout, vous pouvez déclarer la Paire juste après que votre camp a gagné un pli : cela déplace de 4 les points dont le camp de l'enchérisseur a besoin. Après huit plis, le camp de l'enchérisseur gagne s'il a atteint l'exigence ; sinon, les défenseurs gagnent."
+        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "Si vous tenez le roi et la dame d'atout après la déclaration de l'atout, vous pouvez déclarer la Paire juste après que votre camp a gagné un pli : cela déplace de 4 les points dont le camp de l'enchérisseur a besoin. Après huit plis, le camp de l'enchérisseur gagne s'il a atteint l'exigence ; sinon, les défenseurs gagnent.",
+        "Player 2 · Bid 22. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Joueur 2 · Enchérir 22. Une première enchère modeste permet de viser le contrat sans empêcher les mains plus fortes de surenchérir.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Joueur 3 · Passer. Passer laisse le contrat à un autre enchérisseur, qui devra tenir sa promesse.",
+        "Player 4 · Pass. Passing is final, and if the first three players pass, the dealer must bid 15.": "Joueur 4 · Passer. Passer est définitif, et si les trois premiers joueurs passent, le donneur doit enchérir 15.",
+        "Player 1 · Pass. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "Joueur 1 · Passer. Le plus fort enchérisseur choisit secrètement la couleur d'atout — même son partenaire ne la connaît pas."
       },
       "client_strings": {
         "bid_button": "Enchérir {bid}",
@@ -5151,7 +5159,11 @@
         "Four players in two partnerships. You get four cards, bid for the right to name trumps, then get four more. Cards rank Jack, 9, Ace, 10, King, Queen, 8, 7, and Jacks score 3 points, 9s score 2, Aces and 10s score 1 — 28 points in the cards, plus 1 for the last trick.": "Vier Spieler in zwei Partnerschaften. Sie erhalten vier Karten, bieten um das Recht, den Trumpf zu bestimmen, und erhalten dann vier weitere. Die Karten rangieren Bube, 9, Ass, 10, König, Dame, 8, 7, und Buben zählen 3 Punkte, Neunen 2, Asse und Zehnen 1 — 28 Punkte in den Karten, plus 1 für den letzten Stich.",
         "Bid from 15 to 29 points or pass. Passing is final, and if the first three players pass, the dealer must bid 15. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "Bieten Sie 15 bis 29 Punkte oder passen Sie. Passen ist endgültig, und passen die ersten drei Spieler, muss der Geber 15 bieten. Der Höchstbietende wählt heimlich die Trumpffarbe — nicht einmal sein Partner kennt sie.",
         "The dealer's left leads. Follow suit if you can. If you cannot, you must ask for the trump to be declared: it is shown to everyone, and trumps win tricks from then on. You may still play any card.": "Der Spieler links vom Geber spielt aus. Bedienen Sie die Farbe, wenn Sie können. Wenn nicht, müssen Sie verlangen, dass der Trumpf erklärt wird: Er wird allen gezeigt, und Trümpfe gewinnen von da an die Stiche. Sie dürfen trotzdem jede Karte spielen.",
-        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "Halten Sie nach der Trumpferklärung König und Dame des Trumpfs, können Sie das Paar deklarieren, sobald Ihre Seite einen Stich gewonnen hat: Es verschiebt die Punkte, die das Bieterteam braucht, um 4. Nach acht Stichen gewinnt die Bieterseite, wenn sie die Anforderung erreicht hat; andernfalls gewinnen die Verteidiger."
+        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "Halten Sie nach der Trumpferklärung König und Dame des Trumpfs, können Sie das Paar deklarieren, sobald Ihre Seite einen Stich gewonnen hat: Es verschiebt die Punkte, die das Bieterteam braucht, um 4. Nach acht Stichen gewinnt die Bieterseite, wenn sie die Anforderung erreicht hat; andernfalls gewinnen die Verteidiger.",
+        "Player 2 · Bid 22. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Spieler 2 · 22 bieten. Ein niedriges Einstiegsgebot hält den Kontrakt erreichbar und lässt stärkeren Händen Raum zum Erhöhen.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Spieler 3 · Passen. Wer passt, überlässt den Kontrakt einem anderen Spieler, der sein Gebot erfüllen muss.",
+        "Player 4 · Pass. Passing is final, and if the first three players pass, the dealer must bid 15.": "Spieler 4 · Passen. Passen ist endgültig, und passen die ersten drei Spieler, muss der Geber 15 bieten.",
+        "Player 1 · Pass. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "Spieler 1 · Passen. Der Höchstbietende wählt heimlich die Trumpffarbe — nicht einmal sein Partner kennt sie."
       },
       "client_strings": {
         "bid_button": "{bid} bieten",
@@ -5222,7 +5234,11 @@
         "Four players in two partnerships. You get four cards, bid for the right to name trumps, then get four more. Cards rank Jack, 9, Ace, 10, King, Queen, 8, 7, and Jacks score 3 points, 9s score 2, Aces and 10s score 1 — 28 points in the cards, plus 1 for the last trick.": "Quatro jogadores em duas parcerias. Recebe quatro cartas, licita pelo direito de nomear o trunfo e depois recebe mais quatro. As cartas ordenam valete, 9, ás, 10, rei, dama, 8, 7, e os valetes valem 3 pontos, os noves 2, os ases e os dez 1 — 28 pontos nas cartas, mais 1 pela última vaza.",
         "Bid from 15 to 29 points or pass. Passing is final, and if the first three players pass, the dealer must bid 15. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "Licite de 15 a 29 pontos ou passe. Passar é definitivo, e se os três primeiros jogadores passarem, o repartidor é obrigado a licitar 15. O maior licitante escolhe secretamente o naipe de trunfo — nem mesmo o seu parceiro o sabe.",
         "The dealer's left leads. Follow suit if you can. If you cannot, you must ask for the trump to be declared: it is shown to everyone, and trumps win tricks from then on. You may still play any card.": "O jogador à esquerda do repartidor sai. Siga o naipe se puder. Se não puder, tem de pedir que o trunfo seja declarado: ele é mostrado a todos, e os trunfos ganham as vazas a partir daí. Mesmo assim, pode jogar qualquer carta.",
-        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "Se tiver o rei e a dama de trunfos depois de o trunfo ser declarado, pode declarar o Par logo depois de o seu lado ganhar uma vaza: isso move em 4 os pontos de que o lado licitante precisa. Depois de oito vazas, o lado licitante vence se tiver atingido a exigência; caso contrário, vencem os defensores."
+        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "Se tiver o rei e a dama de trunfos depois de o trunfo ser declarado, pode declarar o Par logo depois de o seu lado ganhar uma vaza: isso move em 4 os pontos de que o lado licitante precisa. Depois de oito vazas, o lado licitante vence se tiver atingido a exigência; caso contrário, vencem os defensores.",
+        "Player 2 · Bid 22. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Jogador 2 · Licitar 22. Um lance inicial moderado deixa o contrato ao alcance e dá espaço para mãos fortes aumentarem.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jogador 3 · Passar. Passar deixa o contrato para outro jogador, que terá de cumprir o lance.",
+        "Player 4 · Pass. Passing is final, and if the first three players pass, the dealer must bid 15.": "Jogador 4 · Passar. Passar é definitivo, e se os três primeiros jogadores passarem, o repartidor é obrigado a licitar 15.",
+        "Player 1 · Pass. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "Jogador 1 · Passar. O maior licitante escolhe secretamente o naipe de trunfo — nem mesmo o seu parceiro o sabe."
       },
       "client_strings": {
         "bid_button": "Licitar {bid}",
@@ -5293,7 +5309,11 @@
         "Four players in two partnerships. You get four cards, bid for the right to name trumps, then get four more. Cards rank Jack, 9, Ace, 10, King, Queen, 8, 7, and Jacks score 3 points, 9s score 2, Aces and 10s score 1 — 28 points in the cards, plus 1 for the last trick.": "四名玩家组成两队搭档。你先拿到四张牌，出价争夺指定主牌的权利，然后再拿四张牌。牌面大小顺序为J、9、A、10、K、Q、8、7，其中J值3分，9值2分，A和10值1分——牌面共28分，再加最后一墩的1分。",
         "Bid from 15 to 29 points or pass. Passing is final, and if the first three players pass, the dealer must bid 15. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "出价15到29分，或选择过牌。过牌为最终决定；如果前三名玩家都过牌，发牌者必须出价15。最高出价者秘密选择主牌花色——连其搭档也不知道。",
         "The dealer's left leads. Follow suit if you can. If you cannot, you must ask for the trump to be declared: it is shown to everyone, and trumps win tricks from then on. You may still play any card.": "发牌者左手边的玩家领出。能跟牌时必须跟牌。如果不能，你必须要求宣布主牌：主牌将向所有人展示，从此主牌赢墩。不过你仍然可以出任何牌。",
-        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "主牌宣布后，如果你持有主牌的K和Q，可以在你方赢得一墩之后立即宣布这对对子：它会使出价方需要的分数增减4分。八墩打完后，若出价方达到了要求则获胜；否则防守方获胜。"
+        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "主牌宣布后，如果你持有主牌的K和Q，可以在你方赢得一墩之后立即宣布这对对子：它会使出价方需要的分数增减4分。八墩打完后，若出价方达到了要求则获胜；否则防守方获胜。",
+        "Player 2 · Bid 22. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "玩家 2 · 出价 22. 从较低的叫价开始争取合约，有强牌的玩家仍可加叫。",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "玩家 3 · 过牌. 放弃叫牌，把合约交给别人，得标的人必须兑现自己的叫价。",
+        "Player 4 · Pass. Passing is final, and if the first three players pass, the dealer must bid 15.": "玩家 4 · 过牌. 过牌为最终决定；如果前三名玩家都过牌，发牌者必须出价15。",
+        "Player 1 · Pass. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "玩家 1 · 过牌. 最高出价者秘密选择主牌花色——连其搭档也不知道。"
       },
       "client_strings": {
         "bid_button": "出价 {bid}",
@@ -5364,7 +5384,11 @@
         "Four players in two partnerships. You get four cards, bid for the right to name trumps, then get four more. Cards rank Jack, 9, Ace, 10, King, Queen, 8, 7, and Jacks score 3 points, 9s score 2, Aces and 10s score 1 — 28 points in the cards, plus 1 for the last trick.": "चार खिलाड़ी दो साझेदारियों में। आपको चार पत्ते मिलते हैं, आप ट्रम्प तय करने के अधिकार के लिए बोली लगाते हैं, फिर चार और मिलते हैं। पत्तों का क्रम गुलाम, 9, इक्का, 10, बादशाह, बेगम, 8, 7 है, और गुलाम के 3 अंक, 9 के 2, इक्कों और 10 के 1 अंक होते हैं — पत्तों में कुल 28 अंक, और अंतिम चाल के लिए 1 अंक और।",
         "Bid from 15 to 29 points or pass. Passing is final, and if the first three players pass, the dealer must bid 15. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "15 से 29 अंक तक बोली लगाएँ या पास करें। पास करना अंतिम होता है, और यदि पहले तीन खिलाड़ी पास कर दें तो बाँटने वाले को 15 बोलना ही होगा। सबसे अधिक बोली लगाने वाला गुप्त रूप से ट्रम्प का रंग चुनता है — उसके साथी को भी पता नहीं होता।",
         "The dealer's left leads. Follow suit if you can. If you cannot, you must ask for the trump to be declared: it is shown to everyone, and trumps win tricks from then on. You may still play any card.": "बाँटने वाले के बाईं ओर का खिलाड़ी चलता है। यदि संभव हो तो रंग का पालन करें। यदि नहीं कर सकते, तो आपको ट्रम्प घोषित करने के लिए कहना होगा: वह सबको दिखाया जाता है, और तब से ट्रम्प चालें जीतते हैं। फिर भी आप कोई भी पत्ता खेल सकते हैं।",
-        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "ट्रम्प घोषित होने के बाद यदि आपके पास ट्रम्प के बादशाह और बेगम हों, तो आप अपनी टीम के चाल जीतने के तुरंत बाद जोड़ी घोषित कर सकते हैं: यह बोली लगाने वाले पक्ष की ज़रूरत को 4 अंक से बदल देती है। आठ चालों के बाद, यदि बोली लगाने वाला पक्ष माँग तक पहुँच जाए तो वही जीतता है; अन्यथा रक्षक जीतते हैं।"
+        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "ट्रम्प घोषित होने के बाद यदि आपके पास ट्रम्प के बादशाह और बेगम हों, तो आप अपनी टीम के चाल जीतने के तुरंत बाद जोड़ी घोषित कर सकते हैं: यह बोली लगाने वाले पक्ष की ज़रूरत को 4 अंक से बदल देती है। आठ चालों के बाद, यदि बोली लगाने वाला पक्ष माँग तक पहुँच जाए तो वही जीतता है; अन्यथा रक्षक जीतते हैं।",
+        "Player 2 · Bid 22. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "खिलाड़ी 2 · बोली 22. कम शुरुआती बोली से ठेका मिल सकता है और मज़बूत हाथ वाले खिलाड़ी बोली बढ़ा सकते हैं।",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "खिलाड़ी 3 · पास. पास करने पर ठेका किसी और बोली लगाने वाले के पास रहता है, जिसे अपनी बोली पूरी करनी होगी।",
+        "Player 4 · Pass. Passing is final, and if the first three players pass, the dealer must bid 15.": "खिलाड़ी 4 · पास. पास करना अंतिम होता है, और यदि पहले तीन खिलाड़ी पास कर दें तो बाँटने वाले को 15 बोलना ही होगा।",
+        "Player 1 · Pass. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "खिलाड़ी 1 · पास. सबसे अधिक बोली लगाने वाला गुप्त रूप से ट्रम्प का रंग चुनता है — उसके साथी को भी पता नहीं होता।"
       },
       "client_strings": {
         "bid_button": "बोली {bid}",
@@ -5435,7 +5459,11 @@
         "Four players in two partnerships. You get four cards, bid for the right to name trumps, then get four more. Cards rank Jack, 9, Ace, 10, King, Queen, 8, 7, and Jacks score 3 points, 9s score 2, Aces and 10s score 1 — 28 points in the cards, plus 1 for the last trick.": "أربعة لاعبين في شراكتين. تتلقى أربع أوراق، وتزايد على حق تسمية الورقة الرابحة، ثم تتلقى أربعًا أخرى. تترتب الأوراق: الولد، ثم التسعة، ثم الآس، ثم العشرة، ثم الملك، ثم البنت، ثم الثمانية، ثم السبعة، والولد يساوي 3 نقاط والتسعات 2 والآسات والعشرات 1 — أي 28 نقطة في الأوراق، زائد نقطة للآكلة الأخيرة.",
         "Bid from 15 to 29 points or pass. Passing is final, and if the first three players pass, the dealer must bid 15. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "زايد من 15 إلى 29 نقطة أو مرر. التمرير نهائي، وإذا مرر اللاعبون الثلاثة الأوائل، وجب على الموزع أن يزايد 15. ويختار أعلى مزايد نوع الورقة الرابحة سرًا — حتى شريكه لا يعرفه.",
         "The dealer's left leads. Follow suit if you can. If you cannot, you must ask for the trump to be declared: it is shown to everyone, and trumps win tricks from then on. You may still play any card.": "يقود اللاعب على يسار الموزع. اتبع النوع إن استطعت. وإن لم تستطع، وجب أن تطلب إعلان الورقة الرابحة: فتُعرض على الجميع، وتكسب الأوراق الرابحة الأكلات من ذلك الحين. ومع ذلك يمكنك لعب أي ورقة.",
-        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "إذا كنت تملك ملك وبنت الورقة الرابحة بعد إعلانها، يمكنك إعلان الزوج مباشرة بعد فوز جانبك بآكلة: فهو يغيّر النقاط التي يحتاجها جانب المزايد بمقدار 4. وبعد ثماني أكلات، يفوز جانب المزايد إذا بلغ المطلوب؛ وإلا فاز المدافعون."
+        "If you hold the King and Queen of trumps after the trump is declared, you can declare the Pair just after your side wins a trick: it moves the points the bidding team needs by 4. After eight tricks, the bidding team wins if it reached the requirement; otherwise the defenders win.": "إذا كنت تملك ملك وبنت الورقة الرابحة بعد إعلانها، يمكنك إعلان الزوج مباشرة بعد فوز جانبك بآكلة: فهو يغيّر النقاط التي يحتاجها جانب المزايد بمقدار 4. وبعد ثماني أكلات، يفوز جانب المزايد إذا بلغ المطلوب؛ وإلا فاز المدافعون.",
+        "Player 2 · Bid 22. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "اللاعب 2 · زايد 22. تتيح مزايدة افتتاحية متواضعة التنافس على العقد مع ترك المجال للأيدي الأقوى لرفع السعر.",
+        "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "اللاعب 3 · مرر. يترك التمرير العقد لمزايد آخر سيكون عليه الوفاء بمزايدته.",
+        "Player 4 · Pass. Passing is final, and if the first three players pass, the dealer must bid 15.": "اللاعب 4 · مرر. التمرير نهائي، وإذا مرر اللاعبون الثلاثة الأوائل، وجب على الموزع أن يزايد 15.",
+        "Player 1 · Pass. The highest bidder secretly chooses the trump suit — even their partner does not know it.": "اللاعب 1 · مرر. ويختار أعلى مزايد نوع الورقة الرابحة سرًا — حتى شريكه لا يعرفه."
       },
       "client_strings": {
         "bid_button": "زايد {bid}",
@@ -5654,5 +5682,36 @@
       "move_ms": 260,
       "turn_pause_ms": 0
     }
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Four players in two partnerships. You get four cards, bid for the right to name trumps, then get four more. Cards rank Jack, 9, Ace, 10, King, Queen, 8, 7, and Jacks score 3 points, 9s score 2, Aces and 10s score 1 — 28 points in the cards, plus 1 for the last trick."
+      },
+      {
+        "text": "Player 2 · Bid 22. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.",
+        "move": {
+          "bid": 22
+        }
+      },
+      {
+        "text": "Player 3 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 4 · Pass. Passing is final, and if the first three players pass, the dealer must bid 15.",
+        "move": {
+          "pass": true
+        }
+      },
+      {
+        "text": "Player 1 · Pass. The highest bidder secretly chooses the trump suit — even their partner does not know it.",
+        "move": {
+          "pass": true
+        }
+      }
+    ]
   }
 }

@@ -1738,7 +1738,11 @@
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_ui_rules": "يضغط الموزّع على أربع أوراق مميزة واحدة تلو الأخرى لاستبعادها مقلوبة، ثم يفتتح اللعب. في دورك اضغط على ورقة مميزة. تعرض الطاولة النوع المفتتح والأكلة السابقة ومجموع العقوبات.",
       "tutorial_strings": {
-        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
+        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
+        "Avoid penalties from valuable cards in tricks, unless you can win every trick.": "تجنب العقوبات من البطاقات القيمة في الحيل ، إلا إذا كنت تستطيع الفوز بكل خدعة.",
+        "Player 1 · Discard K♠\nDiscard the king of spades before play. Removing a penalty card changes the risk left in the hand.": "اللاعب 1 · استبعد K♠\nتجاهل ملك البستوني قبل اللعب. إزالة بطاقة جزاء يغير المخاطر اليسار في اليد.",
+        "Player 1 · Discard 6♠\nDiscard the six of spades too, shortening the suit for later play.": "اللاعب 1 · استبعد 6♠\nتجاهل ستة البستوني أيضا، وتقصير الدعوى للعب في وقت لاحق.",
+        "Player 1 · Discard 7♣\nDiscard the seven of clubs. Plan which suits you can safely follow once tricks begin.": "اللاعب 1 · استبعد 7♣\nتجاهل الأندية السبعة. خطة التي تناسب يمكنك متابعة بأمان بمجرد بدء الحيل."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1774,7 +1778,11 @@
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_ui_rules": "Der Geber tippt nacheinander auf vier markierte Karten, legt sie verdeckt ab und spielt aus. Tippe in deinem Zug auf eine markierte Karte. Die Anzeige zeigt die ausgespielte Farbe, den letzten Stich und die Strafpunkte.",
       "tutorial_strings": {
-        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
+        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
+        "Avoid penalties from valuable cards in tricks, unless you can win every trick.": "Vermeiden Sie Strafen von wertvollen Karten in Tricks, es sei denn, Sie können jeden Stich gewinnen.",
+        "Player 1 · Discard K♠\nDiscard the king of spades before play. Removing a penalty card changes the risk left in the hand.": "Spieler 1 · K♠ abwerfen\nVerwerfen Sie den Pik-König vor dem Spiel. Das Entfernen einer Strafkarte ändert das in der Hand verbleibende Risiko.",
+        "Player 1 · Discard 6♠\nDiscard the six of spades too, shortening the suit for later play.": "Spieler 1 · 6♠ abwerfen\nAuch die Pik-Sechs verwerfen, den Anzug für späteres Spielen verkürzen.",
+        "Player 1 · Discard 7♣\nDiscard the seven of clubs. Plan which suits you can safely follow once tricks begin.": "Spieler 1 · 7♣ abwerfen\nVerwerfen Sie die Kreuze sieben. Planen Sie, die Sie sicher folgen können, sobald Tricks beginnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1810,7 +1818,11 @@
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_ui_rules": "El repartidor toca cuatro cartas resaltadas para descartarlas boca abajo, una por una, y luego abre. En tu turno, toca una carta resaltada. La mesa muestra el palo de salida, la última baza y las penalizaciones.",
       "tutorial_strings": {
-        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
+        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
+        "Avoid penalties from valuable cards in tricks, unless you can win every trick.": "Evite las penalizaciones de las cartas valiosas en trucos, a menos que usted puede ganar cada truco.",
+        "Player 1 · Discard K♠\nDiscard the king of spades before play. Removing a penalty card changes the risk left in the hand.": "Jugador 1 · Descartar K♠\nDesechar el rey de picas antes de jugar. Quitar una carta de penalización cambia el riesgo que queda en la mano.",
+        "Player 1 · Discard 6♠\nDiscard the six of spades too, shortening the suit for later play.": "Jugador 1 · Descartar 6♠\nDesechar el seis de picas también, acortando el traje para jugar más tarde.",
+        "Player 1 · Discard 7♣\nDiscard the seven of clubs. Plan which suits you can safely follow once tricks begin.": "Jugador 1 · Descartar 7♣\nDeseche el siete de tréboles. Planifique qué trajes puede seguir con seguridad una vez que comiencen los trucos."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1846,7 +1858,11 @@
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_ui_rules": "Le donneur touche quatre cartes en surbrillance pour les écarter face cachée, une à une, puis entame. À votre tour, touchez une carte en surbrillance. La table indique la couleur demandée, le dernier pli et les pénalités.",
       "tutorial_strings": {
-        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
+        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
+        "Avoid penalties from valuable cards in tricks, unless you can win every trick.": "Évitez les pénalités de cartes précieuses dans les tours, à moins que vous pouvez gagner chaque tour.",
+        "Player 1 · Discard K♠\nDiscard the king of spades before play. Removing a penalty card changes the risk left in the hand.": "Joueur 1 · Écarter K♠\nJeter le roi des piques avant de jouer. Supprimer une carte de pénalité change le risque laissé dans la main.",
+        "Player 1 · Discard 6♠\nDiscard the six of spades too, shortening the suit for later play.": "Joueur 1 · Écarter 6♠\nJetez aussi les six piques, raccourcissant le costume pour jouer plus tard.",
+        "Player 1 · Discard 7♣\nDiscard the seven of clubs. Plan which suits you can safely follow once tricks begin.": "Joueur 1 · Écarter 7♣\nJetez les sept de clubs. Planez ce qui vous convient en toute sécurité suivre une fois que les tours commencent."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1882,7 +1898,11 @@
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_ui_rules": "पत्ते बाँटने वाला चार चमकते पत्तों को एक-एक करके टैप कर उल्टा अलग रखता है, फिर पहली चाल शुरू करता है। अपनी बारी में चमकते पत्ते पर टैप करें। मेज़ पर पहली खेली गई सूट, पिछली चाल और कुल दंड अंक दिखते हैं।",
       "tutorial_strings": {
-        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
+        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
+        "Avoid penalties from valuable cards in tricks, unless you can win every trick.": "ट्रिक्स में मूल्यवान कार्ड से जुर्माना से बचें, जब तक कि आप हर ट्रिक्स को जीत नहीं सकते।",
+        "Player 1 · Discard K♠\nDiscard the king of spades before play. Removing a penalty card changes the risk left in the hand.": "खिलाड़ी 1 · K♠ छोड़ें\nखेलने से पहले स्पाइडर के राजा को छोड़ दें। एक जुर्माना कार्ड को हटाने से हाथ में छोड़ दिया जोखिम बदल जाता है।",
+        "Player 1 · Discard 6♠\nDiscard the six of spades too, shortening the suit for later play.": "खिलाड़ी 1 · 6♠ छोड़ें\nछह स्पाइड्स को भी छोड़ दें, बाद में खेलने के लिए सूट को छोटा करें।",
+        "Player 1 · Discard 7♣\nDiscard the seven of clubs. Plan which suits you can safely follow once tricks begin.": "खिलाड़ी 1 · 7♣ छोड़ें\nइन सात क्लबों को छोड़ दें। योजना जो फिट है आप सुरक्षित रूप से ट्रैक कर सकते हैं एक बार चाल शुरू होता है।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1918,7 +1938,11 @@
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_ui_rules": "O carteador toca em quatro cartas destacadas para descartá-las viradas para baixo, uma a uma, e faz a saída. Na sua vez, toque em uma carta destacada. A mesa mostra o naipe da saída, a última vaza e as penalidades.",
       "tutorial_strings": {
-        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
+        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
+        "Avoid penalties from valuable cards in tricks, unless you can win every trick.": "Evite penalidades de cartas valiosas em truques, a menos que você possa ganhar todos os truques.",
+        "Player 1 · Discard K♠\nDiscard the king of spades before play. Removing a penalty card changes the risk left in the hand.": "Jogador 1 · Descartar K♠\nDescarte o rei de espadas antes de jogar. Remover um cartão de penalização muda o risco deixado na mão.",
+        "Player 1 · Discard 6♠\nDiscard the six of spades too, shortening the suit for later play.": "Jogador 1 · Descartar 6♠\nDescarte o seis de espadas também, encurtando o terno para mais tarde jogar.",
+        "Player 1 · Discard 7♣\nDiscard the seven of clubs. Plan which suits you can safely follow once tricks begin.": "Jogador 1 · Descartar 7♣\nDescarte o sete de clubes. Planeje o que se adequa com segurança que você pode seguir uma vez que os truques começarem."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1954,7 +1978,11 @@
       "game_logic_rules": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。",
       "game_ui_rules": "庄家依次点击四张高亮的牌，面朝下弃掉，然后领出。轮到你时，点击高亮的牌。牌桌显示领出的花色、上一墩和罚分总数。",
       "tutorial_strings": {
-        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。"
+        "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。",
+        "Avoid penalties from valuable cards in tricks, unless you can win every trick.": "避免用高价的牌耍花招,除非你能够赢得一切花招",
+        "Player 1 · Discard K♠\nDiscard the king of spades before play. Removing a penalty card changes the risk left in the hand.": "玩家 1 · 弃掉 K♠\n在播放前丢弃黑桃 K。 删除罚款卡会改变手头留下的风险 。",
+        "Player 1 · Discard 6♠\nDiscard the six of spades too, shortening the suit for later play.": "玩家 1 · 弃掉 6♠\n也丢弃黑桃 6, 缩短西装, 供稍后播放 。",
+        "Player 1 · Discard 7♣\nDiscard the seven of clubs. Plan which suits you can safely follow once tricks begin.": "玩家 1 · 弃掉 7♣\n丢弃梅花 7 。 游戏一开始, 适合你的安全计划就执行 。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -1985,5 +2013,31 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-reversis"
+  "game_addition_request_id_and_secret": "unpublished-example-reversis",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Avoid penalties from valuable cards in tricks, unless you can win every trick.",
+        "move": null
+      },
+      {
+        "text": "Player 1 · Discard K♠\nDiscard the king of spades before play. Removing a penalty card changes the risk left in the hand.",
+        "move": {
+          "discard": 50
+        }
+      },
+      {
+        "text": "Player 1 · Discard 6♠\nDiscard the six of spades too, shortening the suit for later play.",
+        "move": {
+          "discard": 43
+        }
+      },
+      {
+        "text": "Player 1 · Discard 7♣\nDiscard the seven of clubs. Plan which suits you can safely follow once tricks begin.",
+        "move": {
+          "discard": 5
+        }
+      }
+    ]
+  }
 }

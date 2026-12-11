@@ -834,7 +834,11 @@
       "game_ui_rules": "اكتب كلمة إنجليزية من خمسة أحرف واضغط إدخال أو تم، أو اخترها من القائمة. ثبّت كلمتك السرية أولًا ثم أرسل تخميناتك. يظهر أحدث تخمين أولًا. قد تكون الحروف الخمسة المشتركة بترتيب مختلف.",
       "tutorial_strings": {
         "Hide a word, then guess your rival's by counting the letters your words share.": "أخف كلمة ثم خمّن كلمة منافسك بعدّ الأحرف المشتركة.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Naming the rival's exact word wins.": "تسمية كلمة المنافس بدقة تفوز.",
+        "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "اللاعب 1. اختر سرًا من خمسة أحرف بدون رسائل متكررة. ستحسب التعليقات المستقبلية الرسائل المشتركة دون إظهار مواقعها.",
+        "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "اللاعب 2. ختم الكلمة الأخرى أيضا. كل لاعب سوف تستخدم فقط عدد عاد لتضييق كلمة المنافس.",
+        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "اللاعب 1 · التخمين · ASIDE. ثم يتناوبون على تخمين كلمة المنافس؛ والإجابة الوحيدة رقم: كم حرفًا يشترك فيه التخمين والكلمة السرية."
       },
       "client_strings": {
         "all_words": "اعرض كل الكلمات",
@@ -877,7 +881,11 @@
       "game_ui_rules": "Tippe ein englisches Wort mit fünf Buchstaben und drücke Eingabe oder Fertig, oder wähle ein Wort aus der Liste. Lege zuerst dein Geheimwort fest und gib dann Tipps ab. Der letzte Tipp steht oben. Fünf gemeinsame Buchstaben können in einer anderen Reihenfolge stehen.",
       "tutorial_strings": {
         "Hide a word, then guess your rival's by counting the letters your words share.": "Verstecke ein Wort und errate dann das deines Rivalen, indem du gemeinsame Buchstaben zählst.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Naming the rival's exact word wins.": "Wer das genaue Wort des Rivalen nennt, gewinnt.",
+        "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "Spieler 1. Wählen Sie ein Fünf-Buchstaben-Geheimnis ohne wiederholte Buchstaben. Künftige Rückmeldungen zählen geteilte Buchstaben, ohne ihre Positionen anzuzeigen.",
+        "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "Spieler 2. Versiegeln Sie auch das andere Wort. Jeder Spieler verwendet nur die zurückgegebene Zählung, um das rivalisierende Wort zu verengen.",
+        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "Spieler 1 · Tipp · ASIDE. Danach raten sie abwechselnd das Wort des Rivalen; die einzige Antwort ist eine Zahl: wie viele Buchstaben Tipp und Geheimwort teilen."
       },
       "client_strings": {
         "all_words": "Alle Wörter zeigen",
@@ -920,7 +928,11 @@
       "game_ui_rules": "Escribe una palabra inglesa de cinco letras y pulsa Intro o Listo, o elige una de la lista. Fija primero tu palabra secreta y después envía tus intentos. El intento más reciente aparece primero. Las cinco letras en común pueden estar en otro orden.",
       "tutorial_strings": {
         "Hide a word, then guess your rival's by counting the letters your words share.": "Oculta una palabra y adivina la de tu rival contando las letras que comparten vuestras palabras.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Naming the rival's exact word wins.": "Nombrar la palabra exacta del rival gana.",
+        "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "Jugador 1. Elija un secreto de cinco letras sin cartas repetidas. Los futuros comentarios contarán las cartas compartidas sin mostrar sus posiciones.",
+        "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "Jugador 2. Sella la otra palabra también. Cada jugador utilizará sólo el conteo devuelto para reducir la palabra del rival.",
+        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "Jugador 1 · Intento · ASIDE. Después se turnan para adivinar la palabra rival; la única respuesta es un número: cuántas letras comparten el intento y la palabra secreta."
       },
       "client_strings": {
         "all_words": "Ver todas las palabras",
@@ -963,7 +975,11 @@
       "game_ui_rules": "Tapez un mot anglais de cinq lettres et appuyez sur Entrée ou Terminé, ou choisissez un mot dans la liste. Validez d’abord votre mot secret, puis proposez vos mots. Le dernier essai apparaît en premier. Cinq lettres en commun peuvent être dans un autre ordre.",
       "tutorial_strings": {
         "Hide a word, then guess your rival's by counting the letters your words share.": "Cachez un mot, puis devinez celui de votre rival en comptant les lettres communes.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Naming the rival's exact word wins.": "Nommer le mot exact du rival fait gagner.",
+        "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "Joueur 1. Choisissez un secret de cinq lettres sans lettres répétées. Les commentaires futurs compteront les lettres partagées sans montrer leur position.",
+        "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "Joueur 2. Scellez l'autre mot aussi. Chaque joueur utilisera seulement le compte retourné pour réduire le mot rival.",
+        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "Joueur 1 · Proposition · ASIDE. Puis ils devinent à tour de rôle le mot du rival ; la seule réponse est un nombre : combien de lettres la proposition et le mot secret partagent."
       },
       "client_strings": {
         "all_words": "Voir tous les mots",
@@ -1006,7 +1022,11 @@
       "game_ui_rules": "पाँच अक्षरों का अंग्रेज़ी शब्द लिखकर Enter या पूरा दबाएँ, या सूची से चुनें। पहले अपना गुप्त शब्द तय करें, फिर अनुमान भेजें। सबसे नया अनुमान ऊपर दिखता है। पाँचों अक्षर समान होने पर भी उनका क्रम अलग हो सकता है।",
       "tutorial_strings": {
         "Hide a word, then guess your rival's by counting the letters your words share.": "एक शब्द छिपाएँ, फिर साझा अक्षर गिनकर प्रतिद्वंद्वी का शब्द अनुमानें।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Naming the rival's exact word wins.": "प्रतिद्वंद्वी का ठीक शब्द बता देना जीत है।",
+        "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "खिलाड़ी 1. बिना दोहरा अक्षर के पांच-ट-ट्टर चुनें. भविष्य फ़ीडबैक इन अक्षरों को बिना अपने पदों को दिखाए गिने",
+        "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "खिलाड़ी 2. हर खिलाड़ी सिर्फ एक - दूसरे के वचन को ही सीमित करने के लिए ही लौटाता है ।",
+        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "खिलाड़ी 1 · अनुमान · ASIDE. फिर बारी-बारी से प्रतिद्वंद्वी के शब्द का अनुमान लगाते हैं; एकमात्र जवाब एक संख्या है: अनुमान और गुप्त शब्द कितने अक्षर साझा करते हैं।"
       },
       "client_strings": {
         "all_words": "सभी शब्द देखें",
@@ -1049,7 +1069,11 @@
       "game_ui_rules": "Escreve uma palavra inglesa de cinco letras e prime Enter ou Concluído, ou escolhe uma da lista. Fixa primeiro a tua palavra secreta e depois envia tentativas. A mais recente aparece primeiro. As cinco letras em comum podem estar noutra ordem.",
       "tutorial_strings": {
         "Hide a word, then guess your rival's by counting the letters your words share.": "Esconda uma palavra e adivinhe a do rival contando as letras compartilhadas.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Naming the rival's exact word wins.": "Dizer a palavra exata do rival vence.",
+        "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "Jogador 1. Escolha um segredo de cinco letras sem cartas repetidas. O feedback futuro contará cartas compartilhadas sem mostrar suas posições.",
+        "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "Jogador 2. Sele a outra palavra também. Cada jogador vai usar apenas a contagem devolvida para reduzir a palavra rival.",
+        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "Jogador 1 · Palpite · ASIDE. Depois alternam palpites sobre a palavra rival; a única resposta é um número: quantas letras o palpite e a palavra secreta compartilham."
       },
       "client_strings": {
         "all_words": "Ver todas as palavras",
@@ -1092,7 +1116,11 @@
       "game_ui_rules": "输入一个五字母英文单词，按回车键或「完成」，也可以从词表中选择。先锁定你的秘密单词，再提交猜词。最新的猜词显示在最上方。即使五个字母都相同，顺序也可能不同。",
       "tutorial_strings": {
         "Hide a word, then guess your rival's by counting the letters your words share.": "藏好一个单词，然后通过计算共有字母猜出对手的单词。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Naming the rival's exact word wins.": "准确说出对方的单词即获胜。",
+        "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.": "玩家 1. 选择一个五字母秘密, 但不重复字母。 未来反馈会计数共享信件而不显示它们的立场 。",
+        "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.": "玩家 2. 封封另一个字。 每个玩家将只使用返回的数来缩小对手的字眼。",
+        "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.": "玩家 1 · 猜测 · ASIDE. 然后双方轮流猜测对方的单词；唯一的反馈是一个数字：猜测与秘密单词共有的字母数。"
       },
       "client_strings": {
         "all_words": "查看全部单词",
@@ -1129,5 +1157,30 @@
       }
     }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-jotto"
+  "game_addition_request_id_and_secret": "unpublished-example-jotto",
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Naming the rival's exact word wins."
+      },
+      {
+        "text": "Player 1. Choose a five-letter secret with no repeated letters. Future feedback will count shared letters without showing their positions.",
+        "move": {
+          "secret": "ASIDE"
+        }
+      },
+      {
+        "text": "Player 2. Seal the other word too. Each player will use only the returned count to narrow down the rival’s word.",
+        "move": {
+          "secret": "ASIDE"
+        }
+      },
+      {
+        "text": "Player 1 · Guess · ASIDE. Then they take turns guessing the rival's word; the only answer is a number: how many letters the guess and the secret word share.",
+        "move": {
+          "guess": "ASIDE"
+        }
+      }
+    ]
+  }
 }
