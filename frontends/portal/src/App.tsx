@@ -184,6 +184,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     const mode=new URLSearchParams(new URL(raw,routeBase).hash.slice(1)).get('call');
     if(mode==='audio'||mode==='video'){
       const room=await p.actions.messengerRequest('GET','/messenger/rooms/'+message.room+'/info');
+      if(notificationScope.current!==chatScope)return;
       setIncomingCall({room:room.id,id:message.id,video:mode==='video',members:room.members,caller:room.members[message.sender],owner:chatScope});
     }
     await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:[message]});
@@ -420,7 +421,12 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   </>;
   const chatHome=p.messengerAvailable&&home&&screen==='games'&&!p.selectedGameId&&!gameVisible;
   const Chats=(chatHome||screen==='chats')?(require('./ui/Chats') as typeof import('./ui/Chats')).Chats:null;
-  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>;
+  const enterCall=(next:Call)=>{
+    recordDiagnosticEvent('call_open',{video:next.video});
+    setIncomingCall(null);
+    setCall({...next,owner:chatScope});
+  };
+  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall}/>;
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
   const Store=screen==='store'?(require('./ui/Store') as typeof import('./ui/Store')).Store:null;
   const Leaderboard=screen==='leaderboard'?(require('./ui/Leaderboard') as typeof import('./ui/Leaderboard')).Leaderboard:null;
@@ -441,7 +447,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
       : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={boardVisible&&matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={drawerItems} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
       : screen==='games' ? p.selectedGameId ? <GameDetail /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
-      : Calls ? <Calls key={chatScope} onCall={v=>setCall({...v,owner:chatScope})}/>
+      : Calls ? <Calls key={chatScope} onCall={enterCall}/>
       : Store ? <Store/>
       : Leaderboard ? <Leaderboard/>
       : screen==='chats' ? chatView
@@ -452,6 +458,12 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     <SafeAreaView style={[s.safe,{direction:getDirection()}]} edges={['top','bottom','left','right']}>
       <StatusBar style="light" />
       {!matchFocused&&<View style={{height:headerHeight}}/>}
+      {incomingCall?.owner===chatScope&&!call&&<Card>
+        <Title small>{copyText(incomingCall.video?'Incoming video call':'Incoming audio call')}</Title>
+        <Copy>{incomingCall.caller}</Copy>
+        <Row><Button onPress={()=>enterCall(incomingCall)}>Answer</Button>
+          <Button secondary onPress={()=>setIncomingCall(null)}>Dismiss</Button></Row>
+      </Card>}
       {chatBanner&&!matchMenuOpen&&!account&&!incomingCall&&!call&&banner}
       {!boardVisible&&<Dialog drawer instant visible={matchMenuOpen} title={copyText('Menu')} onClose={onCloseMatchMenu} onDismiss={menuDismissed}>{drawerItems}</Dialog>}
       <View style={{flex:1,flexDirection:'row',minHeight:0}}>
@@ -472,9 +484,6 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
           {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
       </View>
-      {incomingCall?.owner===chatScope&&<Dialog visible title={incomingCall.video?'Incoming video call':'Incoming audio call'} onClose={()=>setIncomingCall(null)}>
-        <Copy>{incomingCall.caller}</Copy><Row><Button onPress={()=>{setCall(incomingCall);setIncomingCall(null);}}>Answer</Button><Button secondary onPress={()=>setIncomingCall(null)}>Dismiss</Button></Row>
-      </Dialog>}
       {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
       {AccountDialog&&account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}

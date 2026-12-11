@@ -24,10 +24,12 @@ import {matchGameName} from './match-game';
 import {isSinglePlayerMatch} from './match-kind';
 
 type Room={id:string;title:string;members:Record<string,string>};
-type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video'|'photo'|'movie'|'file';text:string;pageIndex?:number;status?:'delivered'|'read'|'pending'|'sent'};
+type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video'|'photo'|'movie'|'file';text:string;match_event?:'joined'|'invited';pageIndex?:number;status?:'delivered'|'read'|'pending'|'sent'};
 type ListSummary={room:string;unread:number;muted:boolean;latest:string|null;sender:string|null;status?:Item['status']};
 type Page={summaries?:Record<string,ListSummary>;items:Item[];older:number|null;room?:Room};
-const summary=(i:Item)=>i.kind==='text'?i.text:i.kind==='photo'?'Photo':i.kind==='movie'?'Video':i.kind==='file'?i.text:i.kind==='match'?'Game invitation':i.kind==='video'?'Video call':'Audio call';
+// Older join records use the server's deterministic UUIDv5. Client invites used UUIDv4.
+const joinedMatch=(i:Item)=>i.kind==='match'&&(i.match_event?i.match_event==='joined':i.id[14]==='5');
+const summary=(i:Item)=>i.kind==='text'?i.text:i.kind==='photo'?'Photo':i.kind==='movie'?'Video':i.kind==='file'?i.text:joinedMatch(i)?'Joined the game':i.kind==='match'?'Game invitation':i.kind==='video'?'Video call':'Audio call';
 function messageDate(stamp:number,locale:string){
   const date=new Date(stamp),today=new Date();
   const day=(value:Date)=>Date.UTC(value.getFullYear(),value.getMonth(),value.getDate());
@@ -266,6 +268,7 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
   };
   useEffect(()=>{const saved=new Set(feed.page.items.map(i=>i.id));setOutgoing(items=>items.filter(i=>!saved.has(i.id)));},[feed.page.items]);
   const timeline=[...feed.page.items,...outgoing.filter(item=>!feed.page.items.some(i=>i.id===item.id))];
+  const inviteCodes=new Set(timeline.filter(i=>i.kind==='match'&&!joinedMatch(i)).map(i=>i.text));
   const heading=name(room,me);
   const membership=Object.keys(room.members).sort().join(',');
   const sharedCodes=new Set(feed.page.items.filter(i=>i.kind==='match').map(i=>i.text));
@@ -298,7 +301,7 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
       {timeline.map(i=><View key={messageKey(i)} collapsable={false} ref={view=>{if(view)bubbles.current.set(messageKey(i),view);else bubbles.current.delete(messageKey(i));}} style={[s.bubble,i.sender===me?s.mine:s.theirs]}>
         <Row><PresenceDot id={i.sender}/><Copy small muted>{room.members[i.sender]} · {new Date(i.stamp).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</Copy></Row>
         {['photo','movie','file'].includes(i.kind)?<ChatAttachment name={i.text} kind={i.kind} url={p.baseUrl+path+'/attachments/'+encodeURIComponent(i.sender)+'/'+i.id}/>:
-        i.kind==='text'?<Copy selectable>{i.text.split(/(https?:\/\/[^\s]+)/gi).map((part,index)=>/^https?:\/\//i.test(part)?<Text accessibilityRole="link" key={index} onPress={()=>run(()=>Linking.openURL(part))} style={{textDecorationLine:'underline'}}>{part}</Text>:part)}</Copy>:i.kind==='match'?<Button compact onPress={()=>run(()=>openInvite(i.text))}>Open game invitation</Button>:
+        i.kind==='text'?<Copy selectable>{i.text.split(/(https?:\/\/[^\s]+)/gi).map((part,index)=>/^https?:\/\//i.test(part)?<Text accessibilityRole="link" key={index} onPress={()=>run(()=>Linking.openURL(part))} style={{textDecorationLine:'underline'}}>{part}</Text>:part)}</Copy>:joinedMatch(i)?<View><Copy>Joined the game</Copy>{!inviteCodes.has(i.text)&&<Button secondary compact onPress={()=>run(()=>openInvite(i.text))}>Open game</Button>}</View>:i.kind==='match'?<Button compact onPress={()=>run(()=>openInvite(i.text))}>Open game invitation</Button>:
         <View style={{gap:4}}><Row><NavigationGlyph kind={i.kind==='video'?'video':'calls'} size={18}/>
           <Copy>{copyText(i.sender===me?'Outgoing':'Incoming')} · {copyText(summary(i))}</Copy></Row>
           <Copy small muted>{new Date(i.stamp).toLocaleDateString(p.locale)}</Copy>

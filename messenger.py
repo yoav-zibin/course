@@ -184,7 +184,7 @@ def thread(platform, members, title=""):
     return room
 
 
-def deliver(platform, room, sender, kind, text, nonce, *, notify=True, attachment=None):
+def deliver(platform, room, sender, kind, text, nonce, *, notify=True, attachment=None, match_event="invited"):
     store = platform._store
     previous = store.ref("messenger_receipts", json.dumps([room["id"], sender, str(nonce)]))
     if store.raw_get(previous):
@@ -194,6 +194,8 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True, attachmen
     if len(users) == 2 and any(sender in u.blocked_user_ids or u.id in author.blocked_user_ids for u in users):
         raise HTTPException(403, "Conversation unavailable")
     event = {"id": str(nonce), "room": room, "sender": sender, "kind": kind, "text": text}
+    if kind == "match":
+        event["match_event"] = match_event
     if attachment:
         event["attachment"] = attachment
     push_proofs = {}
@@ -254,7 +256,7 @@ def record_joined_match(platform, match, sender):
         return
     room = thread(platform, ids)
     nonce = uuid.uuid5(uuid.NAMESPACE_URL, f"buildplay/match/{match.id}/{room['id']}")
-    deliver(platform, room, sender, "match", match.invite_code, nonce, notify=False)
+    deliver(platform, room, sender, "match", match.invite_code, nonce, notify=False, match_event="joined")
 
 
 def install(app):
