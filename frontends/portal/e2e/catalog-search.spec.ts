@@ -172,6 +172,13 @@ test('the catalog prefetches paginated rows before horizontal and vertical scrol
     const row=page.getByTestId(kind);
     await expect(row.getByRole('link',{name:'Play Card 1',exact:true})).toBeVisible();
     await row.scrollIntoViewIfNeeded();
+    const previous = page.getByTestId(`catalog-previous-${kind}`);
+    const next = page.getByTestId(`catalog-next-${kind}`);
+    await expect(previous).toBeDisabled();
+    await next.focus();
+    await next.press('Enter');
+    await expect.poll(() => row.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+    await expect(previous).toBeEnabled();
     const step=await row.evaluate(element=>{
       const [first,second]=element.querySelectorAll('[role="link"]');
       return second.getBoundingClientRect().left-first.getBoundingClientRect().left;

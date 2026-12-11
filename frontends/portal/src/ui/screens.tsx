@@ -3,7 +3,7 @@ import {GameCardRating, GameRating} from './GameVote';
 import {DailyBadge, GameLeaderboard, WeeklyBadge} from './Daily';
 import {visibleErrorMessage} from '../core/account-scope';
 import {ApiError} from '../core/api';
-import {copyText,moveCountLabel,playerCountLabel,playerText} from '../platform/i18n';
+import {copyText,getDirection,moveCountLabel,playerCountLabel,playerText} from '../platform/i18n';
 import React, {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {FlatList, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions} from 'react-native';
 import {categoryKey, CAROUSEL_PAGE_SIZE} from '../core';
@@ -46,6 +46,7 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
   const {p}=useApp();
   const savedGamesRow = kind === 'savedGames';
   const element = useRef<React.ComponentRef<typeof View>>(null);
+  const list = useRef<FlatList<Game>>(null);
   const covers = useContext(CoversContext)!;
   const screen = useWindowDimensions();
   const horizontalOffset = useRef(0);
@@ -53,6 +54,8 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
   const visible = useRef(false);
   const [near, setNear] = useState(false);
   const [revealed, setRevealed] = useState(false);
+  const [rowWidth, setRowWidth] = useState(0);
+  const [scrollOffset, setScrollOffset] = useState(0);
   const reportVisibility = useCallback((next: boolean) => {
     if (next === visible.current) return;
     visible.current = next;
@@ -109,14 +112,38 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
   }).current;
   const viewabilityConfig = useRef({itemVisiblePercentThreshold: 50}).current;
   const hidden = !games.length && (p.cursors[kind] !== undefined || !p.network);
+  const cardStep = GAME_CARD_WIDTH + GAME_CARD_GAP;
+  const scrollLimit = games.length * cardStep - GAME_CARD_GAP - rowWidth;
+  const showNavigation = Platform.OS === 'web' && revealed && rowWidth > 0 && scrollLimit > 2;
+  const rtl = getDirection() === 'rtl';
+  const stepPage = (direction: -1 | 1) => {
+    const scroller: HTMLElement | undefined = list.current?.getScrollableNode();
+    const cardsPerPage = Math.max(1, Math.floor(rowWidth / cardStep));
+    scroller?.scrollBy({left: cardsPerPage * cardStep * direction * (rtl ? -1 : 1), behavior: 'smooth'});
+  };
   return <View ref={element} style={hidden ? {height:1,marginBottom:-23} : {gap:22}} onLayout={event=>{
     layout.current=event.nativeEvent.layout;
+    if(Platform.OS==='web')setRowWidth(event.nativeEvent.layout.width);
     covers.schedule();
     if (!observesElement) updateVisibility();
   }}>
-    {!hidden && <><Title small>{title}</Title>
-    {revealed && games.length ? <FlatList testID={kind} horizontal keyboardShouldPersistTaps="handled"
-      scrollEventThrottle={32} onScroll={event=>{horizontalOffset.current=Math.abs(event.nativeEvent.contentOffset.x);covers.schedule();}}
+    {!hidden && <><Row style={{justifyContent:'space-between'}}>
+      <Title small>{title}</Title>
+      {showNavigation&&<Row>
+        <Button compact secondary label={copyText('Previous page')} testID={`catalog-previous-${kind}`} disabled={scrollOffset<=2} onPress={()=>stepPage(-1)}>
+          {rtl?'›':'‹'}
+        </Button>
+        <Button compact secondary label={copyText('Next page')} testID={`catalog-next-${kind}`} disabled={scrollOffset>=scrollLimit-2} onPress={()=>stepPage(1)}>
+          {rtl?'‹':'›'}
+        </Button>
+      </Row>}
+    </Row>
+    {revealed && games.length ? <FlatList ref={list} testID={kind} horizontal keyboardShouldPersistTaps="handled"
+      scrollEventThrottle={32} onScroll={event=>{
+        horizontalOffset.current=Math.abs(event.nativeEvent.contentOffset.x);
+        if(Platform.OS==='web')setScrollOffset(horizontalOffset.current);
+        covers.schedule();
+      }}
       data={games} keyExtractor={game=>game.id}
       renderItem={({item})=><GameCard game={item}/>}
       ItemSeparatorComponent={GameCardSeparator} getItemLayout={gameCardLayout}
