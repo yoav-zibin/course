@@ -1,4 +1,4 @@
- Unit tests + Playwright UI tests on every push/PR; deploys to the Google Cloud VM
+ #Unit tests + Playwright UI tests on every push/PR; deploys to the Google Cloud VM
 # when both pass on a push to main.
 name: CI/CD
 
