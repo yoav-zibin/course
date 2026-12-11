@@ -7,7 +7,6 @@ import {CosmeticFrame} from './CosmeticFrame';
 import {ApiError} from '../core/api';
 import {reportClientIssue} from '../core/reporting';
   const {pending, perform} = usePendingAction();
-import {FRAME_RING} from './cosmetics';
 import {requestId} from '../core/random-id';
 import {storePurchaseBody, type StoreCatalogData, type StoreCatalogItem} from '../core/feature-bundle';
   const [v1Catalog, setV1Catalog] = useState<StoreCatalogData | null>(null);
@@ -158,12 +157,12 @@ export function Store() {
     </Card>;
   };
 
-  const v1Balance = v1Catalog?.token_balance ?? balance;
+  const v1Balance = v1Catalog?.token_balance ?? balance ?? 0;
   const renderV1Item = (item: StoreCatalogItem) => {
     const status = item.owned ? '' : v1Balance >= item.price ? '' : t('ui.store.not_enough', {}, 'Not enough tokens yet');
     return <Card key={item.id} testID={`store-v1-item-${item.id}`} style={s.item}>
       {item.kind === 'frame'
-        ? <View style={[s.frameSample, {borderColor: FRAME_RING[item.id] || colors.accent}]}/>
+        ? <CosmeticFrame id={item.id} size={56}/>
         : <Image source={{uri: absolute(item.picture, p.baseUrl)}} accessibilityLabel={item.name} style={s.picture}/>}
       <Text style={s.itemName}>{item.name}</Text>
       {status ? <Copy muted small>{status}</Copy> : null}
