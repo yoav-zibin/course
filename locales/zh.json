@@ -1,5 +1,7 @@
 {
   "error.daily_seed_no_eligible_game": "没有游戏符合今天每日种子挑战的条件",
+  "error.pass_goal_unfinished": "此通行证目标尚未完成",
+  "error.pass_tier_not_found": "未找到通行证等级",
   "error.unknown_theme": "未知主题",
   "error.daily_seed_invalid_day": "日期必须为今天或昨天",
   "error.notifications_off": "通知已关闭",

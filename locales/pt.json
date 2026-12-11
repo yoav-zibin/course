@@ -1,5 +1,7 @@
 {
   "error.daily_seed_no_eligible_game": "nenhum jogo é elegível para o desafio Daily Seed de hoje",
+  "error.pass_goal_unfinished": "Este objetivo do passe ainda não foi concluído",
+  "error.pass_tier_not_found": "Nível do passe não encontrado",
   "error.unknown_theme": "tema desconhecido",
   "error.daily_seed_invalid_day": "o dia deve ser «hoje» ou «ontem»",
   "error.notifications_off": "as notificações estão desativadas",
