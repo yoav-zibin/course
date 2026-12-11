@@ -11,7 +11,7 @@ import type {Json, StateMessage} from './types';
  * contract the practice runner fills. */
 
 export interface WalkthroughStep {
-  text: string;
+  text?: string | null;
   move?: Record<string, Json> | null;
 }
 
@@ -40,7 +40,7 @@ export interface WalkthroughCurrent {
   index: number;
   total: number;
   totalMoves: number;
-  text: string;
+  text: string | null;
   view: any;
   turn: string[] | null;
   moveCount: number;
@@ -56,9 +56,11 @@ export function walkthroughOf(game: {walkthrough?: unknown} | null | undefined):
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.steps) || !raw.steps.length) return null;
   const steps: WalkthroughStep[] = [];
   for (const step of raw.steps) {
-    if (!step || typeof step !== 'object' || typeof step.text !== 'string' || !step.text) return null;
+    if (!step || typeof step !== 'object') return null;
+    if (step.text != null && (typeof step.text !== 'string' || !step.text.trim())) return null;
+    if (step.text == null && step.move == null) return null;
     if (step.move !== undefined && step.move !== null && (typeof step.move !== 'object' || Array.isArray(step.move))) return null;
-    steps.push({text: step.text, move: step.move ?? null});
+    steps.push({text: step.text ?? null, move: step.move ?? null});
   }
   return {steps};
 }
@@ -75,18 +77,24 @@ export function walkthroughPlayers(count: number): WalkthroughPlayerInfo[] {
 }
 
 export class WalkthroughMachine {
+  private steps: WalkthroughStep[];
   private index = -1;
   private readonly totalMoves: number;
   private snapshots: (WalkthroughSnapshot | undefined)[] = [];
 
   constructor(
-    private steps: WalkthroughStep[],
+    steps: WalkthroughStep[],
     private players: WalkthroughPlayerInfo[],
     private call: WalkthroughCall,
     private resolveText: (text: string) => string = (text) => text,
   ) {
     this.totalMoves = steps.filter(step => step.move != null).length;
     if (!steps.length) throw new Error(t('ui.walkthrough.no_steps', {}, 'Walkthrough has no steps'));
+    const last = steps[steps.length - 1];
+    // Pause on the position before the finishing move. Next plays it on the real board.
+    this.steps = last.move != null && last.text
+      ? [...steps.slice(0, -1), {text: last.text}, last]
+      : steps;
   }
 
   get total(): number {
@@ -134,6 +142,22 @@ export class WalkthroughMachine {
     return snapshot;
   }
 
+  // Include the caption on either side so the remote can seek to the boundaries.
+  silentRange(index: number): {start: number; end: number} | null {
+    if (this.steps[index]?.text || !this.steps[index]) return null;
+    let start = index, end = index;
+    while (start > 0 && !this.steps[start].text) start--;
+    while (end + 1 < this.total && !this.steps[end].text) end++;
+    return {start, end};
+  }
+
+  async seek(index: number): Promise<WalkthroughCurrent> {
+    const target = Math.max(0, Math.min(index, this.total - 1));
+    for (let i = this.snapshots.length; i <= target; i++) await this.snapshot(i);
+    this.index = target;
+    return this.current()!;
+  }
+
   async start(): Promise<WalkthroughCurrent> {
     if (this.index < 0) {
       await this.snapshot(0);
@@ -163,7 +187,7 @@ export class WalkthroughMachine {
       index: this.index,
       total: this.total,
       totalMoves: this.totalMoves,
-      text: this.resolveText(this.steps[this.index].text),
+      text: this.steps[this.index].text ? this.resolveText(this.steps[this.index].text!) : null,
       view: snapshot.view,
       turn: snapshot.turn,
       moveCount: snapshot.moveCount,

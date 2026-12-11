@@ -3,6 +3,7 @@ import {View} from 'react-native';
 import {usesPublicRulesState} from '../core/public-game-state';
 import type {Game} from '../core/types';
 import {reportClientIssue} from '../core/reporting';
+import {WalkthroughRemote, type WalkthroughPaint} from './WalkthroughRemote';
 import {executeGame} from '../game/runtime';
 import {GameRenderer} from '../game/GameRenderer';
 import {
@@ -54,6 +55,10 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
   const [current, setCurrent] = useState<WalkthroughCurrent | null>(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState('');
+  const paint = useRef<WalkthroughPaint>({move: null, animating: false, notify: null});
+  const autoplay = useRef(true);
+  const navigation = useRef(0);
+  const pending = useRef(Promise.resolve());
   useEffect(() => {
     let alive = true;
     session.machine.start()
@@ -61,17 +66,32 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
       .catch((reason) => {
         if (alive) { setError(reason instanceof Error ? reason.message : String(reason)); setBusy(false); }
       });
-    return () => { alive = false; };
+    return () => { alive = false; navigation.current++; };
   }, [session]);
   const machine = session.machine;
   const players = session.players;
-  const stepTo = async (go: () => Promise<WalkthroughCurrent>) => {
+  const seek = async (index: number) => {
+    const ticket = ++navigation.current;
     setBusy(true);
     setError('');
-    try { setCurrent(await go()); }
-    catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
-    finally { setBusy(false); }
+    const run = pending.current.then(async () => {
+      if (ticket !== navigation.current) return;
+      const frame = await machine.seek(index);
+      if (ticket === navigation.current) setCurrent(frame);
+    });
+    pending.current = run.catch(() => {});
+    try { await run; }
+    catch (reason) {
+      if (ticket === navigation.current) setError(reason instanceof Error ? reason.message : String(reason));
+      throw reason;
+    } finally { if (ticket === navigation.current) setBusy(false); }
   };
+  const stepBy = (direction: number) => {
+    autoplay.current = direction > 0;
+    if (current) void seek(current.index + direction).catch(() => {});
+  };
+  const range = current && machine.silentRange(current.index);
+  const finished = current?.isLast && current.status === 'over';
   const message = current
     ? walkthroughMessage(players, current,
         gameTexts(game)?.strings || game.declarative_ui?.strings || {}, getLocale(), getDirection())
@@ -87,18 +107,23 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
       ? <View testID="walkthrough-stage" style={{backgroundColor: colors.surface, width: '100%', minWidth: 0}}>
           <GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} suppressAutoAdvance
             contextKey={`walkthrough:${game.id}:${game.version}`}
+            onScene={(_scene, applied) => {paint.current.move = applied.move_count ?? null; paint.current.notify?.();}}
+            onAnimationStateChange={(busy) => {paint.current.animating = busy; paint.current.notify?.();}}
             onMove={() => { /* a walkthrough is watched, not played */ }}
             onError={(failure) => { setError(failure.message); reportClientIssue('game_error', failure); }}/>
         </View>
       : <Copy muted>{t('ui.state.loading', 'Loading…')}</Copy>}
     <Card>
+      {range && current ? <WalkthroughRemote key={range.start} {...range} index={current.index}
+        moveCount={current.moveCount} autoplay={autoplay.current} paint={paint.current} seek={seek}
+        onError={reason => setError(reason.message)}/> : <>
       <Copy accessibilityLiveRegion="polite" testID="walkthrough-text">
-        {current ? current.text : t('ui.state.loading', 'Loading…')}
+        {finished ? t('ui.match.finished', 'Match finished') : current ? current.text : t('ui.state.loading', 'Loading…')}
       </Copy>
       <Row>
         <Button compact secondary testID="walkthrough-back"
           disabled={busy || !current || current.isFirst}
-          onPress={() => stepTo(() => machine.back())}>
+          onPress={() => stepBy(-1)}>
           {t('ui.walkthrough.back', '← Back')}
         </Button>
         <Copy small muted testID="walkthrough-position">
@@ -107,10 +132,10 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
         <View style={{flex: 1}}/>
         <Button compact testID="walkthrough-next"
           disabled={busy || !current || current.isLast}
-          onPress={() => stepTo(() => machine.next())}>
+          onPress={() => stepBy(1)}>
           {t('ui.walkthrough.next', 'Next →')}
         </Button>
-      </Row>
+      </Row></>}
     </Card>
   </View>;
 }

@@ -6,7 +6,7 @@ from pathlib import Path
 
 def walkthrough_strings(source: dict, locale: str) -> dict:
     translated = source["translations"][locale]["tutorial_strings"]
-    return {step["text"]: translated[step["text"]] for step in source["walkthrough"]["steps"]}
+    return {step["text"]: translated[step["text"]] for step in source["walkthrough"]["steps"] if step.get("text")}
 
 
 def include_reviewed_walkthrough(payload: dict, source_path: Path) -> dict:

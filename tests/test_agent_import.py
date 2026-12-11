@@ -13,7 +13,7 @@ def translations_for(body):
     from game_platform.game_tutorial import vocabulary
     from game_platform.game_text import extract_strings
     table = (body.get('declarative_ui') or {}).get('strings') or extract_strings(body.get('client_code', '')) or {}
-    tutorial_vocab = vocabulary(body['tutorial']['html']) + [step['text'] for step in body['walkthrough']['steps']]
+    tutorial_vocab = vocabulary(body['tutorial']['html']) + [step['text'] for step in body['walkthrough']['steps'] if step.get('text')]
     out = {}
     for locale in LANGUAGES:
         if locale == 'en':

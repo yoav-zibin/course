@@ -79,16 +79,11 @@ Required fields:
 Runtime `game_schemas` are derived from the three unit-test schemas and persisted
 with the game; agents do not submit a second potentially inconsistent copy.
 
-Every new game requires a `walkthrough`, a guided lesson the Portal plays on the
-game's real board — `{steps: [{text, move}, ...]}` with 1–50 steps, starting
-from the game's real initial state. Each step's `text` is a blurb that joins
-the tutorial vocabulary (every translation's `tutorial_strings` must cover
-it, like the tutorial page's own strings); each step's `move` is `null` (the
-step only narrates) or one move in the game's move format, played by whoever
-is to move when the step is reached. Include at least one move. Publication replays the steps against
-`server_code` with reproducible randomness. An illegal or out-of-sequence move fails
-validation with an error naming the step. See
-[the authoring guide](declarative-games.md#guided-walkthroughs).
+Every new game requires a `walkthrough` that demonstrates a complete match.
+Explain the objective and the first three moves. Omit `text` on routine middle
+moves for autoplay. Give the last move a caption explaining the impending
+result. Next plays that move and must end the match. Translate each supplied
+caption. See the [walkthrough contract](declarative-games.md#guided-walkthroughs).
 
 The optional `hidden_alternative_names` field follows the same limits as `alternative_names`
 and defaults to `[]`. The catalog returns these aliases for search matching.
@@ -388,7 +383,7 @@ and production settings outside the task's scope.
 2. Read the contracts linked above. Design rules, legal moves, hidden-information
    filtering, deterministic randomness, terminal conditions and exact pot payouts.
 3. Implement server rules and a declarative presentation. Supply a tutorial, cover,
-   supporting illustrations and a walkthrough that shows the goal and explains each move. Use translation tables, accessible controls and
+   supporting illustrations and a complete walkthrough with an explained opening and finish. Use translation tables, accessible controls and
    player/spectator views. Never expose secret state through `viewFor`.
 4. Write independent rule assertions and illegal-move/privacy tests, plus the
    required initial/intermediate/terminal examples. Generated replay snapshots

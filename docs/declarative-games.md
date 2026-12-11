@@ -1111,39 +1111,30 @@ carry moves, which are rules-domain data:
     {"text": "Line up three marks to win. X goes first.", "move": null},
     {"text": "X takes the center because four winning lines cross it.", "move": {"cell": 4}},
     {"text": "O takes the top left. A corner belongs to a row, a column and a diagonal.", "move": {"cell": 0}},
-    {"text": "X takes the top middle. O must now block the bottom middle to stop a win.", "move": {"cell": 1}}
+    {"text": "X takes the top middle. O must block the bottom middle to stop a win.", "move": {"cell": 1}},
+    {"move": {"cell": 3}},
+    {"text": "X can take the bottom middle to finish the center column and win.", "move": {"cell": 7}}
   ]
 }
 ```
 
-The contract:
-
-- `steps` holds 1–50 steps. A walkthrough always starts from the game's real
-  initial state (`newMatch` with the game's smallest allowed player count,
-  every seat human); there are no free-form starting positions.
-- Each step's `text` is the blurb shown while that step is on screen. The
-  blurb is a source-language string and, exactly like the tutorial page's
-  strings, it is its own key in the translations' `tutorial_strings` table:
-  every supplied translation must cover every blurb, with placeholders
-  preserved. The portal shows the viewer's locale's translation when one is
-  served, and the source string otherwise.
-- Each step's `move` is either `null` (the step only narrates; the board
-  stays as the previous step left it) or one move in the game's own move
-  format. The move is played by whoever's turn it is when the step is
-  reached, through the ordinary `applyMove`, so a walkthrough can only ever
-  show positions the rules genuinely reach.
-- Publication replays the steps against the game's `server_code` with a
-  deterministic seeds and context (see `game_walkthrough.py`). An illegal move, a
-  move scripted after the game has ended, or a state the engine rejects
-  fails validation with an error naming the step, exactly like a broken
-  unit-test case fails the approved-examples check.
-- The portal runs the same script locally through the offline-practice
-  rules runner, so a walkthrough works offline once the game is saved on
-  the device. Stepping back restores the earlier step's position.
-- Demonstrate at least one legal move. Start by explaining the objective,
-  then show how to choose and play each move. Tell the reader what changed
-  and why it helps, including the opponent’s reply where relevant. Finish
-  with the result or what the reader should try from the final position.
+- Start with the game's real initial state and smallest legal player count. Introduce
+  the goal and explain the decisions behind the first three actual moves. A narration-only
+  step has text and no move. It does not count toward the three.
+- Choose a short legal route to game over. For routine middle moves, supply just
+  `{"move": ...}`. Consecutive moves without text autoplay with match-history
+  animations. The remote can pause, resume, step one move or jump to either
+  end of the sequence. Playback stops at the next explanation.
+- End the script with the actual finishing move and a caption explaining why it
+  will end this particular match. The reader sees that caption on the position
+  before the move. Next plays the move and shows the finished match.
+- Translate every supplied caption in each locale's `tutorial_strings`, using
+  the source sentence as its key. Silent moves have no translation entry.
+- Publication replays the entire script against `newMatch` and `applyMove`,
+  checking legality, views, and that the last move returns a terminal result.
+  The limit is 4,096 steps, including narration. Keep the example as short
+  as the rules and the lesson allow. Back restores the previous position
+  even in games involving dice or hidden cards.
 - A game that needs distinct rolls or draws on successive turns can set
   `walkthrough.vary_seed` to `true`. Setup and view projection use
   `walkthrough.seed` (an unsigned 32-bit integer, default 0). Each move

@@ -33,7 +33,7 @@ def translations_for(body):
     table = (body.get('declarative_ui') or {}).get('strings') or extract_strings(body.get('client_code', '')) or {}
     tutorial_vocab = vocabulary(body['tutorial']['html'])
     for step in (body.get('walkthrough') or {}).get('steps', []):
-        if step['text'] not in tutorial_vocab:
+        if step.get('text') and step['text'] not in tutorial_vocab:
             tutorial_vocab.append(step['text'])
     out = {}
     for locale in LANGUAGES:
@@ -85,7 +85,7 @@ def test_import_model_requires_a_walkthrough():
     {'steps': [{'text': '', 'move': None}]},                         # empty blurb
     {'steps': [{'text': 'Hi', 'move': None, 'extra': 1}]},           # unknown step field
     {'steps': [{'text': 'Hi', 'move': None}], 'extra': 1},           # unknown walkthrough field
-    {'steps': [{'text': 'Hi', 'move': None}] * 51},                  # too many steps
+    {'steps': [{'text': 'Hi', 'move': {}}] * 4097},                  # too many steps
     {'steps': [{'text': 'Hi', 'move': 'add'}]},                      # move is not an object
     {'steps': 'not-a-list'},
 ])
@@ -153,18 +153,20 @@ def test_walkthrough_seeds_and_move_counts_match_the_portal(monkeypatch):
 
         def call(self, name, *args, ctx, seed):
             calls.append((name, ctx['move_count'], seed))
-            return {'state': {}, 'turn': [ctx['players'][0]['id']]}
+            return {'state': {}, 'turn': None if name == 'applyMove' and ctx['move_count'] == 2 else [ctx['players'][0]['id']]}
 
     monkeypatch.setattr(game_walkthrough, 'GameLogic', RecordingLogic)
     script = {'seed': 2**32 - 1, 'vary_seed': True, 'steps': [
         {'text': 'Opening.'}, {'text': 'First move.', 'move': {}},
         {'text': 'Pause here.'}, {'text': 'Second move.', 'move': {}},
+        {'text': 'Third move wins.', 'move': {}},
     ]}
     assert replay_walkthrough('', {}, script, [1]) == []
     assert calls == [
         ('newMatch', 0, 2**32 - 1), ('viewFor', 0, 2**32 - 1),
         ('applyMove', 0, 0), ('viewFor', 1, 2**32 - 1),
         ('applyMove', 1, 1), ('viewFor', 2, 2**32 - 1),
+        ('applyMove', 2, 2), ('viewFor', 3, 2**32 - 1),
     ]
 
 
@@ -199,6 +201,8 @@ def test_replay_follows_the_turn_to_the_other_seat():
         {'text': 'X takes the center.', 'move': {'cell': 4}},
         {'text': 'O answers in a corner.', 'move': {'cell': 0}},
         {'text': 'X builds on the center.', 'move': {'cell': 1}},
+        {'move': {'cell': 3}},
+        {'text': 'The bottom middle completes the column.', 'move': {'cell': 7}},
     ]}
     assert replay_walkthrough(body['server_code'], schemas, legal, [2]) == []
     # The same cell twice in a row is legal as a first move and illegal as
@@ -261,6 +265,7 @@ def test_patch_walkthrough_and_translations_together(api):
     second = {'steps': [
         {'text': 'Watch the counter climb.', 'move': {'add': 1}},
         {'text': 'Once more, to two.', 'move': {'add': 1}},
+        {'text': 'Add one to reach the target and finish.', 'move': {'add': 1}},
     ]}
     owner = api.new_user('Owner')
     body = payload()
@@ -305,3 +310,13 @@ def test_patch_rejects_an_illegal_walkthrough_and_names_the_step(api):
     assert 'step 1' in result.text
     fetched = api.ok('GET', f"/games/{game['id']}")
     assert fetched['walkthrough'] == WALKTHROUGH
+
+
+@pytest.mark.parametrize(('steps', 'error'), [
+    (WALKTHROUGH['steps'][:-1], 'end the match'),
+    ([WALKTHROUGH['steps'][0], {'move': {'add': 1}}, *WALKTHROUGH['steps'][2:]], 'first three'),
+    ([*WALKTHROUGH['steps'], {'text': 'Afterword'}], 'finishing move'),
+])
+def test_replay_requires_an_explained_opening_and_terminal_move(steps, error):
+    code, schemas = counter()
+    assert error in replay_walkthrough(code, schemas, {'steps': steps}, [1])[0]

@@ -66,7 +66,9 @@ class WalkthroughStep(BaseModel):
     is its own key in the translations' tutorial_strings table. A null [move]
     only narrates: the board stays as the previous step left it."""
     model_config = ConfigDict(extra='forbid', strict=True)
-    text: str = Field(min_length=1, max_length=2000, pattern=r'\S')
+    text: str | None = Field(default=None, min_length=1, max_length=2000, pattern=r'\S',
+                             exclude_if=lambda value: value is None,
+                             description='Omit on automatic middle moves. Explain the first three moves and the terminal move.')
     move: dict | None = None
 
 
@@ -82,13 +84,15 @@ class Walkthrough(BaseModel):
     vary_seed: bool = Field(default=False, exclude_if=lambda value: not value,
                            description="Use a distinct deterministic dice or shuffle seed for each move.")
     steps: list[WalkthroughStep] = Field(
-        min_length=1, max_length=50,
+        min_length=1, max_length=4096,
         json_schema_extra={'contains': {'required': ['move'], 'properties': {'move': {'type': 'object'}}}},
     )
 
     @field_validator('steps')
     @classmethod
     def _demonstrates_a_move(cls, steps):
+        if any(step.move is None and step.text is None for step in steps):
+            raise ValueError('each walkthrough step needs a move or a caption')
         if not any(step.move is not None for step in steps):
             raise ValueError('a walkthrough must demonstrate at least one move')
         return steps
@@ -419,7 +423,7 @@ def prepare(body, *, changed_fields=None):
         tutorial_vocab = vocabulary(body.tutorial['html'])
         if body.walkthrough is not None:
             for step in body.walkthrough.steps:
-                if step.text not in tutorial_vocab:
+                if step.text and step.text not in tutorial_vocab:
                     tutorial_vocab.append(step.text)
         translations = _validate_translations(body, table, tutorial_vocab)
     else:
@@ -439,7 +443,7 @@ def prepare(body, *, changed_fields=None):
             source_vocab = vocabulary(body.tutorial.get('html', ''))
             if body.walkthrough is not None:
                 for step in body.walkthrough.steps:
-                    if step.text not in source_vocab:
+                    if step.text and step.text not in source_vocab:
                         source_vocab.append(step.text)
             translations[body.language] = {
                 'display_name': body.name, 'short_description': body.description,

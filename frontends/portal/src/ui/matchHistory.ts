@@ -119,6 +119,13 @@ export function createMatchHistoryController(options:HistoryOptions){
   };
 }
 
+export function historyControls(history:ReturnType<typeof createMatchHistoryController>):MatchHistoryControls {
+  const current=history.state();
+  return {...current,pendingAction:history.pendingAction(),endDisabled:!history.canSeekEnd(),
+    onStart:()=>{void history.seek('start');},onPrevious:()=>{void history.seek('previous');},
+    onPlayPause:()=>{void history.playPause();},onNext:()=>{void history.seek('next');},onEnd:()=>{void history.seek('end');}};
+}
+
 export function useMatchHistory(p:ReturnType<typeof usePortal>){
   const [,render]=useState(0),match=p.selectedMatch;
   const scope=JSON.stringify([p.baseUrl,p.account?.id,match?.id,p.locale]);
@@ -128,13 +135,11 @@ export function useMatchHistory(p:ReturnType<typeof usePortal>){
     replay:p.actions.replay};
   const controller=useRef<ReturnType<typeof createMatchHistoryController>>(null!);
   if(!controller.current)controller.current=createMatchHistoryController({snapshot:()=>snapshot.current,onChange:()=>render(value=>value+1),onError:reason=>reportClientIssue('game_error',reason)});
-  const history=controller.current,current=history.state();
+  const history=controller.current;
   useEffect(()=>{history.mount();return()=>history.dispose();},[history]);
   const onAnimationStateChange=useCallback((busy:boolean)=>history.onAnimationStateChange(scope,busy),[history,scope]);
   const onScene=useCallback((_scene:unknown,applied:any)=>history.onScene(scope,_scene,applied),[history,scope]);
-  const controls:MatchHistoryControls={...current,pendingAction:history.pendingAction(),endDisabled:!history.canSeekEnd(),
-    onStart:()=>{void history.seek('start');},onPrevious:()=>{void history.seek('previous');},
-    onPlayPause:()=>{void history.playPause();},onNext:()=>{void history.seek('next');},onEnd:()=>{void history.seek('end');}};
+  const controls=historyControls(history);
   return {controls,onAnimationStateChange,onScene,stopPlayback:history.stopPlayback,error:history.error()};
 }
 export type MatchHistoryController=ReturnType<typeof useMatchHistory>;

@@ -132,9 +132,10 @@ test('a move scripted after the game ends fails, naming its step', async () => {
     walkthroughPlayers(2), call);
   await machine.start();
   await machine.next();
-  await assert.rejects(() => machine.next(), /step 3.*after the game has ended/);
+  await machine.next(); // preview of the invalid final move
+  await assert.rejects(() => machine.next(), /after the game has ended/);
   // The machine stays on the last good step.
-  assert.equal(machine.current()?.index, 1);
+  assert.equal(machine.current()?.moveCount, 2);
 });
 
 test('blurbs resolve through the injected translator', async () => {
@@ -223,7 +224,7 @@ test('the machine plays a real game package through the native rules runtime', {
     assert.deepEqual(empty.view.board, Array(9).fill(-1));
     const firstMove = await machine.next();
     assert.equal(firstMove.view.board[4], 0);
-    for (let index = 2; index < script.length; index++) await machine.next();
+    for (let index = 2; index < machine.total; index++) await machine.next();
     const won = machine.current()!;
     assert.deepEqual(won.view.board, [1, -1, 0, 0, 0, 0, 1, 1, -1]);
     assert.equal(won.view.winner, 0);
@@ -233,7 +234,28 @@ test('the machine plays a real game package through the native rules runtime', {
     // The fixed seed tells the same story on a second run.
     const replay = new WalkthroughMachine(script, players, call);
     await replay.start();
-    for (let index = 0; index < script.length - 1; index++) await replay.next();
+    for (let index = 0; index < replay.total - 1; index++) await replay.next();
     assert.deepEqual(replay.current()?.view, won.view);
   } finally { rmSync(temporary, {recursive: true, force: true}); }
+});
+
+
+test('silent moves end at a preview of the finishing move', async () => {
+  const {call} = fakeGame(5);
+  const steps = [{text:'Aim for five.'}, ...[1,2,3].map(cell=>({text:'Play '+cell,move:{cell}})),
+    {move:{cell:4}}, {text:'The fifth move will finish.',move:{cell:5}}];
+  const machine = new WalkthroughMachine(walkthroughOf({walkthrough:{steps}})!.steps, walkthroughPlayers(2), call);
+  await machine.start();
+  const silent = await machine.seek(4);
+  assert.equal(silent.text,null);
+  assert.deepEqual(machine.silentRange(4),{start:3,end:5});
+  const preview = await machine.next();
+  assert.equal(preview.moveCount,4);
+  assert.equal(preview.status,'ongoing');
+  assert.equal(preview.text,'The fifth move will finish.');
+  const finished = await machine.next();
+  assert.equal(finished.status,'over');
+  assert.equal(finished.moveCount,5);
+  assert.ok(finished.isLast);
+  assert.deepEqual(await machine.back(),preview);
 });

@@ -61,8 +61,9 @@ game, follow the partial-update instructions below.
    shot coordinate, hit or miss, sunk hulls and final winner in both seats.
 5. Write a [guided walkthrough](docs/declarative-games.md#guided-walkthroughs) that
    teaches someone who has never read the rules. Introduce the goal, play a
-   concrete sequence, and explain what each move accomplishes on the board.
-   End by connecting the resulting position to winning or scoring.
+   complete match, and explain the decisions behind the first three moves.
+   Omit text on routine middle moves. Explain why the final move will end
+   this match and let the reader play it with Next.
    Include rules, UI instructions, tutorial, supporting SVG illustrations, all
    translations and an `alternative_names` array. Research established names,
    regional spellings and names in other languages for the same game. Portal

@@ -56,6 +56,8 @@ def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_co
             continue
         if not turn:
             return [f'{label}: the game is already over, so this step\'s move cannot be played']
+        if move_count < 3 and not step.get('text'):
+            return [f'{label}: explain each of the first three moves']
         mover = turn[0]
         try:
             result = logic.call('applyMove', state, mover, move,
@@ -72,6 +74,12 @@ def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_co
         problems = _check_views(logic, state, viewers, {**ctx, 'move_count': move_count}, label, seed)
         if problems:
             return problems
+    if steps[-1].get('move') is None or not steps[-1].get('text'):
+        return ['the last walkthrough step must explain and play the finishing move']
+    if turn is not None:
+        return ['the finishing walkthrough move must end the match']
+    if move_count < 3:
+        return ['demonstrate at least three explained opening moves']
     return []
 
 
