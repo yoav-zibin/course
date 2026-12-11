@@ -14121,3 +14121,10 @@ Export [pinned v15](https://buildplay.fun/games/db333716-cdc9-442f-aa4d-6e2f3899
 as `server.js` and apply [the outcome repair](hong-kong-mahjong-v15-outcome.patch)
 with `patch -p1 --fuzz=0`. The Portal receives the top-scoring seat or a draw
 whether the fourth hand ends in a win or a draw.
+
+
+### Trivial Pursuit Hard question pools
+
+[Trivial Pursuit v11](https://buildplay.fun/games/ae0fe2d3-95c1-4a52-be83-5b6100cb091f/versions/11) adds 48 original questions to the Hard pools. Each category draws its existing questions first so seeded opening examples retain their selections. It then draws unseen additions before recycling the pool. The patch changes only the server rules and leaves difficulty, scoring and the presentation on their existing contracts.
+
+Apply [the Hard question pool patch](trivial-pursuit-v10-hard-questions.patch) to the published v10 `server.js`. The game-content PATCH passed server verification. Reference facts include the [Academy Awards database](https://www.oscars.org/oscars), [IOC Winter Games history](https://www.olympics.com/ioc/olympic-legacy/100-years-winter-legacy), [NIST SI unit definitions](https://www.nist.gov/pml/special-publication-330/sp-330-section-2) and [National Gallery painting catalogue](https://www.nationalgallery.org.uk/painting-items/jan-van-eyck-the-arnolfini-portrait).
