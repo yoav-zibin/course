@@ -27,6 +27,10 @@ class EmailRecipientRejected(SenderError):
     """The mail provider rejected the destination address."""
 
 
+class PhoneRecipientRejected(SenderError):
+    """The verification provider rejected the destination number."""
+
+
 class CodeSender(Protocol):
     def send_login_code(self, destination: str, code: str) -> None:
         """Sends [code] to a phone number or email address. Raises [SenderError]."""
@@ -140,6 +144,25 @@ class TwilioVerifyClient:
         if result.status_code >= 300:
             if action == "VerificationCheck" and result.status_code == 404:
                 return {"status": "expired"}
+            try:
+                details = result.json()
+            except ValueError:
+                details = {}
+            if not isinstance(details, dict):
+                details = {}
+            code = details.get("code")
+            logger.warning(
+                "Twilio Verify rejected a request (HTTP %d, code %s)",
+                result.status_code,
+                code if type(code) is int and 10000 <= code <= 99999 else None,
+            )
+            if (
+                action == "Verifications"
+                and result.status_code == 400
+                and code == 60200
+                and details.get("message") == "Invalid parameter: To"
+            ):
+                raise PhoneRecipientRejected("Twilio Verify rejected the phone number")
             raise SenderError(
                 f"Twilio Verify failed (HTTP {result.status_code})"
             )

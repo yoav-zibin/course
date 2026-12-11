@@ -139,7 +139,8 @@ from game_platform.magic_links import (
 from game_platform.oauth_providers import OAuthStateStore
 from game_platform.push import vapid_public_key
 from game_platform.senders import (
-    CodeSender, EmailRecipientRejected, LogSender, SenderError, TwilioVerifyClient,
+    CodeSender, EmailRecipientRejected, LogSender, PhoneRecipientRejected, SenderError,
+    TwilioVerifyClient,
 )
 
 _STATUS_OF_ERROR: Final[tuple[tuple[type[PlatformError], HTTPStatus], ...]] = (
@@ -1037,6 +1038,10 @@ def phone_start(
                 else request.app.state.sms_sender
             )
             sender.send_login_code(number, local_code)
+    except PhoneRecipientRejected as error:
+        raise HTTPException(
+            HTTPStatus.BAD_REQUEST, "phone_number must be in E.164 format, e.g. +15551234567"
+        ) from error
     except SenderError as error:
         raise HTTPException(
             HTTPStatus.BAD_GATEWAY, str(error)

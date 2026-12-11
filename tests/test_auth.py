@@ -6,11 +6,13 @@ import smtplib
 from dataclasses import replace
 from unittest.mock import patch
 
+import httpx
 import pytest
 
 from pathlib import Path
 
 import game_platform.api as api_module
+from game_platform import senders
 from game_platform.config import (
     AuthConfig,
     EmailAuthConfig,
@@ -218,6 +220,26 @@ def test_phone_login_sends_and_verifies_a_code() -> None:
             json={"verification_id": started["verification_id"], "code": code},
         )
     ) == (404, "verification not found or expired")
+
+
+@pytest.mark.parametrize(
+    ("provider_response", "expected_status"),
+    [
+        (httpx.Response(400, json={"code": 60200, "message": "Invalid parameter: To"}), 400),
+        (httpx.Response(400, json={"code": 60200, "message": "Invalid parameter: Channel"}), 502),
+        (httpx.Response(503, text="Provider temporarily unavailable"), 502),
+    ],
+)
+def test_phone_start_distinguishes_a_rejected_number_from_provider_errors(
+    monkeypatch, provider_response, expected_status
+) -> None:
+    api = Api(auth_config=AuthConfig(sms=SmsAuthConfig(provider="verify")))
+    api.client.app.state.verify_client = senders.TwilioVerifyClient(
+        account_sid="local-account", auth_token="local-token", service_sid="local-service"
+    )
+    monkeypatch.setattr(senders.httpx, "post", lambda *args, **kwargs: provider_response)
+    response = api.request("POST", "/auth/phone/start", json={"phone_number": "+15551234567"})
+    assert response.status_code == expected_status, response.text
 
 
 def test_email_login_normalizes_the_address() -> None:
