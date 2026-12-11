@@ -124,7 +124,10 @@ def test_a_match_against_people_fills_missions_boards_and_popularity(monkeypatch
     game = api.new_game(owner=ann, allowed_player_counts=(2,))
     play(api, game, ann, bob, winner=ann)
     status = daily(api, ann)
-    assert status["streak"] == 1 and status["token_balance"] == 2
+    # Balance is 2 mission tokens plus 10 core-bundle rewards (5 match win
+    # plus 5 win-1 challenge) that the merged core bundle mints on the same
+    # match finish; both systems pay on a verified winner by design.
+    assert status["streak"] == 1 and status["token_balance"] == 12
     weekly = api.ok("GET", "/leaderboards/weekly", as_user=bob)
     for rows in (weekly["everyone"], weekly["friends"]):
         assert [(row["display_name"], row["points"]) for row in rows] == [("ann", 3), ("bob", 2)]
