@@ -525,7 +525,12 @@ test('short invitation starts the match after guest sign-in and lets the guest m
   const owner=await account(request,'Invite host'),created=await game(request,`Shared invite ${Date.now()}`),headers={'X-User-Id':owner.id,'X-User-Password':owner.password};
   const response=await request.post('/matches',{headers,data:{game_id:created.id}});expect(response.ok()).toBeTruthy();const match=await response.json();
   expect(match.invite_code).toMatch(/^[a-z]{4}$/);
+  let joinCodeReads = 0;
+  page.on('request', request => {
+    if (request.method() === 'GET' && new URL(request.url()).pathname === `/matches/${match.id}/join-code`) joinCodeReads++;
+  });
   await page.goto(`/match/${match.invite_code}`);await expect(page.getByRole('heading',{name:created.name,exact:true})).toBeVisible();
+  await expect(page.getByTestId('join-code-share')).toHaveCount(0);
   await expect(page.getByRole('textbox',{name:/Invite link|Player code or ID|Open a match or invite link/})).toHaveCount(0);
   await page.getByRole('button',{name:'Log in to join',exact:true}).click();
   await page.getByRole('textbox',{name:/Your name|Display name/}).fill('Invited guest');await page.getByRole('button',{name:'Continue as guest',exact:true}).click();
@@ -538,6 +543,7 @@ test('short invitation starts the match after guest sign-in and lets the guest m
   const detail=await(await request.get(`/matches/${match.id}`,{headers})).json();
   expect(detail.players.map((player:any)=>player.user_id)).toEqual([expect.any(String),owner.id]);
   expect(detail.last_move_player_index).toBe(0);
+  expect(joinCodeReads).toBe(0);
   await page.reload();await expect(page.getByTestId('game-stage')).toBeVisible();
 });
 
@@ -560,6 +566,7 @@ test('two browser players share turns, a lost reply cannot duplicate a move, and
   const response=await request.post('/matches',{headers,data:{game_id:created.id}});expect(response.ok()).toBeTruthy();const match=await response.json();
   await restore(page,a);await page.goto(`/portal#match=${match.id}`);
   const partner=await browser.newContext({baseURL});const bob=await partner.newPage();await restore(bob,b);await bob.goto(`/portal#match=${match.id}`);
+  await expect(bob.getByTestId('join-code-share').getByRole('button',{name:'Create code',exact:true})).toBeEnabled();
   await page.getByRole('button',{name:'Join match',exact:true,disabled:false}).click();
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   let lost=false;

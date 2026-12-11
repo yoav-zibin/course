@@ -185,7 +185,10 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     {!singlePlayer&&!randomOpponent&&waiting&&!awaitingRematch&&inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button icon={<NavigationGlyph kind="share" color={colors.ink}/>} onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy>
       {owner&&<PreviousOpponents key={sharingScope} match={match}/>}
     </Card>}
-    {!singlePlayer&&<><JoinCodeShareCard matchId={match.id}/><JoinWithCodePanel/></>}
+    {!singlePlayer&&<>
+      {waiting&&participant&&p.account&&!match.cloud_pending&&<JoinCodeShareCard matchId={match.id}/>}
+      <JoinWithCodePanel/>
+    </>}
     {hasInstructions&&<Row><View style={{flex:1}}/><Button icon={<NavigationGlyph kind="help"/>} compact secondary onPress={()=>setHelp(true)}>{t('ui.game.rules','How to play')}</Button></Row>}
     </View>;
   if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>
