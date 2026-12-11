@@ -94,6 +94,7 @@ def test_auth_config_reports_the_enabled_login_methods() -> None:
         "phone_login_enabled": True,
         "phone_call_enabled": False,
         "email_login_enabled": True,
+        "oauth_providers": [],
     }
 
 
@@ -103,6 +104,7 @@ def test_auth_config_is_all_disabled_by_default() -> None:
         "phone_login_enabled": False,
         "phone_call_enabled": False,
         "email_login_enabled": False,
+        "oauth_providers": [],
     }
 
 

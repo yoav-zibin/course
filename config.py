@@ -83,10 +83,32 @@ class EmailAuthConfig(_Section):
     smtp_use_tls: bool = True
 
 
+class OAuthProviderConfig(_Section):
+    # One OAuth or OIDC provider (see oauth_providers.py). Empty client_id
+    # disables the provider: it is not listed by GET /auth/config and its
+    # start route refuses. client_secret stays server-side only.
+    client_id: str = ""
+    client_secret: str = ""
+    # The callback URL registered with the provider. Empty derives it from
+    # server.public_base_url (or the request host) plus the provider path.
+    redirect_uri: str = ""
+    # Apple only: the Sign in with Apple key's team id and key id, and the
+    # .p8 private key contents (PEM). Apple client_secret is an ES256 JWT
+    # signed with this key, built at exchange time.
+    team_id: str = ""
+    key_id: str = ""
+    private_key: str = ""
+
+
 class AuthConfig(_Section):
     google: GoogleAuthConfig = GoogleAuthConfig()
     sms: SmsAuthConfig = SmsAuthConfig()
     email: EmailAuthConfig = EmailAuthConfig()
+    # Keys are provider names from oauth_providers.PROVIDERS: instagram,
+    # facebook, apple, microsoft, github, x, discord, tiktok, linkedin,
+    # wechat. Unknown keys are ignored by the routes but kept out of
+    # /auth/config.
+    oauth: dict[str, OAuthProviderConfig] = {}
 
 
 class BugReportConfig(_Section):

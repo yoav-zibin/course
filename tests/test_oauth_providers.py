@@ -1,0 +1,457 @@
+"""Tests for the generic OAuth provider framework and email magic links."""
+
+import base64
+import json
+import re
+import time
+from urllib.parse import parse_qs, urlparse
+
+import httpx
+import pytest
+
+import game_platform.api as api_module
+import game_platform.oauth_providers as oauth_providers
+from game_platform.config import (
+    AuthConfig,
+    EmailAuthConfig,
+    OAuthProviderConfig,
+)
+from game_platform.magic_links import (
+    MagicLinkError,
+    MagicLinkRateLimitError,
+    MagicLinkStore,
+)
+from game_platform.oauth import ProviderError
+from game_platform.oauth_providers import (
+    PROVIDERS,
+    OAuthStateStore,
+    apple_client_secret,
+    build_authorize_url,
+    exchange_code,
+    generate_pkce,
+)
+from game_platform.tests.helpers import Api
+
+
+class RecordingSender:
+    def __init__(self) -> None:
+        self.sent: list[tuple[str, str]] = []
+
+    def send_login_code(self, destination: str, code: str) -> None:
+        self.sent.append((destination, code))
+
+
+def _oauth_api(**providers: OAuthProviderConfig) -> Api:
+    return Api(
+        auth_config=AuthConfig(
+            oauth={name: cfg for name, cfg in providers.items()},
+            email=EmailAuthConfig(provider="smtp"),
+        )
+    )
+
+
+GITHUB = OAuthProviderConfig(client_id="gh-id", client_secret="gh-secret")
+
+
+# Registry and /auth/config gating
+
+
+def test_registry_covers_all_providers() -> None:
+    assert set(PROVIDERS) == {
+        "instagram", "facebook", "apple", "microsoft", "github",
+        "x", "discord", "tiktok", "linkedin", "wechat",
+    }
+    assert PROVIDERS["x"].pkce_required is True
+    for provider in PROVIDERS.values():
+        assert provider.authorize_url.startswith("https://")
+        assert provider.token_url.startswith("https://")
+        assert provider.scopes
+
+
+def test_auth_config_lists_only_configured_providers() -> None:
+    api = _oauth_api(github=GITHUB, discord=OAuthProviderConfig())
+    config = api.ok("GET", "/auth/config")
+    assert config["oauth_providers"] == ["github"]
+
+
+def test_auth_config_lists_no_providers_by_default() -> None:
+    assert Api().ok("GET", "/auth/config")["oauth_providers"] == []
+
+
+def test_start_for_unconfigured_provider_is_an_error_not_a_redirect() -> None:
+    api = _oauth_api()
+    response = api.client.get("/auth/oauth/github/start", follow_redirects=False)
+    assert response.status_code == 501
+
+
+def test_start_for_unknown_provider_is_404() -> None:
+    api = _oauth_api(github=GITHUB)
+    response = api.client.get("/auth/oauth/myspace/start", follow_redirects=False)
+    assert response.status_code == 404
+
+
+# Start route, state nonce, PKCE
+
+
+def test_start_redirects_with_state_and_pkce_for_x() -> None:
+    api = _oauth_api(x=OAuthProviderConfig(client_id="x-id", client_secret="x-secret"))
+    response = api.client.get("/auth/oauth/x/start", follow_redirects=False)
+    assert response.status_code == 302
+    location = response.headers["location"]
+    assert location.startswith("https://twitter.com/i/oauth2/authorize?")
+    query = parse_qs(urlparse(location).query)
+    assert query["state"]
+    assert query["code_challenge"]
+    assert query["code_challenge_method"] == ["S256"]
+
+
+def test_start_redirect_for_github_has_no_pkce() -> None:
+    api = _oauth_api(github=GITHUB)
+    response = api.client.get("/auth/oauth/github/start", follow_redirects=False)
+    query = parse_qs(urlparse(response.headers["location"]).query)
+    assert query["client_id"] == ["gh-id"]
+    assert "code_challenge" not in query
+
+
+def test_state_store_is_single_use_and_provider_bound() -> None:
+    store = OAuthStateStore(clock=lambda: 100.0)
+    token = store.issue("github", "https://example.test/cb", None)
+    with pytest.raises(ProviderError):
+        store.consume(token, "discord")
+    # The failed consume above already removed the token (fail closed).
+    with pytest.raises(ProviderError):
+        store.consume(token, "github")
+    token2 = store.issue("github", "https://example.test/cb", "verifier")
+    state = store.consume(token2, "github")
+    assert state.code_verifier == "verifier"
+    with pytest.raises(ProviderError):
+        store.consume(token2, "github")
+
+
+def test_state_store_rejects_expired_tokens() -> None:
+    now = [0.0]
+    store = OAuthStateStore(clock=lambda: now[0])
+    token = store.issue("github", "https://example.test/cb", None)
+    now[0] += OAuthStateStore.TTL_SECONDS + 1
+    with pytest.raises(ProviderError):
+        store.consume(token, "github")
+
+
+def test_generate_pkce_challenge_matches_verifier() -> None:
+    import hashlib
+
+    verifier, challenge = generate_pkce()
+    expected = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    assert challenge == expected
+
+
+def test_callback_rejects_a_bogus_state() -> None:
+    api = _oauth_api(github=GITHUB)
+    response = api.client.get(
+        "/auth/oauth/github/callback",
+        params={"code": "abc", "state": "bogus"},
+        headers={"Accept": "application/json"},
+    )
+    assert response.status_code == 400
+
+
+# WeChat authorize builder
+
+
+def test_wechat_authorize_url_uses_qrconnect() -> None:
+    url = build_authorize_url(
+        PROVIDERS["wechat"],
+        client_id="wx-app",
+        redirect_uri="https://buildplay.fun/auth/oauth/wechat/callback",
+        state="s1",
+    )
+    assert url.startswith("https://open.weixin.qq.com/connect/qrconnect?")
+    assert url.endswith("#wechat_redirect")
+    query = parse_qs(urlparse(url.split("#")[0]).query)
+    assert query["appid"] == ["wx-app"]
+    assert query["scope"] == ["snsapi_login"]
+
+
+# Apple client secret
+
+
+def _throwaway_apple_key() -> str:
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+
+    key = ec.generate_private_key(ec.SECP256R1())
+    return key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    ).decode()
+
+
+def test_apple_client_secret_is_an_es256_jwt() -> None:
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+
+    pem = _throwaway_apple_key()
+    token = apple_client_secret(
+        client_id="fun.buildplay.service",
+        team_id="TEAM123",
+        key_id="KEY123",
+        private_key_pem=pem,
+        now=1_700_000_000,
+    )
+    header_b64, claims_b64, signature_b64 = token.split(".")
+
+    def decode(part: str) -> dict:
+        return json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
+
+    assert decode(header_b64) == {"alg": "ES256", "kid": "KEY123", "typ": "JWT"}
+    claims = decode(claims_b64)
+    assert claims["iss"] == "TEAM123"
+    assert claims["sub"] == "fun.buildplay.service"
+    assert claims["aud"] == "https://appleid.apple.com"
+    assert claims["exp"] - claims["iat"] == 600
+    # The signature verifies against the throwaway public key.
+    public_key = serialization.load_pem_private_key(pem.encode(), None).public_key()
+    raw = base64.urlsafe_b64decode(signature_b64 + "=" * (-len(signature_b64) % 4))
+    r, s = int.from_bytes(raw[:32], "big"), int.from_bytes(raw[32:], "big")
+    public_key.verify(
+        encode_dss_signature(r, s),
+        f"{header_b64}.{claims_b64}".encode(),
+        ec.ECDSA(hashes.SHA256()),
+    )
+
+
+def test_apple_client_secret_rejects_a_bad_key() -> None:
+    with pytest.raises(ProviderError):
+        apple_client_secret(
+            client_id="x", team_id="t", key_id="k", private_key_pem="not a key"
+        )
+
+
+# Code exchange with mocked HTTP, and linked account creation
+
+
+class _FakeResponse:
+    def __init__(self, payload: dict, status_code: int = 200) -> None:
+        self._payload = payload
+        self.status_code = status_code
+
+    def json(self) -> dict:
+        return self._payload
+
+
+def test_exchange_code_github_uses_numeric_id(monkeypatch: pytest.MonkeyPatch) -> None:
+    posts: list = []
+    gets: list = []
+
+    def fake_post(url, data=None, **kwargs):
+        posts.append((url, data))
+        return _FakeResponse({"access_token": "tok"})
+
+    def fake_get(url, **kwargs):
+        gets.append(url)
+        if url.endswith("/user/emails"):
+            return _FakeResponse([{"email": "gina@example.com", "primary": True, "verified": True}])
+        return _FakeResponse({"id": 4242, "login": "gina", "name": "", "avatar_url": "https://pic/g", "email": None})
+
+    monkeypatch.setattr(oauth_providers.httpx, "post", fake_post)
+    monkeypatch.setattr(oauth_providers.httpx, "get", fake_get)
+    profile = exchange_code(
+        PROVIDERS["github"],
+        client_id="gh-id",
+        client_secret="gh-secret",
+        code="code-1",
+        redirect_uri="https://example.test/cb",
+    )
+    assert profile.identifier == "4242"
+    assert profile.display_name == "gina"
+    assert profile.email == "gina@example.com"
+    assert posts[0][1]["client_secret"] == "gh-secret"
+
+
+def test_exchange_code_wechat_prefers_unionid(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_get(url, **kwargs):
+        if "oauth2/access_token" in url:
+            return _FakeResponse({"access_token": "tok", "openid": "oid-1", "unionid": "uni-1"})
+        return _FakeResponse({"openid": "oid-1", "unionid": "uni-1", "nickname": "Wei", "headimgurl": "https://pic/w"})
+
+    monkeypatch.setattr(oauth_providers.httpx, "get", fake_get)
+    profile = exchange_code(
+        PROVIDERS["wechat"],
+        client_id="wx-app",
+        client_secret="wx-secret",
+        code="code-1",
+        redirect_uri="https://example.test/cb",
+    )
+    assert profile.identifier == "uni-1"
+    assert profile.display_name == "Wei"
+
+
+def test_callback_creates_a_linked_account(monkeypatch: pytest.MonkeyPatch) -> None:
+    api = _oauth_api(github=GITHUB)
+    start = api.client.get("/auth/oauth/github/start", follow_redirects=False)
+    state = parse_qs(urlparse(start.headers["location"]).query)["state"][0]
+    monkeypatch.setattr(
+        oauth_providers,
+        "exchange_code",
+        lambda provider, **kwargs: oauth_providers.ProviderProfile(
+            identifier="777", display_name="Gina", email="gina@example.com", picture_url=""
+        ),
+    )
+    response = api.client.get(
+        "/auth/oauth/github/callback",
+        params={"code": "code-1", "state": state},
+        headers={"Accept": "application/json"},
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["display_name"] == "Gina"
+    assert [(a["kind"], a["identifier"]) for a in body["linked_accounts"]] == [("github", "777")]
+    # The state nonce is single use: replaying the callback fails.
+    replay = api.client.get(
+        "/auth/oauth/github/callback",
+        params={"code": "code-1", "state": state},
+        headers={"Accept": "application/json"},
+    )
+    assert replay.status_code == 400
+
+
+def test_callback_html_handoff_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    api = _oauth_api(github=GITHUB)
+    start = api.client.get("/auth/oauth/github/start", follow_redirects=False)
+    state = parse_qs(urlparse(start.headers["location"]).query)["state"][0]
+    monkeypatch.setattr(
+        oauth_providers,
+        "exchange_code",
+        lambda provider, **kwargs: oauth_providers.ProviderProfile(identifier="778", display_name="Gina"),
+    )
+    response = api.client.get(
+        "/auth/oauth/github/callback", params={"code": "c", "state": state}
+    )
+    assert response.status_code == 200
+    assert "buildplay-auth" in response.text
+    assert "game-platform.auth-response" in response.text
+
+
+# Magic links: store level
+
+
+def test_magic_link_store_round_trip_and_single_use() -> None:
+    store = MagicLinkStore(secret=b"s" * 32, clock=lambda: 1000.0)
+    token = store.issue("gina@example.com")
+    assert store.consume(token) == "gina@example.com"
+    with pytest.raises(MagicLinkError):
+        store.consume(token)
+
+
+def test_magic_link_store_rejects_wrong_and_expired_tokens() -> None:
+    now = [1000.0]
+    store = MagicLinkStore(secret=b"s" * 32, clock=lambda: now[0])
+    token = store.issue("gina@example.com")
+    with pytest.raises(MagicLinkError):
+        store.consume(token[:-2] + "xx")
+    now[0] += 901
+    with pytest.raises(MagicLinkError):
+        store.consume(token)
+
+
+def test_magic_link_store_rate_limits_per_identifier() -> None:
+    store = MagicLinkStore(secret=b"s" * 32, clock=lambda: 1000.0)
+    for _ in range(5):
+        store.issue("gina@example.com")
+    with pytest.raises(MagicLinkRateLimitError):
+        store.issue("gina@example.com")
+
+
+# Magic links: API level
+
+
+def _magic_api() -> tuple[Api, RecordingSender]:
+    sender = RecordingSender()
+    api = Api(
+        auth_config=AuthConfig(email=EmailAuthConfig(provider="smtp")),
+        email_sender=sender,
+    )
+    return api, sender
+
+
+def _token_from_sent(sender: RecordingSender) -> str:
+    assert sender.sent
+    link = sender.sent[-1][1]
+    return parse_qs(urlparse(link).query)["token"][0]
+
+
+def test_magic_link_issue_and_consume_creates_an_email_account() -> None:
+    api, sender = _magic_api()
+    started = api.ok("POST", "/auth/email/magic/start", json={"email": "Gina@Example.com"})
+    assert started == {"expires_in_seconds": 900}
+    assert sender.sent[0][0] == "gina@example.com"
+    token = _token_from_sent(sender)
+    body = api.ok("POST", "/auth/email/magic/consume", json={"token": token})
+    assert body["email"] == "gina@example.com"
+    assert [(a["kind"], a["identifier"]) for a in body["linked_accounts"]] == [
+        ("email", "gina@example.com")
+    ]
+    # Single use at the API level too.
+    response = api.client.post("/auth/email/magic/consume", json={"token": token})
+    assert response.status_code == 400
+
+
+def test_magic_link_get_consume_returns_the_session() -> None:
+    api, sender = _magic_api()
+    api.ok("POST", "/auth/email/magic/start", json={"email": "gina@example.com"})
+    token = _token_from_sent(sender)
+    response = api.client.get(
+        "/auth/email/magic/consume",
+        params={"token": token},
+        headers={"Accept": "application/json"},
+    )
+    assert response.status_code == 200
+    assert response.json()["email"] == "gina@example.com"
+
+
+def test_magic_link_wrong_token_is_rejected() -> None:
+    api, _sender = _magic_api()
+    response = api.client.post(
+        "/auth/email/magic/consume", json={"token": "aaaa.bbbb"}
+    )
+    assert response.status_code == 400
+
+
+def test_magic_link_start_requires_email_configuration() -> None:
+    api = Api()
+    response = api.client.post(
+        "/auth/email/magic/start", json={"email": "gina@example.com"}
+    )
+    assert response.status_code == 501
+
+
+def test_magic_link_start_rejects_a_bad_email() -> None:
+    api, _sender = _magic_api()
+    response = api.client.post("/auth/email/magic/start", json={"email": "nope"})
+    assert response.status_code == 400
+
+
+# Merge ranks for the new kinds
+
+
+def test_new_provider_kinds_rank_for_merges() -> None:
+    from game_platform.service import _account_rank
+    from game_platform.models import LinkedAccount, User
+    import datetime as dt
+
+    def user_with(kind: str) -> User:
+        now = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+        return User(
+            id="u", display_name="P", password="pw", created_at=now, updated_at=now,
+            linked_accounts=(LinkedAccount(kind=kind, identifier="x", linked_at=now),),  # type: ignore[arg-type]
+        )
+
+    assert _account_rank(user_with("apple")) == 3
+    assert _account_rank(user_with("microsoft")) == 3
+    assert _account_rank(user_with("google")) == 3
+    assert _account_rank(user_with("github")) == 2
+    assert _account_rank(user_with("wechat")) == 2
+    assert _account_rank(user_with("phone")) == 2
+    assert _account_rank(user_with("email")) == 1

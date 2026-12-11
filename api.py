@@ -57,6 +57,9 @@ from game_platform.schemas import (
     LegacyGameOut,
     LegacyGameDetailOut,
     GoogleLogin,
+    MagicLinkConsume,
+    MagicLinkStart,
+    MagicLinkStarted,
     HealthOut,
     InviteCreate,
     MatchShare,
@@ -119,6 +122,14 @@ from game_platform.service import (
 from game_platform.config import AuthConfig, BugReportConfig, PushConfig
 from game_platform.models import LinkedAccountKind
 from game_platform.oauth import ProviderError, verify_google_id_token
+from game_platform import oauth_providers
+from game_platform.magic_links import (
+    MAGIC_LINK_TTL_SECONDS,
+    MagicLinkError,
+    MagicLinkRateLimitError,
+    MagicLinkStore,
+)
+from game_platform.oauth_providers import OAuthStateStore
 from game_platform.push import vapid_public_key
 from game_platform.senders import CodeSender, LogSender, SenderError, TwilioVerifyClient
 
@@ -815,6 +826,12 @@ def auth_config(request: Request) -> AuthConfigOut:
         phone_login_enabled=config.sms.provider != "log",
         phone_call_enabled=config.sms.provider == "verify" or (config.sms.provider == "twilio" and config.sms.twilio_voice_enabled),
         email_login_enabled=config.email.provider != "log",
+        oauth_providers=[
+            name
+            for name in oauth_providers.PROVIDER_ORDER
+            if (provider_config := config.oauth.get(name)) is not None
+            and provider_config.client_id
+        ],
     )
 
 
@@ -1051,6 +1068,211 @@ def email_verify(
         visitor_id=x_visitor_id,
     )
     return AuthResponse.of(user, merged_from_user_id=merged_from)
+
+
+# Generic OAuth providers (oauth_providers.py) and email magic links
+
+
+def _public_base(request: Request) -> str:
+    return request.app.state.public_base_url or str(request.base_url).rstrip("/")
+
+
+def _auth_handoff_response(auth: AuthResponse, request: Request) -> HTMLResponse:
+    """Hands a fresh session to the portal page, following app_auth.py's
+    browser handoff idea: the callback page posts the session to its opener
+    and also leaves it in localStorage for the portal to pick up, then goes
+    to the portal. The credentials travel in the page body, never in a URL."""
+    payload = json.dumps(auth.model_dump(mode="json")).replace("</", "<\\/")
+    origin = json.dumps(_public_base(request))
+    page = (
+        "<!doctype html><html><head><meta charset=\"utf-8\">"
+        "<title>Signing you in</title></head><body>"
+        "<p>Signing you in...</p><script>"
+        f"const auth = {payload};"
+        "try { localStorage.setItem('game-platform.auth-response', JSON.stringify(auth)); } catch (e) {}"
+        f"try {{ if (window.opener) window.opener.postMessage({{type: 'buildplay-auth', auth}}, {origin}); }} catch (e) {{}}"
+        "location.replace('/portal');"
+        "</script></body></html>"
+    )
+    return HTMLResponse(page, headers={"Cache-Control": "no-store"})
+
+
+def _auth_result(auth: AuthResponse, request: Request) -> Response:
+    if "application/json" in request.headers.get("accept", ""):
+        return JSONResponse(auth.model_dump(mode="json"), headers={"Cache-Control": "no-store"})
+    return _auth_handoff_response(auth, request)
+
+
+def _oauth_config(request: Request, provider: str):
+    provider_def = oauth_providers.PROVIDERS.get(provider)
+    if provider_def is None:
+        raise HTTPException(HTTPStatus.NOT_FOUND, "unknown login provider")
+    config = _auth_config_of(request).oauth.get(provider)
+    if config is None or not config.client_id:
+        raise HTTPException(HTTPStatus.NOT_IMPLEMENTED, f"{provider} login is not configured")
+    return provider_def, config
+
+
+@auth_router.get("/oauth/{provider}/start")
+def oauth_start(request: Request, provider: str) -> RedirectResponse:
+    provider_def, config = _oauth_config(request, provider)
+    redirect_uri = config.redirect_uri or f"{_public_base(request)}/auth/oauth/{provider}/callback"
+    verifier = challenge = None
+    if provider_def.pkce_required:
+        verifier, challenge = oauth_providers.generate_pkce()
+    state = request.app.state.oauth_state_store.issue(provider, redirect_uri, verifier)
+    url = oauth_providers.build_authorize_url(
+        provider_def,
+        client_id=config.client_id,
+        redirect_uri=redirect_uri,
+        state=state,
+        code_challenge=challenge,
+    )
+    return RedirectResponse(url, status_code=302, headers={"Cache-Control": "no-store"})
+
+
+@auth_router.get("/oauth/{provider}/callback")
+def oauth_callback(
+    platform: Platform,
+    request: Request,
+    provider: str,
+    code: str = "",
+    state: str = "",
+) -> Response:
+    provider_def, config = _oauth_config(request, provider)
+    if not code or not state:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, "missing code or state")
+    try:
+        pending = request.app.state.oauth_state_store.consume(state, provider)
+    except ProviderError as error:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, str(error)) from error
+    apple_factory = None
+    if provider == "apple":
+        apple_factory = lambda: oauth_providers.apple_client_secret(  # noqa: E731
+            client_id=config.client_id,
+            team_id=config.team_id,
+            key_id=config.key_id,
+            private_key_pem=config.private_key,
+        )
+    try:
+        profile = oauth_providers.exchange_code(
+            provider_def,
+            client_id=config.client_id,
+            client_secret=config.client_secret,
+            code=code,
+            redirect_uri=pending.redirect_uri,
+            code_verifier=pending.code_verifier,
+            apple_secret_factory=apple_factory,
+        )
+    except ProviderError as error:
+        raise HTTPException(HTTPStatus.BAD_GATEWAY, str(error)) from error
+    auth = _login_or_link(
+        platform,
+        kind=provider,  # type: ignore[arg-type]
+        identifier=profile.identifier,
+        display_name=profile.display_name or profile.identifier,
+        email=profile.email,
+        picture_url=profile.picture_url,
+        as_user_id=None,
+    )
+    return _auth_result(auth, request)
+
+
+@auth_router.post("/email/magic/start")
+def magic_link_start(
+    platform: Platform, request: Request, body: MagicLinkStart
+) -> MagicLinkStarted:
+    """Emails a signed, single-use sign-in link (15 minute TTL) to [body.email]."""
+    if _auth_config_of(request).email.provider == "log":
+        raise HTTPException(
+            HTTPStatus.NOT_IMPLEMENTED, "email login is not configured"
+        )
+    normalized = body.email.strip().lower()
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", normalized):
+        raise HTTPException(HTTPStatus.BAD_REQUEST, "email doesn't look like an email address")
+    store: MagicLinkStore = request.app.state.magic_link_store
+    try:
+        token = store.issue(normalized, client=_client_address(request))
+    except MagicLinkRateLimitError as error:
+        raise HTTPException(HTTPStatus.TOO_MANY_REQUESTS, str(error)) from error
+    link = f"{_public_base(request)}/auth/email/magic/consume?token={token}"
+    sender = request.app.state.email_sender
+    try:
+        if hasattr(sender, "send_message"):
+            sender.send_message(
+                normalized,
+                "Your BuildPlay sign-in link",
+                "Use this link to sign in to BuildPlay. It works once and "
+                f"expires in 15 minutes.\n\n{link}\n\n"
+                "If you didn't ask for this, just ignore this email.",
+            )
+        else:
+            sender.send_login_code(normalized, link)
+    except SenderError as error:
+        raise HTTPException(HTTPStatus.BAD_GATEWAY, str(error)) from error
+    return MagicLinkStarted(expires_in_seconds=MAGIC_LINK_TTL_SECONDS)
+
+
+def _consume_magic_link(
+    platform: Platform,
+    request: Request,
+    *,
+    token: str,
+    display_name: str | None = None,
+    as_user_id: str | None = None,
+    invite_user_code: str | None = None,
+    invite_match_id: str | None = None,
+    invite_token: str | None = None,
+) -> AuthResponse:
+    store: MagicLinkStore = request.app.state.magic_link_store
+    try:
+        email = store.consume(token)
+    except MagicLinkError as error:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, str(error)) from error
+    return _login_or_link(
+        platform,
+        kind="email",
+        identifier=email,
+        display_name=display_name or email.split("@")[0],
+        email=email,
+        as_user_id=as_user_id,
+        invite_user_code=invite_user_code,
+        invite_match_id=invite_match_id,
+        invite_token=invite_token,
+    )
+
+
+@auth_router.get("/email/magic/consume")
+def magic_link_consume_get(
+    platform: Platform, request: Request, token: str = ""
+) -> Response:
+    """The emailed link itself. Returns the session as JSON when the caller
+    asks for JSON, otherwise hands it to the portal page like the OAuth
+    callback does."""
+    if not token:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, "missing token")
+    auth = _consume_magic_link(platform, request, token=token)
+    return _auth_result(auth, request)
+
+
+@auth_router.post("/email/magic/consume")
+def magic_link_consume_post(
+    platform: Platform,
+    request: Request,
+    caller_id: OptionalCallerId,
+    body: MagicLinkConsume,
+) -> AuthResponse:
+    return _consume_magic_link(
+        platform,
+        request,
+        token=body.token,
+        display_name=body.display_name,
+        as_user_id=caller_id,
+        invite_user_code=body.invite_user_code,
+        invite_match_id=body.invite_match_id,
+        invite_token=body.invite_token,
+    )
+
 
 
 # Games (read-only here: games are created by the agent import, POST /games;
@@ -2880,6 +3102,8 @@ def create_app(
     app.state.voice_sender = voice_sender if voice_sender is not None else LogSender()
     app.state.verify_client = verify_client
     app.state.email_sender = email_sender if email_sender is not None else LogSender()
+    app.state.oauth_state_store = OAuthStateStore()
+    app.state.magic_link_store = MagicLinkStore()
     from game_platform.agent_import import make_router as make_import_router
     app.include_router(make_import_router(_get_platform))
     from game_platform.declarative_ui import make_router as make_declarative_router
