@@ -5,6 +5,20 @@ import {verifiedSignInFixtures,logoutAndSignIn} from './auth-fixtures';
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Bug reporter tests require a disposable loopback server.');});
 const label='Report a bug or request a feature';
 
+test('the report composer and send button stay visible below the preview on a short screen',async({page})=>{
+  await page.setViewportSize({width:390,height:420});
+  await page.goto('/portal');
+  await page.getByRole('button',{name:label,exact:true}).first().click();
+  const dialog=page.getByRole('dialog',{name:'Report a bug or feature request',exact:true});
+  await expect(dialog.getByRole('img',{name:'Screenshot captured before opening this report'})).toBeVisible();
+  const input=dialog.getByRole('textbox',{name:'Bug or feature request'});
+  const send=dialog.getByRole('button',{name:'Send report',exact:true});
+  await expect(input).toBeInViewport({ratio:1});
+  await expect(send).toBeInViewport({ratio:1});
+  await input.fill('The report controls are visible on a short screen.');
+  await expect(send).toBeEnabled();
+});
+
 test.describe('HTTP error reporting with an active service worker',()=>{
   test.use({serviceWorkers:'allow'});
   test('the active service worker skips 404s and reports other script HTTP errors',async({page,context})=>{

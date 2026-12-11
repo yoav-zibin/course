@@ -1,6 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {ScrollView,View} from 'react-native';
 import {Button,Row,Title,colors} from './components';
 import {copyText} from '../platform/i18n';
 
@@ -25,5 +24,9 @@ export function BugReportDialog({visible,title,children,onClose}: {visible:boole
     return()=>{node.removeEventListener('pointerdown',pointerDown);node.removeEventListener('click',click);node.removeEventListener('cancel',cancel);node.remove();css.remove();};
   },[]);
   useEffect(()=>{if(!host)return;host.setAttribute('aria-label',title);if(visible){const parent=document.fullscreenElement||document.body;if(host.parentElement!==parent)parent.appendChild(host);if(!host.open)host.showModal();}else if(host.open)host.close();},[host,visible,title]);
-  return host&&visible?createPortal(<View style={{gap:22}}><Row style={{justifyContent:'space-between'}}><Title small>{title}</Title><Button compact secondary label={copyText('Close dialog')} onPress={onClose}>×</Button></Row><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:18,paddingBottom:10}}>{children}</ScrollView></View>,host):null;
+  return host&&visible?createPortal(
+    <div style={{display:'flex',flexDirection:'column',gap:14,maxHeight:'calc(90dvh - 46px)'}}>
+      <Row style={{justifyContent:'space-between'}}><Title small>{title}</Title><Button compact secondary label={copyText('Close dialog')} onPress={onClose}>×</Button></Row>
+      {children}
+    </div>,host):null;
 }
