@@ -640,13 +640,15 @@ class SeatTimeout:
 class MatchReaction:
     """One transient in-match reaction. Reactions are never stored in match
     history: the platform keeps them in memory only, and only for a few
-    seconds, so the other players' match poll can pick them up."""
+    seconds, so the other players' match poll can pick them up. The emote
+    is one of REACTION_EMOTES: the site's puppy character in an expression
+    the client draws as SVG."""
 
     id: str
     match_id: str
     sender_user_id: str
     sender_name: str
-    emoji: str
+    emote: str
     created_at: dt.datetime
 
 

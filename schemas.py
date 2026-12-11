@@ -947,7 +947,7 @@ class MatchReactionOut(BaseModel):
     id: str
     sender_user_id: str
     sender_name: str
-    emoji: str
+    emote: str
     created_at: dt.datetime
 
     @classmethod
@@ -956,15 +956,15 @@ class MatchReactionOut(BaseModel):
             id=reaction.id,
             sender_user_id=reaction.sender_user_id,
             sender_name=reaction.sender_name,
-            emoji=reaction.emoji,
+            emote=reaction.emote,
             created_at=reaction.created_at,
         )
 
 
 class MatchReactionCreate(_Request):
-    model_config = _example({"emoji": "👍"})
+    model_config = _example({"emote": "laugh"})
 
-    emoji: str
+    emote: str
 
 
 class PlayerOut(BaseModel):

@@ -1,18 +1,19 @@
 // In-match reactions: a collapsed button on the board opens a small row of
-// emoji; tapping one sends it to the other players, and incoming reactions
-// float over the board with the sender's name for a few seconds, then fade.
-// The picker stays hidden until opened, and the display is one lightweight
-// row, so the board stays the focus. Vs-computer matches get no picker:
-// a reaction would go nowhere.
-import {canSendReaction, isReactionEmoji, REACTION_DISPLAY_MS, REACTION_EMOJIS, reactionSenderLabel, unseenReactions, type MatchReaction} from '../core/reactions';
+// character emotes; tapping one sends it to the other players, and incoming
+// reactions float over the board with the sender's name for a few seconds,
+// then fade. The picker stays hidden until opened, and the display is one
+// lightweight row, so the board stays the focus. Vs-computer matches get no
+// picker: a reaction would go nowhere.
+import {canSendReaction, isReactionEmote, REACTION_DISPLAY_MS, REACTION_EMOTE_LABELS, REACTION_EMOTES, reactionSenderLabel, unseenReactions, type MatchReaction, type ReactionEmoteId} from '../core/reactions';
 import {matchPlayerLabel} from '../core/player-label';
 import type {Match} from '../core/types';
 import {copyText} from '../platform/i18n';
 import {matchKind} from './match-kind';
-import {Button, Copy, colors} from './components';
+import {Copy, colors} from './components';
+import {ReactionEmote} from './ReactionEmote';
 import {useApp} from './context';
 import React, {useEffect, useRef, useState} from 'react';
-import {StyleSheet, View} from 'react-native';
+import {Pressable, StyleSheet, View} from 'react-native';
 import Animated, {FadeIn, FadeOut} from 'react-native-reanimated';
 
 export function MatchReactions({match}: {match: Match}) {
@@ -65,8 +66,8 @@ export function MatchReactions({match}: {match: Match}) {
       timers.current.delete(reaction.id);
     }, REACTION_DISPLAY_MS));
   };
-  const send = (emoji: string) => {
-    if (!isReactionEmoji(emoji) || coolingDown) return;
+  const send = (emote: string) => {
+    if (!isReactionEmote(emote) || coolingDown) return;
     setPickerOpen(false);
     setLastSentAt(Date.now());
     if (local) {
@@ -77,31 +78,44 @@ export function MatchReactions({match}: {match: Match}) {
         id: `local-${Date.now()}`,
         sender_user_id: turnPlayer?.user_id ?? 'local',
         sender_name: turnPlayer ? matchPlayerLabel(turnPlayer, p) : copyText('Player'),
-        emoji,
+        emote,
         created_at: new Date().toISOString(),
       });
       return;
     }
-    void run(() => p.actions.sendMatchReaction(match.id, emoji));
+    void run(() => p.actions.sendMatchReaction(match.id, emote));
   };
+
+  // The server only accepts the six emote ids; anything else never reaches
+  // the picker, and an unknown id in the poll falls back to the happy face.
+  const face = (emote: string): ReactionEmoteId => isReactionEmote(emote) ? emote : 'gg';
 
   return <View testID="match-reactions" pointerEvents="box-none" style={styles.overlay}>
     <View pointerEvents="none" style={styles.chips}>
       {shown.map(reaction => (
         <Animated.View key={reaction.id} entering={FadeIn.duration(200)} exiting={FadeOut.duration(500)} style={styles.chip}>
-          <Copy>{reaction.emoji} {reactionSenderLabel(reaction, ownId)}</Copy>
+          <ReactionEmote emote={face(reaction.emote)} size={28} />
+          <Copy>{reactionSenderLabel(reaction, ownId)}</Copy>
         </Animated.View>
       ))}
     </View>
     <View style={styles.picker}>
-      {pickerOpen && <View testID="reaction-picker" style={styles.emojiRow}>
-        {REACTION_EMOJIS.map(emoji => (
-          <Button key={emoji} compact secondary disabled={coolingDown} onPress={() => send(emoji)}>{emoji}</Button>
+      {pickerOpen && <View testID="reaction-picker" style={styles.emoteRow}>
+        {REACTION_EMOTES.map(emote => (
+          <Pressable key={emote} testID={`reaction-pick-${emote}`} accessibilityRole="button"
+            accessibilityLabel={copyText(REACTION_EMOTE_LABELS[emote])}
+            disabled={coolingDown} onPress={() => send(emote)}
+            style={[styles.emoteItem, coolingDown && styles.dimmed]}>
+            <ReactionEmote emote={emote} size={40} />
+            <Copy small>{copyText(REACTION_EMOTE_LABELS[emote])}</Copy>
+          </Pressable>
         ))}
       </View>}
-      <Button testID="reaction-button" compact secondary disabled={coolingDown} onPress={() => setPickerOpen(open => !open)}>
-        {pickerOpen ? copyText('Close') : '😀'}
-      </Button>
+      <Pressable testID="reaction-button" accessibilityRole="button"
+        accessibilityLabel={copyText('Reactions')} disabled={coolingDown}
+        onPress={() => setPickerOpen(open => !open)} style={[styles.toggle, coolingDown && styles.dimmed]}>
+        <ReactionEmote emote="gg" size={30} />
+      </Pressable>
     </View>
   </View>;
 }
@@ -109,7 +123,10 @@ export function MatchReactions({match}: {match: Match}) {
 const styles = StyleSheet.create({
   overlay: {position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 2, justifyContent: 'space-between', padding: 8},
   chips: {alignItems: 'center', gap: 6},
-  chip: {backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, paddingHorizontal: 10, paddingVertical: 4},
+  chip: {flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 16, paddingHorizontal: 10, paddingVertical: 4},
   picker: {alignItems: 'flex-end', gap: 8},
-  emojiRow: {flexDirection: 'row', gap: 6, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, padding: 6},
+  emoteRow: {flexDirection: 'row', gap: 2, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 20, padding: 6},
+  emoteItem: {alignItems: 'center', gap: 2, paddingHorizontal: 4, paddingVertical: 2, minWidth: 48},
+  toggle: {backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 22, padding: 6, alignItems: 'center', justifyContent: 'center'},
+  dimmed: {opacity: 0.5},
 });

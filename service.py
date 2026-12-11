@@ -225,11 +225,14 @@ class StorageUnavailableError(PlatformError):
     """A storage dependency needs recovery before this operation can proceed."""
 
 
-# In-match reactions: the emoji a player may send during a match, the
-# cooldown between one player's sends in the same match, and how long a
+# In-match reactions: the character emote a player may send during a match,
+# the cooldown between one player's sends in the same match, and how long a
 # reaction stays visible to the other players' match poll. Reactions are
-# transient by design and are never stored in match history.
-REACTION_EMOJIS: tuple[str, ...] = ("👍", "👏", "😂", "🎉", "😮", "❤️")
+# transient by design and are never stored in match history. The emotes are
+# the site's puppy character in different expressions (laugh, cheer, wow,
+# love, cool, good game), drawn as SVG on the client; the server only
+# carries the emote id.
+REACTION_EMOTES: tuple[str, ...] = ("laugh", "cheer", "wow", "love", "cool", "gg")
 REACTION_COOLDOWN_SECONDS = 3
 REACTION_TTL_SECONDS = 10
 
@@ -3193,13 +3196,14 @@ class GamePlatform:
             self._match_reactions.pop(match_id, None)
 
     def send_match_reaction(
-        self, match_id: str, *, caller_id: str, emoji: str
+        self, match_id: str, *, caller_id: str, emote: str
     ) -> MatchReaction:
-        """Send one emoji reaction to the other players of a multiplayer
-        match. Reactions are transient: they live in memory only, are
-        visible to the other players' match poll for REACTION_TTL_SECONDS,
-        and are never stored in match history. A short per-player cooldown
-        keeps one player from flooding the match."""
+        """Send one character-emote reaction to the other players of a
+        multiplayer match. Reactions are transient: they live in memory
+        only, are visible to the other players' match poll for
+        REACTION_TTL_SECONDS, and are never stored in match history. A
+        short per-player cooldown keeps one player from flooding the
+        match."""
         with self._lock:
             match = self._get_match(match_id)
             if match.effective_match_kind != "multiplayer":
@@ -3209,7 +3213,7 @@ class GamePlatform:
                 raise ForbiddenError("only players of this match can react")
             if match.status == "over":
                 raise ConflictError("the match is over")
-            if emoji not in REACTION_EMOJIS:
+            if emote not in REACTION_EMOTES:
                 raise InvalidRequestError("that reaction is not available")
             now = self._clock()
             last_sent = self._match_reaction_sent_at.get((match_id, caller_id))
@@ -3221,7 +3225,7 @@ class GamePlatform:
                 match_id=match_id,
                 sender_user_id=caller_id,
                 sender_name=user.display_name,
-                emoji=emoji,
+                emote=emote,
                 created_at=now,
             )
             self._prune_match_reactions(match_id, now)

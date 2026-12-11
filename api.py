@@ -1947,11 +1947,12 @@ def make_move(
 def send_match_reaction(
     platform: Platform, caller_id: CallerId, match_id: str, body: MatchReactionCreate,
 ) -> MatchReactionOut:
-    """Send one emoji reaction to the other players of a multiplayer match.
-    The reaction is transient: the other players' match poll picks it up for
-    a few seconds, and it is never stored in match history."""
+    """Send one character-emote reaction to the other players of a
+    multiplayer match. The reaction is transient: the other players'
+    match poll picks it up for a few seconds, and it is never stored in
+    match history."""
     return MatchReactionOut.of(
-        platform.send_match_reaction(match_id, caller_id=caller_id, emoji=body.emoji)
+        platform.send_match_reaction(match_id, caller_id=caller_id, emote=body.emote)
     )
 
 

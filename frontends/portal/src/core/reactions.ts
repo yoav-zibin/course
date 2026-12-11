@@ -1,9 +1,22 @@
-// In-match reactions: quick emoji a player sends during a match. The server
-// keeps each reaction for a few seconds and the match poll delivers it; the
-// client shows it once and drops it. Nothing is stored in match history.
+// In-match reactions: quick character emotes a player sends during a match.
+// The emotes are the site's puppy character in six expressions, drawn as SVG
+// (see ui/ReactionEmote) in the flat style of the site's avatar art; the
+// server only carries the emote id. The server keeps each reaction for a few
+// seconds and the match poll delivers it; the client shows it once and drops
+// it. Nothing is stored in match history.
 
-export const REACTION_EMOJIS = ['👍', '👏', '😂', '🎉', '😮', '❤️'] as const;
-export type ReactionEmoji = (typeof REACTION_EMOJIS)[number];
+export const REACTION_EMOTES = ['laugh', 'cheer', 'wow', 'love', 'cool', 'gg'] as const;
+export type ReactionEmoteId = (typeof REACTION_EMOTES)[number];
+
+/** Short label under each emote in the picker. */
+export const REACTION_EMOTE_LABELS: Record<ReactionEmoteId, string> = {
+  laugh: 'Laugh',
+  cheer: 'Cheer',
+  wow: 'Wow',
+  love: 'Love',
+  cool: 'Nice!',
+  gg: 'GG',
+};
 
 /** How long the picker stays disabled after a send, so one player cannot
  * flood the match. The server enforces the same cooldown. */
@@ -15,12 +28,12 @@ export interface MatchReaction {
   id: string;
   sender_user_id: string;
   sender_name: string;
-  emoji: string;
+  emote: string;
   created_at: string;
 }
 
-export const isReactionEmoji = (value: string): value is ReactionEmoji =>
-  (REACTION_EMOJIS as readonly string[]).includes(value);
+export const isReactionEmote = (value: string): value is ReactionEmoteId =>
+  (REACTION_EMOTES as readonly string[]).includes(value);
 
 export const canSendReaction = (lastSentAt: number | null, now: number = Date.now()): boolean =>
   lastSentAt === null || now - lastSentAt >= REACTION_COOLDOWN_MS;
